@@ -154,3 +154,5 @@ main :is(.pp p, details p, .letter p, .fn p, li > p, .bd2 p, dd, .ds, .notes, .m
   :root{ --gx: 24px; --nd-s: 16px; --nd-h: 24px; }
 }
 @supports (font: -apple-system-body){ main li.ph.wa{ text-wrap: auto; } }
+/* 幅339px以下：下の帯の「オンライン」が切れないように、要素の間だけを詰める */
+@media (max-width: 339px){ a.sbar{ gap: 6px !important; } }
