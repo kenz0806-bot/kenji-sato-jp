@@ -53,16 +53,13 @@
 :root[data-jt] main.yh .nt-who p{ margin: 0; font-size: 13px; line-height: 1.9; }
 :root[data-jt] main.yh .nt-who b{ display: block; font-weight: 500; letter-spacing: .08em; }
 :root[data-jt] main.yh .nt-who p > .nb{ margin-right: 1em; }
-:root[data-jt] main.yh#main .nt-koe{ position: relative; margin-top: 112px !important; font-family: "Klee One", var(--j-min) !important; font-weight: 400 !important; font-size: 38px !important; line-height: 1.74 !important; letter-spacing: 0 !important; color: var(--fg); -webkit-text-stroke: .013em currentColor; }
-:root[data-jt] main.yh#main .nt-ji, :root[data-jt] main.yh#main .nt-ji span{ font: inherit !important; letter-spacing: 0 !important; font-feature-settings: normal !important; }
-:root[data-jt] main.yh .nt-koe .nb{ display: block; white-space: nowrap; }
-:root[data-jt] main.yh .nt-koe .pen{ position: relative; white-space: nowrap; }
-:root[data-jt] main.yh .nt-koe .pl{ position: absolute; left: -.1em; bottom: -.06em; width: calc(100% - .1em); height: .26em; fill: var(--acc); overflow: visible; }
+:root[data-jt] main.yh#main .nt-koe{ margin-top: 112px !important; font-family: "P99 Latin Display", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important; font-weight: 400 !important; font-size: 30px !important; line-height: 1.9 !important; letter-spacing: .06em !important; color: var(--fg); }
+:root[data-jt] main.yh .nt-koe .kl{ display: block; }
+:root[data-jt] main.yh#main .nt-koe .nb{ display: inline-block; font: inherit !important; letter-spacing: inherit !important; }
 :root[data-jt] main.yh .nt-zu .zu{ margin: 96px 0 0 !important; }
 :root[data-jt] main.yh .nt-zu + .dlead{ margin-top: 112px !important; }
-@media (min-width: 701px){ :root[data-jt] main.yh .nt-koe .nb:nth-child(2), :root[data-jt] main.yh .nt-koe .nb2{ display: inline; } }
 @media (max-width: 700px){
-  :root[data-jt] main.yh#main .nt-koe{ margin-top: 80px !important; font-size: min(29px, 7.5vw) !important; }
+  :root[data-jt] main.yh#main .nt-koe{ margin-top: 80px !important; font-size: 21px !important; letter-spacing: .04em !important; }
   :root[data-jt] main.yh .nt-zu .zu{ margin-top: 64px !important; }
   :root[data-jt] main.yh .nt-zu + .dlead{ margin-top: 72px !important; }
 }
