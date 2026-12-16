@@ -48,7 +48,7 @@
     };
     var btn = form.querySelector('button[type="submit"]');
     var label = btn.textContent;
-    var shownAt = Date.now(), sending = false, token = '', topic = '', lastFill = '';
+    var shownAt = Date.now(), sending = false, token = '', topic = '', note = document.getElementById('n-message');
 
     function say(t, ng) { msg.textContent = t; msg.className = 'form-msg' + (ng ? ' ng' : ''); }
     function mark(key, text) {
@@ -82,7 +82,7 @@
       el.email.value = tidyEmail(el.email.value);
       var name = el.name.value.trim(), email = el.email.value, message = el.message.value.trim();
       /* 画面の並び（ご相談内容→お名前→メールアドレス）と同じ順に確かめ、最初の漏れへ案内する */
-      var e2 = message.length >= 5 ? '' : 'ご相談内容をご入力ください。一文でも大丈夫です。';
+      var e2 = message.length >= 5 ? '' : message ? 'もう少しだけお書きください。一文でも大丈夫です。' : 'ご相談内容をご入力ください。一文でも大丈夫です。';
       mark('message', e2); if (e2) bad.push('message');
       mark('name', name ? '' : 'お名前をご入力ください。'); if (!name) bad.push('name');
       var e1 = emailError(email);
@@ -102,9 +102,11 @@
         return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
       } catch (e) { return String(Date.now()) + String(Math.random()).slice(2, 10); }
     }
-    function fail(text) {
+    function fail(text, key) {
       sending = false; btn.disabled = false; btn.textContent = label; form.removeAttribute('aria-busy');
       say(text || '送信できませんでした。通信の状態をご確認のうえ、もう一度「' + label + '」を押してください。入力内容は残っています。うまくいかない場合は、下のメールアドレスへ直接ご連絡ください。', true);
+      try { (el[key] || btn).focus({ preventScroll: true }); } catch (e) { }
+      (key && el[key] ? el[key] : msg).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     }
 
     form.addEventListener('focusin', function () { document.documentElement.classList.add('typing'); });
@@ -119,7 +121,8 @@
       var bad = check();
       if (bad.length) {
         say('入力をご確認ください。', true);
-        el[bad[0]].focus();
+        try { el[bad[0]].focus({ preventScroll: true }); } catch (e) { el[bad[0]].focus(); }
+        el[bad[0]].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
         return;
       }
       if (preview) { say('これは確認用の表示です。入力の確認までを行い、実際には送信しません。'); return; }
@@ -146,13 +149,15 @@
         if (res && res.ok === true) {
           sending = false; token = '';
           form.hidden = true; done.hidden = false;
+          document.querySelectorAll('.asks-lead, .asks-h, .asks, .asks-note').forEach(function (n) { n.hidden = true; var q = n.closest('.fq'); if (q) q.hidden = true; });
           try { done.focus({ preventScroll: true }); } catch (e) { done.focus(); }
           done.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
           return;
         }
         if (res && res.error === 'invalid' && res.fields) {
-          for (var k in res.fields) if (el[k]) mark(k, res.fields[k]);
-          fail('入力をご確認ください。');
+          var first = '';
+          for (var k in res.fields) if (el[k]) { mark(k, res.fields[k]); first = first || k; }
+          fail('入力をご確認ください。', first);
         } else if (res && res.error === 'busy') {
           fail('ただいま送信が混み合っています。少し時間をおいて、もう一度お試しください。お急ぎの場合は、下のメールアドレスへ直接ご連絡ください。');
         } else fail();
@@ -162,37 +167,45 @@
     return {
 
       fill: function (text, subject, quiet) {
-        topic = subject || '';
-        var cur = el.message.value.trim();
-        if (!cur || cur === lastFill) { el.message.value = text; lastFill = text; mark('message', ''); }
+        /* 書きかけの文は残す。残したときは、件名も選んだ印も前のままにする（本文と件名を食い違わせない） */
+        var cur = el.message.value.trim(), own = !!cur;
+        for (var a in ASK) if (ASK[a].b === cur) own = false;
+        var took = !own || !topic;
+        if (took) topic = subject || '';
+        if (!own) { el.message.value = text; mark('message', ''); }
+        if (note && !(own && quiet)) {
+          note.textContent = own ? '書きかけの文を残しています。文例を入れるときは、この欄を空にしてから、もう一度お選びください。' : '文例が入っています。ご状況に合わせて、書き換えてお使いください。';
+          note.hidden = false;
+        }
 
-        if (quiet) return;
+        if (quiet) return took;
         var head = document.getElementById('form');
         if (head) {
           head.setAttribute('tabindex', '-1');
           try { head.focus({ preventScroll: true }); } catch (e) {   }
         }
         form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        return took;
       }
     };
   }
 
   var ASK = {
     jsox: {
-      s: "ご相談：J-SOXの構築・運用の見直しについて",
-      b: "J-SOXの構築・運用を見直したく、ご連絡しました。\n文書化や評価の進め方について、あらためて整理したいと考えています。\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
+      s: "ご相談：J-SOXの構築・運用について",
+      b: "J-SOXの構築・運用について、ご相談したく、ご連絡しました。\nご相談したいこと：（評価範囲の決め方、3点セットの作成、評価の作業、不備の是正、監査法人への説明、親会社から求められた評価への対応など）\n決算期と、期限があれば：\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
     },
     fraud: {
       s: "ご相談：不正の調査と再発防止について",
-      b: "不正の調査と再発防止について、ご連絡しました。\n事実関係の確認と、今後の進め方について、ご相談したいと考えています。\n\n一度、状況をお伝えしたうえで、ご相談できれば幸いです。"
+      b: "不正の調査と再発防止について、ご連絡しました。\n事実関係の確認と、今後の進め方について、ご相談したいと考えています。\n期限があれば：（開示や監査の日程など）\n\n一度、状況をお伝えしたうえで、ご相談できれば幸いです。"
     },
     close: {
-      s: "ご相談：経理・決算業務の負荷の軽減について",
-      b: "経理・決算の業務負荷を減らしたく、ご連絡しました。\n決算期に業務が重なりやすく、進め方を見直したいと考えています。\n\n現状の業務の流れを見ていただき、改善の余地についてご相談できれば幸いです。"
+      s: "ご相談：決算・開示の人手と進め方について",
+      b: "決算・開示の人手や進め方について、ご相談したく、ご連絡しました。\nご相談したいこと：（四半期・年度の決算、開示書類の作成、連結や親会社への報告、業務の流れの見直しなど）\n決算期と、期限があれば：\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
     },
     audit: {
-      s: "ご相談：監査対応の資料収集の効率化について",
-      b: "監査対応の資料収集を効率化したく、ご連絡しました。\n監査法人からのご依頼資料について、準備の進め方を見直したいと考えています。\n\n資料の集め方や管理の方法について、ご相談できれば幸いです。"
+      s: "ご相談：監査法人への対応について",
+      b: "監査法人からの指摘や依頼への対応について、ご相談したく、ご連絡しました。\nご相談したいこと：（依頼された資料の準備、会計処理の論点の整理、協議の準備など）\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
     },
     m365: {
       s: "ご相談：ExcelやMicrosoft 365、Google Workspaceの活用について",
@@ -204,7 +217,7 @@
     },
     ipo: {
       s: "ご相談：IPO準備の進め方について",
-      b: "IPO準備の進め方を整理したく、ご連絡しました。\n上場準備の課題について、優先順位と進め方を整理したいと考えています。\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
+      b: "IPO準備の進め方を整理したく、ご連絡しました。\nご相談したいこと：（課題の優先順位、論点の整理、決算・開示の体制、内部統制の整備、申請書類の作成など）\n申請を考えている時期：（未定でも構いません）\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
     },
     iaudit: {
       s: "ご相談：内部監査の外部委託について",
@@ -212,7 +225,7 @@
     },
     aup: {
       s: "ご相談：AUP業務（合意された手続）について",
-      b: "AUP業務（合意された手続）について、ご相談したく、ご連絡しました。\n特定の数字や手続について、第三者の確認を受けたいと考えています。\n\n一度、目的と対象をお伝えしたうえで、ご相談できれば幸いです。"
+      b: "AUP業務（合意された手続）について、ご相談したく、ご連絡しました。\n監査やレビューではなく、手続を相談して決めたうえで、その実施と結果の報告をお願いしたいと考えています。\n\n一度、目的と対象をお伝えしたうえで、ご相談できれば幸いです。"
     },
     cfo: {
       s: "ご相談：社外CFOについて",
@@ -231,12 +244,12 @@
       b: "原価計算・管理会計について、ご相談したく、ご連絡しました。\n製品や事業ごとの採算を、より正しくつかめる仕組みにしたいと考えています。\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
     },
     rules: {
-      s: "ご相談：社内規程の作成について",
-      b: "社内規程の作成について、ご相談したく、ご連絡しました。\n上場準備などに向けて、必要な規程を整えたいと考えています。\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
+      s: "ご相談：会計・内部統制の規程の作成について",
+      b: "会計・内部統制の規程の作成について、ご相談したく、ご連絡しました。\n上場準備などに向けて、会計と内部統制に関わる規程を整えたいと考えています。\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
     },
     auditor: {
       s: "ご相談：社外監査役の候補について",
-      b: "社外監査役の候補として、ご相談したく、ご連絡しました。\n会社の状況：（上場・上場準備、監査役会の構成、想定する時期など）\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
+      b: "社外監査役の候補として検討したく、ご連絡しました。\n会社の状況：（上場・上場準備、監査役会の構成、想定する時期など）\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
     }
   };
   function contact() {
@@ -274,9 +287,9 @@
       asks[i].addEventListener('click', function () {
         var d = ASK[this.getAttribute('data-ask')];
         if (!d) return;
+        if (!F.fill(d.b, d.s)) return;
         for (var k = 0; k < asks.length; k++) asks[k].setAttribute('aria-pressed', 'false');
         this.setAttribute('aria-pressed', 'true');
-        F.fill(d.b, d.s);
       });
     }
   }

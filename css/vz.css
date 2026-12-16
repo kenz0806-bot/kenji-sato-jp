@@ -1,0 +1,14 @@
+.vz{ --step: .36s; }
+.vz-e{ margin: 0; font: 500 clamp(21px, 1.8vw, 27px)/1.42 var(--en); letter-spacing: -.012em; color: var(--fg); }
+.vz-l{ display: block; }
+.vz-art{ font: italic 600 1.16em/1 "Cormorant Garamond", "Shippori Mincho", Georgia, serif; letter-spacing: 0; margin-left: .05em; color: var(--gold); }
+.vz .gd{ color: var(--gold); }
+.vz-j{ margin: clamp(12px, 1.1vw, 16px) 0 0; font: 500 clamp(14px, 1.06vw, 16px)/1.8 var(--min); letter-spacing: .3em; color: var(--fg1); }
+.vz-b .vz-in{ padding: 8px var(--gx) 28px; }
+@media (min-width: 900px){
+  .vz-b{ position: relative; height: 0; z-index: 1; container-type: inline-size; --g: clamp(48px, 5.6vw, 96px); }
+  .vz-b .vz-in{ position: absolute; padding: 0; left: var(--gx); width: calc((100cqw - 2 * var(--gx) - var(--g)) * 5 / 12 - 24px);
+    top: calc((100cqw - (var(--gx) + (100cqw - 2 * var(--gx) - var(--g)) * 5 / 12 + var(--g))) / 4); translate: 0 -50%; }
+}
+main > section.sec.gut:has(+ .vz-b){ padding-bottom: 48px !important; }
+@media (min-width: 768px){ main > section.sec.gut:has(+ .vz-b){ padding-bottom: 96px !important; } }

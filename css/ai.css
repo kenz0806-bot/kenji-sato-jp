@@ -9,7 +9,6 @@
 [data-ai~="E"] .simple3 li:last-child{ position: relative; }
 [data-ai~="E"] .simple3 li:last-child::after{ content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: color-mix(in srgb, var(--fg) 72%, transparent); pointer-events: none; }
 .ai-s{ position: absolute; overflow: hidden; pointer-events: none; z-index: 0;
-
   -webkit-mask: linear-gradient(180deg, transparent, #000 28px, #000 calc(100% - 22px), transparent), linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   -webkit-mask-composite: source-in; mask: linear-gradient(180deg, transparent, #000 28px, #000 calc(100% - 22px), transparent), linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   mask-composite: intersect; }

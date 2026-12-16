@@ -1,0 +1,24 @@
+:root[data-jt]{ --yo-i: 12px; --yo-r: 40px; --yo-g: 40px; --yo-h: 64px; --yo-s: 80px; }
+@media (min-width: 768px){ :root[data-jt]{ --yo-i: 14px; --yo-r: 56px; --yo-g: 56px; --yo-h: 96px; --yo-s: 128px; } }
+:root[data-jt] main section.blk2{ padding-block: var(--yo-s) !important; }
+:root[data-jt] main section.blk2 .bd2 dl[class*="yo-"]{ display: grid; row-gap: var(--yo-r); margin: 0; }
+:root[data-jt] main section.blk2 .bd2 dl[class*="yo-"] + dl{ margin-top: var(--yo-g); }
+:root[data-jt] main section.blk2 .bd2 dl[class*="yo-"] > div{ border: 0 !important; padding-block: 0 !important; row-gap: 12px !important; align-content: start; }
+:root[data-jt] main .bd2 dl[class*="yo-"] dd ul{ display: grid; row-gap: var(--yo-i); margin: 0; padding: 0; list-style: none; }
+:root[data-jt] main .bd2 dl[class*="yo-"] dd li{ text-align: start; text-wrap: auto; line-height: 1.7 !important; }
+:root[data-jt] main .bd2 dl[class*="yo-"] dd li .nw{ white-space: nowrap !important; }
+:root[data-jt] main .bd2 dl[class*="yo-"] dd .yo-n{ margin: 24px 0 0 !important; }
+@media (min-width: 640px){
+  :root[data-jt] main section.blk2 .bd2 dl.yo-c{ display: flex; flex-wrap: wrap; gap: var(--yo-r) 64px; }
+  :root[data-jt] main section.blk2 .bd2 dl.yo-c > div{ flex: none; max-width: 100%; }
+  :root[data-jt] main section.blk2 .bd2 dl.yo-c dd{ inline-size: auto !important; max-inline-size: none !important; text-align: start !important; }
+  :root[data-jt] main section.blk2 .bd2 dl.yo-c dd a{ white-space: nowrap; }
+}
+:root[data-jt] main section.blk2 .bd2 > :not(dl, p.gh) + dl[class*="yo-"]{ margin-top: var(--yo-r); }
+:root[data-jt] main section.blk2 .bd2 > dl[class*="yo-"] + .pp{ margin-top: var(--yo-h) !important; }
+:root[data-jt] main .bd2 ol.st{ row-gap: var(--yo-r) !important; }
+:root[data-jt] main .bd2 ol.st li{ border: 0 !important; padding-block: 0 !important; }
+:root[data-jt] main .bd2 .pp + ol.st{ margin-top: var(--yo-r); }
+:root[data-jt] main .bd2 ol.st + .fn{ margin-top: var(--yo-h) !important; padding-top: 0 !important; border-top: 0 !important; }
+:root[data-jt] main .bd2 ol.st ~ p.gh{ margin: var(--yo-h) 0 32px !important; }
+@media (max-width: 959px){ :root[data-jt] main section.blk2 > .bd2:has(> dl[class*="yo-"]:first-child){ margin-top: var(--yo-r) !important; } }

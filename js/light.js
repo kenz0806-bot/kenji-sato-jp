@@ -1,20 +1,20 @@
 (function () {
   var root = document.documentElement;
-  var ORDER = ['paper', 'light', 'dark'], OLD = ['paper', 'dark', 'light'];
+  var ORDER = ['light', 'dark'], OLD = ['light', 'dark'];
 
   var NAMES = {
     'en-dark': { v: { paper: 'Paper', light: 'Light', dark: 'Dark' }, k: { paper: 'ペーパー', light: 'ライト', dark: 'ダーク' }, lang: 'en' },
     'en-night': { v: { paper: 'Paper', light: 'Light', dark: 'Night' }, k: { paper: 'ペーパー', light: 'ライト', dark: 'ナイト' }, lang: 'en' },
     'en-essence': { v: { paper: 'Essence', light: 'Clarity', dark: 'Depth' }, k: { paper: 'エッセンス', light: 'クラリティ', dark: 'デプス' }, lang: 'en' },
     'kana': { v: { paper: 'ペーパー', light: 'ライト', dark: 'ダーク' }, k: { paper: 'ペーパー', light: 'ライト', dark: 'ダーク' }, lang: 'ja' } };
-  var WHAT = { paper: '紙の色の画面', light: '白い画面', dark: '暗い画面' };
+  var WHAT = { light: '明るい画面', dark: '暗い画面' };
   function nm() { return NAMES[root.getAttribute('data-lt-name')] || NAMES['en-dark']; }
   var NAME = {}, SAY = {};
   function names() { var n = nm(); ORDER.forEach(function (t) { NAME[t] = n.k[t]; SAY[t] = (n.lang === 'en' ? n.v[t] + '（' + n.k[t] + '：' : n.k[t] + '（') + WHAT[t] + '）'; });
     all('[data-tone-btn] .lt-n').forEach(function (e) { var t = e.parentNode.getAttribute('data-tone-btn'); e.textContent = n.v[t]; e.setAttribute('lang', n.lang); });
 
     all('.tcyc').forEach(function (b) { var e = b.querySelector('.lt-cn'); if (!e) { e = document.createElement('span'); e.className = 'lt-cn'; e.setAttribute('aria-hidden', 'true'); b.insertBefore(e, b.firstChild); } e.textContent = n.v[tone()]; e.setAttribute('lang', n.lang); }); }
-  var BG = { paper: '#f3eee4', light: '#f7f8f9', dark: '#17181b' }, BG_A = { paper: '#f3eee4', dark: '#212121', light: '#f5f5f5' };
+  var BG = { paper: '#f3eee4', light: '#f2f0eb', dark: '#0e0e0d' }, BG_A = { paper: '#f3eee4', dark: '#212121', light: '#f5f5f5' };
   function all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
   function lt() { return root.getAttribute('data-lt') || 'C'; }
   function ui() { return root.getAttribute('data-lt-ui') || '4'; }
@@ -22,13 +22,13 @@
   function tone() { var t = root.getAttribute('data-tone'); return ORDER.indexOf(t) < 0 ? 'dark' : t; }
   function meta() { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', (lt() === 'A' ? BG_A : BG)[tone()]); }
   function labels() {
-    var t = tone(), seq = now() ? ORDER : OLD, n = seq[(seq.indexOf(t) + 1) % 3];
+    var t = tone(), seq = now() ? ORDER : OLD, n = seq[(seq.indexOf(t) + 1) % seq.length];
     all('[data-tone-btn]').forEach(function (b) {
       if (!b.hasAttribute('data-lt-al')) b.setAttribute('data-lt-al', b.getAttribute('aria-label') || '');
       var o = b.getAttribute('data-lt-al');
       if (now()) b.setAttribute('aria-label', SAY[b.getAttribute('data-tone-btn')]); else if (o) b.setAttribute('aria-label', o); else b.removeAttribute('aria-label');
     });
-    if (now()) all('[data-tone-cycle]').forEach(function (b) { b.setAttribute('aria-label', nm().v[t] + '：画面の光。いまは' + NAME[t] + '。押すと' + NAME[n] + 'に替わります（' + NAME.paper + '・' + NAME.light + '・' + NAME.dark + 'の順）'); });
+    if (now()) all('[data-tone-cycle]').forEach(function (b) { b.setAttribute('aria-label', nm().v[t] + '：画面の光。いまは' + NAME[t] + '。押すと' + NAME[n] + 'に替わります'); });
     all('.mode2, .seg').forEach(function (g) { g.setAttribute('aria-label', now() ? '画面の光' : '画面の明るさ'); });
   }
   function order() { var seq = now() ? ORDER : OLD; all('.mode2, .seg').forEach(function (g) { var a = document.activeElement; seq.forEach(function (t) { var b = g.querySelector('[data-tone-btn="' + t + '"]'); if (b) g.appendChild(b); }); if (a && g.contains(a)) a.focus(); }); }
@@ -46,7 +46,7 @@
     try { if (ink.a) ink.a.cancel(); ink.a = root.animate(K, { duration: T, easing: 'linear' }); } catch (e) {}
   }
 
-  var HEX = { paper: ['#f3eee4', '#e9e2d4'], light: ['#f7f8f9', '#eaedf0'], dark: ['#17181b', '#212328'] };
+  var HEX = { paper: ['#f3eee4', '#e9e2d4'], light: ['#f2f0eb', '#e7e5df'], dark: ['#0e0e0d', '#1a1a18'] };
   function lin(v) { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }
   function gam(v) { v = v <= .0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - .055; return Math.max(0, Math.min(255, Math.round(v * 255))); }
   function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
@@ -104,7 +104,6 @@
     root.setAttribute('data-tone', t); try { localStorage.setItem('mode', t); } catch (e) {}
     all('[data-tone-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tone-btn') === t)); });
   }
-  // 2026-12-08 画面の光の切り替え：新しい光が左上から斜めに、輪郭のやわらかい帯として紙の上を渡る（光は左上から一つ、の決まりに沿う）。
   // 使えるブラウザーだけ。動きを減らす設定・使えないブラウザーでは今のまま。
   function rich(to) {
     if (!document.startViewTransition || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || tone() === to) return false;
@@ -120,7 +119,7 @@
     var b = e.target.closest && e.target.closest('[data-tone-btn], [data-tone-cycle]'); if (!b) return;
     if (b.hasAttribute('data-tone-btn')) { var tb = b.getAttribute('data-tone-btn'); if (rich(tb)) { e.stopPropagation(); return; } shift(tb); return; }
     if (!now()) return;
-    e.stopPropagation(); var to = ORDER[(ORDER.indexOf(tone()) + 1) % 3]; if (rich(to)) return; shift(to); apply(to); meta(); names(); labels();
+    e.stopPropagation(); var to = ORDER[(ORDER.indexOf(tone()) + 1) % ORDER.length]; if (rich(to)) return; shift(to); apply(to); meta(); names(); labels();
   }, true);
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-tone-btn], [data-tone-cycle]')) { meta(); names(); labels(); } });
 
@@ -136,8 +135,43 @@
       var t = document.createElement('template'); t.innerHTML = r; n.replaceWith(t.content); });
   }
   function sync() { names(); marks(); order(); labels(); meta(); if (window.MV && window.MV.sync) window.MV.sync(); }
+  window.KSLight = { sync: function () { meta(); names(); labels(); } };
   if (!root.hasAttribute('data-lt-name')) root.setAttribute('data-lt-name', 'en-dark');
   if (!root.hasAttribute('data-lt-ink')) root.setAttribute('data-lt-ink', '2');
   function start() { sync(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+(function () {
+  var r = document.documentElement;
+  if (r.getAttribute('data-p99') !== 'X') return;
+  var BG = { paper: '#f3eee4', light: '#f2f0eb', dark: '#0e0e0d' };
+  /* そのページの推奨（html に直書きの data-tone を、head のスクリプトが控えている） */
+  function rec() { var t = r.getAttribute('data-p99-rec'); return BG[t] ? t : 'light'; }
+  /* 選んだ表示。'' は「選んでいない」、null は「保存が読めない環境」 */
+  function stored() {
+    try { var m = localStorage.getItem('mode'), o = localStorage.getItem('tone');
+      return m === 'dark' ? m : ((m === 'paper' || m === 'light' || o === 'light' || o === 'paper') ? 'light' : ''); } catch (e) { return null; }
+  }
+  function marks(t) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tone-btn]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tone-btn') === t)); });
+    var m = document.querySelector('meta[name="theme-color"]'); if (m && m.getAttribute('content') !== BG[t]) m.setAttribute('content', BG[t]);
+  }
+  /* 色は移らせず一度で替える（css/tm.css の .p99-snap） */
+  function paint(t) {
+    if (!BG[t]) t = rec();
+    if (r.getAttribute('data-tone') !== t) {
+      r.classList.add('p99-snap'); r.setAttribute('data-tone', t);
+      void getComputedStyle(r).getPropertyValue('--bg');
+      var off = function () { r.classList.remove('p99-snap'); };
+      if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(off); }); else setTimeout(off, 50);
+    }
+    if (window.KSLight) window.KSLight.sync();
+    marks(t);
+  }
+  /* 保存が読めない環境では、そろえる先が無いので何もしない */
+  function resync() { var s = stored(); if (s === null) return; paint(s || rec()); }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) resync(); });
+  window.addEventListener('storage', function (e) { if (e.key === null || e.key === 'mode' || e.key === 'tone') resync(); });
+  marks(r.getAttribute('data-tone') || rec());
 })();

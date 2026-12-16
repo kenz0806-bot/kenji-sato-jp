@@ -16,15 +16,12 @@
     return Math.max(min, Math.min(base, avail * 0.8));
   };
 })();
-/* nd.js 試作: 見出しの字を 1字ずつ打ち出す（見えたとき一度だけ。打ち終えたら止まる）
-   1字 0.12 秒ずつ、0.5 秒かけて淡く浮かぶ（代表「早過ぎ。忙しく品がない」12-09）。カーソルは出さない。消して繰り返すこともしない。
-   読み上げには元の文をそのまま渡す（打ち出す字は aria-hidden）。動きを減らす設定では何もしない。 */
+
 (function () {
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var STEP = 120, MIN_STEP = 100, PAUSE = 300;   /* 1字 0.12 秒ずつ始め、各字は 0.5 秒かけて浮かぶ。速くスクロールしても 0.1 秒より速くしない（代表「早過ぎ。忙しく品がない」12-09） */
-  /* 打ち出すのは2か所だけ: トップの開幕（Keep it simple.）と、結びの一文。
-     日本デザインセンターも打ち出しはトップの開幕だけ（実測）。ほかの見出しは止まったまま見せる（12-09 磨き上げ） */
+  var STEP = 120, MIN_STEP = 100, PAUSE = 300;   
+  
   var SEL = [
     '.hero .ks .l > span',
     '.cta .state'

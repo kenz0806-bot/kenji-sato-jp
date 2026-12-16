@@ -3,7 +3,7 @@
   if (!/(^|\s)C(\s|$)/.test(r.getAttribute('data-rl') || '')) return;
   var rm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   if (rm.matches) return;
-  var hero = document.querySelector('.hero');
+  var hero = document.querySelector('.mcw, .hero');   
   var wrap = hero && hero.querySelector('.hero-r');
   var hand = wrap && wrap.querySelector('.mc-hand');
   var card = hand && hand.querySelector('.mc-card');

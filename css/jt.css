@@ -1,0 +1,197 @@
+:root[data-jt]{
+  --j-t: 12.5px;
+  --j-n: 14px;
+  --j-b: 17px;
+  --j-l: 20px;
+  --j-h: 25px;
+  --j-s: 32px;
+  --j-d: 42px;
+  --j-lh: 1.95;
+  --j-ls: .03em;
+  --j-min: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --j-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  --j-en: Outfit, "Helvetica Neue", Arial, sans-serif;
+  --j-hl: var(--j-sans);
+  --j-hs: var(--j-sans);
+}
+:root[data-jt="B"]{ --j-hl: var(--j-min); --j-hs: var(--j-min); }
+:root[data-jt="C"]{ --j-hl: var(--j-min); --j-hs: var(--j-sans); }
+@media (max-width: 639px){
+  :root[data-jt]{ --j-t: 12px; --j-n: 13px; --j-b: 16px; --j-l: 18px; --j-h: 21px; --j-s: 24px; --j-d: 30px; --j-lh: 1.9; }
+}
+:root[data-jt] main :is(.bd2 p, .bd2 li, .bd2 dd, .bd2 td, .who + .pp p){
+  font-family: var(--j-min) !important; font-size: var(--j-b) !important; font-weight: 400 !important;
+  line-height: var(--j-lh) !important; letter-spacing: var(--j-ls) !important; font-feature-settings: normal !important;
+  color: var(--fg) !important; line-break: strict; text-autospace: normal;
+}
+:root[data-jt] main :is(.bd2 .pp p:not(.src), .bd2 ol.st p:not(.dv):not(.src), .bd2 dl.rw2 dd, .fq details > p, .who + .pp p){
+  text-align: justify; text-justify: auto; text-wrap: pretty;
+  inline-size: round(down, 100%, calc(1em + var(--j-ls)));
+  max-inline-size: calc(38 * (1em + var(--j-ls)));
+}
+:root[data-jt] main :is(.bd2 .pp p, .bd2 ol.st p, .bd2 dl.rw2 dd, .fq details > p, .who + .pp p) .nw.tk{ white-space: normal; }
+:root[data-jt] main :is(.bd2 .pp p, .bd2 ol.st p, .bd2 dl.rw2 dd):has(> a:only-child){ text-align: start !important; }
+:root[data-jt] main .yk{ margin-inline-end: -.5em; }
+:root[data-jt] main :is(.dh .dt, .jh2 .jt, ol.st h3, .fq summary, p.say, .cta .state, .nxt .to) .nk{ margin-inline: -.16em; }
+:root[data-jt] main .dh .dt{
+  font-family: var(--j-hl) !important; font-size: var(--j-d) !important; font-weight: 500 !important;
+  line-height: 1.3 !important; letter-spacing: .04em !important; font-feature-settings: "palt" !important;
+}
+:root[data-jt] main .dh .kick{ font: 500 var(--j-t)/1.6 var(--j-en) !important; letter-spacing: .06em !important; }
+:root[data-jt] main .dh .den{ font: 500 var(--j-n)/1.4 var(--j-en) !important; letter-spacing: .04em !important; }
+:root[data-jt] main .dh .dlead p{
+  font-family: var(--j-hl) !important; font-size: var(--j-l) !important; font-weight: 500 !important;
+  line-height: 1.8 !important; letter-spacing: .04em !important; font-feature-settings: "palt" !important;
+}
+:root[data-jt] main .jh2 .jt{
+  font-family: var(--j-hl) !important; font-size: var(--j-h) !important; font-weight: 500 !important;
+  line-height: 1.5 !important; letter-spacing: .06em !important; font-feature-settings: "palt" !important; text-autospace: normal !important;
+}
+:root[data-jt] main .jh2 .je{ font: 500 var(--j-t)/1.4 var(--j-en) !important; letter-spacing: .06em !important; }
+:root[data-jt] main :is(ol.st h3, .fq summary){
+  font-family: var(--j-hs) !important; font-size: var(--j-l) !important; font-weight: 500 !important;
+  line-height: 1.7 !important; letter-spacing: .04em !important; font-feature-settings: "palt" !important; text-autospace: normal !important;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+:root[data-jt] main :is(p.say, .cta .state){
+  font-family: var(--j-min) !important; font-size: var(--j-s) !important; font-weight: 500 !important;
+  line-height: 1.6 !important; letter-spacing: .05em !important; font-feature-settings: "palt" !important;
+}
+:root[data-jt] main .nxt .to{
+  font-family: var(--j-hl) !important; font-size: var(--j-s) !important; font-weight: 500 !important;
+  line-height: 1.35 !important; letter-spacing: .04em !important; font-feature-settings: "palt" !important;
+}
+:root[data-jt] main :is(.dh .dt, .jh2 .jt, ol.st h3, .fq summary, p.say, .cta .state, .nxt .to, .dh .dlead p) span:not(.src):not(.k){
+  font-family: inherit !important; font-size: inherit !important; font-weight: inherit !important;
+  line-height: inherit !important; letter-spacing: inherit !important; font-feature-settings: inherit !important;
+}
+:root[data-jt] main .bd2 ol.st b{
+  font: 500 var(--j-l)/1.7 var(--j-en) !important; letter-spacing: .02em !important;
+  font-variant-numeric: tabular-nums; padding-top: 0 !important;
+}
+@media (max-width: 639px){
+  :root[data-jt] main .bd2 ol.st li{ grid-template-columns: auto minmax(0, 1fr) !important; column-gap: .75em !important; }
+  :root[data-jt] main .bd2 ol.st b{ grid-row: auto !important; }
+  :root[data-jt] main .bd2 ol.st li > :not(b):not(h3){ grid-column: 1 / -1 !important; }
+}
+:root[data-jt] main :is(.bd2 .k, .bd2 p.gh){
+  font-family: var(--j-sans) !important; font-size: var(--j-t) !important; font-weight: 400 !important;
+  line-height: 1.6 !important; letter-spacing: .1em !important; color: var(--fg2) !important; font-feature-settings: normal !important;
+}
+:root[data-jt] main .bd2 p.gh{ margin: 48px 0 4px !important; }
+:root[data-jt] main .bd2 p.dv{ display: flex; align-items: baseline; column-gap: .9em; margin-top: 12px !important; }
+:root[data-jt] main .bd2 p.dv .k{ flex: none; white-space: nowrap; }
+@media (max-width: 639px){ :root[data-jt] main .bd2 p.dv{ flex-direction: column; align-items: flex-start; row-gap: 0; } }
+:root[data-jt] main .bd2 :is(p.src, span.src), :root[data-jt] main .fq span.src{
+  display: flex; align-items: baseline; column-gap: .9em; margin-top: 8px !important;
+  font-family: var(--j-sans) !important; font-size: var(--j-n) !important; font-weight: 400 !important;
+  line-height: 1.8 !important; letter-spacing: .03em !important; color: var(--fg1) !important;
+  font-feature-settings: normal !important; text-autospace: normal; text-align: left !important;
+}
+:root[data-jt] main .src .k{ flex: none; margin: 0 !important; }
+:root[data-jt] main .src .sds{ min-width: 0; }
+:root[data-jt] main .src .sd{ display: block; }
+:root[data-jt] main .bd2 p.dv + p.src{ margin-top: 4px !important; }
+:root[data-jt] main .bd2 dd .src + a.lk{ display: inline-block; margin-top: 10px; }
+:root[data-jt] main .fq details > p > .src{ margin-top: 10px !important; }
+:root[data-jt] main section.blk2 .bd2 dl.rw2 > div{
+  grid-template-columns: minmax(0, 1fr) !important; row-gap: .3em !important; column-gap: 0 !important; padding-block: 22px 24px !important;
+}
+:root[data-jt] main .bd2 dl.rw2 dt, :root[data-jt] main .tb tbody th, :root[data-jt] main .tb thead th{
+  font-family: var(--j-sans) !important; font-size: var(--j-n) !important; font-weight: 500 !important;
+  line-height: 1.7 !important; letter-spacing: .06em !important; color: var(--fg1) !important;
+  font-feature-settings: normal !important;
+}
+:root[data-jt] main .tbw{ border: 0 !important; border-radius: 0 !important; }
+:root[data-jt] main .bd2 .tb td{ line-height: 1.8 !important; }
+:root[data-jt] main .tb td.ph{ word-break: keep-all; overflow-wrap: anywhere; }
+@media (min-width: 640px){
+  :root[data-jt] main .tb{ width: auto !important; min-width: 0 !important; border-top: 1px solid var(--line); }
+  :root[data-jt] main .tb :is(th, td){ padding: 15px 2.4em 15px 0 !important; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line2); }
+  :root[data-jt] main .tb :is(th, td):last-child{ padding-right: 0 !important; }
+  :root[data-jt] main .tb thead th{ padding-block: 12px 10px !important; border-bottom: 1px solid var(--line) !important; white-space: nowrap; }
+  :root[data-jt] main .tb tbody th{ white-space: nowrap; line-height: calc(var(--j-b) * 1.8) !important; }
+}
+@media (max-width: 639px){
+  :root[data-jt] main .tb tbody th{ display: block; padding: 0 0 6px; border: 0; }
+  :root[data-jt] main .tb td{ grid-template-columns: 7.5em minmax(0, 1fr) !important; }
+  :root[data-jt] main .tb td::before{
+    font-family: var(--j-sans); font-size: var(--j-t) !important; font-weight: 400; letter-spacing: .08em !important;
+    line-height: calc(var(--j-b) * 1.8) !important; color: var(--fg2) !important;
+  }
+}
+:root[data-jt] main :is(.bd2 .pp, .bd2 .fn, .bd2 > p, .bd2 p.src, .fq){ max-width: calc(38 * (1em + var(--j-ls)) + 2em); }
+:root[data-jt] main .fq details > p{ padding-bottom: 24px; }
+:root[data-jt] main .bd2 .who b{ font: 500 var(--j-l)/1.4 var(--j-sans) !important; letter-spacing: .14em !important; }
+:root[data-jt] main .bd2 .who span{ font-size: var(--j-t) !important; letter-spacing: .2em !important; }
+:root[data-jt] main .bd2 p.ask-here, :root[data-jt] main .bd2 p.ask-here a{
+  font-family: var(--j-sans) !important; font-size: var(--j-n) !important; font-weight: 500 !important;
+  letter-spacing: .06em !important; line-height: 1.8 !important;
+}
+:root[data-jt] main .cta .trust li{ font: 400 var(--j-n)/1.8 var(--j-sans) !important; letter-spacing: .04em !important; }
+:root[data-jt] main .subnav a{ font-family: var(--j-sans) !important; font-size: var(--j-t) !important; font-weight: 500 !important; letter-spacing: .06em !important; }
+:root[data-jt] main .rn{ font-feature-settings: "palt"; }
+@media (min-width: 640px){
+  :root[data-jt] main .bd2 ol.st li > :is(p.dv, p.src) > .k{ min-width: calc(7 * 1.1em); }
+  :root[data-jt] main .bd2 ol.st li > :is(p.dv, p.src){ column-gap: 14px; }
+}
+:root[data-jt] main :is(.bd2 .k, .bd2 p.gh){ color: var(--fg1) !important; }
+:root[data-jt] main .bd2 :is(p.src, span.src), :root[data-jt] main .fq span.src{ color: var(--fg) !important; }
+:root[data-jt] main .dh .kick{ color: var(--fg1) !important; }
+@media (min-width: 1200px) and (max-width: 1439px){
+  :root[data-jt] main section.blk2 > .jh2{ grid-column: 1 / 6 !important; }
+  :root[data-jt] main section.blk2 > .bd2:not(:has(> .tbw, > .duo)){ grid-column: 6 / -1 !important; }
+}
+@media (min-width: 640px){
+  :root[data-jt] .top .km .j{ font-size: 12px !important; letter-spacing: .2em !important; color: var(--fg1) !important; }
+}
+:root[data-jt] .top :is(.mode2, .seg) button:not([aria-pressed="true"]){ color: var(--fg1) !important; }
+:root[data-jt] main .jh2 .jt::before{ top: calc(.72em - 4px) !important; }
+@media (min-width: 640px){
+  :root[data-jt] main :is(.bd2 p:not(.src), .bd2 li, .bd2 dd, .bd2 td, .who + .pp p){ font-weight: 500 !important; }
+}
+:root[data-jt] main .jh2{ --jt-lh: 1.5; }
+:root[data-jt] main .jh2 .jt::before{ top: calc((var(--jt-lh) - 1) / 2 * 1em + .52em - 4px) !important; }
+@media (min-width: 1024px) and (max-width: 1199px), (max-width: 639px){
+  :root[data-jt] main .jh2{ --jt-lh: 1.4; }
+  :root[data-jt] main .jh2 .jt{ line-height: 1.4 !important; }
+}
+@media (max-width: 639px){
+  :root[data-jt] main :is(.bd2 ol.st h3, .bd2 ol.st b){ line-height: 1.45 !important; }
+}
+:root[data-jt] main .zu b{ font-weight: 500 !important; }
+:root[data-jt] main .zu :is(span, .zt-back span){ color: var(--fg1) !important; }
+@media (max-width: 639px){
+  :root[data-jt] main .subnav{ flex-wrap: wrap !important; overflow: visible !important; margin-inline: 0 !important; padding: 0 !important; gap: 8px !important; }
+}
+@media (max-width: 639px){
+  :root[data-jt] main .jh2 .jt::before{ top: calc((var(--jt-lh) - 1) / 2 * 1em + .52em - 4.5px) !important; }
+}
+:root[data-jt] main :is(.dh .dt, .jh2 .jt, ol.st h3, .fq summary, p.say, .cta .state, .nxt .to) .nk:last-child{ margin-inline: 0 !important; }
+:root[data-jt] main .bd2 dl.rw2 dd:has(> a.lk:first-child){ text-align: start !important; text-justify: auto; }
+:root[data-jt] main :is(.bd2 .pp p, .bd2 ol.st p, .bd2 dl.rw2 dd, .fq details > p, .who + .pp p) a .nw.tk{ white-space: nowrap; }
+:root[data-jt] main .bd2 dl.rw2 dt{ color: var(--fg) !important; }
+:root[data-jt] body > .gut > .nxt .to{
+  font-family: var(--j-hl) !important; font-size: var(--j-s) !important; font-weight: 500 !important;
+  line-height: 1.35 !important; letter-spacing: .04em !important; font-feature-settings: "palt" !important;
+}
+:root[data-jt] body > .gut > .nxt .to span{ font-family: inherit !important; font-size: inherit !important; font-weight: inherit !important; line-height: inherit !important; letter-spacing: inherit !important; }
+:root[data-jt] main .zu :is(span, .zt-back span){ color: var(--fg) !important; }
+@media (max-width: 700px){ :root[data-jt] main .zu span{ font-size: 13px !important; } }
+:root[data-jt] main .zu .ink1{ fill: var(--fg) !important; }
+@media (max-width: 639px){
+  :root[data-jt] main :is(.bd2 p:not(.src), .bd2 li, .bd2 dd, .bd2 td, .who + .pp p){ font-weight: 500 !important; }
+}
+:root[data-jt] main .subnav a{ border-color: color-mix(in srgb, var(--fg) 42%, transparent) !important; font-size: 13px !important; }
+:root[data-jt] main .jh2 .je{ opacity: 1 !important; color: var(--fg1) !important; }
+:root[data-jt] main .bd2 dl.rw2 dd > span.ph{ display: block; text-align: start; }
+:root[data-jt] main .dh .dt .kl{ margin-inline-start: -.5em; }
+:root[data-jt] main .nt a.lk{ border-bottom: 0; background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--line), var(--line)); background-size: 0 1px, 100% 1px; background-position: left 100%, left 100%; background-repeat: no-repeat; padding-bottom: 2px; transition: background-size .45s var(--ease2), color var(--d1) var(--ease2); }
+:root[data-jt] main .nt a.lk:hover{ background-size: 100% 1px, 100% 1px; color: var(--fg); }
+:root[data-jt] main :is(.bd2 .pp p:not(.src), .bd2 ol.st p:not(.dv):not(.src), .bd2 dl.rw2 dd, .fq details > p, .who + .pp p) .nw:not(a *){ white-space: normal; }
+@supports (font: -apple-system-body){
+  :root[data-jt] main :is(.bd2 .pp p:not(.src), .bd2 ol.st p:not(.dv):not(.src), .bd2 dl.rw2 dd, .fq details > p, .who + .pp p){ text-wrap: auto; }
+}
+:root[data-jt] main .la{ text-align: start !important; }
+:root[data-jt] main .src .nw:not(a *){ white-space: nowrap !important; }
+:root[data-jt] main .cta .trust li span{ font-size: inherit !important; }

@@ -167,3 +167,18 @@
 @media (max-width: 639px){.hero .hero-r .mc{ --cw: min(64vw, 280px) !important; }}
 .mc-plan,.mc-back,.mc-ret{ display: none !important; }
 .mc-card{ cursor: default; }
+.mcw{ margin-top: clamp(40px, 6vh, 64px); }
+.mcw .hero-r{ position: relative; display: grid; justify-items: start; }
+.mcw .mc{ --gothic: var(--goth); --mincho: var(--min); --ai: var(--gold); --cw: clamp(232px, 21vw, 300px); width: var(--cw); margin: 0 0 30px; align-self: flex-start; }
+:root[data-tone="light"] .mcw .mc-card{ background: linear-gradient(#fefefe, #f7f8f9); border-color: rgba(27, 29, 32, .12); }
+:root[data-tone="paper"] .mcw .mc-card{ background: linear-gradient(#fbf9f4, #f3efe6); border-color: rgba(60, 45, 20, .14); }
+:root[data-tone="light"] .mcw .mc-shadow{ background: rgba(20, 20, 20, .18); }
+:root[data-tone="paper"] .mcw .mc-shadow{ background: rgba(70, 50, 20, .2); }
+:root:not([data-tone="light"]):not([data-tone="paper"]) .mcw .mc-shadow{ background: rgba(0, 0, 0, .5); }
+@media screen and (prefers-reduced-motion: no-preference){
+  .mcw:not(.in) .mc-hand:not(.in), .mcw:not(.in) .mc-key, .mcw:not(.in) .mc-shadow{ opacity: 0; }
+  .js .mcw .hero-r{ opacity: 0; transform: translateY(12px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: .2s; }
+  .js .mcw.in .hero-r{ opacity: 1; transform: none; }
+}
+@media (max-width: 639px){ .mcw{ margin-top: 30px; } .mcw .mc{ --cw: min(64vw, 280px); margin-bottom: 26px; } }
+@media print{ .mcw{ display: none !important; } }

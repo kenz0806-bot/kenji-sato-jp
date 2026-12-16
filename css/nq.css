@@ -1,0 +1,27 @@
+.nq{ display: block; margin: 0; padding: 0; aspect-ratio: 3 / 2; background: none center / cover no-repeat; }
+.in.nq, html:not(.js) .nq{ background-image: var(--nq-s); }
+.nq-suna{ --nq-t: url(../img/nq-suna-dark-t.webp?v=6dc68381); --nq-s: url(../img/nq-suna-dark-s.webp?v=dfca8b10); }
+.nq-mizu{ --nq-t: url(../img/nq-mizu-dark-t.webp?v=36f752fe); --nq-s: url(../img/nq-mizu-dark-s.webp?v=36f752fe); }
+.nq-hamon{ --nq-t: url(../img/fin/Q5-t.webp?v=197e2695); --nq-s: url(../img/fin/Q5-s.webp?v=81e8f62f); margin-right: var(--gx); }
+@media (max-width: 767px){ .nq-hamon{ margin-left: var(--gx); } }
+:root[data-tone="light"] .nq-suna{ --nq-t: url(../img/nq-suna-light-t.webp?v=p20261211); --nq-s: url(../img/nq-suna-light-s.webp?v=p20261211); }
+:root[data-tone="light"] .nq-mizu{ --nq-t: url(../img/nq-mizu-light-t.webp?v=p20261211); --nq-s: url(../img/nq-mizu-light-s.webp?v=p20261211); }
+:root[data-tone="paper"] .nq-suna{ --nq-t: url(../img/nq-suna-paper-t.webp?v=p20261211); --nq-s: url(../img/nq-suna-paper-s.webp?v=p20261211); }
+:root[data-tone="paper"] .nq-mizu{ --nq-t: url(../img/nq-mizu-paper-t.webp?v=p20261211); --nq-s: url(../img/nq-mizu-paper-s.webp?v=p20261211); }
+.nq-first{ margin-top: 24px; }
+.nq-last{ margin-bottom: 48px; }
+main > .nq + section.sec.gut{ padding-top: 48px !important; }
+main > section.sec.gut:has(+ .nq){ padding-bottom: 48px !important; }
+@media (min-width: 768px){
+  .nq{ aspect-ratio: 2 / 1; margin-left: var(--gx); }
+  .in.nq, html:not(.js) .nq{ background-image: var(--nq-t); }
+  .nq-first{ margin-top: 40px; }
+  .nq-last{ margin-bottom: 96px; }
+  main > .nq + section.sec.gut{ padding-top: 96px !important; }
+  main > section.sec.gut:has(+ .nq){ padding-bottom: 96px !important; }
+}
+@media (min-width: 900px){
+  .nq{ --nq-gap: clamp(48px, 5.6vw, 96px); margin-left: calc(var(--gx) + (100% - 2 * var(--gx) - var(--nq-gap)) * 5 / 12 + var(--nq-gap)); }
+}
+@media print{ .nq{ display: none; } }
+:root[data-tone="paper"] .nq, :root[data-tone="light"] .nq{ mix-blend-mode: multiply; }

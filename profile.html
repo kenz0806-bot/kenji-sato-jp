@@ -62,6 +62,12 @@
             white-space: nowrap;
             border: 0;
         }
+
+        /* 画面で見るときだけ、ほかのページの明るい表示と同じ地に（印刷は白い紙のまま） */
+        @media screen {
+            html { background: #f2f0eb; }
+            h1, .en-section { border-color: #cfcdc8; }
+        }
     </style>
     <!-- Google Structured Data (JSON-LD: Graph with Person & Organization entities linked) -->
     <script type="application/ld+json">
@@ -103,13 +109,13 @@
           "knowsAbout": [
             "Financial Audit (財務諸表監査)",
             "J-SOX Internal Control (J-SOX 内部統制)",
-            "IPO Audit Support (IPO監査支援)",
+            "IPO Readiness Support (IPO準備支援)",
             "Accounting DX & Generative AI (会計DX・生成AI)",
             "Financial Reporting (決算・財務報告)",
-            "CFO Support for Listed & Pre-IPO Companies (上場・上場準備企業CFO支援)",
+            "Fraud Investigation & Response (不正調査・不正対応)",
             "Kansai Region Business Support (関西圏ビジネス支援)"
           ],
-          "description": "Kyoto-based Japanese CPA specializing in J-SOX, IPO audit support, Financial Audits, and Accounting DX. Professional support for listed and pre-IPO companies in Kyoto and the Kansai region. 京都を拠点に、関西圏の上場・上場準備企業へJ-SOX、IPO支援、財務諸表監査を提供する公認会計士・佐藤健司。"
+          "description": "Kyoto-based Japanese CPA offering practical support to listed and pre-IPO companies in financial closing and disclosure, internal control (J-SOX), IPO preparation, and fraud investigation and response, and accepting inquiries about appointment as an outside company auditor. 京都を拠点に、上場企業・上場準備企業の決算・開示支援、内部統制・J-SOX、IPO準備支援、不正調査・不正対応の実務支援と、社外監査役の就任のご相談をお受けする公認会計士・佐藤健司。"
         },
         {
           "@type": "Organization",
@@ -160,20 +166,18 @@
       ]
     }
     </script>
-<link rel="stylesheet" href="css/nd.css?v=03a813d6"><link rel="stylesheet" href="css/nd_grid.css?v=57e8e197">
-<link rel="stylesheet" href="css/tm.css?v=87d92593">
+<link rel="stylesheet" href="css/nd.css?v=dbe140d2"><link rel="stylesheet" href="css/nd_grid.css?v=f666e711">
+<link rel="stylesheet" href="css/tm.css?v=861e3232">
 </head>
 
 <body>
     <section class="ja-section">
         <h1>佐藤 健司 (Kenji Sato)<span class="visually-hidden"> - 公認会計士 (CPA) 京都・関西</span></h1>
         <p>
-            佐藤 健司（Kenji Sato）は、日本の公認会計士（Japanese Certified Public Accountant / CPA）であり、佐藤健司公認会計士事務所（Sato CPA
-            Office）の代表です。現在は京都（Kyoto, Japan）を拠点に活動しています。
+            佐藤 健司（Kenji Sato）は、日本の公認会計士（Japanese Certified Public Accountant / CPA）であり、佐藤健司公認会計士事務所（Kenji Sato CPA Office）の代表です。現在は京都（Kyoto, Japan）を拠点に活動しています。
         </p>
         <p>
-            専門分野は、財務諸表監査、内部統制（J-SOX）の構築・評価、および決算・開示支援です。大手監査法人での実務経験に基づき、IPO準備企業から上場企業まで幅広いクライアントに対し、会計専門家（Accounting
-            Professional）としてのサービスを提供しています。
+            決算・開示支援、内部統制・J-SOX、IPO準備支援、不正調査・不正対応の実務支援と、社外監査役の就任のご相談を承ります。PwC Japan有限責任監査法人にて約9年、上場企業の財務諸表監査と内部統制監査（J-SOX）を統括主査として担当しました。
         </p>
         <p>
             また、生成AI（Generative AI）を使った経理業務の効率化の支援にも取り組んでいます。
@@ -189,12 +193,11 @@
     <section class="en-section" lang="en">
         <h1>Kenji Sato<span class="visually-hidden"> - CPA in Kyoto, Japan</span></h1>
         <p>
-            Kenji Sato is a Certified Public Accountant (CPA) in Japan and the founder of Sato CPA Office, based in
+            Kenji Sato is a Certified Public Accountant (CPA) in Japan and the founder of Kenji Sato CPA Office, based in
             Kyoto.
         </p>
         <p>
-            He specializes in financial audits, Internal Control (J-SOX) consulting, and financial reporting support for
-            listed companies and pre-IPO firms. Drawing on his experience in auditing, he supports companies with accounting and internal control.
+            He is available for appointment as an outside company auditor and provides practical support to listed and pre-IPO companies in financial reporting, J-SOX, IPO preparation, and fraud response, drawing on his experience in auditing.
         </p>
         <p>
             He also supports the use of generative AI to streamline accounting operations.
@@ -206,7 +209,7 @@
             <li>Location: Kyoto, Japan</li>
         </ul>
     </section>
-<script src="js/nd.js?v=29d555bc"></script>
+<script src="js/nd.js?v=01ea2374"></script>
 </body>
 
 </html>

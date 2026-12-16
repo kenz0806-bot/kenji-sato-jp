@@ -1,10 +1,3 @@
-/* ============================================================
-   KS Editorial Theme — 『白い調書』 v2 (2026.06)
-   設計思想：グラデ・ガラス・影を捨て、罫線・余白・等幅数字で組む。
-   ヒーロー（夜）→ 本文（白い調書）→ フッター（夜）。
-   ============================================================ */
-
-/* ---------- Tokens ---------- */
 :root {
     --paper: #fbfbfd;
     --paper-soft: #f4f5f8;
@@ -20,8 +13,6 @@
     --font-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
     --maxw: 1040px;
 }
-
-/* ---------- Reset ---------- */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -38,19 +29,12 @@ img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 button { font-family: inherit; cursor: pointer; }
-
-/* 旧装飾レイヤーは引退 */
 .cursor-dot, .global-wave-bg, .global-noise { display: none !important; }
-
 .container {
     max-width: var(--maxw);
     margin: 0 auto;
     padding: 0 28px;
 }
-
-/* ============================================================
-   Header
-   ============================================================ */
 .kg-header {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -120,10 +104,6 @@ button { font-family: inherit; cursor: pointer; }
     color: var(--paper);
 }
 .nav-dot { display: none; }
-
-/* ============================================================
-   Hero — 夜（ブランドムービー）
-   ============================================================ */
 .hero {
     position: relative;
     overflow: hidden;
@@ -155,7 +135,6 @@ button { font-family: inherit; cursor: pointer; }
 }
 .hero-cinema .container { position: relative; z-index: 2; }
 .hero-content { text-align: center; }
-
 @keyframes hero-reveal {
     from { opacity: 0; transform: translateY(26px); }
     to   { opacity: 1; transform: translateY(0); }
@@ -230,17 +209,12 @@ button { font-family: inherit; cursor: pointer; }
     60% { top: 100%; }
     100% { top: 100%; }
 }
-
-/* ============================================================
-   Sections — 白い調書
-   ============================================================ */
 body { counter-reset: sec; }
 .section {
     padding: 120px 0;
     border-bottom: 1px solid var(--line);
 }
 .section:last-of-type { border-bottom: none; }
-
 .section-title {
     counter-increment: sec;
     font-family: var(--font-mono);
@@ -262,8 +236,6 @@ body { counter-reset: sec; }
     color: var(--ink);
     letter-spacing: 0.1em;
 }
-
-/* 旧ガラスパネルの脱装飾 */
 .glass-panel {
     background: transparent;
     border: none;
@@ -271,8 +243,6 @@ body { counter-reset: sec; }
     backdrop-filter: none;
     padding: 0;
 }
-
-/* ---------- Mission ---------- */
 .mission .section-content p {
     font-size: clamp(17px, 2vw, 21px);
     font-weight: 300;
@@ -289,8 +259,6 @@ body { counter-reset: sec; }
     border-left: 2px solid var(--blue);
     line-height: 2 !important;
 }
-
-/* ---------- Services ---------- */
 .services-grid {
     display: flex;
     flex-direction: column;
@@ -352,8 +320,6 @@ body { counter-reset: sec; }
     color: var(--ink-3);
     font-size: 14px;
 }
-
-/* ---------- よくあるご相談 ---------- */
 .consultation-wrapper { margin-top: 96px; }
 .consultation-title {
     font-family: var(--font-mono);
@@ -402,8 +368,6 @@ body { counter-reset: sec; }
     color: var(--ink-2);
     line-height: 1.9;
 }
-
-/* ---------- Profile ---------- */
 .profile .section-content {
     display: grid;
     grid-template-columns: 168px 1fr;
@@ -447,8 +411,6 @@ body { counter-reset: sec; }
     width: 10px; height: 1px;
     background: var(--blue);
 }
-
-/* ---------- Message ---------- */
 .message .section-content {
     max-width: 720px;
 }
@@ -460,8 +422,6 @@ body { counter-reset: sec; }
     margin-bottom: 28px;
 }
 .message .section-content p:last-child { margin-bottom: 0; }
-
-/* ---------- News ---------- */
 .news-item {
     display: grid;
     grid-template-columns: 130px 1fr;
@@ -487,8 +447,6 @@ body { counter-reset: sec; }
     font-size: 13.5px;
     color: var(--ink-2);
 }
-
-/* ---------- Contact ---------- */
 .contact { text-align: left; }
 .contact-intro {
     font-size: clamp(17px, 2vw, 20px);
@@ -541,8 +499,6 @@ body { counter-reset: sec; }
     transition: opacity 0.3s ease;
 }
 .copy-result.show { opacity: 1; }
-
-/* 文面例システム */
 .contact-draft-system {
     margin-top: 64px;
     border-top: 1px solid var(--line);
@@ -637,10 +593,6 @@ body { counter-reset: sec; }
     font-size: 12px;
     color: var(--ink-3);
 }
-
-/* ============================================================
-   Footer — 夜に還る
-   ============================================================ */
 .footer {
     background: var(--night);
     color: #c9d6ea;
@@ -683,8 +635,6 @@ body { counter-reset: sec; }
     letter-spacing: 0.1em;
     color: #5c7090;
 }
-
-/* ---------- 戻るボタン ---------- */
 .floating-back-btn {
     position: fixed;
     right: 26px;
@@ -706,10 +656,6 @@ body { counter-reset: sec; }
     border-color: var(--ink);
     color: var(--paper);
 }
-
-/* ============================================================
-   Scroll Animation（JS: .is-visible 付与）
-   ============================================================ */
 .fade-up {
     opacity: 0;
     transform: translateY(22px);
@@ -730,10 +676,6 @@ body { counter-reset: sec; }
     transform: translateY(0);
 }
 .stagger-text span { opacity: 1; }
-
-/* ============================================================
-   Responsive
-   ============================================================ */
 @media (max-width: 900px) {
     .service-card {
         grid-template-columns: 40px 1fr;
@@ -749,7 +691,6 @@ body { counter-reset: sec; }
     .process-arrow { transform: rotate(90deg); align-self: center; }
     .consultation-cards { grid-template-columns: 1fr; }
 }
-
 @media (max-width: 768px) {
     .kg-header-inner {
         flex-direction: column;
@@ -777,8 +718,6 @@ body { counter-reset: sec; }
     .consultation-card { padding: 24px 20px; }
     .footer { padding: 64px 0 44px; }
 }
-
-/* ---------- アクセシビリティ ---------- */
 @media (prefers-reduced-motion: reduce) {
     .hero-video { display: none; }
     .hero-cinema { background: var(--night) url('../video/hero_poster.jpg') center / cover no-repeat; }

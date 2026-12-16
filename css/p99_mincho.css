@@ -1,0 +1,20 @@
+@font-face { font-family: 'P99 Latin'; font-style: normal; font-weight: 200 380; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourceserif4/v15/vEFI2_tTDB4M7-auWDN0ahZJW1gb8te1Xb7G.woff2) format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00B6, U+00B8-00FF; }
+@font-face { font-family: 'P99 Latin Display'; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/sourceserif4/v15/vEFI2_tTDB4M7-auWDN0ahZJW1gb8te1Xb7G.woff2) format('woff2');
+  unicode-range: U+0020-007E, U+00A0-00B6, U+00B8-00FF; }
+:root{
+  --mincho: "P99 Latin", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --min: "P99 Latin", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+:root[data-jt]{ --j-min: "P99 Latin", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+:root[data-jt="B"], :root[data-jt="C"]{ --j-hl: "P99 Latin Display", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+:root h2{ --mincho: "P99 Latin Display", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; --min: "P99 Latin Display", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+.sec p:not([class]), .sec dd, .bd2 p, .bd2 dd, .simple3 .f, .duo2 .ds{
+  font-family: "P99 Latin", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important; }
+main :is(.pp p, details p, .letter p, .fn p, li > p, .bd2 p, dd, .ds, .notes, .mailbox p, .flow-nt p, .np dd, .key dd),
+main :is(ul.li > li, ul.li2 > li, .p > span.sn, p > span.sn){
+  font-family: "P99 Latin", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important; }
+.aa-t .aa-art{ font-family: "Cormorant Garamond", "Noto Serif JP", Georgia, serif; }
+:root[data-jt] main .dh .dt .kl{ margin-inline-start: 0; }

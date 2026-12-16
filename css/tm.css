@@ -1,34 +1,31 @@
-/* ── 時間の体系（The Art of Motion）2026-12-09 試作 ───────────────────
-   役割は三つ。主役＝名刺の揺れ・打ち出し・光（3表示の切り替え）、脇役＝現れる（字・写真・図）、静けさ＝ほかは止まっている。
-   緩急は二つだけ。
-     現れ  --tm-arrive  (.16,1,.3,1)  9割に届くのは長さの 33%。読めるのは早く、静まるまでの余韻は長い
-     光    (.45,0,.2,1)  切り替えだけ。light.js のまま
-   実測の根拠は 04_資料/時間の体系_報告_v1.md。 */
 :root{ --tm-arrive: cubic-bezier(.16, 1, .3, 1); }
-
-/* 1 静けさ：上の帯の模様は流さない（140 秒で 160px、毎こま描き直し。見える動きはほぼ無い） */
 .pat::before{ animation: none !important; }
-
-/* 2 静けさ：見出しの朱の点は動かさない（決まり「朱の点・字は動かさない」。いまは 0 から膨らむ） */
 .js [data-io] .jh2 .jt::before,
 .js [data-io]:not(.in) .jh2 .jt::before{ transform: none !important; opacity: 1 !important; transition: none !important; }
-
-/* 3 脇役：現れの濃さと位置を同じ緩急に（いまは位置が先に着き、濃さが遅れる） */
 .js .rv{ transition-timing-function: var(--tm-arrive) !important; }
-
-/* 4 主役：開幕は一つの場面に。言葉を打ち終え、句点（黄金の点）が出た瞬間に名刺を差し出す。
-   いまは 1.04 秒で揺れ始め、打ち出しの途中に主役が二つ重なる。句点が出るのは 0.35＋0.12×12＋0.3＝2.09 秒。
-   名刺の揺れ（rl-card.js）はこの遅れを読んで同じ時刻に始まる。 */
 .js .hero .hero-r.rv{ transition-delay: 2.1s !important; }
-
-/* 5 動きを減らす設定：開幕の写真が寄る動き（3.6 秒で 1.03 倍→1 倍）だけが、この設定でも残っていた（実測）。止める */
 @media (prefers-reduced-motion: reduce){ .js .hero::before{ transform: none !important; transition: none !important; } }
-
-/* ── 時間の体系 C（2026-12-09 最終の磨き）：利用者の時間を奪わない ── */
-/* 6 再訪と速い移動：qk の付いた区画は、現れの動きを省いて最後の形で見せる（2 コマ後に qk は外れる） */
 .js .qk .rv, .js .qk.rv, .js .qk .l > span{ transition: none !important; }
 .js .qk.hero::before{ transition: none !important; }
-/* 7 操作部品は待たせない：相談の入口・ボタン・フォーム・ページ内の目次は、はじめから最後の形 */
 .js .rv:is(.act, .btns, .formbox, .mailbox, .subnav), .js a.ob.rv{ opacity: 1 !important; transform: none !important; transition: none !important; }
-/* 8 キーボードで焦点が入った部品は、現れを待たずにすぐ見せる */
 .js .rv:focus-within{ opacity: 1 !important; transform: none !important; transition-delay: 0s !important; }
+html:not(.js)[data-p99="X"] :is(.mode2, .tcyc, .drawer .mode){ display: none !important; }
+:root.p99-snap, :root.p99-snap *, :root.p99-snap *::before, :root.p99-snap *::after{ transition: none !important; }
+@media (forced-colors: active){
+  :root[data-p99="X"] :is(.mode2, .seg) button[aria-pressed="true"]{ text-decoration: underline; text-underline-offset: 6px; }
+  :root[data-p99="X"] :is(.mode2, .seg) button[aria-pressed="true"]::before{ forced-color-adjust: none; background: ButtonText !important; }
+}
+:root[data-p99-k][data-tone="paper"] .jh2 .je[lang="en"]{ opacity: .67; }
+:root[data-p99-k] h2#message .je[lang="en"]{ opacity: 1; }
+@supports (color: color-mix(in srgb, red 50%, transparent)){
+  :root[data-p99-k="2"][data-tone="paper"]{ --line-ui-a: 52%; }
+  :root[data-p99-k="2"][data-tone="light"]{ --line-ui-a: 50%; }
+  :root[data-p99-k="2"]:not([data-tone="light"]):not([data-tone="paper"]){ --line-ui-a: 39%; }
+  @media print{ :root[data-p99-k="2"]:not([data-tone="light"]):not([data-tone="paper"]){ --line-ui-a: 52%; } }
+  :root[data-p99-k="2"] :is(.skip, .menu, .pill, .asks .ask, .subnav a, .ln, .bd2 a.lk, .bd2 p a, .bd2 dd a, .dh .dlead a, .facts dd a, .nt a.lk){ --line: color-mix(in srgb, var(--fg) var(--line-ui-a), transparent); }
+  :root[data-p99-k="2"][data-jt]:is([data-tone="paper"], [data-tone="light"]) main .subnav a{ border-color: color-mix(in srgb, var(--fg) var(--line-ui-a), transparent) !important; }
+}
+:root[data-p99-k="2"] .asks .ask[aria-pressed="true"]{ box-shadow: inset 0 0 0 1px var(--acc); }
+@media (forced-colors: active){
+  :root[data-p99-k="2"] .asks .ask[aria-pressed="true"]{ text-decoration: underline; text-underline-offset: 4px; }
+}

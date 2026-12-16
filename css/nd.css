@@ -1,80 +1,44 @@
-/* nd.css 試作（2026-12-08 夜）日本デザインセンターの作りに寄せる層。
-   実測した物差し（ndc.co.jp、1440px 幅）:
-   ・字の大きさは少ない段で、差を小さく。本文 16.9px、見出し 25〜34px、英字の見出しは 16.9px の小さな札
-   ・左右の余白は画面の約 7%（101px）。本文は画面の右半分から
-   ・飾りの枠・角の丸み・影は使わない。写真は端まで
-   ・字は、短い一文が 1字およそ 0.04 秒で打ち出される
-   変えないもの: 文言・料金・業務の範囲・情報の並び・5色の役割・写真の枚数・名刺・KS. と朱／黄金の点 */
-
 :root{
   --gx: clamp(20px, 7vw, 104px);
   --r: 0px;
-  /* 字の段は6つ（日本デザインセンターの実測 13.7／14.8／16.9／25.3／33.7px に合わせた） */
-  --nd-1: 13px;                          /* 注記・日付・小さなナビ */
-  --nd-2: 15px;                          /* ナビ・英字の札 */
-  --nd-s: 16.5px;                        /* 本文 */
-  --nd-4: 20px;                          /* リード・小見出し */
-  --nd-h: 26px;                          /* 節の見出し */
-  --nd-x: 34px;                          /* ページの見出し・大きな一文 */
+  --nd-1: 13px;
+  --nd-2: 15px;
+  --nd-s: 16.5px;
+  --nd-4: 20px;
+  --nd-h: 26px;
+  --nd-x: 34px;
   --nd-l: var(--nd-2);
 }
-
-/* ── 字の段を詰める ─────────────────────────── */
-
-/* トップの一文 Keep it simple. 大きな英字の看板を、静かな一文に */
 .hero .ks{ font-size: clamp(44px, 5.6vw, 84px) !important; letter-spacing: -.035em !important; line-height: 1.02 !important; }
-
-/* 英字の大見出し → 小さな札。日本語の見出しを主に */
 .sh h2{ display: flex; flex-direction: column-reverse; gap: 14px; }
 .sh h2 .en{ font: 500 var(--nd-l)/1.5 var(--en) !important; letter-spacing: .01em !important; color: var(--ink-3, currentColor); opacity: .62; }
 .sh h2 .ja{ font: 500 var(--nd-h)/1.5 var(--sans) !important; letter-spacing: .06em !important; opacity: 1 !important; margin: 0 !important; }
-
-/* 下層ページの看板（About など）→ 札、日本語を主に */
 .kv .cap h1{ font-size: var(--nd-l) !important; letter-spacing: .01em !important; line-height: 1.5 !important; }
 .kv .cap .sub{ font: 500 var(--nd-x)/1.4 var(--sans) !important; letter-spacing: .06em !important; opacity: 1 !important; color: inherit !important; }
 .dh .dt{ font-size: var(--nd-x) !important; line-height: 1.4 !important; letter-spacing: .05em !important; }
 .dh .kick{ font-size: var(--nd-l) !important; letter-spacing: .01em !important; }
-
-/* 節の見出し */
 .jh2 .jt{ font-size: var(--nd-h) !important; font-weight: 500 !important; letter-spacing: .06em !important; }
-
-/* 大きな一文（減らすのは、作業だけではありません。） */
 .simple-l{ font-size: var(--nd-x) !important; line-height: 1.55 !important; letter-spacing: .06em !important; }
-/* 判断・説明・不安 */
-/* 判断・説明・不安は、いまの本番の大きさのまま（サイトの見せ場。12-09 の磨き上げで戻した） */
 .rw-en{ font-size: clamp(22px, 2vw, 30px) !important; }
-
-/* カードの英字 → 札 */
 .duo2 .en{ font: 500 var(--nd-l)/1.5 var(--en) !important; letter-spacing: .01em !important; margin-top: 22px !important; opacity: .62; }
 .duo2 .ja{ font-size: var(--nd-h) !important; margin-top: 6px !important; }
-
-/* 結びの一文 */
 .cta .state{ font-size: var(--nd-x) !important; letter-spacing: .06em !important; }
-
-/* 本文は明朝で、行間を広く */
 .sec p:not([class]), .sec dd, .bd2 p, .bd2 dd, .simple3 .f, .duo2 .ds{
   font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
   font-size: var(--nd-s) !important; line-height: 1.95 !important; letter-spacing: .04em !important;
 }
-
-/* ── ビジュアル: 枠をなくし、写真は端まで ─────────────── */
 .duo2 figure, .kv, .dph{ border-radius: 0 !important; clip-path: none !important; box-shadow: none !important; }
 .duo2 > a{ border-bottom-color: transparent !important; }
 .duo2 figure{ aspect-ratio: 4 / 3 !important; }
 .duo2 .ring{ width: 52px !important; height: 52px !important; border-color: currentColor !important; color: inherit !important; opacity: .55; }
 .duo2 .ring::before{ left: 16px !important; right: 16px !important; }
 .duo2 .ring::after{ right: 16px !important; }
-
-/* 下層ページの写真: 画面の端から端まで、高さを持たせる */
 .gut:has(> .kv){ padding-left: 0 !important; padding-right: 0 !important; }
 .kv{ aspect-ratio: auto !important; height: clamp(360px, 62vh, 640px); }
 .kv .cap{ left: var(--gx) !important; right: var(--gx) !important; }
-
-/* ── 打ち出し（nd.js）─────────────────────────── */
 .nd-ty .nd-c{ opacity: 0; transition: opacity .5s cubic-bezier(.25, .1, .25, 1); }
 .nd-ty .nd-c.on{ opacity: 1; }
 .nd-still{ transform: none !important; opacity: 1 !important; transition: none !important; animation: none !important; clip-path: none !important; }
-
 @media (max-width: 767px){
   :root{ --gx: 20px; }
   .kv{ height: 56vh; }
@@ -82,29 +46,20 @@
 @media (prefers-reduced-motion: reduce){
   .nd-ty .nd-c{ opacity: 1; transition: none; }
 }
-
-/* ── 見えたら一度だけ、写真が下から現れる（スクロールの量には連動しない）── */
 @media (prefers-reduced-motion: no-preference){
   .nd-js .duo2 figure.nd-ph, .nd-js .kv.nd-ph::before{ clip-path: inset(100% 0 0 0); transition: clip-path var(--nd-d, 1.6s) cubic-bezier(.16, 1, .3, 1) .1s, transform calc(var(--nd-d, 1.6s) * 1.4) cubic-bezier(.16, 1, .3, 1) .1s, opacity .3s ease-out; }
   .nd-js .kv.nd-ph::before{ transform: scale(1.06); }
   .nd-js .duo2 figure.nd-ph.nd-in, .nd-js .kv.nd-ph.nd-in::before{ clip-path: inset(0 0 0 0); transform: none; }
 }
-
-/* ── 押したくなる: 触れると、題に下線が左から引かれ、矢印が少し進む ── */
 .duo2 > a .ja, .news > a b, .more{ background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .6s cubic-bezier(.16, 1, .3, 1); padding-bottom: 2px; }
 .duo2 > a:hover .ja, .duo2 > a:focus-visible .ja, .news > a:hover b, .news > a:focus-visible b, .more:hover, .more:focus-visible{ background-size: 100% 1px; }
 .news > a .go, .more .go, .row .go{ transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
 .news > a:hover .go, .news > a:focus-visible .go, .more:hover .go, .row:hover .go{ transform: translateX(6px); }
 .duo2 > a:hover .ring::before{ transform: translateX(4px); }
 .duo2 > a:hover .ring::after{ transform: translateX(4px) rotate(45deg); }
-
-/* 看板の文字: 小さな英字の札を上に、日本語を下に（日本デザインセンターの About と同じ順） */
 .kvh .cap{ flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; bottom: clamp(24px, 4vw, 56px) !important; }
 .kvh .cap h1{ opacity: .62; }
-
-
-/* ── 字の段を6つに割り当て直す（全ページの洗い出しから。ブランドの印・名刺・図の中の字は除く）── */
-/* 本文: 明朝の細字 16.5px */
+:root[data-tone="paper"] .kvh .cap h1{ opacity: .67; }
 main :is(.pp p, details p, .letter p, .fn p, li > p, .bd2 p, dd, .ds, .notes, .mailbox p, .flow-nt p, .np dd, .key dd),
 main :is(ul.li > li, ul.li2 > li, .p > span.sn, p > span.sn){
   font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
@@ -112,46 +67,33 @@ main :is(ul.li > li, ul.li2 > li, .p > span.sn, p > span.sn){
 }
 main :is(dd, p, li:not(.simple3 > li)) :is(a.lk, a.ln, .tk, b){ font-size: inherit !important; }
 main .bd2 p.gh{ font-weight: 500 !important; }
-/* リード・小見出し 20px */
 main :is(.dlead > p, li > h3, .era > h3, .stk > h2.ct-s, p.lead, .simple3 .h, .pan > b, p > b, .rw-ja, .ea-ja, .hb > span, .zl-m > b, details > summary, h3.asks-h){
   font-size: var(--nd-4) !important; letter-spacing: .04em !important; font-weight: 500 !important; line-height: 1.7 !important;
 }
-/* 節の見出し 26px */
 main :is(.jh2 .jt, .sh h2 .ja, .duo2 .ja, .rw-en, .ea-en, p.pr > span){ font-size: var(--nd-h) !important; }
 main :is(li:not(.simple3 > li) > b, b > .hn-t){ font-size: var(--nd-h) !important; }
-/* ページの見出し・大きな一文 34px */
 main :is(.dh .dt, .dh .dt .l, .dh .dt span, .kv .cap .sub, .simple-l, .cta .state, p.state, .say, .sl, .sl span, .hand .hh, h3.state){
   font-size: var(--nd-x) !important; line-height: 1.5 !important; letter-spacing: .05em !important; font-weight: 500 !important;
 }
-/* 札・ナビ 15px、注記 13px */
 main :is(.dh .kick, .dh .den, .dh .k2, .je, .duo2 .en, .sh h2 .en){ font-size: var(--nd-2) !important; font-family: var(--en), var(--sans) !important; font-weight: 500 !important; letter-spacing: .02em !important; }
 .jh2 .je[lang="en"]{ opacity: .62; }
 main :is(.trust li, .subnav a, .legal span, ul.trust > li, .tg){ font-size: var(--nd-1) !important; }
 footer .col > a{ font-size: var(--nd-2) !important; }
 main :is(b, strong, .gh){ font-weight: 500 !important; }
-
 @media (max-width: 767px){
   :root{ --nd-s: 15.5px; --nd-4: 18px; --nd-h: 22px; --nd-x: 27px; }
 }
-/* 残りの外れ値 */
 main :is(.news b.ph, p.intro){ font-size: var(--nd-4) !important; font-weight: 500 !important; }
 main .cap .nm{ font-size: var(--nd-h) !important; }
 .nxt .to, .nxt .to span{ font-size: var(--nd-x) !important; line-height: 1.5 !important; letter-spacing: .05em !important; }
-.nxt .k{ font-size: var(--nd-2) !important; opacity: .62; }
-/* 次のページへ: 触れると題に下線、矢印の輪が少し進む */
+.nxt .k{ font-size: var(--nd-2) !important; }
 .nxt .to > .l > span{ background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .6s cubic-bezier(.16, 1, .3, 1); }
 .nxt:hover .to > .l > span, .nxt:focus-visible .to > .l > span{ background-size: 100% 1px; }
-
-/* 関わり方: 実務支援が主（左・大きく）、社外監査役が従（右・小さく）。代表の指示 12-09 */
 .duo2{ grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) !important; align-items: start; }
 .duo2 > a.nd-sub figure{ aspect-ratio: 1 / 1 !important; }
 .duo2 > a.nd-main figure{ aspect-ratio: 3 / 2 !important; }
 .duo2 > a.nd-sub .ja{ font-size: var(--nd-4) !important; }
 @media (max-width: 767px){ .duo2{ grid-template-columns: minmax(0, 1fr) !important; } }
-
-/* ── 余白: 本文1行（16.5px × 1.85 ≒ 32px）の倍数だけを使う（12-09 磨き上げ）
-   日本デザインセンターも、節の間＝本文8行分、導入→最初の節＝4行分（実測）。
-   段は 32／64／96／160px の4つ。PC は 節 160・区切り 96・見出しの下 64、スマホは 節 96・区切り 64・見出しの下 32 ── */
 main > section.sec.gut{ padding-bottom: 96px !important; }
 main > section.sec.gut:first-of-type{ padding-top: 96px !important; }
 main section.blk2{ padding-block: 64px !important; }
@@ -165,10 +107,6 @@ main > section.sec > .sh + *{ margin-top: 0 !important; }
   main section.cta, main a.nxt{ margin-top: 160px !important; }
   main > section.sec > .sh{ margin-bottom: 64px !important; }
 }
-
-/* ── 触れたときの反応を日本デザインセンターの実測に合わせる（12-09。ndc_研究_v1.md 3章、data/hover_1440.json）
-   実測: 触れると瞬時（0.05 秒未満）に変わり、離すと 0.3 秒 ease-out で戻る。カードの写真は不透明度 1→0.8。矢印は動かさない（移動量 0px）。
-   左から引く下線（0.6 秒）と矢印の 6px の移動は、実測に無いのでやめた ── */
 .duo2 > a .ja, .news > a b, .more, .nxt .to > .l > span{
   background: none !important; padding-bottom: 2px;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em;
@@ -180,15 +118,8 @@ main > section.sec > .sh + *{ margin-top: 0 !important; }
 .news > a:hover .go, .news > a:focus-visible .go, .more:hover .go, .row:hover .go,
 .duo2 > a:hover .ring::before, .duo2 > a:hover .ring::after{ transform: none !important; }
 .duo2 > a:hover .ring::after{ transform: rotate(45deg) !important; }
-
-/* 打ち出す見出しは1字ずつ包むため、WebKit（iPhone）で改行の場所が見つからず画面からはみ出すことがある。
-   言葉の切れ目は .nb で示し、それでも収まらないときだけ字の間で折る（12-09 の点検で見つけた） */
 .nd-ty{ overflow-wrap: anywhere; }
-/* 読み物の見出しは横に「一覧」が並ぶため、スマホでは見出しに幅を譲る */
 @media (max-width: 767px){ .top-news .sh{ flex-wrap: wrap; } .top-news .sh h2{ flex: 1 1 100%; min-width: 0; } }
-
-/* ── 字組みを日本デザインセンターの実測に寄せる（12-09 磨き上げ。研究 v1 の1章）
-   実測: 見出しは字間 0＋約物の詰め、本文は行の高さ 1.8。間延びを取り、字間は .02em に ── */
 main :is(.jh2 .jt, .sh h2 .ja, .duo2 .ja, p.pr > span, li:not(.simple3 > li) > b, .dh .dt, .dh .dt .l, .dh .dt span, .kv .cap .sub, .simple-l, .cta .state, p.state, .say, .sl, .sl span, .hand .hh, h3.state, .nxt .to, .nxt .to span,
       .dlead > p, li > h3, .era > h3, .stk > h2.ct-s, p.lead, .simple3 .h, .pan > b, p > b, .rw-ja, .ea-ja, .hb > span, .zl-m > b, details > summary, h3.asks-h, .news b.ph, p.intro){
   letter-spacing: .02em !important; font-feature-settings: "palt" 1 !important;
@@ -197,44 +128,29 @@ main :is(.pp p, details p, .letter p, .fn p, li > p, .bd2 p, dd, .ds, .notes, .m
 .sec p:not([class]), .sec dd, .bd2 p, .bd2 dd, .simple3 .f, .duo2 .ds{
   line-height: 1.85 !important; letter-spacing: .02em !important;
 }
-
-/* ── 揃え線（12-09 磨き上げ）: 本文の列は全ページ 578px（PC）で揃っている（実測）。
-   表の見出しの列が 160／176／192／200px とばらばらだったので、200px に揃え、中身の始まりを一本の線に ── */
 @media (min-width: 768px){
   dl.rw2 > div, .rows3 > div{ grid-template-columns: 200px minmax(0, 1fr) !important; column-gap: 32px !important; }
   dl.facts > div{ grid-template-columns: 200px minmax(0, 1fr) !important; column-gap: 32px !important; }
-  /* トップの2枚: 写真・英字・題・業務・説明を同じ段に置き、題の高さを揃える（subgrid） */
   .duo2{ grid-template-rows: repeat(5, auto); align-items: stretch !important; }
   .duo2 > a{ display: grid !important; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; align-items: baseline !important; }
   .duo2 > a > figure{ align-self: stretch !important; }
-  /* Safari は「縦横比つき＋縦いっぱい」の図を高さ0と数えて行をつぶす。大きい方の図は幅から高さを決める */
+  .duo2 > a > :is(.ds, .ring){ align-self: start !important; }
   .duo2 > a.nd-main > figure{ align-self: start !important; width: 100%; height: auto; }
   .duo2 > a.nd-sub figure{ aspect-ratio: auto !important; height: 100%; }
 }
-
-/* ── スマホ（767px 以下）だけ：押しやすさと読みやすさ ─────────
-   押せる所は高さ 44px 以上（Apple の指針の目安）。本文まわりの小さい字は 14px に。
-   ロゴ・名刺の字・図の中の字は形の一部なので変えない。PC は変えない。 */
 @media (max-width: 767px){
   :root{ --nd-1: 14px; }
-  /* 本文まわりの注記を 14px に（13px → 14px、12.5px → 14px） */
   main :is(td, dl.facts dt, .pans .goal, .pans .who, .pans .pan > i, p.pr small, .hero-t p.eb, .hero-b p.act span, .fe span, .who-sm small, button.ask, button.ask span, button.pill, ul.trust > li span){ font-size: 14px !important; }
-  /* 読みがな・必須の札・下の帯の字 12px → 13px */
   main :is(.who p span, .who-sm p span, .field label .req, .field label .opt){ font-size: 13px !important; }
   a.sbar span{ font-size: 13px !important; }
-
-  /* 押せる所を 44px に */
   header.top :is(a.logo, button.menu, button.tcyc){ min-height: 44px; }
   main button.ask, main button.pill, main a.more, main a.ln{ min-height: 44px !important; }
   main .subnav a{ min-height: 44px; display: flex !important; align-items: center; }
-  /* パンくず・足もとの小さなリンク：字の位置は変えず、押せる範囲だけ上下に広げる */
   main nav.crumb ol li a{ padding: 12.5px 4px; margin-inline: -4px; }
   footer ul li a{ display: block !important; padding-block: 10px !important; margin-block: -4px !important; }
   footer .legal nav.lg-links a{ padding-block: 12px !important; }
 }
-
-/* ── スマホの余白と字組み：日本デザインセンターのスマホ実測に揃える ──
-   左右の余白 24px（実測 1.5rem）、本文 16px（実測 1rem）、節の見出し 24px（実測 24px）。 */
 @media (max-width: 767px){
   :root{ --gx: 24px; --nd-s: 16px; --nd-h: 24px; }
 }
+@supports (font: -apple-system-body){ main li.ph.wa{ text-wrap: auto; } }
