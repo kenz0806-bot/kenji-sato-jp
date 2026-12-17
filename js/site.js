@@ -22,7 +22,13 @@
   if (!('IntersectionObserver' in window)) nqs.forEach(function (e) { e.classList.add('in'); });
   else { var nio = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); nio.unobserve(x.target); } }); }, { rootMargin: '0px 0px 100% 0px' }); nqs.forEach(function (e) { nio.observe(e); }); }
   if (!('IntersectionObserver' in window)) els.forEach(on);
-  else { var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { on(x.target); io.unobserve(x.target); } }); }, { threshold: .1 }); els.forEach(function (e) { io.observe(e); }); }
+  else { var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { on(x.target); io.unobserve(x.target); } }); }, { threshold: .1 }); els.forEach(function (e) { io.observe(e); }); 
+    /* 背の高い章（画面の高さの8倍を超える）は、1割が画面に入ることがない。上端が画面の下から4分の1まで来たら出す。画面の向きや大きさが変わったときも見直す */
+    var rest = els.slice();
+    var tall = function () { rest = rest.filter(function (e) { if (e.classList.contains('in')) return false; var r = e.getBoundingClientRect(); if (r.height > innerHeight * 8 && r.top < innerHeight * .75 && r.bottom > 0) { on(e); io.unobserve(e); return false; } return true; }); };
+    var tio = new IntersectionObserver(tall, { rootMargin: '0px 0px -25% 0px', threshold: 0 }); els.forEach(function (e) { tio.observe(e); });
+    addEventListener('resize', tall);
+  }
 
   var TONES = ['light', 'dark'], TNAME = {paper: 'ペーパー', dark: 'ダーク', light: 'ライト'}, TBG = {paper: '#f3eee4', dark: '#212121', light: '#f2f0eb'};
   function setTone(t, save) { if (TONES.indexOf(t) < 0) t = 'light'; root.setAttribute('data-tone', t); if (save) store('mode', t);
