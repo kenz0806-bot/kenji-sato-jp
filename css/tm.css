@@ -16,7 +16,6 @@ html:not(.js)[data-p99="X"] :is(.mode2, .tcyc, .drawer .mode){ display: none !im
   :root[data-p99="X"] :is(.mode2, .seg) button[aria-pressed="true"]::before{ forced-color-adjust: none; background: ButtonText !important; }
 }
 :root[data-p99-k][data-tone="paper"] .jh2 .je[lang="en"]{ opacity: .67; }
-:root[data-p99-k] h2#message .je[lang="en"]{ opacity: 1; }
 @supports (color: color-mix(in srgb, red 50%, transparent)){
   :root[data-p99-k="2"][data-tone="paper"]{ --line-ui-a: 52%; }
   :root[data-p99-k="2"][data-tone="light"]{ --line-ui-a: 50%; }
