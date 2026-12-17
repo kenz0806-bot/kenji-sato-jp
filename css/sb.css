@@ -1,2 +1,2 @@
-:root.sb-hold .sbar{ transform: translateY(calc(100% + 2px)) !important; }
-:root.sb-hold .sbar:focus-visible{ transform: none !important; }
+:root.sb-hold .sbar{ visibility: hidden; transform: translateY(calc(100% + 2px)) !important; transition: transform .5s, visibility 0s .5s; }
+

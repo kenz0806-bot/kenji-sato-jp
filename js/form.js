@@ -58,6 +58,16 @@
       else { e.textContent = ''; e.hidden = true; el[key].removeAttribute('aria-invalid'); }
     }
 
+    /* 入力欄を、中の文が全部見える高さまで伸ばす（縮めない） */
+    function fit() {
+      var m = el.message;
+      if (m.scrollHeight > m.clientHeight) m.style.height = (m.scrollHeight + m.offsetHeight - m.clientHeight) + 'px';
+    }
+    el.message.addEventListener('input', fit);
+    window.addEventListener('resize', fit);
+    /* 字の形があとから届くと行が増えるので、届くたびに測り直す */
+    if (document.fonts && document.fonts.addEventListener) { document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit); }
+
     function tidyEmail(v) {
       try { v = v.normalize('NFKC'); } catch (e) {   }
       return v.replace(/^[\s\u3000]+|[\s\u3000]+$/g, '');
@@ -172,7 +182,7 @@
         for (var a in ASK) if (ASK[a].b === cur) own = false;
         var took = !own || !topic;
         if (took) topic = subject || '';
-        if (!own) { el.message.value = text; mark('message', ''); }
+        if (!own) { el.message.value = text; el.message.style.height = ''; fit(); mark('message', ''); }
         if (note && !(own && quiet)) {
           note.textContent = own ? '書きかけの文を残しています。文例を入れるときは、この欄を空にしてから、もう一度お選びください。' : '文例が入っています。ご状況に合わせて、書き換えてお使いください。';
           note.hidden = false;
