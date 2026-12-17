@@ -1,0 +1,21 @@
+/* 決算スケジュール表の見本だけで使う。書体・色・線は、いまある変数のまま */
+.p-sample-closing .vh{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.p-sample-closing .sc-h{ margin: 48px 0 12px; font: 500 var(--t2)/1.7 var(--sans); letter-spacing: .06em; }
+.p-sample-closing .sample-note + .sc-h{ margin-top: 0; }
+.p-sample-closing .sc-w{ white-space: normal; }
+.p-sample-closing .tb td{ grid-template-columns: 7.5em minmax(0, 1fr) !important; }
+.p-sample-closing #s4 .tb td, .p-sample-closing #s5 .tb td{ grid-template-columns: 9.5em minmax(0, 1fr) !important; }
+.p-sample-closing .sc-s{ color: var(--fg2); font-size: 13px; }
+@media (min-width: 820px){
+  .p-sample-closing #s3 .tb{ table-layout: fixed; }
+  .p-sample-closing #s3 .tb th:nth-child(1){ width: 5%; } .p-sample-closing #s3 .tb th:nth-child(2){ width: 33%; }
+  .p-sample-closing #s3 .tb th:nth-child(3){ width: 13%; } .p-sample-closing #s3 .tb th:nth-child(4){ width: 13%; } .p-sample-closing #s3 .tb th:nth-child(5){ width: 17%; }
+  .p-sample-closing .tb td.nc{ color: var(--fg2); }
+}
+@media (max-width: 819px){
+  .p-sample-closing #s3 .tb td.nc{ display: none !important; }
+  .p-sample-closing #s3 .tb td[data-th="作業"]{ display: block !important; grid-column: 2 !important; grid-row: 1; font-size: 17px !important; line-height: 1.7 !important; padding: 4px 0 8px !important; }
+  .p-sample-closing #s3 .tb td[data-th="作業"]::before{ content: none !important; }
+  .p-sample-closing #s5 .tb td[data-th="書類"]{ display: block !important; font-size: 17px !important; line-height: 1.7 !important; padding: 4px 0 8px !important; }
+  .p-sample-closing #s5 .tb td[data-th="書類"]::before{ content: none !important; }
+}
