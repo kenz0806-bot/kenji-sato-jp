@@ -866,12 +866,12 @@ a:hover .ring::before,a:hover .ring::after,.totop:hover i::before,.logo:hover .k
 :root[data-tone="paper"] .hero .mc-shadow{ background: rgba(70, 50, 20, .2); }
 @media (max-width: 767px){.hero .G.ks{ font-size: 13vw; margin-top: 28px; }
 .hero-t{ justify-content: flex-start; }}
-.ph-about{ --ph: url(img/ph-about-dark-pc.webp); --ph-sp: url(img/ph-about-dark-sp.webp); }
-.ph-auditor{ --ph: url(img/ph-auditor-dark-pc.webp); --ph-sp: url(img/ph-auditor-dark-sp.webp); }
-.ph-services{ --ph: url(img/ph-services-dark-pc.webp); --ph-sp: url(img/ph-services-dark-sp.webp); }
-:root[data-tone="light"] .ph-about{ --ph: url(img/ph-about-light-pc.webp); --ph-sp: url(img/ph-about-light-sp.webp); }
-:root[data-tone="light"] .ph-auditor{ --ph: url(img/ph-auditor-light-pc.webp); --ph-sp: url(img/ph-auditor-light-sp.webp); }
-:root[data-tone="light"] .ph-services{ --ph: url(img/ph-services-light-pc.webp); --ph-sp: url(img/ph-services-light-sp.webp); }
+.ph-about{ --ph: url(img/ph-about-dark-pc.webp?v=d025f681); --ph-sp: url(img/ph-about-dark-sp.webp?v=ed4de83f); }
+.ph-auditor{ --ph: url(img/ph-auditor-dark-pc.webp?v=74aefc88); --ph-sp: url(img/ph-auditor-dark-sp.webp?v=43a0968b); }
+.ph-services{ --ph: url(img/ph-services-dark-pc.webp?v=1a433453); --ph-sp: url(img/ph-services-dark-sp.webp?v=3f083d0e); }
+:root[data-tone="light"] .ph-about{ --ph: url(img/ph-about-light-pc.webp?v=630811f3); --ph-sp: url(img/ph-about-light-sp.webp?v=1cade155); }
+:root[data-tone="light"] .ph-auditor{ --ph: url(img/ph-auditor-light-pc.webp?v=0d93b592); --ph-sp: url(img/ph-auditor-light-sp.webp?v=508d40e7); }
+:root[data-tone="light"] .ph-services{ --ph: url(img/ph-services-light-pc.webp?v=056c37cb); --ph-sp: url(img/ph-services-light-sp.webp?v=cdd2580e); }
 :root[data-tone="paper"] .ph-about{ --ph: url(img/ph-about-paper-pc.webp); --ph-sp: url(img/ph-about-paper-sp.webp); }
 :root[data-tone="paper"] .ph-auditor{ --ph: url(img/ph-auditor-paper-pc.webp); --ph-sp: url(img/ph-auditor-paper-sp.webp); }
 :root[data-tone="paper"] .ph-services{ --ph: url(img/ph-services-paper-pc.webp); --ph-sp: url(img/ph-services-paper-sp.webp); }
@@ -881,7 +881,7 @@ a:hover .ring::before,a:hover .ring::after,.totop:hover i::before,.logo:hover .k
 .kvh h1{ font-weight: 500; letter-spacing: -.045em; }
 .kvh .sub{ color: var(--fg2); }
 :root[data-tone="paper"] .kvh::before{ filter: none; }
-@media (max-width: 639px){.kvh::before{ inset: 0 0 auto 0; width: 100%; height: 72%; background: var(--ph-sp, none) right top / contain no-repeat; opacity: .8; }}
+@media (max-width: 639px){.kvh::before{ inset: 0 0 auto 0; width: 100%; height: 72%; background: var(--ph-sp, none) right top / contain no-repeat; }}
 .duo2 figure.dph{ background: var(--bg); box-shadow: inset 0 0 0 1px var(--line2); }
 .in .duo2 figure.dph{ background: var(--ph, none) center / cover no-repeat, var(--bg); }
 @media (max-width: 639px){.in .duo2 figure.dph{ background-image: var(--ph-sp, none); }}

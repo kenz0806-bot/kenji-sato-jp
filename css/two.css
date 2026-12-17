@@ -8,3 +8,26 @@
 @media (max-width: 359px){ :root[data-lt] .top .mode2{ margin-right: -4px; } }
 .field input,.field textarea{ scroll-margin-top: calc(var(--hh, 72px) + 56px); }
 .formbox:focus{ outline: none; }
+:root:root:root main .subnav.subnav{ gap: 0 8px !important; margin-inline: -12px !important; }
+:root:root:root main .subnav.subnav a{ display: inline-flex !important; align-items: center; min-height: 44px; padding: 0 12px !important; border: 0 !important; border-radius: 0 !important; font-size: 14px !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; text-decoration-color: color-mix(in srgb, var(--fg) var(--line-ui-a, 50%), transparent); transition: text-decoration-color var(--d1) var(--ease); }
+:root:root:root main .subnav.subnav a:is(:hover, :focus-visible){ text-decoration-color: currentColor; }
+:root:root:root main .subnav.subnav a:focus-visible{ outline-offset: -4px; }
+:root:root:root main .asks.asks{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+:root:root:root main .asks .ask.ask{ width: 100%; height: 100%; min-height: 48px !important; padding: 10px 16px !important; border-radius: 4px !important; }
+:root:root:root main .pill.pill{ border-radius: 4px !important; }
+main .kvh:is(.ph-services, .ph-auditor) .cap .sub{ --nd-x: 42px; }
+main > .gut:has(> .kvh:is(.ph-services, .ph-auditor)) + .sec .state.q{ --nd-x: 32px; }
+main > .gut:has(> .kvh.ph-auditor) + section.sec.gut:first-of-type{ padding-top: 48px !important; }
+@media (max-width: 767px){
+  main .kvh:is(.ph-services, .ph-auditor) .cap .sub{ --nd-x: 30px; }
+  main > .gut:has(> .kvh:is(.ph-services, .ph-auditor)) + .sec .state.q{ --nd-x: 24px; }
+  :root[data-jt][data-jt] main :is(.bd2 .pp p:not(.src), .bd2 ol.st p:not(.dv):not(.src), .bd2 dl.rw2 dd, .fq details > p, .who + .pp p){ text-align: start; }
+}
+@media (max-width: 639px){
+  :root:root:root main .subnav.subnav.subnav{ flex-flow: row wrap !important; gap: 0 4px !important; margin-inline: -10px !important; }
+  :root:root:root main .subnav.subnav a{ padding: 0 10px !important; }
+  :root:root:root main .subnav.subnav .sg{ display: contents !important; }
+  :root:root:root main .asks.asks{ grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 280px){ :root:root:root main p.la > .nw.nw{ white-space: nowrap !important; } }
+@media (max-width: 639px){ main .hb i.nw + wbr:has(+ i.nw){ display: none; } }
