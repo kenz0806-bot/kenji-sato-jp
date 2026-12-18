@@ -58,11 +58,7 @@
   if (sb && 'IntersectionObserver' in window) {
     var first = document.querySelector('main .hero, main .kv, main .dh, main .ph1'), seen = new Set();
     var to = sb.getAttribute('href');
-    // 文例を指定しない直接入力のリンクも、同じ相談先として扱う。
-    var away = all('.cta, footer').concat(all('main a[href]').filter(function (a) {
-      var href = a.getAttribute('href');
-      return (href === to || href === to + '#write') && !a.closest('.cta');
-    }));
+    var away = all('.cta, footer').concat(all('main a[href]').filter(function (a) { return a.getAttribute('href') === to && !a.closest('.cta'); }));
     var upd = function () { root.classList.toggle('sb-on', !(first && seen.has(first)) && !away.some(function (e) { return seen.has(e); })); };
     var sio = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) seen.add(x.target); else seen.delete(x.target); }); upd(); }, { threshold: 0 });
     if (first) sio.observe(first); away.forEach(function (e) { sio.observe(e); });
