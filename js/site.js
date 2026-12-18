@@ -58,7 +58,11 @@
   if (sb && 'IntersectionObserver' in window) {
     var first = document.querySelector('main .hero, main .kv, main .dh, main .ph1'), seen = new Set();
     var to = sb.getAttribute('href');
-    var away = all('.cta, footer').concat(all('main a[href]').filter(function (a) { return a.getAttribute('href') === to && !a.closest('.cta'); }));
+    // 文例を指定しない直接入力のリンクも、同じ相談先として扱う。
+    var away = all('.cta, footer').concat(all('main a[href]').filter(function (a) {
+      var href = a.getAttribute('href');
+      return (href === to || href === to + '#write') && !a.closest('.cta');
+    }));
     var upd = function () { root.classList.toggle('sb-on', !(first && seen.has(first)) && !away.some(function (e) { return seen.has(e); })); };
     var sio = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) seen.add(x.target); else seen.delete(x.target); }); upd(); }, { threshold: 0 });
     if (first) sio.observe(first); away.forEach(function (e) { sio.observe(e); });
@@ -91,7 +95,11 @@
 
   function lift() { root.classList.remove('pt-out'); if (root.classList.contains('pt-in')) { requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('pt-go'); root.classList.remove('pt-in'); setTimeout(function () { root.classList.remove('pt-go'); }, 1300); }); }); } }
   lift();
-  window.addEventListener('pageshow', function (e) { if (e.persisted) { root.classList.remove('pt-out', 'pt-in', 'pt-go'); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) {
+    root.classList.remove('pt-out', 'pt-in', 'pt-go');
+    // 履歴から復帰したときは本文を再び操作可能にする。
+    if (mb && dr && dr.classList.contains('open')) closeDr(dr.contains(document.activeElement));
+  } });
   
   var PT = false;
   document.addEventListener('click', function (e) {
