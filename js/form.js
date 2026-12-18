@@ -137,8 +137,9 @@
         !/[^\s。、，．,.!?！？]/.test(m.value.slice(0, m.selectionStart) + m.value.slice(m.selectionEnd));
     });
     el.message.addEventListener('input', function () {
-      if (untouched) markTemplate(false);
       if (replacing || !el.message.value.trim()) select(null);
+      else if (selected && el.message.value === selected.b) select(selected);
+      else if (untouched) markTemplate(false);
       replacing = false;
       clearTopicLink();
       fit();
