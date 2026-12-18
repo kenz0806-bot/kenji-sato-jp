@@ -156,3 +156,10 @@ main :is(.pp p, details p, .letter p, .fn p, li > p, .bd2 p, dd, .ds, .notes, .m
 @supports (font: -apple-system-body){ main li.ph.wa{ text-wrap: auto; } }
 /* 幅339px以下：下の帯の「オンライン」が切れないように、要素の間だけを詰める */
 @media (max-width: 339px){ a.sbar{ gap: 6px !important; } }
+/* 代替書体でも相談方法まで読めるよう、狭い画面だけ左右の余白を調整。 */
+@media (max-width: 327.98px){
+  a.sbar{
+    padding-left: max(12px, env(safe-area-inset-left, 0px));
+    padding-right: max(12px, env(safe-area-inset-right, 0px));
+  }
+}

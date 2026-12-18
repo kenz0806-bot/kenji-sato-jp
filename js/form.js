@@ -72,7 +72,9 @@
       untouched = on;
       historyFlag('askUntouched', on);
     }
+    var undoExample = null;
     function select(d) {
+      undoExample = null;
       selected = d;
       markTemplate(!!d);
       for (var i = 0; i < asks.length; i++) {
@@ -129,6 +131,11 @@
       if (!/^#ask-/.test(location.hash)) return;
       try { history.replaceState(history.state, '', '#form'); } catch (e) { /* 履歴操作が禁止されても入力は続けられる。 */ }
     }
+    // 文例の用件が残っているときだけ、その件名を使う。あいさつや追記は妨げない。
+    function keepsSubject(d, value) {
+      function plain(text) { return text.replace(/[\s。、，．,.!?！？]/g, ''); }
+      return plain(value).indexOf(plain(d.b.split('\n', 1)[0])) !== -1;
+    }
     var replacing = false;
     el.message.addEventListener('beforeinput', function () {
       var m = el.message;
@@ -136,9 +143,15 @@
       replacing = m.selectionEnd > m.selectionStart &&
         !/[^\s。、，．,.!?！？]/.test(m.value.slice(0, m.selectionStart) + m.value.slice(m.selectionEnd));
     });
-    el.message.addEventListener('input', function () {
-      if (replacing || !el.message.value.trim()) select(null);
-      else if (selected && el.message.value === selected.b) select(selected);
+    el.message.addEventListener('input', function (ev) {
+      var text = el.message.value;
+      if (ev.inputType === 'historyUndo' && undoExample && text === undoExample.b) {
+        select(undoExample);
+      } else if (replacing || !text.trim() || (selected && !keepsSubject(selected, text))) {
+        var prior = selected || undoExample;
+        select(null);
+        undoExample = prior;
+      } else if (selected && text === selected.b) select(selected);
       else if (untouched) markTemplate(false);
       replacing = false;
       clearTopicLink();
@@ -222,11 +235,12 @@
     }
     // 未確定の送信から戻ったときは、ブラウザが保った同じ履歴エントリーと
     // 同じ送信内容から識別子を再現する。相談内容・識別子は保存しない。
+    // 戻る操作で選択状態が失われても、補助の件名だけで別の送信と判定しない。
     function attemptToken(fields) {
       try {
         var entry = window.navigation && window.navigation.currentEntry;
         if (entry && entry.id && history.state && history.state.askPending === true) {
-          var bytes = new TextEncoder().encode(JSON.stringify([entry.id, fields]));
+          var bytes = new TextEncoder().encode(JSON.stringify([entry.id, fields.company, fields.name, fields.email, fields.message, fields.website]));
           return crypto.subtle.digest('SHA-256', bytes).then(function (hash) {
             return Array.prototype.map.call(new Uint8Array(hash, 0, 12), function (b) {
               return ('0' + b.toString(16)).slice(-2);
@@ -266,11 +280,11 @@
       historyFlag('askPending', true);
       var data = {
         company: el.company.value.trim(), name: el.name.value.trim(), email: el.email.value.trim(),
-        message: el.message.value.trim(), topic: selected ? selected.s : '',
+        message: el.message.value.trim(), topic: selected && keepsSubject(selected, el.message.value) ? selected.s : '',
         website: el.website ? el.website.value : ''
       };
       // 末尾の空白や訂正の取り消しは、送信する内容が同じなら同じ試行として扱う。
-      var same = previous && Object.keys(data).every(function (key) { return previous[key] === data[key]; });
+      var same = previous && Object.keys(data).every(function (key) { return key === 'topic' || previous[key] === data[key]; });
       if (previous && !same) uncertain = false;
       var token = same ? Promise.resolve(previous.token) : attemptToken(data);
       var ctl = window.AbortController ? new AbortController() : null;
