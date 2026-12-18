@@ -91,7 +91,11 @@
 
   function lift() { root.classList.remove('pt-out'); if (root.classList.contains('pt-in')) { requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('pt-go'); root.classList.remove('pt-in'); setTimeout(function () { root.classList.remove('pt-go'); }, 1300); }); }); } }
   lift();
-  window.addEventListener('pageshow', function (e) { if (e.persisted) { root.classList.remove('pt-out', 'pt-in', 'pt-go'); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) {
+    root.classList.remove('pt-out', 'pt-in', 'pt-go');
+    // 履歴から復帰したときは本文を再び操作可能にする。
+    if (mb && dr && dr.classList.contains('open')) closeDr(dr.contains(document.activeElement));
+  } });
   
   var PT = false;
   document.addEventListener('click', function (e) {
