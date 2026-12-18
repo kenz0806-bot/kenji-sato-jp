@@ -52,13 +52,35 @@
     var shownAt = Date.now(), sending = false, token = '', selected = null, note = document.getElementById('n-message');
     var direct = document.querySelector('#consultChoices a[href="#form"]');
 
+    // 履歴には文例の未編集と送信結果の未確定の印だけを残す。
+    var untouched = false;
+    function historyFlag(key, on) {
+      try {
+        var state = history.state;
+        if (state !== null && Object.prototype.toString.call(state) !== '[object Object]') return;
+        if ((state !== null && state[key] === true) === on) return;
+        var next = Object.assign({}, state);
+        if (on) next[key] = true;
+        else delete next[key];
+        history.replaceState(next, '');
+      } catch (e) { /* 履歴を使えない場合も入力は続けられる。 */ }
+    }
+
+    function markTemplate(on) {
+      untouched = on;
+      historyFlag('askUntouched', on);
+    }
     function select(d) {
       if (selected !== d) token = '';
       selected = d;
+      markTemplate(!!d);
       for (var i = 0; i < asks.length; i++) {
         asks[i].setAttribute('aria-pressed', String(ASK[asks[i].getAttribute('data-ask')] === d));
       }
-      if (note) { note.hidden = true; note.textContent = ''; }
+      if (note) {
+        note.textContent = d ? '文例が入っています。ご状況に合わせて、書き換えてお使いください。' : '';
+        note.hidden = !d;
+      }
     }
     function lock(on) {
       sending = on;
@@ -74,12 +96,18 @@
       }
     }
 
+    var INVALID = '入力をご確認ください。';
+    var UNKNOWN = '送信結果を確認できませんでした。すでに届いている可能性があります。';
+    var ASK_BY_MAIL = 'ご不明な場合は、下のメールアドレスへご連絡ください。';
     function say(t, ng) { msg.textContent = t; msg.className = 'form-msg' + (ng ? ' ng' : ''); }
     function mark(key, text) {
       var e = document.getElementById('e-' + key);
       if (!e) return;
       if (text) { e.textContent = text; e.hidden = false; el[key].setAttribute('aria-invalid', 'true'); }
-      else { e.textContent = ''; e.hidden = true; el[key].removeAttribute('aria-invalid'); }
+      else {
+        e.textContent = ''; e.hidden = true; el[key].removeAttribute('aria-invalid');
+        if (msg.textContent === INVALID && !form.querySelector('[aria-invalid="true"]')) say('');
+      }
     }
 
     // 自動で伸びた分だけ戻して測り直す。手動で広げた高さは残す。
@@ -103,20 +131,25 @@
     var replacing = false;
     el.message.addEventListener('beforeinput', function () {
       var m = el.message;
-      replacing = m.selectionStart === 0 && m.selectionEnd === m.value.length;
+      // 句読点や空白だけ残して書き換えた場合も、元の件名を外す。
+      replacing = m.selectionEnd > m.selectionStart &&
+        !/[^\s。、，．,.!?！？]/.test(m.value.slice(0, m.selectionStart) + m.value.slice(m.selectionEnd));
     });
     el.message.addEventListener('input', function () {
+      if (untouched) markTemplate(false);
       if (replacing || !el.message.value.trim()) select(null);
       replacing = false;
       clearTopicLink();
       fit();
     });
     // 訂正した相談は別の送信とする。同じ内容での再試行は同じトークンを使う。
-    form.addEventListener('input', function () { if (!sending) token = ''; });
+    form.addEventListener('input', function () {
+      if (!sending) { token = ''; historyFlag('askPending', false); }
+    });
     if (direct) direct.addEventListener('click', function (ev) {
       if (sending || form.hidden) { ev.preventDefault(); return; }
       if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
-      if (selected && el.message.value === selected.b) {
+      if (untouched && selected && el.message.value === selected.b) {
         el.message.value = ''; fit(); mark('message', '');
       }
       clearTopicLink();
@@ -145,24 +178,36 @@
       if (TYPO[dom]) return 'メールアドレスの末尾をご確認ください。「' + TYPO[dom] + '」の入力間違いではありませんか。';
       return '';
     }
+    var required = ['message', 'name', 'email'];
+    function validate(key) {
+      var value = el[key].value.trim(), error = '';
+      if (key === 'message' && value.length < 5) {
+        error = value ? 'もう少しだけお書きください。一文でも大丈夫です。' : 'ご相談内容をご入力ください。一文でも大丈夫です。';
+      } else if (key === 'name' && !value) error = 'お名前をご入力ください。';
+      else if (key === 'email') error = emailError(value);
+      mark(key, error);
+      return !error;
+    }
+    function normalizeEmail() {
+      var value = tidyEmail(el.email.value);
+      if (el.email.value !== value) el.email.value = value;
+    }
     function check() {
-      var bad = [];
-      el.email.value = tidyEmail(el.email.value);
-      var name = el.name.value.trim(), email = el.email.value, message = el.message.value.trim();
-      /* 画面の並び（ご相談内容→お名前→メールアドレス）と同じ順に確かめ、最初の漏れへ案内する */
-      var e2 = message.length >= 5 ? '' : message ? 'もう少しだけお書きください。一文でも大丈夫です。' : 'ご相談内容をご入力ください。一文でも大丈夫です。';
-      mark('message', e2); if (e2) bad.push('message');
-      mark('name', name ? '' : 'お名前をご入力ください。'); if (!name) bad.push('name');
-      var e1 = emailError(email);
-      mark('email', e1); if (e1) bad.push('email');
-      return bad;
+      normalizeEmail();
+      // 送信時だけ全欄を画面の順に確かめ、最初の漏れへ案内する。
+      return required.filter(function (key) { return !validate(key); });
     }
     el.email.addEventListener('blur', function () {
-      el.email.value = tidyEmail(el.email.value);
-      if (el.email.value) mark('email', emailError(el.email.value));
+      normalizeEmail();
+      if (el.email.value) validate('email');
     });
-    ['name', 'email', 'message'].forEach(function (k) {
-      el[k].addEventListener('input', function () { if (el[k].getAttribute('aria-invalid')) check(); });
+    required.forEach(function (key) {
+      // 訂正中はその欄だけを確認し、変換中の文字や入力位置には触れない。
+      function recheck(ev) {
+        if (!ev.isComposing && el[key].getAttribute('aria-invalid')) validate(key);
+      }
+      el[key].addEventListener('input', recheck);
+      el[key].addEventListener('compositionend', recheck);
     });
     function newToken() {
       try {
@@ -188,7 +233,7 @@
       say('');
       var bad = check();
       if (bad.length) {
-        say('入力をご確認ください。', true);
+        say(INVALID, true);
         try { el[bad[0]].focus({ preventScroll: true }); } catch (e) { el[bad[0]].focus(); }
         el[bad[0]].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
         return;
@@ -197,6 +242,7 @@
       if (!endpoint) { fail('送信先が設定されていないため、送れませんでした。' + TO_MAIL); return; }
 
       lock(true);
+      historyFlag('askPending', true);
       if (!token) token = newToken();
       var data = {
         company: el.company.value.trim(), name: el.name.value.trim(), email: el.email.value.trim(),
@@ -221,6 +267,7 @@
       });
       Promise.race([request, deadline]).then(function (res) {
         clearTimeout(timer);
+        historyFlag('askPending', false);
         if (res && res.ok === true) {
           lock(false); token = '';
           form.hidden = true; done.hidden = false;
@@ -233,29 +280,43 @@
         if (res && res.error === 'invalid' && res.fields) {
           var first = '';
           for (var k in res.fields) if (el[k]) { mark(k, res.fields[k]); first = first || k; }
-          fail('入力をご確認ください。', first);
+          fail(INVALID, first);
         } else if (res && res.error === 'busy') {
           fail('ただいま送信が混み合っています。少し時間をおいて、もう一度お試しください。お急ぎの場合は、下のメールアドレスへ直接ご連絡ください。');
         } else fail();
       }).catch(function () {
         clearTimeout(timer);
-        fail('送信結果を確認できませんでした。すでに届いている可能性があります。入力内容は残っています。ご不明な場合は、下のメールアドレスへご連絡ください。');
+        fail(UNKNOWN + '入力内容は残っています。' + ASK_BY_MAIL);
       });
     });
 
     return {
       fit: fit,
+      restore: function () {
+        if (sending || form.hidden) return;
+        try {
+          var state = history.state;
+          if (state && state.askPending === true) say(UNKNOWN + ASK_BY_MAIL, true);
+          if (selected || !state || state.askUntouched !== true) return;
+        }
+        catch (e) { return; }
+        for (var i = 0; i < asks.length; i++) {
+          var d = ASK[asks[i].getAttribute('data-ask')];
+          if (d && d.b === el.message.value) { select(d); return; }
+        }
+        markTemplate(false);
+      },
       fill: function (d, quiet) {
         if (sending || form.hidden) return;
         /* 書きかけの文は残す。残したときは、件名も選んだ印も前のままにする（本文と件名を食い違わせない） */
         var cur = el.message.value;
-        var own = !!cur.trim() && !(selected && selected.b === cur);
+        var own = !!cur.trim() && !(untouched && selected && selected.b === cur);
         if (!own) {
-          if (!quiet && d !== selected) clearTopicLink();
+          if (!quiet && d !== selected) { clearTopicLink(); historyFlag('askPending', false); }
           select(d); el.message.value = d.b; fit(); mark('message', '');
         }
-        if (note && !(own && quiet)) {
-          note.textContent = own ? '書きかけの文を残しています。文例を入れるときは、この欄を空にしてから、もう一度お選びください。' : '文例が入っています。ご状況に合わせて、書き換えてお使いください。';
+        if (note && own && !quiet) {
+          note.textContent = '書きかけの文を残しています。文例を入れるときは、この欄を空にしてから、もう一度お選びください。';
           note.hidden = false;
         }
 
@@ -384,7 +445,12 @@
     var m = (location.hash || '').match(/^#ask-(\w+)$/);
     var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     // 履歴から戻ったときはブラウザによる復元を優先し、文例を自動挿入しない。
-    window.addEventListener('pageshow', function () { setTimeout(F.fit, 0); });
+    window.addEventListener('pageshow', function (event) {
+      setTimeout(function () {
+        if (!event.persisted && nav && nav.type === 'back_forward') F.restore();
+        F.fit();
+      }, 0);
+    });
     if ((!nav || nav.type !== 'back_forward') && m && Object.prototype.hasOwnProperty.call(ASK, m[1])) {
       var b0 = document.getElementById('ask-' + m[1]);
       if (b0) {

@@ -12,8 +12,15 @@
   .p-sample-closing #s3 .tb th:nth-child(3){ width: 13%; } .p-sample-closing #s3 .tb th:nth-child(4){ width: 13%; } .p-sample-closing #s3 .tb th:nth-child(5){ width: 17%; }
   .p-sample-closing .tb td.nc{ color: var(--fg2); }
 }
+/* 画面で省く「変更なし」等の欄も、表を読む順番には残す。 */
+@media screen and (max-width: 819px){
+  .p-sample-closing #s3 .tb td.nc{
+    display: block !important; position: absolute; width: 1px; height: 1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
+@media print and (max-width: 819px){ .p-sample-closing #s3 .tb td.nc{ display: none !important; } }
 @media (max-width: 819px){
-  .p-sample-closing #s3 .tb td.nc{ display: none !important; }
   .p-sample-closing #s3 .tb td[data-th="作業"]{ display: block !important; grid-column: 2 !important; grid-row: 1; font-size: 17px !important; line-height: 1.7 !important; padding: 4px 0 8px !important; }
   .p-sample-closing #s3 .tb td[data-th="作業"]::before{ content: none !important; }
   .p-sample-closing #s5 .tb td[data-th="書類"]{ display: block !important; font-size: 17px !important; line-height: 1.7 !important; padding: 4px 0 8px !important; }

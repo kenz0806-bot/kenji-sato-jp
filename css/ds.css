@@ -45,6 +45,15 @@
   :root:not([data-jt]) #s3 .tbw .tb td[data-th="領域"] { grid-column: 2; }
   :root:not([data-jt]) #s3 .tbw .tb td:is([data-th="No."], [data-th="領域"])::before { content: none !important; }
 }
+/* 表を縦に組む画面でも、読み上げには列の見出しを残す。 */
+@media screen and (max-width: 959px) {
+  .tb thead {
+    display: block; position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  /* 各欄の目に見える見出しは、同じ列名を二度読まないようにする。 */
+  .tb td[data-th]::before { content: attr(data-th) / ""; }
+}
 :root:not([data-jt]) .sample-note { margin: 0 0 24px !important; }
 :root:not([data-jt]) main .list:not(.sm1) a{ padding: 16px 0 48px; line-height: 1.6; row-gap: 2px; }
 :root:not([data-jt]) main .list:not(.sm1) a > span{ grid-column: 1 / -1; }
