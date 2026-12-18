@@ -1,0 +1,116 @@
+.ks-sheet {
+  --ks-sans: var(--sans, "Zen Kaku Gothic New", sans-serif);
+  --ks-ink: var(--fg, #1b1d20);
+  --ks-red: var(--acc, #972c25);
+  color: var(--ks-ink);
+  font: 400 var(--j-b, var(--nd-s, 1rem))/2 var(--j-min, var(--min, "Noto Serif JP", serif));
+  line-break: strict;
+  overflow-wrap: anywhere;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-block: 0;
+  padding-block: 4rem;
+}
+:root:is([data-tone="dark"], [data-theme="dark"]) .ks-sheet {
+  --ks-ink: var(--fg, #ece8e0);
+  --ks-red: var(--acc, #dd675c);
+}
+.ks-sheet, .ks-sheet * { box-sizing: border-box }
+.ks-sheet :where(p,h2,fieldset,legend) { margin: 0; padding: 0 }
+.ks-sheet h2 {
+  font: 500 var(--j-h, var(--nd-h, 1.5rem))/1.55 var(--ks-sans);
+  letter-spacing: .05em;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+:root[data-jt] .ks-sheet h2 { font-family: var(--j-min, var(--min, serif)) }
+.ks-sheet__body { max-width: 40em; min-width: 0 }
+.ks-sheet__body > p:first-child { text-wrap: balance }
+.ks-sheet :is(.ks-sheet__meta,.ks-sheet__note,.ks-sheet__contact,.ks-sheet__demo) {
+  font: 500 var(--j-n, .875rem)/1.9 var(--ks-sans);
+  color: var(--fg1, currentColor);
+}
+.ks-sheet .ks-sheet__meta { font-family: var(--en, var(--ks-sans)); margin-top: .5rem }
+.ks-sheet .ks-sheet__note + .ks-sheet__note { margin-top: .375rem }
+.ks-sheet .ks-sheet__contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1em; margin-top: 1rem }
+.ks-sheet :is(.ks-sheet__file,.ks-sheet__contact a,button) {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: .5rem;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .35em;
+}
+.ks-sheet .ks-sheet__file {
+  margin-block: 1.25rem .75rem;
+  font: 700 var(--nd-s, 1rem)/1.9 var(--ks-sans);
+}
+.ks-sheet :is(a:hover,button:enabled:hover) { color: var(--ks-red) }
+.ks-sheet :focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+.ks-sheet :is(a,input,button) { scroll-margin-block: 6rem }
+.ks-sheet .ks-sheet__demo { color: var(--ks-red); margin-top: 1rem }
+.ks-sheet form { margin-top: 1.25rem; font: 500 1rem/1.8 var(--ks-sans) }
+.ks-sheet fieldset { border: 0; min-width: 0 }
+.ks-sheet legend { font-weight: 700 }
+.ks-sheet label { display: block; margin-block: 1.125rem .375rem }
+.ks-sheet input, .ks-sheet button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border-radius: 0;
+  border: 1px solid currentColor;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .5rem .75rem;
+}
+.ks-sheet input { display: block; width: 100% }
+.ks-sheet form .ks-sheet__note { margin-top: 1.125rem }
+.ks-sheet form button[type="submit"] { margin-top: 1.25rem; text-decoration: none; cursor: pointer }
+.ks-sheet :disabled:is(input,button) { opacity: .7; cursor: not-allowed }
+.ks-sheet__trap {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (min-width: 960px) {
+  .ks-sheet {
+    grid-template-columns: minmax(0,5fr) minmax(0,7fr);
+    align-items: start;
+    column-gap: 33.7px;
+    padding-block: 6rem;
+  }
+}
+main.yh .ks-sheet {
+  grid-template-columns: minmax(0,1fr);
+  margin-inline-start: var(--yx, 0px);
+  max-width: var(--yw, 612px);
+  padding-block: var(--ys, 8rem) 0;
+}
+main.p-services > .gut > .ks-sheet { padding-block: 0 }
+main.p-services .ks-sheet h2 {
+  font: 500 21px/1.4 var(--min, "Noto Serif JP", serif);
+  letter-spacing: .06em;
+}
+@media (min-width: 760px) {
+  main.p-services .ks-sheet h2 { font-size: 25px; line-height: 1.5 }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  main.p-services .ks-sheet {
+    grid-template-columns: minmax(0,4fr) minmax(0,8fr);
+    column-gap: 96px;
+  }
+}
+@media (min-width: 1200px) {
+  main.p-services .ks-sheet { grid-template-columns: repeat(12,minmax(0,1fr)) }
+  main.p-services .ks-sheet > :first-child { grid-column: 1 / 6 }
+  main.p-services .ks-sheet > .ks-sheet__body { grid-column: 6 / -1 }
+}
+@media print {
+  .ks-sheet { break-inside: avoid; color: black; padding-block: 1rem }
+  .ks-sheet :is(.ks-sheet__meta,.ks-sheet__note) { color: inherit }
+  .ks-sheet :is(.ks-sheet__contact,form,.ks-sheet__demo) { display: none }
+}
