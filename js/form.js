@@ -23,7 +23,7 @@
     } catch (e) { old(); }
   }
 
-  function askForm() {
+  function askForm(asks) {
     var form = document.getElementById('askForm');
     var done = document.getElementById('askDone');
     var msg = document.getElementById('askMsg');
@@ -38,6 +38,7 @@
       });
       return null;
     }
+    if (!endpoint) return null;
 
     var el = {
       company: document.getElementById('f-company'),
@@ -48,7 +49,30 @@
     };
     var btn = form.querySelector('button[type="submit"]');
     var label = btn.textContent;
-    var shownAt = Date.now(), sending = false, token = '', topic = '', note = document.getElementById('n-message');
+    var shownAt = Date.now(), sending = false, token = '', selected = null, note = document.getElementById('n-message');
+    var direct = document.querySelector('#consultChoices a[href="#form"]');
+
+    function select(d) {
+      if (selected !== d) token = '';
+      selected = d;
+      for (var i = 0; i < asks.length; i++) {
+        asks[i].setAttribute('aria-pressed', String(ASK[asks[i].getAttribute('data-ask')] === d));
+      }
+      if (note) { note.hidden = true; note.textContent = ''; }
+    }
+    function lock(on) {
+      sending = on;
+      btn.disabled = on;
+      btn.textContent = on ? '送信しています' : label;
+      if (on) form.setAttribute('aria-busy', 'true');
+      else form.removeAttribute('aria-busy');
+      ['message', 'name', 'email', 'company'].forEach(function (k) { el[k].readOnly = on; });
+      for (var i = 0; i < asks.length; i++) asks[i].disabled = on;
+      if (direct) {
+        if (on) direct.setAttribute('aria-disabled', 'true');
+        else direct.removeAttribute('aria-disabled');
+      }
+    }
 
     function say(t, ng) { msg.textContent = t; msg.className = 'form-msg' + (ng ? ' ng' : ''); }
     function mark(key, text) {
@@ -58,12 +82,46 @@
       else { e.textContent = ''; e.hidden = true; el[key].removeAttribute('aria-invalid'); }
     }
 
-    /* 入力欄を、中の文が全部見える高さまで伸ばす（縮めない） */
+    // 自動で伸びた分だけ戻して測り直す。手動で広げた高さは残す。
+    var manualHeight = '', autoHeight = '';
     function fit() {
       var m = el.message;
-      if (m.scrollHeight > m.clientHeight) m.style.height = (m.scrollHeight + m.offsetHeight - m.clientHeight) + 'px';
+      if (!m.clientWidth) return;
+      if (m.style.height !== autoHeight) manualHeight = m.style.height;
+      if (autoHeight) m.style.height = manualHeight;
+      autoHeight = '';
+      if (m.scrollHeight > m.clientHeight) {
+        autoHeight = (m.scrollHeight + m.offsetHeight - m.clientHeight) + 'px';
+        m.style.height = autoHeight;
+      }
     }
-    el.message.addEventListener('input', fit);
+    // 元の文例が用件を表さなくなったら、再読込やURLの共有に持ち越さない。
+    function clearTopicLink() {
+      if (!/^#ask-/.test(location.hash)) return;
+      try { history.replaceState(history.state, '', '#form'); } catch (e) { /* 履歴操作が禁止されても入力は続けられる。 */ }
+    }
+    var replacing = false;
+    el.message.addEventListener('beforeinput', function () {
+      var m = el.message;
+      replacing = m.selectionStart === 0 && m.selectionEnd === m.value.length;
+    });
+    el.message.addEventListener('input', function () {
+      if (replacing || !el.message.value.trim()) select(null);
+      replacing = false;
+      clearTopicLink();
+      fit();
+    });
+    // 訂正した相談は別の送信とする。同じ内容での再試行は同じトークンを使う。
+    form.addEventListener('input', function () { if (!sending) token = ''; });
+    if (direct) direct.addEventListener('click', function (ev) {
+      if (sending || form.hidden) { ev.preventDefault(); return; }
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      if (selected && el.message.value === selected.b) {
+        el.message.value = ''; fit(); mark('message', '');
+      }
+      clearTopicLink();
+      select(null);
+    });
     window.addEventListener('resize', fit);
     /* 字の形があとから届くと行が増えるので、届くたびに測り直す */
     if (document.fonts && document.fonts.addEventListener) { document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit); }
@@ -113,7 +171,7 @@
       } catch (e) { return String(Date.now()) + String(Math.random()).slice(2, 10); }
     }
     function fail(text, key) {
-      sending = false; btn.disabled = false; btn.textContent = label; form.removeAttribute('aria-busy');
+      lock(false);
       say(text || '送信できませんでした。通信の状態をご確認のうえ、もう一度「' + label + '」を押してください。入力内容は残っています。うまくいかない場合は、下のメールアドレスへ直接ご連絡ください。', true);
       try { (el[key] || btn).focus({ preventScroll: true }); } catch (e) { }
       (key && el[key] ? el[key] : msg).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
@@ -126,7 +184,7 @@
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      if (sending) return;
+      if (sending || form.hidden) return;
       say('');
       var bad = check();
       if (bad.length) {
@@ -138,28 +196,36 @@
       if (preview) { say('これは確認用の表示です。入力の確認までを行い、実際には送信しません。'); return; }
       if (!endpoint) { fail('送信先が設定されていないため、送れませんでした。' + TO_MAIL); return; }
 
-      sending = true; btn.disabled = true; btn.textContent = '送信しています'; form.setAttribute('aria-busy', 'true');
+      lock(true);
       if (!token) token = newToken();
       var data = {
         company: el.company.value.trim(), name: el.name.value.trim(), email: el.email.value.trim(),
-        message: el.message.value.trim(), topic: topic,
+        message: el.message.value.trim(), topic: selected ? selected.s : '',
         website: el.website ? el.website.value : '', elapsed: Date.now() - shownAt, token: token
       };
       var ctl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
-
-      fetch(endpoint, {
+      // 応答本文の受信も含めて待つ。期限後の応答で次の操作を上書きしない。
+      var timer;
+      var deadline = new Promise(function (_, reject) {
+        timer = setTimeout(function () {
+          reject(new Error('timeout'));
+          if (ctl) ctl.abort();
+        }, 20000);
+      });
+      var request = fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(data), redirect: 'follow', credentials: 'omit', signal: ctl ? ctl.signal : undefined
       }).then(function (r) {
         if (!r.ok) throw new Error('http ' + r.status);
         return r.json();
-      }).then(function (res) {
+      });
+      Promise.race([request, deadline]).then(function (res) {
         clearTimeout(timer);
         if (res && res.ok === true) {
-          sending = false; token = '';
+          lock(false); token = '';
           form.hidden = true; done.hidden = false;
-          document.querySelectorAll('.asks-lead, .asks-h, .asks, .asks-note').forEach(function (n) { n.hidden = true; var q = n.closest('.fq'); if (q) q.hidden = true; });
+          clearTopicLink(); form.reset(); select(null);
+          document.getElementById('consultChoices').hidden = true;
           try { done.focus({ preventScroll: true }); } catch (e) { done.focus(); }
           done.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
           return;
@@ -171,31 +237,35 @@
         } else if (res && res.error === 'busy') {
           fail('ただいま送信が混み合っています。少し時間をおいて、もう一度お試しください。お急ぎの場合は、下のメールアドレスへ直接ご連絡ください。');
         } else fail();
-      }).catch(function () { clearTimeout(timer); fail(); });
+      }).catch(function () {
+        clearTimeout(timer);
+        fail('送信結果を確認できませんでした。すでに届いている可能性があります。入力内容は残っています。ご不明な場合は、下のメールアドレスへご連絡ください。');
+      });
     });
 
     return {
-
-      fill: function (text, subject, quiet) {
+      fit: fit,
+      fill: function (d, quiet) {
+        if (sending || form.hidden) return;
         /* 書きかけの文は残す。残したときは、件名も選んだ印も前のままにする（本文と件名を食い違わせない） */
-        var cur = el.message.value.trim(), own = !!cur;
-        for (var a in ASK) if (ASK[a].b === cur) own = false;
-        var took = !own || !topic;
-        if (took) topic = subject || '';
-        if (!own) { el.message.value = text; el.message.style.height = ''; fit(); mark('message', ''); }
+        var cur = el.message.value;
+        var own = !!cur.trim() && !(selected && selected.b === cur);
+        if (!own) {
+          if (!quiet && d !== selected) clearTopicLink();
+          select(d); el.message.value = d.b; fit(); mark('message', '');
+        }
         if (note && !(own && quiet)) {
           note.textContent = own ? '書きかけの文を残しています。文例を入れるときは、この欄を空にしてから、もう一度お選びください。' : '文例が入っています。ご状況に合わせて、書き換えてお使いください。';
           note.hidden = false;
         }
 
-        if (quiet) return took;
+        if (quiet) return;
         var head = document.getElementById('form');
         if (head) {
           head.setAttribute('tabindex', '-1');
           try { head.focus({ preventScroll: true }); } catch (e) {   }
         }
-        form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-        return took;
+        (head || form).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       }
     };
   }
@@ -266,12 +336,38 @@
     var addr = document.getElementById('addr');
     var copy = document.getElementById('copyAddr');
     if (addr && copy) {
+      copy.hidden = false;
       copy.addEventListener('click', function () { copyText(addr.textContent.trim(), copy, 'コピーしました', 'アドレスをコピー'); });
     }
 
     var asks = document.querySelectorAll('.asks button[data-ask]');
-    var F = askForm();
+    var F = askForm(asks);
     if (!asks.length || !F) return;
+    // 送信処理が使えるときだけ、入力と文例の選択を表示する。
+    var choices = document.getElementById('consultChoices');
+    var fallback = document.getElementById('formFallback');
+    if (choices && fallback) {
+      choices.hidden = false;
+      document.getElementById('form').hidden = false;
+      fallback.hidden = true;
+      F.fit();
+    }
+
+    // 同じページの「お問い合わせ」は再読込せず、書きかけの相談や送信結果へ戻す。
+    document.querySelectorAll('a[href="contact.html"]').forEach(function (link) {
+      link.addEventListener('click', function (ev) {
+        if (ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey ||
+            link.target || link.hasAttribute('download') || link.pathname !== location.pathname) return;
+        var done = document.getElementById('askDone');
+        var target = done.hidden ? document.getElementById('form') : done;
+        if (!target || target.hidden) return;
+        ev.preventDefault();
+        var menu = document.querySelector('.menu[aria-expanded="true"]');
+        if (menu) menu.click();
+        try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
 
     var jump = document.querySelectorAll('a[data-kind="director"]');
     for (var d = 0; d < jump.length; d++) {
@@ -286,20 +382,21 @@
     }
 
     var m = (location.hash || '').match(/^#ask-(\w+)$/);
-    if (m && ASK[m[1]]) {
+    var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    // 履歴から戻ったときはブラウザによる復元を優先し、文例を自動挿入しない。
+    window.addEventListener('pageshow', function () { setTimeout(F.fit, 0); });
+    if ((!nav || nav.type !== 'back_forward') && m && Object.prototype.hasOwnProperty.call(ASK, m[1])) {
       var b0 = document.getElementById('ask-' + m[1]);
       if (b0) {
         var dt0 = b0.closest ? b0.closest('details') : null; if (dt0) dt0.open = true;
-        b0.setAttribute('aria-pressed', 'true'); F.fill(ASK[m[1]].b, ASK[m[1]].s, true);
+        F.fill(ASK[m[1]], true);
       }
     }
     for (var i = 0; i < asks.length; i++) {
       asks[i].addEventListener('click', function () {
         var d = ASK[this.getAttribute('data-ask')];
         if (!d) return;
-        if (!F.fill(d.b, d.s)) return;
-        for (var k = 0; k < asks.length; k++) asks[k].setAttribute('aria-pressed', 'false');
-        this.setAttribute('aria-pressed', 'true');
+        F.fill(d);
       });
     }
   }
