@@ -49,9 +49,11 @@
     };
     var btn = form.querySelector('button[type="submit"]');
     var label = btn.textContent;
-    var shownAt = Date.now(), sending = false, token = '', selected = null, note = document.getElementById('n-message');
+    var shownAt = Date.now(), sending = false, selected = null, note = document.getElementById('n-message');
     var direct = document.querySelector('#consultChoices a[href="#form"]');
 
+    // 同じ画面での再試行だけ、直前に送った内容と照合する。履歴や保存領域には書き込まない。
+    var previous = null, uncertain = false;
     // 履歴には文例の未編集と送信結果の未確定の印だけを残す。
     var untouched = false;
     function historyFlag(key, on) {
@@ -71,7 +73,6 @@
       historyFlag('askUntouched', on);
     }
     function select(d) {
-      if (selected !== d) token = '';
       selected = d;
       markTemplate(!!d);
       for (var i = 0; i < asks.length; i++) {
@@ -142,10 +143,13 @@
       clearTopicLink();
       fit();
     });
-    // 訂正した相談は別の送信とする。同じ内容での再試行は同じトークンを使う。
-    form.addEventListener('input', function () {
-      if (!sending) { token = ''; historyFlag('askPending', false); }
-    });
+    function edited() {
+      if (sending) return;
+      // 戻った画面では、再入力だけで直前の到着の可能性を取り消さない。
+      if (!previous && uncertain) return;
+      historyFlag('askPending', false);
+    }
+    form.addEventListener('input', edited);
     if (direct) direct.addEventListener('click', function (ev) {
       if (sending || form.hidden) { ev.preventDefault(); return; }
       if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
@@ -215,6 +219,22 @@
         return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
       } catch (e) { return String(Date.now()) + String(Math.random()).slice(2, 10); }
     }
+    // 未確定の送信から戻ったときは、ブラウザが保った同じ履歴エントリーと
+    // 同じ送信内容から識別子を再現する。相談内容・識別子は保存しない。
+    function attemptToken(fields) {
+      try {
+        var entry = window.navigation && window.navigation.currentEntry;
+        if (entry && entry.id && history.state && history.state.askPending === true) {
+          var bytes = new TextEncoder().encode(JSON.stringify([entry.id, fields]));
+          return crypto.subtle.digest('SHA-256', bytes).then(function (hash) {
+            return Array.prototype.map.call(new Uint8Array(hash, 0, 12), function (b) {
+              return ('0' + b.toString(16)).slice(-2);
+            }).join('');
+          }).catch(newToken);
+        }
+      } catch (e) { /* 非対応の場合は画面内だけで再試行を識別する。 */ }
+      return Promise.resolve(newToken());
+    }
     function fail(text, key) {
       lock(false);
       say(text || '送信できませんでした。通信の状態をご確認のうえ、もう一度「' + label + '」を押してください。入力内容は残っています。うまくいかない場合は、下のメールアドレスへ直接ご連絡ください。', true);
@@ -233,7 +253,7 @@
       say('');
       var bad = check();
       if (bad.length) {
-        say(INVALID, true);
+        say(uncertain ? UNKNOWN + ASK_BY_MAIL : INVALID, true);
         try { el[bad[0]].focus({ preventScroll: true }); } catch (e) { el[bad[0]].focus(); }
         el[bad[0]].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
         return;
@@ -243,33 +263,43 @@
 
       lock(true);
       historyFlag('askPending', true);
-      if (!token) token = newToken();
       var data = {
         company: el.company.value.trim(), name: el.name.value.trim(), email: el.email.value.trim(),
         message: el.message.value.trim(), topic: selected ? selected.s : '',
-        website: el.website ? el.website.value : '', elapsed: Date.now() - shownAt, token: token
+        website: el.website ? el.website.value : ''
       };
+      // 末尾の空白や訂正の取り消しは、送信する内容が同じなら同じ試行として扱う。
+      var same = previous && Object.keys(data).every(function (key) { return previous[key] === data[key]; });
+      if (previous && !same) uncertain = false;
+      var token = same ? Promise.resolve(previous.token) : attemptToken(data);
       var ctl = window.AbortController ? new AbortController() : null;
       // 応答本文の受信も含めて待つ。期限後の応答で次の操作を上書きしない。
-      var timer;
+      var timer, expired = false;
       var deadline = new Promise(function (_, reject) {
         timer = setTimeout(function () {
+          expired = true;
           reject(new Error('timeout'));
           if (ctl) ctl.abort();
         }, 20000);
       });
-      var request = fetch(endpoint, {
-        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(data), redirect: 'follow', credentials: 'omit', signal: ctl ? ctl.signal : undefined
+      var request = token.then(function (id) {
+        if (expired) throw new Error('timeout');
+        data.elapsed = Date.now() - shownAt;
+        data.token = id;
+        previous = data;
+        return fetch(endpoint, {
+          method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(data), redirect: 'follow', credentials: 'omit', signal: ctl ? ctl.signal : undefined
+        });
       }).then(function (r) {
         if (!r.ok) throw new Error('http ' + r.status);
         return r.json();
       });
       Promise.race([request, deadline]).then(function (res) {
         clearTimeout(timer);
-        historyFlag('askPending', false);
         if (res && res.ok === true) {
-          lock(false); token = '';
+          historyFlag('askPending', false);
+          lock(false); previous = null; uncertain = false;
           form.hidden = true; done.hidden = false;
           clearTopicLink(); form.reset(); select(null);
           document.getElementById('consultChoices').hidden = true;
@@ -277,15 +307,21 @@
           done.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
           return;
         }
-        if (res && res.error === 'invalid' && res.fields) {
+        // 結果を読み取れない応答や、前回の結果が不明なままの再試行では、不達を断定しない。
+        if (!res || (res.ok !== false && res.error !== 'invalid' && res.error !== 'busy')) throw new Error('unknown');
+        if (!uncertain) historyFlag('askPending', false);
+        if (res.error === 'invalid' && res.fields) {
           var first = '';
           for (var k in res.fields) if (el[k]) { mark(k, res.fields[k]); first = first || k; }
-          fail(INVALID, first);
-        } else if (res && res.error === 'busy') {
+          fail(uncertain ? UNKNOWN + ASK_BY_MAIL : INVALID, first);
+        } else if (uncertain) {
+          fail(UNKNOWN + ASK_BY_MAIL);
+        } else if (res.error === 'busy') {
           fail('ただいま送信が混み合っています。少し時間をおいて、もう一度お試しください。お急ぎの場合は、下のメールアドレスへ直接ご連絡ください。');
         } else fail();
       }).catch(function () {
         clearTimeout(timer);
+        uncertain = true;
         fail(UNKNOWN + '入力内容は残っています。' + ASK_BY_MAIL);
       });
     });
@@ -296,7 +332,10 @@
         if (sending || form.hidden) return;
         try {
           var state = history.state;
-          if (state && state.askPending === true) say(UNKNOWN + ASK_BY_MAIL, true);
+          if (state && state.askPending === true) {
+            uncertain = true;
+            say(UNKNOWN + ASK_BY_MAIL, true);
+          }
           if (selected || !state || state.askUntouched !== true) return;
         }
         catch (e) { return; }
@@ -312,7 +351,7 @@
         var cur = el.message.value;
         var own = !!cur.trim() && !(untouched && selected && selected.b === cur);
         if (!own) {
-          if (!quiet && d !== selected) { clearTopicLink(); historyFlag('askPending', false); }
+          if (!quiet && d !== selected) { clearTopicLink(); edited(); }
           select(d); el.message.value = d.b; fit(); mark('message', '');
         }
         if (note && own && !quiet) {
@@ -447,7 +486,7 @@
     // 履歴から戻ったときはブラウザによる復元を優先し、文例を自動挿入しない。
     window.addEventListener('pageshow', function (event) {
       setTimeout(function () {
-        if (!event.persisted && nav && nav.type === 'back_forward') F.restore();
+        if (!event.persisted && nav && (nav.type === 'back_forward' || nav.type === 'reload')) F.restore();
         F.fit();
       }, 0);
     });
