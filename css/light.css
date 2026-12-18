@@ -66,3 +66,22 @@
   -webkit-mask-image: linear-gradient(135deg, #000 41%, transparent 59%); mask-image: linear-gradient(135deg, #000 41%, transparent 59%);
   -webkit-mask-size: 300% 300%; mask-size: 300% 300%; -webkit-mask-position: 100% 100%; mask-position: 100% 100%; }
 .lt-vt, .lt-vt *, .lt-vt *::before, .lt-vt *::after{ transition: none !important; }
+/* 光が渡る間も、切り替え後の本文を直接操作できるようにする。 */
+:root.lt-reveal{ view-transition-name: none; }
+/* 固定した相談先が合成時に本文の下へ消えないようにする。 */
+:root.lt-reveal .sbar{ backface-visibility: hidden; }
+:root.lt-reveal::view-transition,
+:root.lt-reveal::view-transition-group(root),
+:root.lt-reveal::view-transition-image-pair(root),
+:root.lt-reveal::view-transition-old(root){ pointer-events: none; }
+@media (prefers-reduced-motion: no-preference){
+  :root.lt-reveal::view-transition-old(root){
+    mask-image: linear-gradient(135deg, transparent 41%, #000 59%);
+    mask-size: 300% 300%;
+    animation: ltReveal 1.4s cubic-bezier(.45, 0, .2, 1) both;
+  }
+  @keyframes ltReveal {
+    from { mask-position: 100% 100%; }
+    to { mask-position: 0% 0%; }
+  }
+}

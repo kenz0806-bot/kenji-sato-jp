@@ -104,15 +104,47 @@
     root.setAttribute('data-tone', t); try { localStorage.setItem('mode', t); } catch (e) {}
     all('[data-tone-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tone-btn') === t)); });
   }
-  // 使えるブラウザーだけ。動きを減らす設定・使えないブラウザーでは今のまま。
+  // 切り替え前の画面だけを重ねる。下のリンクや入力欄はそのまま操作できる。
+  var stopLight;
   function rich(to) {
+    if (stopLight) stopLight();
     if (!document.startViewTransition || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || tone() === to) return false;
+    var vt, events = new AbortController(), applied = false;
+    function show() {
+      if (applied) return;
+      applied = true;
+      apply(to); meta(); names(); labels();
+    }
+    function clear() {
+      if (stopLight !== stop) return;
+      stopLight = null;
+      events.abort();
+      root.classList.remove('lt-vt', 'lt-reveal');
+    }
+    function stop() {
+      if (stopLight !== stop) return;
+      vt.skipTransition();
+      show();
+      clear();
+    }
     root.classList.add('lt-vt');
-    var vt = document.startViewTransition(function () { apply(to); meta(); names(); labels(); });
-    vt.ready.then(function () {
-      root.animate({ maskPosition: ['100% 100%', '0% 0%'], webkitMaskPosition: ['100% 100%', '0% 0%'] }, { duration: 1400, easing: 'cubic-bezier(.45, 0, .2, 1)', pseudoElement: '::view-transition-new(root)', fill: 'both' });
-    }).catch(function () {});
-    vt.finished.then(function () { root.classList.remove('lt-vt'); }, function () { root.classList.remove('lt-vt'); });
+    try {
+      vt = document.startViewTransition(function () {
+        if (stopLight !== stop) return;
+        root.classList.add('lt-reveal');
+        show();
+        // 古いスタイルが残っているときは、明暗だけを切り替える。
+        if (getComputedStyle(root).viewTransitionName !== 'none') vt.skipTransition();
+      });
+    }
+    catch (e) { root.classList.remove('lt-vt'); return false; }
+    stopLight = stop;
+    // 次の操作が始まったら、光の移動を終えて操作結果をすぐに見せる。
+    ['pointerdown', 'keydown', 'focusin', 'wheel', 'scroll', 'pagehide'].forEach(function (type) {
+      window.addEventListener(type, stop, { capture: true, passive: true, signal: events.signal });
+    });
+    vt.ready.catch(function () {});
+    vt.finished.then(clear, clear);
     return true;
   }
   document.addEventListener('click', function (e) {
