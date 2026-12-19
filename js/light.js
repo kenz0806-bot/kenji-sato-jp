@@ -1,28 +1,24 @@
 (function () {
   var root = document.documentElement;
-  var ORDER = ['light', 'dark'], OLD = ['light', 'dark'];
+  var ORDER = ['light', 'dark'];
 
-  var NAMES = {
-    'en-dark': { v: { paper: 'Paper', light: 'Light', dark: 'Dark' }, k: { paper: 'ペーパー', light: 'ライト', dark: 'ダーク' }, lang: 'en' },
-    'en-night': { v: { paper: 'Paper', light: 'Light', dark: 'Night' }, k: { paper: 'ペーパー', light: 'ライト', dark: 'ナイト' }, lang: 'en' },
-    'en-essence': { v: { paper: 'Essence', light: 'Clarity', dark: 'Depth' }, k: { paper: 'エッセンス', light: 'クラリティ', dark: 'デプス' }, lang: 'en' },
-    'kana': { v: { paper: 'ペーパー', light: 'ライト', dark: 'ダーク' }, k: { paper: 'ペーパー', light: 'ライト', dark: 'ダーク' }, lang: 'ja' } };
+  var NAMES = { v: { light: 'Light', dark: 'Dark' }, k: { light: 'ライト', dark: 'ダーク' }, lang: 'en' };
   var WHAT = { light: '明るい画面', dark: '暗い画面' };
-  function nm() { return NAMES[root.getAttribute('data-lt-name')] || NAMES['en-dark']; }
+  function nm() { return NAMES; }
   var NAME = {}, SAY = {};
   function names() { var n = nm(); ORDER.forEach(function (t) { NAME[t] = n.k[t]; SAY[t] = (n.lang === 'en' ? n.v[t] + '（' + n.k[t] + '：' : n.k[t] + '（') + WHAT[t] + '）'; });
     all('[data-tone-btn] .lt-n').forEach(function (e) { var t = e.parentNode.getAttribute('data-tone-btn'); e.textContent = n.v[t]; e.setAttribute('lang', n.lang); });
 
     all('.tcyc').forEach(function (b) { var e = b.querySelector('.lt-cn'); if (!e) { e = document.createElement('span'); e.className = 'lt-cn'; e.setAttribute('aria-hidden', 'true'); b.insertBefore(e, b.firstChild); } e.textContent = n.v[tone()]; e.setAttribute('lang', n.lang); }); }
-  var BG = { paper: '#f3eee4', light: '#f2f0eb', dark: '#0e0e0d' }, BG_A = { paper: '#f3eee4', dark: '#212121', light: '#f5f5f5' };
+  var BG = { light: '#f2f0eb', dark: '#0e0e0d' }, BG_A = { dark: '#212121', light: '#f5f5f5' };
   function all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
   function lt() { return root.getAttribute('data-lt') || 'C'; }
   function ui() { return root.getAttribute('data-lt-ui') || '4'; }
   function now() { return lt() !== 'A' && ui() !== '1'; }
-  function tone() { var t = root.getAttribute('data-tone'); return ORDER.indexOf(t) < 0 ? 'dark' : t; }
+  function tone() { var t = root.getAttribute('data-tone'); return ORDER.indexOf(t) < 0 ? 'light' : t; }
   function meta() { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', (lt() === 'A' ? BG_A : BG)[tone()]); }
   function labels() {
-    var t = tone(), seq = now() ? ORDER : OLD, n = seq[(seq.indexOf(t) + 1) % seq.length];
+    var t = tone(), seq = ORDER, n = seq[(seq.indexOf(t) + 1) % seq.length];
     all('[data-tone-btn]').forEach(function (b) {
       if (!b.hasAttribute('data-lt-al')) b.setAttribute('data-lt-al', b.getAttribute('aria-label') || '');
       var o = b.getAttribute('data-lt-al');
@@ -31,9 +27,9 @@
     if (now()) all('[data-tone-cycle]').forEach(function (b) { b.setAttribute('aria-label', nm().v[t] + '：画面の光。いまは' + NAME[t] + '。押すと' + NAME[n] + 'に替わります'); });
     all('.mode2, .seg').forEach(function (g) { g.setAttribute('aria-label', now() ? '画面の光' : '画面の明るさ'); });
   }
-  function order() { var seq = now() ? ORDER : OLD; all('.mode2, .seg').forEach(function (g) { var a = document.activeElement; seq.forEach(function (t) { var b = g.querySelector('[data-tone-btn="' + t + '"]'); if (b) g.appendChild(b); }); if (a && g.contains(a)) a.focus(); }); }
+  function order() { var seq = ORDER; all('.mode2, .seg').forEach(function (g) { var a = document.activeElement; seq.forEach(function (t) { var b = g.querySelector('[data-tone-btn="' + t + '"]'); if (b) g.appendChild(b); }); if (a && g.contains(a)) a.focus(); }); }
 
-  var INK = { paper: [38, 34, 29, [1, .88, .7, .65]], light: [27, 29, 32, [1, .88, .7, .63]], dark: [236, 232, 224, [1, .88, .7, .52]] };
+  var INK = { light: [27, 29, 32, [1, .88, .7, .63]], dark: [236, 232, 224, [1, .88, .7, .52]] };
   function ink(from, to) {
     if (!root.animate || root.getAttribute('data-lt-ink') === '0' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     var down = to === 'dark', T = 320, t = down ? 128 : 100, f = INK[from], g = INK[to], K = [{ offset: 0 }, { offset: t / T }, { offset: t / T + .0005 }, { offset: 1 }];
@@ -46,7 +42,7 @@
     try { if (ink.a) ink.a.cancel(); ink.a = root.animate(K, { duration: T, easing: 'linear' }); } catch (e) {}
   }
 
-  var HEX = { paper: ['#f3eee4', '#e9e2d4'], light: ['#f2f0eb', '#e7e5df'], dark: ['#0e0e0d', '#1a1a18'] };
+  var HEX = { light: ['#f2f0eb', '#e7e5df'], dark: ['#0e0e0d', '#1a1a18'] };
   function lin(v) { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }
   function gam(v) { v = v <= .0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - .055; return Math.max(0, Math.min(255, Math.round(v * 255))); }
   function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
@@ -177,7 +173,7 @@
 (function () {
   var r = document.documentElement;
   if (r.getAttribute('data-p99') !== 'X') return;
-  var BG = { paper: '#f3eee4', light: '#f2f0eb', dark: '#0e0e0d' };
+  var BG = { light: '#f2f0eb', dark: '#0e0e0d' };
   /* そのページの推奨（html に直書きの data-tone を、head のスクリプトが控えている） */
   function rec() { var t = r.getAttribute('data-p99-rec'); return BG[t] ? t : 'light'; }
   /* 選んだ表示。'' は「選んでいない」、null は「保存が読めない環境」 */

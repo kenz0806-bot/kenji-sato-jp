@@ -30,7 +30,7 @@
     addEventListener('resize', tall);
   }
 
-  var TONES = ['light', 'dark'], TNAME = {paper: 'ペーパー', dark: 'ダーク', light: 'ライト'}, TBG = {paper: '#f3eee4', dark: '#212121', light: '#f2f0eb'};
+  var TONES = ['light', 'dark'], TNAME = {dark: 'ダーク', light: 'ライト'}, TBG = {dark: '#212121', light: '#f2f0eb'};
   function setTone(t, save) { if (TONES.indexOf(t) < 0) t = 'light'; root.setAttribute('data-tone', t); if (save) store('mode', t);
     all('[data-tone-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tone-btn') === t)); });
     var n = TONES[(TONES.indexOf(t) + 1) % TONES.length];

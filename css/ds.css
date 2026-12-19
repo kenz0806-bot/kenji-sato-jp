@@ -25,7 +25,7 @@
 :root:not([data-jt]) .list:not(.sm1) a[href^="contact.html"] .go::before { border-color: var(--fg); }
 :root:not([data-jt]) .list:not(.sm1) a[href^="contact.html"]:hover .go { background: var(--acc); box-shadow: none; }
 :root:not([data-jt]) .jh2 + p.nt { margin: 0 0 32px !important; max-width: none !important; }
-.drawer nav a[aria-current="page"]{ color: var(--acc); }
+.drawer nav a:is([aria-current="page"],[aria-current="location"]){ color: var(--acc); }
 @media (max-width: 639px){
   :root:not([data-jt]) main .kvh:not([class*="ph-"]) { height: 200px !important; aspect-ratio: auto !important; }
   :root:not([data-jt]) main .kvh:is(.ph-about, .ph-auditor) { height: 360px !important; }

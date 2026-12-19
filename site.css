@@ -58,7 +58,7 @@ button{ font: inherit; color: inherit; }
 .top nav > a{ position: relative; padding: 8px 0; font-size: var(--t2); letter-spacing: .1em; white-space: nowrap; transition: color var(--d1) var(--ease); }
 .top nav > a::after{ content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform var(--d1) var(--ease); }
 .top nav > a:hover::after{ transform: none; transform-origin: left; }
-.top nav > a[aria-current="page"]{ color: var(--acc); }
+.top nav > a:is([aria-current="page"],[aria-current="location"]){ color: var(--acc); }
 .mode{ display: inline-flex; align-items: center; gap: 8px; font: 500 var(--t0)/1 var(--en); letter-spacing: .12em; color: var(--fg2); }
 .seg{ display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; }
 .seg button{ display: grid; place-items: center; width: 28px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--fg2); cursor: pointer; transition: background-color var(--d1) var(--ease), color var(--d1) var(--ease); }
@@ -1132,7 +1132,7 @@ k-m{ display: contents; white-space: nowrap !important; }
     outline: 2px solid CanvasText;
     outline-offset: 3px;
   }
-  :is(.top, .drawer) nav a[aria-current="page"] {
+  :is(.top, .drawer) nav a:is([aria-current="page"],[aria-current="location"]) {
     text-decoration: underline;
     text-underline-offset: .25em;
   }
