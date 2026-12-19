@@ -128,9 +128,4 @@
 .fm .rw + .rw{ margin-top: 32px; } .fm b{ display: block; } .fm small{ display: block; font-size: 13px !important; font-weight: 500; color: var(--fg2); }
 .fm .m{ display: flex; align-items: center; gap: clamp(7px, 2.6vw, 16px); height: 32px; margin-top: 10px; } .fm .m i{ width: var(--s); height: var(--s); flex: none; border-radius: 50%; box-sizing: border-box; }
 .fm .lg{ display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 30px; } .fm .lg span{ display: inline-flex; align-items: center; gap: 7px; } .fm .lg i{ width: 11px; height: 11px; border-radius: 50%; box-sizing: border-box; }
-@media (prefers-reduced-motion: no-preference){
-.js .fz .b i{ transition: transform 1.5s cubic-bezier(.3, 0, .2, 1); } .js .fz:not(.in) .b i{ transform: scaleX(0); }
-.js .fz .b i:nth-child(2){ transition-delay: .5s; } .js .fz .b i:nth-child(3){ transition-delay: 1s; } .js .fz .b i:nth-child(4){ transition-delay: 1.5s; }
-.js .fm .m i{ transition: opacity 1.2s ease calc(var(--n) * .09s); } .js .fm:not(.in) .m i{ opacity: 0; }
-}
 @media print{ .fz{ break-inside: avoid; } .fz i, .fz em{ -webkit-print-color-adjust: exact; print-color-adjust: exact; } .fz .b i, .fm .m i{ transform: none !important; opacity: 1 !important; } }

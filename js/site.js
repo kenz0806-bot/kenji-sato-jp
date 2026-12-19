@@ -4,41 +4,7 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function all(s) { return [].slice.call(document.querySelectorAll(s)); }
 
-  var els = all('[data-io]');
-  
-  var tmT0 = performance.now(), tmKey = -1e9;
-  addEventListener('keydown', function (e) { if (/^(PageDown|PageUp|End|Home|ArrowDown|ArrowUp| |Spacebar|Tab)$/.test(e.key)) tmKey = performance.now(); }, true);
-  addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="#"]'); if (a && a.pathname === location.pathname) tmKey = performance.now(); }, true);
-  addEventListener('hashchange', function () { tmKey = performance.now(); });
-  function quick() {
-    var t = performance.now();
-    if ((root.classList.contains('seen') || root.classList.contains('nosm')) && t - tmT0 < 1500) return true;
-    if (t - tmKey < 1200) return true;
-    return !!(window.ndScrollV && window.ndScrollV() > 1600);
-  }
-  function on(e) { if (quick()) { e.classList.add('qk'); requestAnimationFrame(function () { requestAnimationFrame(function () { e.classList.remove('qk'); }); }); } e.classList.add('in'); }
-  /* 自然の写真（.nq）は、画面に入る一画面ぶん手前で読み始める。見えてから読むと、読み進める途中で写真がパッと現れるため（4G 相当で、読み終わりは写真が 2〜6 割見えてから）。見た目と動きは変えない */
-  var nqs = els.filter(function (e) { return e.classList.contains('nq'); }); els = els.filter(function (e) { return !e.classList.contains('nq'); });
-  if (!('IntersectionObserver' in window)) nqs.forEach(function (e) { e.classList.add('in'); });
-  else { var nio = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); nio.unobserve(x.target); } }); }, { rootMargin: '0px 0px 100% 0px' }); nqs.forEach(function (e) { nio.observe(e); }); }
-  if (!('IntersectionObserver' in window)) els.forEach(on);
-  else { var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { on(x.target); io.unobserve(x.target); } }); }, { threshold: .1 }); els.forEach(function (e) { io.observe(e); }); 
-    /* 背の高い章（画面の高さの8倍を超える）は、1割が画面に入ることがない。上端が画面の下から4分の1まで来たら出す。画面の向きや大きさが変わったときも見直す */
-    var rest = els.slice();
-    var tall = function () { rest = rest.filter(function (e) { if (e.classList.contains('in')) return false; var r = e.getBoundingClientRect(); if (r.height > innerHeight * 8 && r.top < innerHeight * .75 && r.bottom > 0) { on(e); io.unobserve(e); return false; } return true; }); };
-    var tio = new IntersectionObserver(tall, { rootMargin: '0px 0px -25% 0px', threshold: 0 }); els.forEach(function (e) { tio.observe(e); });
-    addEventListener('resize', tall);
-  }
-
-  var TONES = ['light', 'dark'], TNAME = {dark: 'ダーク', light: 'ライト'}, TBG = {dark: '#212121', light: '#f2f0eb'};
-  function setTone(t, save) { if (TONES.indexOf(t) < 0) t = 'light'; root.setAttribute('data-tone', t); if (save) store('mode', t);
-    all('[data-tone-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tone-btn') === t)); });
-    var n = TONES[(TONES.indexOf(t) + 1) % TONES.length];
-    all('[data-tone-cycle]').forEach(function (b) { b.setAttribute('aria-label', '画面の明るさ: いまは' + TNAME[t] + '。押すと' + TNAME[n] + 'に切り替わります'); });
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', TBG[t]); }
-  all('[data-tone-btn]').forEach(function (b) { b.addEventListener('click', function () { setTone(b.getAttribute('data-tone-btn'), true); }); });
-  all('[data-tone-cycle]').forEach(function (b) { b.addEventListener('click', function () { var c = root.getAttribute('data-tone'); if (TONES.indexOf(c) < 0) c = 'light'; setTone(TONES[(TONES.indexOf(c) + 1) % TONES.length], true); }); });
-  setTone(root.getAttribute('data-tone') || 'light');
+  all("[data-io]").forEach(function (e) { e.classList.add("in"); });
 
   function setAcc(a) { if (a === 'fuji') root.removeAttribute('data-acc'); else root.setAttribute('data-acc', a); store('acc', a);
     all('[data-acc-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-acc-btn') === a)); }); }
@@ -49,67 +15,451 @@
   function bg(on) { Array.prototype.forEach.call(document.body.children, function (el) { if (el === dr || el.contains(mb) || el.tagName === 'SCRIPT') return; if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }); }
   function closeDr(back) { if (!dr || !dr.classList.contains('open')) return; dr.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.textContent = 'Menu'; document.body.style.overflow = ''; bg(false); if (back) mb.focus(); }
   if (mb && dr) {
+    dr.addEventListener('click', function(e) {
+      var a = e.target.closest('a[href]');
+      if (a && a.hash && a.pathname === location.pathname) closeDr(false);
+    });
     mb.addEventListener('click', function () { var o = dr.classList.toggle('open'); mb.setAttribute('aria-expanded', String(o)); mb.textContent = o ? 'Close' : 'Menu'; document.body.style.overflow = o ? 'hidden' : ''; bg(o); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDr(true); });
     window.addEventListener('resize', function () { if (dr.classList.contains('open') && getComputedStyle(mb).display === 'none') closeDr(false); });
   }
 
-  var sb = document.querySelector('.sbar');
-  if (sb && 'IntersectionObserver' in window) {
-    var first = document.querySelector('main .hero, main .kv, main .dh, main .ph1'), seen = new Set();
-    var to = sb.getAttribute('href');
-    var away = all('.cta, footer').concat(all('main a[href]').filter(function (a) { return a.getAttribute('href') === to && !a.closest('.cta'); }));
-    var upd = function () { root.classList.toggle('sb-on', !(first && seen.has(first)) && !away.some(function (e) { return seen.has(e); })); };
-    var sio = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) seen.add(x.target); else seen.delete(x.target); }); upd(); }, { threshold: 0 });
-    if (first) sio.observe(first); away.forEach(function (e) { sio.observe(e); });
+  // 下部の案内は本文の位置にかかわらず同じ場所に置く。
+  // 読み込み直後は :target の反映を待たず、指定された項目を開く。
+  function openLinkedDetail() {
+    if (!location.hash) return;
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    var target = document.getElementById(id);
+    if (target && target.matches('details.guide-detail')) target.open = true;
   }
-
+  addEventListener('hashchange', openLinkedDetail);
+  // 同じ項目を閉じてから、同じリンクを選んだ場合は hashchange が起きない。
+  document.addEventListener('click', function (e) {
+    if (!location.hash || e.defaultPrevented || e.button !== 0 ||
+        e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a.href === location.href && !a.target) openLinkedDetail();
+  });
+  openLinkedDetail();
   all('a.totop').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      var r = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      try { window.scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' }); } catch (x) { window.scrollTo(0, 0); }
+      try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (x) { window.scrollTo(0, 0); }
       var m = document.getElementById('main'); if (m) { try { m.focus({ preventScroll: true }); } catch (x) {   } }
     });
   });
 
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  all('.fq details').forEach(function (dt) {
-    var sm = dt.querySelector('summary'), body = dt.querySelector('summary + *'); if (!sm || !body || !body.animate || reduce) return;
-    sm.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (dt.open) {
-        var a = body.animate([{ height: body.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 400, easing: 'cubic-bezier(.22,.61,.36,1)' });
-        body.style.overflow = 'hidden'; a.onfinish = function () { dt.open = false; body.style.overflow = ''; };
-      } else {
-        dt.open = true; var h = body.offsetHeight; body.style.overflow = 'hidden';
-        var b = body.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.22,.61,.36,1)' });
-        b.onfinish = function () { body.style.overflow = ''; };
-      }
-    });
-  });
-
-  function lift() { root.classList.remove('pt-out'); if (root.classList.contains('pt-in')) { requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('pt-go'); root.classList.remove('pt-in'); setTimeout(function () { root.classList.remove('pt-go'); }, 1300); }); }); } }
-  lift();
+  // 開閉自体は標準の details に任せる。連続した操作も直ちに反映される。
   window.addEventListener('pageshow', function (e) { if (e.persisted) {
     root.classList.remove('pt-out', 'pt-in', 'pt-go');
     // 履歴から復帰したときは本文を再び操作可能にする。
     if (mb && dr && dr.classList.contains('open')) closeDr(dr.contains(document.activeElement));
   } });
-  
-  var PT = false;
-  document.addEventListener('click', function (e) {
-    if (!PT || reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
-    var href = a.getAttribute('href');
-    if (!href || a.target === '_blank' || a.hasAttribute('download') || /^(https?:|mailto:|tel:|#)/.test(href) || /\.pdf($|#)/.test(href)) return;
-    var u; try { u = new URL(href, location.href); } catch (x) { return; }
-    if (u.origin !== location.origin) return;
-    if (u.pathname === location.pathname && u.search === location.search) { closeDr(); return; }
-    e.preventDefault(); closeDr();
-    try { sessionStorage.setItem('pt', '1'); } catch (x) {   }
-    root.classList.add('pt-out');
-    setTimeout(function () { location.href = u.href; }, 520);
+})();
+// ページ内の行き先を、書体と画像の読み込み後にも合わせる。
+// 読み手が操作した後は位置を動かさない。
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('nosm')) return;
+  var moved = false, done = false, timer, observer;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+    addEventListener(type, function () { moved = true; }, { once: true, passive: true });
+  });
+  function fit() {
+    if (moved || done || !location.hash) return;
+    var target;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+    if (!target) return;
+    var example = /^#ask-/.test(location.hash);
+    var form = document.getElementById('askForm');
+    // 文例を指定したときは内容へ。初めての相談では、送信後の流れと入力欄を見渡せる位置へ。
+    if (form && (example || target.id === 'form') && form.getClientRects().length) {
+      var choices = form.querySelector('#consultChoices:not([hidden]) summary');
+      var message = form.querySelector('textarea');
+      if (choices && message) {
+        var pad = getComputedStyle(root);
+        var room = innerHeight - (parseFloat(pad.scrollPaddingTop) || 0) - (parseFloat(pad.scrollPaddingBottom) || 0);
+        var input = getComputedStyle(message);
+        var first = message.getBoundingClientRect().top + parseFloat(input.paddingTop) + 2 * parseFloat(input.lineHeight);
+        if (example) target = choices;
+        else if (first - target.getBoundingClientRect().top > room) {
+          target = first - form.getBoundingClientRect().top <= room ? form : choices;
+        }
+      }
+    } else if (example) target = document.getElementById('form') || target;
+    target.scrollIntoView({ block: 'start' });
+    if (example || target === form || (form && form.contains(target))) return target;
+  }
+  function end() {
+    if (done) return;
+    var target = fit();
+    done = true;
+    if (target) {
+      try { target.focus({ preventScroll: true }); } catch (e) { }
+    }
+    if (observer) observer.disconnect();
+    root.classList.remove('nosm');
+  }
+  function calm() { clearTimeout(timer); timer = setTimeout(end, 600); }
+  addEventListener('load', function () {
+    var fonts = (document.fonts && document.fonts.ready) || Promise.resolve();
+    fonts.then(function () {
+      requestAnimationFrame(function () {
+        fit();
+        if (window.ResizeObserver) {
+          observer = new ResizeObserver(function () { fit(); calm(); });
+          observer.observe(document.body);
+        }
+        calm();
+        setTimeout(end, 4000);
+      });
+    });
   });
 })();
-;(function(){var r=document.documentElement;if(!r.classList.contains('nosm'))return;var moved=false,done=false,q=0,ro=null;['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){moved=true;},{once:true,passive:true});});function fit(){if(moved||done||!location.hash)return;var t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}if(t&&/^#ask-/.test(location.hash))t=document.getElementById('form')||t;if(t)t.scrollIntoView({block:'start'});}function end(){if(done)return;fit();done=true;if(!moved&&/^#ask-/.test(location.hash)){var h=document.getElementById('form');if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true});}catch(e){}}}if(ro)ro.disconnect();r.classList.remove('nosm');}function calm(){clearTimeout(q);q=setTimeout(end,600);}addEventListener('load',function(){var f=(document.fonts&&document.fonts.ready)||Promise.resolve();f.then(function(){requestAnimationFrame(function(){fit();if(window.ResizeObserver){ro=new ResizeObserver(function(){fit();calm();});ro.observe(document.body);}calm();setTimeout(end,4000);});});});})();
+
+// 読む位置と装飾を分離する。見出しや本文の表示は監視やタイマーに依存しない。
+(function startMotion() {
+  'use strict';
+  const root = document.documentElement;
+  const get = s => document.querySelector(s);
+  const all = s => Array.from(document.querySelectorAll(s));
+  const css = getComputedStyle(root);
+  // WebKit では defer の実行時に外部スタイルがまだ届いていない場合がある。
+  if (!css.getPropertyValue('--ease') && document.readyState !== 'complete') {
+    window.addEventListener('load', startMotion, {once:true});
+    return;
+  }
+  // 明暗切替の追加処理が届かない場合も、二つのボタンを使えるようにする。
+  const toneGroup = get('.top .mode2');
+  if (toneGroup) {
+    const setFallback = tone => {
+      root.dataset.tone = tone;
+      toneGroup.querySelectorAll('[data-tone-btn]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.toneBtn === tone));
+      });
+      const meta = get('meta[name="theme-color"]');
+      const bg = css.getPropertyValue('--bg').trim();
+      if (meta && bg) meta.content = bg;
+    };
+    setFallback(root.dataset.tone);
+    toneGroup.addEventListener('click', event => {
+      if (toneGroup.classList.contains('tone-ready')) return;
+      const button = event.target.closest('[data-tone-btn]');
+      if (!button) return;
+      setFallback(button.dataset.toneBtn);
+      try { localStorage.setItem('mode',root.dataset.tone); } catch (_) {}
+    });
+  }
+  const ms = key => parseFloat(css.getPropertyValue(key)) * 1000;
+  const ease = () => css.getPropertyValue('--ease').trim();
+  const distance = () => parseFloat(css.getPropertyValue('--shift'));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  const hover = matchMedia('(hover: hover)');
+  const allows = () => root.classList.contains('js') && !reduce.matches &&
+    !!Element.prototype.animate && !!ms('--dur-m') && !!ease() && Number.isFinite(distance()) && !document.hidden;
+  const running = new Set();
+  let until = 0;
+  function quiet(duration = 0) {
+    until = performance.now() + duration;
+    for (const stop of [...running]) stop();
+  }
+  window.ksMotion = {quiet};
+  const busy = () => running.size || performance.now() < until || root.classList.contains('tone-changing');
+  function play(node, frames, options = {}, cleanup = () => {}) {
+    if (!allows()) { cleanup(); return; }
+    const animation = node.animate(frames, {duration:ms('--dur-m'), easing:ease(), ...options});
+    function end(completed) {
+      if (!running.delete(stop)) return;
+      cleanup(completed);
+      if (!running.size) update();
+    }
+    function stop() { animation.cancel(); end(); }
+    running.add(stop);
+    animation.finished.then(() => end(true), () => end(false));
+  }
+  function ornament(parent, cls) {
+    const el = document.createElement('span');
+    el.className = cls;
+    el.setAttribute('aria-hidden','true');
+    parent.append(el);
+    return el;
+  }
+  const rise = () => [{opacity:.4, transform:'translateY(' + distance() + 'px)'}, {opacity:1, transform:'none'}];
+  const draw = [{transform:'scaleX(0)'}, {transform:'scaleX(1)'}];
+  const intro = get('.aa-id');
+  let onCover = false;
+  if (intro && allows() && !location.hash && !root.classList.contains('seen') && !scrollY) {
+    const photo = get('.aa-ph picture img');
+    onCover = true;
+    const lines = all('.aa-t,.aa-j');
+    const zoom = 'scale(1.06)';
+    // 最初に文字を読めるように保つ。写真は二行が止まってから静かに引く。
+    if (photo) photo.style.transform = zoom;
+    let pending = lines.length, interrupted = false;
+    function afterLine(completed) {
+      if (!completed) interrupted = true;
+      if (--pending || !photo) return;
+      photo.style.removeProperty('transform');
+      if (interrupted || !allows() || scrollY || photo.hidden) { onCover = false; return; }
+      play(photo,[{transform:zoom},{transform:'none'}],{duration:ms('--dur-photo')}, () => { onCover = false; });
+    }
+    lines.forEach((p,i) => {
+      const frames = [
+        {opacity:.88,transform:'translateY('+distance()+'px)',clipPath:'inset(-10% -2% 12%)'},
+        {opacity:1,transform:'none',clipPath:'inset(-10% -2%)'}
+      ];
+      play(p,frames,{duration:ms('--dur-l'),delay:i*ms('--stagger'),fill:'backwards'},afterLine);
+    });
+  }
+
+    function settlePoints(element, play) {
+    const mark = element.matches('.ex-mk') ? element : element.querySelector('.ex-mk');
+    if (!mark) return;
+    const duration = ms('--dur-l');
+    const shape = mark.dataset.mark;
+    const offsets = {
+      row:  [[-1,-7],[0,2],[0,7],[2,-4],[1,4],[-1,-6],[1,7],[0,-3]],
+      grid: [[-3,3],[2,-6],[4,1],[3,2],[5,-4],[-4,-1],[-2,4],[2,-4]],
+      ring: [[-3,6],[5,-4],[-7,3],[5,3],[2,-8],[-4,5],[8,-2],[-6,-4]]
+    };
+    const shift = (x, y) => 'translate(' + x + 'px,' + y + 'px)';
+    const rest = {transform:'none'};
+    mark.querySelectorAll('circle:not(.k)').forEach((dot, i) => {
+      const frames = [{transform:shift(...offsets[shape][i])}];
+      if (shape === 'ring') {
+        // 升目を経て、元の輪に戻す。
+        const snap = n => Math.round((n - 30) / 12) * 12 + 30 - n;
+        frames.push({transform:shift(snap(dot.cx.baseVal.value), snap(dot.cy.baseVal.value)), offset:.8});
+      }
+      frames.push(rest);
+      play(dot, frames, {duration});
+    });
+    if (shape === 'grid') {
+      const line = x => 'translateX(' + x + 'px) scaleX(0)';
+      play(mark.querySelector('path'), [
+        {transform:line(18)}, {transform:line(18), offset:.66},
+        {transform:'translateX(18px) scaleX(1)', offset:.9},
+        {transform:'translateX(18px) scaleX(1)', offset:.97},
+        {transform:line(42)}
+      ], {duration});
+    }
+    const accent = {transform:shift(0,-3), opacity:.65};
+    play(mark.querySelector('.k'), [
+      accent, {...accent, offset:.8}, {transform:'none', opacity:1}
+    ], {duration});
+  }
+
+  // 罫線の幅、太さ、色を元の組版から取る。別の線は足さない。
+  function rule(el, edge, carrier = el) {
+    const s = getComputedStyle(el);
+    if (!parseFloat(s.getPropertyValue('border-'+edge+'-width')) || !el.offsetWidth) return false;
+    const color = s.getPropertyValue('border-'+edge+'-color');
+    const host = getComputedStyle(carrier).position === 'static';
+    if (host) carrier.classList.add('stroke-host');
+    const track = ornament(carrier, 'stroke-track');
+    track.style[edge] = '-1px';
+    const line = ornament(track, 'stroke-ink');
+    line.style.color = color;
+    play(line, draw, {}, () => {
+      track.remove();
+      if (host) carrier.classList.remove('stroke-host');
+    });
+    return true;
+  }
+  function arrive(el) {
+    if (el.matches('.ex-mk')) return settlePoints(el,play);
+    if (el.matches('.guide-list,.list:not(a),.news')) {
+      const items = Array.from(el.children);
+      // 対比しやすいよう行は最初から読める状態にする。罫線は動かさず文字だけを整える。
+      if (items.length && items.length <= 6 && el.matches('.guide-list')) {
+        const beat = ms('--stagger');
+        const cap = beat * 5;
+        items.forEach((item,i) => {
+          const link = item.querySelector(':scope > a');
+          if (!link) return;
+          const delay = Math.min(i * beat,cap - beat);
+          const duration = Math.min(ms('--dur-s'),cap - delay);
+          play(link,[{opacity:.78},{opacity:1}],{delay,duration,fill:'backwards'});
+        });
+      }
+      if (items.length) {
+        const first = items[0];
+        if (!rule(first,'top') && first.firstElementChild?.matches('a')) rule(first.firstElementChild,'top');
+        rule(el,'bottom',items[items.length - 1]);
+      }
+      return;
+    }
+    if (el.matches('div.sh')) {
+      if (rule(el, 'top')) return;
+    }
+    if (el.matches('.jh2') && el.closest('.blk2')) {
+      const prev = el.closest('.blk2').previousElementSibling;
+      if (prev && prev.matches('.blk2') && rule(prev,'bottom')) return;
+    }
+    play(el,rise());
+  }
+  // 一画面で複数の区切りを越えても、一度に動かすのは一つだけ。
+  const targets = 'main div.sh,main .jh2,main .guide-list,main .ex-mk,main .list:not(a),main .news,main .note-take';
+  let scrolling = false, lastY = scrollY, frame = 0;
+  if (allows() && window.IntersectionObserver) {
+    const once = new IntersectionObserver(entries => {
+      const incoming = entries.filter(e => e.isIntersecting);
+      for (const e of incoming) once.unobserve(e.target);
+      if (!allows() || scrolling || busy() || location.hash && root.classList.contains('nosm')) return;
+      incoming.sort((a,b) => Number(b.target.matches('.ex-mk')) - Number(a.target.matches('.ex-mk')));
+      for (const e of incoming) {
+        if (e.boundingClientRect.bottom < 0 || e.boundingClientRect.top < innerHeight * .42) continue;
+        arrive(e.target);
+        if (busy()) break;
+      }
+    }, {rootMargin:'0px 0px 12px 0px'});
+    all(targets).forEach(el => once.observe(el));
+  }
+
+  const nav = get('.guide-nav .subnav');
+  const links = nav ? Array.from(nav.querySelectorAll('a[href^="#"]')).map(a =>
+    ({a, section:document.getElementById(a.hash.slice(1))})).filter(l => l.section) : [];
+  const article = get('main.yh .doc');
+  let read, current;
+  function position() {
+    frame = 0;
+    const delta = Math.abs(lastY-scrollY);
+    scrolling = delta > innerHeight * .33;
+    if ((scrolling || (onCover && scrollY && delta)) && running.size && !get('#askDone:not([hidden])')) quiet();
+    lastY = scrollY;
+    if (intro) {
+      const title = intro.getBoundingClientRect();
+      root.classList.toggle('aa-hid', title.bottom > 64 && title.top < innerHeight);
+    }
+    if (article && allows()) {
+      if (!read) read = ornament(document.body,'reading-rule');
+      const box = article.getBoundingClientRect();
+      const portion = (innerHeight - box.top) / Math.max(1,box.height);
+      if (!busy()) read.style.transform = 'scaleX(' + Math.min(1,Math.max(0,portion)) + ')';
+    } else if (read) { read.remove(); read = null; }
+    if (!links.length) return;
+    const top = Math.min(280, Math.max(165, innerHeight * .26));
+    let next;
+    for (const link of links) {
+      if (link.section.getBoundingClientRect().top <= top) next = link.a;
+    }
+    if (next === current) return;
+    if (current) current.removeAttribute('aria-current');
+    current = next;
+    if (!current) return;
+    current.setAttribute('aria-current', 'location');
+    if (nav.scrollWidth <= nav.clientWidth || nav.querySelector('a:focus-visible')) return;
+    const box = nav.getBoundingClientRect(), pos = current.getBoundingClientRect();
+    if (pos.left < box.left) nav.scrollLeft += pos.left - box.left;
+    else if (pos.right > box.right) nav.scrollLeft += pos.right - box.right;
+  }
+  function update() { if (!frame) frame = requestAnimationFrame(position); }
+  ['scroll','resize','pageshow','load','hashchange'].forEach(type => addEventListener(type,update,{passive:true}));
+  document.addEventListener('toggle',update,true);
+  if (document.fonts) document.fonts.ready.then(update);
+  update();
+
+  // キーボードとタップにも同じ応答を返す。複数行のリンクは行ごとに線を引く。
+  let lastLink;
+  function clearLine() {
+    if (!lastLink) return;
+    lastLink.querySelectorAll('.stroke-ink').forEach(el => el.remove());
+    lastLink.classList.remove('line-active','stroke-host');
+    lastLink.querySelector('.zn')?.classList.remove('stroke-host');
+    lastLink = null;
+  }
+  function enter(a, tap) {
+    if (!a || !allows() || root.classList.contains('tone-changing')) return;
+    if (lastLink === a && !tap) return;
+    quiet();
+    clearLine();
+    const arrow = a.querySelector('.go'), num = a.querySelector('.zn');
+    const duration = ms('--dur-s');
+    lastLink = a;
+    if (arrow) {
+      const step = {transform:'translateX(' + (distance()/2) + 'px)'};
+      play(arrow, [{transform:'none'},step,{transform:'none'}], {duration});
+    }
+    if (num) {
+      num.classList.add('stroke-host');
+      const line = ornament(num,'stroke-ink');
+      play(line,draw,{duration},() => {
+        if (tap || !a.matches(':hover,:focus-visible')) line.remove();
+      });
+    }
+    if (arrow || num || !a.matches('.ln,.lk,.bd2 p a,.bd2 dd a,.nt a,.dlead a,.ft a,.crumb a,.top nav a:not(.ob),.hero-b .eb a')) return;
+    const rects = Array.from(a.getClientRects()).filter(r => r.width && r.height);
+    if (!rects.length) return;
+    const origin = rects[0];
+    if (getComputedStyle(a).position === 'static') a.classList.add('stroke-host');
+    a.classList.add('line-active');
+    for (const r of rects) {
+      const line = ornament(a,'stroke-ink');
+      Object.assign(line.style,{top:(r.bottom-origin.top-1)+'px',left:(r.left-origin.left)+'px',right:'auto',width:r.width+'px'});
+      play(line,draw,{duration},() => { if (tap) line.remove(); });
+    }
+  }
+  function leave(a) {
+    if (a !== lastLink || !a) return;
+    const lines = a.querySelectorAll('.stroke-ink');
+    quiet();
+    lastLink = null;
+    a.classList.remove('line-active');
+    if (!lines.length) {
+      a.classList.remove('stroke-host');
+      a.querySelector('.zn')?.classList.remove('stroke-host');
+    }
+    lines.forEach(line => {
+      line.style.transformOrigin = 'right';
+      play(line,[...draw].reverse(),{duration:ms('--dur-s')},() => {
+        line.remove();
+        if (a !== lastLink) {
+          a.classList.remove('stroke-host');
+          a.querySelector('.zn')?.classList.remove('stroke-host');
+        }
+      });
+    });
+  }
+  const linkOf = e => e.target.closest && e.target.closest('a[href]');
+  document.addEventListener('pointerover', e => {
+    const a = linkOf(e);
+    if (hover.matches && e.pointerType === 'mouse' && a && !a.contains(e.relatedTarget)) enter(a,false);
+  });
+  document.addEventListener('pointerout', e => {
+    const a = linkOf(e);
+    if (a && !a.contains(e.relatedTarget) && !a.matches(':focus-visible')) leave(a);
+  });
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') enter(linkOf(e),true);
+  },{passive:true});
+  document.addEventListener('focusin', e => {
+    const a = linkOf(e);
+    if (a && a.matches(':focus-visible')) enter(a,false);
+  });
+  document.addEventListener('focusout',e => leave(linkOf(e)));
+  function reset() { quiet(); clearLine(); update(); }
+  if (reduce.addEventListener) reduce.addEventListener('change',reset);
+  ['beforeprint','pagehide'].forEach(type => addEventListener(type,reset));
+  // 初回やアドレスバーの開閉でも resize が届く。折り返しが変わる時だけ止める。
+  let lineWidth = root.clientWidth;
+  addEventListener('resize', () => {
+    if (root.clientWidth === lineWidth) return;
+    lineWidth = root.clientWidth;
+    reset();
+  });
+
+  const done = get('#askDone');
+  if (done) {
+    const title = done.querySelector('.state');
+    const mark = document.createElement('span');
+    mark.className = 'sent-mark';
+    mark.setAttribute('aria-hidden','true');
+    title.prepend(mark);
+    new MutationObserver(() => {
+      if (done.hidden) return;
+      quiet();
+      play(mark,[{opacity:.4,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}]);
+    }).observe(done,{attributes:true,attributeFilter:['hidden']});
+  }
+})();

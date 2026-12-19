@@ -36,27 +36,11 @@
 .gut:has(> .kv){ padding-left: 0 !important; padding-right: 0 !important; }
 .kv{ aspect-ratio: auto !important; height: clamp(360px, 62vh, 640px); }
 .kv .cap{ left: var(--gx) !important; right: var(--gx) !important; }
-.nd-ty .nd-c{ opacity: 0; transition: opacity .5s cubic-bezier(.25, .1, .25, 1); }
-.nd-ty .nd-c.on{ opacity: 1; }
-.nd-still{ transform: none !important; opacity: 1 !important; transition: none !important; animation: none !important; clip-path: none !important; }
 @media (max-width: 767px){
   :root{ --gx: 20px; }
   .kv{ height: 56vh; }
 }
-@media (prefers-reduced-motion: reduce){
-  .nd-ty .nd-c{ opacity: 1; transition: none; }
-}
-@media (prefers-reduced-motion: no-preference){
-  .nd-js .duo2 figure.nd-ph, .nd-js .kv.nd-ph::before{ clip-path: inset(100% 0 0 0); transition: clip-path var(--nd-d, 1.6s) cubic-bezier(.16, 1, .3, 1) .1s, transform calc(var(--nd-d, 1.6s) * 1.4) cubic-bezier(.16, 1, .3, 1) .1s, opacity .3s ease-out; }
-  .nd-js .kv.nd-ph::before{ transform: scale(1.06); }
-  .nd-js .duo2 figure.nd-ph.nd-in, .nd-js .kv.nd-ph.nd-in::before{ clip-path: inset(0 0 0 0); transform: none; }
-}
-.duo2 > a .ja, .news > a b, .more{ background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .6s cubic-bezier(.16, 1, .3, 1); padding-bottom: 2px; }
-.duo2 > a:hover .ja, .duo2 > a:focus-visible .ja, .news > a:hover b, .news > a:focus-visible b, .more:hover, .more:focus-visible{ background-size: 100% 1px; }
-.news > a .go, .more .go, .row .go{ transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
-.news > a:hover .go, .news > a:focus-visible .go, .more:hover .go, .row:hover .go{ transform: translateX(6px); }
-.duo2 > a:hover .ring::before{ transform: translateX(4px); }
-.duo2 > a:hover .ring::after{ transform: translateX(4px) rotate(45deg); }
+.duo2 > a .ja, .news > a b, .more{ background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; }
 .kvh .cap{ flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; bottom: clamp(24px, 4vw, 56px) !important; }
 .kvh .cap h1{ opacity: .62; }
 :root[data-tone="paper"] .kvh .cap h1{ opacity: .67; }
@@ -87,8 +71,7 @@ main :is(.news b.ph, p.intro){ font-size: var(--nd-4) !important; font-weight: 5
 main .cap .nm{ font-size: var(--nd-h) !important; }
 .nxt .to, .nxt .to span{ font-size: var(--nd-x) !important; line-height: 1.5 !important; letter-spacing: .05em !important; }
 .nxt .k{ font-size: var(--nd-2) !important; }
-.nxt .to > .l > span{ background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .6s cubic-bezier(.16, 1, .3, 1); }
-.nxt:hover .to > .l > span, .nxt:focus-visible .to > .l > span{ background-size: 100% 1px; }
+.nxt .to > .l > span{ background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; }
 .duo2{ grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) !important; align-items: start; }
 .duo2 > a.nd-sub figure{ aspect-ratio: 1 / 1 !important; }
 .duo2 > a.nd-main figure{ aspect-ratio: 3 / 2 !important; }
@@ -110,15 +93,8 @@ main > section.sec > .sh + *{ margin-top: 0 !important; }
 .duo2 > a .ja, .news > a b, .more, .nxt .to > .l > span{
   background: none !important; padding-bottom: 2px;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em;
-  text-decoration-color: transparent; transition: text-decoration-color .3s ease-out;
+  text-decoration-color: transparent;
 }
-.duo2 > a:hover .ja, .duo2 > a:focus-visible .ja, .news > a:hover b, .news > a:focus-visible b,
-.more:hover, .more:focus-visible, .nxt:hover .to > .l > span, .nxt:focus-visible .to > .l > span{ text-decoration-color: currentColor; transition-duration: 0s; }
-.duo2 > a:hover figure, .duo2 > a:focus-visible figure{ opacity: .8; transition-duration: 0s !important; }
-.news > a:hover .go, .news > a:focus-visible .go, .more:hover .go, .row:hover .go,
-.duo2 > a:hover .ring::before, .duo2 > a:hover .ring::after{ transform: none !important; }
-.duo2 > a:hover .ring::after{ transform: rotate(45deg) !important; }
-.nd-ty{ overflow-wrap: anywhere; }
 @media (max-width: 767px){ .top-news .sh{ flex-wrap: wrap; } .top-news .sh h2{ flex: 1 1 100%; min-width: 0; } }
 main :is(.jh2 .jt, .sh h2 .ja, .duo2 .ja, p.pr > span, li:not(.simple3 > li) > b, .dh .dt, .dh .dt .l, .dh .dt span, .kv .cap .sub, .simple-l, .cta .state, p.state, .say, .sl, .sl span, .hand .hh, h3.state, .nxt .to, .nxt .to span,
       .dlead > p, li > h3, .era > h3, .stk > h2.ct-s, p.lead, .simple3 .h, .pan > b, p > b, .rw-ja, .ea-ja, .hb > span, .zl-m > b, details > summary, h3.asks-h, .news b.ph, p.intro){

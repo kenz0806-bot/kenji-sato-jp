@@ -1,0 +1,41 @@
+@media print {
+  body:has(main:is(.p-sample-jsox, .yh)) :is(.top .mode2, .crumb, .ptop, footer) {
+    display: none !important;
+  }
+  body:has(main:is(.p-sample-jsox, .yh)) .top {
+    position: static !important;
+    height: auto !important;
+  }
+  main#main:is(.p-sample-jsox, .yh) { --ys: 8mm; --yx: 0px; }
+  main#main:is(.p-sample-jsox, .yh) :is(.dh, .blk2) {
+    display: block !important;
+    padding: 8mm 0 0 !important;
+    margin-inline: 0 !important;
+    break-inside: auto;
+  }
+  main#main:is(.p-sample-jsox, .yh) :is(.jh2, .dh .dt, .sc-h, .gh) {
+    break-after: avoid;
+    margin-block: 0 3mm !important;
+  }
+  main#main:is(.p-sample-jsox, .yh) :is(.dlead, .bd2, .rw2, .pp, .fn, .koe) {
+    margin-top: 4mm !important;
+    padding-top: 0 !important;
+  }
+  main#main:is(.p-sample-jsox, .yh) :is(tr, .rw2 > div, figure, .koe, .ks-sheet, .doc > .blk2:last-of-type, .bd2 p) {
+    break-inside: avoid;
+  }
+  main#main.p-sample-jsox .tbw { overflow: visible; }
+  main#main.p-sample-jsox :is(.tb tr, .rw2 > div) { padding-block: 3mm !important; }
+  main#main.p-sample-jsox .tb td { padding-block: 1px !important; }
+  main#main.p-sample-jsox .sc-h:not(:first-child) { margin-top: 5mm !important; }
+  main#main.p-sample-jsox .sample-note { break-after: avoid; }
+  main#main.p-sample-jsox .blk2:not(:has(.tbw)) { break-inside: avoid; }
+  main#main.yh .koe { padding-block: 2mm !important; }
+  main#main.yh .doc > .koe-e { break-before: avoid; }
+  :root[data-jt] main#main.yh .bd2 .fz,
+  :root[data-jt] main#main.yh .blk2:not(.yh-ref) .bd2 .rw2 > div + div {
+    margin-top: 6mm !important;
+  }
+  main#main.yh .bd2 .rw2:has(+ .fz) > div:last-child { break-after: avoid; }
+  main#main.yh .doc .blk2:has(.sx-jsox-handover) { break-inside: avoid; }
+}

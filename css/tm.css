@@ -1,16 +1,9 @@
-:root{ --tm-arrive: cubic-bezier(.16, 1, .3, 1); }
-.pat::before{ animation: none !important; }
 .js [data-io] .jh2 .jt::before,
-.js [data-io]:not(.in) .jh2 .jt::before{ transform: none !important; opacity: 1 !important; transition: none !important; }
-.js .rv{ transition-timing-function: var(--tm-arrive) !important; }
-.js .hero .hero-r.rv{ transition-delay: 2.1s !important; }
-@media (prefers-reduced-motion: reduce){ .js .hero::before{ transform: none !important; transition: none !important; } }
-.js .qk .rv, .js .qk.rv, .js .qk .l > span{ transition: none !important; }
-.js .qk.hero::before{ transition: none !important; }
-.js .rv:is(.act, .btns, .formbox, .mailbox, .subnav), .js a.ob.rv{ opacity: 1 !important; transform: none !important; transition: none !important; }
-.js .rv:focus-within{ opacity: 1 !important; transform: none !important; transition-delay: 0s !important; }
+.js [data-io]:not(.in) .jh2 .jt::before{ transform: none !important; opacity: 1 !important; }
+@media (prefers-reduced-motion: reduce){ .js .hero::before{ transform: none !important; } }
+.js .rv:is(.act, .btns, .formbox, .mailbox, .subnav), .js a.ob.rv{ opacity: 1 !important; transform: none !important; }
+.js .rv:focus-within{ opacity: 1 !important; transform: none !important; }
 html:not(.js)[data-p99="X"] :is(.mode2, .tcyc, .drawer .mode){ display: none !important; }
-:root.p99-snap, :root.p99-snap *, :root.p99-snap *::before, :root.p99-snap *::after{ transition: none !important; }
 @media (forced-colors: active){
   :root[data-p99="X"] :is(.mode2, .seg) button[aria-pressed="true"]{ text-decoration: underline; text-underline-offset: 6px; }
   :root[data-p99="X"] :is(.mode2, .seg) button[aria-pressed="true"]::before{ forced-color-adjust: none; background: ButtonText !important; }

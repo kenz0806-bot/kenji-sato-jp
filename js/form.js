@@ -23,6 +23,16 @@
     } catch (e) { old(); }
   }
 
+  function showForm(target) {
+    try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  function returnLabel(text) {
+    var link = document.getElementById('formReturnLabel');
+    if (link) link.textContent = text;
+  }
+
   function askForm(asks) {
     var form = document.getElementById('askForm');
     var done = document.getElementById('askDone');
@@ -50,11 +60,17 @@
     var btn = form.querySelector('button[type="submit"]');
     var label = btn.textContent;
     var shownAt = Date.now(), sending = false, selected = null, note = document.getElementById('n-message');
-    var direct = document.querySelector('#consultChoices a[href="#form"]');
+    var choices = document.getElementById('consultChoices');
+    var choiceLabel = document.getElementById('choiceLabel');
+    var clearExample = document.getElementById('clearExample');
+    var appendExample = document.getElementById('appendExample');
+    var suggested = null;
+    var writingHint = note ? note.textContent : '';
+    var linkedScene = null;
 
     // 同じ画面での再試行だけ、直前に送った内容と照合する。履歴や保存領域には書き込まない。
     var previous = null, uncertain = false;
-    // 履歴には文例の未編集と送信結果の未確定の印だけを残す。
+    // 履歴には文例の使用状態と送信結果の未確定の印だけを残す。
     var untouched = false;
     function historyFlag(key, on) {
       try {
@@ -71,19 +87,58 @@
     function markTemplate(on) {
       untouched = on;
       historyFlag('askUntouched', on);
+      historyFlag('askEditedTemplate', !!selected && !on);
     }
     var undoExample = null;
-    function select(d) {
+    function select(d, restoredEdit) {
       undoExample = null;
       selected = d;
-      markTemplate(!!d);
+      // 選び直しても、業務ページから届いた具体的な文例を同じ種類で呼び戻せる。
+      if (!d) linkedScene = null;
+      else if (d.kind) linkedScene = d;
+      markTemplate(!!d && !restoredEdit);
+      var category = d && d.kind ? ASK[d.kind] : d;
       for (var i = 0; i < asks.length; i++) {
-        asks[i].setAttribute('aria-pressed', String(ASK[asks[i].getAttribute('data-ask')] === d));
+        var active = ASK[asks[i].getAttribute('data-ask')] === category;
+        asks[i].setAttribute('aria-pressed', String(active));
       }
+      describeExample();
+    }
+    function describeExample() {
+      suggested = null;
+      if (appendExample) appendExample.hidden = true;
+      if (clearExample) clearExample.hidden = !untouched;
+      if (choiceLabel) choiceLabel.textContent = untouched ? '文例を選び直す' : '文例を選ぶ（任意）';
       if (note) {
-        note.textContent = d ? '文例が入っています。ご状況に合わせて、書き換えてお使いください。' : '';
-        note.hidden = !d;
+        var text = untouched ? selected.label + 'の文例です。編集できます。' : writingHint;
+        if (note.textContent !== text) {
+          note.textContent = untouched ? '' : text;
+          if (untouched) {
+            [selected.label + 'の文例です。', '編集できます。'].forEach(function (sentence) {
+              var hint = document.createElement('span');
+              hint.className = 'nb';
+              note.appendChild(hint).textContent = sentence;
+            });
+          }
+        }
+        note.hidden = !text;
       }
+    }
+    // 選択肢を閉じたら、次の Tab で文例の操作に進める位置へ戻す。
+    // 狭い画面では本文の冒頭を優先し、入力用のキーボードは開かない。
+    function showChoice() {
+      var summary = choices && choices.querySelector('summary');
+      var target = summary;
+      var root = getComputedStyle(document.documentElement);
+      var available = innerHeight - (parseFloat(root.scrollPaddingTop) || 0) - (parseFloat(root.scrollPaddingBottom) || 0);
+      var style = getComputedStyle(el.message);
+      var start = el.message.getBoundingClientRect().top + parseFloat(style.paddingTop) + 2 * parseFloat(style.lineHeight);
+      if (!summary || start - summary.getBoundingClientRect().top > available) {
+        target = form.querySelector('.message-label') || note;
+        if (target && note && start - target.getBoundingClientRect().top > available) target = note;
+        if (target) target.setAttribute('tabindex', '-1');
+      }
+      showForm(target || form);
     }
     function lock(on) {
       sending = on;
@@ -93,10 +148,8 @@
       else form.removeAttribute('aria-busy');
       ['message', 'name', 'email', 'company'].forEach(function (k) { el[k].readOnly = on; });
       for (var i = 0; i < asks.length; i++) asks[i].disabled = on;
-      if (direct) {
-        if (on) direct.setAttribute('aria-disabled', 'true');
-        else direct.removeAttribute('aria-disabled');
-      }
+      if (clearExample) clearExample.disabled = on;
+      if (appendExample) appendExample.disabled = on;
     }
 
     var INVALID = '入力をご確認ください。';
@@ -136,6 +189,13 @@
       function plain(text) { return text.replace(/[\s。、，．,.!?！？]/g, ''); }
       return plain(value).indexOf(plain(d.b.split('\n', 1)[0])) !== -1;
     }
+    function includesExample(d, value) {
+      // 具体的な場面の文例が残っていれば、同じ種類の一般文例は重ねない。
+      return Object.keys(ASK).some(function (key) {
+        var item = ASK[key];
+        return (item === d || (item.kind && ASK[item.kind] === d)) && keepsSubject(item, value);
+      });
+    }
     var replacing = false;
     el.message.addEventListener('beforeinput', function () {
       var m = el.message;
@@ -154,6 +214,7 @@
       } else if (selected && text === selected.b) select(selected);
       else if (untouched) markTemplate(false);
       replacing = false;
+      describeExample();
       clearTopicLink();
       fit();
     });
@@ -164,14 +225,20 @@
       historyFlag('askPending', false);
     }
     form.addEventListener('input', edited);
-    if (direct) direct.addEventListener('click', function (ev) {
-      if (sending || form.hidden) { ev.preventDefault(); return; }
-      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
-      if (untouched && selected && el.message.value === selected.b) {
-        el.message.value = ''; fit(); mark('message', '');
-      }
-      clearTopicLink();
-      select(null);
+    // 文例だけを消せるのは未編集の間に限る。追記後や自分で書いた文を上書きしない。
+    if (clearExample) clearExample.addEventListener('click', function () {
+      if (sending || form.hidden || !untouched || !selected || el.message.value !== selected.b) return;
+      el.message.value = '';
+      select(null); clearTopicLink(); edited(); fit(); mark('message', '');
+      el.message.focus();
+    });
+    if (appendExample) appendExample.addEventListener('click', function () {
+      if (sending || form.hidden || !suggested) return;
+      var next = el.message.value + '\n' + suggested.b;
+      if (next.length > el.message.maxLength) return;
+      el.message.value = next;
+      select(null); clearTopicLink(); edited(); fit(); mark('message', '');
+      el.message.focus();
     });
     window.addEventListener('resize', fit);
     /* 字の形があとから届くと行が増えるので、届くたびに測り直す */
@@ -257,7 +324,7 @@
       (key && el[key] ? el[key] : msg).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     }
 
-    form.addEventListener('focusin', function () { document.documentElement.classList.add('typing'); });
+    form.addEventListener('focusin', function (ev) { document.documentElement.classList.toggle('typing', ev.target.matches('input,textarea')); });
     form.addEventListener('focusout', function () {
       setTimeout(function () { if (!form.contains(document.activeElement)) document.documentElement.classList.remove('typing'); }, 0);
     });
@@ -316,6 +383,7 @@
           historyFlag('askPending', false);
           lock(false); previous = null; uncertain = false;
           form.hidden = true; done.hidden = false;
+          returnLabel('送信結果を確認する');
           clearTopicLink(); form.reset(); select(null);
           document.getElementById('consultChoices').hidden = true;
           try { done.focus({ preventScroll: true }); } catch (e) { done.focus(); }
@@ -351,13 +419,22 @@
             uncertain = true;
             say(UNKNOWN + ASK_BY_MAIL, true);
           }
-          if (selected || !state || state.askUntouched !== true) return;
+          if (selected || !state || (state.askUntouched !== true && state.askEditedTemplate !== true)) return;
         }
         catch (e) { return; }
-        for (var i = 0; i < asks.length; i++) {
-          var d = ASK[asks[i].getAttribute('data-ask')];
-          if (d && d.b === el.message.value) { select(d); return; }
+        // 追記後に戻ったときは、元の用件を一つに絞れる場合だけ選択を復元する。
+        // 本文はブラウザが復元したままにし、入力済みの文として保護する。
+        var matched = null;
+        var keys = Object.keys(ASK);
+        for (var i = 0; i < keys.length; i++) {
+          var d = ASK[keys[i]];
+          if (state.askUntouched === true && d.b === el.message.value) { select(d); return; }
+          if (state.askEditedTemplate === true && keepsSubject(d, el.message.value)) {
+            if (matched) { matched = null; break; }
+            matched = d;
+          }
         }
+        if (matched) { select(matched, true); return; }
         markTemplate(false);
       },
       fill: function (d, quiet) {
@@ -366,87 +443,158 @@
         var cur = el.message.value;
         var own = !!cur.trim() && !(untouched && selected && selected.b === cur);
         if (!own) {
+          if (!quiet && untouched && linkedScene && ASK[linkedScene.kind] === d) d = linkedScene;
           if (!quiet && d !== selected) { clearTopicLink(); edited(); }
           select(d); el.message.value = d.b; fit(); mark('message', '');
         }
-        if (note && own && !quiet) {
-          note.textContent = '書きかけの文を残しています。文例を入れるときは、この欄を空にしてから、もう一度お選びください。';
+        if (choices) choices.open = false;
+        if (own) clearTopicLink();
+        if (note && own) {
+          var duplicate = quiet ? cur.indexOf(d.b) !== -1 : includesExample(d, cur);
+          var tooLong = cur.length + d.b.length + 1 > el.message.maxLength;
+          if (!quiet && duplicate) note.textContent = 'この種類の文例は、すでに本文に入っています。';
+          else if (!quiet && tooLong) note.textContent = 'この文例を加えると文字数の上限を超えます。書きかけの文は残しています。';
+          else note.textContent = '書きかけの文を残しています。' + (duplicate ? '' : '文例は「' + d.b + '」です。');
           note.hidden = false;
+          if (appendExample) {
+            suggested = !duplicate && !tooLong ? d : null;
+            appendExample.hidden = !suggested;
+          }
         }
 
-        if (quiet) return;
-        var head = document.getElementById('form');
-        if (head) {
-          head.setAttribute('tabindex', '-1');
-          try { head.focus({ preventScroll: true }); } catch (e) {   }
-        }
-        (head || form).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        if (!quiet) showChoice();
       }
     };
   }
 
   var ASK = {
-    jsox: {
-      s: "ご相談：J-SOXの構築・運用について",
-      b: "J-SOXの構築・運用について、ご相談したく、ご連絡しました。\nご相談したいこと：（評価範囲の決め方、3点セットの作成、評価の作業、不備の是正、監査法人への説明、親会社から求められた評価への対応など）\n決算期と、期限があれば：\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
-    },
-    fraud: {
-      s: "ご相談：不正の調査と再発防止について",
-      b: "不正の調査と再発防止について、ご連絡しました。\n事実関係の確認と、今後の進め方について、ご相談したいと考えています。\n期限があれば：（開示や監査の日程など）\n\n一度、状況をお伝えしたうえで、ご相談できれば幸いです。"
-    },
     close: {
-      s: "ご相談：決算・開示の人手と進め方について",
-      b: "決算・開示の人手や進め方について、ご相談したく、ご連絡しました。\nご相談したいこと：（四半期・年度の決算、開示書類の作成、連結や親会社への報告、業務の流れの見直しなど）\n決算期と、期限があれば：\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
+      s: "ご相談：決算・開示について",
+      b: "決算・開示について相談したいです。いまの資料や手順をもとに、どこから見直すとよいか伺えますか。",
+      label: "決算・開示"
+    },
+    group: {
+      s: "ご相談：連結決算について",
+      b: "連結決算について相談したいです。各社からの資料の集め方や、集計・照合の進め方を整理したいと考えています。",
+      label: "連結決算"
     },
     audit: {
       s: "ご相談：監査法人への対応について",
-      b: "監査法人からの指摘や依頼への対応について、ご相談したく、ご連絡しました。\nご相談したいこと：（依頼された資料の準備、会計処理の論点の整理、協議の準備など）\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
+      b: "監査法人からの指摘や依頼について、確認することと、説明に必要な資料を整理したいです。",
+      label: "監査法人への対応"
     },
-    m365: {
-      s: "ご相談：ExcelやMicrosoft 365、Google Workspaceの活用について",
-      b: "ExcelやMicrosoft 365、Google Workspaceを活用したく、ご連絡しました。\n集計や転記の作業について、いまある環境を活かして効率化できないかと考えています。\n\n現状の作業を見ていただき、できることをご相談できれば幸いです。"
-    },
-    ai: {
-      s: "ご相談：AIの実務への導入について",
-      b: "AIを実務に導入したく、ご連絡しました。\n具体的なツールは未定ですが、経理・バックオフィスの業務で、AIを使える場面を知りたいと考えています。\n\n現状の業務の流れを見ていただき、活用の可能性についてご相談できれば幸いです。"
+    jsox: {
+      s: "ご相談：内部統制・J-SOXについて",
+      b: "内部統制・J-SOXについて相談したいです。現在の手順をお伝えしたうえで、どのような支援をお願いできるか伺えますか。",
+      label: "内部統制・J-SOX"
     },
     ipo: {
-      s: "ご相談：IPO準備の進め方について",
-      b: "IPO準備の進め方を整理したく、ご連絡しました。\nご相談したいこと：（課題の優先順位、論点の整理、決算・開示の体制、内部統制の整備、申請書類の作成など）\n申請を考えている時期：（未定でも構いません）\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
+      s: "ご相談：IPO準備について",
+      b: "上場に向けて、いま準備できていることと、これから取り組むことを整理したいです。優先順位のつけ方を相談できますか。",
+      label: "IPO準備"
+    },
+    fraud: {
+      s: "ご相談：不正調査・不正対応について",
+      b: "会計上、気になる点があります。事実関係を確かめるため、何から始めればよいか相談したいです。",
+      label: "不正調査・不正対応"
     },
     iaudit: {
-      s: "ご相談：内部監査の外部委託について",
-      b: "内部監査の外部委託について、ご相談したく、ご連絡しました。\n年間の監査計画づくり、監査の実施、報告書の作成のうち、どこまでお願いできるかを伺いたいと考えています。\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
-    },
-    aup: {
-      s: "ご相談：AUP業務（合意された手続）について",
-      b: "AUP業務（合意された手続）について、ご相談したく、ご連絡しました。\n監査やレビューではなく、手続を相談して決めたうえで、その実施と結果の報告をお願いしたいと考えています。\n\n一度、目的と対象をお伝えしたうえで、ご相談できれば幸いです。"
+      s: "ご相談：内部監査について",
+      b: "内部監査の計画、実施、報告について、社内で担うことと外部に依頼できることを相談したいです。",
+      label: "内部監査"
     },
     cfo: {
       s: "ご相談：社外CFOについて",
-      b: "社外CFOについてご相談したく、ご連絡しました。\n顧問税理士とは別に、経営・財務の視点から、継続して相談できる相手を探しています。\n\n一度、Web面談などで、お話を伺えれば幸いです。"
+      b: "経営上の判断に、どの数字が必要かを整理したいです。社外CFOに相談できる範囲を伺えますか。",
+      label: "社外CFO"
     },
     lease: {
       s: "ご相談：新会計基準への対応について",
-      b: "新しい会計基準への対応について、ご相談したく、ご連絡しました。\n対象となる基準（新リース会計基準など）や、影響の見積りの進め方を整理したいと考えています。\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
+      b: "新しい会計基準への対応について、対象となる取引の整理や、影響額の見積りの進め方を相談したいです。",
+      label: "新会計基準への対応"
     },
     dd: {
       s: "ご相談：M&Aの財務調査（DD）について",
-      b: "M&Aの財務調査（DD）について、ご相談したく、ご連絡しました。\n対象の会社や時期などは、あらためてお伝えします。\n\n一度、状況をお伝えしたうえで、ご相談できれば幸いです。"
+      b: "M&Aの財務調査について、調査の範囲と必要な資料を相談したいです。",
+      label: "M&Aの財務調査（DD）"
     },
     cost: {
       s: "ご相談：原価計算・管理会計について",
-      b: "原価計算・管理会計について、ご相談したく、ご連絡しました。\n製品や事業ごとの採算を、より正しくつかめる仕組みにしたいと考えています。\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
+      b: "製品や事業ごとの採算を把握するために、原価計算や管理資料の見直しについて相談したいです。",
+      label: "原価計算・管理会計"
     },
     rules: {
-      s: "ご相談：会計・内部統制の規程の作成について",
-      b: "会計・内部統制の規程の作成について、ご相談したく、ご連絡しました。\n上場準備などに向けて、会計と内部統制に関わる規程を整えたいと考えています。\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
+      s: "ご相談：会計・内部統制の規程について",
+      b: "会計や内部統制に関する規程を整えたいです。いまの業務手順を踏まえて、必要な内容を相談できますか。",
+      label: "会計・内部統制の規程"
+    },
+    aup: {
+      s: "ご相談：合意された手続（AUP）について",
+      b: "合意された手続（AUP）について、目的に合う手続の範囲と結果の報告方法を相談したいです。",
+      label: "合意された手続（AUP）"
+    },
+    m365: {
+      s: "ご相談：集計・転記の効率化について",
+      b: "いま使っている表計算ソフトや共有環境を生かして、集計や転記の手間を減らす方法を相談したいです。",
+      label: "集計・転記の効率化"
+    },
+    ai: {
+      s: "ご相談：AIの実務利用について",
+      b: "経理業務のどこにAIを活用できるか、情報の取り扱いも含めて相談したいです。",
+      label: "AIの実務利用"
     },
     auditor: {
-      s: "ご相談：社外監査役の候補について",
-      b: "社外監査役の候補として検討したく、ご連絡しました。\n会社の状況：（上場・上場準備、監査役会の構成、想定する時期など）\n\n一度、現状をお伝えしたうえで、ご相談できれば幸いです。"
+      s: "ご相談：社外監査役の就任について",
+      b: "社外監査役の就任について、お願いできる役割や時期を伺えますか。",
+      label: "社外監査役の就任"
     }
   };
+  // 業務ページの場面ごとに本文を分ける。相談の種類と件名は既存の選択肢にそろえる。
+  function scene(key, kind, text, label) {
+    ASK[key] = { kind: kind, s: label ? "ご相談：" + label + "について" : ASK[kind].s, b: text, label: label || ASK[kind].label };
+  }
+
+  scene("ai-1", "ai", "経理の実務でAIを使いたいです。どの作業に使えるか、人が何を確かめるか、扱う情報の範囲も含めて相談したいです。");
+  scene("ai-2", "ai", "導入したツールが日々の業務に定着していません。使う場面と手順の見直しについて相談したいです。");
+  scene("aup-1", "aup", "資金調達にあたり、どの資料にどのような手続を行うか、相談したいです。");
+  scene("aup-2", "aup", "M&Aにあたり、合意された手続で確認できる範囲について相談したいです。");
+  scene("aup-3", "aup", "内部統制の一部を確かめるため、実施する手続と結果の報告方法について相談したいです。");
+  scene("close-1", "close", "四半期や年度の決算・開示の作業のうち、どこまで外部に委託できるか相談したいです。");
+  scene("close-2", "close", "担当者ごとに決算・開示の資料の様式が違い、毎期作り直しています。次の決算でも使える様式と手順を整えたいです。");
+  scene("close-3", "close", "会計処理をどう判断したか、監査法人に説明したいです。根拠となる資料と、判断に至った経緯をどう残せばよいでしょうか。");
+  scene("close-4", "close", "親会社に提出する連結決算の資料が、期限に間に合いません。どこで時間がかかっているか、一緒に整理していただけますか。");
+  scene("group-1", "group", "子会社ごとに報告の様式が違います。親会社で必要な情報と、各社の今の資料で分かることを整理したいです。");
+  scene("group-package", "group", "親会社へ提出する連結パッケージの作成について相談したいです。いまの資料で足りる項目と、追加で確認が必要な項目を整理できますか。", "連結パッケージの作成");
+  scene("group-2", "group", "連結精算表を更新できるのが作成者に限られています。ほかの担当者にも引き継げる様式と手順を整えたいです。");
+  scene("group-3", "group", "連結会社間の取引高や債権債務の差異の調整に時間がかかります。照合の手順と分担を見直したいです。");
+  scene("fraud-1", "fraud", "会計上、事実関係を確かめたいことがあります。調査の範囲と進め方について相談したいです。");
+  scene("fraud-2", "fraud", "類似の事象がほかにもないか、確認を求められています。件外調査の範囲と手続について相談したいです。");
+  scene("fraud-3", "fraud", "再発防止策を検討しています。原因の分析と内部統制の見直しについて相談したいです。");
+  scene("iaudit-1", "iaudit", "J-SOXの評価と内部監査で、作業の重複を避けたいです。それぞれの目的に沿って、範囲と手順をどう分ければよいでしょうか。");
+  scene("iaudit-2", "iaudit", "上場審査に向けて内部監査の体制を整えたいです。社内の担当者との分担や、計画の立て方を相談したいです。");
+  scene("ipo-1", "ipo", "監査法人からの指摘など、上場準備の課題が複数あります。どの順で対応するか相談したいです。");
+  scene("ipo-2", "ipo", "上場を検討しています。現在の体制で何が足りないか、現状診断について相談したいです。");
+  scene("ipo-3", "ipo", "上場準備を進めています。論点の整理や決算・開示の体制づくりなど、一部の支援について相談したいです。");
+  scene("jsox-1", "jsox", "J-SOXの文書化や評価のうち、外部に委託できる作業と社内で担う役割を相談したいです。");
+  scene("jsox-2", "jsox", "統制上の要点が増え、評価の負担が大きくなっています。何を残し、何を見直せるか相談したいです。");
+  scene("jsox-3", "jsox", "組織やシステムの変更を踏まえ、J-SOXの評価範囲と手順を見直したいです。");
+  scene("jsox-4", "jsox", "監査法人から内部統制の不備を指摘されました。是正の手順と日程について相談したいです。");
+  scene("jsox-5", "jsox", "上場企業の子会社で、親会社から内部統制の評価への対応を求められています。準備する資料や進め方を相談したいです。");
+  scene("jsox-6", "jsox", "上場後、初めて内部統制の評価を行います。年間の進め方と役割分担について相談したいです。");
+  scene("lease-1", "lease", "新リース会計基準への対応で、賃借料や業務委託費などに含まれる契約のうち、どれがリースに当たるか相談したいです。");
+  scene("lease-2", "lease", "新リース会計基準の適用による影響額を期首までに試算したいです。必要な資料と進め方を相談したいです。");
+  scene("lease-3", "lease", "子会社を含めて、リースに当たるかどうかの判断基準をそろえたいです。契約の集め方と確認手順を相談したいです。");
+  scene("cfo-1", "cfo", "月次の試算表を経営会議の判断に生かしたいです。どの数字をどう示すか相談したいです。");
+  scene("cfo-2", "cfo", "経営会議の資料づくりに時間がかかり、中身の検討が後回しになっています。会議で決めたいことに照らして、必要な資料を見直したいです。");
+  scene("cfo-3", "cfo", "投資や採用を決めるために、どの数字をそろえ、何を比べればよいか相談したいです。");
+  scene("cfo-4", "cfo", "顧問税理士とは別に、経営判断に必要な数字について相談できる方を探しています。社外CFOとしての関わり方を伺いたいです。");
+  scene("cfo-5", "cfo", "金融機関が融資の審査でどのような点を確かめるのか、当社の決算書をもとに相談したいです。");
+  scene("ipo-controls", "ipo", "上場準備のために、どの取引から内部統制を見直し、どんな記録を残すか相談したいです。", "上場準備の内部統制");
+  scene("jsox-subsidiary", "jsox", "子会社の決算と内部統制について、何から確かめ、親会社と子会社でどう分担するか相談したいです。", "子会社の決算と内部統制");
+  scene("group-balance", "group", "親会社と子会社の残高が合いません。どの資料を照らし合わせ、どこで差が生じたかを確かめる方法を相談したいです。", "親子会社の残高照合");
+  scene("close-schedule", "close", "決算の日程を見直したいです。どの資料を待つ間に、どの作業が止まっているのか。確かめ方から相談できますか。", "決算の日程");
+  scene("jsox-review", "jsox", "内部統制の現状診断について相談したいです。どこまでを対象に、どのような資料をもとに課題と優先順位を整理するのか、伺えますか。", "内部統制の現状診断");
+
   function contact() {
     var addr = document.getElementById('addr');
     var copy = document.getElementById('copyAddr');
@@ -455,48 +603,49 @@
       copy.addEventListener('click', function () { copyText(addr.textContent.trim(), copy, 'コピーしました', 'アドレスをコピー'); });
     }
 
-    var asks = document.querySelectorAll('.asks button[data-ask]');
-    var F = askForm(asks);
-    if (!asks.length || !F) return;
-    // 送信処理が使えるときだけ、入力と文例の選択を表示する。
-    var choices = document.getElementById('consultChoices');
-    var fallback = document.getElementById('formFallback');
-    if (choices && fallback) {
-      choices.hidden = false;
-      document.getElementById('form').hidden = false;
-      fallback.hidden = true;
-      F.fit();
-    }
-
     // 同じページの「お問い合わせ」は再読込せず、書きかけの相談や送信結果へ戻す。
-    document.querySelectorAll('a[href="contact.html"]').forEach(function (link) {
-      link.addEventListener('click', function (ev) {
-        if (ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey ||
-            link.target || link.hasAttribute('download') || link.pathname !== location.pathname) return;
-        var done = document.getElementById('askDone');
-        var target = done.hidden ? document.getElementById('form') : done;
-        if (!target || target.hidden) return;
-        ev.preventDefault();
-        var menu = document.querySelector('.menu[aria-expanded="true"]');
-        if (menu) menu.click();
-        try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
-        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      });
+    // メニュー内では、共通処理がメニューを閉じてから本文にフォーカスを移す。
+    document.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      var link = ev.target.closest && ev.target.closest('a[href="contact.html"], a[href="contact.html#form"], a[href="#form"]');
+      if (!link || link.target || link.hasAttribute('download') || link.pathname !== location.pathname ||
+          link.closest('#consultChoices')) return;
+      var done = document.getElementById('askDone');
+      var target = done && !done.hidden ? done :
+        document.querySelector('#formFields:not([hidden]) #consultChoices:not([hidden]) summary') ||
+        document.getElementById('form');
+      if (!target || target.hidden) return;
+      ev.preventDefault();
+      showForm(target);
     });
 
-    var jump = document.querySelectorAll('a[data-kind="director"]');
-    for (var d = 0; d < jump.length; d++) {
-      jump[d].addEventListener('click', function (ev) {
-        var h = document.getElementById('asksBoard');
-        if (!h) return;
-        ev.preventDefault();
-        h.setAttribute('tabindex', '-1');
-        try { h.focus({ preventScroll: true }); } catch (e) {   }
-        h.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      });
-    }
+    var asks = document.querySelectorAll('.asks button[data-ask]');
+    var choices = document.getElementById('consultChoices');
+    var fallback = document.getElementById('formFallback');
+    var fields = document.getElementById('formFields') || document.getElementById('form');
+    if (!asks.length || !choices || !fallback || !fields) return;
+    var F = askForm(asks);
+    if (!F) return;
+    // 送信できる場合だけ文例と入力欄を開く。無効時は各リンクからメール案内に着地する。
+    choices.hidden = false;
+    fields.hidden = false;
+    fallback.hidden = true;
+    returnLabel('相談内容を入力する');
+    var mail = document.getElementById('mailAlternative');
+    if (mail) mail.hidden = false;
+    F.fit();
 
-    var m = (location.hash || '').match(/^#ask-(\w+)$/);
+    function useLink(scroll) {
+      if (location.hash === '#consultChoices') { choices.open = true; return; }
+      var m = location.hash.match(/^#ask-([a-z0-9-]+)$/);
+      if (!m || !Object.prototype.hasOwnProperty.call(ASK, m[1])) return;
+      F.fill(ASK[m[1]], true);
+      if (scroll) {
+        var done = document.getElementById('askDone');
+        if (done && !done.hidden) showForm(done);
+        else showForm(choices.querySelector('summary') || document.getElementById('form'));
+      }
+    }
     var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     // 履歴から戻ったときはブラウザによる復元を優先し、文例を自動挿入しない。
     window.addEventListener('pageshow', function (event) {
@@ -505,13 +654,8 @@
         F.fit();
       }, 0);
     });
-    if ((!nav || nav.type !== 'back_forward') && m && Object.prototype.hasOwnProperty.call(ASK, m[1])) {
-      var b0 = document.getElementById('ask-' + m[1]);
-      if (b0) {
-        var dt0 = b0.closest ? b0.closest('details') : null; if (dt0) dt0.open = true;
-        F.fill(ASK[m[1]], true);
-      }
-    }
+    if (!nav || nav.type !== 'back_forward') useLink(false);
+    window.addEventListener('hashchange', function () { useLink(true); });
     for (var i = 0; i < asks.length; i++) {
       asks[i].addEventListener('click', function () {
         var d = ASK[this.getAttribute('data-ask')];
