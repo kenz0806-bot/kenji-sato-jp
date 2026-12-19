@@ -1,0 +1,90 @@
+// Additional GETs for first-party resources. Never append them to the sitemap or the notification.
+import { readFileSync, realpathSync, statSync } from 'node:fs';
+import { extname, resolve } from 'node:path';
+
+const mime = {
+  '.html': ['text/html'], '.pdf': ['application/pdf'], '.txt': ['text/plain'],
+  '.xml': ['application/xml', 'text/xml'], '.css': ['text/css'],
+  '.js': ['text/javascript', 'application/javascript', 'application/x-javascript'],
+  '.ico': ['image/x-icon', 'image/vnd.microsoft.icon'], '.png': ['image/png'],
+  '.jpg': ['image/jpeg'], '.jpeg': ['image/jpeg'], '.svg': ['image/svg+xml'],
+  '.webp': ['image/webp'], '.avif': ['image/avif'], '.woff2': ['font/woff2'],
+};
+
+export function verifyHeaders(file, headers, indexable) {
+  const type = (headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+  if (!mime[extname(file)]?.includes(type) && !(file === 'feed.xml' && type === 'application/atom+xml')) {
+    throw Error('Content-Type が一致しません ' + (type || '未設定'));
+  }
+  if (indexable && /\b(noindex|none)\b/i.test(headers.get('x-robots-tag') || '')) {
+    throw Error('検索対象に X-Robots-Tag のインデックス制限があります');
+  }
+}
+
+// This site's policy is open crawling. Flag a change for review instead of
+// guessing whether a new restriction is intentional or which bots it affects.
+export function checkCrawlPolicy(body) {
+  let group = [], started = false, wildcard = false;
+  for (const raw of body.split(/\r?\n/)) {
+    const rule = raw.split('#')[0].trim().match(/^([a-z-]+)\s*:\s*(.*)$/i);
+    if (!rule) continue;
+    const name = rule[1].toLowerCase(), value = rule[2].trim();
+    if (name === 'user-agent') {
+      if (started) group = [];
+      started = false;
+      group.push(value.toLowerCase());
+    } else if (name === 'allow' || name === 'disallow') {
+      started = true;
+      if (name === 'allow' && value === '/' && group.includes('*')) wildcard = true;
+      if (name === 'disallow' && value) {
+        throw Error('robots.txt の巡回制限を確認してください ' + group.join(' / '));
+      }
+    }
+  }
+  if (!wildcard) throw Error('robots.txt の全体の巡回許可を確認してください');
+}
+
+// Scan the static site's quoted HTML attributes and CSS url() declarations.
+// Keep the original version query. Skip fragments and all third-party hosts.
+export function dependencies(entries, site, tracked) {
+  const seen = new Set(entries.map(e => e.loc));
+  const resources = [];
+  const pages = entries.filter(e => e.file.endsWith('.html'));
+  function add(value, from) {
+    if (!value || /^(?:#|data:|mailto:|tel:|%23)/i.test(value)) return;
+    const url = new URL(value.replaceAll('&amp;', '&'), from);
+    if (!url.href.startsWith(site)) return;
+    url.hash = '';
+    if (seen.has(url.href)) return;
+    const file = url.pathname.slice(1) || 'index.html';
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9._/-]*$/.test(file) || !Object.hasOwn(mime,extname(file)) ||
+        !/^(?:\?v=[A-Za-z0-9._-]+)?$/.test(url.search) || !tracked.has(file) ||
+        realpathSync(file) !== resolve(file) || !statSync(file).isFile()) {
+      throw Error('参照ファイルとバージョンを確認してください。参照元 ' + from);
+    }
+    seen.add(url.href);
+    const entry = {file,loc:url.href};
+    resources.push(entry);
+    if (file.endsWith('.html')) pages.push(entry);
+  }
+  // A linked HTML handout can have its own script even if excluded from search.
+  for (const {file,loc} of pages) {
+    const html = readFileSync(file,'utf8').replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, '$1');
+    for (const [tag] of html.matchAll(/<(?:a|img|link|source|script|meta)\b[^>]*>/gi)) {
+      for (const [,key,,value] of tag.matchAll(/\s(href|src|srcset|imagesrcset|content)\s*=\s*(["'])(.*?)\2/gis)) {
+        if (/srcset$/i.test(key)) {
+          for (const spec of value.split(',')) add(spec.trim().split(/\s+/)[0],loc);
+        } else if (key.toLowerCase() !== 'content' || /\s(?:property|name)=["'](?:og|twitter):image["']/i.test(tag)) {
+          add(value,loc);
+        }
+      }
+    }
+  }
+  for (const {file,loc} of resources) {
+    if (!file.endsWith('.css')) continue;
+    const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const [,url] of css.matchAll(/url\(\s*["']?([^"'()\s]+)["']?\s*\)/gi)) add(url,loc);
+  }
+  return resources;
+}

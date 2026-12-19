@@ -1,4 +1,5 @@
 // Run from a checkout with Git history. Only public files of this site are submitted.
+import { dependencies, checkCrawlPolicy, verifyHeaders } from './delivery.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, realpathSync, lstatSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -30,6 +31,9 @@ function isPublic(file, loc) {
   const metas = head.match(/<meta\s[^>]*>/gi) || [];
   if (metas.some(m => /^(robots|googlebot)$/i.test(attr(m,'name')) && /\b(noindex|none)\b/i.test(attr(m,'content')))) return false;
   const canonical = (head.match(/<link\s[^>]*>/gi) || []).filter(t => attr(t,'rel') === 'canonical');
+  if (metas.some(m => /^bingbot$/i.test(attr(m,'name')) && /\b(noindex|none)\b/i.test(attr(m,'content')))) {
+    fail('検索対象に Bingbot のインデックス制限があります ' + file);
+  }
   if (canonical.length !== 1 || attr(canonical[0],'href') !== loc) fail('canonical を確認してください ' + file);
   if (!metas.some(m => attr(m,'property') === 'og:url' && attr(m,'content') === loc)) fail('og:url を確認してください ' + file);
   return true;
@@ -93,27 +97,29 @@ function countTerms(html) {
   return {literal,ordinary,obsolete};
 }
 
-async function live(file, loc, isHTML=false) {
+async function live(file, loc, indexable) {
   const res = await fetch(loc,{redirect:'error',signal:AbortSignal.timeout(24000),
     headers:{'Cache-Control':'no-cache, no-store','Pragma':'no-cache'}});
   const data = Buffer.from(await res.arrayBuffer());
   const result = {loc,status:res.status,match:data.equals(readFileSync(file))};
-  if (isHTML) Object.assign(result,countTerms(data.toString('utf8')));
+  if (res.status===200) verifyHeaders(file,res.headers,indexable);
+  if (file.endsWith('.html')) Object.assign(result,countTerms(data.toString('utf8')));
   if (res.status!==200 || !result.match || result.obsolete) fail(JSON.stringify(result));
   return result;
 }
 
-async function check(entries, published, verifyKey) {
+async function check(entries, published, verifyKey, resources) {
   const failures=[];
   let checked=0, ordinary=0;
   const totals = terms.map(()=>0);
   const targets = [{file:'sitemap.xml',loc:MAP},{file:'robots.txt',loc:SITE+'robots.txt'}];
   if (verifyKey) targets.push({file:KEYFILE,loc:SITE+KEYFILE});
-  for (const {file,loc} of [...targets,...entries]) {
+  const publicURLs = new Set(entries.map(e=>e.loc));
+  for (const {file,loc} of [...targets,...entries,...resources]) {
     const attempts = published && loc===MAP ? 24 : 3;
     for (let attempt=1; attempt<=attempts; attempt++) {
       try {
-        const r = await live(file,loc,file.endsWith('.html'));
+        const r = await live(file,loc,publicURLs.has(loc));
         console.log(r.status,'配信内容一致',loc,r.ordinary?'会計用語 '+r.ordinary:'');
         if (r.literal) r.literal.forEach((n,i)=>totals[i]+=n);
         ordinary+=r.ordinary||0;
@@ -243,6 +249,8 @@ async function google(entries, inspectOnly) {
       if (googleCanonical && googleCanonical !== loc) canonicalMismatch.push(loc);
       console.log('Google URL 検査 HTTP', res.status, loc, verdict || '不明', coverageState || '', '最終取得', lastCrawlTime || '不明', '更新', lastmod);
       const crawl = Date.parse(lastCrawlTime);
+      console.log('Google 巡回許可',state.robotsTxtState || '不明','取得',state.pageFetchState || '不明',
+        '登録許可',state.indexingState || '不明','正規URL',googleCanonical ? (googleCanonical === loc ? '一致' : '不一致') : '不明');
       if (verdict === 'FAIL' || verdict === 'NEUTRAL') excluded.push(loc);
       if (!Number.isFinite(crawl) || !Number.isFinite(Date.parse(lastmod))) uncertain.push(loc);
       else if (lastmod.length === 10) {
@@ -266,8 +274,12 @@ async function main() {
   const wasClean=!git('status','--porcelain','--','sitemap.xml');
   const entries=build(mode);
   if (mode==='--build') return;
+  if (mode!=='--inspect-only') checkCrawlPolicy(read('robots.txt'));
+  const resources=mode==='--inspect-only' ? [] :
+    dependencies(entries,SITE,new Set(git('ls-files','-z').split('\0')));
+  console.log('検索対象',entries.length,'件 追加の参照ファイル', resources.length, '件');
   const published=mode==='--notify' && wasClean && publishMapOnly();
-  await check(entries,published,mode==='--notify' || mode==='--check');
+  await check(entries,published,mode==='--notify' || mode==='--check',resources);
   if (mode==='--check') return;
   const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
   if (urls.length!==entries.length || urls.some((loc,i)=>loc!==entries[i].loc)) fail('サイトマップが検証中に変更されました。');
