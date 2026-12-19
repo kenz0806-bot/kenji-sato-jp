@@ -51,6 +51,29 @@
   });
 
   // 開閉自体は標準の details に任せる。連続した操作も直ちに反映される。
+  // 利用者が開いたときだけ、下部の案内に隠れる本文の冒頭を二行分まで見せる。
+  var bar = document.querySelector('body > .sbar'), lastPress = 0;
+  if (bar) all('main details.guide-detail > summary').forEach(function (summary) {
+    summary.addEventListener('click', function (e) {
+      if (!e.isTrusted || !matchMedia('(max-width: 639px)').matches) return;
+      var press = ++lastPress, detail = summary.parentElement;
+      if (detail.open) return;
+      requestAnimationFrame(function () {
+        if (press !== lastPress || !detail.open || document.hidden || !bar.offsetHeight) return;
+        var content = summary.nextElementSibling, first = content && content.firstElementChild;
+        if (!first || getComputedStyle(bar).visibility !== 'visible') return;
+        var start = first.getBoundingClientRect().top;
+        var end = content.lastElementChild.getBoundingClientRect().bottom;
+        var lines = 2 * parseFloat(getComputedStyle(first).lineHeight);
+        var hidden = Math.min(end, start + lines) - bar.getBoundingClientRect().top;
+        // 見出しが長くても、押した見出しの先頭は固定ナビの下に残す。
+        var room = summary.getBoundingClientRect().top - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0);
+        var shift = Math.min(Math.ceil(hidden), Math.floor(room));
+        if (shift > 0) window.scrollBy({top: shift, behavior: 'instant'});
+      });
+    });
+  });
+  window.addEventListener('pagehide', function () { lastPress++; });
   window.addEventListener('pageshow', function (e) { if (e.persisted) {
     root.classList.remove('pt-out', 'pt-in', 'pt-go');
     // 履歴から復帰したときは本文を再び操作可能にする。
