@@ -45,15 +45,20 @@ export function checkCrawlPolicy(body) {
 }
 
 // Scan the static site's quoted HTML attributes and CSS url() declarations.
-// Keep the original version query. Skip fragments and all third-party hosts.
+// Keep the original version query. Validate fragments locally and skip third-party hosts.
 export function dependencies(entries, site, tracked) {
   const seen = new Set(entries.map(e => e.loc));
   const resources = [];
+  const ids = new Map(), links = [];
+  const indexed = new Set(seen);
   const pages = entries.filter(e => e.file.endsWith('.html'));
   function add(value, from) {
-    if (!value || /^(?:#|data:|mailto:|tel:|%23)/i.test(value)) return;
+    if (!value || /^(?:data:|mailto:|tel:|%23)/i.test(value)) return;
     const url = new URL(value.replaceAll('&amp;', '&'), from);
     if (!url.href.startsWith(site)) return;
+    if (url.hash && (url.pathname === '/' || url.pathname.endsWith('.html'))) {
+      links.push({file: url.pathname.slice(1) || 'index.html', id: decodeURIComponent(url.hash.slice(1)), from});
+    }
     url.hash = '';
     if (seen.has(url.href)) return;
     const file = url.pathname.slice(1) || 'index.html';
@@ -67,11 +72,35 @@ export function dependencies(entries, site, tracked) {
     resources.push(entry);
     if (file.endsWith('.html')) pages.push(entry);
   }
+  // Verify the public reading guide too, without submitting it as a search result.
+  if (tracked.has('llms.txt')) {
+    add('llms.txt',site);
+    const guide = readFileSync('llms.txt','utf8');
+    const listed = new Set(), host = new URL(site).hostname;
+    for (const [value] of guide.matchAll(/https?:\/\/[^\s)<>]+/g)) {
+      const url = new URL(value);
+      if (url.hostname !== host) continue;
+      const page = value.split('#',1)[0];
+      if (!indexed.has(page)) throw Error('llms.txt の参照が検索対象と一致しません');
+      listed.add(page);
+      add(value, site+'llms.txt');
+    }
+    if (!listed.size) throw Error('llms.txt の参照先がありません');
+    if (listed.size !== indexed.size) console.warn('llms.txt にない検索対象',indexed.size - listed.size,'件');
+  }
   // A linked HTML handout can have its own script even if excluded from search.
   for (const {file,loc} of pages) {
     const html = readFileSync(file,'utf8').replace(/<!--[\s\S]*?-->/g, '')
       .replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, '$1');
-    for (const [tag] of html.matchAll(/<(?:a|img|link|source|script|meta)\b[^>]*>/gi)) {
+    const names = new Set();
+    for (const [tag] of html.matchAll(/<[a-z][^>]*>/gi)) {
+      const id = tag.match(/\sid\s*=\s*(["'])(.*?)\1/i)?.[2];
+      if (!id) continue;
+      if (names.has(id)) throw Error('ページ内の id が重複しています ' + file + '#' + id);
+      names.add(id);
+    }
+    ids.set(file,names);
+    for (const [tag] of html.matchAll(/<(?:a|img|link|source|script|meta|use)\b[^>]*>/gi)) {
       for (const [,key,,value] of tag.matchAll(/\s(href|src|srcset|imagesrcset|content)\s*=\s*(["'])(.*?)\2/gis)) {
         if (/srcset$/i.test(key)) {
           for (const spec of value.split(',')) add(spec.trim().split(/\s+/)[0],loc);
@@ -85,6 +114,9 @@ export function dependencies(entries, site, tracked) {
     if (!file.endsWith('.css')) continue;
     const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     for (const [,url] of css.matchAll(/url\(\s*["']?([^"'()\s]+)["']?\s*\)/gi)) add(url,loc);
+  }
+  for (const {file,id,from} of links) {
+    if (!ids.get(file)?.has(id)) throw Error('ページ内の移動先がありません ' + file + '#' + id + ' 参照元 ' + from);
   }
   return resources;
 }

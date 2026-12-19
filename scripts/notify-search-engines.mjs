@@ -35,17 +35,20 @@ function isPublic(file, loc) {
     fail('検索対象に Bingbot のインデックス制限があります ' + file);
   }
   if (canonical.length !== 1 || attr(canonical[0],'href') !== loc) fail('canonical を確認してください ' + file);
-  if (!metas.some(m => attr(m,'property') === 'og:url' && attr(m,'content') === loc)) fail('og:url を確認してください ' + file);
+  const shared = metas.filter(m => attr(m,'property') === 'og:url');
+  if (shared.length !== 1 || attr(shared[0],'content') !== loc) fail('og:url を確認してください ' + file);
   return true;
 }
 
 function build(mode) {
-  const files = git('ls-files','-co','--exclude-standard','-z').split('\0').filter(Boolean);
+  // Untracked drafts must never enter a sitemap, a request or a notification.
+  const files = git('ls-files','-z').split('\0').filter(Boolean);
   const old = read('sitemap.xml');
   const order = [...old.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   const shallow = git('rev-parse','--is-shallow-repository')==='true'
     ? read(git('rev-parse','--git-path','shallow')).split(/\s+/) : [];
-  const rank = loc => order.includes(loc) ? order.indexOf(loc) : order.length;
+  const ranks = new Map(order.map((loc,i) => [loc,i]));
+  const rank = loc => ranks.get(loc) ?? order.length;
   const entries = [];
   for (const file of files) {
     if (!/\.(html|pdf)$/i.test(file) || !lstatSync(file,{throwIfNoEntry:false})?.isFile()) continue;
@@ -59,6 +62,10 @@ function build(mode) {
   }
   entries.sort((a,b) => rank(a.loc)-rank(b.loc));
   if (!entries.some(e => e.loc === SITE) || entries.length > 10000) fail('公開URLの件数を確認してください。');
+  const current = new Set(entries.map(e => e.loc));
+  if (mode === '--notify' && order.some(url => !current.has(url))) {
+    fail('従来の検索対象が外れます。削除や noindex が意図どおりか確認し、サイトマップを更新してから再実行してください。');
+  }
   const xml = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...entries.map(e => '  <url><loc>'+e.loc+'</loc><lastmod>'+e.lastmod+'</lastmod></url>'),'</urlset>',''].join('\n');
   if (!read('robots.txt').split(/\r?\n/).some(s=>s.trim()==='Sitemap: '+MAP)) fail('robots.txt の Sitemap が一致しません。');
@@ -69,10 +76,10 @@ function build(mode) {
     if (mode === '--notify' && git('status','--porcelain','--','sitemap.xml')) {
       fail('作業中のサイトマップを保護するため通知を中止しました。差分をご確認ください。');
     }
-    writeFileSync('sitemap.xml',xml);
+    if (mode === '--build') writeFileSync('sitemap.xml',xml);
   }
-  console.log('サイトマップ',entries.length,'件',xml===old?'差分なし':'更新');
-  return entries;
+  console.log('サイトマップ',entries.length,'件',xml===old?'差分なし':mode==='--build'?'更新':'更新予定');
+  return {entries, pending: xml===old ? null : xml};
 }
 
 // No page edits, unrelated staged files or local commits may be published by this command.
@@ -136,9 +143,13 @@ async function check(entries, published, verifyKey, resources) {
   if (failures.length) fail('公開内容の確認が必要なため、送信は保留しました。');
 }
 
-async function indexNow(urls) {
+function verificationKey() {
   const key=read(KEYFILE);
   if (!/^[0-9a-f]{32}$/.test(key) || KEYFILE!==key+'.txt') fail('IndexNow 確認ファイルが不正です。');
+  return key;
+}
+async function indexNow(urls) {
+  const key=verificationKey();
   const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',redirect:'error',
     signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json; charset=utf-8'},
     body:JSON.stringify({host:new URL(SITE).hostname,key,keyLocation:SITE+KEYFILE,urlList:urls})});
@@ -162,6 +173,12 @@ async function propertyForSite(headers, inspectOnly) {
     if (siteUrl === site && (full || (inspectOnly && permissionLevel === 'siteRestrictedUser'))) return site;
   }
   return null;
+}
+
+function hasIndexStatus(s) {
+  return !!s && typeof s === 'object' && !Array.isArray(s) &&
+    (['PASS','PARTIAL','FAIL','NEUTRAL'].includes(s.verdict) ||
+     (typeof s.coverageState === 'string' && s.coverageState.trim() !== ''));
 }
 
 async function google(entries, inspectOnly) {
@@ -243,7 +260,7 @@ async function google(entries, inspectOnly) {
         continue;
       }
       const state = (await res.json()).inspectionResult?.indexStatusResult;
-      if (!state) { fail('URL 検査結果なし HTTP ' + res.status + ' ' + loc); continue; }
+      if (!hasIndexStatus(state)) { fail('URL 検査結果なし HTTP ' + res.status + ' ' + loc); continue; }
       diagnosed++;
       const { verdict, lastCrawlTime, coverageState, googleCanonical } = state;
       if (googleCanonical && googleCanonical !== loc) canonicalMismatch.push(loc);
@@ -270,14 +287,21 @@ async function google(entries, inspectOnly) {
 
 async function main() {
   const mode=process.argv[2] || '--notify';
-  if (process.argv.length>3 || !['--notify','--build','--check','--google-only','--inspect-only'].includes(mode)) fail('引数は --notify / --build / --check / --google-only / --inspect-only のいずれかです。');
+  if (process.argv.length>3 || !['--notify','--build','--check','--preflight','--google-only','--inspect-only'].includes(mode)) fail('引数は --notify / --build / --check / --preflight / --google-only / --inspect-only のいずれかです。');
   const wasClean=!git('status','--porcelain','--','sitemap.xml');
-  const entries=build(mode);
+  const {entries, pending}=build(mode);
   if (mode==='--build') return;
   if (mode!=='--inspect-only') checkCrawlPolicy(read('robots.txt'));
   const resources=mode==='--inspect-only' ? [] :
     dependencies(entries,SITE,new Set(git('ls-files','-z').split('\0')));
   console.log('検索対象',entries.length,'件 追加の参照ファイル', resources.length, '件');
+  if (['--check','--notify','--preflight'].includes(mode)) verificationKey();
+  if (mode==='--preflight') {
+    console.log('ローカル確認完了。サイトマップ・巡回設定・参照先・確認ファイルを検査しました。通信なし。');
+    return;
+  }
+  // Only write a pending map after all local checks have succeeded.
+  if (mode==='--notify' && pending) writeFileSync('sitemap.xml',pending);
   const published=mode==='--notify' && wasClean && publishMapOnly();
   await check(entries,published,mode==='--notify' || mode==='--check',resources);
   if (mode==='--check') return;
