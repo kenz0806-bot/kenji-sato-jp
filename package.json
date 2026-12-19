@@ -1,8 +1,13 @@
 {
   "name": "kenji-sato-jp",
   "private": true,
-  "engines": { "node": ">=22.21.0" },
+  "engines": {
+    "node": ">=22.21.0"
+  },
   "scripts": {
-    "seo:notify": "node --use-env-proxy --use-system-ca scripts/notify-search-engines.mjs"
+    "seo:notify": "node --use-env-proxy --use-system-ca scripts/notify-search-engines.mjs",
+    "seo:check": "node --use-env-proxy --use-system-ca scripts/notify-search-engines.mjs --check",
+    "seo:google": "node --use-env-proxy --use-system-ca scripts/notify-search-engines.mjs --google-only",
+    "seo:inspect": "node --use-env-proxy --use-system-ca scripts/notify-search-engines.mjs --inspect-only"
   }
 }

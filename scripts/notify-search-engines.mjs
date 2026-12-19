@@ -4,6 +4,10 @@ import { readFileSync, writeFileSync, realpathSync, lstatSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as wait } from 'node:timers/promises';
 
+import { realpath as googleRealpath, readFile as googleRead } from 'node:fs/promises';
+import { relative as googleRelative, isAbsolute as googleAbsolute, sep as googleSep } from 'node:path';
+import { sign as googleSign } from 'node:crypto';
+
 const ROOT = realpathSync(fileURLToPath(new URL('../', import.meta.url)));
 process.chdir(ROOT);
 const SITE = 'https://www.kenji-sato.jp/';
@@ -31,7 +35,7 @@ function isPublic(file, loc) {
   return true;
 }
 
-function build() {
+function build(mode) {
   const files = git('ls-files','-co','--exclude-standard','-z').split('\0').filter(Boolean);
   const old = read('sitemap.xml');
   const order = [...old.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
@@ -53,8 +57,16 @@ function build() {
   if (!entries.some(e => e.loc === SITE) || entries.length > 10000) fail('公開URLの件数を確認してください。');
   const xml = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...entries.map(e => '  <url><loc>'+e.loc+'</loc><lastmod>'+e.lastmod+'</lastmod></url>'),'</urlset>',''].join('\n');
-  if (xml !== old) writeFileSync('sitemap.xml',xml);
   if (!read('robots.txt').split(/\r?\n/).some(s=>s.trim()==='Sitemap: '+MAP)) fail('robots.txt の Sitemap が一致しません。');
+  if (xml !== old) {
+    if (mode !== '--build' && mode !== '--notify') {
+      fail('サイトマップに差分があります。ファイルは変更していません。公開元で内容をご確認ください。');
+    }
+    if (mode === '--notify' && git('status','--porcelain','--','sitemap.xml')) {
+      fail('作業中のサイトマップを保護するため通知を中止しました。差分をご確認ください。');
+    }
+    writeFileSync('sitemap.xml',xml);
+  }
   console.log('サイトマップ',entries.length,'件',xml===old?'差分なし':'更新');
   return entries;
 }
@@ -91,12 +103,13 @@ async function live(file, loc, isHTML=false) {
   return result;
 }
 
-async function check(entries, published) {
+async function check(entries, published, verifyKey) {
   const failures=[];
   let checked=0, ordinary=0;
   const totals = terms.map(()=>0);
-  for (const {file,loc} of [{file:'sitemap.xml',loc:MAP},{file:'robots.txt',loc:SITE+'robots.txt'},
-                            {file:KEYFILE,loc:SITE+KEYFILE},...entries]) {
+  const targets = [{file:'sitemap.xml',loc:MAP},{file:'robots.txt',loc:SITE+'robots.txt'}];
+  if (verifyKey) targets.push({file:KEYFILE,loc:SITE+KEYFILE});
+  for (const {file,loc} of [...targets,...entries]) {
     const attempts = published && loc===MAP ? 24 : 3;
     for (let attempt=1; attempt<=attempts; attempt++) {
       try {
@@ -127,22 +140,36 @@ async function indexNow(urls) {
   if (![200,202].includes(r.status)) process.exitCode=1;
 }
 
-import { realpath as googleRealpath, readFile as googleRead } from 'node:fs/promises';
-import { relative as googleRelative, isAbsolute as googleAbsolute, sep as googleSep } from 'node:path';
-import { sign as googleSign } from 'node:crypto';
+const GSC = 'https://www.googleapis.com/webmasters/v3/sites/';
+const propertyPath = site => GSC + encodeURIComponent(site);
+const googleRequest = (url, opts) => fetch(url, { ...opts, redirect: 'error', signal: AbortSignal.timeout(20000) });
 
-async function google(entries) {
+// Only look up properties for this website. Never print unrelated account data.
+async function propertyForSite(headers, inspectOnly) {
+  for (const site of [SITE, 'sc-domain:www.kenji-sato.jp', 'sc-domain:kenji-sato.jp']) {
+    const response = await googleRequest(propertyPath(site), { headers });
+    console.log('Google プロパティ確認 HTTP', response.status, site);
+    if ([403, 404].includes(response.status)) continue;
+    if (!response.ok) break;
+    const {siteUrl, permissionLevel} = await response.json();
+    const full = ['siteOwner','siteFullUser'].includes(permissionLevel);
+    if (siteUrl === site && (full || (inspectOnly && permissionLevel === 'siteRestrictedUser'))) return site;
+  }
+  return null;
+}
+
+async function google(entries, inspectOnly) {
   const credentials = process.env.GOOGLE_APPLICATION_CREDENTIALS;
   if (!credentials) {
     console.log('Google 未送信。Search Console で対象サイトの所有者またはフルユーザーにしたサービスアカウントの鍵をリポジトリ外に置き、Search Console API を有効にして実行してください。');
-    console.log('GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/kenji-sato/service-account.json" npm run seo:notify');
+    console.log('GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/kenji-sato/service-account.json" npm run ' +
+      (inspectOnly ? 'seo:inspect' : 'seo:google'));
     return;
   }
   const fail = (label) => {
     process.exitCode ||= 1;
     console.error('Google ' + label);
   };
-  const request = (url, opts) => fetch(url, { ...opts, redirect: 'error', signal: AbortSignal.timeout(20000) });
   const oauth = 'https://oauth2.googleapis.com/token';
   const encode = obj => Buffer.from(JSON.stringify(obj)).toString('base64url');
   let headers;
@@ -154,11 +181,11 @@ async function google(entries) {
     if (key.type !== 'service_account' || !key.client_email || !key.private_key) return fail('サービスアカウントの鍵を確認してください。');
     const iat = Math.floor(Date.now() / 1000);
     const data = encode({ alg: 'RS256', typ: 'JWT' }) + '.' + encode({
-      iss: key.client_email, scope: 'https://www.googleapis.com/auth/webmasters',
+      iss: key.client_email, scope: 'https://www.googleapis.com/auth/webmasters' + (inspectOnly ? '.readonly' : ''),
       aud: oauth, iat, exp: iat + 3600
     });
     const assertion = data + '.' + googleSign('RSA-SHA256', Buffer.from(data), key.private_key).toString('base64url');
-    const token = await request(oauth, {
+    const token = await googleRequest(oauth, {
       method: 'POST', body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion })
     });
     console.log('Google OAuth HTTP', token.status);
@@ -169,25 +196,51 @@ async function google(entries) {
   } catch {
     return fail('認証できません。鍵の設定と通信状況を確認してください。');
   }
+  let property;
   try {
-    const url = 'https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent(SITE) + '/sitemaps/' + encodeURIComponent(MAP);
-    const result = await request(url, { method: 'PUT', headers });
-    console.log('Google Sitemaps HTTP', result.status);
-    if (!result.ok) fail('サイトマップ送信失敗。プロパティと権限をご確認ください。');
+    property = await propertyForSite(headers, inspectOnly);
   } catch {
-    fail('サイトマップ送信の応答を確認できません。');
+    return fail('プロパティ確認時の通信または応答エラーです。');
   }
-  const stale = [], excluded = [], uncertain = [];
+  if (!property) return fail('対象サイトに必要な権限を確認できません。APIの有効化とサイトのユーザー権限をご確認ください。');
+  const sitemap = propertyPath(property) + '/sitemaps/' + encodeURIComponent(MAP);
+  try {
+    if (inspectOnly) {
+      const result = await googleRequest(sitemap, {headers});
+      console.log('Google サイトマップ照会 HTTP',result.status);
+      if (result.ok) {
+        const info = await result.json();
+        console.log('最終送信',info.lastSubmitted ?? '不明','最終読込',info.lastDownloaded ?? '不明',
+          '処理待ち',info.isPending ?? '不明','エラー',info.errors ?? '不明','警告',info.warnings ?? '不明');
+      } else if (result.status === 404) {
+        console.log('このプロパティでサイトマップを確認できません。URL検査を続けます。');
+      } else fail('サイトマップの状態を取得できません。');
+    } else {
+      const result = await googleRequest(sitemap, {method:'PUT', headers});
+      console.log('Google Sitemaps HTTP',result.status);
+      if (!result.ok) fail('サイトマップ送信失敗。プロパティと権限をご確認ください。');
+    }
+  } catch {
+    fail('サイトマップの応答を確認できません。');
+  }
+  const stale = [], excluded = [], uncertain = [], canonicalMismatch = [];
+  let diagnosed = 0;
   for (const { loc, lastmod } of entries) {
     try {
-      const res = await request('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
+      const res = await googleRequest('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
         method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ siteUrl: SITE, inspectionUrl: loc, languageCode: 'ja-JP' })
+        body: JSON.stringify({ siteUrl: property, inspectionUrl: loc, languageCode: 'ja-JP' })
       });
-      if (!res.ok) { fail('URL 検査 HTTP ' + res.status + ' ' + loc); continue; }
+      if (!res.ok) {
+        fail('URL 検査 HTTP ' + res.status + ' ' + loc);
+        if ([401,403,429].includes(res.status)) break;
+        continue;
+      }
       const state = (await res.json()).inspectionResult?.indexStatusResult;
       if (!state) { fail('URL 検査結果なし HTTP ' + res.status + ' ' + loc); continue; }
-      const { verdict, lastCrawlTime, coverageState } = state;
+      diagnosed++;
+      const { verdict, lastCrawlTime, coverageState, googleCanonical } = state;
+      if (googleCanonical && googleCanonical !== loc) canonicalMismatch.push(loc);
       console.log('Google URL 検査 HTTP', res.status, loc, verdict || '不明', coverageState || '', '最終取得', lastCrawlTime || '不明', '更新', lastmod);
       const crawl = Date.parse(lastCrawlTime);
       if (verdict === 'FAIL' || verdict === 'NEUTRAL') excluded.push(loc);
@@ -199,7 +252,9 @@ async function google(entries) {
       } else if (crawl < Date.parse(lastmod)) stale.push(loc);
     } catch { fail('URL 検査の通信または応答エラー ' + loc); }
   }
-  for (const [label, urls] of [['未登録・除外の可能性', excluded], ['最終取得が更新前のため旧版の可能性', stale], ['更新との前後関係が不明（同日・日時なし）', uncertain]]) {
+  console.log('Google 検査結果あり',diagnosed,'件','結果未取得',entries.length - diagnosed,'件');
+  if (!diagnosed) return;
+  for (const [label, urls] of [['Googleが異なる正規URLを選択', canonicalMismatch], ['未登録・除外の可能性', excluded], ['最終取得が更新前のため旧版の可能性', stale], ['更新との前後関係が不明（同日・日時なし）', uncertain]]) {
     console.log('Google ' + label, urls.length + '件');
     for (const url of urls) console.log(url);
   }
@@ -207,12 +262,12 @@ async function google(entries) {
 
 async function main() {
   const mode=process.argv[2] || '--notify';
-  if (process.argv.length>3 || !['--notify','--build','--check','--google-only'].includes(mode)) fail('引数は --build / --check / --google-only のいずれかです。');
+  if (process.argv.length>3 || !['--notify','--build','--check','--google-only','--inspect-only'].includes(mode)) fail('引数は --notify / --build / --check / --google-only / --inspect-only のいずれかです。');
   const wasClean=!git('status','--porcelain','--','sitemap.xml');
-  const entries=build();
+  const entries=build(mode);
   if (mode==='--build') return;
   const published=mode==='--notify' && wasClean && publishMapOnly();
-  await check(entries,published);
+  await check(entries,published,mode==='--notify' || mode==='--check');
   if (mode==='--check') return;
   const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
   if (urls.length!==entries.length || urls.some((loc,i)=>loc!==entries[i].loc)) fail('サイトマップが検証中に変更されました。');
@@ -220,7 +275,7 @@ async function main() {
     try { await indexNow(urls); }
     catch(e) { console.error('IndexNow の応答を確認できません。',e.cause?.code || e.name); process.exitCode=1; }
   }
-  await google(entries);
+  await google(entries, mode==='--inspect-only');
 }
 
 main().catch(e=>{ console.error(e.message); process.exitCode=1; });
