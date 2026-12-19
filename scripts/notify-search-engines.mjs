@@ -1,0 +1,226 @@
+// Run from a checkout with Git history. Only public files of this site are submitted.
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync, realpathSync, lstatSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { setTimeout as wait } from 'node:timers/promises';
+
+const ROOT = realpathSync(fileURLToPath(new URL('../', import.meta.url)));
+process.chdir(ROOT);
+const SITE = 'https://www.kenji-sato.jp/';
+const MAP = SITE + 'sitemap.xml';
+const KEYFILE = '2336f09e46b848b950ac6d666d099cec.txt';
+const read = file => readFileSync(file, 'utf8');
+const git = (...args) => execFileSync('git', args, {encoding: 'utf8'}).trimEnd();
+const jstDate = d => new Date(d.getTime() + 9*3600000).toISOString().slice(0, 10);
+const fail = message => { throw new Error(message); };
+
+function attr(tag, name) {
+  return tag.match(new RegExp('\\s'+name+'\\s*=\\s*["\']([^"\']*)["\']', 'i'))?.[1];
+}
+
+function isPublic(file, loc) {
+  if (/(^|\/)([._]|404\.html$|(?:drafts?|private|scripts|tests?|node_modules|work|preview|backup)\/)/i.test(file)) return false;
+  if (file === 'closing-controls-check.pdf') return true;
+  if (!file.endsWith('.html') || /^google[a-f0-9]+\.html$/i.test(file)) return false;
+  const head = read(file).split(/<\/head>/i,1)[0].replace(/<!--[\s\S]*?-->/g,'');
+  const metas = head.match(/<meta\s[^>]*>/gi) || [];
+  if (metas.some(m => /^(robots|googlebot)$/i.test(attr(m,'name')) && /\b(noindex|none)\b/i.test(attr(m,'content')))) return false;
+  const canonical = (head.match(/<link\s[^>]*>/gi) || []).filter(t => attr(t,'rel') === 'canonical');
+  if (canonical.length !== 1 || attr(canonical[0],'href') !== loc) fail('canonical を確認してください ' + file);
+  if (!metas.some(m => attr(m,'property') === 'og:url' && attr(m,'content') === loc)) fail('og:url を確認してください ' + file);
+  return true;
+}
+
+function build() {
+  const files = git('ls-files','-co','--exclude-standard','-z').split('\0').filter(Boolean);
+  const old = read('sitemap.xml');
+  const order = [...old.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  const shallow = git('rev-parse','--is-shallow-repository')==='true'
+    ? read(git('rev-parse','--git-path','shallow')).split(/\s+/) : [];
+  const rank = loc => order.includes(loc) ? order.indexOf(loc) : order.length;
+  const entries = [];
+  for (const file of files) {
+    if (!/\.(html|pdf)$/i.test(file) || !lstatSync(file,{throwIfNoEntry:false})?.isFile()) continue;
+    const loc = SITE + (file === 'index.html' ? '' : file.split('/').map(encodeURIComponent).join('/'));
+    if (!isPublic(file,loc)) continue;
+    const changed = git('status','--porcelain','--',file);
+    const [commit,stamp] = changed ? [] : git('log','-1','--format=%H %cI','--',file).split(' ');
+    if (commit && shallow.includes(commit)) fail('更新日が履歴の境界にあります。git fetch --unshallow 後に実行してください。');
+    const lastmod = jstDate(stamp ? new Date(stamp) : lstatSync(file).mtime);
+    entries.push({file,loc,lastmod});
+  }
+  entries.sort((a,b) => rank(a.loc)-rank(b.loc));
+  if (!entries.some(e => e.loc === SITE) || entries.length > 10000) fail('公開URLの件数を確認してください。');
+  const xml = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...entries.map(e => '  <url><loc>'+e.loc+'</loc><lastmod>'+e.lastmod+'</lastmod></url>'),'</urlset>',''].join('\n');
+  if (xml !== old) writeFileSync('sitemap.xml',xml);
+  if (!read('robots.txt').split(/\r?\n/).some(s=>s.trim()==='Sitemap: '+MAP)) fail('robots.txt の Sitemap が一致しません。');
+  console.log('サイトマップ',entries.length,'件',xml===old?'差分なし':'更新');
+  return entries;
+}
+
+// No page edits, unrelated staged files or local commits may be published by this command.
+function publishMapOnly() {
+  if (!git('status','--porcelain','--','sitemap.xml')) return false;
+  const branch = git('branch','--show-current');
+  if (branch !== 'main' || git('status','--porcelain') !== ' M sitemap.xml' ||
+      !/^https:\/\/github\.com\/kenz0806-bot\/kenji-sato-jp(?:\.git)?$/.test(git('remote','get-url','--push','origin')) ||
+      git('ls-remote','origin','refs/heads/main').split(/\s/)[0] !== git('rev-parse','HEAD')) {
+    fail('サイトマップを含む変更を公開後に再実行してください。自動反映の対象は公開済み main のサイトマップ単独差分に限ります。');
+  }
+  git('commit','-m','公開ページに合わせてサイトマップを更新','--','sitemap.xml');
+  git('push','origin','HEAD:refs/heads/main');
+  return true;
+}
+
+const terms = ['ペー'+'パー','Ken'+'ȷı','読み'+'物','Pa'+'per'];
+function countTerms(html) {
+  const literal = terms.map(term=>html.split(term).length-1);
+  const ordinary = html.split('ポジション'+terms[0]).length-1;
+  const obsolete = literal.reduce((a,b)=>a+b,0)-ordinary;
+  return {literal,ordinary,obsolete};
+}
+
+async function live(file, loc, isHTML=false) {
+  const res = await fetch(loc,{redirect:'error',signal:AbortSignal.timeout(24000),
+    headers:{'Cache-Control':'no-cache, no-store','Pragma':'no-cache'}});
+  const data = Buffer.from(await res.arrayBuffer());
+  const result = {loc,status:res.status,match:data.equals(readFileSync(file))};
+  if (isHTML) Object.assign(result,countTerms(data.toString('utf8')));
+  if (res.status!==200 || !result.match || result.obsolete) fail(JSON.stringify(result));
+  return result;
+}
+
+async function check(entries, published) {
+  const failures=[];
+  let checked=0, ordinary=0;
+  const totals = terms.map(()=>0);
+  for (const {file,loc} of [{file:'sitemap.xml',loc:MAP},{file:'robots.txt',loc:SITE+'robots.txt'},
+                            {file:KEYFILE,loc:SITE+KEYFILE},...entries]) {
+    const attempts = published && loc===MAP ? 24 : 3;
+    for (let attempt=1; attempt<=attempts; attempt++) {
+      try {
+        const r = await live(file,loc,file.endsWith('.html'));
+        console.log(r.status,'配信内容一致',loc,r.ordinary?'会計用語 '+r.ordinary:'');
+        if (r.literal) r.literal.forEach((n,i)=>totals[i]+=n);
+        ordinary+=r.ordinary||0;
+        checked++;
+        break;
+      } catch(e) {
+        if (attempt<attempts) await wait(4000);
+        else { failures.push(loc); console.error('本番確認失敗',loc,e.cause?.code || e.message); }
+      }
+    }
+  }
+  console.log('一致',checked,'不一致・取得失敗',failures.length,'文字列の一致',Object.fromEntries(terms.map((s,i)=>[s,totals[i]])),
+    'うち会計用語',ordinary,'旧表記',totals.reduce((a,b)=>a+b,0)-ordinary);
+  if (failures.length) fail('公開内容の確認が必要なため、送信は保留しました。');
+}
+
+async function indexNow(urls) {
+  const key=read(KEYFILE);
+  if (!/^[0-9a-f]{32}$/.test(key) || KEYFILE!==key+'.txt') fail('IndexNow 確認ファイルが不正です。');
+  const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',redirect:'error',
+    signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json; charset=utf-8'},
+    body:JSON.stringify({host:new URL(SITE).hostname,key,keyLocation:SITE+KEYFILE,urlList:urls})});
+  console.log('IndexNow',r.status,urls.length,'件',r.status===202?'所有確認待ち':r.status===200?'受付':'送信失敗');
+  if (![200,202].includes(r.status)) process.exitCode=1;
+}
+
+import { realpath as googleRealpath, readFile as googleRead } from 'node:fs/promises';
+import { relative as googleRelative, isAbsolute as googleAbsolute, sep as googleSep } from 'node:path';
+import { sign as googleSign } from 'node:crypto';
+
+async function google(entries) {
+  const credentials = process.env.GOOGLE_APPLICATION_CREDENTIALS;
+  if (!credentials) {
+    console.log('Google 未送信。Search Console で対象サイトの所有者またはフルユーザーにしたサービスアカウントの鍵をリポジトリ外に置き、Search Console API を有効にして実行してください。');
+    console.log('GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/kenji-sato/service-account.json" npm run seo:notify');
+    return;
+  }
+  const fail = (label) => {
+    process.exitCode ||= 1;
+    console.error('Google ' + label);
+  };
+  const request = (url, opts) => fetch(url, { ...opts, redirect: 'error', signal: AbortSignal.timeout(20000) });
+  const oauth = 'https://oauth2.googleapis.com/token';
+  const encode = obj => Buffer.from(JSON.stringify(obj)).toString('base64url');
+  let headers;
+  try {
+    const file = await googleRealpath(credentials);
+    const rel = googleRelative(await googleRealpath(ROOT), file);
+    if (!rel.startsWith('..' + googleSep) && !googleAbsolute(rel)) return fail('鍵はリポジトリ外に置いてください。');
+    const key = JSON.parse(await googleRead(file, 'utf8'));
+    if (key.type !== 'service_account' || !key.client_email || !key.private_key) return fail('サービスアカウントの鍵を確認してください。');
+    const iat = Math.floor(Date.now() / 1000);
+    const data = encode({ alg: 'RS256', typ: 'JWT' }) + '.' + encode({
+      iss: key.client_email, scope: 'https://www.googleapis.com/auth/webmasters',
+      aud: oauth, iat, exp: iat + 3600
+    });
+    const assertion = data + '.' + googleSign('RSA-SHA256', Buffer.from(data), key.private_key).toString('base64url');
+    const token = await request(oauth, {
+      method: 'POST', body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion })
+    });
+    console.log('Google OAuth HTTP', token.status);
+    if (!token.ok) return fail('認証に失敗しました。');
+    const { access_token } = await token.json();
+    if (!access_token) return fail('認証応答を確認してください。');
+    headers = { Authorization: 'Bearer ' + access_token };
+  } catch {
+    return fail('認証できません。鍵の設定と通信状況を確認してください。');
+  }
+  try {
+    const url = 'https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent(SITE) + '/sitemaps/' + encodeURIComponent(MAP);
+    const result = await request(url, { method: 'PUT', headers });
+    console.log('Google Sitemaps HTTP', result.status);
+    if (!result.ok) fail('サイトマップ送信失敗。プロパティと権限をご確認ください。');
+  } catch {
+    fail('サイトマップ送信の応答を確認できません。');
+  }
+  const stale = [], excluded = [], uncertain = [];
+  for (const { loc, lastmod } of entries) {
+    try {
+      const res = await request('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
+        method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ siteUrl: SITE, inspectionUrl: loc, languageCode: 'ja-JP' })
+      });
+      if (!res.ok) { fail('URL 検査 HTTP ' + res.status + ' ' + loc); continue; }
+      const state = (await res.json()).inspectionResult?.indexStatusResult;
+      if (!state) { fail('URL 検査結果なし HTTP ' + res.status + ' ' + loc); continue; }
+      const { verdict, lastCrawlTime, coverageState } = state;
+      console.log('Google URL 検査 HTTP', res.status, loc, verdict || '不明', coverageState || '', '最終取得', lastCrawlTime || '不明', '更新', lastmod);
+      const crawl = Date.parse(lastCrawlTime);
+      if (verdict === 'FAIL' || verdict === 'NEUTRAL') excluded.push(loc);
+      if (!Number.isFinite(crawl) || !Number.isFinite(Date.parse(lastmod))) uncertain.push(loc);
+      else if (lastmod.length === 10) {
+        const day = new Date(crawl + 9 * 3600000).toISOString().slice(0, 10);
+        if (day < lastmod) stale.push(loc);
+        if (day === lastmod) uncertain.push(loc);
+      } else if (crawl < Date.parse(lastmod)) stale.push(loc);
+    } catch { fail('URL 検査の通信または応答エラー ' + loc); }
+  }
+  for (const [label, urls] of [['未登録・除外の可能性', excluded], ['最終取得が更新前のため旧版の可能性', stale], ['更新との前後関係が不明（同日・日時なし）', uncertain]]) {
+    console.log('Google ' + label, urls.length + '件');
+    for (const url of urls) console.log(url);
+  }
+}
+
+async function main() {
+  const mode=process.argv[2] || '--notify';
+  if (process.argv.length>3 || !['--notify','--build','--check','--google-only'].includes(mode)) fail('引数は --build / --check / --google-only のいずれかです。');
+  const wasClean=!git('status','--porcelain','--','sitemap.xml');
+  const entries=build();
+  if (mode==='--build') return;
+  const published=mode==='--notify' && wasClean && publishMapOnly();
+  await check(entries,published);
+  if (mode==='--check') return;
+  const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  if (urls.length!==entries.length || urls.some((loc,i)=>loc!==entries[i].loc)) fail('サイトマップが検証中に変更されました。');
+  if (mode==='--notify') {
+    try { await indexNow(urls); }
+    catch(e) { console.error('IndexNow の応答を確認できません。',e.cause?.code || e.name); process.exitCode=1; }
+  }
+  await google(entries);
+}
+
+main().catch(e=>{ console.error(e.message); process.exitCode=1; });
