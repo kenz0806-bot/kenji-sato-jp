@@ -4,7 +4,8 @@
   main.p-jsox-ipo #s3, main.p-ipo-preparation #s4 {scroll-margin-top:calc(var(--within) - var(--yo-s))}
   main.p-close-faster #s2 {scroll-margin-top:calc(var(--within) - var(--ys))}
 }
-main.p-jsox-ipo #s3 .pp p > .nw {display:inline-block;max-width:100%}
+main.p-jsox-ipo #s3 .pp:has(+ .process-map) p {text-align:start !important}
+main.p-jsox-ipo #s3 .pp:has(+ .process-map) p > .nw {display:inline-block;max-width:100%}
 main .process-map {
   container-type:inline-size;
   margin-block:var(--between) var(--yo-r, var(--between));
