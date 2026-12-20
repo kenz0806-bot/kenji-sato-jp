@@ -1,0 +1,134 @@
+/* 図の文字は本文と同じHTML。リンクは各段階の説明へ。 */
+/* 目次から開いたときだけ、節の上余白分を移動。通常のスクロールでは間隔を保つ。 */
+@media screen {
+  main.p-jsox-ipo #s3, main.p-ipo-preparation #s4 {scroll-margin-top:calc(var(--within) - var(--yo-s))}
+  main.p-close-faster #s2 {scroll-margin-top:calc(var(--within) - var(--ys))}
+}
+main.p-jsox-ipo #s3 .pp p > .nw {display:inline-block;max-width:100%}
+main .process-map {
+  container-type:inline-size;
+  margin-block:var(--between) var(--yo-r, var(--between));
+  max-width:42rem;
+  font:500 var(--t2)/1.7 var(--sans);
+  color:var(--fg);
+  letter-spacing:.03em;
+  break-inside:avoid;
+}
+main .process-map a {
+  display:flex;
+  align-items:center;
+  width:fit-content;
+  min-height:44px;
+  max-width:100%;
+  color:inherit;
+  text-decoration:underline;
+  text-decoration-color:var(--line);
+  text-underline-offset:.32em;
+  text-decoration-thickness:1px;
+}
+main .process-map a:has(.step-no) {text-decoration:none}
+main .process-map .step-no + span {text-decoration:underline var(--line) 1px;text-underline-offset:.32em}
+main .process-map a:is(:active,:focus-visible),
+main .process-map a:is(:active,:focus-visible) span {text-decoration-color:currentColor}
+@media (hover:hover) {
+  main .process-map a:hover,main .process-map a:hover span {text-decoration-color:currentColor}
+}
+main .process-map .step-no {font:500 1em/1.5 var(--en); margin-right:.7em; color:var(--fg2)}
+main .process-map .axis {display:grid;gap:var(--within)}
+main .process-map .stage {
+  position:relative;
+  display:grid;
+  grid-template-columns:40% 60%;
+  padding-left:1.6em;
+  align-items:center;
+  min-height:52px;
+}
+main .process-map .stage::before, main .process-map .stage:not(:last-child)::after {
+  content:"";
+  position:absolute;
+  left:4px;
+  top:50%;
+}
+main .process-map .stage::before {
+  z-index:1;
+  width:7px;height:7px;
+  border:1px solid currentColor;
+  border-radius:50%;
+  background:var(--bg);
+  transform:translate(-50%,-50%);
+}
+main .process-map .stage:last-child::before {color:var(--acc);background:currentColor}
+main .process-map .stage:not(:last-child)::after {
+  height:calc(100% + var(--within));
+  border-left:1px solid var(--line);
+}
+main .process-map .stage-title {font:500 1em/1.7 var(--sans);letter-spacing:.04em}
+main .process-map .period {font:500 1.1em/1.5 var(--en)}
+main .process-map .period small {font:500 .86em/1.5 var(--sans)}
+main .process-map .actions {display:grid;justify-items:start}
+main .process-map .actions a {display:grid;grid-template-columns:2em minmax(0,1fr)}
+@container (min-width: 36em) {
+  main .process-map .axis {grid-template-columns:repeat(3,1fr);gap:0}
+  main .process-map .axis.year {grid-template-columns:repeat(4,1fr)}
+  main .process-map .stage {
+    grid-template-columns:auto;
+    grid-template-rows:auto 1fr;
+    align-items:start;
+    justify-items:start;
+    gap:var(--within);
+    padding:24px 0 0;
+  }
+  main .process-map .stage::before {top:4px}
+  main .process-map .stage:not(:last-child)::after {
+    top:4px;width:100%;height:0;border:0;border-top:1px solid var(--line);
+  }
+  main .process-map .stage-title {font-size:var(--j-b)}
+  main .process-map .stage a {min-height:44px}
+}
+/* 同じ改善につながる二つの原因を、線で結ぶ。 */
+main .process-map .cause-list {display:grid;gap:var(--within)}
+main .process-map .cause-row {
+  display:grid;
+  grid-template-columns:minmax(0, 4.45fr) minmax(20px, 1.55fr) minmax(0, 5fr);
+  gap:.65em;
+  align-items:center;
+}
+main .process-map .cause-row:first-child {
+  padding-bottom:var(--within);
+  border-bottom:1px solid var(--line);
+  font-weight:700;
+}
+main .process-map .cause-row svg {width:100%;height:44px;stroke:currentColor;opacity:.65;fill:none}
+main .process-map .cause-double {display:grid;row-gap:var(--within)}
+main .process-map .cause-last {margin-top:var(--within)}
+main .process-map .cause-last > span span {display:block}
+main .process-map .cause-last a {position:relative}
+main .process-map .cause-last a::before {
+  content:"";position:absolute;left:.53em;bottom:100%;
+  height:calc(2 * var(--within));border-left:1px solid var(--line);
+}
+main .process-map .cause-row a {display:grid;grid-template-columns:2em 1fr}
+main .process-map figcaption {margin-top:1.6em;font:500 var(--t1)/1.85 var(--sans);color:var(--fg2)}
+@container (max-width: 21em) {
+  main .process-map .stage, main .process-map .cause-row {font-size:var(--j-n)}
+  main .process-map .cause-row {gap:.5em}
+}
+@container (max-width: 17em) {
+  main .process-map .cause-row {grid-template-columns: minmax(0,1fr) 1.5em minmax(0,1.2fr); overflow-wrap:anywhere}
+  main .process-map .stage {grid-template-columns:1fr;gap:4px;padding-left:1.3em}
+  main .process-map .stage::before,main .process-map .stage:not(:last-child)::after {top:1em}
+}
+@media (forced-colors:active) {
+  main .process-map a,main .process-map .step-no + span {color:LinkText;text-decoration-color:LinkText}
+  main .process-map .stage::before {background:Canvas}
+}
+@media print {
+  :root .gut.pat:has(> .top) {position:static}
+  main .process-map {margin-block:6mm; color:inherit}
+  main .process-map a,main .process-map .step-no + span {text-decoration:none}
+  main .process-map .stage::before {background:none; color:inherit}
+  main .process-map .stage:not(:last-child)::after {border-color:currentColor}
+  main .process-map .step-no,main .process-map figcaption {color:inherit}
+  main .process-map .cause-row svg {opacity:1}
+  main .bd2 .pp:has(+ .process-map) {break-after:avoid}
+}
