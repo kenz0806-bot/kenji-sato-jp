@@ -40,10 +40,41 @@ function isPublic(file, loc) {
   return true;
 }
 
+// このサイトのローカル CSS・JS の版番号だけを比較から外す。
+// リンク先、ほかの引数、本文、構造化データの変更は残す。
+function pageContent(html) {
+  const origin = new URL(SITE).origin;
+  return html.replace(/(<(?:script|link)\b[^>]*?\s(?:src|href)\s*=\s*["'])([^"'\s?#]+\.(?:js|css))\?v=[\w.-]+(?=["'&#])/gi,
+    (match, tag, url) => new URL(url,SITE).origin === origin ? tag + url : match);
+}
+
+function lastModified(file, shallow) {
+  const path = ':(literal)' + file;
+  const dirty = git('status','--porcelain','--no-renames','--',path);
+  const workingDate = () => jstDate(lstatSync(file).mtime);
+  const html = file.endsWith('.html');
+  if (dirty.startsWith('A') || (dirty && !html)) return workingDate();
+  const current = html && pageContent(read(file));
+  const matches = id => pageContent(execFileSync('git',['cat-file','blob',id],{encoding:'utf8'})) === current;
+
+  // 1件につきコミット情報、変更前後のオブジェクト情報、ファイル名の3項目。
+  // 同じURLの公開履歴をたどり、新規作成・再作成を越えて遡らない。
+  const log = git('log','--first-parent','--root','--no-renames','--raw','--no-abbrev',
+    '-z','--no-color','--format=%H %cI','--',path).split('\0');
+  for (let i = 0; i < log.length - 1; i += 3) {
+    const [commit,stamp] = log[i].split(' ');
+    const [, ,before,after,status] = log[i+1].split(' ');
+    if (i === 0 && dirty && !matches(after)) return workingDate();
+    if (shallow.includes(commit)) fail('更新日が履歴の境界にあります。git fetch --unshallow 後に実行してください。');
+    if (!html || status !== 'M' || !matches(before)) return jstDate(new Date(stamp));
+  }
+  fail('公開ページの更新履歴を確認してください ' + file);
+}
+
 function build(mode) {
   // Untracked drafts must never enter a sitemap, a request or a notification.
   const files = git('ls-files','-z').split('\0').filter(Boolean);
-  const old = read('sitemap.xml');
+  const old = mode === '--build' && !lstatSync('sitemap.xml',{throwIfNoEntry:false}) ? '' : read('sitemap.xml');
   const order = [...old.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   const shallow = git('rev-parse','--is-shallow-repository')==='true'
     ? read(git('rev-parse','--git-path','shallow')).split(/\s+/) : [];
@@ -54,10 +85,7 @@ function build(mode) {
     if (!/\.(html|pdf)$/i.test(file) || !lstatSync(file,{throwIfNoEntry:false})?.isFile()) continue;
     const loc = SITE + (file === 'index.html' ? '' : file.split('/').map(encodeURIComponent).join('/'));
     if (!isPublic(file,loc)) continue;
-    const changed = git('status','--porcelain','--',file);
-    const [commit,stamp] = changed ? [] : git('log','-1','--format=%H %cI','--',file).split(' ');
-    if (commit && shallow.includes(commit)) fail('更新日が履歴の境界にあります。git fetch --unshallow 後に実行してください。');
-    const lastmod = jstDate(stamp ? new Date(stamp) : lstatSync(file).mtime);
+    const lastmod = lastModified(file,shallow);
     entries.push({file,loc,lastmod});
   }
   entries.sort((a,b) => rank(a.loc)-rank(b.loc));
