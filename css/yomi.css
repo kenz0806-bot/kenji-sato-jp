@@ -11,6 +11,10 @@
 :root[data-jt] main.yh .koe{ margin-left: var(--yx); padding: 176px 0 0; }
 :root[data-jt] main.yh#main .koe .koe-a{ font-family: var(--j-min) !important; font-weight: 500 !important; font-feature-settings: "palt" !important; font-size: 24px !important; line-height: 2.1 !important; letter-spacing: .06em !important; }
 :root[data-jt] main.yh .blk2{ padding: var(--ys) 0 0 !important; }
+/* 節の余白はそのままに、目次からは見出しの手前に着地する。 */
+@media screen {
+  :root[data-jt] main.p-yomi.yh .blk2[id] { scroll-margin-top: calc(var(--within) - var(--ys)); }
+}
 :root[data-jt] main.yh .jh2{ position: static !important; display: block !important; margin: 0 0 44px !important; }
 :root[data-jt] main.yh .jh2 .je{ display: none !important; }
 :root[data-jt] main.yh .jh2 .jt{ font-size: 25px !important; padding: 0 !important; }
