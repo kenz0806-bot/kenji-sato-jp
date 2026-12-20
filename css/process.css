@@ -1,4 +1,4 @@
-/* 図の文字は本文と同じHTML。リンクは各段階の説明へ。 */
+/* 各段階の行を開くと、その位置で本文を読める。 */
 /* 目次から開いたときだけ、節の上余白分を移動。通常のスクロールでは間隔を保つ。 */
 @media screen {
   main.p-jsox-ipo #s3, main.p-ipo-preparation #s4 {scroll-margin-top:calc(var(--within) - var(--yo-s))}
@@ -8,128 +8,90 @@ main.p-jsox-ipo #s3 .pp:has(+ .process-map) p {text-align:start !important}
 main.p-jsox-ipo #s3 .pp:has(+ .process-map) p > .nw {display:inline-block;max-width:100%}
 main .process-map {
   container-type:inline-size;
-  margin-block:var(--between) var(--yo-r, var(--between));
+  margin-block:var(--between) var(--yo-r,var(--between));
   max-width:42rem;
   font:500 var(--t2)/1.7 var(--sans);
   color:var(--fg);
   letter-spacing:.03em;
-  break-inside:avoid;
 }
-main .process-map a {
-  display:flex;
-  align-items:center;
-  width:fit-content;
-  min-height:44px;
-  max-width:100%;
-  color:inherit;
-  text-decoration:underline;
-  text-decoration-color:var(--line);
-  text-underline-offset:.32em;
-  text-decoration-thickness:1px;
+main .process-map details.guide-detail {margin:0;border:none}
+main .process-map details.guide-detail>summary {
+  display:flex;align-items:center;justify-content:space-between;
+  min-height:56px;padding:var(--within) 0;gap:8px;
+  font:500 var(--t2)/1.7 var(--sans)!important;letter-spacing:.03em;
 }
-main .process-map a:has(.step-no) {text-decoration:none}
-main .process-map .step-no + span {text-decoration:underline var(--line) 1px;text-underline-offset:.32em}
-main .process-map a:is(:active,:focus-visible),
-main .process-map a:is(:active,:focus-visible) span {text-decoration-color:currentColor}
+main .process-map details.guide-detail>summary::after {
+  position:static;flex:none;line-height:1;width:1em;
+}
+main .process-map details.guide-detail>summary:focus-visible {outline-offset:2px}
+main .process-map details.guide-detail>summary:focus-visible::after {color:var(--fg)}
 @media (hover:hover) {
-  main .process-map a:hover,main .process-map a:hover span {text-decoration-color:currentColor}
+  main .process-map details.guide-detail>summary:hover::after {color:var(--fg)}
 }
-main .process-map .step-no {font:500 1em/1.5 var(--en); margin-right:.7em; color:var(--fg2)}
-main .process-map .axis {display:grid;gap:var(--within)}
-main .process-map .stage {
-  position:relative;
-  display:grid;
-  grid-template-columns:40% 60%;
-  padding-left:1.6em;
-  align-items:center;
-  min-height:52px;
-}
-main .process-map .stage::before, main .process-map .stage:not(:last-child)::after {
-  content:"";
-  position:absolute;
-  left:4px;
-  top:50%;
-}
-main .process-map .stage::before {
-  z-index:1;
-  width:7px;height:7px;
-  border:1px solid currentColor;
-  border-radius:50%;
-  background:var(--bg);
-  transform:translate(-50%,-50%);
-}
-main .process-map .stage:last-child::before {color:var(--acc);background:currentColor}
-main .process-map .stage:not(:last-child)::after {
-  height:calc(100% + var(--within));
-  border-left:1px solid var(--line);
-}
-main .process-map .stage-title {font:500 1em/1.7 var(--sans);letter-spacing:.04em}
+main .process-map details.guide-detail>div {padding-block:var(--within) var(--between);font:400 var(--j-b)/var(--j-lh) var(--j-min)}
+main .process-map details.guide-detail>div h3 {margin:0 0 1em;font:500 var(--j-b)/1.75 var(--sans);letter-spacing:.03em}
+main .process-map details.guide-detail>div p.dv {font:500 var(--t2)/1.9 var(--sans);margin-top:1.5em}
+main .process-map .phase-title {font:500 var(--t2)/1.7 var(--sans);display:grid;grid-template-columns:2em 1fr;width:100%;align-items:baseline}
+main .process-map .step-no {font:500 1em/1.5 var(--en);color:var(--fg2)}
+main .process-map .phase {position:relative}
+main .process-map .phase .guide-detail>summary {padding-left:38%}
+main .process-map .phase details>div {padding-left:1.5em}
+main .process-map .phase-name {position:absolute;left:0;top:0;max-width:38%;font-size:1em;pointer-events:none;padding:calc(28px - .85em) 0 0 1.5em}
+main .process-map.periods .phase-title {grid-template-columns:40% minmax(0,1fr)}
+main .process-map.periods summary {padding-left:1.6em!important;min-height:64px!important}
 main .process-map .period {font:500 1.1em/1.5 var(--en)}
 main .process-map .period small {font:500 .86em/1.5 var(--sans)}
-main .process-map .actions {display:grid;justify-items:start}
-main .process-map .actions a {display:grid;grid-template-columns:2em minmax(0,1fr)}
-@container (min-width: 36em) {
-  main .process-map .axis {grid-template-columns:repeat(3,1fr);gap:0}
-  main .process-map .axis.year {grid-template-columns:repeat(4,1fr)}
-  main .process-map .stage {
-    grid-template-columns:auto;
-    grid-template-rows:auto 1fr;
-    align-items:start;
-    justify-items:start;
-    gap:var(--within);
-    padding:24px 0 0;
-  }
-  main .process-map .stage::before {top:4px}
-  main .process-map .stage:not(:last-child)::after {
-    top:4px;width:100%;height:0;border:0;border-top:1px solid var(--line);
-  }
-  main .process-map .stage-title {font-size:var(--j-b)}
-  main .process-map .stage a {min-height:44px}
+/* 一つの工程につき一つの点。末尾は線を止める。 */
+main .process-map.periods>details {position:relative}
+main .process-map .phase {--at:28px}
+main .process-map.periods>details {--at:32px}
+main .process-map .phase::before,main .process-map.periods>details::before,
+main .process-map .phase:not(:last-child)::after,main .process-map.periods>details:not(:last-child)::after {
+  content:"";pointer-events:none;position:absolute;left:4px;top:var(--at)
 }
-/* 同じ改善につながる二つの原因を、線で結ぶ。 */
-main .process-map .cause-list {display:grid;gap:var(--within)}
-main .process-map .cause-row {
-  display:grid;
-  grid-template-columns:minmax(0, 4.45fr) minmax(20px, 1.55fr) minmax(0, 5fr);
-  gap:.65em;
-  align-items:center;
+main .process-map .phase::before,main .process-map.periods>details::before {
+  z-index:1;width:7px;height:7px;border:1px solid currentColor;border-radius:50%;
+  background:var(--bg);transform:translate(-50%,-50%)
 }
-main .process-map .cause-row:first-child {
-  padding-bottom:var(--within);
-  border-bottom:1px solid var(--line);
-  font-weight:700;
+main .process-map .phase:last-child::before,main .process-map.periods>details:last-child::before {color:var(--acc);background:currentColor}
+main .process-map .phase:not(:last-child)::after,main .process-map.periods>details:not(:last-child)::after {
+  height:100%;border-left:1px solid var(--line)
 }
+main .process-map.periods details>div {padding-left:1.5em}
+main .process-map .cause-row {font:500 var(--t2)/1.7 var(--sans);display:grid;align-items:center;width:100%;grid-template-columns:minmax(0,4fr) minmax(18px,1fr) minmax(0,4.4fr);gap:.55em}
+main .process-map .cause-key {padding:0 calc(1em + 8px) var(--within) 0;border-bottom:1px solid var(--line);font-weight:700}
 main .process-map .cause-row svg {width:100%;height:44px;stroke:currentColor;opacity:.65;fill:none}
-main .process-map .cause-double {display:grid;row-gap:var(--within)}
-main .process-map .cause-last {margin-top:var(--within)}
-main .process-map .cause-last > span span {display:block}
-main .process-map .cause-last a {position:relative}
-main .process-map .cause-last a::before {
-  content:"";position:absolute;left:.53em;bottom:100%;
-  height:calc(2 * var(--within));border-left:1px solid var(--line);
-}
-main .process-map .cause-row a {display:grid;grid-template-columns:2em 1fr}
-main .process-map figcaption {margin-top:1.6em;font:500 var(--t1)/1.85 var(--sans);color:var(--fg2)}
+main .process-map .cause-double {display:grid;gap:var(--within)}
+main .process-map .cause-last>span span {display:block}
+main .process-map .action {display:grid;grid-template-columns:1.8em 1fr;align-items:baseline}
+main .process-map figcaption {margin-top:var(--within);font:500 var(--t1)/1.85 var(--sans);color:var(--fg2)}
 @container (max-width: 21em) {
-  main .process-map .stage, main .process-map .cause-row {font-size:var(--j-n)}
-  main .process-map .cause-row {gap:.5em}
+  main .process-map .phase,main .process-map details.guide-detail>summary,main .process-map .cause-row {font-size:var(--j-n)!important}
+  main .process-map .cause-row {gap:.4em}
+  main .process-map .cause-row .action {grid-template-columns:1.55em 1fr}
+  main .process-map .phase-title {font-size:var(--j-n);grid-template-columns:1.65em 1fr}
+  main .process-map.periods .phase-title {grid-template-columns:42% minmax(0,1fr)}
 }
-@container (max-width: 17em) {
-  main .process-map .cause-row {grid-template-columns: minmax(0,1fr) 1.5em minmax(0,1.2fr); overflow-wrap:anywhere}
-  main .process-map .stage {grid-template-columns:1fr;gap:4px;padding-left:1.3em}
-  main .process-map .stage::before,main .process-map .stage:not(:last-child)::after {top:1em}
+@container (max-width:20em) {
+  main .process-map .phase {--at:1.65em}
+  main .process-map .phase-name {position:static;padding:1em 0 .35em 1.5em;max-width:100%;line-height:1.3}
+  main .process-map .phase .guide-detail>summary {padding-left:1.5em}
+  main .process-map.periods .phase-title {grid-template-columns:43% minmax(0,1fr)}
+  main .process-map .cause-row {grid-template-columns:minmax(0,1fr) 1.1em minmax(0,1.04fr);gap:.25em}
 }
-@media (forced-colors:active) {
-  main .process-map a,main .process-map .step-no + span {color:LinkText;text-decoration-color:LinkText}
-  main .process-map .stage::before {background:Canvas}
+@container (max-width:17em) {
+  main .process-map.periods .phase-title {grid-template-columns:1fr}
 }
 @media print {
   :root .gut.pat:has(> .top) {position:static}
-  main .process-map {margin-block:6mm; color:inherit}
-  main .process-map a,main .process-map .step-no + span {text-decoration:none}
-  main .process-map .stage::before {background:none; color:inherit}
-  main .process-map .stage:not(:last-child)::after {border-color:currentColor}
+  main .process-map {margin-block:6mm;color:inherit}
+  main .process-map .phase {display:block}
+  main .process-map .phase-name {position:static;max-width:none;padding:0;font-weight:700}
+  main .process-map .phase::before,main .process-map .phase::after,
+  main .process-map.periods>details::before,main .process-map.periods>details::after {display:none}
+  main .process-map details.guide-detail>summary {break-after:avoid;min-height:0!important;padding:2mm 0!important}
+  main .process-map details.guide-detail>div {padding:0 0 4mm}
   main .process-map .step-no,main .process-map figcaption {color:inherit}
   main .process-map .cause-row svg {opacity:1}
-  main .bd2 .pp:has(+ .process-map) {break-after:avoid}
+  main .bd2 .pp:has(+ .process-map),main .process-map .phase-name {break-after:avoid}
 }

@@ -300,3 +300,111 @@ main .guide-end.acts {display:flex;align-items:center;flex-wrap:wrap;gap:var(--w
 @media print {
   main .guide-end.acts, #copyOffice, #officeStatus, .office-example {display:none!important}
 }
+
+/* 同じ相談先をとる常設リンクを残す。記事と見本からの具体的な相談文は本文にも残す。 */
+@media screen {
+  :root.js body:has(>.sbar) footer .ft .lf a.row[href*="contact.html#"],
+  :root.js main .hero.aa .hero-b .act .ob {display:none}
+  :root.js main .hero.aa .hero-b .act .gy {display:inline-flex;min-height:48px}
+  main section.cta:has(> .consult-link) {display:block;border:0;padding-inline:0}
+  main .cta .consult-link {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    gap:var(--within);min-height:48px;color:inherit;text-decoration:none;
+  }
+  main .cta .consult-link:focus-visible {outline:1px solid currentColor;outline-offset:4px}
+  :root body .ptop {display:flex;justify-content:flex-end}
+  :root body .totop {display:flex;flex-direction:row-reverse;min-height:48px;gap:var(--within)}
+  :root body .totop i {width:20px;height:20px;background:none}
+  :root body .totop i::before {height:7px;width:7px;border-color:currentColor;margin:-2px 0 0 -4px}
+  /* 一覧と末尾の相談案内には小さい矢印を添える。 */
+  main :is(.guide-scenes,.zs,.guide-list,.guide-end,.consult-link) .go {background:none}
+  main :is(.guide-scenes,.zs,.guide-list,.guide-end,.consult-link) .go::before,
+  main :is(.guide-scenes,.zs,.guide-list,.guide-end,.consult-link) .go::after {border-color:var(--fg);width:7px;height:7px;margin:-3.5px 0 0 -4.5px}
+  main .guide-scenes + .guide-end {margin-top:var(--within)}
+  main .guide-scenes + .guide-end + :is(.pp,.gh) {margin-top:var(--between)}
+  main .bd2 .guide-scene-tip {font:500 var(--t1)/1.9 var(--sans);letter-spacing:.03em}
+  main .guide-scenes .guide-scene {padding:1em 0;line-height:1.7}
+  main .guide-list .area + .zi {margin-top:var(--within)}
+  main.p-services ul.guide-list li>a .area {font-size:var(--j-b);color:var(--fg)}
+  main.p-services ul.guide-list li>a .area .zn {font-size:var(--t2);color:var(--fg2)}
+  main.p-services ul.guide-list li>a .area + .zi {grid-row:2;color:var(--fg2)}
+  main.p-services ul.guide-list li>a .area ~ .go {grid-row:1;align-self:center;margin:0}
+}
+@media screen and (min-width:980px) {
+  main.p-services ul.guide-list li>a .area + .zi {grid-row:1;align-self:center;margin:0}
+  main.p-services ul.guide-list li>a .area {grid-row:1;align-self:center}
+}
+/* 冒頭では対象と選択肢を示す。詳しい範囲と成果物は同じ場所から開く。 */
+main .scope {margin-top:var(--between)}
+main .scope .audience {display:flex;align-items:baseline;gap:var(--within);font:400 var(--j-b)/1.85 var(--j-min);letter-spacing:.03em;margin-bottom:24px}
+main .scope .audience>span:first-child {flex:none;color:var(--fg2);font:500 var(--t2)/1.7 var(--sans)}
+main .scope .nb {white-space:normal}
+main .scope .guide-points {margin:0;border:none;padding:0}
+main .scope .guide-detail>summary {font:500 var(--t2)/1.6 var(--sans);letter-spacing:.05em}
+main .scope .choices {display:flex;align-items:center;flex-wrap:wrap;column-gap:24px;margin-top:var(--within)}
+main .scope .choices a.lk {display:inline-flex;align-items:center;min-height:44px;max-width:100%;font:500 var(--t2)/1.65 var(--sans);letter-spacing:.03em}
+@media (min-width:960px) {
+  main .scope {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--between)}
+  main .scope>* {grid-column:2}
+}
+@media print {
+  main .scope {display:block}
+  main .scope .choices a[href^="#"],main details.guide-detail>summary:after {display:none}
+}
+/* タブレットでスクリプトが読み込めない場合も、メールの案内へ移動できる。 */
+@media screen and (min-width:640px) and (max-width:1099px){
+  html:not(.js) body:has(>.sbar) {padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  html:not(.js) body>.sbar {
+    position:fixed;inset:auto 0 0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+    gap:var(--within);min-height:48px;padding:12px var(--gx) calc(12px + env(safe-area-inset-bottom,0px));
+    background:var(--bg);border-top:1px solid var(--line);font:500 var(--t2)/1.4 var(--sans)
+  }
+  html:not(.js) body>.sbar>span {font-size:var(--t1);color:var(--fg2)}
+}
+main .scope .choices a.lk {text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.3em}
+main .scope .choices a.lk:is(:focus-visible,:active) {text-decoration-color:currentColor}
+@media (hover:hover) {
+ main .scope .choices a.lk:hover {text-decoration-color:currentColor}
+}
+@media screen and (max-width:639px) {
+  :root[data-jt] main .blk2:has(.guide-scenes) {scroll-margin-top:calc(var(--within) - var(--yo-s))}
+}
+
+/* 携帯の目次だけを一行に。ボタンがない環境ではリンクを折り返す。 */
+@media screen and (max-width:639px) {
+  :root body main#main>.guide-nav .subnav {
+    flex-flow:row wrap!important;gap:0 4px!important;overflow:visible!important;
+  }
+  :root body main#main>.guide-nav .subnav a {
+    white-space:normal!important;overflow-wrap:anywhere;max-width:100%;line-height:1.6;
+  }
+  :root main>.guide-nav:not(:has(.contents-toggle)) {position:static}
+  :root.js:has(.guide-nav):not(:has(.contents-toggle)) {scroll-padding-top:calc(var(--hh) + 24px)}
+  :root main>.guide-nav .contents-toggle {
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;
+    gap:var(--within);width:100%;min-height:56px;padding:0;background:none;
+    border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;
+    font:500 var(--t1)/1.5 var(--sans);letter-spacing:.05em;color:var(--fg);
+  }
+  .guide-nav .contents-toggle:focus-visible {outline-offset:-2px}
+  .contents-place {overflow-wrap:anywhere;text-wrap:pretty}
+  .contents-place.here {position:relative;padding-left:var(--within)}
+  .contents-place.here::before {
+    content:"";position:absolute;left:0;top:.75em;transform:translateY(-50%);
+    width:5px;height:5px;border-radius:50%;background:var(--acc);
+  }
+  .contents-toggle>span:last-child {font-size:var(--t2);color:var(--fg2)}
+  :root body main#main>.guide-nav .contents-toggle[aria-expanded="false"] + .subnav {display:none!important}
+  :root body main#main>.guide-nav .contents-toggle[aria-expanded="true"] + .subnav {
+    display:block!important;position:absolute!important;top:100%;left:0;right:0;
+    background:var(--bg);padding:0 var(--gx) var(--within)!important;
+    border-bottom:1px solid var(--line);overflow:auto!important;overscroll-behavior:contain;
+    max-height:calc(100vh - var(--hh) - 120px - env(safe-area-inset-bottom,0px));
+    max-height:calc(100dvh - var(--hh) - 120px - env(safe-area-inset-bottom,0px));
+  }
+  :root body main#main>.guide-nav .contents-toggle + .subnav a {
+    display:flex!important;min-height:48px;padding:6px 0!important;text-decoration:none;
+  }
+  :root body main#main>.guide-nav .contents-toggle + .subnav a[aria-current] {font-weight:700!important}
+  :root body main#main>.guide-nav .contents-toggle + .subnav a[aria-current]::after {content:none}
+}

@@ -498,3 +498,97 @@
     }).observe(done,{attributes:true,attributeFilter:['hidden']});
   }
 })();
+
+// 携帯の目次。リンクは本文と同じものを使い、現在地は既存の節判定に従う。
+(function () {
+  'use strict';
+  const list = document.querySelector('main > .guide-nav > nav.subnav');
+  if (!list || !list.querySelector('a[href^="#"]') || !window.MutationObserver) return;
+  const wrap = list.parentElement;
+  const narrow = matchMedia('(max-width:639px)');
+  const toggle = document.createElement('button');
+  const place = document.createElement('span');
+  const action = document.createElement('span');
+  const mark = document.createElement('span');
+  const shortTitle = {
+    '適用が決まった基準と、案の段階の改正':'決まった基準と改正案',
+    '委託しても、会社に残ること':'委託後に会社に残ること',
+    '専門家は、「きっかけ」をつくる':'専門家の役割',
+    '委託できる業務と、会社に残る責任':'委託する業務と会社の責任',
+    '各地に子会社や工場がある会社':'各地の子会社や工場',
+    'J-SOXの評価範囲での子会社の扱い':'J-SOXの評価範囲と子会社'
+  };
+  toggle.type = 'button';
+  toggle.className = 'contents-toggle';
+  place.className = 'contents-place';
+  mark.setAttribute('aria-hidden', 'true');
+  toggle.append(place, action, mark);
+  if (!list.id) list.id = 'page-contents';
+  toggle.setAttribute('aria-controls', list.id);
+
+  function setPlace() {
+    const link = list.querySelector('a[aria-current="location"]');
+    const label = link ? link.textContent.trim() : list.getAttribute('aria-label');
+    place.textContent = shortTitle[label] || label;
+    place.classList.toggle('here', !!link);
+  }
+  function show(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    action.textContent = open ? '閉じる' : '目次';
+    mark.textContent = open ? '−' : '＋';
+    if (!open) return;
+    // 最初に目次が画面の下端に現れたときも、一覧を固定バーまでの間に収める。
+    const top = document.querySelector('header.top').getBoundingClientRect().bottom;
+    const bar = document.querySelector('body > .sbar');
+    const bottom = bar && bar.offsetHeight ? bar.getBoundingClientRect().top : innerHeight;
+    const fit = Math.min(wrap.getBoundingClientRect().top - top, list.getBoundingClientRect().bottom - bottom);
+    if (fit > 0) window.scrollBy({top:Math.ceil(fit), behavior:'instant'});
+    const current = list.querySelector('a[aria-current="location"]');
+    list.scrollTop = current ? current.offsetTop - (list.clientHeight - current.offsetHeight) / 2 : 0;
+  }
+  function expanded() {
+    return toggle.isConnected && toggle.getAttribute('aria-expanded') === 'true';
+  }
+  toggle.addEventListener('click', () => show(!expanded()));
+  list.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!expanded() || !link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    show(false);
+    // 再選択も通常のアンカー移動に任せる。Tab で選んだ節に続けて進めるようにする。
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    if (!target.hasAttribute('tabindex')) {
+      target.tabIndex = -1;
+      target.addEventListener('blur', () => target.removeAttribute('tabindex'), {once:true});
+    }
+    target.focus({preventScroll:true});
+  });
+  function outside(event) {
+    if (expanded() && !wrap.contains(event.target)) show(false);
+  }
+  document.addEventListener('focusin', outside);
+  document.addEventListener('pointerdown', outside, {passive:true});
+  document.addEventListener('click', outside);
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !expanded()) return;
+    show(false);
+    toggle.focus({preventScroll:true});
+  });
+  window.addEventListener('pagehide', () => { if (expanded()) show(false); });
+  const observer = new MutationObserver(setPlace);
+  function sync() {
+    if (narrow.matches) {
+      show(false);
+      setPlace();
+      observer.observe(list, {attributes:true, subtree:true, attributeFilter:['aria-current']});
+      wrap.prepend(toggle);
+    } else {
+      observer.disconnect();
+      toggle.remove();
+    }
+  }
+  if (narrow.addEventListener) narrow.addEventListener('change', sync);
+  else narrow.addListener(sync);
+  sync();
+})();
