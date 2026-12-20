@@ -1,0 +1,34 @@
+/* 上場準備のノート。本文と同じ幅で、仕訳から二つの記録をたどる。 */
+.sale-trace, .audit-questions, .readiness { margin: var(--between) 0; }
+.sale-trace, .readiness { max-width: 612px; }
+.sale-trace { text-align: center; }
+.sale-trace figcaption { font: 500 var(--t2)/1.7 var(--sans); }
+.sale-trace svg { display: block; margin: var(--within) 0; color: var(--fg2); }
+.sale-trace dl { display: grid; grid-template-columns: 1fr 1fr; }
+.sale-trace dt, .readiness h3, .readiness dt, .audit-questions summary {
+  font: 500 var(--t2)/1.7 var(--sans);
+  letter-spacing: .04em;
+}
+.sale-trace dd { margin-top: .4em; font: 400 var(--t1)/1.8 var(--min); }
+.readiness h3 { margin-bottom: var(--within); }
+.readiness dl { margin-top: 24px; }
+.readiness dl > div {
+  display: grid;
+  grid-template-columns: min(31%, 10em) 1fr;
+  align-items: baseline;
+  gap: var(--within);
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.readiness dd { font: 400 var(--t2)/1.9 var(--min); }
+.p-ipo-audit-prep .fk .d { text-align: center; }
+@media print {
+  .sale-trace, .readiness dl > div, .audit-questions details { break-inside: avoid; }
+}
+/* 対にした記録だけを枝の中心にそろえる。 */
+:root[data-jt] main.yh#main .bd2 .sale-trace dd { text-align: center !important; }
+.audit-questions h3 { font: 500 var(--t2)/1.7 var(--sans); margin-bottom: var(--within); }
+.audit-questions summary .nw { white-space: normal; display: inline-block; max-width: 100%; }
+@media print {
+  .readiness { break-inside: avoid; }
+}
