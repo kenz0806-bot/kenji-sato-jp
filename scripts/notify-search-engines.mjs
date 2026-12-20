@@ -1,4 +1,5 @@
 // Run from a checkout with Git history. Only public files of this site are submitted.
+import { checkSearchPages } from './search-pages.mjs';
 import { dependencies, checkCrawlPolicy, verifyHeaders } from './delivery.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, realpathSync, lstatSync } from 'node:fs';
@@ -325,6 +326,8 @@ async function main() {
   console.log('検索対象',entries.length,'件 追加の参照ファイル', resources.length, '件');
   if (['--check','--notify','--preflight'].includes(mode)) verificationKey();
   if (mode==='--preflight') {
+    const result = checkSearchPages(entries, SITE, attr);
+    console.log('題・説明文・ページ情報',result.pages,'件 記事とフィード',result.articles,'件 トップから到達',result.reachable,'件');
     console.log('ローカル確認完了。サイトマップ・巡回設定・参照先・確認ファイルを検査しました。通信なし。');
     return;
   }

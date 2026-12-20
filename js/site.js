@@ -31,7 +31,7 @@
     var id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
     var target = document.getElementById(id);
-    if (target && target.matches('details.guide-detail')) target.open = true;
+    if (target && target.matches('details.guide-detail, .fq details[id]')) target.open = true;
   }
   addEventListener('hashchange', openLinkedDetail);
   // 同じ項目を閉じてから、同じリンクを選んだ場合は hashchange が起きない。
