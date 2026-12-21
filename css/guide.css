@@ -854,3 +854,114 @@ main .document-pair a>span:last-child {grid-column:2;word-break:keep-all}
   footer .ft .col>.footer-toggle[aria-expanded="false"]+ul {display:none}
   footer .ft .col>.footer-toggle+ul li a {min-height:48px}
 }
+
+/* 事務所の案内でも、見出しと本文の起点を業務ページにそろえる。 */
+@media screen and (min-width:980px) {
+  :root main#main.p-office .doc>section.blk2 {
+    display:grid;grid-template-columns:var(--page-columns)!important;
+    column-gap:var(--between)!important;align-items:start;
+  }
+  main#main.p-office .doc>section.blk2>.jh2 {grid-column:1!important}
+  main#main.p-office .doc>section.blk2>.bd2 {grid-column:2!important;min-width:0}
+  :root main#main.p-office .bd2 dl.rw2>div {
+    grid-template-columns:minmax(9em,26%) minmax(0,1fr)!important;
+    column-gap:var(--between)!important;
+  }
+}
+@media screen {
+  :root main#main.p-office .subnav.sn-w {
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:var(--within)!important;align-items:center;
+  }
+  :root main#main.p-office .subnav.sn-w>.sg {display:contents}
+  :root main#main.p-office .subnav.sn-w a {
+    justify-self:start;justify-content:flex-start;min-height:48px;min-width:0;
+    white-space:normal!important;padding:0;line-height:1.7;word-break:normal;line-break:strict;
+  }
+  main #office+.facts .practice-lines>span {display:block}
+  main #office+.facts .practice-lines>span+span {margin-top:var(--within)}
+  main #office+.facts .practice-lines a {word-break:normal;white-space:nowrap}
+}
+@media screen and (min-width:640px) {
+  :root main#main.p-office .subnav.sn-w {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+
+/* 担当者の情報は写真の横でひとまとまりに。回覧の資料は相談先から離す。 */
+@media screen and (min-width:1180px) {
+  main .bd2:has(>.who+.pp+.fn) {
+    display:grid;grid-template-columns:112px minmax(0,1fr);
+    gap:var(--within) var(--between);align-items:start;
+  }
+  main .bd2:has(>.who+.pp+.fn)>.who {display:contents}
+  main .bd2:has(>.who+.pp+.fn)>.who>img {grid-column:1;grid-row:1/4}
+  main .bd2:has(>.who+.pp+.fn)>:is(.pp,.fn),
+  main .bd2:has(>.who+.pp+.fn)>.who>p {grid-column:2;margin:0}
+  main .bd2>.who+.pp+.fn {margin-top:var(--within)}
+}
+@media screen {
+  main .bd2 .fn>p+.guide-end.acts:has(>a[href="office.pdf"]) {
+    margin-top:var(--between);padding-top:var(--within);
+    border-top:1px solid var(--line);
+  }
+  main .bd2>.who+.pp+.fn>p+p {margin-top:var(--within)}
+}
+@media screen and (max-width:639px) {
+  main .bd2 .fn>.guide-end.acts:has(>a[href="office.pdf"]) {
+    display:grid;grid-template-columns:minmax(0,1fr);
+  }
+  main .bd2 .fn>.guide-end.acts:has(>a[href="office.pdf"])>.ln {
+    width:100%;justify-content:space-between;min-height:48px;
+    border-bottom:0;background:none;
+  }
+}
+
+/* ページ末は次の行き先を主にし、先頭に戻る操作との間を空ける。 */
+@media screen {
+  main a.nxt {
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"k lb r" "to to r";
+    align-items:baseline;gap:var(--within) calc(var(--within) * 2);
+    border-bottom:0;
+  }
+  main .nxt .lb {margin-top:0}
+  main .nxt .ring {
+    align-self:center;width:32px;height:32px;border:0;border-radius:0;
+  }
+  main .nxt .ring::before {left:0;right:4px}
+  main .nxt .ring::after {right:4px}
+  :root body .ptop .totop {align-items:center}
+  main:has(> .gut > .nxt)+.ptop {padding-top:var(--within)}
+}
+@media screen and (min-width:980px) {
+  main a.nxt {
+    grid-template-columns:var(--page-columns) auto;
+    grid-template-areas:"k lb r" "k to r";column-gap:var(--between);
+  }
+  main .nxt .k {align-self:start;line-height:1.7}
+}
+
+/* 複数行リンクの最終行を、項目名のベースラインにしない。 */
+@media screen {
+  main.p-office .bd2 dl.rw2>div:has(.registers) {align-items:start}
+  main.p-office .bd2 .registers a.lk {
+    display:inline-block;vertical-align:top;max-width:100%;
+    word-break:normal;line-break:strict;background-image:none;
+  }
+  main.p-office .registers .register-name {
+    display:block;line-height:1.8;text-decoration:underline 1px var(--line);
+    text-underline-offset:.35em;
+  }
+  main.p-office .registers .register-address {
+    font:500 var(--t1)/1.8 var(--sans);color:var(--fg2);letter-spacing:.015em;
+    overflow-wrap:anywhere;
+  }
+  main.p-office .registers br+a {margin-top:var(--within)}
+}
+@media screen and (hover:hover) {
+  main.p-office .registers a:hover .register-name {text-decoration-color:currentColor}
+}
+@media screen {
+  main.p-office .registers a:is(:focus-visible,:active) .register-name {text-decoration-color:currentColor}
+}
