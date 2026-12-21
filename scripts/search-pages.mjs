@@ -17,6 +17,29 @@ function unique(map, value, key, file) {
   map.set(value,file);
 }
 
+// The byline describes the Article. Layout changes may update WebPage separately.
+const japanDay = new Intl.DateTimeFormat('sv-SE', {
+  timeZone:'Asia/Tokyo', year:'numeric', month:'2-digit', day:'2-digit'
+});
+function checkByline(markup, article, attr, file) {
+  const published = Date.parse(article.datePublished);
+  const modified = Date.parse(article.dateModified);
+  if (!(published <= modified)) throw Error(file+' 記事の公開日・更新日を確認してください');
+  const first = japanDay.format(published), last = japanDay.format(modified);
+  const byline = one([...markup.matchAll(/<div\b[^>]*class="nt-who"[^>]*>([\s\S]*?)<\/div>/gi)]
+    .map(m=>m[1]),'署名欄',file);
+  const times = [...byline.matchAll(/(<time\b[^>]*>)([\s\S]*?)<\/time>\s*(?:<k-m>\s*)?(公開|更新)/gi)];
+  for (const [label,day] of [['公開',first],['更新',last]]) {
+    const matches = times.filter(m=>m[3]===label);
+    if (!matches.length && label==='更新' && first===last) continue;
+    const [year,month,date] = day.split('-').map(Number);
+    const visible = one(matches.map(m=>m[2].replace(/<[^>]+>/g,'')),label+'日',file);
+    if (attr(matches[0][1],'datetime')!==day || visible!==year+'年'+month+'月'+date+'日') {
+      throw Error(file+' 記事の'+label+'日が本文・datetime・構造化データで一致しません（'+day+'）');
+    }
+  }
+}
+
 function checkFeed(xml, articles) {
   const expected = new Set(articles.keys());
   for (const [,entry] of xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/g)) {
@@ -57,6 +80,7 @@ export function checkSearchPages(entries, site, attr, load = read) {
       if (articles.has(loc) || item.url!==loc || clean(item.description || '')!==description) {
         throw Error(file+' の記事情報が重複、または正規URL・説明文と不一致です');
       }
+      checkByline(markup,item,attr,file);
       articles.set(loc,item);
     }
     const targets = new Set();
