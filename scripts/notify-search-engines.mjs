@@ -49,13 +49,31 @@ function pageContent(html) {
     (match, tag, url) => new URL(url,SITE).origin === origin ? tag + url : match);
 }
 
+// ページの更新時刻が UTC 表記なら、同じ日付でサイトマップに載せる。
+// 署名記事の更新日とは区別する。更新日の記入漏れがあっても Git の変更を優先する。
+function sitemapDate(markup, changed) {
+  const utc = changed.toISOString().slice(0, 10);
+  if (markup) {
+    for (const [,tag,body] of markup.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script>/gi)) {
+      if (attr(tag, 'type') !== 'application/ld+json') continue;
+      const data = JSON.parse(body);
+      const page = (data['@graph'] || [data]).find(node =>
+        [node['@type']].flat().some(type => /Page$/.test(type)));
+      const time = page?.dateModified;
+      if (typeof time === 'string' && time.endsWith('Z') && time.slice(0,10) === utc
+          && Number.isFinite(Date.parse(time))) return utc;
+    }
+  }
+  return jstDate(changed);
+}
+
 function lastModified(file, shallow) {
   const path = ':(literal)' + file;
   const dirty = git('status','--porcelain','--no-renames','--',path);
-  const workingDate = () => jstDate(lstatSync(file).mtime);
   const html = file.endsWith('.html');
-  if (dirty.startsWith('A') || (dirty && !html)) return workingDate();
   const current = html && pageContent(read(file));
+  const workingDate = () => sitemapDate(current, lstatSync(file).mtime);
+  if (dirty.startsWith('A') || (dirty && !html)) return workingDate();
   const matches = id => pageContent(execFileSync('git',['cat-file','blob',id],{encoding:'utf8'})) === current;
 
   // 1件につきコミット情報、変更前後のオブジェクト情報、ファイル名の3項目。
@@ -67,16 +85,42 @@ function lastModified(file, shallow) {
     const [, ,before,after,status] = log[i+1].split(' ');
     if (i === 0 && dirty && !matches(after)) return workingDate();
     if (shallow.includes(commit)) fail('更新日が履歴の境界にあります。git fetch --unshallow 後に実行してください。');
-    if (!html || status !== 'M' || !matches(before)) return jstDate(new Date(stamp));
+    if (!html || status !== 'M' || !matches(before)) return sitemapDate(current, new Date(stamp));
   }
   fail('公開ページの更新履歴を確認してください ' + file);
 }
 
+// Only unprefixed <loc> elements are pages. Never submit <image:loc> separately.
+function pageLocations(xml) {
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+}
+
+function noteImage(file, tracked) {
+  if (!file.endsWith('.html')) return '';
+  const html = read(file).replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+  const figures = [...main.matchAll(/(<picture\b[^>]*>)([\s\S]*?)<\/picture>/gi)]
+    .filter(([,tag]) => attr(tag,'class')?.split(/\s+/).includes('note-figure'));
+  if (!figures.length) return '';
+  const images = figures[0][2].match(/<img\s[^>]*>/gi) || [];
+  const src = attr(images[0] || '','src');
+  const metas = html.split(/<\/head>/i,1)[0].match(/<meta\s[^>]*>/gi) || [];
+  const og = key => metas.filter(m => attr(m,'property') === key).map(m => attr(m,'content'));
+  const shared = og('og:image');
+  if (figures.length !== 1 || images.length !== 1 || !/^[a-z0-9-]+\.html$/.test(file) ||
+      src !== 'img/'+file.replace(/\.html$/,'-16x9.png') || !tracked.has(src) ||
+      !lstatSync(src,{throwIfNoEntry:false})?.isFile() || !og('og:type').includes('article') ||
+      shared.length !== 1 || shared[0] !== SITE+src) {
+    fail('代表ノートの本文図、追跡ファイルと og:image を確認してください ' + file);
+  }
+  return '<image:image><image:loc>'+SITE+src+'</image:loc></image:image>';
+}
+
 function build(mode) {
   // Untracked drafts must never enter a sitemap, a request or a notification.
-  const files = git('ls-files','-z').split('\0').filter(Boolean);
+  const files = new Set(git('ls-files','-z').split('\0').filter(Boolean));
   const old = mode === '--build' && !lstatSync('sitemap.xml',{throwIfNoEntry:false}) ? '' : read('sitemap.xml');
-  const order = [...old.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  const order = pageLocations(old);
   const shallow = git('rev-parse','--is-shallow-repository')==='true'
     ? read(git('rev-parse','--git-path','shallow')).split(/\s+/) : [];
   const ranks = new Map(order.map((loc,i) => [loc,i]));
@@ -95,8 +139,10 @@ function build(mode) {
   if (mode === '--notify' && order.some(url => !current.has(url))) {
     fail('従来の検索対象が外れます。削除や noindex が意図どおりか確認し、サイトマップを更新してから再実行してください。');
   }
-  const xml = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...entries.map(e => '  <url><loc>'+e.loc+'</loc><lastmod>'+e.lastmod+'</lastmod></url>'),'</urlset>',''].join('\n');
+  const xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ...entries.map(e => '  <url><loc>'+e.loc+'</loc><lastmod>'+e.lastmod+'</lastmod>'+noteImage(e.file,files)+'</url>'),
+    '</urlset>',''].join('\n');
   if (!read('robots.txt').split(/\r?\n/).some(s=>s.trim()==='Sitemap: '+MAP)) fail('robots.txt の Sitemap が一致しません。');
   if (xml !== old) {
     if (mode !== '--build' && mode !== '--notify') {
@@ -325,9 +371,13 @@ async function main() {
     dependencies(entries,SITE,new Set(git('ls-files','-z').split('\0')));
   console.log('検索対象',entries.length,'件 追加の参照ファイル', resources.length, '件');
   if (['--check','--notify','--preflight'].includes(mode)) verificationKey();
-  if (mode==='--preflight') {
+  if (mode!=='--inspect-only') {
     const result = checkSearchPages(entries, SITE, attr);
+    console.log('提供者を確認した業務情報',result.services,'件 著者・発行元を確認した記事',result.articles,'件');
+    console.log('本文と一致するFAQ',result.answers,'件 llms.txtの回答と参照先',result.guideAnswers,'件');
     console.log('題・説明文・ページ情報',result.pages,'件 記事とフィード',result.articles,'件 トップから到達',result.reachable,'件');
+  }
+  if (mode==='--preflight') {
     console.log('ローカル確認完了。サイトマップ・巡回設定・参照先・確認ファイルを検査しました。通信なし。');
     return;
   }
@@ -336,7 +386,7 @@ async function main() {
   const published=mode==='--notify' && wasClean && publishMapOnly();
   await check(entries,published,mode==='--notify' || mode==='--check',resources);
   if (mode==='--check') return;
-  const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+  const urls=pageLocations(read('sitemap.xml'));
   if (urls.length!==entries.length || urls.some((loc,i)=>loc!==entries[i].loc)) fail('サイトマップが検証中に変更されました。');
   if (mode==='--notify') {
     try { await indexNow(urls); }

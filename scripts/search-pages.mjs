@@ -1,6 +1,7 @@
 // Checks for this site's static HTML, JSON-LD and plain-text Atom entries.
 // Input is limited to sitemap files. No HTTP requests or changes to the checkout.
 import { readFileSync } from 'node:fs';
+import { checkSnippetPolicy } from './delivery.mjs';
 
 const read = file => readFileSync(file, 'utf8');
 const clean = s => s.replace(/&(?:amp|quot|apos|lt|gt|#39);/g, e => ({
@@ -54,8 +55,164 @@ function checkFeed(xml, articles) {
   if (expected.size) throw Error('feed.xml に記事がありません ' + [...expected].join(', '));
 }
 
+// The current-section indicator follows the order of the page contents links.
+// A working link check alone cannot spot a missing or misplaced entry.
+function checkContents(markup, attr, file) {
+  const navs = [...markup.matchAll(/(<nav\b[^>]*>)([\s\S]*?)<\/nav>/gi)]
+    .filter(([,tag]) => attr(tag,'aria-label') === 'このページの中');
+  if (!navs.length) return;
+  const main = markup.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+  if (!main || navs.length !== 1) throw Error(file+' 本文と目次を確認してください');
+  const ids = pattern => [...main.matchAll(pattern)].map(([tag]) => attr(tag,'id')).filter(Boolean);
+  const sections = ids(/<section\b[^>]*>/gi);
+  // Some profiles place the fragment on the heading itself.
+  const targets = sections.length ? sections : ids(/<h2\b[^>]*>/gi);
+  const links = [...navs[0][2].matchAll(/<a\s[^>]*>/gi)].map(([tag]) => attr(tag,'href'));
+  const mismatch = targets.findIndex((id,i) => links[i] !== '#'+id);
+  if (mismatch !== -1 || !targets.length || targets.length !== links.length) {
+    const i = mismatch === -1 ? targets.length : mismatch;
+    throw Error(file+' 目次の'+(i+1)+'番目が本文と一致しません（本文 '+
+      (targets[i] ? '#'+targets[i] : 'なし')+'、目次 '+(links[i] || 'なし')+'）');
+  }
+}
+
+// This site's FAQ uses a flat list of details, each with one summary.
+// Compare by destination: several services use the same question wording.
+const compact = text => clean(text).replace(/\s/g,'');
+function collectAnswers(markup, nodes, attr, loc, answers, page) {
+  const faq = nodes.filter(n=>n['@type']==='FAQPage');
+  const blocks = [...markup.matchAll(/<div\s+class="fq">([\s\S]*?)<\/div>/g)];
+  if (!faq.length && !blocks.length) return;
+  if (faq.length!==1 || blocks.length!==1) throw Error('FAQの本文と構造化データを確認してください '+loc);
+  if (faq[0]['@id']!==loc+'#faq' || ![page.hasPart].flat().some(part=>part?.['@id']===faq[0]['@id'])) {
+    throw Error('FAQが掲載ページに関連付けられていません '+loc);
+  }
+  const visible = new Map();
+  const text = s => compact(s.replace(/<[^>]+>/g,''));
+  for (const [,tag,title,body] of blocks[0][1].matchAll(/(<details\b[^>]*>)\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi)) {
+    const id = attr(tag,'id');
+    if (!id) throw Error('FAQのリンク先が未設定です '+loc);
+    if (visible.has(loc+'#'+id)) throw Error('FAQのidが重複しています '+loc+'#'+id);
+    // A separate link after the answer leads to another page or to the form.
+    // Keep links that are part of the answer itself.
+    const answer = body.replace(/<(?:br\s*\/?|p)>\s*<a\b[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>\s*<\/p>\s*$/i,'');
+    visible.set(loc+'#'+id,{title:text(title), body:text(answer)});
+  }
+  if (!visible.size) throw Error('FAQ本文を読み取れません '+loc);
+  for (const q of faq[0].mainEntity) {
+    const target = visible.get(q.url);
+    const answer = compact(q.acceptedAnswer?.text || '');
+    if (!target || !answer || target.title!==compact(q.name) || target.body!==answer) {
+      throw Error('FAQのリンク先・質問・回答が本文と一致しません '+loc+' '+q.name);
+    }
+    visible.delete(q.url);
+    answers.set(q.url,{title:target.title,answer});
+  }
+  if (visible.size) throw Error('構造化データにない質問があります '+[...visible.keys()].join(', '));
+}
+
+function checkGuide(guide, answers) {
+  const seen = new Set();
+  const lines = guide.split(/\r?\n/);
+  for (const [i,line] of lines.entries()) {
+    if (!line.startsWith('- 問:')) continue;
+    const [,title,url] = line.match(/^- 問: \[(.+?)\]\(([^)]+)\)$/) || [];
+    const expected = answers.get(url);
+    const answer = lines[i+1]?.match(/^  答: (.+)$/)?.[1];
+    if (!expected || !answer || seen.has(url) ||
+        expected.title!==compact(title) || expected.answer!==compact(answer)) {
+      throw Error('llms.txt の質問・回答と参照先を確認してください '+(i+1)+'行目');
+    }
+    seen.add(url);
+  }
+  if (!seen.size && answers.size) throw Error('llms.txt に本文を参照する回答がありません');
+  return seen.size;
+}
+
+// Keep the byline, publisher and service providers tied to the identities
+// used on the homepage, even when an article or a profile is edited alone.
+function checkAttribution(pages, site, articles) {
+  const home = pages.get(site) || [];
+  const person = home.find(n=>n['@type']==='Person');
+  const office = home.find(n=>[n['@type']].flat().includes('AccountingService'));
+  const same = (ref,entity) => ref?.['@id']===entity['@id'] &&
+    compact(ref?.name || '')===compact(entity.name) && ref?.url===entity.url;
+  if (!person?.['@id'] || !office?.['@id'] || office.url!==site ||
+      person.worksFor?.['@id']!==office['@id'] ||
+      !pages.get(person.url)?.some(n=>same(n.mainEntity,person))) {
+    throw Error('トップと事務所紹介の人物情報・所属先を確認してください');
+  }
+  for (const [loc,article] of articles) {
+    if (!same(article.author,person) || !same(article.publisher,office)) {
+      throw Error('記事の著者・発行元を確認してください '+loc);
+    }
+  }
+  const services = new Map();
+  for (const [loc,nodes] of pages) {
+    for (const service of nodes.filter(n=>n['@type']==='Service')) {
+      const providers = [service.provider].flat();
+      if (service.url!==loc || !providers.some(p=>same(p,office)) ||
+          !providers.every(p=>same(p,office) || same(p,person))) {
+        throw Error('業務のURL・提供者を確認してください '+loc);
+      }
+      const id = service['@id'];
+      if (!id || services.has(id) || !nodes.some(n=>n.url===loc && n.mainEntity?.['@id']===id)) {
+        throw Error('業務ページと業務の識別子を確認してください '+loc);
+      }
+      services.set(id,service);
+    }
+  }
+  // The catalogue, examples and articles reuse Service IDs from detail pages.
+  // List-only services have neither a detail URL nor a shared ID.
+  function checkReference(value, loc) {
+    if (!value || typeof value!=='object') return;
+    if (value['@type']==='Service' && (value.url || value['@id'])) {
+      const service = services.get(value['@id']);
+      if (!service || !same(value,service)) throw Error('参照している業務の名前・URLを確認してください '+loc);
+    }
+    for (const child of Object.values(value)) checkReference(child,loc);
+  }
+  for (const [loc,nodes] of pages) checkReference(nodes,loc);
+  return services.size;
+}
+
+// Match both directions. A citation identifies the document, not the page
+// number inside its PDF. Registration lookups are not cited publications.
+const publicationHosts = new Set(['www.fsa.go.jp','laws.e-gov.go.jp','www.asb-j.jp',
+  'www.jpx.co.jp','faq.jpx.co.jp','jicpa.or.jp','www.theiia.org']);
+function checkCitations(markup, works, attr, file, loc) {
+  const main = markup.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+  const sources = new Set();
+  for (const [tag] of main.matchAll(/<a\s[^>]*>/gi)) {
+    const href = attr(tag,'href');
+    if (href) sources.add(new URL(clean(href),loc).href.split('#')[0]);
+  }
+  const cited = new Set();
+  for (const work of works) {
+    for (const source of [work.citation || []].flat()) {
+      const urls = [source.url, ...[source.encoding || []].flat().map(media=>media.contentUrl)];
+      for (const url of urls) {
+        const document = url && new URL(url).href.split('#')[0];
+        if (!sources.has(document)) {
+          const where = work['@type']==='Article' ? '記事本文' : '本文';
+          throw Error(file+' の'+where+'に出典リンクがありません '+url);
+        }
+        cited.add(document);
+      }
+    }
+  }
+  for (const link of sources) {
+    const url = new URL(link);
+    if (publicationHosts.has(url.hostname) && url.pathname!=='/' && !cited.has(link)) {
+      throw Error(file+' の構造化データに本文の出典がありません '+link);
+    }
+  }
+}
+
 export function checkSearchPages(entries, site, attr, load = read) {
   const origin = new URL(site).origin;
+  const answers = new Map();
+  const pages = new Map();
   const titles = new Map(), descriptions = new Map(), articles = new Map(), links = new Map();
   for (const {loc,file} of entries) {
     if (!file.endsWith('.html')) continue;
@@ -68,15 +225,26 @@ export function checkSearchPages(entries, site, attr, load = read) {
       nodes.push(...(json['@graph'] || [json]));
     }
     const markup = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+    checkContents(markup,attr,file);
     const head = markup.split(/<\/head>/i,1)[0];
     const tags = head.match(/<meta\s[^>]*>/gi) || [];
+    for (const tag of tags) {
+      if (/^(robots|googlebot|bingbot|oai-searchbot|claude-searchbot|perplexitybot)$/i.test(attr(tag,'name'))) {
+        checkSnippetPolicy(file,attr(tag,'content'));
+      }
+    }
+    pages.set(loc,nodes);
     const title = one([...head.matchAll(/<title\b[^>]*>([^<]*)<\/title>/gi)].map(m=>m[1]),'title',file);
     const description = one(tags.filter(t=>attr(t,'name')==='description').map(t=>attr(t,'content')),'description',file);
     unique(titles,title,'題',file);
     unique(descriptions,description,'説明文',file);
     const page = nodes.find(n=>n.url===loc && [n['@type']].flat().some(t=>/Page$/.test(t)));
     if (!page) throw Error(file+' のページ情報と正規URLが一致しません');
-    for (const item of nodes.filter(n=>n['@type']==='Article')) {
+    if (clean(page.description || '')!==description) throw Error(file+' のページ情報と検索用の説明が一致しません');
+    collectAnswers(markup,nodes,attr,loc,answers,page);
+    const articleNodes = nodes.filter(n=>n['@type']==='Article');
+    checkCitations(markup,[page,...articleNodes],attr,file,loc);
+    for (const item of articleNodes) {
       if (articles.has(loc) || item.url!==loc || clean(item.description || '')!==description) {
         throw Error(file+' の記事情報が重複、または正規URL・説明文と不一致です');
       }
@@ -101,5 +269,7 @@ export function checkSearchPages(entries, site, attr, load = read) {
   const orphan = entries.filter(e=>!reached.has(e.loc));
   if (orphan.length) throw Error('トップからリンクをたどれません ' + orphan.map(e=>e.file).join(', '));
   checkFeed(load('feed.xml'),articles);
-  return {pages:links.size, articles:articles.size, reachable:entries.length};
+  const services = checkAttribution(pages,site,articles);
+  const guideAnswers = checkGuide(load('llms.txt'),answers);
+  return {pages:links.size, articles:articles.size, services, reachable:entries.length, answers:answers.size, guideAnswers};
 }

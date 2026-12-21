@@ -1,0 +1,47 @@
+/* 番号をたどった先は、行を囲まず左端の線で示す。 */
+@media screen {
+  .p-sample-jsox .tb tr:target > td[data-th="No."] {font-weight:700}
+  .p-sample-jsox .tb tr:target > td:first-child {position:relative}
+  .p-sample-jsox .tb tr:target > td:first-child::after {
+    content:"";
+    position:absolute;
+    inset-block:0;
+    inset-inline-start:0;
+    border-inline-start:1px solid var(--fg);
+  }
+  .p-candidate .appointment {min-height:44px;gap:var(--within)}
+  .p-candidate .contact-url {display:none}
+}
+@media screen and (forced-colors:none) {
+  .p-sample-jsox .tb tr:target:focus-visible > td:first-child::after {border-inline-start-width:2px}
+  .p-sample-jsox .tb tr:target:focus-visible {outline:none}
+}
+@media screen and (max-width:959px) {
+  .p-sample-jsox .tb tr:target > td:first-child::after {
+    inset-inline-start:calc(-1 * var(--within));
+    inset-block:4px 8px;
+  }
+}
+/* 横に読む表では、途中の行に移っても列の意味を残す。 */
+@media screen and (min-width:1100px) and (min-height:560px) {
+  .p-sample-jsox #s3 .tbw {overflow:visible}
+  .p-sample-jsox #s3 .tb {border-collapse:separate;border-spacing:0}
+  .p-sample-jsox #s3 .tb thead {
+    position:sticky;
+    top:var(--hh);
+    z-index:1;
+    background:var(--bg);
+  }
+  .p-sample-jsox #s3 .tb th {border-color:var(--line)}
+  /* 列見出しの行高と上下の余白、罫線から、共通のアンカー余白を引く。 */
+  .p-sample-jsox #s3 .tb {
+    --heading-offset:calc(1.85 * var(--t1) + 2 * 14px + 1px - 24px);
+  }
+  .p-sample-jsox #s3 .tb tr[id] {scroll-margin-top:var(--heading-offset)}
+  /* キーボードで前のリンクに戻るときは、フォーカス枠の分も空ける。 */
+  .p-sample-jsox #s3 .tb a {scroll-margin-top:calc(var(--heading-offset) + var(--within))}
+}
+@media print {
+  .p-candidate .appointment {display:inline}
+  .p-candidate .appointment > :not(.contact-url) {display:none}
+}

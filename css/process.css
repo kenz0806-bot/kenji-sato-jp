@@ -1,9 +1,4 @@
 /* 各段階の行を開くと、その位置で本文を読める。 */
-/* 目次から開いたときだけ、節の上余白分を移動。通常のスクロールでは間隔を保つ。 */
-@media screen {
-  main.p-jsox-ipo #s3, main.p-ipo-preparation #s4 {scroll-margin-top:calc(var(--within) - var(--yo-s))}
-  main.p-close-faster #s2 {scroll-margin-top:calc(var(--within) - var(--ys))}
-}
 main.p-jsox-ipo #s3 .pp:has(+ .process-map) p {text-align:start !important}
 main.p-jsox-ipo #s3 .pp:has(+ .process-map) p > .nw {display:inline-block;max-width:100%}
 main .process-map {

@@ -87,7 +87,9 @@ main.yh .ks-sheet {
   grid-template-columns: minmax(0,1fr);
   margin-inline-start: var(--yx, 0px);
   max-width: var(--yw, 612px);
-  padding-block: var(--ys, 8rem) 0;
+  /* 目次から移ったときは、読み進めるための余白を見出しの上に残さない。 */
+  margin-block-start: var(--ys, 8rem);
+  padding-block: 0;
 }
 main.p-services > .gut > .ks-sheet { padding-block: 0 }
 main.p-services .ks-sheet h2 {

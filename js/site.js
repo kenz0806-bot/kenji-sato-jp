@@ -13,8 +13,12 @@
 
   var mb = document.querySelector('.menu'), dr = document.querySelector('.drawer');
   function bg(on) { Array.prototype.forEach.call(document.body.children, function (el) { if (el === dr || el.contains(mb) || el.tagName === 'SCRIPT') return; if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }); }
-  function closeDr(back) { if (!dr || !dr.classList.contains('open')) return; dr.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.textContent = 'Menu'; document.body.style.overflow = ''; bg(false); if (back) mb.focus(); }
+  function closeDr(back) { if (!dr || !dr.classList.contains('open')) return; dr.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.textContent = 'Menu'; document.body.style.overflow = ''; bg(false); if (back) mb.focus({preventScroll:true}); }
   if (mb && dr) {
+    // 同じページ内の履歴移動では pageshow が発火しない。
+    function closeOnNavigation() { closeDr(dr.contains(document.activeElement)); }
+    window.addEventListener('popstate', closeOnNavigation);
+    window.addEventListener('hashchange', closeOnNavigation);
     dr.addEventListener('click', function(e) {
       var a = e.target.closest('a[href]');
       if (a && a.hash && a.pathname === location.pathname) closeDr(false);
@@ -31,7 +35,7 @@
     var id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
     var target = document.getElementById(id);
-    if (target && target.matches('details.guide-detail, .fq details[id]')) target.open = true;
+    if (target && target.matches('main details[id]')) target.open = true;
   }
   addEventListener('hashchange', openLinkedDetail);
   // 同じ項目を閉じてから、同じリンクを選んだ場合は hashchange が起きない。
@@ -41,7 +45,39 @@
     var a = e.target.closest && e.target.closest('a[href*="#"]');
     if (a && a.href === location.href && !a.target) openLinkedDetail();
   });
-  openLinkedDetail();
+  // 履歴から読み直すときは、スクロール位置の復元に先立って説明を開く。
+  var panels = all('main details[id]');
+  function restoreDetails() {
+    var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var ids = nav && nav.type === 'back_forward' && history.state && history.state.guideOpen;
+    if (!Array.isArray(ids)) return false;
+    panels.forEach(function (detail) {
+      detail.open = ids.indexOf(detail.id) !== -1;
+    });
+    return true;
+  }
+  if (!restoreDetails()) openLinkedDetail();
+  if (panels.length && !document.getElementById('askForm')) {
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target || a.hasAttribute('download') || a.origin !== location.origin || a.pathname === location.pathname) return;
+      var ids = panels.filter(function (detail) { return detail.open; }).map(function (detail) { return detail.id; });
+      if (!ids.length && !(history.state && history.state.guideOpen) && !document.querySelector('details:target')) return;
+      // 入力内容やリンク先は記録しない。固定ナビからの移動では前の目印を消す。
+      var state = Object.assign({}, history.state, {guideOpen:ids});
+      delete state.guideLink;
+      var panel = a.closest('main details[id][open]');
+      if (panel) {
+        var y = a.getBoundingClientRect().top;
+        if (y >= 0 && y < innerHeight) {
+          state.guideLink = {id:panel.id, index:Array.prototype.indexOf.call(panel.querySelectorAll('a[href]'), a),
+            top:Math.round(y), width:innerWidth};
+        }
+      }
+      try { history.replaceState(state, ''); } catch (err) { }
+    });
+  }
   all('a.totop').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
@@ -51,9 +87,9 @@
   });
 
   // 開閉自体は標準の details に任せる。連続した操作も直ちに反映される。
-  // 利用者が開いたときだけ、下部の案内に隠れる本文の冒頭を二行分まで見せる。
+  // 利用者が開いたときだけ、下部の案内に隠れる本文の冒頭を見せる。
   var bar = document.querySelector('body > .sbar'), lastPress = 0;
-  var guides = bar ? all('main details.guide-detail > summary') : [];
+  var guides = bar ? all('main details.guide-detail > summary, main .fq details > summary, main details.region-more > summary') : [];
   if (guides.length) {
     ['pointerdown','touchstart','wheel','keydown','pagehide','hashchange'].forEach(function (type) {
       window.addEventListener(type, function () { lastPress++; }, {capture:true, passive:true});
@@ -68,12 +104,33 @@
       function reveal(recheck) {
         if (press !== lastPress || !detail.open || document.hidden || !bar.offsetHeight ||
             (recheck && window.scrollY !== origin)) return;
-        var content = summary.nextElementSibling, first = content && content.firstElementChild;
-        if (!first || getComputedStyle(bar).visibility !== 'visible') return;
+        var content = summary.nextElementSibling;
+        var choices = detail.id === 'consultChoices';
+        var barVisible = getComputedStyle(bar).visibility === 'visible';
+        if (!content || (!barVisible && !choices)) return;
+        // 業務の説明は div 内、FAQ と地域の補足は summary 直後の段落から始まる。
+        var wrapped = content.tagName === 'DIV';
+        var first = wrapped ? content.firstElementChild : content;
+        var last = wrapped ? content.lastElementChild : detail.lastElementChild;
+        if (!first || !last) return;
         var start = first.getBoundingClientRect().top;
-        var end = content.lastElementChild.getBoundingClientRect().bottom;
+        var end = last.getBoundingClientRect().bottom;
         var lines = 2 * parseFloat(getComputedStyle(first).lineHeight);
-        var hidden = Math.min(end, start + lines) - bar.getBoundingClientRect().top;
+        var edge = barVisible ? bar.getBoundingClientRect().top : window.innerHeight;
+        var goal = Math.min(end, start + lines);
+        // フォーム表示中は固定バーを退ける。分類名だけでなく文例の選択肢まで見せる。
+        if (choices) {
+          var options = content.querySelectorAll('.asks button');
+          if (options.length) goal = options[Math.min(2, options.length - 1)].getBoundingClientRect().bottom;
+          if (window.visualViewport) edge = Math.min(edge, visualViewport.offsetTop + visualViewport.height);
+        }
+        var hidden = goal - edge;
+        // 冒頭が読める場合は動かさない。短い回答は最初の段落をまとめて見せる。
+        if (hidden <= 0) return;
+        if (!wrapped) {
+          var bottom = first.getBoundingClientRect().bottom - parseFloat(getComputedStyle(first).paddingBottom);
+          if (bottom - start <= window.innerHeight / 4) hidden = bottom - edge;
+        }
         // 見出しが長くても、押した見出しの先頭は固定ナビの下に残す。
         var room = summary.getBoundingClientRect().top - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0);
         var shift = Math.min(Math.ceil(hidden), Math.floor(room));
@@ -96,33 +153,59 @@
 // 読み手が操作した後は位置を動かさない。
 (function () {
   var root = document.documentElement;
-  if (!root.classList.contains('nosm')) return;
+  var navigation = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  var returning = navigation && navigation.type === 'back_forward';
+  var mark = returning && history.state && history.state.guideLink;
+  if (!root.classList.contains('nosm') && !mark) return;
+  // 履歴から読み直す際、ブラウザが復元した位置を保存先の見出しで上書きしない。
+  // WebKit では復元の次にフラグメントへの再移動が起こる場合がある。
+  var restored;
+  if (returning) {
+    addEventListener('scroll', function () { restored = window.scrollY; }, {once:true, passive:true});
+  }
   var moved = false, done = false, timer, observer;
-  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+  ['wheel', 'touchstart', 'keydown', 'mousedown', 'pagehide'].forEach(function (type) {
     addEventListener(type, function () { moved = true; }, { once: true, passive: true });
   });
+  addEventListener('hashchange', function () { moved = true; }, { once:true });
   function fit() {
-    if (moved || done || !location.hash) return;
+    if (moved || done) return;
+    // 書体などで行数が変わった場合は、元のリンクを基準にずれだけを補う。
+    if (mark) {
+      if (mark.width !== innerWidth || mark.top >= innerHeight) return;
+      var panel = document.getElementById(mark.id);
+      var link = panel && panel.open && panel.querySelectorAll('a[href]')[mark.index];
+      if (link && link.getClientRects().length) {
+        var delta = link.getBoundingClientRect().top - mark.top;
+        if (Math.abs(delta) > 2) window.scrollBy({top:delta, behavior:'instant'});
+      }
+      return;
+    }
+    if (!location.hash) return;
+    if (returning) {
+      // 書体の読み込み後、ブラウザが読んでいた位置を補正することがある。
+      // 元のリンク先まで画面が戻った場合だけ、見出しへの再移動を取り消す。
+      if (restored === undefined || window.scrollY === restored) return;
+      var anchor = document.querySelector(':target');
+      if (anchor) {
+        var top = anchor.getBoundingClientRect().top;
+        if (top >= 0 && top < window.innerHeight) {
+          window.scrollTo({top:restored, behavior:'instant'});
+        }
+      }
+      return;
+    }
     var target;
     try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
     if (!target) return;
     var example = /^#ask-/.test(location.hash);
     var form = document.getElementById('askForm');
-    // 文例を指定したときは内容へ。初めての相談では、送信後の流れと入力欄を見渡せる位置へ。
-    if (form && (example || target.id === 'form') && form.getClientRects().length) {
-      var choices = form.querySelector('#consultChoices:not([hidden]) summary');
-      var message = form.querySelector('textarea');
-      if (choices && message) {
-        var pad = getComputedStyle(root);
-        var room = innerHeight - (parseFloat(pad.scrollPaddingTop) || 0) - (parseFloat(pad.scrollPaddingBottom) || 0);
-        var input = getComputedStyle(message);
-        var first = message.getBoundingClientRect().top + parseFloat(input.paddingTop) + 2 * parseFloat(input.lineHeight);
-        if (example) target = choices;
-        else if (first - target.getBoundingClientRect().top > room) {
-          target = first - form.getBoundingClientRect().top <= room ? form : choices;
-        }
-      }
-    } else if (example) target = document.getElementById('form') || target;
+    // 初回の移動も、文例を選び直したときと同じ位置に合わせる。
+    if (example || target.id === 'form') {
+      if (form && form.getClientRects().length && typeof form.messageAnchor === 'function') {
+        target = form.messageAnchor(example ? null : target);
+      } else if (example) target = document.getElementById('form') || target;
+    }
     target.scrollIntoView({ block: 'start' });
     if (example || target === form || (form && form.contains(target))) return target;
   }
@@ -354,7 +437,8 @@
 
   const nav = get('.guide-nav .subnav');
   const links = nav ? Array.from(nav.querySelectorAll('a[href^="#"]')).map(a =>
-    ({a, section:document.getElementById(a.hash.slice(1))})).filter(l => l.section) : [];
+    ({a, section:document.getElementById(a.hash.slice(1))})).filter(l => l.section)
+    .map(({a, section}) => ({a, start:section.querySelector(':scope > h2') || section})) : [];
   const article = get('main.yh .doc');
   let read, current;
   function position() {
@@ -374,10 +458,13 @@
       if (!busy()) read.style.transform = 'scaleX(' + Math.min(1,Math.max(0,portion)) + ')';
     } else if (read) { read.remove(); read = null; }
     if (!links.length) return;
-    const top = Math.min(280, Math.max(165, innerHeight * .26));
+    // 節の余白を通り過ぎ、目次から飛んだときの位置に見出しが届いたら切り替える。
+    const style = getComputedStyle(root);
+    const top = (parseFloat(style.scrollPaddingTop) || 0) +
+      (parseFloat(style.getPropertyValue('--within')) || 0) + 2;
     let next;
     for (const link of links) {
-      if (link.section.getBoundingClientRect().top <= top) next = link.a;
+      if (link.start.getBoundingClientRect().top <= top) next = link.a;
     }
     if (next === current) return;
     if (current) current.removeAttribute('aria-current');
@@ -575,7 +662,15 @@
     show(false);
     toggle.focus({preventScroll:true});
   });
-  window.addEventListener('pagehide', () => { if (expanded()) show(false); });
+  function closeContents() {
+    if (!expanded()) return;
+    const returnFocus = list.contains(document.activeElement);
+    show(false);
+    if (returnFocus) toggle.focus({preventScroll:true});
+  }
+  window.addEventListener('popstate', closeContents);
+  window.addEventListener('hashchange', closeContents);
+  window.addEventListener('pagehide', closeContents);
   const observer = new MutationObserver(setPlace);
   function sync() {
     if (narrow.matches) {

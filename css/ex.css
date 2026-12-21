@@ -6,7 +6,7 @@
 :root:is([data-ex="U2"], [data-ex="U3"]) .simple-l{ position: relative; margin-top: clamp(40px, 5vw, 64px); padding-block: clamp(56px, 10vh, 104px); font-size: clamp(30px, 5.4vw, 80px); line-height: 1.45; letter-spacing: .04em; }
 .ex-dup{ display: none; }
 :root:is([data-ex="U2"], [data-ex="U3"]) .ex-dup{ --acc: #dd675c; display: block; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; box-sizing: border-box; padding: clamp(56px, 10vh, 104px) calc(50vw - 50%); background: #17181b; color: #ece8e0; pointer-events: none; user-select: none; -webkit-user-select: none; }
-:root:is([data-ex="U2"], [data-ex="U3"]):not([data-tone="light"]):not([data-tone="paper"]) .ex-dup{ --acc: #922822; background: var(--ex-nb, #ece8e0); color: #17181b; }
+:root:is([data-ex="U2"], [data-ex="U3"]):not([data-tone="light"]) .ex-dup{ --acc: #922822; background: var(--ex-nb, #ece8e0); color: #17181b; }
 :root:is([data-ex="U2"], [data-ex="U3"])[data-ex-nb="dim"]{ --ex-nb: #d2cdc3; }
 :root:is([data-ex="U2"], [data-ex="U3"]) .simple3 b{ position: relative; }
 :root:is([data-ex="U2"], [data-ex="U3"]) .ex-mk.at-b{ display: block; position: absolute; left: calc(100% + .45em); top: 50%; width: 1.1em; height: 1.1em; margin-top: -.55em; overflow: visible; pointer-events: none; }

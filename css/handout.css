@@ -1,4 +1,5 @@
 @media print {
+  main#main.yh .doc > .blk2.related-reading { break-inside: avoid; }
   body:has(main:is(.p-sample-jsox, .yh)) :is(.top .mode2, .crumb, .ptop, footer) {
     display: none !important;
   }

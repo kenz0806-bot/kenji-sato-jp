@@ -94,9 +94,7 @@
 .mcw .hero-r{ position: relative; display: grid; justify-items: start; }
 .mcw .mc{ --gothic: var(--goth); --mincho: var(--min); --ai: var(--gold); --cw: clamp(232px, 21vw, 300px); width: var(--cw); margin: 0 0 30px; align-self: flex-start; }
 :root[data-tone="light"] .mcw .mc-card{ background: linear-gradient(#fefefe, #f7f8f9); border-color: rgba(27, 29, 32, .12); }
-:root[data-tone="paper"] .mcw .mc-card{ background: linear-gradient(#fbf9f4, #f3efe6); border-color: rgba(60, 45, 20, .14); }
 :root[data-tone="light"] .mcw .mc-shadow{ background: rgba(20, 20, 20, .18); }
-:root[data-tone="paper"] .mcw .mc-shadow{ background: rgba(70, 50, 20, .2); }
-:root:not([data-tone="light"]):not([data-tone="paper"]) .mcw .mc-shadow{ background: rgba(0, 0, 0, .5); }
+:root:not([data-tone="light"]) .mcw .mc-shadow{ background: rgba(0, 0, 0, .5); }
 @media (max-width: 639px){ .mcw{ margin-top: 30px; } .mcw .mc{ --cw: min(64vw, 280px); margin-bottom: 26px; } }
 @media print{ .mcw{ display: none !important; } }

@@ -44,7 +44,7 @@
     if (!window.fetch) {
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
-        msg.textContent = 'お使いのブラウザではフォームを送信できません。' + TO_MAIL; msg.className = 'form-msg ng';
+        say('お使いのブラウザではフォームを送信できません。' + TO_MAIL, true);
       });
       return null;
     }
@@ -66,7 +66,18 @@
     var appendExample = document.getElementById('appendExample');
     var suggested = null;
     var writingHint = note ? note.textContent : '';
-    var linkedScene = null;
+    // ブラウザに長文の末尾を切らせず、全文を残して入力時・送信前に同じ上限で検査する。
+    var messageLimit = el.message.maxLength;
+    el.message.removeAttribute('maxlength');
+    // アドレスの貼り付けも末尾を切らず、正規化した全体を emailError で検査する。
+    el.email.removeAttribute('maxlength');
+    // 読んでいた場面だけを、業務全体の文例とは別に選び直せるようにする。
+    var sceneItem = document.createElement('li');
+    sceneItem.style.gridColumn = '1 / -1';
+    var sceneButton = asks[0].cloneNode(false);
+    sceneButton.removeAttribute('data-ask');
+    sceneItem.appendChild(sceneButton);
+    asks.push(sceneButton);
 
     // 同じ画面での再試行だけ、直前に送った内容と照合する。履歴や保存領域には書き込まない。
     var previous = null, uncertain = false;
@@ -89,17 +100,21 @@
       historyFlag('askUntouched', on);
       historyFlag('askEditedTemplate', !!selected && !on);
     }
-    var undoExample = null;
-    function select(d, restoredEdit) {
+    var undoExample = null, appended = null;
+    function select(d, restoredEdit, addition) {
       undoExample = null;
+      appended = addition || null;
       selected = d;
-      // 選び直しても、業務ページから届いた具体的な文例を同じ種類で呼び戻せる。
-      if (!d) linkedScene = null;
-      else if (d.kind) linkedScene = d;
+      if (d && d.kind) {
+        sceneButton.setAttribute('data-ask', d.key);
+        sceneButton.textContent = d.label;
+        if (!sceneItem.parentNode) choices.querySelector('.asks').prepend(sceneItem);
+      }
       markTemplate(!!d && !restoredEdit);
-      var category = d && d.kind ? ASK[d.kind] : d;
       for (var i = 0; i < asks.length; i++) {
-        var active = ASK[asks[i].getAttribute('data-ask')] === category;
+        var active = ASK[asks[i].getAttribute('data-ask')] === d;
+        // リンクから選んだ文例は、別の項目を選んだあとも同じ画面で選び直せる。
+        if (active) asks[i].closest('li').hidden = false;
         asks[i].setAttribute('aria-pressed', String(active));
       }
       describeExample();
@@ -107,7 +122,10 @@
     function describeExample() {
       suggested = null;
       if (appendExample) appendExample.hidden = true;
-      if (clearExample) clearExample.hidden = !untouched;
+      if (clearExample) {
+        clearExample.hidden = !untouched && !appended;
+        clearExample.textContent = appended ? '追加を取り消す' : '文例を消す';
+      }
       if (choiceLabel) choiceLabel.textContent = untouched ? '文例を選び直す' : '文例を選ぶ（任意）';
       if (note) {
         var text = untouched ? selected.label + 'の文例です。編集できます。' : writingHint;
@@ -124,21 +142,29 @@
         note.hidden = !text;
       }
     }
-    // 選択肢を閉じたら、次の Tab で文例の操作に進める位置へ戻す。
-    // 狭い画面では本文の冒頭を優先し、入力用のキーボードは開かない。
-    function showChoice() {
+    // 相談内容の冒頭が2行入る範囲で、手前の案内もできるだけ残す。
+    // 入力欄に直接フォーカスすると、スマホのキーボードが文面を隠してしまう。
+    form.messageAnchor = function (intro) {
       var summary = choices && choices.querySelector('summary');
-      var target = summary;
       var root = getComputedStyle(document.documentElement);
       var available = innerHeight - (parseFloat(root.scrollPaddingTop) || 0) - (parseFloat(root.scrollPaddingBottom) || 0);
       var style = getComputedStyle(el.message);
       var start = el.message.getBoundingClientRect().top + parseFloat(style.paddingTop) + 2 * parseFloat(style.lineHeight);
-      if (!summary || start - summary.getBoundingClientRect().top > available) {
-        target = form.querySelector('.message-label') || note;
-        if (target && note && start - target.getBoundingClientRect().top > available) target = note;
-        if (target) target.setAttribute('tabindex', '-1');
+      var candidates = [intro, intro && form, summary, form.querySelector('.message-label'),
+        document.getElementById('h-message'), note, appendExample];
+      var target = form;
+      for (var i = 0; i < candidates.length; i++) {
+        var item = candidates[i];
+        if (!item || !item.getClientRects().length) continue;
+        target = item;
+        if (start - item.getBoundingClientRect().top <= available) break;
       }
-      showForm(target || form);
+      if (!target.matches('summary, button, [tabindex]')) target.setAttribute('tabindex', '-1');
+      return target;
+    };
+    function showChoice() {
+      if (choices) choices.open = false;
+      showForm(form.messageAnchor());
     }
     function lock(on) {
       sending = on;
@@ -154,12 +180,30 @@
 
     var INVALID = '入力をご確認ください。';
     var UNKNOWN = '送信結果を確認できませんでした。すでに届いている可能性があります。';
+    var EARLIER = '前の送信は、すでに届いている可能性があります。';
     var ASK_BY_MAIL = 'ご不明な場合は、下のメールアドレスへご連絡ください。';
-    function say(t, ng) { msg.textContent = t; msg.className = 'form-msg' + (ng ? ' ng' : ''); }
+    function say(t, ng) {
+      msg.className = 'form-msg' + (ng ? ' ng' : '');
+      var label = '下のメールアドレス';
+      var start = t.indexOf(label);
+      if (!ng || start < 0) { msg.textContent = t; return; }
+      // 送信の成否が不明なときは、入力を保ったままメールの注意書きへ。
+      var link = document.createElement('a');
+      link.className = 'lk';
+      link.href = '#mailAlternative';
+      link.textContent = label;
+      msg.textContent = t.slice(0, start);
+      msg.appendChild(link);
+      msg.appendChild(document.createTextNode(t.slice(start + label.length)));
+    }
     function mark(key, text) {
       var e = document.getElementById('e-' + key);
       if (!e) return;
-      if (text) { e.textContent = text; e.hidden = false; el[key].setAttribute('aria-invalid', 'true'); }
+      if (text) {
+        e.hidden = false;
+        if (e.textContent !== text) e.textContent = text;
+        el[key].setAttribute('aria-invalid', 'true');
+      }
       else {
         e.textContent = ''; e.hidden = true; el[key].removeAttribute('aria-invalid');
         if (msg.textContent === INVALID && !form.querySelector('[aria-invalid="true"]')) say('');
@@ -175,7 +219,9 @@
       if (autoHeight) m.style.height = manualHeight;
       autoHeight = '';
       if (m.scrollHeight > m.clientHeight) {
-        autoHeight = (m.scrollHeight + m.offsetHeight - m.clientHeight) + 'px';
+        // 長文でも、次の入力欄や訂正の案内に手が届く高さに収める。
+        var limit = Math.max(m.offsetHeight, Math.floor(window.innerHeight / 2));
+        autoHeight = Math.min(limit, m.scrollHeight + m.offsetHeight - m.clientHeight) + 'px';
         m.style.height = autoHeight;
       }
     }
@@ -204,6 +250,7 @@
         !/[^\s。、，．,.!?！？]/.test(m.value.slice(0, m.selectionStart) + m.value.slice(m.selectionEnd));
     });
     el.message.addEventListener('input', function (ev) {
+      appended = null;
       var text = el.message.value;
       if (ev.inputType === 'historyUndo' && undoExample && text === undoExample.b) {
         select(undoExample);
@@ -218,26 +265,34 @@
       clearTopicLink();
       fit();
     });
-    function edited() {
-      if (sending) return;
-      // 戻った画面では、再入力だけで直前の到着の可能性を取り消さない。
-      if (!previous && uncertain) return;
-      historyFlag('askPending', false);
-    }
-    form.addEventListener('input', edited);
+    // 編集や文例の切り替えでは、直前の送信が届いた可能性は消えない。
+    // ページ内移動で新しい履歴ができた場合も、本文は保存せず注意の印だけを引き継ぐ。
+    window.addEventListener('hashchange', function () {
+      if (sending || uncertain) historyFlag('askPending', true);
+    });
     // 文例だけを消せるのは未編集の間に限る。追記後や自分で書いた文を上書きしない。
     if (clearExample) clearExample.addEventListener('click', function () {
-      if (sending || form.hidden || !untouched || !selected || el.message.value !== selected.b) return;
-      el.message.value = '';
-      select(null); clearTopicLink(); edited(); fit(); mark('message', '');
+      if (sending || form.hidden) return;
+      if (appended) {
+        var text = el.message.value;
+        if (text.slice(appended.start) !== appended.suffix) return;
+        el.message.value = text.slice(0, appended.start);
+        select(appended.prior, true);
+      } else {
+        if (!untouched || !selected || el.message.value !== selected.b) return;
+        el.message.value = '';
+        select(null);
+      }
+      clearTopicLink(); fit(); mark('message', '');
       el.message.focus();
     });
     if (appendExample) appendExample.addEventListener('click', function () {
       if (sending || form.hidden || !suggested) return;
-      var next = el.message.value + '\n' + suggested.b;
-      if (next.length > el.message.maxLength) return;
-      el.message.value = next;
-      select(null); clearTopicLink(); edited(); fit(); mark('message', '');
+      // 書きかけの本文を複製せず、追加位置と文例だけを次の編集まで覚える。
+      var addition = { start: el.message.value.length, suffix: '\n' + suggested.b, prior: selected };
+      if (addition.start + addition.suffix.length > messageLimit) return;
+      el.message.value += addition.suffix;
+      select(null, false, addition); clearTopicLink(); fit(); mark('message', '');
       el.message.focus();
     });
     window.addEventListener('resize', fit);
@@ -256,8 +311,9 @@
     };
     function emailError(email) {
       if (!email) return 'メールアドレスをご入力ください。';
+      if (email.length > 254) return 'メールアドレスは254文字以内でご入力ください。';
       var ok = /^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\.[A-Za-z]{2,24}$/.test(email)
-        && email.indexOf('..') < 0 && email.charAt(0) !== '.' && email.indexOf('.@') < 0 && email.length <= 254;
+        && email.indexOf('..') < 0 && email.charAt(0) !== '.' && email.indexOf('.@') < 0;
       if (!ok) return 'メールアドレスの形をご確認ください。(例: name@example.co.jp)';
       var dom = email.slice(email.lastIndexOf('@') + 1).toLowerCase();
       if (TYPO[dom]) return 'メールアドレスの末尾をご確認ください。「' + TYPO[dom] + '」の入力間違いではありませんか。';
@@ -266,8 +322,11 @@
     var required = ['message', 'name', 'email'];
     function validate(key) {
       var value = el[key].value.trim(), error = '';
-      if (key === 'message' && value.length < 5) {
-        error = value ? 'もう少しだけお書きください。一文でも大丈夫です。' : 'ご相談内容をご入力ください。一文でも大丈夫です。';
+      if (key === 'message' && el.message.value.length > messageLimit) {
+        error = '上限の' + messageLimit.toLocaleString('ja-JP') + '文字を' +
+          (el.message.value.length - messageLimit).toLocaleString('ja-JP') + '文字超えています。';
+      } else if (key === 'message' && value.length < 5) {
+        error = 'ご相談内容を5文字以上でお書きください。';
       } else if (key === 'name' && !value) error = 'お名前をご入力ください。';
       else if (key === 'email') error = emailError(value);
       mark(key, error);
@@ -289,7 +348,8 @@
     required.forEach(function (key) {
       // 訂正中はその欄だけを確認し、変換中の文字や入力位置には触れない。
       function recheck(ev) {
-        if (!ev.isComposing && el[key].getAttribute('aria-invalid')) validate(key);
+        if (ev.isComposing) return;
+        if (el[key].getAttribute('aria-invalid') || (key === 'message' && el.message.value.length > messageLimit)) validate(key);
       }
       el[key].addEventListener('input', recheck);
       el[key].addEventListener('compositionend', recheck);
@@ -335,7 +395,7 @@
       say('');
       var bad = check();
       if (bad.length) {
-        say(uncertain ? UNKNOWN + ASK_BY_MAIL : INVALID, true);
+        say(uncertain ? INVALID + EARLIER + ASK_BY_MAIL : INVALID, true);
         try { el[bad[0]].focus({ preventScroll: true }); } catch (e) { el[bad[0]].focus(); }
         el[bad[0]].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
         return;
@@ -352,7 +412,6 @@
       };
       // 末尾の空白や訂正の取り消しは、送信する内容が同じなら同じ試行として扱う。
       var same = previous && Object.keys(data).every(function (key) { return key === 'topic' || previous[key] === data[key]; });
-      if (previous && !same) uncertain = false;
       var token = same ? Promise.resolve(previous.token) : attemptToken(data);
       var ctl = window.AbortController ? new AbortController() : null;
       // 応答本文の受信も含めて待つ。期限後の応答で次の操作を上書きしない。
@@ -384,6 +443,8 @@
           lock(false); previous = null; uncertain = false;
           form.hidden = true; done.hidden = false;
           returnLabel('送信結果を確認する');
+          var alternative = document.getElementById('mailAlternative');
+          if (alternative) alternative.hidden = true;
           clearTopicLink(); form.reset(); select(null);
           document.getElementById('consultChoices').hidden = true;
           try { done.focus({ preventScroll: true }); } catch (e) { done.focus(); }
@@ -396,9 +457,11 @@
         if (res.error === 'invalid' && res.fields) {
           var first = '';
           for (var k in res.fields) if (el[k]) { mark(k, res.fields[k]); first = first || k; }
-          fail(uncertain ? UNKNOWN + ASK_BY_MAIL : INVALID, first);
+          fail(uncertain ? INVALID + EARLIER + ASK_BY_MAIL : INVALID, first);
         } else if (uncertain) {
-          fail(UNKNOWN + ASK_BY_MAIL);
+          // 今回の拒否と、応答を受け取れなかった前の送信を区別する。
+          var reason = res.error === 'busy' ? '混み合っているため、今回は送信できませんでした。' : '今回は送信できませんでした。';
+          fail(reason + EARLIER + ASK_BY_MAIL);
         } else if (res.error === 'busy') {
           fail('ただいま送信が混み合っています。少し時間をおいて、もう一度お試しください。お急ぎの場合は、下のメールアドレスへ直接ご連絡ください。');
         } else fail();
@@ -411,13 +474,14 @@
 
     return {
       fit: fit,
+      showChoice: showChoice,
       restore: function () {
         if (sending || form.hidden) return;
         try {
           var state = history.state;
           if (state && state.askPending === true) {
             uncertain = true;
-            say(UNKNOWN + ASK_BY_MAIL, true);
+            say('送信結果を確認できなかったお問い合わせは、すでに届いている可能性があります。' + ASK_BY_MAIL, true);
           }
           if (selected || !state || (state.askUntouched !== true && state.askEditedTemplate !== true)) return;
         }
@@ -443,15 +507,14 @@
         var cur = el.message.value;
         var own = !!cur.trim() && !(untouched && selected && selected.b === cur);
         if (!own) {
-          if (!quiet && untouched && linkedScene && ASK[linkedScene.kind] === d) d = linkedScene;
-          if (!quiet && d !== selected) { clearTopicLink(); edited(); }
+          if (!quiet && d !== selected) clearTopicLink();
           select(d); el.message.value = d.b; fit(); mark('message', '');
         }
         if (choices) choices.open = false;
         if (own) clearTopicLink();
         if (note && own) {
           var duplicate = quiet ? cur.indexOf(d.b) !== -1 : includesExample(d, cur);
-          var tooLong = cur.length + d.b.length + 1 > el.message.maxLength;
+          var tooLong = cur.length + d.b.length + 1 > messageLimit;
           if (!quiet && duplicate) note.textContent = 'この種類の文例は、すでに本文に入っています。';
           else if (!quiet && tooLong) note.textContent = 'この文例を加えると文字数の上限を超えます。書きかけの文は残しています。';
           else note.textContent = '書きかけの文を残しています。' + (duplicate ? '' : '文例は「' + d.b + '」です。');
@@ -470,17 +533,17 @@
   var ASK = {
     close: {
       s: "ご相談：決算・開示について",
-      b: "決算・開示について相談したいです。いまの資料や手順をもとに、どこから見直すとよいか伺えますか。",
+      b: "次の決算に向けて、いま使っている資料や作業の順番を一緒に見直していただけますか。",
       label: "決算・開示"
     },
     group: {
       s: "ご相談：連結決算について",
-      b: "連結決算について相談したいです。各社からの資料の集め方や、集計・照合の進め方を整理したいと考えています。",
+      b: "連結決算で、各社にいつ、何を出してもらうかを見直したいです。集計や照合の手順も一緒に見ていただけますか。",
       label: "連結決算"
     },
     audit: {
       s: "ご相談：監査法人への対応について",
-      b: "監査法人からの指摘や依頼について、確認することと、説明に必要な資料を整理したいです。",
+      b: "監査法人からの依頼に答えるには、社内で何を確かめ、どの資料を用意すればよいでしょうか。",
       label: "監査法人への対応"
     },
     jsox: {
@@ -490,7 +553,7 @@
     },
     ipo: {
       s: "ご相談：IPO準備について",
-      b: "上場に向けて、いま準備できていることと、これから取り組むことを整理したいです。優先順位のつけ方を相談できますか。",
+      b: "上場の準備を進めるにあたり、今の体制で先に取りかかるべきことを教えていただけますか。",
       label: "IPO準備"
     },
     fraud: {
@@ -500,12 +563,12 @@
     },
     iaudit: {
       s: "ご相談：内部監査について",
-      b: "内部監査の計画、実施、報告について、社内で担うことと外部に依頼できることを相談したいです。",
+      b: "内部監査を外部に頼む場合、計画から報告までのどこを社内で担当する必要がありますか。",
       label: "内部監査"
     },
     cfo: {
       s: "ご相談：社外CFOについて",
-      b: "経営上の判断に、どの数字が必要かを整理したいです。社外CFOに相談できる範囲を伺えますか。",
+      b: "経営会議で何を決めるかに合わせて、毎月見る数字を絞りたいと考えています。社外CFOにはどこまでお願いできますか。",
       label: "社外CFO"
     },
     lease: {
@@ -515,33 +578,49 @@
     },
     dd: {
       s: "ご相談：M&Aの財務調査（DD）について",
-      b: "M&Aの財務調査について、調査の範囲と必要な資料を相談したいです。",
+      b: "M&Aの財務調査では、調べる範囲をどのように決めますか。準備する資料についても伺いたいです。",
       label: "M&Aの財務調査（DD）"
     },
     cost: {
       s: "ご相談：原価計算・管理会計について",
-      b: "製品や事業ごとの採算を把握するために、原価計算や管理資料の見直しについて相談したいです。",
+      b: "製品や事業ごとに採算を見たいのですが、今の原価計算や管理資料をどこから見直せばよいでしょうか。",
       label: "原価計算・管理会計"
     },
     rules: {
       s: "ご相談：会計・内部統制の規程について",
-      b: "会計や内部統制に関する規程を整えたいです。いまの業務手順を踏まえて、必要な内容を相談できますか。",
+      b: "実際の作業に合わせて、会計や内部統制の規程にどこまで書いておくべきか、ご相談できますか。",
       label: "会計・内部統制の規程"
     },
     aup: {
       s: "ご相談：合意された手続（AUP）について",
-      b: "合意された手続（AUP）について、目的に合う手続の範囲と結果の報告方法を相談したいです。",
+      b: "合意された手続（AUP）で、当社が確かめたいことをどこまで扱えますか。報告書に何が記載されるかも伺いたいです。",
       label: "合意された手続（AUP）"
     },
     m365: {
       s: "ご相談：集計・転記の効率化について",
-      b: "いま使っている表計算ソフトや共有環境を生かして、集計や転記の手間を減らす方法を相談したいです。",
+      b: "いまの表計算ソフトや共有フォルダを使って、集計や転記の手間を減らせますか。",
       label: "集計・転記の効率化"
     },
     ai: {
       s: "ご相談：AI・ITの活用について",
-      b: "経理のどの作業にAIやITを活用できるか、情報の取り扱いも含めて相談したいです。",
+      b: "経理でAIやITを使う場合、どこまでを人が確かめる必要がありますか。情報の扱いも含めてご相談したいです。",
       label: "AI・ITの活用"
+    },
+    // 複数の業務・全国・大阪は、各ページから開いたときだけ選択肢に加える。
+    combined: {
+      s: "ご相談：複数の業務について",
+      b: "いくつかお願いしたいことがあります。何から始めるか、どこまで社内で進めるかを一緒に考えていただけますか。",
+      label: "複数の業務"
+    },
+    online: {
+      s: "ご相談：オンラインと出張の分け方について",
+      b: "いまの資料をもとに、どこまでオンラインで進められますか。現地での確認が必要な作業も伺いたいです。",
+      label: "オンラインと出張の分け方"
+    },
+    osaka: {
+      s: "ご相談：大阪府内への訪問について",
+      b: "大阪府内の拠点への訪問は可能でしょうか。オンラインで進められる作業もあわせて伺いたいです。",
+      label: "大阪府内への訪問"
     },
     auditor: {
       s: "ご相談：社外監査役の就任について",
@@ -549,56 +628,92 @@
       label: "社外監査役の就任"
     }
   };
-  // 業務ページの場面ごとに本文を分ける。相談の種類と件名は既存の選択肢にそろえる。
+  // 業務全体と件名を共有する文例にも、選択時に区別できる短い名前を付ける。
+  var sceneLabels = {
+    'aup-1': '資金調達前の資料の確認',
+    'aup-2': 'M&Aで確かめること',
+    'aup-3': '内部統制の確認と報告',
+    'close-1': '決算・開示の一部委託',
+    'close-2': '決算・開示の資料の様式',
+    'close-3': '会計処理の根拠の記録',
+    'close-4': '親会社への報告日程',
+    'group-1': '子会社の報告様式',
+    'group-2': '連結精算表の引き継ぎ',
+    'group-3': '会社間の差額調整',
+    'fraud-1': '調査の範囲と進め方',
+    'fraud-2': '類似取引の確認',
+    'iaudit-1': '内部監査とJ-SOXの重複',
+    'iaudit-2': '上場審査に向けた内部監査',
+    'iaudit-3': '内部監査の分担',
+    'ipo-1': '上場準備の優先順位',
+    'ipo-2': '上場に向けた体制の確認',
+    'ipo-3': '上場準備の一部委託',
+    'jsox-1': '文書化と評価の分担',
+    'jsox-2': '評価手順の見直し',
+    'jsox-3': '組織変更と評価範囲',
+    'jsox-4': '不備の是正',
+    'jsox-5': '子会社側の準備と分担',
+    'jsox-6': '上場後初めての内部統制評価',
+    'lease-1': 'リースの識別',
+    'lease-2': '期首までの影響額の試算',
+    'lease-3': '親子会社のリース判定',
+    'cfo-1': '試算表と経営判断',
+    'cfo-2': '経営会議の資料',
+    'cfo-3': '投資や採用の判断',
+    'cfo-4': '経営判断に必要な数字',
+    'cfo-5': '融資審査で見られる点',
+    'cfo-scope': '資料作成の分担と費用'
+  };
   function scene(key, kind, text, label) {
-    ASK[key] = { kind: kind, s: label ? "ご相談：" + label + "について" : ASK[kind].s, b: text, label: label || ASK[kind].label };
+    ASK[key] = { key: key, kind: kind, s: label ? "ご相談：" + label + "について" : ASK[kind].s, b: text, label: label || sceneLabels[key] || ASK[kind].label };
   }
 
   scene("ai-1", "ai", "経理のどの作業をAIに任せ、どこを人が確かめるべきでしょうか。どんな情報なら入力してもよいかも伺えますか。", "AIの実務利用");
-  scene("ai-system", "ai", "会計システムを選ぶ前に、いまの経理業務に必要な機能をどう整理するか相談したいです。", "会計システムの選定");
-  scene("ai-2", "ai", "導入したツールが日々の業務に定着していません。使う場面と手順の見直しについて相談したいです。", "導入したツールの運用");
+  scene("ai-system", "ai", "会計システムを選ぶ前に、今の仕事にどの機能が必要かを洗い出すところからお願いできますか。", "会計システムの選定");
+  scene("ai-2", "ai", "導入したツールがあまり使われていません。実際の作業を見ながら、使い方や手順を見直せますか。", "導入したツールの運用");
   scene("aup-1", "aup", "資金調達の前に、手元の資料を確かめたいです。どの資料にどんな手続をお願いできますか。");
-  scene("aup-2", "aup", "M&Aにあたり、合意された手続で確認できる範囲について相談したいです。");
-  scene("aup-3", "aup", "内部統制の一部を確かめるため、実施する手続と結果の報告方法について相談したいです。");
-  scene("close-1", "close", "四半期や年度の決算・開示の作業のうち、どこまで外部に委託できるか相談したいです。");
-  scene("close-2", "close", "決算・開示の資料の様式をそろえたいです。今の資料をもとに、次の決算にも使える形を相談できますか。");
+  scene("aup-2", "aup", "M&Aを検討しています。合意された手続でどのような点を確かめられますか。");
+  scene("aup-3", "aup", "内部統制の一部を確かめ、結果を報告書に残したいと考えています。どんな手続をお願いできますか。");
+  scene("close-1", "close", "四半期や年度の決算・開示で、必要な作業だけをお願いできますか。社内で準備するものも教えてください。");
+  scene("close-2", "close", "決算・開示の資料を毎期作り直さずに済むよう、今の資料をもとに様式をそろえていただけますか。");
   scene("close-3", "close", "会計処理をどう判断したか、文書に残したいです。どの資料を根拠に、何を記録すればよいでしょうか。");
+  scene("close-stock", "close", "在庫の評価額について、見積りの根拠や承認の際に確かめたことを、どこまで記録に残せばよいでしょうか。", "在庫の評価額の根拠");
   scene("close-4", "close", "親会社に提出する連結決算の資料が、期限に間に合いません。どこで時間がかかっているか、一緒に整理していただけますか。");
   scene("group-1", "group", "子会社からの報告について、親会社が必要とする項目と、今の資料で分かることを照らし合わせて、様式を見直せますか。");
-  scene("group-package", "group", "親会社へ提出する連結パッケージの作成について相談したいです。いまの資料で足りる項目と、追加で確認が必要な項目を整理できますか。", "連結パッケージの作成");
+  scene("group-package", "group", "親会社に出す連結パッケージを作るにあたり、今の資料で埋められる項目と、追加で確認する項目を一緒に見ていただけますか。", "連結パッケージの作成");
   scene("group-2", "group", "連結精算表を更新できる人が一人しかいません。ほかの担当者にも引き継げるよう、表の作りと更新手順を見直したいです。");
-  scene("group-3", "group", "連結会社間の取引高や債権債務の差異の調整に時間がかかります。照合の手順と分担を見直したいです。");
+  scene("group-3", "group", "会社間の取引高や債権債務の差額調整に時間がかかります。どの順で照合すればよいでしょうか。");
   scene("fraud-1", "fraud", "会計上、事実関係を確かめたいことがあります。調査の範囲と進め方について相談したいです。");
   scene("fraud-2", "fraud", "同じようなことがほかにも起きていないか、確かめたいです。どの取引まで調べるか、相談できますか。");
   scene("fraud-check", "fraud", "過年度の自主点検を検討しています。対象とする期間や取引の決め方と、点検の進め方を相談したいです。", "過年度の自主点検");
   scene("fraud-3", "fraud", "再発防止策を検討しています。原因の分析と内部統制の見直しについて相談したいです。", "再発防止策");
-  scene("iaudit-1", "iaudit", "J-SOXの評価と内部監査で、作業の重複を減らしたいです。それぞれの目的に応じて、確認する範囲と手順をどう整理すればよいでしょうか。");
+  scene("iaudit-1", "iaudit", "内部監査とJ-SOXの評価で同じ資料を使う場合、それぞれの目的に照らして、共通で済む作業と別々に確かめる点をどう分ければよいでしょうか。");
   scene("iaudit-3", "iaudit", "内部監査の計画から報告まで、どの作業をお願いできますか。社内で判断することも確認したいです。");
-  scene("iaudit-2", "iaudit", "上場審査に向けて内部監査の体制を整えたいです。社内の担当者との分担や、計画の立て方を相談したいです。");
+  scene("iaudit-2", "iaudit", "上場審査に向けて、内部監査の体制を整えたいと考えています。今の人員でどう分担し、計画を立てればよいでしょうか。");
   scene("ipo-1", "ipo", "上場準備で、どの課題から手をつけるか迷っています。期限と今の体制を踏まえて、進める順番を相談できますか。");
   scene("ipo-2", "ipo", "上場を検討しています。今の体制で何が足りないか、どのように確かめればよいでしょうか。");
-  scene("ipo-3", "ipo", "上場準備の一部をお願いしたいです。社内で進めることと、お願いできることを相談できますか。");
-  scene("jsox-1", "jsox", "J-SOXの文書化や評価のうち、外部に委託できる作業と社内で担う役割を相談したいです。");
+  scene("ipo-3", "ipo", "上場準備の一部だけをお願いする場合、どこまでを社内で進めておけばよいでしょうか。");
+  scene("jsox-1", "jsox", "J-SOXの文書化や評価のうち、どの作業をお願いできますか。会社で判断することも確認させてください。");
   scene("jsox-2", "jsox", "J-SOXの評価にかかる負担を減らしたいです。必要な確認を続けながら、どの手順を見直せるでしょうか。");
   scene("jsox-3", "jsox", "組織やシステムの変更を踏まえ、J-SOXの評価範囲と手順を見直したいです。");
-  scene("jsox-4", "jsox", "内部統制の不備を指摘されました。何から直すか、いつまでに何を確かめるかを相談したいです。");
-  scene("jsox-5", "jsox", "親会社が行う内部統制の評価に向けて、子会社で用意する資料と、親会社との分担を相談したいです。");
-  scene("jsox-6", "jsox", "上場後、初めて内部統制の評価を行います。年間の進め方と役割分担について相談したいです。");
+  scene("jsox-4", "jsox", "内部統制の不備を指摘されました。原因を確かめてから、是正後の確認まで、期末に向けてどう日程を組めばよいでしょうか。");
+  scene("jsox-5", "jsox", "親会社が内部統制を評価するとき、子会社の側では何を用意し、どの作業を受け持てばよいでしょうか。");
+  scene("jsox-6", "jsox", "上場後、初めての内部統制評価です。年間の日程と担当を決めるところからご相談できますか。");
   scene("lease-1", "lease", "新リース会計基準で、どの契約がリースに当たるかを確かめたいです。契約書のどこを見ればよいでしょうか。");
-  scene("lease-2", "lease", "新リース会計基準の適用による影響額を期首までに試算したいです。必要な資料と進め方を相談したいです。");
-  scene("lease-3", "lease", "子会社を含めて、リースに当たるかどうかの判断基準をそろえたいです。契約の集め方と確認手順を相談したいです。");
-  scene("cfo-1", "cfo", "月次の試算表を経営会議の判断に生かしたいです。どの数字をどう示すか相談したいです。");
+  scene("lease-2", "lease", "期首までに新リース会計基準の影響額を試算するには、まずどの資料を集めればよいでしょうか。");
+  scene("lease-3", "lease", "リースに当たるかどうかを親会社と子会社で同じ基準で判断するために、契約をどう集め、何を確かめればよいでしょうか。");
+  scene("cfo-1", "cfo", "経営会議で判断に使うには、毎月の試算表にどんな数字や説明を補うとよいでしょうか。");
   scene("cfo-2", "cfo", "経営会議の資料づくりに時間がかかっています。会議で決めたいことから、必要な資料を見直せますか。");
-  scene("cfo-3", "cfo", "投資や採用を決めるために、どの数字をそろえ、何を比べればよいか相談したいです。");
+  scene("cfo-3", "cfo", "投資や採用を決める前に、どの数字をそろえ、何と比べればよいでしょうか。");
   scene("cfo-4", "cfo", "顧問税理士とは別に、経営判断に必要な数字について相談できる方を探しています。社外CFOとしての関わり方を伺いたいです。");
   scene("cfo-5", "cfo", "金融機関が融資の審査で、決算書のどこをどのように見るのか伺えますか。");
   scene("cfo-scope", "cfo", "経営会議の資料を、どこまで社内で作り、どこからお願いするか検討しています。分担や作成の頻度によって、費用がどう変わるか伺えますか。");
-  scene("ipo-audit", "ipo", "上場準備で会計監査を受ける前に、いまの資料で仕訳の根拠をたどれるか、何から確かめればよいか相談したいです。", "上場前の会計監査に向けた準備");
-  scene("ipo-controls", "ipo", "上場準備のために、どの取引から内部統制を見直し、どんな記録を残すか相談したいです。", "上場準備の内部統制");
-  scene("jsox-subsidiary", "jsox", "子会社の決算と内部統制について、何から確かめ、親会社と子会社でどう分担するか相談したいです。", "子会社の決算と内部統制");
-  scene("group-balance", "group", "親会社と子会社の残高が合いません。どの資料を照らし合わせ、どこで差が生じたかを確かめる方法を相談したいです。", "親子会社の残高照合");
-  scene("close-schedule", "close", "決算の日程を見直したいです。どの作業に時間がかかるのか、順番や分担も含めて相談できますか。", "決算の日程");
-  scene("jsox-review", "jsox", "内部統制の現状診断について相談したいです。どこまでを対象に、どのような資料をもとに課題と優先順位を整理するのか、伺えますか。", "内部統制の現状診断");
+  scene("ipo-audit", "ipo", "上場準備で監査を受ける前に、今の資料から仕訳の根拠をたどれるか、一緒に確かめていただけますか。", "上場前の会計監査に向けた準備");
+  scene("ipo-controls", "ipo", "上場準備で内部統制を整えるとき、どの取引から見直し、どんな記録を残しておく必要がありますか。", "上場準備の内部統制");
+  scene("jsox-subsidiary", "jsox", "子会社の決算と内部統制について、親会社が確かめることと、子会社に頼むことをどう分ければよいでしょうか。", "子会社の決算と内部統制");
+  scene("group-balance", "group", "親会社と子会社の残高が合いません。どこで差が出たのかを追うには、まず何と何を照らし合わせればよいでしょうか。", "親子会社の残高照合");
+  scene("close-schedule", "close", "前回の決算で資料が届いた日と作業を始めた日をもとに、次の決算の順番や分担を見直せますか。", "決算の日程");
+  scene("jsox-review", "jsox", "内部統制の現状診断では、どんな資料を見て、先に直すところをどう決めますか。診断の対象も伺いたいです。", "内部統制の現状診断");
 
   function contact() {
     var addr = document.getElementById('addr');
@@ -616,15 +731,14 @@
       if (!link || link.target || link.hasAttribute('download') || link.pathname !== location.pathname ||
           link.closest('#consultChoices')) return;
       var done = document.getElementById('askDone');
-      var target = done && !done.hidden ? done :
-        document.querySelector('#formFields:not([hidden]) #consultChoices:not([hidden]) summary') ||
-        document.getElementById('form');
+      var target = done && !done.hidden ? done : document.getElementById('form');
       if (!target || target.hidden) return;
       ev.preventDefault();
-      showForm(target);
+      if (F && target !== done) F.showChoice();
+      else showForm(target);
     });
 
-    var asks = document.querySelectorAll('.asks button[data-ask]');
+    var asks = Array.from(document.querySelectorAll('.asks button[data-ask]'));
     var choices = document.getElementById('consultChoices');
     var fallback = document.getElementById('formFallback');
     var fields = document.getElementById('formFields') || document.getElementById('form');
@@ -635,6 +749,15 @@
     choices.hidden = false;
     fields.hidden = false;
     fallback.hidden = true;
+
+    // 入力欄や送信結果が見えている間、同じ場所へ戻る固定リンクを退ける。
+    var bar = document.querySelector('body > .sbar[href="#form"]');
+    if (bar && 'IntersectionObserver' in window) {
+      var inView = new IntersectionObserver(function (entries) {
+        bar.classList.toggle('at-form', entries[entries.length - 1].isIntersecting);
+      }, { rootMargin: '-80px 0px -72px' });
+      inView.observe(fields);
+    }
     returnLabel('相談内容を入力する');
     var mail = document.getElementById('mailAlternative');
     if (mail) mail.hidden = false;
@@ -648,7 +771,7 @@
       if (scroll) {
         var done = document.getElementById('askDone');
         if (done && !done.hidden) showForm(done);
-        else showForm(choices.querySelector('summary') || document.getElementById('form'));
+        else F.showChoice();
       }
     }
     var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];

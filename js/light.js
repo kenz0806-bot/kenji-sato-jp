@@ -35,9 +35,8 @@
   function sync() {
     stop();
     try {
-      const mode = localStorage.getItem('mode'), old = localStorage.getItem('tone');
-      const light = mode === 'light' || mode === 'paper' || old === 'light' || old === 'paper';
-      paint(mode === 'dark' ? mode : (light ? 'light' : recommended));
+      const mode = localStorage.getItem('mode');
+      paint(mode === 'light' || mode === 'dark' ? mode : recommended);
     } catch (_) {}
   }
 
@@ -108,7 +107,7 @@
   });
   window.addEventListener('pageshow', function (event) { if (event.persisted) sync(); });
   window.addEventListener('storage', function (event) {
-    if (!event.key || event.key === 'mode' || event.key === 'tone') sync();
+    if (!event.key || event.key === 'mode') sync();
   });
   paint(root.dataset.tone || recommended);
 })();

@@ -93,6 +93,21 @@ main.yh .jh2 .jt{overflow-wrap:anywhere}
 main.p-services .nt + .guide-list{margin-top:var(--between)}
 main .guide-list .region-more{margin:-8px 0 26px}
 main .guide-list .region-more summary{cursor:pointer;color:var(--fg2);width:fit-content;padding-block:8px}
+@media screen {
+  /* 行全体で開閉。業務への矢印と同じ縦軸に、目次と同じ開閉印を置く。 */
+  main .guide-list .region-more summary {
+    list-style:none;position:relative;width:auto;min-height:44px;padding-inline-end:36px;
+  }
+  .region-more summary::-webkit-details-marker {display:none}
+  .region-more summary::before,.region-more summary::after {
+    content:"";position:absolute;top:50%;right:3px;width:14px;border-top:1px solid currentColor;
+  }
+  .region-more summary::before {
+    right:10px;margin-top:-7px;width:0;height:14px;border:0;border-right:1px solid currentColor;
+  }
+  .region-more[open] summary::before {display:none}
+  .region-more[open] summary::after {color:var(--acc)}
+}
 main .guide-list .region-more p{font-family:var(--min);max-width:43em;line-height:1.9;margin-top:var(--within)}
 @media(min-width:640px){main .guide-list .region-more{margin-left:56px}}
 @media(min-width:1200px){main .guide-list .region-more{margin-left:80px}}
@@ -132,6 +147,7 @@ main .guide-list:is(.priorities,.supporting) .area~.go{grid-column:-2;grid-row:2
 main .guide-list .area~.zb .nb{max-width:100%;white-space:normal;line-break:strict}
 main .guide-list .route-kind{display:block;font-family:var(--sans);color:var(--fg);margin-top:4px}
 main .subnav.directory{display:flex;flex-flow:row wrap;gap:0 4px;max-width:none;padding:0;margin:0 -10px;overflow:visible}
+main .directory .nav-pair{display:flex;flex-wrap:wrap;gap:inherit}
 main .note-topic{margin-block:var(--chapter)}
 main .note-topic .jh2{margin:0 0 var(--between)}
 main .guide-lead+.directory{margin-top:var(--between)}
@@ -154,6 +170,24 @@ main .guide-points a.guide-example{display:table;width:fit-content;max-width:100
 @media(min-width:960px){main.p-contact #form{margin-top:0}}
 main.p-contact #consultChoices .asks + .asks-h{margin-top:var(--between)}
 main.p-contact #consultChoices .asks li{margin-top:0}
+@media screen {
+  /* 文例は一行で一つ選ぶ。丸の太さと下線で、色に頼らず選択を示す。 */
+  #consultChoices .asks {gap:0 var(--between)}
+  #consultChoices .asks li {border-block-end:1px solid var(--line)}
+  #consultChoices .ask {
+    position:relative;border:0;border-radius:0!important;
+    min-height:56px!important;padding:var(--within) 30px var(--within) 0!important;
+  }
+  #consultChoices .ask::after {
+    content:"";position:absolute;top:50%;right:3px;margin-top:-7px;
+    width:14px;height:14px;box-sizing:border-box;border:1px solid var(--fg2);border-radius:50%;
+  }
+  #consultChoices .ask[aria-pressed=true] {
+    box-shadow:none;text-decoration:underline;text-underline-offset:.3em;
+  }
+  #consultChoices .ask[aria-pressed=true]::after {border:4px solid var(--acc)}
+  #consultChoices .ask:focus-visible {outline-offset:-2px}
+}
 main.p-contact .field .message-label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--within)}
 main.p-contact .field button.ln{justify-self:start;appearance:none;cursor:pointer;background-color:transparent;border:0;min-height:44px;font-family:var(--sans);font-size:var(--t1);line-height:1.6}
 main.p-contact .field button[hidden],main.p-contact #consultChoices[hidden]{display:none!important}
@@ -211,6 +245,7 @@ main.p-services #contents{margin-top:var(--between)}
 }
 :root :is(a,summary,button):focus-visible {outline:2px solid currentColor;outline-offset:2px}
 :root .guide-nav a:focus-visible {outline-offset:-2px}
+:root body > .sbar:focus-visible {outline-offset:-4px}
 :root main a:has(.go):is(:focus-visible,:active),:root.js main a.line-active {text-decoration:none}
 @media (hover:hover) { :root main a:has(.go):hover {text-decoration:none} }
 :root .ask[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--acc);background:none;color:var(--fg)}
@@ -237,10 +272,13 @@ main.p-services #contents{margin-top:var(--between)}
  .p-contact .ct-h .ct-l > .nb:nth-child(3){min-inline-size:min(100%,14.28em)}
 }
 .drawer nav a[aria-current] {text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--acc)}
+#askMsg:empty {min-height:0;margin-top:0}
 /* ページ内リンクの着地点は、長いフォームの外周よりも先頭の見出しで示す。 */
 @media screen and (forced-colors:none) {
   #askForm:focus-visible,#form:focus-visible {outline:none}
 
+  #askForm .message-label:focus-visible,
+  #askForm .hint[tabindex="-1"]:focus-visible,
   #form:focus-visible #formFields>h2,
   #form:focus-visible #formFallback {
     outline:1px solid currentColor;
@@ -316,10 +354,12 @@ main .guide-end.acts {display:flex;align-items:center;flex-wrap:wrap;gap:var(--w
   :root body .totop {display:flex;flex-direction:row-reverse;min-height:48px;gap:var(--within)}
   :root body .totop i {width:20px;height:20px;background:none}
   :root body .totop i::before {height:7px;width:7px;border-color:currentColor;margin:-2px 0 0 -4px}
-  /* 一覧と末尾の相談案内には小さい矢印を添える。 */
-  main :is(.guide-scenes,.zs,.guide-list,.guide-end,.consult-link) .go {background:none}
-  main :is(.guide-scenes,.zs,.guide-list,.guide-end,.consult-link) .go::before,
-  main :is(.guide-scenes,.zs,.guide-list,.guide-end,.consult-link) .go::after {border-color:var(--fg);width:7px;height:7px;margin:-3.5px 0 0 -4.5px}
+  /* 本文・フッター・メニューの移動先には細い矢印。メニューの相談窓口は固定バーと対にする。 */
+  :is(main,footer .ft .col,.drawer nav a:not([href*="contact.html"],[href="#form"])) .go {background:none}
+  :is(main,footer .ft .col,.drawer nav a:not([href*="contact.html"],[href="#form"])) .go::before,
+  :is(main,footer .ft .col,.drawer nav a:not([href*="contact.html"],[href="#form"])) .go::after {
+    border-color:var(--fg);width:7px;height:7px;margin:-3.5px 0 0 -4.5px;
+  }
   main .guide-scenes + .guide-end {margin-top:var(--within)}
   main .guide-scenes + .guide-end + :is(.pp,.gh) {margin-top:var(--between)}
   main .bd2 .guide-scene-tip {font:500 var(--t1)/1.9 var(--sans);letter-spacing:.03em}
@@ -329,10 +369,48 @@ main .guide-end.acts {display:flex;align-items:center;flex-wrap:wrap;gap:var(--w
   main.p-services ul.guide-list li>a .area .zn {font-size:var(--t2);color:var(--fg2)}
   main.p-services ul.guide-list li>a .area + .zi {grid-row:2;color:var(--fg2)}
   main.p-services ul.guide-list li>a .area ~ .go {grid-row:1;align-self:center;margin:0}
+  /* 番号を独立させ、業務名と説明の書き出しをそろえる。 */
+  main .guide-list.priorities {--index-gutter:var(--between)}
+  main .guide-list.priorities .area {
+    display:grid;grid-template-columns:var(--index-gutter) minmax(0,1fr);align-items:baseline;
+  }
+  main .guide-list.priorities .area .zn {grid-column:1;margin:0}
+  main .guide-list.priorities .zo .zb {padding-inline-start:var(--index-gutter)}
+  main .zs .guide-list.priorities li>a .go {align-self:center;grid-row:1/3;margin:0}
+
+  /* 見本には番号がないので、見出しの左端から始める。 */
+  main .samples .guide-list li>a {grid-template-columns:minmax(0,1fr) auto}
+  main .zs.samples .guide-list .zo :is(.zb,.zi) {grid-column:1}
+  main .zs.samples .guide-list .zo .go {grid-column:2;grid-row:1/3;align-self:center;margin:0}
+}
+@media screen and (min-height:621px) {
+  .drawer nav a:is([href*="contact.html"],[href="#form"]) {margin-top:var(--between)}
+}
+@media screen and (max-width:639px) {
+  main .guide-list.priorities {--index-gutter:calc(var(--within) + 16px)}
+  main .zs .guide-list.priorities .area~.zb .nb {display:inline-block;overflow-wrap:anywhere}
+  /* 矢印が一段目にある業務一覧では、二段目の説明を右端まで使う。 */
+  main.p-services .guide-list.priorities .area + .zi {grid-column:1/-1}
+}
+@media screen and (max-width:979px) {
+  main .guide-list.priorities li>a :is(.area~.zb,.zi) {padding-inline-start:var(--index-gutter)}
+}
+@media screen and (min-width:960px) and (max-width:1199px) {
+  /* 導入文の隣で一覧をさらに二分すると、相談内容が数文字ごとに折り返される。 */
+  .zs .zb2 {display:block}
+  .zs .zb2>.zd {padding:0 0 var(--between)}
 }
 @media screen and (min-width:980px) {
   main.p-services ul.guide-list li>a .area + .zi {grid-row:1;align-self:center;margin:0}
   main.p-services ul.guide-list li>a .area {grid-row:1;align-self:center}
+  /* 相談例・担当領域と同じ位置から二列目を読み始める。 */
+  main .zs .guide-list li>a {
+    grid-template-columns:calc((100% - 32px)*5/12 + 32px - var(--between)) minmax(0,1fr) auto;
+    column-gap:var(--between);
+  }
+  main .zs.samples .guide-list li>a {padding-block:var(--between)}
+  main .zs.samples .guide-list .zo .zi {grid-column:2;grid-row:1;margin-top:0}
+  main .zs.samples .guide-list .zo .go {grid-column:3}
 }
 /* 冒頭では対象と選択肢を示す。詳しい範囲と成果物は同じ場所から開く。 */
 main .scope {margin-top:var(--between)}
@@ -340,16 +418,60 @@ main .scope .audience {display:flex;align-items:baseline;gap:var(--within);font:
 main .scope .audience>span:first-child {flex:none;color:var(--fg2);font:500 var(--t2)/1.7 var(--sans)}
 main .scope .nb {white-space:normal}
 main .scope .guide-points {margin:0;border:none;padding:0}
+main .scope .guide-points dd:not(.bd2) .nb > a.lk {
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.3em;
+}
 main .scope .guide-detail>summary {font:500 var(--t2)/1.6 var(--sans);letter-spacing:.05em}
 main .scope .choices {display:flex;align-items:center;flex-wrap:wrap;column-gap:24px;margin-top:var(--within)}
 main .scope .choices a.lk {display:inline-flex;align-items:center;min-height:44px;max-width:100%;font:500 var(--t2)/1.65 var(--sans);letter-spacing:.03em}
-@media (min-width:960px) {
-  main .scope {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--between)}
+/* 左は業務名と対象、右は説明と行き先。見出しと同じ列間を確保する。 */
+@media screen and (min-width:960px) {
+  main>.gut:has(+ .scope)>.dh, main .scope {grid-template-columns:repeat(2,minmax(0,1fr))}
+  main .scope {display:grid;column-gap:56px}
   main .scope>* {grid-column:2}
+  main .scope .audience {
+    grid-column:1;grid-row:1;display:grid;align-content:start;padding-top:24px;
+  }
+  main .scope details.guide-detail:first-of-type {border-top:0}
+}
+@media screen and (min-width:1200px) {
+  main .scope {column-gap:96px}
 }
 @media print {
   main .scope {display:block}
   main .scope .choices a[href^="#"],main details.guide-detail>summary:after {display:none}
+}
+/* 業務ごとに違う行き先を、同じ高さの一行ずつに。 */
+@media screen {
+  main .scope .choices {display:grid;grid-template-columns:minmax(0,1fr)}
+  main .scope .choices a.lk,
+  main .guide-scenes + .guide-end > a.ln {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    max-width:none;
+    min-height:48px;
+    gap:var(--within);
+    text-decoration:none;
+  }
+  main .scope .choices a.lk + a.lk {border-top:1px solid var(--line2)}
+  main .scope .choices a.lk .go {flex:none}
+  main .scope .choices a.lk>span {min-width:0;overflow-wrap:anywhere}
+  main .scope .choices a.lk:is(:focus-visible,:active)>span {text-decoration:underline;text-underline-offset:.3em}
+  main .guide-scenes .guide-scene .nb {display:inline-block;max-width:100%;white-space:normal;line-break:strict}
+  main .scope .choices > a.lk:focus-visible {outline:1px solid currentColor;outline-offset:2px}
+  main .guide-scenes + .guide-end {border-top:1px solid var(--line2);padding-top:var(--within)}
+  main .guide-scenes + .guide-end > a.ln {border-bottom:0}
+}
+@media screen and (hover:hover) {
+  main .scope .choices a.lk:hover>span {text-decoration:underline;text-underline-offset:.3em}
+}
+@media screen and (max-width:639px) {
+  footer .ft .col>a {display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border-bottom:1px solid var(--line)}
+  footer .ft .col li a {display:block;min-height:44px;padding-block:10px;margin:0;text-wrap:pretty}
 }
 /* タブレットでスクリプトが読み込めない場合も、メールの案内へ移動できる。 */
 @media screen and (min-width:640px) and (max-width:1099px){
@@ -360,14 +482,6 @@ main .scope .choices a.lk {display:inline-flex;align-items:center;min-height:44p
     background:var(--bg);border-top:1px solid var(--line);font:500 var(--t2)/1.4 var(--sans)
   }
   html:not(.js) body>.sbar>span {font-size:var(--t1);color:var(--fg2)}
-}
-main .scope .choices a.lk {text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.3em}
-main .scope .choices a.lk:is(:focus-visible,:active) {text-decoration-color:currentColor}
-@media (hover:hover) {
- main .scope .choices a.lk:hover {text-decoration-color:currentColor}
-}
-@media screen and (max-width:639px) {
-  :root[data-jt] main .blk2:has(.guide-scenes) {scroll-margin-top:calc(var(--within) - var(--yo-s))}
 }
 
 /* 携帯の目次だけを一行に。ボタンがない環境ではリンクを折り返す。 */
@@ -407,4 +521,110 @@ main .scope .choices a.lk:is(:focus-visible,:active) {text-decoration-color:curr
   }
   :root body main#main>.guide-nav .contents-toggle + .subnav a[aria-current] {font-weight:700!important}
   :root body main#main>.guide-nav .contents-toggle + .subnav a[aria-current]::after {content:none}
+}
+
+@media print {
+  /* 分担表と手順の途中でも改ページできるようにする。 */
+  main#main.p-internal-audit .doc > .blk2,
+  main#main.p-internal-audit :is(.bd2, .fq, dl.rw2) {
+    display: block !important;
+    break-inside: auto !important;
+  }
+  main#main.p-internal-audit .doc > .blk2 { padding-block: 6mm !important; }
+  main#main.p-internal-audit .jh2 { break-after: avoid; }
+}
+
+/* 行全体から記事や資料を開く。種別と行き先を別の列にそろえる。 */
+main .read-links {
+  margin:0; padding:0; list-style:none;
+}
+main .read-links li { margin:0; padding:0; }
+main .read-links li::before { content:none; }
+main .read-links a {
+  display:grid; align-items:baseline; align-content:center;
+  padding-block:calc(var(--within) / 2);
+  min-height:48px;
+  font:400 var(--nd-s)/1.85 var(--min);
+  color:var(--fg); text-decoration:none;
+  letter-spacing:.03em; text-align:start;
+}
+main :is(.read-links,.document-pair) a>span:last-child {
+  min-width:0; overflow-wrap:anywhere; line-break:strict;
+  text-decoration:underline; text-decoration-color:var(--line);
+  text-underline-offset:.34em; text-decoration-thickness:1px;
+}
+main .read-links .kind {
+  color:var(--fg2);
+  font:500 var(--t1)/1.8 var(--sans);
+  letter-spacing:.04em;
+}
+main .read-links a:has(.kind) {
+  grid-template-columns:calc(5.5 * var(--t1)) minmax(0,1fr);
+  column-gap:var(--within);
+}
+main .example-copy .read-links,
+main .related-reading .read-links + .read-links {
+  margin-top:var(--between);
+  border-top:1px solid var(--line2);
+  padding-top:var(--within);
+}
+main .read-links a>span:last-child {text-wrap:balance}
+main .read-links a:has(.kind)>span:last-child {word-break:keep-all}
+main .related-reading .read-links .nw {
+  display:inline-block; max-width:100%;
+  white-space:normal; word-break:keep-all; overflow-wrap:anywhere;
+  text-decoration:inherit; text-underline-offset:inherit;
+}
+main .consult-examples .example-copy .guide-end {margin-top:var(--between)}
+main .consult-examples .guide-end a.ln {
+  display:flex; width:100%; justify-content:space-between;
+  align-items:center; min-height:48px;
+}
+@media (hover:hover) {
+  main :is(.read-links,.document-pair) a:hover>span:last-child {text-decoration-color:currentColor}
+}
+main :is(.read-links,.document-pair) a:is(:active,:focus-visible)>span:last-child {text-decoration-color:currentColor}
+@media print {
+  main .read-links a {min-height:0;padding-block:1mm}
+  main .read-links a>span:last-child {text-decoration:none}
+  main .read-links li {break-inside:avoid}
+}
+
+/* 同じ資料のウェブ版とPDFは、一続きの項目として扱う。 */
+main .document-pair {
+  grid-column:1/-1;
+  padding-block:var(--within);
+  border-top:1px solid var(--line);
+  break-inside:avoid;
+}
+main .document-pair a {
+  display:grid; grid-template-columns:calc(3.5 * var(--t1)) minmax(0,1fr);
+  align-items:baseline; align-content:center; gap:var(--within);
+  min-height:48px; padding:calc(var(--within) / 2) 0;
+  color:var(--fg); font:500 var(--t2)/1.8 var(--sans);
+  letter-spacing:.03em; text-decoration:none; border:0;
+}
+main .document-pair .kind,
+main .document-pair a[type="application/pdf"] {
+  font-size:var(--t1); color:var(--fg2);
+}
+main .document-pair a>span:last-child {grid-column:2;word-break:keep-all}
+@media screen and (min-width:980px) {
+  main .document-pair {
+    display:grid; grid-template-columns:minmax(0,1fr) auto;
+    align-items:baseline; gap:var(--between);
+  }
+  main .document-pair a[type="application/pdf"] {width:20em}
+}
+
+/* 文字が大きいときは、横幅に余裕が出るまで既存のメニューを使う。 */
+@media screen and (min-width:1100px) {
+  header.top {container: masthead / inline-size}
+  @container masthead (width < 60em) {
+    :root.js .top nav > a:not(.ob) {display:none}
+    :root.js .top .menu {display:inline-flex}
+    :root.js .top .mode2 {margin-right:0}
+    :root:not(.js) .top nav {flex-wrap:wrap;row-gap:0;justify-content:flex-end}
+    :root:not(.js) .top nav > a {line-height:1.4}
+  }
 }

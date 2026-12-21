@@ -11,10 +11,6 @@
 :root[data-jt] main.yh .koe{ margin-left: var(--yx); padding: 176px 0 0; }
 :root[data-jt] main.yh#main .koe .koe-a{ font-family: var(--j-min) !important; font-weight: 500 !important; font-feature-settings: "palt" !important; font-size: 24px !important; line-height: 2.1 !important; letter-spacing: .06em !important; }
 :root[data-jt] main.yh .blk2{ padding: var(--ys) 0 0 !important; }
-/* 節の余白はそのままに、目次からは見出しの手前に着地する。 */
-@media screen {
-  :root[data-jt] main.p-yomi.yh .blk2[id] { scroll-margin-top: calc(var(--within) - var(--ys)); }
-}
 :root[data-jt] main.yh .jh2{ position: static !important; display: block !important; margin: 0 0 44px !important; }
 :root[data-jt] main.yh .jh2 .je{ display: none !important; }
 :root[data-jt] main.yh .jh2 .jt{ font-size: 25px !important; padding: 0 !important; }
@@ -145,4 +141,35 @@
 }
 @media screen and (hover: hover) {
   main.yh .note-take a.lk:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+}
+
+/* 代表ノートの要約図。開くまで本文と重ねて表示しない。 */
+main.yh details.note-outline { margin-block-start:var(--within); }
+main.yh details.note-outline > summary {
+  font:500 var(--nd-2)/1.75 var(--sans);
+  letter-spacing:.03em;
+  padding-block:var(--within);
+}
+main.yh details.note-outline > summary::after { top:var(--within); }
+main.yh details.note-outline > div { padding-bottom:var(--within); }
+main.yh .note-figure, main.yh .note-figure img { display:block; width:100%; height:auto; }
+main.yh .note-enlarge { display:block; cursor:zoom-in; }
+main.yh .note-outline .note-tip {
+  margin-block:var(--within) 0;
+  font:400 var(--j-b)/2 var(--j-min);
+  letter-spacing:.03em;
+  text-wrap:pretty;
+}
+main.yh .note-next {
+  text-underline-offset:.3em;
+  text-decoration:underline;
+  text-decoration-color:var(--fg2);
+}
+main.yh .note-next:is(:focus-visible,:active) { text-decoration-color:currentColor; }
+@media (hover:hover) {
+  main.yh .note-next:hover { text-decoration-color:currentColor; }
+}
+@media print {
+  main.yh details.note-outline:not([open]) { display:none; }
+  main.yh details.note-outline[open] { break-inside:avoid; }
 }

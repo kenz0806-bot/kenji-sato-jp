@@ -11,11 +11,19 @@ const mime = {
   '.webp': ['image/webp'], '.avif': ['image/avif'], '.woff2': ['font/woff2'],
 };
 
+// A page can be indexed while its text is unavailable for search previews.
+export function checkSnippetPolicy(file, directives = '') {
+  if (/\bnosnippet\b|\bmax-snippet\s*:\s*0\b/i.test(directives)) {
+    throw Error('検索結果で本文の抜粋が制限されています '+file);
+  }
+}
+
 export function verifyHeaders(file, headers, indexable) {
   const type = (headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
   if (!mime[extname(file)]?.includes(type) && !(file === 'feed.xml' && type === 'application/atom+xml')) {
     throw Error('Content-Type が一致しません ' + (type || '未設定'));
   }
+  if (indexable) checkSnippetPolicy(file,headers.get('x-robots-tag') || '');
   if ((indexable || type.startsWith('image/')) && /\b(noindex|none)\b/i.test(headers.get('x-robots-tag') || '')) {
     throw Error('検索対象または画像に X-Robots-Tag のインデックス制限があります');
   }

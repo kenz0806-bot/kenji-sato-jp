@@ -43,7 +43,6 @@
 .duo2 > a .ja, .news > a b, .more{ background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; }
 .kvh .cap{ flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; bottom: clamp(24px, 4vw, 56px) !important; }
 .kvh .cap h1{ opacity: .62; }
-:root[data-tone="paper"] .kvh .cap h1{ opacity: .67; }
 main :is(.pp p, details p, .letter p, .fn p, li > p, .bd2 p, dd, .ds, .notes, .mailbox p, .flow-nt p, .np dd, .key dd),
 main :is(ul.li > li, ul.li2 > li, .p > span.sn, p > span.sn){
   font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
@@ -119,7 +118,7 @@ main :is(.pp p, details p, .letter p, .fn p, li > p, .bd2 p, dd, .ds, .notes, .m
   main :is(td, dl.facts dt, .pans .goal, .pans .who, .pans .pan > i, p.pr small, .hero-t p.eb, .hero-b p.act span, .fe span, .who-sm small, button.ask, button.ask span, button.pill, ul.trust > li span){ font-size: 14px !important; }
   main :is(.who p span, .who-sm p span, .field label .req, .field label .opt){ font-size: 13px !important; }
   a.sbar span{ font-size: 13px !important; }
-  header.top :is(a.logo, button.menu, button.tcyc){ min-height: 44px; }
+  header.top :is(a.logo, button.menu){ min-height: 44px; }
   main button.ask, main button.pill, main a.more, main a.ln{ min-height: 44px !important; }
   main .subnav a{ min-height: 44px; display: flex !important; align-items: center; }
   main nav.crumb ol li a{ padding: 12.5px 4px; margin-inline: -4px; }

@@ -5,7 +5,7 @@
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var C = { ruri: '#193A66', kin: '#D9A13D', shu: '#922822', sumi: '#26221D' };
   function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
-  function dark() { var t = R.getAttribute('data-tone'); return t !== 'light' && t !== 'paper'; }
+  function dark() { var t = R.getAttribute('data-tone'); return t === 'dark'; }
 
   function textRects(sec, ox, oy) {
     var out = [], w = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, null);

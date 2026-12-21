@@ -3,19 +3,17 @@
 @media (prefers-reduced-motion: reduce){ .js .hero::before{ transform: none !important; } }
 .js .rv:is(.act, .btns, .formbox, .mailbox, .subnav), .js a.ob.rv{ opacity: 1 !important; transform: none !important; }
 .js .rv:focus-within{ opacity: 1 !important; transform: none !important; }
-html:not(.js)[data-p99="X"] :is(.mode2, .tcyc, .drawer .mode){ display: none !important; }
+html:not(.js)[data-p99="X"] :is(.mode2, .drawer .mode){ display: none !important; }
 @media (forced-colors: active){
   :root[data-p99="X"] :is(.mode2, .seg) button[aria-pressed="true"]{ text-decoration: underline; text-underline-offset: 6px; }
   :root[data-p99="X"] :is(.mode2, .seg) button[aria-pressed="true"]::before{ forced-color-adjust: none; background: ButtonText !important; }
 }
-:root[data-p99-k][data-tone="paper"] .jh2 .je[lang="en"]{ opacity: .67; }
 @supports (color: color-mix(in srgb, red 50%, transparent)){
-  :root[data-p99-k="2"][data-tone="paper"]{ --line-ui-a: 52%; }
   :root[data-p99-k="2"][data-tone="light"]{ --line-ui-a: 50%; }
-  :root[data-p99-k="2"]:not([data-tone="light"]):not([data-tone="paper"]){ --line-ui-a: 39%; }
-  @media print{ :root[data-p99-k="2"]:not([data-tone="light"]):not([data-tone="paper"]){ --line-ui-a: 52%; } }
+  :root[data-p99-k="2"]:not([data-tone="light"]){ --line-ui-a: 39%; }
+  @media print{ :root[data-p99-k="2"]:not([data-tone="light"]){ --line-ui-a: 52%; } }
   :root[data-p99-k="2"] :is(.skip, .menu, .pill, .asks .ask, .subnav a, .ln, .bd2 a.lk, .bd2 p a, .bd2 dd a, .dh .dlead a, .facts dd a, .nt a.lk){ --line: color-mix(in srgb, var(--fg) var(--line-ui-a), transparent); }
-  :root[data-p99-k="2"][data-jt]:is([data-tone="paper"], [data-tone="light"]) main .subnav a{ border-color: color-mix(in srgb, var(--fg) var(--line-ui-a), transparent) !important; }
+  :root[data-p99-k="2"][data-jt][data-tone="light"] main .subnav a{ border-color: color-mix(in srgb, var(--fg) var(--line-ui-a), transparent) !important; }
 }
 :root[data-p99-k="2"] .asks .ask[aria-pressed="true"]{ box-shadow: inset 0 0 0 1px var(--acc); }
 @media (forced-colors: active){

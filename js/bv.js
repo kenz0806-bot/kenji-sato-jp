@@ -16,7 +16,7 @@
   var MOTION = { delay: 1000, dur: 2200 };
 
   function norm(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
-  function tone() { var t = root.getAttribute('data-tone'); return (t === 'paper' || t === 'light') ? 'lite' : 'dark'; }
+  function tone() { var t = root.getAttribute('data-tone'); return t === 'dark' ? 'dark' : 'lite'; }
   function hex(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
   function mix(a, b, t) { a = hex(a); b = hex(b); return 'rgb(' + a.map(function (x, i) { return Math.round(x + (b[i] - x) * t); }).join(',') + ')'; }
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }

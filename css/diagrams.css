@@ -82,28 +82,14 @@ main .reading-figure .in-pairs>span {overflow-wrap:anywhere}
   main .pathway,main .reading-figure,main .reading-figure .in-pairs .pair-text {font-size:var(--t1);letter-spacing:0}
   main .in-pairs strong,main .reading-figure .outcome {font-size:var(--t2)}
 }
-/* トップでは開く前に手順がわかる。 */
-main .consult-examples details.guide-detail>summary {
-  padding:32px 0;
-  grid-template-columns:minmax(0,1fr);
-  gap:8px;
-}
-main .consult-examples details.guide-detail>summary>span:first-child {padding-right:36px}
-main .consult-examples details.guide-detail>summary>span:nth-child(2) {padding-right:0}
-main .consult-examples details.guide-detail>summary:after {top:30px}
-main .consult-examples .pathway {margin-block-start:var(--within)}
+/* 平文の行と、その次の開閉行の区切りは一本。 */
+main .bd2 dl.scope-facts:has(+details.guide-detail)>div:last-child {border-bottom:0}
+main .bd2 dl.scope-facts .nb {display:inline-block;max-width:100%;overflow-wrap:anywhere}
+
+/* 相談例を開くと、図と説明を一緒に読める。 */
 main .consult-examples .pathway .step-text {margin-top:8px}
 main .consult-examples .pathway .pen-figure {width:min(62%,80px)}
 main .consult-examples .pathway .thread {top:calc(min(8.18cqi,31.7px) - 7px)}
-@media(min-width:960px){
-  main .consult-examples details.guide-detail>summary {
-    grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;
-    gap:8px 32px;padding:var(--between) 0;
-  }
-  main .consult-examples details.guide-detail>summary>span:nth-child(2){grid-column:1;align-self:start}
-  main .consult-examples .pathway {grid-column:2;grid-row:1/3;align-self:center;margin:0;width:calc(100% - 44px)}
-  main .consult-examples details.guide-detail>summary:after {top:calc(50% - 1em)}
-}
 @media print {
   main .reading-figure,main .pathway {color:inherit;break-inside:avoid}
   main .reading-figure .pin {print-color-adjust:exact}
@@ -152,7 +138,6 @@ main .reading-figure+.pp+:is(details,dl){margin-block-start:var(--between)}
 main .reading-figure figcaption,main .reading-figure+.pp p {text-wrap:pretty}
 
 main .reading-figure .part {text-wrap:balance}
-main .consult-examples summary .nb {display:inline-block;max-width:100%}
 main .reading-figure .pair-text .part {letter-spacing:.015em}
 main .reading-figure+.pp+.guide-detail {margin-top:var(--between)!important}
 main .reading-figure figcaption .nb,main .reading-figure+.pp .nb {display:inline-block;max-width:100%}
