@@ -1,5 +1,13 @@
 /* 記事と資料を同じ位置から読めるようにする。 */
 @media screen {
+  main .journal-head .directory {margin-top:var(--between)}
+  main .note-topic.reading:first-child {margin-block-start:0}
+  main .note-topic.reading:last-child {margin-block-end:0}
+}
+@media screen and (min-width:980px) {
+  main .dh.journal-head {grid-template-columns:31% minmax(0,1fr);column-gap:var(--between)}
+  main .journal-head .dlead {max-width:none}
+  main .journal-head .directory {column-gap:var(--within)}
   main .reading .guide-list li>a {
     grid-template-columns:minmax(0,1fr) auto;
     column-gap:var(--within);
@@ -23,13 +31,13 @@
 @media screen and (max-width:639px) {
   main .reading .guide-list .zo .zi {grid-column:1/-1}
   /* 同じ列の先頭に指を戻せるようにする。 */
-  main :is(.guide-lead + .directory, #contents .directory) {
+  main :is(.journal-head .directory, #contents .directory) {
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
     column-gap:var(--within);
   }
   main #contents .directory .nav-pair {display:contents}
   /* 代表ノートは、左に記事の分野、右に資料を並べる。 */
-  main .guide-lead + .directory {
+  main .journal-head .directory {
     grid-template-rows:repeat(3,auto);
     grid-auto-flow:column;
   }
@@ -73,7 +81,16 @@ main.p-services .priorities .closing-links .ln {
 main.p-services .priorities .closing-links .go {margin:0;align-self:center}
 @media (max-width:639px) {
   main.p-services .priorities .closing-links {flex-direction:column;align-items:stretch}
-  main.p-services .priorities .closing-links .ln {justify-content:space-between}
+  main.p-services .priorities .closing-links .ln {
+    justify-content:space-between;
+    background:none;
+    border-bottom:0;
+  }
+  main.p-services .priorities .closing-links .ln > span {
+    text-decoration:underline 1px var(--fg2);
+    text-underline-offset:.35em;
+  }
+  main.p-services .priorities .closing-links .ln:focus-visible > span {text-decoration-color:currentColor}
 }
 @media (min-width:980px) {
   main.p-services .priorities .closing-links {padding-inline-start:calc(31% + var(--between))}

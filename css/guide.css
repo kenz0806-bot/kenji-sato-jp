@@ -82,7 +82,13 @@ main .guide-detail a.lk{display:inline}
 main.yh .note-take{margin-top:40px;break-inside:avoid}
 main.yh .note-take h2{font:500 var(--nd-2)/1.75 var(--sans);letter-spacing:.06em;color:var(--fg2);margin:0 0 12px}
 main.yh .note-take p{font:400 var(--j-b)/2 var(--j-min);letter-spacing:.03em;text-wrap:pretty;margin:0}
-main.yh .note-take p+p{margin-top:4px}
+@media screen {
+  main.yh .note-take p {line-break:strict}
+  main.yh .note-take .nb {display:inline-block;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+  main.yh .note-take p+p {margin-top:var(--within)}
+  main.yh .nt-who b a {text-decoration:underline 1px var(--fg2);text-underline-offset:.3em}
+}
+@media print {main.yh .note-take p+p{margin-top:4px}}
 main:is(.yh,.p-sample-jsox) .note-ask{white-space:normal;line-height:1.7;padding-block:10px;overflow-wrap:anywhere;text-align:center}
 main:is(.yh,.p-sample-jsox) .note-ask .nb{max-width:100%}
 main.yh .jh2 .jt{overflow-wrap:anywhere}
@@ -167,7 +173,7 @@ main .guide-lead+.directory{margin-top:var(--between)}
 main .guide-points a.guide-example{display:table;width:fit-content;max-width:100%;margin-top:var(--within);line-height:1.9;text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:currentColor}
 :root:not(.js) main .bd2>.guide-scene-tip{display:none}
 /* 文例の選択肢は入力欄のすぐ手前で開く。 */
-@media(min-width:960px){main.p-contact #form{margin-top:0}}
+main.p-contact #form{margin-top:0}
 main.p-contact #consultChoices .asks + .asks-h{margin-top:var(--between)}
 main.p-contact #consultChoices .asks li{margin-top:0}
 @media screen {
@@ -284,7 +290,7 @@ main.p-services #contents{margin-top:var(--between)}
     outline:1px solid currentColor;
     outline-offset:4px;
   }
-  #askForm:focus-visible>div:first-child .asks-h {box-shadow:none;text-decoration:underline;text-underline-offset:.38em;text-decoration-color:var(--acc)}
+  #askForm:focus-visible .message-label label {box-shadow:none;text-decoration:underline;text-underline-offset:.38em;text-decoration-color:var(--acc)}
 }
 
 @media print { :root .top .mode2, .drawer, .guide-nav, .sbar {display:none!important} }
@@ -626,5 +632,34 @@ main .document-pair a>span:last-child {grid-column:2;word-break:keep-all}
     :root.js .top .mode2 {margin-right:0}
     :root:not(.js) .top nav {flex-wrap:wrap;row-gap:0;justify-content:flex-end}
     :root:not(.js) .top nav > a {line-height:1.4}
+  }
+}
+
+/* 目次のリンクは文字の下だけに線を残す。 */
+@media screen {
+  :root main#main :is(.subnav.directory, .guide-nav .subnav) a {
+    background-image:none;
+  }
+}
+@media screen and (max-width:639px) {
+  .contents-toggle[aria-expanded="false"] .contents-place:not(.here) {display:none}
+  .contents-toggle[aria-expanded="false"] .contents-place:not(.here) + span {grid-column:1/3}
+}
+@media screen and (min-width:640px) {
+  :root main#main .guide-nav .subnav:has(> a:nth-child(7)),
+  :root main#main.yh .guide-nav .subnav {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,max(14em,24%)),1fr));
+    align-items:stretch;
+    gap:0 var(--within);
+  }
+  :root main#main .guide-nav .subnav:has(> a:nth-child(7)) > a,
+  :root main#main.yh .guide-nav .subnav > a {
+    white-space:normal;
+    overflow-wrap:anywhere;
+    line-height:1.7;
+    text-wrap:balance;
+    justify-content:flex-start;
+    padding-block:6px;
   }
 }
