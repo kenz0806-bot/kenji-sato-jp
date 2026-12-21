@@ -597,12 +597,13 @@
   }
 })();
 
-// 携帯の目次。リンクは本文と同じものを使い、現在地は既存の節判定に従う。
+// 携帯と項目の多い目次に同じ開閉ボタンを使う。リンクの複製はしない。
 (function () {
   'use strict';
   const list = document.querySelector('main > .guide-nav > nav.subnav');
   if (!list || !list.querySelector('a[href^="#"]') || !window.MutationObserver) return;
   const wrap = list.parentElement;
+  const longList = list.querySelectorAll('a[href^="#"]').length >= 7;
   const narrow = matchMedia('(max-width:639px)');
   const toggle = document.createElement('button');
   const place = document.createElement('span');
@@ -634,6 +635,10 @@
     toggle.setAttribute('aria-expanded', String(open));
     action.textContent = open ? '閉じる' : '目次';
     mark.textContent = open ? '−' : '＋';
+    if (!narrow.matches) {
+      action.textContent = open ? '目次を閉じる' : '目次';
+      return;
+    }
     if (!open) return;
     // 最初に目次が画面の下端に現れたときも、一覧を固定バーまでの間に収める。
     const top = document.querySelector('header.top').getBoundingClientRect().bottom;
@@ -663,18 +668,21 @@
     target.focus({preventScroll:true});
   });
   function outside(event) {
-    if (expanded() && !wrap.contains(event.target)) show(false);
+    // 広い画面では目次も本文の一部。外側を押した瞬間に本文を動かさない。
+    if (narrow.matches && expanded() && !wrap.contains(event.target)) show(false);
   }
   document.addEventListener('focusin', outside);
   document.addEventListener('pointerdown', outside, {passive:true});
   document.addEventListener('click', outside);
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !expanded()) return;
+    if (!narrow.matches && !wrap.contains(event.target)) return;
     show(false);
     toggle.focus({preventScroll:true});
   });
   function closeContents() {
-    if (!expanded()) return;
+    // 本文中のリンクで移動した後に、上の目次を畳むと着地点がずれる。
+    if (!narrow.matches || !expanded()) return;
     const returnFocus = list.contains(document.activeElement);
     show(false);
     if (returnFocus) toggle.focus({preventScroll:true});
@@ -684,17 +692,60 @@
   window.addEventListener('pagehide', closeContents);
   const observer = new MutationObserver(setPlace);
   function sync() {
-    if (narrow.matches) {
-      show(false);
-      setPlace();
-      observer.observe(list, {attributes:true, subtree:true, attributeFilter:['aria-current']});
-      wrap.prepend(toggle);
+    observer.disconnect();
+    if (narrow.matches || longList) {
+      if (!toggle.isConnected) wrap.prepend(toggle);
+      show(list.contains(document.activeElement));
+      if (narrow.matches) {
+        setPlace();
+        observer.observe(list, {attributes:true, subtree:true, attributeFilter:['aria-current']});
+      }
     } else {
-      observer.disconnect();
+      const returnFocus = document.activeElement === toggle;
       toggle.remove();
+      if (returnFocus) list.querySelector('a[href^="#"]').focus({preventScroll:true});
     }
   }
   if (narrow.addEventListener) narrow.addEventListener('change', sync);
   else narrow.addListener(sync);
   sync();
+})();
+
+// 携帯のフッター。見出しのリンク先は変えず、下層へのリンクだけを開閉する。
+(function () {
+  'use strict';
+  const narrow = matchMedia('(max-width:639px)');
+  document.querySelectorAll('footer .ft .col').forEach((group, i) => {
+    const heading = group.querySelector('a');
+    const links = group.querySelector('ul');
+    if (!heading || !links) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'footer-toggle';
+    if (!links.id) links.id = 'footer-links-' + (i + 1);
+    button.setAttribute('aria-controls', links.id);
+    button.setAttribute('aria-label', heading.textContent.trim() + 'の関連ページ');
+    function setOpen(open) {
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? '−' : '＋';
+    }
+    function sync() {
+      if (narrow.matches) {
+        setOpen(links.contains(document.activeElement));
+        group.insertBefore(button, links);
+      } else {
+        if (document.activeElement === button) heading.focus({preventScroll:true});
+        button.remove();
+      }
+    }
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    group.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !button.isConnected || button.getAttribute('aria-expanded') !== 'true') return;
+      setOpen(false);
+      button.focus();
+    });
+    if (narrow.addEventListener) narrow.addEventListener('change', sync);
+    else narrow.addListener(sync);
+    sync();
+  });
 })();

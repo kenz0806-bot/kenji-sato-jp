@@ -792,3 +792,65 @@ main .document-pair a>span:last-child {grid-column:2;word-break:keep-all}
   main.p-services ul.guide-list li>a {padding-block:32px}
   main .reading .guide-list li>a .zi {margin-block-start:var(--within)}
 }
+
+/* 長い目次は本文の行頭に置く。ボタンが作れなければ全項目を表示する。 */
+@media screen and (min-width:640px) {
+  main .guide-nav .contents-toggle {
+    display:flex;align-items:center;justify-content:space-between;
+    width:100%;min-height:64px;padding:0;margin:var(--between) 0 0;
+    border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;
+    color:var(--fg);font:500 var(--t2)/1.7 var(--sans);letter-spacing:.04em;
+  }
+  main .guide-nav .contents-toggle .contents-place {display:none}
+  main .guide-nav .contents-toggle>span:last-child {color:var(--fg2)}
+  main.yh .guide-nav .contents-toggle {
+    margin-left:var(--yx);width:calc(100% - var(--yx));max-width:var(--yw);
+  }
+  :root main#main .guide-nav .contents-toggle[aria-expanded="false"]+.subnav {display:none!important}
+  :root[data-jt] main#main .guide-nav .contents-toggle[aria-expanded="true"]+.subnav {
+    margin-block-start:var(--within)!important;
+  }
+  :root main#main .guide-nav .contents-toggle+.subnav a {min-height:48px}
+}
+@media screen and (min-width:980px) {
+  main:has(>.scope) .guide-nav .contents-toggle {
+    margin-left:calc(max(var(--heading-col),9.5 * var(--j-d)) + var(--between));
+    width:calc(100% - max(var(--heading-col),9.5 * var(--j-d)) - var(--between));
+  }
+  :root main#main:has(>.scope) .guide-nav .contents-toggle+.subnav {
+    margin-inline-start:calc(max(var(--heading-col),9.5 * var(--j-d)) + var(--between) - 12px)!important;
+  }
+}
+/* 一覧ページの目次は常に開き、行ごとに意味を分ける。 */
+@media screen and (min-width:640px) {
+  main#main .subnav.directory {
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--within) 0!important;
+  }
+  main#main .subnav.directory .nav-pair {display:contents}
+  main#main .journal-head .subnav.directory {grid-template-columns:repeat(3,minmax(0,1fr))}
+  main#main .subnav.directory a {justify-self:start;min-height:48px;white-space:normal!important}
+}
+/* 見出しは直接移動。隣のボタンでその下のリンクを表示する。 */
+.footer-toggle {display:none}
+@media screen and (max-width:639px) {
+  footer .ft .rt:has(.footer-toggle) {row-gap:0}
+  footer .ft .col:has(.footer-toggle) {
+    display:grid;grid-template-columns:minmax(0,1fr) 56px;align-items:center;
+    border-bottom:1px solid var(--line);
+  }
+  footer .ft .col:has(.footer-toggle)>a {
+    justify-self:start;margin:0;min-height:72px;border:0;
+    text-decoration:underline 1px var(--line);text-underline-offset:.35em;
+  }
+  footer .ft .col:has(.footer-toggle)>a .go {display:none}
+  footer .ft .col>.footer-toggle {
+    display:flex;align-items:center;justify-content:end;align-self:stretch;
+    font:500 var(--t2)/1.7 var(--sans);color:var(--fg);padding:0 4px;
+    background:none;border:0;cursor:pointer;
+  }
+  footer .ft .col>.footer-toggle+ul {
+    grid-column:1/-1;margin:0;padding:0 0 24px var(--within);
+  }
+  footer .ft .col>.footer-toggle[aria-expanded="false"]+ul {display:none}
+  footer .ft .col>.footer-toggle+ul li a {min-height:48px}
+}
