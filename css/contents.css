@@ -79,7 +79,11 @@ main.p-services .priorities .closing-links .go {margin:0;align-self:center}
   main.p-services .priorities .closing-links {padding-inline-start:calc(31% + var(--between))}
 }
 
-/* 見本の工程は見出しから日付、作業の順に読めるようにする。 */
+/* 業務名と、見本で確かめられること。 */
+main .zs .priorities li>a .area {align-self:center;font-size:var(--nd-4);color:var(--fg)}
+main .zs .priorities .area .zn {color:var(--fg2);font-size:var(--t2)}
+main .zs .priorities .zo .zb {font-size:var(--nd-4);color:var(--fg)}
+
 .sample-pair {list-style:none;margin:0;padding:0}
 .sample-pair>li {margin:0;padding:0;border-top:1px solid var(--line)}
 .sample-pair>li::before {content:none}
@@ -96,19 +100,10 @@ main.p-services .priorities .closing-links .go {margin:0;align-self:center}
 .sample-pair .zb {font:500 var(--nd-4)/1.6 var(--sans);letter-spacing:.04em}
 .sample-pair .go {grid-column:2;grid-row:1;align-self:center}
 .sample-pair .zi {grid-column:1/-1;text-wrap:pretty;font:500 var(--t2)/1.8 var(--sans);color:var(--fg2)}
-.sample-pair dl {
-  grid-column:1/-1;
-  margin:var(--within) 0 0;
-  display:grid;
-  row-gap:var(--within);
-}
-.sample-pair dl>div {display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:baseline}
-.sample-pair dt {font:500 var(--t2)/1.8 var(--sans);color:var(--fg2);font-variant-numeric:tabular-nums}
-.sample-pair dd {margin:0;font-family:var(--min);line-height:1.85;letter-spacing:.03em;text-wrap:balance}
 @media screen and (min-width:768px) {
   .sample-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--between)}
-  .sample-pair>li {display:grid;grid-template-rows:subgrid;grid-row:span 3}
-  .sample-pair a {grid-row:span 3;grid-template-rows:subgrid;padding-block:var(--between)}
+  .sample-pair>li {display:grid;grid-template-rows:subgrid;grid-row:span 2}
+  .sample-pair a {grid-row:span 2;grid-template-rows:subgrid;padding-block:var(--between)}
 }
 @media screen and (min-width:980px) {
   /* 紙面の左に節の問い、右に選べる項目を置く。 */
@@ -128,7 +123,7 @@ main.p-services .priorities .closing-links .go {margin:0;align-self:center}
     grid-template-columns:minmax(12em,34%) minmax(0,1fr) auto;
     column-gap:var(--between);padding-block:32px;
   }
-  main .zs:not(.samples) .priorities li>a .area {align-self:center}
+  main .zs:not(.samples) .priorities li>a .area {grid-column:1/-2}
 }
 @media screen and (min-width:1220px) {
   main .zs.samples {display:grid;grid-template-columns:31% minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--between);align-items:start}
@@ -139,6 +134,14 @@ main.p-services .priorities .closing-links .go {margin:0;align-self:center}
 }
 
 /* 成果物と、その説明へ進む業務名を一つのリンクにする。 */
+main.p-services #deliverables + .two .btns {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));
+  gap:var(--within) var(--between);margin-top:0;
+}
+main.p-services #deliverables + .two .btns a.ln {width:100%;justify-content:space-between;min-height:44px}
+main.p-services #work-products {margin-top:var(--between)}
+main #work-products .dv {margin:0;font:inherit}
+main #work-products .deliverables li:last-child {border-bottom:0}
 .deliverables {margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .deliverables li {border-bottom:1px solid var(--line);break-inside:avoid}
 .deliverables a {
