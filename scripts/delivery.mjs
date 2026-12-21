@@ -16,8 +16,8 @@ export function verifyHeaders(file, headers, indexable) {
   if (!mime[extname(file)]?.includes(type) && !(file === 'feed.xml' && type === 'application/atom+xml')) {
     throw Error('Content-Type が一致しません ' + (type || '未設定'));
   }
-  if (indexable && /\b(noindex|none)\b/i.test(headers.get('x-robots-tag') || '')) {
-    throw Error('検索対象に X-Robots-Tag のインデックス制限があります');
+  if ((indexable || type.startsWith('image/')) && /\b(noindex|none)\b/i.test(headers.get('x-robots-tag') || '')) {
+    throw Error('検索対象または画像に X-Robots-Tag のインデックス制限があります');
   }
 }
 
@@ -44,7 +44,24 @@ export function checkCrawlPolicy(body) {
   if (!wildcard) throw Error('robots.txt の全体の巡回許可を確認してください');
 }
 
-// Scan the static site's quoted HTML attributes and CSS url() declarations.
+// Images can be URLs, arrays or ImageObjects anywhere in a JSON-LD graph.
+// Do not treat other fields (e.g. publisher.url or @id) as assets.
+function scanImages(node, emit, image = false) {
+  if (Array.isArray(node)) {
+    for (const value of node) scanImages(value, emit, image);
+  } else if (node && typeof node === 'object') {
+    const isImage = image || [node['@type']].flat().includes('ImageObject');
+    for (const [key, value] of Object.entries(node)) {
+      const field = ['image', 'logo', 'primaryImageOfPage'].includes(key) ||
+        (isImage && (key === 'url' || key === 'contentUrl'));
+      scanImages(value, emit, field);
+    }
+  } else if (image && typeof node === 'string') {
+    emit(node);
+  }
+}
+
+// Scan the static site's JSON-LD, quoted HTML attributes and CSS url() declarations.
 // Keep the original version query. Validate fragments locally and skip third-party hosts.
 export function dependencies(entries, site, tracked) {
   const seen = new Set(entries.map(e => e.loc));
@@ -52,10 +69,11 @@ export function dependencies(entries, site, tracked) {
   const ids = new Map(), links = [];
   const indexed = new Set(seen);
   const pages = entries.filter(e => e.file.endsWith('.html'));
-  function add(value, from) {
+  function add(value, from, imageOnly = false) {
     if (!value || /^(?:data:|mailto:|tel:|%23)/i.test(value)) return;
     const url = new URL(value.replaceAll('&amp;', '&'), from);
     if (!url.href.startsWith(site)) return;
+    if (imageOnly && !mime[extname(url.pathname)]?.[0].startsWith('image/')) return;
     if (url.hash && (url.pathname === '/' || url.pathname.endsWith('.html'))) {
       links.push({file: url.pathname.slice(1) || 'index.html', id: decodeURIComponent(url.hash.slice(1)), from});
     }
@@ -91,7 +109,14 @@ export function dependencies(entries, site, tracked) {
   // A linked HTML handout can have its own script even if excluded from search.
   for (const {file,loc} of pages) {
     const html = readFileSync(file,'utf8').replace(/<!--[\s\S]*?-->/g, '')
-      .replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, '$1');
+      .replace(/(<script\b[^>]*>)([\s\S]*?)<\/script>/gi, (_, tag, body) => {
+        if (/\stype\s*=\s*(["'])application\/ld\+json\1/i.test(tag)) {
+          let data;
+          try { data = JSON.parse(body); } catch { throw Error(file+' の JSON-LD を読み取れません'); }
+          scanImages(data, value => add(value, loc, true));
+        }
+        return tag;
+      });
     const names = new Set();
     for (const [tag] of html.matchAll(/<[a-z][^>]*>/gi)) {
       const id = tag.match(/\sid\s*=\s*(["'])(.*?)\1/i)?.[2];
