@@ -133,3 +133,16 @@
 .fm .m{ display: flex; align-items: center; gap: clamp(7px, 2.6vw, 16px); height: 32px; margin-top: 10px; } .fm .m i{ width: var(--s); height: var(--s); flex: none; border-radius: 50%; box-sizing: border-box; }
 .fm .lg{ display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 30px; } .fm .lg span{ display: inline-flex; align-items: center; gap: 7px; } .fm .lg i{ width: 11px; height: 11px; border-radius: 50%; box-sizing: border-box; }
 @media print{ .fz{ break-inside: avoid; } .fz i, .fz em{ -webkit-print-color-adjust: exact; print-color-adjust: exact; } .fz .b i, .fm .m i{ transform: none !important; opacity: 1 !important; } }
+
+@media screen {
+  main.yh .note-take a.lk {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--fg2);
+    text-underline-offset: .3em;
+  }
+  main.yh .note-take a.lk:is(:focus-visible, :active) { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+}
+@media screen and (hover: hover) {
+  main.yh .note-take a.lk:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+}
