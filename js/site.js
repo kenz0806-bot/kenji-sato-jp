@@ -19,10 +19,15 @@
     function closeOnNavigation() { closeDr(dr.contains(document.activeElement)); }
     window.addEventListener('popstate', closeOnNavigation);
     window.addEventListener('hashchange', closeOnNavigation);
-    dr.addEventListener('click', function(e) {
+    // 中間幅ではメニューとヘッダーの両方に同じページ内のリンクがある。
+    // フォームが再読込を止める前に本文の操作を戻す。
+    function closeForAnchor(e) {
+      if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
       var a = e.target.closest('a[href]');
-      if (a && a.hash && a.pathname === location.pathname) closeDr(false);
-    });
+      if (a && a.hash && a.origin === location.origin && a.pathname === location.pathname) closeDr(false);
+    }
+    dr.addEventListener('click', closeForAnchor);
+    mb.closest('header').addEventListener('click', closeForAnchor);
     mb.addEventListener('click', function () { var o = dr.classList.toggle('open'); mb.setAttribute('aria-expanded', String(o)); mb.textContent = o ? 'Close' : 'Menu'; document.body.style.overflow = o ? 'hidden' : ''; bg(o); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDr(true); });
     window.addEventListener('resize', function () { if (dr.classList.contains('open') && getComputedStyle(mb).display === 'none') closeDr(false); });
@@ -118,15 +123,21 @@
         var lines = 2 * parseFloat(getComputedStyle(first).lineHeight);
         var edge = barVisible ? bar.getBoundingClientRect().top : window.innerHeight;
         var goal = Math.min(end, start + lines);
-        // フォーム表示中は固定バーを退ける。分類名だけでなく文例の選択肢まで見せる。
-        if (choices) {
-          var options = content.querySelectorAll('.asks button');
+        // 図は下端のラベルまでがひとまとまり。見出しを残せる範囲で全体を見せる。
+        if (first.matches('.note-enlarge, .pathway')) {
+          goal = first.getBoundingClientRect().bottom;
+        } else if (choices) {
+          // 出発ページによって先頭に並ぶ候補が異なる。表示中の候補だけを数える。
+          var options = content.querySelectorAll('.asks li:not([hidden]) > button:not([hidden])');
           if (options.length) goal = options[Math.min(2, options.length - 1)].getBoundingClientRect().bottom;
-          if (window.visualViewport) edge = Math.min(edge, visualViewport.offsetTop + visualViewport.height);
         }
+        if (window.visualViewport) edge = Math.min(edge, visualViewport.offsetTop + visualViewport.height);
         var hidden = goal - edge;
         // 冒頭が読める場合は動かさない。短い回答は最初の段落をまとめて見せる。
         if (hidden <= 0) return;
+        if (choices || first.matches('.note-enlarge, .pathway')) {
+          hidden += parseFloat(getComputedStyle(root).getPropertyValue('--within')) || 0;
+        }
         if (!wrapped) {
           var bottom = first.getBoundingClientRect().bottom - parseFloat(getComputedStyle(first).paddingBottom);
           if (bottom - start <= window.innerHeight / 4) hidden = bottom - edge;

@@ -67,8 +67,9 @@
     var suggested = null;
     var writingHint = note ? note.textContent : '';
     // ブラウザに長文の末尾を切らせず、全文を残して入力時・送信前に同じ上限で検査する。
-    var messageLimit = el.message.maxLength;
-    el.message.removeAttribute('maxlength');
+    var limits = { message: el.message.maxLength, name: el.name.maxLength, company: el.company.maxLength };
+    var messageLimit = limits.message;
+    Object.keys(limits).forEach(function (key) { el[key].removeAttribute('maxlength'); });
     // アドレスの貼り付けも末尾を切らず、正規化した全体を emailError で検査する。
     el.email.removeAttribute('maxlength');
     // 読んでいた場面だけを、業務全体の文例とは別に選び直せるようにする。
@@ -283,7 +284,9 @@
         el.message.value = '';
         select(null);
       }
-      clearTopicLink(); fit(); mark('message', '');
+      clearTopicLink(); fit();
+      if (el.message.value) validate('message');
+      else mark('message', '');
       el.message.focus();
     });
     if (appendExample) appendExample.addEventListener('click', function () {
@@ -319,12 +322,15 @@
       if (TYPO[dom]) return 'メールアドレスの末尾をご確認ください。「' + TYPO[dom] + '」の入力間違いではありませんか。';
       return '';
     }
-    var required = ['message', 'name', 'email'];
+    var fieldOrder = ['message', 'name', 'email', 'company'];
+    function exceedsLimit(key) {
+      return limits[key] > 0 && el[key].value.length > limits[key];
+    }
     function validate(key) {
       var value = el[key].value.trim(), error = '';
-      if (key === 'message' && el.message.value.length > messageLimit) {
-        error = '上限の' + messageLimit.toLocaleString('ja-JP') + '文字を' +
-          (el.message.value.length - messageLimit).toLocaleString('ja-JP') + '文字超えています。';
+      if (exceedsLimit(key)) {
+        error = '上限の' + limits[key].toLocaleString('ja-JP') + '文字を' +
+          (el[key].value.length - limits[key]).toLocaleString('ja-JP') + '文字超えています。';
       } else if (key === 'message' && value.length < 5) {
         error = 'ご相談内容を5文字以上でお書きください。';
       } else if (key === 'name' && !value) error = 'お名前をご入力ください。';
@@ -339,17 +345,17 @@
     function check() {
       normalizeEmail();
       // 送信時だけ全欄を画面の順に確かめ、最初の漏れへ案内する。
-      return required.filter(function (key) { return !validate(key); });
+      return fieldOrder.filter(function (key) { return !validate(key); });
     }
     el.email.addEventListener('blur', function () {
       normalizeEmail();
       if (el.email.value) validate('email');
     });
-    required.forEach(function (key) {
+    fieldOrder.forEach(function (key) {
       // 訂正中はその欄だけを確認し、変換中の文字や入力位置には触れない。
       function recheck(ev) {
         if (ev.isComposing) return;
-        if (el[key].getAttribute('aria-invalid') || (key === 'message' && el.message.value.length > messageLimit)) validate(key);
+        if (el[key].getAttribute('aria-invalid') || exceedsLimit(key)) validate(key);
       }
       el[key].addEventListener('input', recheck);
       el[key].addEventListener('compositionend', recheck);
