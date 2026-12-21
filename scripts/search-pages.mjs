@@ -79,11 +79,14 @@ function checkContents(markup, attr, file) {
 // This site's FAQ uses a flat list of details, each with one summary.
 // Compare by destination: several services use the same question wording.
 const compact = text => clean(text).replace(/\s/g,'');
-function collectAnswers(markup, nodes, attr, loc, answers, page) {
+function collectAnswers(markup, nodes, attr, loc, answers, page, visibleAnswers) {
   const faq = nodes.filter(n=>n['@type']==='FAQPage');
   const blocks = [...markup.matchAll(/<div\s+class="fq">([\s\S]*?)<\/div>/g)];
   if (!faq.length && !blocks.length) return;
-  if (faq.length!==1 || blocks.length!==1) throw Error('FAQの本文と構造化データを確認してください '+loc);
+  if (faq.length!==1 || blocks.length!==1 ||
+      !Array.isArray(faq[0].mainEntity) || !faq[0].mainEntity.length) {
+    throw Error('FAQの本文と構造化データを確認してください '+loc);
+  }
   if (faq[0]['@id']!==loc+'#faq' || ![page.hasPart].flat().some(part=>part?.['@id']===faq[0]['@id'])) {
     throw Error('FAQが掲載ページに関連付けられていません '+loc);
   }
@@ -96,19 +99,33 @@ function collectAnswers(markup, nodes, attr, loc, answers, page) {
     // A separate link after the answer leads to another page or to the form.
     // Keep links that are part of the answer itself.
     const answer = body.replace(/<(?:br\s*\/?|p)>\s*<a\b[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>\s*<\/p>\s*$/i,'');
-    visible.set(loc+'#'+id,{title:text(title), body:text(answer)});
+    const pair = {title:text(title), answer:text(answer)};
+    visible.set(loc+'#'+id,pair);
+    visibleAnswers.set(loc+'#'+id,pair);
   }
   if (!visible.size) throw Error('FAQ本文を読み取れません '+loc);
   for (const q of faq[0].mainEntity) {
     const target = visible.get(q.url);
     const answer = compact(q.acceptedAnswer?.text || '');
-    if (!target || !answer || target.title!==compact(q.name) || target.body!==answer) {
+    if (!target || !answer || target.title!==compact(q.name) || target.answer!==answer) {
       throw Error('FAQのリンク先・質問・回答が本文と一致しません '+loc+' '+q.name);
     }
     visible.delete(q.url);
-    answers.set(q.url,{title:target.title,answer});
+    answers.set(q.url,target);
   }
-  if (visible.size) throw Error('構造化データにない質問があります '+[...visible.keys()].join(', '));
+}
+
+// A shared answer can be visible in multiple places. Only the exact same
+// question AND answer may reuse a single marked-up copy on another page.
+function checkAnswerCoverage(visible, marked) {
+  const key = pair => JSON.stringify([pair.title,pair.answer]);
+  const owners = new Map();
+  for (const [url,pair] of marked) {
+    unique(owners,key(pair),'FAQの構造化データ',url);
+  }
+  for (const [url,pair] of visible) {
+    if (!owners.has(key(pair))) throw Error('構造化データにない質問と回答があります '+url);
+  }
 }
 
 function checkGuide(guide, answers) {
@@ -231,6 +248,7 @@ function checkCitations(sources, works, file) {
 export function checkSearchPages(entries, site, attr, load = read) {
   const origin = new URL(site).origin;
   const answers = new Map();
+  const visibleAnswers = new Map();
   const pages = new Map();
   const mainLinks = new Map();
   const titles = new Map(), descriptions = new Map(), articles = new Map(), links = new Map();
@@ -262,7 +280,7 @@ export function checkSearchPages(entries, site, attr, load = read) {
     const page = nodes.find(n=>n.url===loc && [n['@type']].flat().some(t=>/Page$/.test(t)));
     if (!page) throw Error(file+' のページ情報と正規URLが一致しません');
     if (clean(page.description || '')!==description) throw Error(file+' のページ情報と検索用の説明が一致しません');
-    collectAnswers(markup,nodes,attr,loc,answers,page);
+    collectAnswers(markup,nodes,attr,loc,answers,page,visibleAnswers);
     const articleNodes = nodes.filter(n=>n['@type']==='Article');
     checkCitations(mainLinks.get(loc),[page,...articleNodes],file);
     for (const item of articleNodes) {
@@ -290,6 +308,7 @@ export function checkSearchPages(entries, site, attr, load = read) {
   const orphan = entries.filter(e=>!reached.has(e.loc));
   if (orphan.length) throw Error('トップからリンクをたどれません ' + orphan.map(e=>e.file).join(', '));
   checkFeed(load('feed.xml'),articles);
+  checkAnswerCoverage(visibleAnswers,answers);
   const services = checkAttribution(pages,site,articles,mainLinks);
   const guideAnswers = checkGuide(load('llms.txt'),answers);
   return {pages:links.size, articles:articles.size, services, reachable:entries.length, answers:answers.size, guideAnswers};
