@@ -374,7 +374,8 @@ main .guide-end.acts {display:flex;align-items:center;flex-wrap:wrap;gap:var(--w
   main .guide-scenes + .guide-end {margin-top:var(--within)}
   main .guide-scenes + .guide-end + :is(.pp,.gh) {margin-top:var(--between)}
   main .bd2 .guide-scene-tip {font:500 var(--t1)/1.9 var(--sans);letter-spacing:.03em}
-  main .guide-scenes .guide-scene {padding:1em 0;line-height:1.7}
+  main .bd2 .guide-scenes {margin-top:24px}
+  main .guide-scenes .guide-scene {padding:1.2em 0;line-height:1.7}
   main .guide-list .area + .zi {margin-top:var(--within)}
   main.p-services ul.guide-list li>a .area {font-size:var(--j-b);color:var(--fg)}
   main.p-services ul.guide-list li>a .area .zn {font-size:var(--t2);color:var(--fg2)}
@@ -656,7 +657,7 @@ main .document-pair a>span:last-child {grid-column:2;word-break:keep-all}
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(min(100%,max(14em,24%)),1fr));
     align-items:stretch;
-    gap:0 var(--within);
+    gap:var(--within);
   }
   :root main#main .guide-nav .subnav:has(> a:nth-child(7)) > a,
   :root main#main.yh .guide-nav .subnav > a {
@@ -667,4 +668,36 @@ main .document-pair a>span:last-child {grid-column:2;word-break:keep-all}
     justify-content:flex-start;
     padding-block:6px;
   }
+}
+
+/* 記号の余地は質問の行だけに確保し、回答は本文の幅で読む。 */
+@media screen {
+  main .fq summary {padding-block:24px}
+  main .fq details>p {
+    line-break:strict;
+    text-wrap:pretty;
+  }
+  main .fq details>p:last-child {padding-block-end:32px}
+  main .fq details>p br + a.lk:last-child {
+    display:inline-block;
+    margin-block-start:var(--within);
+  }
+  main :is(.related-reading,.example-copy) .read-links li+li {margin-top:var(--within)}
+  :root[data-jt] main:not(.yh) .bd2 .fn > p > a.lk:only-child {
+    display:inline-block;
+    max-width:100%;
+    min-height:48px;
+    padding-block:var(--within);
+    vertical-align:middle;
+    background-image:none;
+    text-decoration:underline 1px var(--line);
+    text-underline-offset:.35em;
+  }
+  :root[data-jt] main:not(.yh) .bd2 .fn > p > a.lk:is(:focus-visible,:active) {text-decoration-color:currentColor}
+}
+@media screen and (hover:hover) {
+  :root[data-jt] main:not(.yh) .bd2 .fn > p > a.lk:only-child:hover {text-decoration-color:currentColor}
+}
+@media screen and (max-width:639px) {
+  main .fq details>p {padding-inline-end:0}
 }

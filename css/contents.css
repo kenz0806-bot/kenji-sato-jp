@@ -186,3 +186,28 @@ main #work-products .deliverables li:last-child {border-bottom:0}
   .deliverables a:hover .sv {color:var(--fg)}
 }
 .deliverables a:is(:focus-visible,:active) .sv {color:var(--fg)}
+
+/* 小さな画面では番号を左に揃え、手順を一列で読む。 */
+@media screen and (max-width:639px) {
+  main .process .consult-route .route-station {display:none}
+  main .process .consult-route li {display:block}
+  main .process .consult-route li>div {padding-left:32px}
+  main .process .consult-route h3 {
+    display:grid;
+    grid-template-columns:32px minmax(0,1fr);
+    align-items:baseline;
+    margin:0 0 var(--within) -32px;
+  }
+  main .process .consult-route i.zn {margin:0}
+  main .process .consult-route p {text-wrap:balance}
+}
+
+/* 支援を依頼する前に読む内容と、着手後の手順を分ける。 */
+main.p-services .bd2 details.service-extra {margin-block-start:var(--between)}
+main.p-services .bd2 .service-extra>summary {font:500 var(--t2)/1.8 var(--sans)}
+main.p-services .bd2 .service-extra :is(dl.rw2,ol.st) {margin-block-start:0}
+main.p-services .bd2 .service-extra :is(dl.rw2,ol.st)>:last-child {border-bottom:0}
+main.p-services .bd2 .service-extra>div {padding-block-end:var(--within)}
+@media screen {
+  main.p-services .bd2 .service-extra + .rw2 {margin-block-start:var(--between)}
+}

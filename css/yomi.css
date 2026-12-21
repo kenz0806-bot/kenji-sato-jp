@@ -173,3 +173,39 @@ main.yh .note-next:is(:focus-visible,:active) { text-decoration-color:currentCol
   main.yh details.note-outline:not([open]) { display:none; }
   main.yh details.note-outline[open] { break-inside:avoid; }
 }
+
+/* 題に続けて要点を読み、図と署名は別に追えるようにする。 */
+@media screen {
+  main.yh .dh .note-take h2 {
+    position:absolute;
+    width:1px;height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
+    margin:0;
+  }
+  main.yh .dh details.note-outline {margin-block-start:var(--between)}
+  main.yh .dh details.note-outline > summary {padding-block:20px}
+  main.yh .dh details.note-outline > summary::after {top:20px}
+}
+/* 本文幅と左端を保ったまま、広い画面では署名を右の余白へ。 */
+@media screen and (min-width:82em) {
+  :root[data-jt] main.yh#main .dh {
+    display:grid!important;
+    max-width:none;
+    grid-template-areas:none;
+    grid-template-rows:none;
+    grid-template-columns:minmax(0,var(--yw)) minmax(0,1fr);
+    column-gap:var(--between);
+    align-items:start;
+  }
+  :root[data-jt] main.yh .dh > * {grid-area:auto / 1;min-width:0}
+  :root[data-jt] main.yh .dh .nt-who {
+    grid-area:1 / 2 / span 3;
+    flex-direction:column;
+    align-items:start;
+    gap:var(--within);
+    margin-top:0;
+  }
+  :root[data-jt] main.yh .nt-who p > .nb {display:block;margin-right:0}
+}
