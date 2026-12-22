@@ -457,8 +457,9 @@
           lock(false); previous = null; uncertain = false;
           form.hidden = true; done.hidden = false;
           returnLabel('送信結果を確認する');
-          var alternative = document.getElementById('mailAlternative');
-          if (alternative) alternative.hidden = true;
+          // 返信が届かない場合の連絡先にも、守秘の注意書きを残す。
+          var intro = document.getElementById('mailIntro');
+          if (intro) intro.hidden = true;
           clearTopicLink(); form.reset(); select(null);
           document.getElementById('consultChoices').hidden = true;
           try { done.focus({ preventScroll: true }); } catch (e) { done.focus(); }
