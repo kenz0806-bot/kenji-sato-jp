@@ -129,11 +129,17 @@
       }
       if (choiceLabel) choiceLabel.textContent = untouched ? '文例を選び直す' : '文例を選ぶ（任意）';
       if (note) {
-        var text = untouched ? selected.label + 'の文例です。編集できます。' : writingHint;
+        var sentences = [];
+        if (untouched) {
+          sentences = selected === ASK.scope
+            ? ['文例は編集できます。', 'よければ、お困りの作業を', '一つお書き添えください。']
+            : [selected.label + 'の文例です。', '編集できます。'];
+        }
+        var text = untouched ? sentences.join('') : writingHint;
         if (note.textContent !== text) {
           note.textContent = untouched ? '' : text;
           if (untouched) {
-            [selected.label + 'の文例です。', '編集できます。'].forEach(function (sentence) {
+            sentences.forEach(function (sentence) {
               var hint = document.createElement('span');
               hint.className = 'nb';
               note.appendChild(hint).textContent = sentence;
@@ -228,7 +234,7 @@
     }
     // 元の文例が用件を表さなくなったら、再読込やURLの共有に持ち越さない。
     function clearTopicLink() {
-      if (!/^#ask-/.test(location.hash)) return;
+      if (!/^#ask-/.test(location.hash) && location.hash !== '#examples' && location.hash !== '#consultChoices') return;
       try { history.replaceState(history.state, '', '#form'); } catch (e) { /* 履歴操作が禁止されても入力は続けられる。 */ }
     }
     // 文例の用件が残っているときだけ、その件名を使う。あいさつや追記は妨げない。
@@ -612,12 +618,17 @@
       b: "経理でAIやITを使う場合、どこまでを人が確かめる必要がありますか。情報の扱いも含めてご相談したいです。",
       label: "AI・ITの活用"
     },
-    // 複数の業務・全国・大阪は、各ページから開いたときだけ選択肢に加える。
+    scope: {
+      s: "ご相談：依頼の範囲と費用について",
+      b: "社内で続ける作業と、お願いできる作業を一緒に整理していただけますか。費用の決まり方も伺いたいです。",
+      label: "依頼の範囲と費用"
+    },
     combined: {
       s: "ご相談：複数の業務について",
       b: "いくつかお願いしたいことがあります。何から始めるか、どこまで社内で進めるかを一緒に考えていただけますか。",
       label: "複数の業務"
     },
+    // 全国・大阪は、各ページから開いたときだけ選択肢に加える。
     online: {
       s: "ご相談：オンラインと出張の分け方について",
       b: "いまの資料をもとに、どこまでオンラインで進められますか。現地での確認が必要な作業も伺いたいです。",
@@ -770,7 +781,10 @@
     F.fit();
 
     function useLink(scroll) {
-      if (location.hash === '#consultChoices') { choices.open = true; return; }
+      if (location.hash === '#examples' || location.hash === '#consultChoices') {
+        choices.open = true;
+        return;
+      }
       var m = location.hash.match(/^#ask-([a-z0-9-]+)$/);
       if (!m || !Object.prototype.hasOwnProperty.call(ASK, m[1])) return;
       F.fill(ASK[m[1]], true);

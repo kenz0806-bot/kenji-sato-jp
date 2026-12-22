@@ -8,7 +8,7 @@
   button.addEventListener('click', async function () {
     try {
       await navigator.clipboard.writeText(page.href);
-      result.textContent = '事務所案内のURLをコピーしました。';
+      result.textContent = 'このページのURLをコピーしました。';
     } catch (error) {
       result.textContent = '次のURLを選んでコピーしてください。' + page.href;
     }
