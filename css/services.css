@@ -35,13 +35,17 @@ main .open-f b {margin:14px 0 0 4px;font-weight:500;font-size:1.0625rem;letter-s
 main .open-f>span {overflow-wrap:anywhere;grid-row:3;margin-left:4px;font-size:.8125rem;line-height:1.8;color:var(--fg2);word-break:keep-all}
 main .open-f .go {grid-area:2/2/span 2;margin-top:14px}
 main .open-p {grid-column:1;align-self:end;margin:56px 0 0;max-width:36em;font-size:1rem;line-height:2;color:var(--fg)}
-/* 主な支援：いまは点線。佐藤が加わる朱の点から先は実線 */
+/* 主な支援：数粒だけ列を外れた点が、佐藤が加わると列に戻り、1本の線になる */
 main .join-h,main .join a {display:grid;grid-template-columns:minmax(0,31fr) minmax(0,29fr) minmax(0,37fr) 24px}
-main .join-h {margin-top:8px;padding-bottom:18px;font-size:.875rem;line-height:1.6;letter-spacing:.04em;color:var(--fg2)}
-main .join-h>:nth-child(2) {color:var(--acc)}
+main .join-h {margin-top:8px;padding-bottom:34px;font-size:.875rem;line-height:1.6;letter-spacing:.04em;color:var(--fg2)}
+main .join-h {align-items:baseline}
+main .join-h>:nth-child(2) {color:var(--acc);font-family:var(--min);font-size:1.25rem;letter-spacing:.06em;line-height:1.3}
 main .join {list-style:none;margin:0;padding:0}
+main .join li:nth-child(even) {--k:.45s}
 main .join a {position:relative;color:var(--fg);text-decoration:none;padding:36px 0 84px}
-main .join a:before {content:"";position:absolute;left:0;top:0;width:calc((100% - 24px)*.3196 - 14px);border-top:2px dotted var(--fg2)}
+main .join a>.j1>.jd {position:absolute;left:2px;top:1px;width:calc((100% - 24px)*.3196 - 16px);height:0;color:var(--fg2)}
+main .join .jd i {position:absolute;left:calc(var(--p)*100%);top:0;width:0;height:0;margin:-2.25px;border:2.25px solid currentColor;border-radius:50%;transform:translateY(calc(var(--q,0)*1px))}
+main .join.wait .seen .jd i {transform:none;transition:transform .9s cubic-bezier(.45,0,.15,1) calc(1.1s + var(--p)*1.6s + var(--k,0s))}
 main .join .j2:before {content:"";position:absolute;left:calc((100% - 24px)*.3196);right:0;top:0;border-top:2px solid var(--fg);transform-origin:left}
 main .join .j2:after {content:"";position:absolute;left:calc((100% - 24px)*.3196 - 1px);top:-5px;width:0;height:0;border:6px solid var(--acc);border-radius:50%}
 main .join a>span {padding-right:40px}
@@ -50,12 +54,17 @@ main .join .zn {font-style:normal;font-family:var(--en);font-size:.875rem;letter
 main .join .jx {display:block;font-size:1rem;line-height:1.85}
 main .join .j1 .jx {margin-top:10px;color:var(--fg2)}
 main .join .j2 .jx {padding-top:.15rem}
-main .join .j3 .jx {font-family:var(--min);font-size:1.5rem;line-height:1.65;letter-spacing:.03em}
+main .join .j3 .jx {font-family:var(--min);font-size:1.625rem;line-height:1.6;letter-spacing:.03em}
 main .join .nb {display:inline-block}
+main .join .j3 .nb {display:block}
+main .join .j3 wbr {display:none}
+html main#main.p-services .guide-detail>div>.rw2+ol {margin-top:48px !important}
+@media (min-width:960px) {html main#main.p-services ol.st>li {margin-top:0 !important}}
 main .join .jk {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 main .join .go {justify-self:end;margin-top:12px}
-main .join .seen .j2:before {transition:transform 2s cubic-bezier(.3,0,.2,1) .35s}
-main .join .seen .j2:after {transition:transform .7s cubic-bezier(.2,0,.2,1)}
+main .join .seen .j2:before {transition:transform 2s cubic-bezier(.3,0,.15,1) calc(1.9s + var(--k,0s))}
+main .join .seen .j2:after {transition:transform .8s cubic-bezier(.2,0,.1,1) calc(.5s + var(--k,0s))}
+
 main .join.wait li:not(.seen) .j2:before {transform:scaleX(0)}
 main .join.wait li:not(.seen) .j2:after {transform:scale(0)}
 @media print {main .join .j2:before,main .join .j2:after {transform:none !important} main .join li {break-inside:avoid}}
@@ -63,23 +72,29 @@ main .join.wait li:not(.seen) .j2:after {transform:scale(0)}
   main .join-h {display:none}
   main .join li+li {margin-top:80px}
   main .join a {display:grid;grid-template-columns:minmax(0,1fr) 24px;padding:0}
-  main .join a:before {display:none}
   main .join a>span {grid-column:1/-1;position:relative;padding:0 0 26px 28px}
-  main .join .j1 {grid-row:1;padding-left:0 !important}
+  main .join .j1 {grid-row:1;padding-left:0 !important;padding-bottom:52px !important}
   main .join .j2 {grid-row:2}
   main .join .j3 {grid-row:3}
   main .join .j1 .jx {position:relative;margin-top:18px;padding-left:28px}
-  main .join .j1 .jx:before {content:"";position:absolute;left:4px;top:.5em;bottom:-26px;border-left:2px dotted var(--fg2)}
+  main .join a>.j1>.jd {left:5px;top:calc(2.06rem + 30px);bottom:4px;width:0;height:auto}
+  main .join .jd i {left:0;top:calc(var(--p)*100%);transform:translateX(calc(var(--q,0)*.72px))}
+  main .join.wait .seen .jd i {transform:none}
+  main .join li .jd i:nth-child(even) {display:none}
+  main .join li .jd i {margin:-2px;border-width:2px}
+
   main .join .j2:before {left:4px;right:auto;top:.6em;bottom:-.6em;border:0;border-left:2px solid var(--fg);transform-origin:top}
   main .join.wait li:not(.seen) .j2:before,main .join.wait li:not(.seen) .j3:before {transform:scaleY(0)}
-  main .join .j2:after {left:-1px;top:.45em}
+  main .join .j2:after {left:-1px;top:.5em}
   main .join .j3:before {content:"";position:absolute;left:4px;top:0;bottom:0;border-left:2px solid var(--fg);transform-origin:top}
-  main .join .seen .j3:before {transition:transform 1.4s cubic-bezier(.3,0,.2,1) 1.6s}
-  main .join .seen .j2:before {transition:transform 1.3s cubic-bezier(.4,0,.8,1) .35s}
+  main .join .seen .j3:before {transition:transform 1.4s cubic-bezier(.2,0,.2,1) calc(2.85s + var(--k,0s))}
+  main .join .seen .j2:before {transition:transform 1.3s cubic-bezier(.4,0,.8,1) calc(1.6s + var(--k,0s))}
   main .join .j3 {padding-bottom:0 !important}
   main .join .jk {position:static;display:block;width:auto;height:auto;clip-path:none;font-size:.8125rem;line-height:1.8;color:var(--fg2)}
   main .join .j2 .jk {color:var(--acc)}
-  main .join .j3 .jx {font-size:1.3125rem}
+  main .join .j2 .jk {font-family:var(--min);font-size:1.125rem;letter-spacing:.06em;line-height:1.5;margin-bottom:4px}
+  main .join .j3 .jx {font-size:1.5rem}
+  main .join .j3 .jk {margin-bottom:4px}
   main .join .go {grid-area:1/2;margin-top:8px}
 }
 /* 名前だけの2列 */
@@ -89,10 +104,11 @@ main.p-services .names li>a {grid-template-columns:minmax(0,1fr) auto}
 main .sheets {grid-column:1/-1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:96px;margin:56px 0 0}
 main .sheet {display:flex;flex-direction:column;color:var(--fg);text-decoration:none}
 main .data {display:block;flex:1}
-main .ph-h {display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--fg2)}
+main .ph-h {display:block;padding-bottom:16px;border-bottom:1px solid var(--fg2)}
 main .ph-h {break-after:avoid}
-main .ph-h b {font-family:var(--min);font-weight:400;font-size:1.1875rem;letter-spacing:.04em}
-main .ph-h span {font-size:.8125rem;color:var(--fg2);white-space:nowrap}
+main .ph-h b {display:block;font-family:var(--min);font-weight:400;font-size:1.375rem;line-height:1.6;letter-spacing:.03em}
+main .ph-h .nb {display:inline-block}
+main .ph-h>span {display:block;margin-top:6px;font-size:.8125rem;line-height:1.7;color:var(--fg2)}
 main .data .r {display:grid;grid-template-columns:2.4em minmax(0,1fr) 4.4em minmax(0,1.25fr);align-items:center;min-height:2.86em;border-top:1px solid var(--line);font-size:.875rem;line-height:1.5}
 main .data .r.h {min-height:2.6em;border:0}
 main .data .r.h>*,main .data .mo>* {font-size:.75rem;color:var(--fg2)}
@@ -104,6 +120,7 @@ main .data .r u {text-decoration:none}
 main .data .r u:after {content:"";grid-column:var(--a)/var(--b);margin-right:6px;border-top:7px solid var(--fg)}
 main .data .r:nth-child(n+7) u:after {border-color:color-mix(in srgb,var(--fg) 54%,var(--bg))}
 main .data .r u.now:after {border-color:var(--acc)}
+main .data .r.etc {color:var(--fg2)}
 main .ph-n {display:block;margin-top:14px;font-size:.8125rem;line-height:1.7;color:var(--acc)}
 main .days {display:block;position:relative;height:23.5rem;margin-top:2rem}
 main .days:before {content:"";position:absolute;left:4.5rem;top:.6rem;height:20.5rem;border-left:1px solid var(--fg)}
@@ -115,11 +132,17 @@ main .days small {display:block;margin-top:.35rem;font-size:.8125rem;color:var(-
 main .days .now:after {border-color:var(--acc);border-width:5px;left:calc(4.5rem - 4.5px);top:calc(.6rem - 5px)}
 main .cap2 {display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:24px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:1rem}
 main .sec.after-sheets {display:block;margin-top:calc(64px - var(--sec))}
+main .after-sheets .as .bd2 {max-width:none}
+main .mail0 {display:block;margin-top:12px;font-size:.8125rem;line-height:1.7;color:var(--fg2)}
 main .after-sheets .as {margin-left:calc(max(var(--heading-col),9.5*var(--j-d,1rem)) + var(--between,40px))}
 main .rw2.not {margin-top:40px}
+main .rw2 .nots {display:flex;flex-wrap:wrap;gap:.5em 2.4em}
+main .rw2 .nots>span {white-space:nowrap}
+main .gist {font-size:1.125rem}
 main .rw2.not,main .rw2.not>div {border-bottom:0 !important}
 /* 役割の線は、印刷でも残す */
 main .handover .ho-l {height:0;background:none;border-top:1px solid var(--fg)}
+main .handover .ho:not(.of) .ho-l:after {content:"";position:absolute;left:62%;right:0;top:-2px;border-top:3px solid var(--fg)}
 main .handover .ho.of .ho-l:after {width:0;height:0;background:none;border:4.5px solid var(--acc);top:-5px}
 main .handover .nb {display:inline-block}
 @media (max-width:1219px) {
@@ -149,6 +172,7 @@ main .handover .nb {display:inline-block}
   main .data .r.h em,main .data .mo>* {font-size:.6875rem;letter-spacing:0}
 }
 @media (max-width:374px) {
+  main .join .j3 .jx {font-size:1.25rem}
   main .open-f {grid-template-columns:108px minmax(0,1fr) auto;column-gap:14px}
   main .open-f>span {font-size:.75rem;letter-spacing:0}
   main .data .r {font-size:.8125rem;grid-template-columns:1.2em minmax(0,1fr) 2.6em minmax(0,7em)}
@@ -159,4 +183,7 @@ main .handover .nb {display:inline-block}
   main .sheets {display:block}
   main .sheet {break-inside:avoid}
   main .sheet+.sheet {margin-top:40px}
+}
+@media (min-width:1220px) {
+  main .data .r {min-height:3.7em}
 }
