@@ -1,0 +1,132 @@
+/* 糸の図：もつれた糸が、佐藤の点で1本になる。図の下に、同じ位置で言葉を置く */
+main .ito .sen {fill:none;stroke:var(--fg);stroke-width:2}
+main .itoguchi .mitsu {grid-column:1/-1;display:grid;grid-template-columns:47.2% 28.5% minmax(0,1fr);margin:-8px 0 0}
+main .itoguchi .mitsu>div {padding-right:32px}
+main .itoguchi .mitsu>div+div {padding:0 0 0 28px}
+main .itoguchi .mitsu dt {font-family:var(--sans);font-weight:500;font-size:.875rem;line-height:2rem;letter-spacing:.04em;color:var(--fg2)}
+main .itoguchi .mitsu .sato dt {font-family:var(--min);font-weight:400;font-size:1.25rem;letter-spacing:.06em;color:var(--acc)}
+main .itoguchi .mitsu dd {margin:6px 0 0;font-size:1.0625rem !important;line-height:1.85 !important;color:var(--fg)}
+main .itoguchi .mitsu .saki dd {font-family:var(--min);font-size:clamp(1.125rem,1.75vw,1.5rem) !important;line-height:1.6 !important;letter-spacing:.02em}
+main .itoguchi .nb,main .dankai .nb {display:inline-block}
+/* 6段階：縦の線＝続けて担う仕事、白い丸＝貴社が決める所 */
+main .dankai {grid-column:1/-1;width:100%;margin:24px 0 0;--c:47.2% 28.5% minmax(0,1fr) 24px;position:relative}
+main .dan-h {display:grid;grid-template-columns:var(--c);align-items:end;padding-bottom:14px}
+main .dan-h>span {padding-left:28px;font-family:var(--min);font-size:1.25rem;line-height:1.4;letter-spacing:.06em}
+main .dan-h>span:nth-child(2) {color:var(--acc)}
+main .dan-h small {display:block;margin-top:2px;font-family:var(--sans);font-weight:500;font-size:.8125rem;letter-spacing:.04em;color:var(--fg2)}
+main .dan+.dan {margin-top:0}
+main .dan-n {margin:0 !important;font:500 .8125rem/1.7 var(--sans) !important;letter-spacing:.04em;color:var(--fg2) !important;padding:0}
+main .dankai .dan {position:relative;padding-top:26px}
+main .dankai .dan-n {position:absolute;top:18px;left:0}
+main .dankai details.guide-detail {border:0;margin:0;position:relative}
+main .dankai details.guide-detail>summary {display:grid;grid-template-columns:var(--c);gap:0;align-items:start;padding:20px 0;font-weight:400}
+main .dankai details.guide-detail>summary:after {position:static;grid-column:4;grid-row:1;justify-self:end;line-height:1.9}
+main .dankai .d-n {display:grid;grid-template-columns:2.4em minmax(0,1fr);align-items:baseline;padding-right:32px}
+main .dankai .d-n i {font-style:normal;font-family:var(--en);font-size:.875rem}
+main .dankai .d-n b {font-family:var(--min);font-weight:400;font-size:1.375rem;line-height:1.5;letter-spacing:.02em}
+main .dankai .d-q {grid-column:2;margin-top:4px;font:500 .9375rem/1.8 var(--sans);letter-spacing:.02em;color:color-mix(in srgb,var(--fg) 82%,var(--bg))}
+main .dankai .d-s,main .dankai .d-k {position:relative;padding:.3rem 24px 0 28px;font:500 1rem/1.75 var(--sans) !important;letter-spacing:.02em;color:var(--fg)}
+main .dankai .mb,main .kotoba .vh {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main .dankai :is(.d-s,.d-k) {align-self:stretch}
+main .dankai .d-s:before {content:"";position:absolute;left:4px;top:-20px;bottom:-20px;width:2px;background:var(--acc);transform-origin:top}
+main .dankai .dan:last-child details:last-of-type .d-s:before {bottom:0;height:auto}
+main .dan-h+.dan details:first-of-type .d-s:after {content:"";position:absolute;left:0;top:-24px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+main .dankai .d-k:before {content:"";position:absolute;left:1px;top:.85rem;width:9px;height:9px;box-sizing:border-box;border:1.5px solid var(--fg);border-radius:50%;background:var(--bg)}
+main .dankai details.guide-detail>div {width:100%;max-width:44rem;margin-left:2.1rem;padding:8px 0 40px;box-sizing:border-box}
+main .dankai details[open] .d-s:before {bottom:-20px}
+main .roku .ato {margin-top:32px}
+main.p-jsox-ipo .doc .bd2>:is(.pp,dl)+details.guide-detail {margin-top:32px}
+main.p-jsox-ipo #s7 ol.shindan {margin-top:36px}
+main.p-jsox-ipo .kotoba .pp p {text-align:start !important;text-justify:none}
+@media (min-width:900px) {
+  main.p-jsox-ipo>.scope {display:grid}
+  main.p-jsox-ipo>.scope .audience {grid-column:2;display:flex;padding-top:0;margin-bottom:0}
+}
+@media (min-width:1100px) {
+  main .mata {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--between)}
+  main .mata details.guide-detail {margin:0}
+  main .mata details[open] {grid-column:1/-1}
+}
+main .dan-h>span:nth-child(2),main .dankai .d-s {margin-left:0}
+/* 線は、見えた段から一度だけ引く */
+main .dankai.wait .dan .d-s:before {transform:scaleY(0)}
+main .dankai.wait .dan.seen .d-s:before {transform:none;transition:transform .9s cubic-bezier(.3,0,.2,1)}
+main .dankai.wait .dan.seen details:last-of-type .d-s:before {transition-delay:.7s}
+/* 代表の言葉：お顔のとなりに */
+main .kotoba .oson {display:grid;justify-items:start;gap:4px;width:160px;color:var(--fg);text-decoration:none}
+main .kotoba .oson img {width:160px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:3px;margin-bottom:12px}
+main .kotoba .oson b {font-family:var(--min);font-weight:400;font-size:1.25rem;line-height:1.5;letter-spacing:.08em}
+main .kotoba .oson>span:not(.vh) {font:500 .875rem/1.7 var(--sans);color:var(--fg2)}
+main .kotoba .oson .go {display:none}
+main .kotoba .oson:is(:hover,:focus-visible) b {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+/* 現状診断：3つの点 */
+main .bd2 ol.shindan {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 28px;padding:0;list-style:none;max-width:38rem}
+main .bd2 ol.shindan li {position:relative;padding:28px 12px 0 0;font:500 1.0625rem/1.7 var(--sans) !important}
+main .bd2 ol.shindan li:before {content:"";position:absolute;left:0;top:8px;width:9px;height:9px;box-sizing:border-box;border:1.5px solid var(--fg);border-radius:50%;background:var(--bg);z-index:1}
+main .bd2 ol.shindan li:last-child:before {border-color:var(--acc);background:var(--acc)}
+main .bd2 ol.shindan li:not(:last-child):after {content:"";position:absolute;left:9px;right:0;top:12px;height:1px;background:var(--fg2)}
+@media (min-width:900px) {
+  :root[data-jt] main .doc>section.kotoba {grid-template-rows:auto 1fr}
+  main .kotoba>.oson {grid-column:1;grid-row:2;align-self:start;margin-top:32px}
+  :root[data-jt] main:has(>.scope) .doc>section.kotoba>.bd2 {grid-row:1/3}
+}
+@media (max-width:899px) {
+  main .kotoba .oson {grid-template-columns:72px auto;grid-template-rows:1fr auto auto 1fr;column-gap:18px;width:auto;justify-self:start}
+  main .kotoba .oson img {width:72px;grid-row:1/5;margin:0}
+  main .kotoba .oson b {grid-row:2} main .kotoba .oson>span:not(.vh) {grid-row:3}
+}
+@media (max-width:1099px) {
+  main .itoguchi .mitsu {grid-template-columns:minmax(0,1fr);margin:4px 0 0;padding-left:26px;position:relative}
+  main .itoguchi .mitsu>div {position:relative;padding:0 0 28px !important}
+  main .itoguchi .mitsu>div:last-child {padding-bottom:0 !important}
+  main .itoguchi .mitsu>div:not(:last-child):before {content:"";position:absolute;left:-22px;top:1rem;bottom:-1rem;width:2px;background:var(--fg2);opacity:.45}
+  main .itoguchi .mitsu .sato:before {background:var(--fg);opacity:1}
+  main .itoguchi .mitsu>div:after {content:"";position:absolute;left:-26px;top:calc(1rem - 5px);width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--fg2);background:var(--bg)}
+  main .itoguchi .mitsu .sato:after {border-color:var(--acc);background:var(--acc)}
+  main .itoguchi .mitsu .saki:after {border-color:var(--fg);background:var(--fg)}
+  main .itoguchi .mitsu .saki dd {font-size:1.4375rem !important}
+}
+@media (max-width:899px) {
+  main .dan-h {display:flex;flex-wrap:wrap;gap:6px 28px;padding:0}
+  main .dan-h>span:first-child {display:none}
+  main .dan-h>span {position:relative;padding-left:20px;font-size:1.0625rem}
+  main .dan-h small {display:inline;margin-left:.6em}
+  main .dan-h>span:nth-child(2):before {content:"";position:absolute;left:3px;top:.3em;bottom:.2em;width:2px;background:var(--acc)}
+  main .dan-h>span:nth-child(3):before {content:"";position:absolute;left:0;top:.45em;width:9px;height:9px;box-sizing:border-box;border:1.5px solid var(--fg);border-radius:50%}
+  main .dankai .dan-n {position:static}
+  main .dankai .dan {padding-top:28px}
+  main .dankai details.guide-detail>summary {grid-template-columns:minmax(0,1fr) 24px;padding:14px 0 18px}
+  main .dankai details.guide-detail>summary:after {grid-column:2;grid-row:1}
+  main .dankai .d-n {padding-right:8px;grid-template-columns:2.1em minmax(0,1fr)}
+  main .dankai .d-n b {font-size:1.25rem}
+  main .dankai :is(.d-s,.d-k) {grid-column:1;margin-left:2.1rem;padding:0 0 0 22px;font-size:.9375rem !important}
+  main .dankai .d-s {margin-top:12px} main .dankai .d-k {margin-top:4px}
+  main .dankai .d-s:before,main .dankai .dan:last-child details:last-of-type .d-s:before {left:4px;top:.35em;bottom:.35em;height:auto}
+  main .dan-h+.dan details:first-of-type .d-s:after {display:none}
+  main .dankai .d-k:before {left:.5px;top:.55em}
+  main .dankai .d-k .mb {position:static;width:auto;height:auto;clip-path:none;white-space:normal;color:var(--fg2)}
+  main .dankai details.guide-detail>div {margin-left:0}
+}
+@media print {
+  main .dankai.wait .dan .d-s:before {transform:none}
+  main .dankai .dan,main .itoguchi {break-inside:auto}
+  main .dankai details.guide-detail>summary {break-inside:avoid;padding:2mm 0}
+  main .kotoba .oson img {width:26mm}
+}
+/* 段の区切りでも、線は一続き */
+@media (min-width:900px) {main .dankai .dan+.dan details:first-of-type .d-s:before {top:-46px}}
+@media (min-width:1100px) {main .mata details.guide-detail:nth-last-child(2) {border-bottom:1px solid var(--line)}}
+/* 開いた中身は、代表の列に。線は途切れない */
+main #s6 .tbw+.pp {margin-top:28px}
+@media (min-width:900px) {
+  main .dankai details.guide-detail>div {position:relative;box-sizing:border-box;width:auto;max-width:none;margin-left:47.2%;padding:4px 24px 48px 28px}
+  main .dankai details.guide-detail>div:before {content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:var(--acc)}
+}
+@media (min-width:900px) and (max-width:1099px) {
+  main .dankai .d-n {padding-right:16px}
+  main .dankai :is(.d-s,.d-k) {padding-right:8px;font-size:.9375rem !important}
+}
+@media print {main .dankai details.guide-detail>div {margin-left:0;padding-left:0} main .dankai details.guide-detail>div:before {display:none}}
+main.p-jsox-ipo #s9 .fq {max-width:none}
+main .dankai details.guide-detail>div.bd2 h3 {margin:0 0 .6em}
+main .dankai details.guide-detail>div.bd2 h3+p {margin-top:0 !important}
