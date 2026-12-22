@@ -751,7 +751,7 @@ main > section.sec.gut:has(+ .nq){ padding-bottom: 48px !important; }
 .aa-q{ margin: clamp(8px, 1vw, 12px) 0 0; padding-left: calc(clamp(36px, 4.4vw, 64px) + clamp(14px, 1.5vw, 22px)); font: 500 clamp(14px, 1.06vw, 16px)/1.8 var(--min); letter-spacing: .2em; text-shadow: 0 0 10px rgba(34, 28, 24, .7), 0 0 3px rgba(34, 28, 24, .5); }
 .hero.aa .hero-b{ display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 40px; padding: 22px 0 0; }
 .hero.aa .hero-b .eb{ margin: 0; }
-.hero.aa .hero-b .act{ margin: 0; flex-direction: row-reverse; }
+.hero.aa .hero-b .act{ margin: 0; }
 @media (min-width: 1001px) and (max-height: 700px){
   .hero.aa .hero-t{ display: grid; grid-template-columns: auto 1fr; align-items: center; }
   .hero.aa .hero-t > *{ grid-column: 1 / -1; }
@@ -772,7 +772,6 @@ main > section.sec.gut:has(+ .nq){ padding-bottom: 48px !important; }
   .aa-j{ margin-top: 8px; font-size: clamp(15px, 4.2vw, 17px); }
   .aa-q{ margin-top: 4px; padding-left: 32px; font-size: clamp(12px, 3.5vw, 13.5px); letter-spacing: .08em; white-space: nowrap; }
   .hero.aa .hero-b{ flex-direction: column; align-items: stretch; gap: 14px; padding: 18px 0 0; }
-  .hero.aa .hero-b .act{ flex-direction: row; }
 }
 @media (min-width: 900px), (max-width: 639px){ .simple-l .nb{ display: block; width: fit-content; } }
 :root main p.simple-l.simple-l.simple-l{ font-family: var(--min) !important; line-height: 1.78 !important; letter-spacing: .09em !important; }
@@ -876,10 +875,11 @@ main > section.sec.gut:has(+ .nq){ padding-bottom: 48px !important; }
   :root:not([data-tone="dark"]) .aa-ph {
     height:auto; min-height:0; display:flex; flex-direction:column-reverse;
   }
-  /* 写真の縦横比の差を上下の余白に等分し、下の案内を元の位置に保つ。 */
+  /* 写真の比率を保ち、画面の高さに応じてマスク部分の空きを上下均等に調整する。 */
   :root:not([data-tone="dark"]) .aa-ph picture {
     position:relative; inset:auto; z-index:0; display:block;
-    margin:calc(30px + 4.7596vw) -24px 4.7596vw;
+    --photo-space:clamp(-8px, 50svh - 296px - 28.125vw, 4.7596vw);
+    margin:calc(30px + var(--photo-space)) -24px var(--photo-space);
   }
   :root[data-tone="dark"] .aa-ph picture { --top-edge:46%; max-width:calc((var(--stage) - 238px) * 3.2); }
   :root[data-tone="dark"] .hero.aa .hero-t::before {
