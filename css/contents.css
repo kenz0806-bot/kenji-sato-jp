@@ -198,9 +198,8 @@ main #work-products .deliverables li:last-child {border-bottom:0}
 }
 .deliverables a:is(:focus-visible,:active) .sv {color:var(--fg)}
 
-/* 小さな画面では番号を左に揃え、手順を一列で読む。 */
-@media screen and (max-width:639px) {
-  main .process .consult-route .route-station {display:none}
+/* 番号を左に揃え、手順を一列で読む。 */
+@media screen {
   main .process .consult-route li {display:block}
   main .process .consult-route li>div {padding-left:32px}
   main .process .consult-route h3 {
@@ -249,9 +248,6 @@ main.p-services .bd2 .service-extra>div {padding-block-end:var(--within)}
   main .process .sh {grid-row:1;grid-column:1;margin:0}
   main .process .consult-route,main .process .flow-nt {grid-column:2}
   main .process .consult-route {padding-top:32px;grid-template-columns:minmax(0,1fr)}
-  main .process .consult-route li {grid-template-columns:72px minmax(0,1fr);gap:32px}
-  main .process .consult-route .pen-figure {width:100%}
-  main .process .consult-route li:not(:last-child) .route-station::after {content:none}
   main .process .consult-route h3 {margin-bottom:var(--within)}
   main .process .consult-route p {max-width:38em;line-break:strict}
 }

@@ -1,3 +1,5 @@
 /* 開閉の下線と、対応地域の上線が重なって見えないように、上線を外す */
 main.p-services section:has(>#approach) .bd2>details.guide-detail+dl.rw2>div:first-child {border-top:0}
 main .ph-n .nb {display:inline-block}
+/* 小さな画面では、番号の列をトップの「進め方」とそろえる */
+@media screen and (max-width:639px) {html main#main.p-services section:has(>#fees) .bd2 ol.st>li {grid-template-columns:32px minmax(0,1fr) !important}}
