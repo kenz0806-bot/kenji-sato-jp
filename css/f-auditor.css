@@ -4,3 +4,14 @@
 main .bd2 .pp p {text-align:start !important;text-justify:none}
 /* 「担当しました。」を途中で折らない */
 main .rows3 p>.nb {display:inline-block}
+/* 開閉を本文から離し、下の区切り線を二重にしない */
+main #duties .guide-detail {margin-top:24px;border-block-end:0}
+main #duties .guide-detail figure[data-reading] {margin-block-start:0}
+:root:root main#main #duties .guide-detail>summary {font-size:1rem !important}
+/* 紙では、図に題があるので開閉の見出しを出さず、前と同じ組み方にする */
+@media print {
+  :root:root main#main #duties .guide-detail {margin:0 !important;padding:0 !important;border:0 !important}
+  :root:root main#main #duties .guide-detail>summary {display:none !important}
+  :root:root main#main #duties .guide-detail>div {margin:0 !important;padding:0 !important}
+  :root:root main#main #duties .guide-detail .statute {font-size:var(--t1) !important;margin-bottom:0 !important}
+}

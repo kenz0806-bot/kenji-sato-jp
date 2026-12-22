@@ -82,4 +82,8 @@ main#main .koutei.wait ol.seen :is(li):before,main#main .koutei.wait ol.seen>li:
 /* 工程表の段は、見出しを追従させない（送ると図に重なるため） */
 @media (min-width:900px) {main#main #s4>.jh2 {position:static !important}}
 /* 文中のリンクが、行の間を押し広げないように */
-main#main #s1 dd a.lk {display:inline}
+:root:root main#main.p-sample-jsox .bd2 dl.rw2 dd a.lk {display:inline !important;padding-block:0 !important;line-height:inherit !important}
+/* 開閉の線と重なる、前後の線を出さない（総括と同じ） */
+:root:root main#main.p-sample-jsox #s1 dl.rw2>div:last-child {border-bottom:0 !important}
+:root:root main#main.p-sample-jsox #s1 .tojiru dl.rw2 {margin-top:0 !important;border-top:0 !important}
+:root:root main#main.p-sample-jsox #s1 .tojiru dl.rw2>div:first-child {border-top:0 !important;padding-top:0 !important}

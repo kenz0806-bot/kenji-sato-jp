@@ -12,13 +12,12 @@ main figure[data-reading]:not(.process-map) {
 }
 main .bd2>figure[data-reading]:first-child {margin-block-start:0}
 main .st>li>:is(figure[data-reading],#monthly-cost-steps) {grid-column:2;min-width:0}
-main #monthly-cost-steps,main #provider-check,main #meeting-method {margin-block:1.5em}
+main #monthly-cost-steps,main #provider-check {margin-block:1.5em}
 main #monthly-cost-steps {margin-top:0}
-main #monthly-cost-steps>summary,main #provider-check>summary,main #meeting-method>summary {font:500 var(--t2)/1.8 var(--sans)!important}
+main #monthly-cost-steps>summary,main #provider-check>summary {font:500 var(--t2)/1.8 var(--sans)!important}
 main #monthly-cost-steps .rw2 {margin:0}
 main #monthly-cost-steps .rw2>div:first-child {border-top:0}
 main #provider-check>div p {font:400 var(--j-b)/var(--j-lh) var(--j-min)}
-main #meeting-method+.rw2 {margin-top:var(--between)}
 main figure[data-reading] strong {font-weight:600}
 main figure[data-reading] figcaption {font:500 var(--t1)/1.85 var(--sans);color:var(--fg2)}
 main figure[data-reading] svg {display:block;max-width:100%}

@@ -38,8 +38,6 @@ main .basho.wait .ho.seen .sa {opacity:1;transition:opacity .5s ease 1.3s}
 main .basho+.bd2 {margin-top:56px}
 main:has(.basho) .doc .bd2>.pp+details.guide-detail {margin-top:32px}
 main:has(.basho) .doc .bd2>dl.rw2+details.guide-detail {border-top:0}
-main#main #meeting-method {margin-bottom:0}
-main#main #meeting-method>summary>span {font:500 var(--j-l)/1.7 var(--j-hs) !important;letter-spacing:.04em !important}
 main:has(.basho) .kotoba .pp p {text-align:start !important;text-justify:none}
 main:has(.basho) .zidx a:not(.lk) {grid-template-columns:minmax(0,1fr) auto}
 main:has(.basho) .zidx :is(.zb,.zi) {grid-column:1} main:has(.basho) .zidx .zi {margin-top:4px} main:has(.basho) .zidx .zo .go {grid-column:2;grid-row:1}
@@ -52,3 +50,4 @@ main .kotoba .oson .ort {grid-row:4}
 }
 @media (max-width:899px) {main .basho+.bd2 {margin-top:40px}}
 main:has(.basho) .fn a.lk {word-break:keep-all;overflow-wrap:anywhere}
+main.p-online .guide-detail>div>div+p {margin-top:var(--within)}

@@ -28,6 +28,9 @@ main#main .jiku.wait .jk:not(.seen) i {transform:scaleX(0)}
 main#main .jiku.wait .jk.seen i {transition:transform 1.1s cubic-bezier(.3,0,.2,1) .2s}
 main#main .jiku.wait .jk.seen .an i {transition-delay:.7s}
 main#main #s7 details p+p {margin-top:8px}
+/* 適用時期の一覧：開いた見出しのすぐ下から始める */
+:root[data-jt] main.yh#main #s1 details.guide-detail>div>.rw2 {margin-top:0 !important}
+:root[data-jt] main.yh#main #s1 details.guide-detail .rw2>div:first-child {border-top:0 !important;padding-top:8px !important}
 /* 要点の行：名前と、短い答え。続きは開くと読める */
 main#main .gyo {margin:0}
 main#main .bd2>:not(.gyo)+.gyo {margin-top:56px}

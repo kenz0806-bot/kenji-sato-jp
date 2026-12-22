@@ -276,8 +276,7 @@ html,body{ background: #fff; color: #000; }
 .dh .dlead a,.bd2 a.lk,.bd2 p a,.bd2 dd a{ border-bottom: 1px solid var(--line); }
 .doc .subnav,.gut > .subnav{ margin-top: 40px; }
 .doc{ padding-top: 24px; }
-.blk2{ display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 96px; padding-block: 88px; border-bottom: 1px solid var(--line2); }
-.blk2:last-child{ border-bottom: 0; }
+.blk2{ display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 96px; padding-block: 88px; }
 .jh2.sm{ align-self: start; position: sticky; top: 32px; margin: 0; }
 .jh2.sm .jt{ font-size: clamp(var(--t4), 2.2vw, var(--t5)); }
 .bd2{ min-width: 0; max-width: 46em; font-size: var(--t2); line-height: 2; }
@@ -912,7 +911,6 @@ td{ text-wrap: pretty; }
 @media print{.js [data-io] .jh2 .jt::before,.js [data-io]:not(.in) .jh2 .jt::before{ transform: none; opacity: 1; }}
 @property --ln{ syntax: "<percentage>"; inherits: false; initial-value: 100%; }
 @media screen and (prefers-reduced-motion: no-preference){.js :is(.sh, .simple3, .simple3 li, .pans:not(.four) > .pan:not(a), .flow:not(.sm) li){ --lc: var(--line); border-image: linear-gradient(90deg, var(--lc, var(--line2)) var(--ln, 100%), transparent 0) 1; }
-.js .blk2:has(+ .blk2){ border-image: linear-gradient(90deg, var(--line2) var(--ln, 100%), transparent 0) 1; }
 :is(.simple3 li, .pan, .flow li):nth-child(2){ --k: 1; }
 :is(.simple3 li, .pan, .flow li):nth-child(3){ --k: 2; }
 :is(.simple3 li, .pan, .flow li):nth-child(4){ --k: 3; }

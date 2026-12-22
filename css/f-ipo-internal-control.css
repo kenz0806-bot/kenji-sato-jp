@@ -53,3 +53,5 @@ main.p-ipo-internal-control [data-reading="grounds"] details.guide-detail:before
   main .haji li:nth-child(4):before {display:block}
   main .haji li:first-child:before {top:-7px}
 }
+/* 図の名前は折らない（yomi.css の text-wrap に負けないように） */
+:root[data-jt] main.yh#main .haji li{white-space:nowrap !important}
