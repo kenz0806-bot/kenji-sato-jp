@@ -181,6 +181,11 @@
   addEventListener('hashchange', function () { moved = true; }, { once:true });
   function fit() {
     if (moved || done) return;
+    // 文例を開いた直後でも、すでにフォームを操作している人の選択を優先する。
+    if (document.activeElement?.closest('#askForm')) {
+      moved = true;
+      return;
+    }
     // 書体などで行数が変わった場合は、元のリンクを基準にずれだけを補う。
     if (mark) {
       if (mark.width !== innerWidth || mark.top >= innerHeight) return;
