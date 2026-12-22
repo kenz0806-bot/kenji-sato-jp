@@ -1,0 +1,52 @@
+/* 決算早期化：判断を期末の前へ移すと、期末のあとが短くなる。長さは説明のための比 */
+main#main .zu1 {margin:64px 0 0;max-width:612px;color:var(--fg);font-family:var(--sans)}
+main#main .zu1 .nb {display:inline-block}
+main#main .zu1 .ichibun {margin:0 0 40px;font-family:var(--min);font-weight:400;font-size:25px;line-height:1.8;letter-spacing:.04em;text-autospace:no-autospace}
+main#main .kimatsu .obi {position:relative;padding:36px 0 12px;font:500 .875rem/1.6 var(--sans);letter-spacing:.03em}
+main#main .kimatsu .kijitsu {position:absolute;left:50%;top:0;transform:translateX(-50%);color:var(--acc)}
+main#main .kimatsu .obi:after {content:"";position:absolute;left:50%;top:30px;bottom:0;width:1.5px;margin-left:-.75px;background:var(--acc)}
+main#main .kimatsu .obi>div {display:grid;grid-template-columns:var(--a) var(--b) 1fr;margin-left:var(--s);row-gap:10px}
+main#main .kimatsu .o1 {--s:38%;--a:19.355%;--b:80.645%}
+main#main .kimatsu .o2 {--s:0%;--a:50%;--b:12%;margin-top:36px}
+main#main .kimatsu .obi>div>span {grid-column:1/-1}
+main#main .kimatsu .o1>span {padding-left:calc(19.355% + 14px)}
+main#main .kimatsu i {height:14px;transform-origin:left}
+main#main .kimatsu .mae {background:color-mix(in srgb,var(--fg) 24%,transparent)}
+main#main .kimatsu .ato {background:var(--fg)}
+main#main .zu1 figcaption {margin:28px 0 0;font:500 .8125rem/1.8 var(--sans);letter-spacing:.03em;color:var(--fg2)}
+main#main .kimatsu.wait .obi:not(.seen) i {transform:scaleX(0)}
+main#main .kimatsu.wait .obi.seen .mae {transition:transform .6s linear .2s}
+main#main .kimatsu.wait .obi.seen .ato {transition:transform .9s cubic-bezier(.2,.6,.2,1) .8s}
+/* 二つの立場、二つの問い：左にそろえて読む */
+main#main .reading-figure {text-align:start}
+main#main .reading-figure .divide {column-gap:clamp(12px,5vw,48px)}
+main#main .reading-figure .divide:after {display:none}
+main#main .reading-figure figcaption .lk {text-decoration:none}
+/* 開閉のまとまり */
+main#main .bd2>.pp.tsugi {margin-top:56px}
+main#main .hiraki {margin-top:44px}
+main#main .hiraki .rw2 {margin-top:8px!important}
+main#main .hiraki .rw2>div+div {margin-top:36px!important}
+main#main #s3 details .guide-end,main#main #s4 details .guide-end {margin-top:24px}
+/* 要点の行：名前と、短い答え。続きは開くと読める */
+main#main .gyo {margin:0}
+main#main .bd2>:not(.gyo)+.gyo {margin-top:56px}
+main#main .gyo details.guide-detail>summary {grid-template-columns:minmax(0,1fr);row-gap:4px;padding:22px 40px 22px 0;font-weight:500}
+main#main .gyo details.guide-detail>summary>span:first-child {font:500 .9375rem/1.8 var(--sans);letter-spacing:.03em}
+main#main .gyo details.guide-detail>summary>span:nth-child(2) {font:400 1rem/1.9 var(--j-min);letter-spacing:.03em;color:var(--fg)}
+main#main .gyo details.guide-detail>summary:after {top:20px}
+main#main .gyo summary .nb {display:inline-block;max-width:100%}
+main#main .gyo details.guide-detail>div {padding:4px 0 36px}
+main#main .gyo+.pp {margin-top:32px}
+main#main .bd2>.pp+details.guide-detail,main#main .bd2>figure+details.guide-detail {margin-top:44px}
+main#main .gyo .sd+.sd {margin-left:0}
+@media (min-width:701px) {
+  main#main .gyo details.guide-detail>summary {grid-template-columns:12.5rem minmax(0,1fr);column-gap:28px;align-items:baseline}
+  main#main .gyo details.guide-detail>div {padding:0 40px 40px calc(12.5rem + 28px)}
+}
+@media print {main#main .gyo details.guide-detail>div {padding:0 0 4mm}}
+@media (max-width:700px) {
+  main#main .zu1 {margin-top:48px}
+  main#main .zu1 .ichibun {font-size:21px;margin-bottom:32px}
+}
+@media print {main#main .zu1 {break-inside:avoid} main#main .kimatsu i {transform:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}

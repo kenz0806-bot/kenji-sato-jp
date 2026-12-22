@@ -1,0 +1,13 @@
+/* AI・ITの活用：対象は本文の列に。二つの区別は見出しの高さから始める */
+@media (min-width:900px) {
+  main.p-ai>.scope {display:grid}
+  main.p-ai>.scope .audience {grid-column:2;display:flex;padding-top:0;margin-bottom:0}
+}
+main.p-ai .kotoba .futari {margin-top:0 !important}
+main.p-ai .kotoba .futari>div:first-child>dt,main.p-ai .kotoba .futari>div>dt {margin-top:0}
+main.p-ai #s1 details.guide-detail+.scope-facts {margin-top:0;border-top:0}
+main.p-ai #s1 .scope-facts>div:first-child {border-top:0}
+main.p-ai #matching-example .rw2 {margin:0;border:0}
+main.p-ai #matching-example .rw2>div:first-child {border-top:0;padding-top:0}
+main.p-ai #matching-example .rw2>div:last-child {border-bottom:0;padding-bottom:0}
+main.p-ai #it-requirements>div>p+ul {margin-top:var(--within)}

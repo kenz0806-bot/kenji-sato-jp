@@ -1,0 +1,70 @@
+/* 決算スケジュール表の見本：主な日を、期末からの日数の位置に置く。表は、時期ごとに開いて読む */
+main#main .doc .tojiru {margin:0}
+main#main .doc .bd2>:not(.tojiru)+.tojiru {margin-top:40px}
+main#main .tojiru details.guide-detail>summary {grid-template-columns:minmax(0,1fr);gap:4px;padding:22px 40px 22px 0;font:500 1rem/1.8 var(--sans);letter-spacing:.03em}
+main#main .tojiru details.guide-detail>summary>span:nth-child(2) {font:500 .9375rem/1.8 var(--sans);letter-spacing:.03em;color:var(--fg2)}
+main#main .tojiru details.guide-detail>summary:after {top:20px}
+main#main .tojiru summary i {margin-left:1.2em;font-style:normal;white-space:nowrap}
+main#main .tojiru details.guide-detail>div {padding:4px 0 40px}
+main#main .tojiru .rw2 {margin-top:0!important}
+main#main .tojiru .moto {font:500 .875rem/1.8 var(--sans);color:var(--fg2)}
+main#main .doc .nb {display:inline-block}
+/* 日程表と、期限の照合は、左右いっぱいに */
+main#main .doc>:is(#s3,#s5)>.bd2.bd2 {grid-column:1/-1!important;max-width:none!important}
+main#main #s5 .pp {max-width:43em}
+main#main .hyo :is(.saki,.fn) {margin:0 0 24px;max-width:43em}
+@media (min-width:700px) {main#main #s3 .hyo details.guide-detail>summary {grid-template-columns:31% minmax(0,1fr);gap:32px;align-items:baseline}}
+@media (min-width:700px) and (max-width:1199px) {main#main #s3 .hyo details.guide-detail>summary {grid-template-columns:36% minmax(0,1fr)}}
+main#main .rw2:has(+.tojiru)>div:last-child {border-bottom:0}
+/* 主な日 */
+main#main .nittei {margin:24px 0 72px;color:var(--fg);font-family:var(--sans)}
+main#main .nittei ol {list-style:none;margin:0;padding:0;position:relative}
+main#main .nittei li {margin:0;padding:0;display:grid;justify-items:start;font:500 1rem/1.7 var(--sans)}
+main#main .nittei .hi {font:500 1rem/1.5 var(--en),var(--sans);letter-spacing:.02em;color:var(--fg2)}
+main#main .nittei .wa {margin-top:2px;font-family:var(--min);font-weight:400;font-size:1.25rem;line-height:1.55;letter-spacing:.03em}
+main#main .nittei .da {margin-top:2px;font-size:.875rem;color:var(--fg2)}
+main#main .nittei small {margin-top:2px;font-size:.875rem;line-height:1.7;color:var(--fg2)}
+main#main .nittei li:before {content:"";position:absolute;width:9px;height:9px;box-sizing:border-box;border:1.5px solid var(--fg);border-radius:50%;background:var(--bg);z-index:1}
+main#main .nittei .omo:before {background:var(--fg)}
+main#main .nittei ol:before {content:"";position:absolute;background:var(--fg)}
+@media (min-width:1000px) {
+  main#main .nittei ol {display:grid;grid-template-columns:minmax(0,1fr);height:330px;--w:calc(100% - 9px)}
+  main#main .nittei ol:before {left:0;right:0;top:142px;height:1.5px;transform-origin:left}
+  main#main .nittei li {position:absolute;left:calc(var(--w)*var(--d)/85);top:182px;width:max-content}
+  main#main .nittei li:nth-child(odd) {top:auto;bottom:228px}
+  main#main .nittei li:before {left:0;top:-43.5px}
+  main#main .nittei li:nth-child(odd):before {top:auto;bottom:-44px}
+  main#main .nittei li:after {content:"";position:absolute;left:4px;width:1px;height:26px;top:-34px;background:var(--line)}
+  main#main .nittei li:nth-child(odd):after {top:auto;bottom:-34px}
+  main#main .nittei li:nth-child(6) {left:auto;right:calc(var(--w)*7/85);justify-items:end;text-align:right}
+  main#main .nittei li:last-child {left:auto;right:0;justify-items:end;text-align:right}
+  main#main .nittei li:nth-last-child(-n+2):before {left:auto;right:0}
+  main#main .nittei li:nth-last-child(-n+2):after {left:auto;right:4px}
+}
+@media (min-width:1000px) and (max-width:1199px) {main#main .nittei li:nth-child(6) .wa {max-width:8em}}
+@media (max-width:999px) {
+  main#main .nittei {margin-bottom:48px}
+  main#main .nittei ol:before {left:3.75px;top:.7rem;bottom:0;width:1.5px;transform-origin:top}
+  main#main .nittei li {position:relative;padding:0 0 0 32px;min-height:0}
+  main#main .nittei li+li {margin-top:calc(var(--g)*1.6px + 16px)}
+  main#main .nittei li:before {left:0;top:.5rem}
+  main#main .nittei li:last-child:after {content:"";position:absolute;left:0;top:calc(.5rem + 9px);bottom:0;width:9px;background:var(--bg)}
+}
+/* 見えたとき、線を一度だけ引く */
+main#main .nittei.wait ol:not(.seen):before {transform:scaleX(0)}
+main#main .nittei.wait ol.seen:before {transition:transform 1.6s cubic-bezier(.3,0,.15,1) .1s}
+@media (max-width:999px) {main#main .nittei.wait ol:not(.seen):before {transform:scaleY(0)}}
+@media print {
+  main#main .nittei ol:before {transform:none!important}
+  main#main .tojiru details.guide-detail>summary {padding:2mm 0}
+}
+@media print {
+  main#main .nittei {margin:0 0 4mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main#main .nittei li+li {margin-top:calc(var(--g)*.5px + 6px)!important}
+  main#main .nittei .wa {font-size:1rem}
+  main#main.p-sample-jsox .blk2.blk2 {break-inside:auto}
+  main#main .doc .bd2>.tojiru.tojiru {margin-top:3mm}
+  main#main .tojiru details.guide-detail>summary {break-after:avoid}
+  main#main .tojiru details.guide-detail>div {padding:0 0 3mm}
+  main#main #s3 .hyo details.guide-detail>summary {grid-template-columns:42% minmax(0,1fr)}
+}

@@ -1,0 +1,5 @@
+/* 開いた最後の行でも、赤い線を途切れさせない */
+@media (min-width:900px) {main#main .dankai .dan:last-child details[open]:last-of-type .d-s:before {bottom:-20px}}
+/* 出典の行頭をそろえる */
+main#main #assurance .sd+.sd {margin-left:0}
+main#main #assurance details .p-src {margin-top:0}

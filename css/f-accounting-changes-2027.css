@@ -1,0 +1,52 @@
+/* 2027年4月：塗り＝決定、白抜き＝案。朱の線＝2027年4月1日 */
+main#main .zu1 {margin:64px 0 0;max-width:612px;color:var(--fg);font-family:var(--sans)}
+main#main .zu1 .nb {display:inline-block}
+main#main .zu1 .ichibun {margin:0 0 40px;font-family:var(--min);font-weight:400;font-size:25px;line-height:1.8;letter-spacing:.04em;text-autospace:no-autospace}
+main#main .jk {position:relative;font:500 .875rem/1.6 var(--sans);letter-spacing:.02em;--x:20%}
+main#main .jk p {margin:0;font:inherit;letter-spacing:inherit}
+main#main .jk b {font-weight:500}
+main#main .jk small {display:block;font-size:.8125rem;color:var(--fg2)}
+main#main .jk .hi {position:relative;height:3.4em}
+main#main .jk .hi>span {position:absolute;top:0;transform:translateX(-50%);text-align:center;white-space:nowrap}
+main#main .jk .h1 {left:20%;color:var(--acc)} main#main .jk .h2 {left:80%}
+main#main .jk:before,main#main .jk:after {content:"";position:absolute;top:3.7em;bottom:0;width:0}
+main#main .jk:before {left:80%;border-left:1px solid var(--line)}
+main#main .jk:after {left:20%;border-left:2px solid var(--acc);margin-left:-1px;z-index:2}
+main#main .kumi {position:relative;padding-top:18px}
+main#main .kumi.an {margin-top:26px;padding-bottom:14px}
+main#main .kumi>b {position:absolute;left:0;top:14px;font:400 1.125rem/1.8 var(--min);letter-spacing:.08em}
+main#main .kumi>div {position:relative;margin-left:20%;padding-left:14px}
+main#main .kumi>div+div {margin-top:20px}
+main#main .kumi>div>span {position:relative;z-index:1;display:block;width:fit-content;margin-bottom:8px;padding-right:8px;background:var(--bg)}
+main#main .kumi i {display:block;height:12px;margin-left:-14px;box-sizing:border-box;transform-origin:left}
+main#main .kettei i {background:var(--fg)}
+main#main .an i {border:1.5px solid var(--fg);background:var(--bg);position:relative}
+main#main .an .ato {padding:0} main#main .an .ato>span {margin-left:auto;padding:0 0 0 8px} main#main .an .ato i {margin-left:75%}
+main#main .zu1 figcaption {margin:28px 0 0;font:500 .8125rem/1.8 var(--sans);letter-spacing:.03em;color:var(--fg2)}
+main#main .jiku.wait .jk:not(.seen) i {transform:scaleX(0)}
+main#main .jiku.wait .jk.seen i {transition:transform 1.1s cubic-bezier(.3,0,.2,1) .2s}
+main#main .jiku.wait .jk.seen .an i {transition-delay:.7s}
+main#main #s7 details p+p {margin-top:8px}
+/* 要点の行：名前と、短い答え。続きは開くと読める */
+main#main .gyo {margin:0}
+main#main .bd2>:not(.gyo)+.gyo {margin-top:56px}
+main#main .gyo details.guide-detail>summary {grid-template-columns:minmax(0,1fr);row-gap:4px;padding:22px 40px 22px 0;font-weight:500}
+main#main .gyo details.guide-detail>summary>span:first-child {font:500 .9375rem/1.8 var(--sans);letter-spacing:.03em}
+main#main .gyo details.guide-detail>summary>span:nth-child(2) {font:400 1rem/1.9 var(--j-min);letter-spacing:.03em;color:var(--fg)}
+main#main .gyo details.guide-detail>summary:after {top:20px}
+main#main .gyo summary .nb {display:inline-block;max-width:100%}
+main#main .gyo details.guide-detail>div {padding:4px 0 36px}
+main#main .gyo+.pp {margin-top:32px}
+main#main .bd2>.pp+details.guide-detail,main#main .bd2>figure+details.guide-detail {margin-top:44px}
+main#main .gyo .sd+.sd {margin-left:0}
+@media (min-width:701px) {
+  main#main .gyo details.guide-detail>summary {grid-template-columns:12.5rem minmax(0,1fr);column-gap:28px;align-items:baseline}
+  main#main .gyo details.guide-detail>div {padding:0 40px 40px calc(12.5rem + 28px)}
+}
+@media print {main#main .gyo details.guide-detail>div {padding:0 0 4mm}}
+@media (max-width:700px) {
+  main#main .zu1 {margin-top:48px}
+  main#main .zu1 .ichibun {font-size:21px;margin-bottom:32px}
+  main#main .jk {font-size:.8125rem}
+}
+@media print {main#main .zu1 {break-inside:avoid} main#main .jk i {transform:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}

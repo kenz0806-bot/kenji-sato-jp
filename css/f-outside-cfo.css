@@ -1,0 +1,6 @@
+/* 送っている間、見出しが表の上に重ならないように、表の段の見出しは留めない */
+:root main section:has(>.dankai)>.jh2.sm {position:static}
+main #monthly-cost-steps {margin:.75em 0 0}
+main #monthly-scope a.nw {white-space:nowrap}
+main .bd2 .pp p {text-align:start !important;text-justify:none}
+main :is(#cfo-roles,#financing-view) div>p {margin-bottom:1em !important}

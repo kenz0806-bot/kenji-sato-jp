@@ -185,3 +185,13 @@ main .kotoba .bd2>.pp+.futari dt {margin:0}
 main .tsugi {margin-top:56px} main .tsugi>.pp {margin-top:24px}
 main .dankai .bd2>.d-toi {margin:0 0 .8em !important;font-family:var(--min) !important;font-weight:400 !important;font-size:1.125rem !important;line-height:1.7}
 main .ukeru details.guide-detail>summary {align-items:baseline}
+main .tsugi>details.guide-detail {margin-top:36px !important}
+/* 図の表やお顔のある段では、見出しを追従させない（送ると、表やお写真に重なるため） */
+@media (min-width:900px) {
+  :root main .doc>section.kotoba>.jh2,:root main section:has(>:is(.dankai,.zu1,.nagare),>.bd2>:is(.dankai,.zu1))>:is(h2,.jh2) {position:static !important}
+  /* 最後の行を開いたときも、線を途切れさせない */
+  main .dankai .dan:last-child details[open]:last-of-type .d-s:before {bottom:-20px;height:auto}
+}
+@media (max-width:899px) {
+  main .dankai .dan details[open] .d-s:before,main .dankai .dan:last-child details[open]:last-of-type .d-s:before {bottom:.35em}
+}

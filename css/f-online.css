@@ -1,0 +1,54 @@
+/* 全国・大阪：左の線が京都市の事務所、右の線が会社。朱の点（佐藤）が、オンラインでは左に、訪問では右にある */
+main .basho {grid-column:1/-1;width:100%;margin:0;--c:36% minmax(0,1fr)}
+main .doc>section>.jh2+.basho {margin-top:56px}
+main .basho .nb {display:inline-block}
+main .basho .b-h {display:grid;grid-template-columns:var(--c)}
+main .basho .b-h>div {grid-column:2;display:flex;justify-content:space-between;padding-bottom:16px}
+main .basho .b-h span {font:500 .875rem/1.7 var(--sans);letter-spacing:.04em;color:var(--fg2)}
+main .basho .b-r {display:grid;grid-template-columns:var(--c);align-items:center}
+main .basho .b-t {margin:0;padding:34px 40px 34px 0}
+:root[data-jt] main#main .basho .b-t b {display:block;font-family:var(--min) !important;font-weight:400 !important;font-size:1.75rem !important;line-height:1.5 !important;letter-spacing:.04em;color:var(--fg)}
+:root[data-jt] main#main .basho .b-t span.s {display:block;margin-top:6px;font:500 1rem/1.75 var(--sans) !important;letter-spacing:.02em !important;color:var(--fg)}
+main .basho .b-l {position:relative;align-self:stretch;min-height:132px;border:solid var(--line);border-width:0 1px}
+main .basho .b-l:before {content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--fg);transform-origin:left}
+main .basho .on .b-l:before {height:1px;background:var(--fg2);transform-origin:right}
+main .basho .b-l i {position:absolute;top:50%;box-sizing:border-box;border-radius:50%}
+main .basho .b-l .sa {width:16px;height:16px;margin-top:-8px;background:var(--acc)}
+main .basho .on .sa {left:-8px} main .basho .ho .sa {right:-8px}
+main .basho .b-l .ka {right:-6px;width:11px;height:11px;margin-top:-5.5px;border:1.5px solid var(--fg);background:var(--bg)}
+main .basho .b-l em {position:absolute;top:calc(50% + 14px);font:400 .9375rem/1.6 var(--min);letter-spacing:.08em;color:var(--acc)}
+main .basho .on em {left:14px} main .basho .ho em {right:14px}
+main .basho.wait .b-r .b-l:before {transform:scaleX(0)}
+main .basho.wait .b-r.seen .b-l:before {transform:none;transition:transform 1.3s cubic-bezier(.3,0,.15,1) .2s}
+main .basho.wait .ho .sa {opacity:0}
+main .basho.wait .ho.seen .sa {opacity:1;transition:opacity .5s ease 1.3s}
+@media (max-width:899px) {
+  main .doc>section>.jh2+.basho {margin-top:32px}
+  main .basho .b-h {display:block;padding:0 8px} main .basho .b-h>div {padding-bottom:12px}
+  main .basho .b-h span {font-size:.8125rem}
+  main .basho .b-r {display:flex;flex-direction:column;align-items:stretch}
+  main .basho .b-l {order:-1;min-height:76px;margin:0 8px}
+  main .basho .b-l em {font-size:.875rem;top:calc(50% + 10px)}
+  main .basho .b-t {padding:14px 0 44px}
+  main .basho .ho .b-t {padding-bottom:0}
+  :root[data-jt] main#main .basho .b-t b {font-size:1.5rem !important}
+}
+@media print {main .basho.wait .b-l:before {transform:none !important} main .basho .sa {opacity:1 !important} main .basho .b-r {break-inside:avoid}}
+/* 段の中の並び */
+main .basho+.bd2 {margin-top:56px}
+main:has(.basho) .doc .bd2>.pp+details.guide-detail {margin-top:32px}
+main:has(.basho) .doc .bd2>dl.rw2+details.guide-detail {border-top:0}
+main#main #meeting-method {margin-bottom:0}
+main#main #meeting-method>summary>span {font:500 var(--j-l)/1.7 var(--j-hs) !important;letter-spacing:.04em !important}
+main:has(.basho) .kotoba .pp p {text-align:start !important;text-justify:none}
+main:has(.basho) .zidx a:not(.lk) {grid-template-columns:minmax(0,1fr) auto}
+main:has(.basho) .zidx :is(.zb,.zi) {grid-column:1} main:has(.basho) .zidx .zi {margin-top:4px} main:has(.basho) .zidx .zo .go {grid-column:2;grid-row:1}
+main:has(.basho) .zidx+details.guide-detail {border-top:0}
+main:has(.basho) .guide-detail .zidx {border-bottom:0} main:has(.basho) .guide-detail .zidx>li:first-child {border-top:0}
+main .kotoba .oson .ort {grid-row:4}
+@media (min-width:900px) {
+  main:has(.basho)>.scope {display:grid}
+  main:has(.basho)>.scope .audience {grid-column:2;display:flex;padding-top:0;margin-bottom:0}
+}
+@media (max-width:899px) {main .basho+.bd2 {margin-top:40px}}
+main:has(.basho) .fn a.lk {word-break:keep-all;overflow-wrap:anywhere}

@@ -1,0 +1,57 @@
+/* 残高の差：同じ縮尺の2本の棒と、足りない18万円 */
+main .zandaka .bo {position:relative}
+main .zandaka .bo p {display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+main .zandaka .ko p {width:85.94%}
+main .zandaka .ko {margin-top:20px}
+:root[data-jt] main.yh#main .zandaka b {font:500 1.25rem/1.5 var(--en) !important;letter-spacing:.01em;white-space:nowrap}
+:root[data-jt] main.yh#main .zandaka small {margin-left:3px;font:500 .8125rem/1 var(--sans) !important}
+main .zandaka .bo i {height:20px;margin-top:4px;background:var(--fg);transform-origin:0 50%}
+main .zandaka .ko i {width:85.94%}
+main .zandaka .ko em {position:absolute;right:0;bottom:0;width:14.06%;height:20px;box-sizing:border-box;border:1.5px solid var(--acc);border-left:0;background:linear-gradient(var(--acc),var(--acc)) 66.67% 0/1.5px 100% no-repeat;transform-origin:0 50%}
+main .zandaka .sa {display:grid;justify-items:end;margin-top:12px}
+main .zandaka .sa p {display:flex;align-items:baseline;justify-content:flex-end;gap:16px}
+:root[data-jt] main.yh#main .zandaka .sa b {min-width:4.2rem;text-align:right;font-size:1.125rem !important}
+main .zandaka .ma {color:var(--acc)}
+:root[data-jt] main.yh#main .zandaka .ma {margin-bottom:6px;color:var(--acc)}
+:root[data-jt] main.yh#main .zandaka .ma b {font-size:1.625rem !important}
+main .san {margin-block:36px !important}
+@media (min-width:600px) {main .zandaka {font-size:1rem}}
+/* 棒は初めから見える。見えたとき、足りない所だけが引かれる */
+main .zandaka.wait .oya:not(.seen)~.ko em {transform:scaleX(0)}
+main .zandaka.wait .oya.seen~.ko em {transition:transform 1.1s cubic-bezier(.3,0,.2,1) .4s}
+@media (max-width:599px) {
+  :root main .zandaka {margin-top:32px}
+  main .zandaka .ko {margin-top:14px}
+  :root[data-jt] main.yh#main .zandaka .bo b {line-height:1.3 !important}
+}
+/* 開閉の行：名前と、要点を1行。続きは開いて読む */
+:root main .zu1 .nb,:root main .kumi summary .nb {display:inline-block}
+:root[data-jt] main.yh#main .bd2 .kumi {margin:40px 0 0 !important}
+:root[data-jt] main.yh#main .bd2 .kumi:first-child {margin-top:0 !important}
+:root main .kumi details.guide-detail>summary {gap:4px;padding:22px 40px 22px 0}
+:root main .kumi details.guide-detail>summary:after {top:22px}
+:root main .kumi details.guide-detail>summary>span:first-child {font:500 1.0625rem/1.75 var(--sans) !important;letter-spacing:.03em}
+:root main .kumi details.guide-detail>summary>span:nth-child(2) {font:400 1rem/1.8 var(--min) !important;letter-spacing:.02em;color:color-mix(in srgb,var(--fg) 82%,var(--bg))}
+:root main .kumi details.guide-detail>div {padding:4px 0 36px;font-size:1rem}
+:root[data-jt] main.yh#main .kumi details.guide-detail>div p {margin:0;font:400 1rem/2 var(--min)}
+:root[data-jt] main.yh#main .kumi details.guide-detail>div p+p {margin-top:12px}
+:root main .kumi .uchi {margin:20px 0 0;padding:0}
+:root main .kumi .uchi>div+div {margin-top:20px}
+:root main .kumi .uchi dt {margin:0 0 2px;font:500 .9375rem/1.75 var(--sans);letter-spacing:.03em}
+:root main .kumi .uchi dd {margin:0;font:400 1rem/2 var(--min)}
+:root[data-jt] main.yh#main .bd2 .kumi+.pp {margin-top:40px !important}
+/* 出典の一覧は、ほかの出典と同じ小さい字で */
+:root[data-jt] main.yh#main .bd2 .shutten {margin-top:48px}
+:root[data-jt] main.yh#main .bd2 .shutten .pp {margin:0 !important}
+:root[data-jt] main.yh#main .bd2 .shutten .pp p {margin:4px 0 0 !important;font:500 .8125rem/1.9 var(--sans) !important;letter-spacing:.02em;color:var(--fg2) !important}
+/* 冒頭の図 */
+:root main .zu1 {margin:48px 0 0;padding:0;color:var(--fg);font:500 .875rem/1.7 var(--sans);letter-spacing:.03em}
+:root[data-jt] main.yh#main .zu1 p {margin:0;font:inherit;letter-spacing:inherit;color:inherit}
+:root main .zu1 i,:root main .zu1 em {font-style:normal;display:block}
+:root main .zu1 figcaption {margin-top:24px;font:500 .8125rem/1.8 var(--sans);color:var(--fg2)}
+@media print {:root main .zu1 {break-inside:avoid}:root main .zu1 :is(i,em) {-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 開いた中の細部 */
+:root[data-jt] main.yh#main .kumi .src a {text-decoration:underline 1px var(--line);text-decoration-color:var(--fg2);text-underline-offset:.35em;background-image:none;border-bottom:0}
+:root main .kumi .guide-detail .sd+.sd {margin-left:0}
+:root[data-jt] main.yh#main .kumi :is(#provider-check,.tsugi) {margin:16px 0 0 !important}
+:root[data-jt] main.yh#main .kumi .uchi+.pp {margin-top:28px !important}

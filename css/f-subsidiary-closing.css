@@ -1,0 +1,56 @@
+/* 子会社の決算：規模の順と、確かめる順。小さい会社が前へ移る */
+main .junban .retsu {--w:min(237px,100% - 5.9em);position:relative;padding-left:5.9em}
+main .junban svg {display:block;width:100%;max-width:237px;height:auto;overflow:visible}
+main .junban circle {fill:var(--fg)}
+main .junban .s {fill:var(--acc)}
+main .junban path {fill:none;stroke:var(--fg2);stroke-width:1}
+main .junban .tsu {stroke-dasharray:1;stroke-dashoffset:0}
+main .junban .hi {stroke:var(--acc)}
+main .junban .na {position:absolute;left:0;font-size:.8125rem;line-height:1.5;transform:translateY(-50%)}
+main .junban .n1 {top:16px}
+main .junban .n2 {top:82px}
+:root[data-jt] main.yh#main .junban .wake {margin:4px 0 0 46px}
+@media (min-width:600px) {
+  main .junban .retsu {padding-left:8rem}
+  main .junban svg {max-width:379px}
+  main .junban .na {font-size:.9375rem}
+  main .junban .n1 {top:25.6px}
+  main .junban .n2 {top:131.2px}
+  :root[data-jt] main.yh#main .junban .wake {margin-left:75px;font-size:1rem}
+}
+/* 見えたとき、線が引かれ、着いた先の点が満ちる */
+main .junban.wait .retsu:not(.seen) .tsu {stroke-dashoffset:1}
+main .junban.wait .retsu:not(.seen) .ato {fill:transparent}
+main .junban.wait .retsu.seen .tsu {transition:stroke-dashoffset 1.2s cubic-bezier(.3,0,.2,1) .3s}
+main .junban.wait .retsu.seen .ato {transition:fill .5s ease 1.4s}
+/* 開閉の行：名前と、要点を1行。続きは開いて読む */
+:root main .zu1 .nb,:root main .kumi summary .nb {display:inline-block}
+:root[data-jt] main.yh#main .bd2 .kumi {margin:40px 0 0 !important}
+:root[data-jt] main.yh#main .bd2 .kumi:first-child {margin-top:0 !important}
+:root main .kumi details.guide-detail>summary {gap:4px;padding:22px 40px 22px 0}
+:root main .kumi details.guide-detail>summary:after {top:22px}
+:root main .kumi details.guide-detail>summary>span:first-child {font:500 1.0625rem/1.75 var(--sans) !important;letter-spacing:.03em}
+:root main .kumi details.guide-detail>summary>span:nth-child(2) {font:400 1rem/1.8 var(--min) !important;letter-spacing:.02em;color:color-mix(in srgb,var(--fg) 82%,var(--bg))}
+:root main .kumi details.guide-detail>div {padding:4px 0 36px;font-size:1rem}
+:root[data-jt] main.yh#main .kumi details.guide-detail>div p {margin:0;font:400 1rem/2 var(--min)}
+:root[data-jt] main.yh#main .kumi details.guide-detail>div p+p {margin-top:12px}
+:root main .kumi .uchi {margin:20px 0 0;padding:0}
+:root main .kumi .uchi>div+div {margin-top:20px}
+:root main .kumi .uchi dt {margin:0 0 2px;font:500 .9375rem/1.75 var(--sans);letter-spacing:.03em}
+:root main .kumi .uchi dd {margin:0;font:400 1rem/2 var(--min)}
+:root[data-jt] main.yh#main .bd2 .kumi+.pp {margin-top:40px !important}
+/* 出典の一覧は、ほかの出典と同じ小さい字で */
+:root[data-jt] main.yh#main .bd2 .shutten {margin-top:48px}
+:root[data-jt] main.yh#main .bd2 .shutten .pp {margin:0 !important}
+:root[data-jt] main.yh#main .bd2 .shutten .pp p {margin:4px 0 0 !important;font:500 .8125rem/1.9 var(--sans) !important;letter-spacing:.02em;color:var(--fg2) !important}
+/* 冒頭の図 */
+:root main .zu1 {margin:48px 0 0;padding:0;color:var(--fg);font:500 .875rem/1.7 var(--sans);letter-spacing:.03em}
+:root[data-jt] main.yh#main .zu1 p {margin:0;font:inherit;letter-spacing:inherit;color:inherit}
+:root main .zu1 i,:root main .zu1 em {font-style:normal;display:block}
+:root main .zu1 figcaption {margin-top:24px;font:500 .8125rem/1.8 var(--sans);color:var(--fg2)}
+@media print {:root main .zu1 {break-inside:avoid}:root main .zu1 :is(i,em) {-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 開いた中の細部 */
+:root[data-jt] main.yh#main .kumi .src a {text-decoration:underline 1px var(--line);text-decoration-color:var(--fg2);text-underline-offset:.35em;background-image:none;border-bottom:0}
+:root main .kumi .guide-detail .sd+.sd {margin-left:0}
+:root[data-jt] main.yh#main .kumi :is(#provider-check,.tsugi) {margin:16px 0 0 !important}
+:root[data-jt] main.yh#main .kumi .uchi+.pp {margin-top:28px !important}

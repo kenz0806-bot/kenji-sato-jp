@@ -1,0 +1,48 @@
+main .zu1 {display:block;margin:64px 0 0;max-width:612px;color:var(--fg);break-inside:avoid}
+main .zu1 .nb,main details.guide-detail>summary .nb {display:inline-block}
+main .zu1 :is(ol,li) {margin:0;padding:0;list-style:none}
+:root[data-jt] main.yh#main .bd2 details.guide-detail>div>.rw2:first-child {margin-top:0 !important}
+:root[data-jt] main.yh#main .bd2 details.guide-detail>div {padding-bottom:40px}
+:root[data-jt] main.yh#main .bd2 details.guide-detail>div :is(p,dd) {font:400 var(--j-b)/2 var(--j-min)}
+:root[data-jt] main.yh#main .bd2 :is(.pp,.rw2,figure)+details.guide-detail {margin-top:40px}
+:root[data-jt] main.yh#main .bd2 details.guide-detail+:is(.pp,.rw2) {margin-top:48px !important}
+:root[data-jt] main.yh#main .bd2 .shutten p {font:500 13px/1.9 var(--sans) !important;letter-spacing:.03em;color:var(--fg2) !important;max-width:none !important}
+:root[data-jt] main.yh#main .bd2 .shutten p+p {margin-top:6px !important}
+@media (max-width:700px) {
+  main .zu1 {margin-top:48px}
+}
+:root[data-jt] main.yh#main .bd2 .shutten p .nw {white-space:nowrap !important}
+/* 図：広い業務から評価の範囲を決め、あとはその幅だけで進む */
+main .han .z {display:grid;grid-template-columns:38% minmax(0,1fr)}
+main .han .na {grid-column:1/-1;grid-row:1;font-family:var(--min);font-size:1.375rem;line-height:1.5;letter-spacing:.03em}
+main .han .na i {margin-right:.7em}
+main .han i {font-style:normal;font-family:var(--en);font-size:.875rem;letter-spacing:0}
+main .han .soto {grid-column:2;grid-row:1;align-self:end;justify-self:end;font:500 .8125rem/1.7 var(--sans);letter-spacing:.03em;color:var(--fg2)}
+main .han .obi {grid-column:1/-1;grid-row:2;margin-top:12px;height:14px;background:linear-gradient(var(--fg),var(--fg)) 0 0/38% 100% no-repeat,color-mix(in srgb,var(--fg) 13%,transparent)}
+main .han ol {grid-column:1/-1;grid-row:3;position:relative;padding:14px 0 0}
+main .han ol:before {content:"";position:absolute;left:0;top:0;bottom:0;width:38%;box-sizing:border-box;border:solid var(--line);border-width:0 1px}
+main .han li {display:grid;grid-template-columns:38% auto minmax(0,1fr);align-items:center;min-height:44px;font:500 .9375rem/1.6 var(--sans);letter-spacing:.03em}
+main .han li:before {content:"";height:3px;background:var(--fg);transform-origin:left}
+main .han li>span {padding-left:24px;white-space:nowrap}
+main .han li i {margin-right:.9em;color:var(--fg2)}
+main .han li em {font-style:normal}
+main .han li small {padding-left:16px;font-size:.8125rem;color:var(--fg2)}
+main .han.wait .z:not(.seen) li:before {transform:scaleX(0)}
+main .han.wait .z.seen li:before {transition:transform .7s cubic-bezier(.3,0,.15,1) calc(.2s + var(--i)*.22s)}
+@media (max-width:700px) {
+  main .han .na {font-size:1.25rem}
+  main .han .soto {grid-row:3;margin-top:8px;align-self:start}
+  main .han ol {grid-row:3;padding-top:40px}
+  main .han li {grid-template-columns:38% minmax(0,1fr);font-size:.875rem;padding:4px 0;min-height:36px}
+  main .han li:before {grid-row:1}
+  main .han li>span {padding-left:16px}
+  main .han li small {grid-column:2;padding-left:calc(16px + 2.38em);line-height:1.5}
+}
+/* 朱の点は佐藤だけ。会社の報告書と段階は墨 */
+main.p-jsox-guide [data-reading="report"] .report-path::after {background:var(--fg)}
+main.p-jsox-guide .process-map .phase:last-child::before {color:var(--fg);background:var(--fg)}
+main.p-jsox-guide [data-reading="report"]>div:not(.report-path) {grid-template-columns:8.4em minmax(0,1fr)}
+main.p-jsox-guide [data-reading="report"] strong {text-wrap:balance}
+@media print {main .han li:before {transform:none !important} main .han .obi,main .han li:before {-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+:root[data-jt] main.yh#main .process-map details.guide-detail>div>p+h3 {margin-top:28px}
+@media (max-width:360px) {main.p-jsox-guide [data-reading="report"]>div:not(.report-path) {grid-template-columns:7.3em minmax(0,1fr)}}

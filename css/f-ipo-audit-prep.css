@@ -1,0 +1,34 @@
+main .zu1 {display:block;margin:64px 0 0;max-width:612px;color:var(--fg);break-inside:avoid}
+main .zu1 .nb,main details.guide-detail>summary .nb {display:inline-block}
+main .zu1 :is(ol,li) {margin:0;padding:0;list-style:none}
+:root[data-jt] main.yh#main .bd2 details.guide-detail>div>.rw2:first-child {margin-top:0 !important}
+:root[data-jt] main.yh#main .bd2 details.guide-detail>div {padding-bottom:40px}
+:root[data-jt] main.yh#main .bd2 details.guide-detail>div :is(p,dd) {font:400 var(--j-b)/2 var(--j-min)}
+:root[data-jt] main.yh#main .bd2 :is(.pp,.rw2,figure)+details.guide-detail {margin-top:40px}
+:root[data-jt] main.yh#main .bd2 details.guide-detail+:is(.pp,.rw2) {margin-top:48px !important}
+:root[data-jt] main.yh#main .bd2 .shutten p {font:500 13px/1.9 var(--sans) !important;letter-spacing:.03em;color:var(--fg2) !important;max-width:none !important}
+:root[data-jt] main.yh#main .bd2 .shutten p+p {margin-top:6px !important}
+@media (max-width:700px) {
+  main .zu1 {margin-top:48px}
+}
+:root[data-jt] main.yh#main .bd2 .shutten p .nw {white-space:nowrap !important}
+/* 図：申請する期の直前の2期だけが濃い */
+main .niki .z {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:3px;position:relative}
+main .niki .d {font:500 .9375rem/1.6 var(--sans);letter-spacing:.02em;text-align:center}
+main .niki i {grid-row:2;align-self:end;margin-top:12px;height:6px;background:color-mix(in srgb,var(--fg) 24%,transparent);transform-origin:left}
+main .niki i.k {height:28px;background:var(--fg)}
+main .niki .shu {position:absolute;left:calc(25% - 1px);top:22px;height:58px;width:2px;background:var(--acc)}
+main .niki .na {grid-column:2/4;grid-row:3;margin-top:24px;text-align:center;font-family:var(--min);font-size:1.375rem;line-height:1.5;letter-spacing:.03em}
+main .niki small {grid-row:3;margin-top:10px;font:500 .8125rem/1.7 var(--sans);letter-spacing:.02em;color:var(--fg2);text-align:center}
+main .niki .hi {grid-column:1;text-align:right;padding-right:10px}
+main .niki .shin {grid-column:4}
+main .niki.wait .z:not(.seen) i.k {transform:scaleX(0)}
+main .niki.wait .z.seen i.k {transition:transform .8s cubic-bezier(.3,0,.15,1) .2s}
+main .niki.wait .z.seen i.k+i.k {transition-delay:1s}
+@media (max-width:700px) {
+  main .niki .d {font-size:.875rem}
+  main .niki .na {margin-top:66px;font-size:1.25rem;grid-column:1/-1}
+  main .niki small .nb {display:block;white-space:nowrap}
+  main .niki .shin {letter-spacing:0}
+  main .niki .hi {padding-right:6px}
+}

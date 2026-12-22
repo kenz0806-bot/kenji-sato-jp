@@ -1,0 +1,12 @@
+/* お顔のある段だけ、見出しを追従させない（追従すると、お顔の写真に見出しが重なる） */
+@media (min-width:900px) {
+  main .doc>section.kotoba>.jh2 {position:static}
+  main .kotoba .st p {text-align:start}
+  /* 最後の行を開いたときも、赤い線を途切れさせない */
+  main .dankai .dan:last-child details[open]:last-of-type .d-s:before {bottom:-20px}
+}
+/* スマホでは、開いても赤い線は言葉の高さまで */
+@media (max-width:899px) {
+  main .dankai details.guide-detail[open] .d-s:before {bottom:.35em}
+}
+@media (min-width:900px) {main .scope #application-period {margin-top:20px}}

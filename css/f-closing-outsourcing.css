@@ -1,0 +1,51 @@
+/* 決算の委託：長い線＝会社、短い線＝委託先 */
+main .itaku {--a:28%;--b:62%}
+main .itaku .kaisha {position:relative;display:grid;grid-template-columns:var(--b) minmax(0,1fr);align-items:end}
+:root[data-jt] main.yh#main .itaku .na {font:400 1.125rem/1.6 var(--min);letter-spacing:.06em}
+main .itaku .sen {height:3px;background:var(--fg);transform-origin:0 50%}
+main .itaku .kaisha .sen {grid-column:1/-1;margin-top:12px}
+main .itaku .soto {position:relative;padding:28px 0 0 var(--a)}
+main .itaku .soto .sen {width:calc((var(--b) - var(--a))*100/72);margin-top:8px;background:var(--acc)}
+:root[data-jt] main.yh#main .itaku .soto p {padding-left:14px}
+:root[data-jt] main.yh#main .itaku .soto .b {margin-top:10px;padding-left:0}
+main .itaku :is(.oriru,.modoru) {position:absolute;top:0;height:calc(28px + 1.8rem + 8px);width:1px;background:var(--fg2)}
+main .itaku .oriru {left:var(--a)}
+main .itaku .modoru {left:calc(var(--b) - 1px)}
+main .itaku :is(.oriru,.modoru):after {content:"";position:absolute;left:-3px;width:7px;height:7px;box-sizing:border-box;border:solid var(--fg2);border-width:0 1.5px 1.5px 0}
+main .itaku .oriru:after {bottom:4px;transform:rotate(45deg)}
+main .itaku .modoru:after {top:5px;transform:rotate(225deg)}
+@media (min-width:600px) {main .itaku {font-size:1rem}}
+/* 会社の線は初めから途切れない。見えたとき、委託先の線だけが引かれる */
+main .itaku.wait .kaisha:not(.seen)~.soto .sen {transform:scaleX(0)}
+main .itaku.wait .kaisha.seen~.soto .sen {transition:transform 1.2s cubic-bezier(.3,0,.2,1) .3s}
+/* 開閉の行：名前と、要点を1行。続きは開いて読む */
+:root main .zu1 .nb,:root main .kumi summary .nb {display:inline-block}
+:root[data-jt] main.yh#main .bd2 .kumi {margin:40px 0 0 !important}
+:root[data-jt] main.yh#main .bd2 .kumi:first-child {margin-top:0 !important}
+:root main .kumi details.guide-detail>summary {gap:4px;padding:22px 40px 22px 0}
+:root main .kumi details.guide-detail>summary:after {top:22px}
+:root main .kumi details.guide-detail>summary>span:first-child {font:500 1.0625rem/1.75 var(--sans) !important;letter-spacing:.03em}
+:root main .kumi details.guide-detail>summary>span:nth-child(2) {font:400 1rem/1.8 var(--min) !important;letter-spacing:.02em;color:color-mix(in srgb,var(--fg) 82%,var(--bg))}
+:root main .kumi details.guide-detail>div {padding:4px 0 36px;font-size:1rem}
+:root[data-jt] main.yh#main .kumi details.guide-detail>div p {margin:0;font:400 1rem/2 var(--min)}
+:root[data-jt] main.yh#main .kumi details.guide-detail>div p+p {margin-top:12px}
+:root main .kumi .uchi {margin:20px 0 0;padding:0}
+:root main .kumi .uchi>div+div {margin-top:20px}
+:root main .kumi .uchi dt {margin:0 0 2px;font:500 .9375rem/1.75 var(--sans);letter-spacing:.03em}
+:root main .kumi .uchi dd {margin:0;font:400 1rem/2 var(--min)}
+:root[data-jt] main.yh#main .bd2 .kumi+.pp {margin-top:40px !important}
+/* 出典の一覧は、ほかの出典と同じ小さい字で */
+:root[data-jt] main.yh#main .bd2 .shutten {margin-top:48px}
+:root[data-jt] main.yh#main .bd2 .shutten .pp {margin:0 !important}
+:root[data-jt] main.yh#main .bd2 .shutten .pp p {margin:4px 0 0 !important;font:500 .8125rem/1.9 var(--sans) !important;letter-spacing:.02em;color:var(--fg2) !important}
+/* 冒頭の図 */
+:root main .zu1 {margin:48px 0 0;padding:0;color:var(--fg);font:500 .875rem/1.7 var(--sans);letter-spacing:.03em}
+:root[data-jt] main.yh#main .zu1 p {margin:0;font:inherit;letter-spacing:inherit;color:inherit}
+:root main .zu1 i,:root main .zu1 em {font-style:normal;display:block}
+:root main .zu1 figcaption {margin-top:24px;font:500 .8125rem/1.8 var(--sans);color:var(--fg2)}
+@media print {:root main .zu1 {break-inside:avoid}:root main .zu1 :is(i,em) {-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* 開いた中の細部 */
+:root[data-jt] main.yh#main .kumi .src a {text-decoration:underline 1px var(--line);text-decoration-color:var(--fg2);text-underline-offset:.35em;background-image:none;border-bottom:0}
+:root main .kumi .guide-detail .sd+.sd {margin-left:0}
+:root[data-jt] main.yh#main .kumi :is(#provider-check,.tsugi) {margin:16px 0 0 !important}
+:root[data-jt] main.yh#main .kumi .uchi+.pp {margin-top:28px !important}

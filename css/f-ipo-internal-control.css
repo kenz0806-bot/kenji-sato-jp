@@ -1,0 +1,47 @@
+main .zu1 {display:block;margin:64px 0 0;max-width:612px;color:var(--fg);break-inside:avoid}
+main .zu1 .nb,main details.guide-detail>summary .nb {display:inline-block}
+main .zu1 :is(ol,li) {margin:0;padding:0;list-style:none}
+:root[data-jt] main.yh#main .bd2 details.guide-detail>div>.rw2:first-child {margin-top:0 !important}
+:root[data-jt] main.yh#main .bd2 details.guide-detail>div {padding-bottom:40px}
+:root[data-jt] main.yh#main .bd2 details.guide-detail>div :is(p,dd) {font:400 var(--j-b)/2 var(--j-min)}
+:root[data-jt] main.yh#main .bd2 :is(.pp,.rw2,figure)+details.guide-detail {margin-top:40px}
+:root[data-jt] main.yh#main .bd2 details.guide-detail+:is(.pp,.rw2) {margin-top:48px !important}
+:root[data-jt] main.yh#main .bd2 .shutten p {font:500 13px/1.9 var(--sans) !important;letter-spacing:.03em;color:var(--fg2) !important;max-width:none !important}
+:root[data-jt] main.yh#main .bd2 .shutten p+p {margin-top:6px !important}
+@media (max-width:700px) {
+  main .zu1 {margin-top:48px}
+}
+:root[data-jt] main.yh#main .bd2 .shutten p .nw {white-space:nowrap !important}
+/* 図：始める所は、いまの取引の流れ（太い帯）。規程は、その先 */
+main .haji .na {font-family:var(--min);font-size:1.375rem;line-height:1.5;letter-spacing:.03em}
+main .haji ol {position:relative;height:72px;margin-top:14px}
+main .haji ol:before {content:"";position:absolute;left:0;top:4px;width:50%;height:12px;background:var(--fg);transform-origin:left}
+main .haji ol:after {content:"";position:absolute;left:50%;right:0;top:9px;height:2px;background:var(--fg2);transform-origin:left}
+main .haji li {position:absolute;left:var(--x);top:32px;transform:translateX(-50%);white-space:nowrap;font:500 .875rem/1.7 var(--sans);letter-spacing:.02em}
+main .haji li:first-child {transform:none} main .haji li:last-child {left:auto;right:0;transform:none}
+main .haji li.s {color:var(--fg2)}
+main .haji li:before {content:"";position:absolute;left:50%;top:-28px;width:2px;height:12px;background:var(--bg);z-index:1}
+main .haji li:first-child:before {left:0;top:-38px;height:32px;background:var(--acc)}
+main .haji li:nth-child(4):before {display:none}
+main .haji li.s:before {background:var(--fg2)}
+main .haji li:last-child:before {left:auto;right:0}
+main .haji.wait .z:not(.seen) ol:before,main .haji.wait .z:not(.seen) ol:after {transform:scale(var(--sx,0),var(--sy,1))}
+main .haji.wait .z.seen ol:before {transition:transform 1.1s cubic-bezier(.3,0,.15,1) .2s}
+main .haji.wait .z.seen ol:after {transition:transform .7s cubic-bezier(.3,0,.15,1) 1.2s}
+@media (max-width:700px) {
+  main .haji .na {font-size:1.25rem;margin-left:32px}
+  main .haji {--sx:1;--sy:0}
+  main .haji ol {height:252px;margin-top:10px}
+  main .haji ol:before {top:0;left:0;width:12px;height:144px;transform-origin:top}
+  main .haji ol:after {left:5px;right:auto;top:144px;bottom:24px;width:2px;height:auto;transform-origin:top}
+  main .haji li,main .haji li:last-child {left:32px;right:auto;top:calc(var(--n)*40px);transform:none;font-size:.9375rem}
+  main .haji li.s {top:calc(var(--n)*40px + 16px)}
+  main .haji li:before,main .haji li:last-child:before {left:-32px;right:auto;top:-8px;width:12px;height:2px}
+  main .haji li:first-child:before {left:-36px;top:-1px;width:20px;height:2px}
+  main .haji li.s:before,main .haji li.s:last-child:before {left:-32px;top:.8em}
+}
+@media print {main .haji ol:before,main .haji ol:after {transform:none !important}}
+/* 規則・審査・目安は、上下の順ではなく、分け方。線の図をやめ、罫線だけの一覧に */
+main.p-ipo-internal-control [data-reading="grounds"] details.guide-detail {padding-left:0;border-top:1px solid var(--line)}
+main.p-ipo-internal-control [data-reading="grounds"] details.guide-detail:last-child {border-bottom:1px solid var(--line)}
+main.p-ipo-internal-control [data-reading="grounds"] details.guide-detail:before,main.p-ipo-internal-control [data-reading="grounds"] details.guide-detail:after {display:none}

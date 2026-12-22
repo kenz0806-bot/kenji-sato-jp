@@ -1,0 +1,10 @@
+/* 増減分析：率と金額で、大小が入れ替わる図を最初に見せる */
+main#main figure.variance.zu1 {margin:64px 0 0;width:min(100%,420px)}
+main#main .variance.zu1 svg {width:112.5%;max-width:none;margin-left:-6.25%}
+main#main .variance.zu1 figcaption {margin:20px 0 0;font:500 .8125rem/1.8 var(--sans);letter-spacing:.03em;color:var(--fg2)}
+main#main .variance.zu1 figcaption .nb {display:inline-block}
+main#main .variance.wait svg:not(.seen) g circle {fill-opacity:0}
+main#main .variance.wait svg.seen g circle {transition:fill-opacity 1.4s ease .3s}
+main#main .doc>.blk2:first-child {padding-top:var(--ys)!important}
+@media (max-width:700px) {main#main figure.variance.zu1 {margin-top:48px}}
+@media print {main#main .variance g circle {fill-opacity:.08!important}}
