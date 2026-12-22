@@ -35,12 +35,12 @@ main .dankai .d-k:before {content:"";position:absolute;left:1px;top:.85rem;width
 main .dankai details.guide-detail>div {width:100%;max-width:44rem;margin-left:2.1rem;padding:8px 0 40px;box-sizing:border-box}
 main .dankai details[open] .d-s:before {bottom:-20px}
 main .roku .ato {margin-top:32px}
-main.p-jsox-ipo .doc .bd2>:is(.pp,dl)+details.guide-detail {margin-top:32px}
-main.p-jsox-ipo #s7 ol.shindan {margin-top:36px}
-main.p-jsox-ipo .kotoba .pp p {text-align:start !important;text-justify:none}
+main:has(.dankai) .doc .bd2>:is(.pp,dl)+details.guide-detail {margin-top:32px}
+main:has(.dankai) #s7 ol.shindan {margin-top:36px}
+main:has(.dankai) .kotoba .pp p {text-align:start !important;text-justify:none}
 @media (min-width:900px) {
-  main.p-jsox-ipo>.scope {display:grid}
-  main.p-jsox-ipo>.scope .audience {grid-column:2;display:flex;padding-top:0;margin-bottom:0}
+  main:has(.dankai)>.scope {display:grid}
+  main:has(.dankai)>.scope .audience {grid-column:2;display:flex;padding-top:0;margin-bottom:0}
 }
 @media (min-width:1100px) {
   main .mata {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--between)}
@@ -127,6 +127,61 @@ main #s6 .tbw+.pp {margin-top:28px}
   main .dankai :is(.d-s,.d-k) {padding-right:8px;font-size:.9375rem !important}
 }
 @media print {main .dankai details.guide-detail>div {margin-left:0;padding-left:0} main .dankai details.guide-detail>div:before {display:none}}
-main.p-jsox-ipo #s9 .fq {max-width:none}
+main:has(.dankai) #s9 .fq {max-width:none}
 main .dankai details.guide-detail>div.bd2 h3 {margin:0 0 .6em}
 main .dankai details.guide-detail>div.bd2 h3+p {margin-top:0 !important}
+
+/* 決算と開示の流れ：資料がそろうほど点が満ち、そろった所から1本の線になる */
+main .nagare {grid-column:1/-1;width:100%;margin:0}
+main .nagare .nb {display:inline-block}
+main .nagare .say {margin:0 0 56px !important}
+main .soro {display:flex;align-items:center;height:12px;margin:0 0 36px}
+main .soro span {display:flex;flex:0 0 66.667%;justify-content:space-between;align-items:center;padding-right:min(3.2%,28px);box-sizing:border-box}
+main .soro i {flex:none;width:9px;height:9px;box-sizing:border-box;border:1.5px solid var(--fg2);border-radius:50%}
+main .soro i.m {border-color:var(--fg);background:var(--fg)}
+main .soro i:first-child {width:12px;height:12px;border-color:var(--acc);background:var(--acc)}
+main .soro b {flex:1;height:2px;background:var(--fg);transform-origin:left}
+main .nagare.wait .soro:not(.seen) i.m {background:transparent}
+main .nagare.wait .soro:not(.seen) b {transform:scaleX(0)}
+main .nagare.wait .soro.seen i.m {transition:background-color .5s ease calc(.3s + var(--i)*.09s)}
+main .nagare.wait .soro.seen b {transition:transform 1.4s cubic-bezier(.3,0,.15,1) 2s}
+main .nagare ol {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0}
+main .nagare li {margin:0;padding:0 40px 0 0}
+main .nagare h3 {margin:0 !important;display:flex;align-items:baseline;gap:.7em;font-family:var(--min) !important;font-weight:400 !important;font-size:1.5rem !important;line-height:1.5;letter-spacing:.03em}
+main .nagare h3 i {font-style:normal;font-family:var(--en);font-size:.875rem;letter-spacing:0}
+main .nagare dl {margin:24px 0 0;display:grid;gap:18px}
+main .nagare dt {font:500 .8125rem/1.7 var(--sans);letter-spacing:.04em;color:var(--fg2)}
+main .nagare dd {margin:2px 0 0;font-size:1.0625rem !important;line-height:1.85 !important;color:var(--fg)}
+main .nagare .owari {margin:64px 0 0;max-width:none;font-family:var(--min) !important;font-weight:400 !important;font-size:1.0625rem;line-height:2}
+@media (max-width:899px) {
+  main .nagare .say {margin-bottom:36px !important}
+  main .soro i {width:7px;height:7px} main .soro i:nth-child(3n) {display:none}
+  main .nagare ol {grid-template-columns:minmax(0,1fr);row-gap:44px}
+  main .nagare li {padding:0}
+  main .nagare h3 {font-size:1.375rem !important}
+  main .nagare dl {margin-top:14px;gap:12px}
+  main .nagare .owari {margin-top:44px}
+}
+@media print {main .soro b {transform:none !important} main .nagare li {break-inside:avoid}}
+/* 表の別の形：いただくもの（白い丸）→お渡しするもの（赤い線） */
+main .dankai.ukeru {--c:38% 27% minmax(0,1fr) 24px}
+main .ukeru .dan-h>span:nth-child(2) {color:var(--fg)} main .ukeru .dan-h>span:nth-child(3) {color:var(--acc)}
+main .ukeru .dan-h+.dan details:first-of-type .d-s:after {top:-24px}
+@media (min-width:900px) {main .dankai.ukeru details.guide-detail>div {margin-left:65%}}
+@media (max-width:899px) {
+  main .ukeru .dan-h>span:nth-child(2):before {left:0;top:.45em;bottom:auto;width:9px;height:9px;box-sizing:border-box;border:1.5px solid var(--fg);border-radius:50%;background:none}
+  main .ukeru .dan-h>span:nth-child(3):before {left:3px;top:.3em;bottom:.2em;width:2px;height:auto;border:0;border-radius:0;background:var(--acc)}
+  main .dankai.ukeru .d-k {margin-top:12px} main .dankai.ukeru .d-s {margin-top:4px}
+}
+@media print {main .dankai.ukeru details.guide-detail>div {margin-left:0}}
+/* 二人への問い：線画ではなく、言葉の位置で見せる */
+main .futari {margin:24px 0 32px !important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;max-width:40rem}
+main .futari dt {font:500 .875rem/1.7 var(--sans);letter-spacing:.04em;color:var(--fg2)}
+main .futari dd {margin:4px 0 0;font-family:var(--min) !important;font-size:1.3125rem !important;line-height:1.7 !important;letter-spacing:.02em}
+main .futari .nb {display:inline-block}
+@media (max-width:599px) {main .futari {grid-template-columns:minmax(0,1fr)}}
+main .roku .ato>details.guide-detail+.rw2 {margin-top:0;border-top:0} main .roku .ato>details.guide-detail+.rw2>div:first-child {border-top:0}
+main .kotoba .bd2>.pp+.futari dt {margin:0}
+main .tsugi {margin-top:56px} main .tsugi>.pp {margin-top:24px}
+main .dankai .bd2>.d-toi {margin:0 0 .8em !important;font-family:var(--min) !important;font-weight:400 !important;font-size:1.125rem !important;line-height:1.7}
+main .ukeru details.guide-detail>summary {align-items:baseline}
