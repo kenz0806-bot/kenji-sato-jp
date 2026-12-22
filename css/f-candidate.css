@@ -1,2 +1,4 @@
 /* 文の中のリンクで、行の間隔が広がらないようにする */
 :root:root main.p-candidate .bd2 dl.rw2 dd a.lk:not([href^="mailto"]) {display:inline !important;padding-block:0 !important;line-height:inherit !important}
+/* 並んだ2つのリンクの、字の大きさと高さをそろえる */
+:root:root main#main .acts>.ln.ln {font-size:1rem !important;line-height:1.85 !important;letter-spacing:.06em !important;padding:8px 0 5px !important;align-items:center;box-sizing:border-box;min-height:44px}

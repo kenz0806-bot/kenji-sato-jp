@@ -11,3 +11,5 @@ main.p-ai #matching-example .rw2 {margin:0;border:0}
 main.p-ai #matching-example .rw2>div:first-child {border-top:0;padding-top:0}
 main.p-ai #matching-example .rw2>div:last-child {border-bottom:0;padding-bottom:0}
 main.p-ai #it-requirements>div>p+ul {margin-top:var(--within)}
+/* 一覧の最後の線と、次の段の線が続かないように */
+main#main .scope-facts>div:last-child {border-bottom:0 !important}

@@ -32,3 +32,10 @@ main .niki.wait .z.seen i.k+i.k {transition-delay:1s}
   main .niki .shin {letter-spacing:0}
   main .niki .hi {padding-right:6px}
 }
+/* 開始日の文字は、赤い線の真下に */
+main .niki .shu {height:44px}
+main .niki .hi {justify-self:end;transform:translateX(50%);padding-right:0;text-align:center}
+main .niki .hi .nb {display:block;white-space:nowrap}
+@media (max-width:700px) {main .niki .hi {padding-right:0}}
+/* この段だけ短く折れていたのを、ほかの段落と同じ流し方に */
+:root[data-jt] main.yh#main #s3 .pp p .nb {display:inline}

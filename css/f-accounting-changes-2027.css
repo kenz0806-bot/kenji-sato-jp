@@ -21,7 +21,8 @@ main#main .kumi>div>span {position:relative;z-index:1;display:block;width:fit-co
 main#main .kumi i {display:block;height:12px;margin-left:-14px;box-sizing:border-box;transform-origin:left}
 main#main .kettei i {background:var(--fg)}
 main#main .an i {border:1.5px solid var(--fg);background:var(--bg);position:relative}
-main#main .an .ato {padding:0} main#main .an .ato>span {margin-left:auto;padding:0 0 0 8px} main#main .an .ato i {margin-left:75%}
+/* 名前は年度末の線の手前、帯と同じ高さに置き、線を切らない */
+main#main .an .ato {display:grid;grid-template-columns:75% minmax(0,1fr);align-items:center;padding:0} main#main .an .ato>span {margin:0 0 0 auto;padding:0 10px 0 0} main#main .an .ato i {margin-left:0}
 main#main .zu1 figcaption {margin:28px 0 0;font:500 .8125rem/1.8 var(--sans);letter-spacing:.03em;color:var(--fg2)}
 main#main .jiku.wait .jk:not(.seen) i {transform:scaleX(0)}
 main#main .jiku.wait .jk.seen i {transition:transform 1.1s cubic-bezier(.3,0,.2,1) .2s}

@@ -3,3 +3,7 @@
 /* 出典の行頭をそろえる */
 main#main #assurance .sd+.sd {margin-left:0}
 main#main #assurance details .p-src {margin-top:0}
+/* よくあるご質問の線を、下の段と同じ右端に */
+:root[data-jt] main#main #s-faq .fq {max-width:none}
+/* スマホ：比較の表の小さな見出しを読める大きさに */
+@media (max-width:899px) {:root[data-jt] main#main #assurance .tb td:before {font-size:13px !important;letter-spacing:.02em !important;color:var(--fg2) !important}}

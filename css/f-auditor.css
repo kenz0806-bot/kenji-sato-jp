@@ -1,2 +1,6 @@
 /* 画面が狭いパソコンでも、「内容を決める」を途中で折らない */
 @media (min-width:900px) and (max-width:1199px) {main #duties .pass-pair {column-gap:10px;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}}
+/* 字の間を広げずに、左をそろえる */
+main .bd2 .pp p {text-align:start !important;text-justify:none}
+/* 「担当しました。」を途中で折らない */
+main .rows3 p>.nb {display:inline-block}

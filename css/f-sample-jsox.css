@@ -39,7 +39,7 @@ main#main .koutei ul li {position:relative}
   main#main .koutei ul {display:contents}
   main#main .koutei ul li {padding:20px 20px 28px}
   main#main .koutei ul li:before {content:"";position:absolute;left:-1px;right:20px;top:0;height:6px;background:var(--fg);transform-origin:left}
-  main#main .koutei ul .tsu:before,main#main .koutei>ol>li:last-child ul li:before {right:0}
+  main#main .koutei ul .tsu:before {right:0}
 }
 @media (max-width:899px) {
   main#main .koutei>ol>li {position:relative;padding-top:26px}
@@ -81,3 +81,5 @@ main#main .koutei.wait ol.seen :is(li):before,main#main .koutei.wait ol.seen>li:
 
 /* 工程表の段は、見出しを追従させない（送ると図に重なるため） */
 @media (min-width:900px) {main#main #s4>.jh2 {position:static !important}}
+/* 文中のリンクが、行の間を押し広げないように */
+main#main #s1 dd a.lk {display:inline}

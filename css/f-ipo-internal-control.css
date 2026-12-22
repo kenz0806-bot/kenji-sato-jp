@@ -45,3 +45,11 @@ main .haji.wait .z.seen ol:after {transition:transform .7s cubic-bezier(.3,0,.15
 main.p-ipo-internal-control [data-reading="grounds"] details.guide-detail {padding-left:0;border-top:1px solid var(--line)}
 main.p-ipo-internal-control [data-reading="grounds"] details.guide-detail:last-child {border-bottom:1px solid var(--line)}
 main.p-ipo-internal-control [data-reading="grounds"] details.guide-detail:before,main.p-ipo-internal-control [data-reading="grounds"] details.guide-detail:after {display:none}
+/* スマホ：四つの記録に、同じ長さの帯を一つずつ */
+@media (max-width:700px) {
+  main .haji ol {margin-top:16px}
+  main .haji ol:before {top:-6px;height:158px}
+  main .haji ol:after {top:152px}
+  main .haji li:nth-child(4):before {display:block}
+  main .haji li:first-child:before {top:-7px}
+}

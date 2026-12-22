@@ -127,7 +127,8 @@ main #s6 .tbw+.pp {margin-top:28px}
   main .dankai :is(.d-s,.d-k) {padding-right:8px;font-size:.9375rem !important}
 }
 @media print {main .dankai details.guide-detail>div {margin-left:0;padding-left:0} main .dankai details.guide-detail>div:before {display:none}}
-main:has(.dankai) #s9 .fq {max-width:none}
+/* よくあるご質問の右端を、上の一覧とそろえる */
+:root[data-jt] main#main .bd2 .fq {max-width:none}
 main .dankai details.guide-detail>div.bd2 h3 {margin:0 0 .6em}
 main .dankai details.guide-detail>div.bd2 h3+p {margin-top:0 !important}
 
@@ -195,3 +196,7 @@ main .tsugi>details.guide-detail {margin-top:36px !important}
 @media (max-width:899px) {
   main .dankai .dan details[open] .d-s:before,main .dankai .dan:last-child details[open]:last-of-type .d-s:before {bottom:.35em}
 }
+/* 出典が2件以上のとき、2件目からの字下げをなくす */
+main#main .guide-detail .sds > .sd + .sd {margin-left:0}
+/* 最後の質問の線は、節の区切り線と重なって空の帯に見えるので引かない */
+:root[data-jt] main#main .fq > details:last-child {border-bottom:0}

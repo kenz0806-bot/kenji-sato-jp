@@ -1,2 +1,10 @@
 /* 文の中のリンクで、行の間隔が広がらないようにする */
 :root:root main.p-office #s5 dl.rw2 dd a.lk.lk {display:inline !important;padding-block:0 !important;line-height:inherit !important}
+/* 決算・開示支援でお引き受けすることを、ひとまとまりずつ行を分ける */
+main.p-office #s3 .ks {display:block}
+main.p-office #s3 .ks+.ks {margin-top:8px}
+main.p-office #s3 .ks~.office-example {display:block;margin-top:8px}
+main.p-office #s3 .ks~.office-example br {display:none}
+@media print {main.p-office #s3 .ks+.ks {margin-top:0} main.p-office #s3 .ks~.office-example {display:none !important}}
+/* 並んだ2つのリンクの、字の大きさと高さをそろえる */
+:root:root main#main .acts>.ln.ln {font-size:1rem !important;line-height:1.85 !important;letter-spacing:.06em !important;padding:8px 0 5px !important;align-items:center;box-sizing:border-box;min-height:44px}

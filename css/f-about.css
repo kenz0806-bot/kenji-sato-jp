@@ -3,3 +3,6 @@
 /* 下線を、字の下だけに引く */
 :root:root main#main #registration-check dd a.lk.lk {display:inline !important}
 :root:root main#main #registration-check dd br {display:block;content:"";margin-top:var(--within)}
+/* 二つの円の札：日本語を読める大きさに。スマホの英字も13px以上に */
+main .venn .tt {font-size:15px;letter-spacing:.6px}
+@media (max-width:899px) {main .venn .en {font-size:36px}}
