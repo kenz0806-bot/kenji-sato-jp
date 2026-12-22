@@ -965,3 +965,16 @@ main .document-pair a>span:last-child {grid-column:2;word-break:keep-all}
 @media screen {
   main.p-office .registers a:is(:focus-visible,:active) .register-name {text-decoration-color:currentColor}
 }
+
+/* 文末の述語を途中で折らない。開いた欄の文は、パソコンでは左でそろえる */
+:root:root:root main#main .nw.bm {white-space:nowrap !important}
+@media (min-width:768px) {html:root main#main details :is(p,li,dd):not(.d-toi) {text-align:start !important;text-justify:none}}
+main .guide-end+details.guide-detail {margin-top:32px !important}
+html:root main#main .bd2>details.guide-detail>div>dl.rw2:last-child>div:last-child {border-bottom:0}
+html:root main.p-online .bd2>details.guide-detail>summary::after {font-size:20px}
+/* 印刷：節の余白を詰め、線だけの頁を作らない */
+@media print {
+  html:root:root main#main .blk2 {padding-block:7mm !important;margin-block:0 !important}
+  html:root:root main#main .blk2>.bd2 {padding-bottom:0 !important;margin-bottom:0 !important}
+  html:root:root main#main :is(.jh2,.dan-n) {break-after:avoid}
+}
