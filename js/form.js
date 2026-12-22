@@ -213,7 +213,9 @@
       }
       else {
         e.textContent = ''; e.hidden = true; el[key].removeAttribute('aria-invalid');
-        if (msg.textContent === INVALID && !form.querySelector('[aria-invalid="true"]')) say('');
+        if (msg.textContent.indexOf(INVALID) === 0 && !form.querySelector('[aria-invalid="true"]')) {
+          say(uncertain ? EARLIER + ASK_BY_MAIL : '', uncertain);
+        }
       }
     }
 
@@ -340,7 +342,7 @@
       } else if (key === 'message' && value.length < 5) {
         error = 'ご相談内容を5文字以上でお書きください。';
       } else if (key === 'name' && !value) error = 'お名前をご入力ください。';
-      else if (key === 'email') error = emailError(value);
+      else if (key === 'email') error = emailError(tidyEmail(value));
       mark(key, error);
       return !error;
     }
@@ -466,10 +468,17 @@
         // 結果を読み取れない応答や、前回の結果が不明なままの再試行では、不達を断定しない。
         if (!res || (res.ok !== false && res.error !== 'invalid' && res.error !== 'busy')) throw new Error('unknown');
         if (!uncertain) historyFlag('askPending', false);
-        if (res.error === 'invalid' && res.fields) {
+        if (res.error === 'invalid') {
+          // 返答の順序にかかわらず、画面の上から直せるようにする。
           var first = '';
-          for (var k in res.fields) if (el[k]) { mark(k, res.fields[k]); first = first || k; }
-          fail(uncertain ? INVALID + EARLIER + ASK_BY_MAIL : INVALID, first);
+          fieldOrder.forEach(function (key) {
+            var text = res.fields && res.fields[key];
+            if (typeof text !== 'string' || !text.trim()) return;
+            mark(key, text);
+            first = first || key;
+          });
+          if (first) fail(uncertain ? INVALID + EARLIER + ASK_BY_MAIL : INVALID, first);
+          else fail('今回は送信できませんでした。' + (uncertain ? EARLIER : '') + TO_MAIL);
         } else if (uncertain) {
           // 今回の拒否と、応答を受け取れなかった前の送信を区別する。
           var reason = res.error === 'busy' ? '混み合っているため、今回は送信できませんでした。' : '今回は送信できませんでした。';
@@ -580,7 +589,7 @@
     },
     cfo: {
       s: "ご相談：社外CFOについて",
-      b: "経営会議で何を決めるかに合わせて、毎月見る数字を絞りたいと考えています。社外CFOにはどこまでお願いできますか。",
+      b: "社外CFOにはどこまでお願いできますか。社内との分担や、費用の決まり方も伺いたいです。",
       label: "社外CFO"
     },
     lease: {
@@ -705,6 +714,7 @@
   scene("fraud-check", "fraud", "過年度の自主点検を検討しています。対象とする期間や取引の決め方と、点検の進め方を相談したいです。", "過年度の自主点検");
   scene("fraud-3", "fraud", "再発防止策を検討しています。原因の分析と内部統制の見直しについて相談したいです。", "再発防止策");
   scene("iaudit-1", "iaudit", "内部監査とJ-SOXの評価で同じ資料を使う場合、それぞれの目的に照らして、共通で済む作業と別々に確かめる点をどう分ければよいでしょうか。");
+  scene("iaudit-fees", "iaudit", "内部監査の一部をお願いする場合、監査の範囲や頻度、社内との分担によって費用はどう変わりますか。", "内部監査の範囲と費用");
   scene("iaudit-3", "iaudit", "内部監査の計画から報告まで、どの作業をお願いできますか。社内で判断することも確認したいです。");
   scene("iaudit-2", "iaudit", "上場審査に向けて、内部監査の体制を整えたいと考えています。今の人員でどう分担し、計画を立てればよいでしょうか。");
   scene("ipo-1", "ipo", "上場準備で、どの課題から手をつけるか迷っています。期限と今の体制を踏まえて、進める順番を相談できますか。");
