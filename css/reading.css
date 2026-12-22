@@ -1,0 +1,112 @@
+/* 説明図の文字も本文と同じように選択、拡大、印刷できる。 */
+main figure[data-reading]:not(.process-map) {
+  margin:var(--between) 0;
+  max-width:42rem;
+  min-width:0;
+  font:500 var(--t2)/1.8 var(--sans);
+  letter-spacing:.025em;
+  text-align:start;
+  text-wrap:pretty;
+  color:var(--fg);
+  break-inside:avoid;
+}
+main .bd2>figure[data-reading]:first-child {margin-block-start:0}
+main .st>li>:is(figure[data-reading],#monthly-cost-steps) {grid-column:2;min-width:0}
+main #monthly-cost-steps,main #provider-check,main #meeting-method {margin-block:1.5em}
+main #monthly-cost-steps {margin-top:0}
+main #monthly-cost-steps>summary,main #provider-check>summary,main #meeting-method>summary {font:500 var(--t2)/1.8 var(--sans)!important}
+main #monthly-cost-steps .rw2 {margin:0}
+main #monthly-cost-steps .rw2>div:first-child {border-top:0}
+main #provider-check>div p {font:400 var(--j-b)/var(--j-lh) var(--j-min)}
+main #meeting-method+.rw2 {margin-top:var(--between)}
+main figure[data-reading] strong {font-weight:600}
+main figure[data-reading] figcaption {font:500 var(--t1)/1.85 var(--sans);color:var(--fg2)}
+main figure[data-reading] svg {display:block;max-width:100%}
+@media screen and (max-width:639px) {
+  main .process .consult-route[data-reading] li {display:grid;grid-template-columns:clamp(40px,14vw,64px) minmax(0,1fr)}
+  main .process .consult-route[data-reading] .route-station {display:block}
+  main .process .consult-route[data-reading] li:not(:last-child) .route-station::after {top:clamp(48px,15vw,66px)}
+  main .process .consult-route[data-reading] li>div {padding-left:0}
+  main .process .consult-route[data-reading] h3 {grid-template-columns:2em minmax(0,1fr);margin-left:0}
+  main .process .consult-route[data-reading] p {text-wrap:pretty}
+}
+/* 同じ位置の明細を追う。 */
+main figure[data-reading="ledgers"] {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+main [data-reading="ledgers"]>div {display:grid;justify-items:center;gap:var(--within);font-size:var(--t1)}
+main [data-reading="ledgers"] svg {width:78%;max-width:6.5rem;height:auto}
+main [data-reading="ledgers"] span {text-wrap:balance}
+/* 左の二つの条件を、右の判断につなぐ。 */
+main figure[data-reading="converge"] {
+  display:grid;align-items:center;gap:var(--within);
+  grid-template-columns:minmax(0,1.75fr) minmax(24px,.46fr) minmax(0,1fr)
+}
+main [data-reading="converge"]>div:first-child {display:grid;grid-template-rows:1fr 1fr;align-items:center;row-gap:var(--within)}
+main [data-reading="converge"]>div:last-child {text-align:center;text-wrap:balance}
+main [data-reading="converge"] svg {height:100%;width:100%;opacity:.65;max-height:10em}
+/* 左右に担当を並べ、受け渡しの向きを示す。 */
+main [data-reading] .pass-pair {
+  display:grid;align-items:baseline;gap:var(--within);
+  grid-template-columns:minmax(0,1fr) minmax(20px,.33fr) minmax(0,1fr)
+}
+main [data-reading] .pass-pair strong {display:block;margin-bottom:.5em}
+main [data-reading] .pass-pair>span {align-self:start;margin-top:.9em;position:relative;border-top:1px solid currentColor;opacity:.65}
+main [data-reading] .pass-pair>span::after {
+  content:"";position:absolute;right:0;top:-.5px;width:6px;height:6px;
+  border:solid currentColor;border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg)
+}
+main [data-reading] figcaption+.pass-pair,main [data-reading] .pass-pair+.pass-pair {margin-top:1.5em}
+main #audit-fees .pass-pair {grid-template-columns:minmax(0,1fr) minmax(20px,.25fr) minmax(0,1.9fr)}
+main #duties .statute {font:400 var(--t1)/1.9 var(--sans);color:var(--fg2)}
+/* 報告書を境に、評価と監査を読み分ける。 */
+main [data-reading="report"]>div {
+  display:grid;grid-template-columns:5em 1fr;align-items:baseline;gap:var(--within)
+}
+main [data-reading="report"] .report-path {
+  position:relative;grid-template-columns:1fr;margin:var(--within) 0;
+  padding:1.2em 0 1.2em 2.5em;gap:.2em;
+}
+main [data-reading="report"] .report-path span {font-size:var(--t1);color:var(--fg2)}
+main [data-reading="report"] .report-path::before {
+  content:"";position:absolute;inset:0 auto 0 1em;border-left:1px solid var(--line)
+}
+main [data-reading="report"] .report-path::after {
+  content:"";position:absolute;top:50%;left:1em;width:6px;height:6px;border-radius:50%;background:var(--acc);transform:translate(-42%,-50%)
+}
+main [data-reading="report"] figcaption {margin-top:var(--within)}
+main [data-reading="report"] .src {display:flex;gap:var(--within);flex-wrap:wrap}
+/* 照合する二つの項目を結ぶ。 */
+main figure[data-reading="matches"] {display:grid;gap:1.4em}
+main dd figure[data-reading="matches"] {margin:1.5em 0}
+main [data-reading="matches"]>div {display:flex;align-items:center;gap:.8em}
+main [data-reading="matches"]>div::before {content:"";flex:1 0 1.5em;border-top:1px solid var(--line)}
+main [data-reading="matches"] span:first-child {order:-1;flex-shrink:0}
+main [data-reading="matches"] span:last-child {text-align:end;text-wrap:balance}
+/* 三つの分類に順序はない。縦の幹から分ける。 */
+main [data-reading="grounds"] details {position:relative;padding-left:1.8em}
+main [data-reading="grounds"] details::before,main [data-reading="grounds"] details::after {
+  content:"";position:absolute;left:1px;pointer-events:none
+}
+main [data-reading="grounds"] details::before {top:0;bottom:0;border-left:1px solid var(--line)}
+main [data-reading="grounds"] details:first-child::before {top:28px}
+main [data-reading="grounds"] details:last-child::before {bottom:auto;height:28px}
+main [data-reading="grounds"] details::after {top:28px;width:1em;border-top:1px solid var(--line)}
+main .process-map[data-reading="grounds"] .phase-title {grid-template-columns:3.5em 1fr}
+main .process-map[data-reading="grounds"] details>div {padding-left:0}
+main .process-map[data-reading="grounds"] .gh {margin-top:0}
+main .process-map[data-reading="timeline"] .period {font:500 var(--t1)/1.7 var(--sans)}
+main .process-map[data-reading="timeline"] .phase-title {grid-template-columns:32% 1fr;gap:var(--within)}
+main .process-map[data-reading="timeline"] .phase-title>span {text-wrap:pretty}
+main .process-map[data-reading="grounds"] .phase-title>span {text-wrap:balance}
+main .process-map[data-reading="grounds"]+.pp {margin-top:var(--between)}
+@container (min-width:17em) and (max-width:22em) {
+  main .process-map[data-reading="timeline"] .phase-title {grid-template-columns:6em 1fr}
+}
+@container (max-width:17em) {
+  main .process-map[data-reading="timeline"] .phase-title {grid-template-columns:1fr;gap:.2em}
+}
+@media print {
+  main figure[data-reading] {container-type:normal}
+  main [data-reading="grounds"] details::before,main [data-reading="grounds"] details::after {display:none}
+  main figure[data-reading] details>div {display:block}
+  main figure[data-reading] details>summary::after {display:none}
+}
