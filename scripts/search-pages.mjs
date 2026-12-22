@@ -41,18 +41,53 @@ function checkByline(markup, article, attr, file) {
   }
 }
 
-function checkFeed(xml, articles) {
+// The entry ID identifies a note. Readers follow the alternate link.
+function checkFeed(xml, articles, attr) {
   const expected = new Set(articles.keys());
   for (const [,entry] of xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/g)) {
     const field = tag => one([...entry.matchAll(new RegExp('<'+tag+'>([^<]*)</'+tag+'>','g'))].map(m=>m[1]),tag,'feed.xml');
     const loc = field('id');
     if (!expected.delete(loc)) throw Error('feed.xml の記事が重複または検索対象外です ' + loc);
+    const links = [...entry.matchAll(/<link\s[^>]*>/g)]
+      .map(([tag])=>tag).filter(tag=>(attr(tag,'rel') || 'alternate')==='alternate');
+    if (links.length!==1 || attr(links[0],'href')!==loc) {
+      throw Error('feed.xml の記事へのリンクを確認してください '+loc);
+    }
     const item = articles.get(loc);
     for (const [tag,prop] of [['title','headline'],['summary','description'],['published','datePublished'],['updated','dateModified']]) {
       if (field(tag) !== clean(item[prop] || '')) throw Error('feed.xml と記事の '+tag+' が一致しません ' + loc);
     }
   }
   if (expected.size) throw Error('feed.xml に記事がありません ' + [...expected].join(', '));
+}
+
+// Only the rows in the journal count. A link in the introduction, navigation
+// or footer does not replace a missing row. Handouts use the same list style.
+function checkJournal(markup, page, articles, attr) {
+  const items = page?.mainEntity?.itemListElement;
+  if (!Array.isArray(items) || items.length!==articles.size) {
+    throw Error('代表ノート一覧の構造化データと記事の件数が一致しません');
+  }
+  const rows = [];
+  for (const [,tag,body] of markup.matchAll(/(<ul\b[^>]*>)([\s\S]*?)<\/ul>/gi)) {
+    if (!attr(tag,'class')?.split(/\s+/).includes('guide-list')) continue;
+    for (const [link] of body.matchAll(/<a\s[^>]*>/gi)) {
+      const href = attr(link,'href');
+      if (!href) continue;
+      const url = new URL(href,page.url);
+      url.hash = '';
+      if (articles.has(url.href)) rows.push(url.href);
+    }
+  }
+  if (rows.length!==articles.size || new Set(rows).size!==articles.size) {
+    throw Error('代表ノート一覧の本文に記事の重複または掲載漏れがあります');
+  }
+  for (const [i,url] of rows.entries()) {
+    const item = items[i];
+    if (item?.position!==i+1 || item.url!==url || clean(item.name || '')!==clean(articles.get(url).headline)) {
+      throw Error('代表ノート一覧の順序・記事名・URLを確認してください '+url);
+    }
+  }
 }
 
 // The current-section indicator follows the order of the page contents links.
@@ -142,7 +177,10 @@ function checkGuide(guide, answers) {
     }
     seen.add(url);
   }
-  if (!seen.size && answers.size) throw Error('llms.txt に本文を参照する回答がありません');
+  const missing = [...answers.keys()].filter(url => !seen.has(url));
+  if (missing.length) {
+    throw Error('llms.txt に掲載されていない質問があります '+missing.join(', '));
+  }
   return seen.size;
 }
 
@@ -247,6 +285,7 @@ function checkCitations(sources, works, file) {
 
 export function checkSearchPages(entries, site, attr, load = read) {
   const origin = new URL(site).origin;
+  let journal;
   const answers = new Map();
   const visibleAnswers = new Map();
   const pages = new Map();
@@ -280,6 +319,10 @@ export function checkSearchPages(entries, site, attr, load = read) {
     const page = nodes.find(n=>n.url===loc && [n['@type']].flat().some(t=>/Page$/.test(t)));
     if (!page) throw Error(file+' のページ情報と正規URLが一致しません');
     if (clean(page.description || '')!==description) throw Error(file+' のページ情報と検索用の説明が一致しません');
+    if (file==='journal.html') {
+      const main = markup.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || '';
+      journal = {main,page};
+    }
     collectAnswers(markup,nodes,attr,loc,answers,page,visibleAnswers);
     const articleNodes = nodes.filter(n=>n['@type']==='Article');
     checkCitations(mainLinks.get(loc),[page,...articleNodes],file);
@@ -307,7 +350,9 @@ export function checkSearchPages(entries, site, attr, load = read) {
   }
   const orphan = entries.filter(e=>!reached.has(e.loc));
   if (orphan.length) throw Error('トップからリンクをたどれません ' + orphan.map(e=>e.file).join(', '));
-  checkFeed(load('feed.xml'),articles);
+  checkFeed(load('feed.xml'),articles,attr);
+  if (articles.size && !journal) throw Error('代表ノート一覧がサイトマップにありません');
+  if (journal) checkJournal(journal.main, journal.page, articles, attr);
   checkAnswerCoverage(visibleAnswers,answers);
   const services = checkAttribution(pages,site,articles,mainLinks);
   const guideAnswers = checkGuide(load('llms.txt'),answers);
