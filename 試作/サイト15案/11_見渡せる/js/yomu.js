@@ -23,6 +23,8 @@
     function hiraku() { if (S.on) return; kumu(); S.on = true; men.classList.add('hodoke'); kami.forEach(function (q) { q.e.style.transform = q.m; }); }
     function tojiru() { S.on = false; men.classList.remove('hodoke'); men.style.transform = ''; kami.forEach(function (q) { q.e.style.transform = ''; }); }
     function koma(dt) {
+      // そろうまでの時間は、こま数でなく時計で決める（遅い機械でも、2秒あまりでそろう）
+      if (S.osoku && !window.__manual) { var n = performance.now(); dt = Math.max(dt, Math.min(.3, (n - S.n) / 1000)); S.n = n; }
       var h = S.mu ? 9 : S.osoku ? 2.7 : 5.5; S.y += (S.vy - S.y) * (1 - Math.exp(-dt * h)); S.t += (S.vt - S.t) * (1 - Math.exp(-dt * h));
       if (!S.mu && Math.abs(S.y) + Math.abs(S.t) < .06) { S.y = S.t = 0; S.osoku = false; tojiru(); return false; }
       men.style.transform = 'rotateX(' + S.t.toFixed(3) + 'deg) rotateY(' + S.y.toFixed(3) + 'deg)';
@@ -30,7 +32,7 @@
     }
     function hanasu() { S.mu = false; S.vy = S.vt = 0; mae = null; if (S.on) K.ugokasu(koma); }
     // ずれた角度から来て、1枚にそろう
-    S.kuru = function (y, t) { if (!KS.ugoki() || S.on) return; hiraku(); S.y = y; S.t = t; S.vy = S.vt = 0; S.osoku = true; men.style.transform = 'rotateX(' + t + 'deg) rotateY(' + y + 'deg)'; K.ugokasu(koma); };
+    S.kuru = function (y, t) { if (!KS.ugoki() || S.on) return; hiraku(); S.y = y; S.t = t; S.vy = S.vt = 0; S.osoku = true; S.n = performance.now(); men.style.transform = 'rotateX(' + t + 'deg) rotateY(' + y + 'deg)'; K.ugokasu(koma); };
     function tomeru() { if (!S.on) return; S.y = S.t = S.vy = S.vt = 0; S.mu = false; tojiru(); }
     ba.addEventListener('pointermove', function (e) {
       e.stopPropagation(); if (!KS.ugoki()) return; if (e.pointerType === 'touch' && !mae) return;

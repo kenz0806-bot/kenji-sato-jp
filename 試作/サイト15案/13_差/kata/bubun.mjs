@@ -45,7 +45,7 @@ export const menyu = (p, H) => {
 const hirou = (H, dt) => { let s = ''; JSON.stringify(H.P.office.sections, (k, v) => { if (v && v.dt === dt && !s) s = v.dd; return v; }); return s; };
 
 export const ashi = (p, H) => {
-  const f = H.K.footer, l = f.legal, li = i => `<li><a href="${H.attr(i.href)}">${i.t}</a></li>`, mamoru = hirou(H, '守秘義務').split('。')[0] + '。';
+  const f = H.K.footer, l = f.legal, ima = u => u === p.name + '.html' ? ' aria-current="page"' : '', li = i => `<li><a href="${H.attr(i.href)}"${ima(i.href)}>${i.t}</a></li>`, mamoru = hirou(H, '守秘義務').split('。')[0] + '。';
   return `<footer class="ashi">
 <div class="ashi-kumi">
 <div><p class="ashi-na"><a href="index.html" aria-label="${H.attr(f.logo.label)}">${f.logo.ja}</a><span lang="en">Kenji Sato CPA Office</span></p>
@@ -53,8 +53,8 @@ export const ashi = (p, H) => {
 <address><span class="nb">京都市</span>　<span class="nb">公認会計士登録番号 40449</span>　<span class="nb">近畿税理士会 所属</span></address>
 <p class="ashi-mamoru">${mamoru}</p>
 ${p.name === 'contact' ? '' : `<p><a class="shizuka" href="contact.html">${f.contact}</a></p>`}</div>
-${f.cols.map(c => `<nav aria-label="${H.attr(c.t)}"><h2><a href="${H.attr(c.href)}">${c.t}</a></h2><ul>${c.items.map(li).join('')}</ul></nav>`).join('\n')}
+${f.cols.map(c => `<nav aria-label="${H.attr(c.t)}"><h2><a href="${H.attr(c.href)}"${ima(c.href)}>${c.t}</a></h2><ul>${c.items.map(li).join('')}</ul></nav>`).join('\n')}
 </div>
-<div class="ashi-soko">${l.links.map(i => `<a href="${H.attr(i.href)}">${i.t}</a>`).join('')}<button class="tomeru" type="button" data-ks-tomeru aria-pressed="false"><i aria-hidden="true"></i>動きを止める</button><p>${l.copy}</p></div>
+<div class="ashi-soko">${l.links.map(i => `<a href="${H.attr(i.href)}"${ima(i.href)}>${i.t}</a>`).join('')}<button class="tomeru" type="button" data-ks-tomeru aria-pressed="false"><i aria-hidden="true"></i>動きを止める</button><p>${l.copy}</p></div>
 </footer>`;
 };

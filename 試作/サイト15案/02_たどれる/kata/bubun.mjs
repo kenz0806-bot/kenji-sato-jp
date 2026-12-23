@@ -56,11 +56,12 @@ ${H.KUMI.map(kai).join('\n')}
 
 /* 足。床の縁の下 */
 export function ashi(p, H) {
-  const K = H.K, L = K.footer.legal, a = (h, t) => `<a href="${h}"${h === p.name + '.html' ? ' aria-current="page"' : ''}>${t}</a>`;
+  const K = H.K, L = K.footer.legal, touroku = (/"dd":"([^"<>]*登録番号[^"<>]*)"/.exec(JSON.stringify(H.P.office)) || ['', ''])[1].split(' ／ ');   // 登録番号の行は、正本の事務所概要から取る
+  const a = (h, t) => `<a href="${h}"${h === p.name + '.html' ? ' aria-current="page"' : ''}>${t}</a>`;
   return `<footer class="as" id="as"><div class="as-hako">
 <div class="as-na">${a('index.html', K.footer.logo.ja)}
 <p>${L.by.pre}<a href="${L.by.href}">${L.by.t}</a></p>
-<p><span class="nb">公認会計士登録番号 40449 ／</span> <span class="nb">近畿税理士会 所属</span></p></div>
+<p>${touroku.map((t, i) => `<span class="nb">${t}${i < touroku.length - 1 ? ' ／' : ''}</span>`).join(' ')}</p></div>
 <nav class="as-iku" aria-label="おもなページ">${K.footer.cols.map(c => `<div><p>${a(c.href, c.t)}</p><ul>${c.items.map(i => `<li>${a(i.href, i.t)}</li>`).join('')}</ul></div>`).join('')}</nav>
 <div class="as-soko"><p class="as-c">${L.copy}</p><ul>${L.links.map(l => `<li>${a(l.href, l.t)}</li>`).join('')}<li class="as-js"><button type="button" data-ks-tomeru>動きを止める</button></li><li><a href="#top">上へ戻る</a></li></ul></div>
 </div></footer>`;

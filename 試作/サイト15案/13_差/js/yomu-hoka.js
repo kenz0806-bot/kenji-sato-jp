@@ -9,7 +9,7 @@
 
   /* サイトマップ：触れたページと関係するページに、もう一方の光を当てる。名前で絞る */
   var S = d.querySelector('[data-sm]'); if (S) {
-    var L = $$('li', S), t = null; var erabu = function (a) { clearTimeout(t); t = setTimeout(function () { var na = a && namae(a); if (!na) return L.forEach(function (l) { l.classList.remove('kan'); }); KS.kankei(na).then(function (K) { L.forEach(function (l) { var n = namae(l.firstElementChild.tagName === 'A' ? l.firstElementChild : l.querySelector('a')); l.classList.toggle('kan', n !== na && K.indexOf(n) >= 0); }); }); }, a ? 70 : 220); };
+    var L = $$('li', S), t = null; var erabu = function (a) { clearTimeout(t); t = setTimeout(function () { var na = a && namae(a); if (!na) return L.forEach(function (l) { l.classList.remove('kan'); }); KS.kankei(na).then(function (K) { L.forEach(function (l) { var n = namae(l.firstElementChild.tagName === 'A' ? l.firstElementChild : l.querySelector('a')); l.classList.toggle('kan', n !== na && K.indexOf(n) >= 0); }); }).catch(function () { /* 読めなければ、光を当てないだけ */ }); }, a ? 70 : 220); };
     S.addEventListener('pointerover', function (e) { if (e.pointerType === 'touch') return; var a = e.target.closest('li a'); if (a) erabu(a); }); S.addEventListener('pointerleave', function () { erabu(null); });
     S.addEventListener('focusin', function (e) { var a = e.target.closest('li a'); if (a) erabu(a); }); S.addEventListener('focusout', function () { erabu(null); });
     var q = d.getElementById('sm-q'), ns = d.querySelector('.sm-nashi'), kana = function (s) { return String(s).normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 96); }).replace(/\s/g, ''); };

@@ -17,7 +17,7 @@
 
   // ── 1本の時計。動くものが無くなれば止まる ─────────────────────
   var hito = [], raf = 0, mae = 0, nunos = [];
-  function koma(t) { raf = 0; var dt = kagiru((t - mae) / 1000, .001, .05); mae = t; susumu(dt); if (hito.length && !window.__manual) raf = requestAnimationFrame(koma); }
+  function koma(t) { raf = 0; var dt = kagiru((t - mae) / 1000, .001, .09); mae = t; susumu(dt); if (hito.length && !window.__manual) raf = requestAnimationFrame(koma); }
   function susumu(dt) { hito = hito.filter(function (f) { return f(dt) !== false; }); }
   KI.mawasu = function (f) { if (hito.indexOf(f) < 0) hito.push(f); if (!raf && !window.__manual) { mae = performance.now(); raf = requestAnimationFrame(koma); } };
   window.__tick = function (dt, n) { n = n || 1; for (var i = 0; i < n; i++) { KI.tobasu = true; susumu(dt); } KI.tobasu = false; nunos.forEach(function (n) { n.egaku(); }); };
@@ -25,6 +25,7 @@
 
   // ── 幅。糸の間隔は、いつも画面の12分の1 ──────────────────────
   KI.haba = function () { return root.clientWidth; };
+  KI.dan = function () { var c = getComputedStyle(root), v = c.getPropertyValue('--dan'); return parseFloat(v) * (/rem/.test(v) ? parseFloat(c.fontSize) : 1); };   // 縦の1段（px）
   function awaseru() { root.style.setProperty('--W', root.clientWidth + 'px'); }
   addEventListener('resize', awaseru); awaseru();
 
@@ -95,7 +96,7 @@
     var o = tsukuru('div', 'o', hon), c = tsukuru('canvas', '', o), g = c.getContext('2d'), sp = q('.a-obi'), cs = tsukuru('canvas', '', sp), gs = cs.getContext('2d'), T, E, M, Es, dn, H, ima = 0, saki = 0, era = null, fure = -1, qp = Math.min(2, window.devicePixelRatio || 1), f; o.setAttribute('aria-hidden', 'true');
     var na = root.getAttribute('data-p'), shiori = (KS.dasu && KS.dasu('shiori') || {})[na] || 0;
     function hakaru() {
-      T = taiou(hon); var hiroi = matchMedia('(min-width:1200px)').matches; H = innerHeight - 48 - parseFloat(getComputedStyle(root).getPropertyValue('--dan')) * 3; dn = Math.min(5, H * .80 / Z.n);
+      T = taiou(hon); var hiroi = matchMedia('(min-width:1200px)').matches; H = innerHeight - 48 - KI.dan() * 3; dn = Math.min(5, H * .80 / Z.n);
       if (hiroi) { c.width = 84 * qp; c.height = H * qp; c.style.height = H + 'px'; E = KI.obiE({ ma: 7, dn: dn, n: Z.n, iro: Z.i, ue: KI.ue }); M = KI.obiE({ ma: 7, dn: dn, n: Z.n, iro: Z.i, ue: KI.ue, zenbu: 'm' }); } else { E = null; cs.width = root.clientWidth * qp; cs.height = 10 * qp; Es = KI.obiE({ ma: 10 / 12, dn: root.clientWidth / Z.n, n: Z.n, iro: Z.i, ue: KI.ue, yoko: 1 }); }
       yomu(); ima = saki; egaku();
     }
@@ -157,7 +158,7 @@
     n.addEventListener('click', function (e) { var a = e.target.closest('a[href]'); if (a && (a.getAttribute('data-p') === root.getAttribute('data-p'))) setTimeout(function () { tojiru(); }, 0); }); addEventListener('pageshow', function (e) { if (e.persisted) tojiru(); });
     function shirusu(el, t, k) { var i = 0, l = t.toLowerCase(), z = k.toLowerCase(); while (z) { var j = l.indexOf(z, i); if (j < 0) break; el.appendChild(d.createTextNode(t.slice(i, j))); tsukuru('mark', '', el, t.slice(j, j + z.length)); i = j + z.length; } el.appendChild(d.createTextNode(t.slice(i))); }
     function sagasu() { var k = i.value.trim(); i.toggleAttribute('data-kaita', !!k); if (!k) { kk.hidden = true; hy.hidden = false; kz.textContent = ''; kabe.removeAttribute('data-shiboru'); return; }
-      KS.sagasu(k, 14).then(function (R) { if (i.value.trim() !== k) return; kk.textContent = ''; hy.hidden = true; kk.hidden = false; kz.textContent = R.length ? R.length + '件' : '見つかりませんでした。'; shiboru(R.map(function (r) { return String(r.href).replace(/\.html.*$/, ''); })); R.forEach(function (r) { var a = tsukuru('a', '', tsukuru('li', '', kk)); a.href = r.href; a.setAttribute('data-p', String(r.href).replace(/\.html.*$/, '')); shirusu(tsukuru('span', '', a), r.setsu && r.setsu !== r.dai ? r.dai + '　' + r.setsu : r.dai, k); if (r.nuki) shirusu(tsukuru('span', 'n-nuki', a), r.nuki, k); }); }); }
+      KS.sagasu(k, 14).then(function (R) { if (i.value.trim() !== k) return; kk.textContent = ''; hy.hidden = !!R.length; kk.hidden = !R.length; kz.textContent = R.length ? R.length + '件' : '見つかりませんでした。'; shiboru(R.map(function (r) { return String(r.href).replace(/\.html.*$/, ''); })); R.forEach(function (r) { var a = tsukuru('a', '', tsukuru('li', '', kk)); a.href = r.href; a.setAttribute('data-p', String(r.href).replace(/\.html.*$/, '')); shirusu(tsukuru('span', '', a), r.setsu && r.setsu !== r.dai ? r.dai + '　' + r.setsu : r.dai, k); if (r.nuki) shirusu(tsukuru('span', 'n-nuki', a), r.nuki, k); }); }).catch(function () { kk.hidden = true; hy.hidden = false; kz.textContent = 'いまは探せません。一覧からお選びください。'; }); }
     if (i) i.addEventListener('input', function () { clearTimeout(matsu); matsu = setTimeout(sagasu, 140); });
   }
 

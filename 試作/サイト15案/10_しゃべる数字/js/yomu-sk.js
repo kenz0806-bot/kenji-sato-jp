@@ -1,4 +1,4 @@
-/* 決算スケジュール表：作業を1つ選ぶと、表の「次に使う作業」をたどって、行き着く先まで灯る。表の絞り込みと並べかえも */
+/* 決算スケジュール表：選んだ作業から「次に使う作業」をたどる。表の絞り込みと並べかえ */
 window.KY.dougu('sk', function (z, o) {
   'use strict';
   var KY = window.KY, d = document, $$ = KY.$$, R = $$('tr[id^="task-"]'), B = o.$$('[data-no]'), U = o.$('[data-sk-u]'), S = {};
@@ -8,11 +8,11 @@ window.KY.dougu('sk', function (z, o) {
     var c = r.children;
     S[no(r)] = { na: c[1].textContent.trim().split('。')[0], hi: c[2].textContent.trim(), dare: c[3].textContent.trim(), tsugi: $$('a[href^="#task-"]', c[4]).map(function (a) { return +a.getAttribute('href').slice(6); }) };
   });
-  // 行き着く書類と、期限・目安までの日数（5章の表から読む）
+  // 期限・目安までの日数（5章の表から）
   var SA = {}, t5 = d.getElementById('earnings-target'); if (t5) [].forEach.call(t5.parentNode.children, function (r) { SA[r.children[0].textContent.trim()] = r.children[3].textContent.trim(); });
   function sa(q) { return Object.keys(SA).filter(function (k) { return k.indexOf(q) === 0; }).map(function (k) { return SA[k]; }).filter(function (v, i, A) { return A.indexOf(v) === i; }).join('・'); }
   var SAKI = { 13: ['決算短信の発表', '目安まで', '決算短信'], 14: ['会計監査報告', '期限まで', '会計監査報告'], 15: ['監査役会の監査報告', '期限まで', '監査役会の監査報告'], 19: ['総会資料のウェブサイト掲載', '期限まで', '総会資料'], 21: ['有価証券報告書などの提出', '期限まで', '有価証券報告書'] };
-  // 近い順にたどる。mita は、何段先の作業か
+  // 近い順にたどる。dan は、何段先か
   function tadoru(n) { var J = [], m = S[n].tsugi.map(function (x) { return [x, 1]; }), mita = {}; while (m.length) { var q = m.shift(); if (mita[q[0]]) continue; mita[q[0]] = q[1]; J.push(q[0]); S[q[0]].tsugi.forEach(function (x) { m.push([x, q[1] + 1]); }); } return { J: J.sort(function (a, b) { return a - b; }), dan: mita }; }
   function kaku(n) {
     var q = tadoru(n), s = S[n];
@@ -28,7 +28,6 @@ window.KY.dougu('sk', function (z, o) {
   o.$('[data-sk]').addEventListener('keydown', function (e) { var k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key], i = B.indexOf(d.activeElement); if (!k || i < 0) return; e.preventDefault(); var b = B[(i + k + 22) % 22]; b.focus(); b.click(); });
   kaku(6);
 
-  // 4つの表の上に、担当で絞る鍵と、並べ方の鍵を置く
   var oya = d.querySelector('#s3 .b-toi'), T = $$('.t', oya), A = {}; if (!oya) return;
   R.forEach(function (r) { r.children[3].textContent.split(/、|（/).forEach(function (x) { x = x.replace(/[）\s].*$/, '').replace(/^子会社.*/, '子会社'); if (x) (A[x] = A[x] || []).push(r); }); });
   var N = Object.keys(A).filter(function (k) { return A[k].length > 1; });

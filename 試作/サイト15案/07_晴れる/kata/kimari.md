@@ -90,12 +90,13 @@ const w = MADO.komado(要素, { kei: 0, modoru: 0, jidou: true });   // 小さ�
 const k = MADO.koshi(要素, [列, 行]);                               // 1つの景色を、桟で分けた窓で見る。k.hareru(i) k.kumoru(i) k.hako(i)＝[x,y,幅,高さ]
 const k = MADO.koshi(要素, 子要素の配列, { e: 'sora' });            // 子の1つ1つが窓になる。晴れると子に .hareta が付く（字を白にする）。子の幅を変えたら k.yogore()
 MADO.omado(要素, { kata: 'akarui', dai: 見出し, hitofuki: false });  // 大きな窓（WebGL）。1ページに頭の1枚だけ。答えは Promise
-MADO.omado1                                                       // 頭の窓。.nuguu([[x,y]…割合], 手の幅px, 秒) .hareru(x,y) .kakuBun(文, ()=>[x,y,幅,高さ]) .hitofuki()
+MADO.omado1                                                       // 頭の窓。.nuguu([[x,y]…割合], 手の幅px, 秒) .hareru(x,y) .hitofuki() .kakuBun(文)＝題の下の空いた所に、入る大きさで指で書く（枠を決めるなら .kakuBun(文, ()=>[x,y,幅,高さ])）
 MADO.kazaru(要素)                                                  // 後から足した部品に、小窓や線を付ける
 MADO.kaita(form)                                                  // 値を入れた欄を「書いた」姿にする
 ```
 - 秒を渡さない小窓は90秒でくもりに戻る。**答えや選んだ印に使う窓は `modoru: 0`（戻さない）。**
 - 何も書かなくても動くもの：頭の大きな窓、手順 `.b-dan>li` の小窓、質問 `.t` の小窓、目次の格子窓、右上の窓と題のアイコン（読んだ分だけ晴れる）、メニューの36枚。止めるときは `data-mado-nashi`（手順・質問・目次）、`data-jibun`（頭の `.omado`）。
+- 字を書く窓（`.kakuBun`）では、はじめのひと拭きと重ならないように、`<div class="omado" data-hitofuki="nashi" aria-hidden="true"></div>` を `header.d-atama` の中のはじめに自分で書く。窓に出す文は30字まで（長い文は、はじめの1文だけ）。
 - 頭の窓を変えるとき：`page()` の返す HTML で `<header class="d-atama"><div class="omado" data-kata="akarui|kiri|aki" aria-hidden="true"></div>…`。高さは `html[data-p="名前"]{--takasa:75svh}`。窓の向こう（入道雲・山並み・雲の海）は `js/kihon.js` の `MUKOU` がページの名で選ぶ。
 - 同じ画面にお問い合わせの入口が2つにならないよう、右端の窓口は自動で引っこむ（本文の「相談する」のリンクが見えている間も。`main a[href^="contact.html"]` を見ている）。スマホの札は、はじめは頭の窓の桟に掛かっていて、下へ読み進めている間は引っこみ、すこし戻すと手元に出る（字を隠さない）。自分の節に入口を置いたら、その節に `data-madoguchi-nashi` を付ける。
 - 絵：`img/yama.webp`（空と山並み1440×900）、`img/keshiki.webp`（小窓の4景）、`img/tsubu.webp`（水の粒）。新しい写真は使わない。
@@ -181,9 +182,9 @@ ol.addEventListener('click', e => { const b = e.target.closest('button'); if (!b
 - 法則や数の意味を、画面やコードの注釈で説明する。
 
 ## 14. 重さと、ファイルの分け方
-- 土台（kihon.css・kihon.js・kyotsu.js・mado.js・ori.js）で約168KB（1KB＝1024バイト）。**1ページの css＋js は合計180KBまで＝あなたの分は、1ページ12KBまで**（`.nugui` を使うページは、`js/nugui.js` の5KBも自分の分に数える）。
+- 土台（kihon.css・kihon.js・kyotsu.js・mado.js・ori.js）で約172KB（1KB＝1024バイト）。**1ページの css＋js は合計180KBまで＝開いてすぐ読む分は、1ページ8KBまで（お問い合わせは form.css があるので4KBまで）。それを超える道具は、近づいたときに `import()` で読む**（`.nugui` を使うページは、`js/nugui.js` の5KBも自分の分に数える）。
 - だから、全部を1つのファイルに入れない。共通は `css/gyoumu.css`・`js/gyoumu.js`（読む側は yomu）に5KBまで。道具や図は組ごとに `css/gyoumu-名.css`・`js/gyoumu-名.js` に分け、要るページだけ、`page()` の返す HTML の頭に `<link rel="stylesheet" href="css/gyoumu-名.css"><script defer src="js/gyoumu-名.js"></script>` と書いて読む。
-- メニューと探すの中身（`js/menyu.js`）は、はじめて開いたときに読む。ぬぐうと替わる窓（`js/nugui.js`）は、近づいたときに読む。行の折り直し（`js/ori.js`）は、字が届いてから1度だけ働く。**大きな道具は、同じ手で軽くできる**：`import('./gyoumu-名.js')` を、道具が画面に近づいたときに呼ぶ（読めなかったときのために、中身の文は HTML に置いておく）。
+- メニューと探すの中身（`js/menyu.js`）は、はじめて開いたときに読む。ぬぐうと替わる窓（`js/nugui.js`）は、近づいたときに読む。行の折り直し（`js/ori.js`）は、字が届いたときと、幅が変わったときにだけ働く。**大きな道具は、同じ手で軽くできる**：`import('./gyoumu-名.js')` を、道具が画面に近づいたときに呼ぶ（読めなかったときのために、中身の文は HTML に置いておく）。重さは `zen-tsukaeru.js` の「css+js」の数で見る（`zen-youso.mjs` の 32 は、あとから読む分も足すので、大きく出る）。
 - 1ページの総重量は300KBまで（字の形は除く）。
 
 ## 15. 見て直すための台本（どれも順番待ちを通す）
@@ -201,5 +202,5 @@ vp は pc hd fhd tab sp s。1回に8ページまで。`--reduced` `--nojs` も�
 - 選んだ印は、色（晴れ・くもり）だけにしない。`aria-pressed` と、返る文 `.kotae` で同じことを言う。
 - 引っぱる操作には、押すだけの代わりを付ける（`.tsumami` は矢印キーで動く。並べ替えは上下のボタン）。
 - 節の最初の段落は、見出しのすぐ下。図と道具は、答えの文のあと。
-- 自分の `requestAnimationFrame` を回さない。動かすものは `transition` か、`MADO` の窓で。くり返す動きは、見えていないとき・タブが隠れたときに止める。
+- 自分の `requestAnimationFrame` を回し続けない。動かすものは `transition` か、`MADO` の窓で。**終わりのない css の動き（`animation … infinite`）も使わない**（ほとんど動かなくても、毎秒60回の描き直しが続く）。くり返す動きは、見えていないとき・タブが隠れたときに止める。置いたままの働き（`omosa.js`）は毎秒0.15以下。
 - 幅は 1440・1280・1024・834・768・390・360 のほかに、320 と 2560 も見る（`toru.js` の vp：`w10 w83 ss w25`）。広い画面でも本文は720pxのまま、窓と図だけが広がる。

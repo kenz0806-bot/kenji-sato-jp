@@ -1,14 +1,16 @@
 /* 13　読む側（代表ノート・記事・見本・お知らせ・サイトマップ・404）
    光 → 頭 → 本文の版 → くり返し使う組み立て → 終わり → スマホ
    ページごとの絵は css/yomu-e.css、図と道具は css/yomu-zu.css、見本と一覧は css/yomu-hoka.css */
-:root { --akari: #fbf9f5; --m: max(48px, calc((100% - 18 * var(--r)) / 2)); --mv: max(48px, calc((100vw - 18 * var(--r)) / 2)); }
+:root { --akari: var(--ji); --beni-usu: #e3ced3; --m: max(48px, calc((100% - 18 * var(--r)) / 2)); --mv: max(48px, calc((100vw - 18 * var(--r)) / 2)); }
 main.m { padding-top: 0; word-break: auto-phrase; }
 h-n { white-space: nowrap; }
+:is(h-n, td, .b-shutten) > a { padding-block: 15px; } :is(h-n, td, .b-shutten) > a[data-soto]::after { bottom: calc(.5em + 15px); }
 /* 開閉の題は、行の長さをそろえる。罫のある部品が続くときは、間の線を1本にする */
-summary { text-wrap: balance; } .k-soe { text-wrap: pretty; }
+summary { text-wrap: balance; } .k-soe { text-wrap: pretty; } .b-shutten { text-wrap: balance; }
 .s-naka > :is(.b-toi, .b-dl, .b-ul, .b-ol, .b-saki, .b-dan) + :is(.b-toi, .b-dl, .b-saki) { margin-top: 0 !important; border-top: 0; }
+.t-naka > .b-h:first-child, .t-naka > .b-id:first-child + .b-h { margin-top: 0; }
 /* ページ内検索のとき、閉じた答えの中の言葉も見つかるようにする */
-.sagasu details:not([open])::details-content { visibility: visible; }
+.y-sagasu details:not([open])::details-content { visibility: visible; }
 
 /* ───────── 光 ─────────
    凹凸の絵は壁に止めたまま、光だけが動く。遠い側のふちほど、ぼける */
@@ -16,16 +18,17 @@ summary { text-wrap: balance; } .k-soe { text-wrap: pretty; }
   --x: 0px; --y: 0px; --dx: 0px; --dy: 0px; --bl: 2px; --br: 5px; --bt: 2.5px; --bb: 3.5px;
   position: absolute; z-index: -1; pointer-events: none; left: calc(var(--m) + var(--x)); top: var(--y); width: var(--w, auto); height: var(--h, auto);
   mix-blend-mode: plus-lighter; background-blend-mode: multiply; background-color: var(--hi-g);
-  background-image: url(../img/hidari.webp), radial-gradient(130% 130% at 38% 34%, #fff 40%, #cfcfcf);
+  background-image: url(../img/hidari.webp), radial-gradient(130% 130% at 38% 34%, #fff 46%, #dedede);
   background-size: 640px, 100% 100%; background-position: calc(0px - var(--mv) - var(--x) - var(--dx)) calc(0px - var(--y) - var(--dy)), 0 0;
   transform: translate(var(--dx), var(--dy));
   -webkit-mask: linear-gradient(90deg, transparent, #000 var(--bl), #000 calc(100% - var(--br)), transparent), linear-gradient(transparent, #000 var(--bt), #000 calc(100% - var(--bb)), transparent); -webkit-mask-composite: source-in;
   mask: linear-gradient(90deg, transparent, #000 var(--bl), #000 calc(100% - var(--br)), transparent), linear-gradient(transparent, #000 var(--bt), #000 calc(100% - var(--bb)), transparent); mask-composite: intersect;
 }
-.hk.m { --bl: 5px; --br: 2px; background-color: var(--hi-m); background-image: url(../img/migi.webp), radial-gradient(130% 130% at 62% 34%, #fff 40%, #cfcfcf); }
+.hk.m { --bl: 5px; --br: 2px; background-color: var(--hi-m); background-image: url(../img/migi.webp), radial-gradient(130% 130% at 62% 34%, #fff 46%, #dedede); }
 .hk.maru { border-radius: 50%; -webkit-mask: radial-gradient(closest-side, #000 calc(100% - 4px), transparent); mask: radial-gradient(closest-side, #000 calc(100% - 4px), transparent); }
+.ya, .y-ba { --hi-g: var(--hi-g-dai); --hi-m: var(--hi-m-dai); }
 /* 光の上の字は墨、壁の上の字は白 */
-.sumi { --ji: var(--sumi); --ji2: #45413a; --sen: rgb(76 70 62 / .5); --waku: var(--sumi); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); color: var(--ji); }
+.sumi { --ji: var(--sumi); --ji2: #3b3833; --sen: rgb(66 63 60 / .5); --waku: var(--sumi); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); color: var(--ji); }
 
 /* ───────── 字の大きさ ───────── */
 .j1 { font-size: clamp(26px, 3.2vw, 46px); line-height: 1.46; letter-spacing: -.018em; font-feature-settings: "palt"; font-weight: 400; text-wrap: balance; }
@@ -74,8 +77,10 @@ summary { text-wrap: balance; } .k-soe { text-wrap: pretty; }
 .y-ba > * { grid-column: men-a / han-z; min-width: 0; }
 .y-ba .s-midashi { margin-bottom: 30px; }
 .y-ba[data-awaseru] .hk { transition: transform .72s var(--kasanaru), clip-path .72s var(--kasanaru); }
-.js .y-ba[data-awaseru]:not(.atta) .hk { --dx: -54px; } .js .y-ba[data-awaseru]:not(.atta) .hk.m { --dx: 54px; }
-.d-mokuji { transition: opacity .25s, visibility 0s; } .d-mokuji.kakure { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+/* 合う前のずれは、字の余白より小さくする（字は、いつも光の中にある） */
+.js [data-awaseru] .mada > .hk { --dx: -28px; } .js [data-awaseru] .mada > .hk.m { --dx: 28px; }
+:is(.uc, .mt, .yk2, .hd) > div > .hk, .sg-r > .hk { grid-area: auto !important; padding: 0 !important; }
+.d-mokuji { transition: opacity .25s, visibility 0s; } .d-mokuji.kakure { opacity: 0; visibility: hidden; transition: opacity .1s, visibility 0s .1s; }
 .yk-mae { font-size: 18px; } .yk-bun { font-size: clamp(27px, 3.4vw, 48px); line-height: 1.55; letter-spacing: -.015em; font-feature-settings: "palt"; } .yk-mae + .yk-bun { margin-top: 12px; }
 
 /* 導入の面 */

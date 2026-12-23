@@ -10,11 +10,12 @@
 
 /* ── 頭：最初の画面では地が無い。読み進めると、いまの場面の色になる ── */
 .atama-top { background: transparent; transition: height var(--yuru), background-color .25s steps(4), color .25s; }
+html:not(.js) .atama-top { position: relative; }
 .atama-top.is-chiisai { background: var(--ji, var(--lemon)); border-bottom: 3px solid var(--sumi); }
 .atama-top.is-yoru-ji { color: var(--kami); border-bottom-color: var(--yami); }
-.js .atama-top:not(.is-chiisai) .at-soudan { visibility: hidden; }
+.js .atama-top:not(.is-chiisai) .at-soudan { opacity: 0; pointer-events: none; } .js .atama-top .at-soudan:focus-visible { opacity: 1; }
 
-/* ── 最初の画面 ─────────────────────────────── */
+/* ── 最初の画面 */
 .u { --tsu: min(8.95vw, 17svh); --tsu-w: 10.32; --k: 1; margin-top: calc(var(--at) * -1); padding-top: 84px; height: 100svh; min-height: 600px; max-height: 1300px; display: grid; grid-template: minmax(0, 1fr) auto/minmax(0, 1fr); background: var(--lemon); overflow: clip; }
 .u.is-yoru:not(.is-kaita) { background: var(--eki); }
 .u.is-yoru.is-mae { --k: .36; }
@@ -66,7 +67,7 @@
   .u-shita { grid-template-columns: 1fr; gap: 8px; margin-top: 8px; } .u-naka { font-size: 15px; line-height: 1.5; } .u-hito { grid-area: auto; font-size: 13px; line-height: 1.5; padding-left: 12px; border-width: 0 0 0 5px; } .u-saki { grid-area: auto; justify-content: flex-start; gap: 28px; margin-top: 2px; } .u-saki .soudan { gap: 14px; font-size: 17px; } .u-saki .soudan::before { width: 56px; height: 44px; background-size: 28px auto; }
 }
 
-/* ── 代表 ──────────────────────────────────── */
+/* ── 代表 */
 .a { background: var(--fuji); padding: var(--a6) var(--fuchi); overflow: clip; }
 .tp .a h2, .tp .y h2 { font: 800 18px/1.5 var(--f-hon); }
 .a-dai { font: 400 min(5.05vw, 126px)/1.25 var(--f-dai); font-feature-settings: "palt"; margin: 14px calc(8px - var(--fuchi)) var(--a5) 0; } .a-dai .nb { display: inline-block; }
@@ -104,7 +105,7 @@
   .a-hito { grid-template-columns: 1fr; margin-top: 56px; } .a-saki { grid-column: 1; }
 }
 
-/* ── 代表の言葉：下の印刷機から、紙が上へ出てくる ───────────────── */
+/* ── 代表の言葉：下の印刷機から、紙が上へ出てくる */
 .ko { background: var(--momo); padding: var(--a6) var(--fuchi) 0; }
 .k-waku { position: relative; width: min(1120px, 100%); margin-inline: auto; }
 .k-kami { position: relative; z-index: 1; margin-inline: 9%; padding: 84px clamp(24px, 7vw, 104px) 190px clamp(24px, 6vw, 92px); border: solid var(--sumi); border-width: 0 6px; background: linear-gradient(var(--kami-k) 0 0) right/16px 100% no-repeat #fff; counter-reset: gyou; }
@@ -125,7 +126,7 @@
 @media (min-width: 600px) and (max-width: 859px) { .a-sha { max-width: 440px; margin-inline: auto; } .k-waku { width: min(100%, 640px); } .k-kami { padding: 64px 64px 130px 40px; } .k-kami p { font-size: 20px; } }
 @media (max-width: 359px) { .k-kami { margin-inline: 12px; padding-inline: 16px 30px; } }
 
-/* ── 実務支援 ───────────────────────────────── */
+/* ── 実務支援 */
 .w { background: var(--lemon); }
 .w > h2 { font: 400 var(--s-h2)/1.3 var(--f-dai); font-feature-settings: "palt"; padding: var(--a6) var(--fuchi) 0; }
 .tp article h3 { font: 400 clamp(34px, 5.4vw, 124px)/1.2 var(--f-dai); font-feature-settings: "palt"; white-space: nowrap; }
@@ -152,7 +153,7 @@
 .w3 .w-ima { grid-area: 1/2; } .w3 .w-suru { grid-area: 2/2; margin-top: var(--a3); }
 .w3 h3 { grid-area: 1/1/3/2; } .w3 .t-rei { grid-area: 3/1; margin-top: var(--a4); }
 .w3 .w-saki { grid-area: 4/1/5/3; margin: var(--a4) calc(var(--fuchi) * -1) 0; height: 47vw; } .w3 .w-saki dt { margin: 0 0 14px var(--fuchi); }
-.w3 .den { width: 108%; margin-left: -4%; }
+.w3 .den { width: 108%; margin-left: -4%; } @media (min-width: 860px) { html:not(.moji-ooki) .w3 .den-i { visibility: hidden; } .js .w3 .den { cursor: pointer; } .w3 .den:hover .den-ikm { transform: translateY(1.5px); } .w3 .den.is-oshi .den-ikm { transform: translateY(5px); } }
 /* ご相談の例：ふだんは1行。押すと、答えの紙が出る */
 .t-rei summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: start; min-height: 48px; }
 .t-rei summary::-webkit-details-marker { display: none; }
@@ -197,7 +198,7 @@
   .h-kime { margin-top: 88px; } .h-kime .nb { display: block; }
 }
 
-/* ── 計算できる電卓 ───────────────────────────── */
+/* ── 計算できる電卓 */
 .d { background: var(--momo); padding: var(--a6) var(--fuchi) calc(var(--a6) + 40px); overflow: clip; }
 .d h2 { font: 400 clamp(33px, 5vw, 108px)/1.3 var(--f-dai); font-feature-settings: "palt"; } .d h2 .nb { display: block; }
 .d-oki { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: var(--a5); align-items: start; }
@@ -237,7 +238,7 @@ html:not(.js) .d-kagi, html:not(.js) .d-ato button { display: none; } html:not(.
   .d-ichigyou { font-size: 17px; } .d-ichigyou #d-gen { font-size: 16px; width: 12.2em; } .d-kami.is-insatsu { animation: insatsu .46s steps(10) both; }
 }
 
-/* ── 読みもの：画面いっぱいの、鍵の面 ─────────────────────── */
+/* ── 読みもの：画面いっぱいの、鍵の面 */
 .n { --kh: clamp(96px, 11.6svh, 150px); background: var(--sumi2); color: var(--kami); min-height: calc(100svh - 60px); padding: clamp(28px, 4.2svh, 56px) var(--fuchi) clamp(40px, 6svh, 72px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3.3svh, 34px) 20px; align-content: center; }
 .n > section, .n ul { display: contents; }
 .n-mado { grid-column: 1/-1; grid-row: 1; position: relative; min-height: clamp(136px, 17svh, 220px); display: grid; align-content: center; gap: 4px 32px; grid-template-columns: minmax(0, 1fr) auto; padding: 20px clamp(20px, 3.4vw, 52px); background: var(--eki); color: var(--eki-ten); border: 18px solid var(--waku); border-radius: 34px; outline: 3px solid #4A4A78; outline-offset: -12px; font-family: var(--f-mado); }
@@ -250,7 +251,7 @@ html:not(.js) .n-mado { display: none; }
 .n li { display: grid; } .n li p { font-size: 14px; }
 .js .n li p { display: none; } html:not(.js) .n li p { margin-top: 27px; }
 .n li a { --a: 15px; --k: var(--kami-k); display: grid; grid-template-columns: 1.05em minmax(0, 1fr); align-items: center; gap: 0 6px; min-height: var(--kh); padding: 6px 18px 6px 24px; border: 5px solid var(--waku); border-radius: 22px; background: var(--kami); color: var(--sumi); text-decoration: none; font-size: clamp(46px, min(4.7vw, 8svh), 74px); box-shadow: 0 var(--a) 0 -5px var(--k), 0 var(--a) 0 0 var(--waku); transition: transform var(--modoru), box-shadow var(--modoru); }
-.n li i { font: 400 1em/1 var(--f-dai); } .n li b { font: 800 clamp(15px, 1.18vw, 18px)/1.5 var(--f-hon); }
+.n li i { font: 400 1em/1 var(--f-dai); } .n li i, .t-rei-fuda { -webkit-user-select: none; user-select: none; } .n li b { font: 800 clamp(15px, 1.18vw, 18px)/1.5 var(--f-hon); }
 #samples li a, .n-hoka li a { --k: var(--fuji-k); background: var(--fuji); } .n-hoka .nik a { --k: var(--ai-k); background: var(--ai); color: var(--kami); grid-template-columns: auto 1fr; gap: 0 22px; } .n .nik .ik-e { --naga: clamp(44px, 4.6vw, 66px); } .n .nik b { font-size: clamp(17px, 1.5vw, 22px); }
 .n li a[data-pdf]::after { content: none; }
 .n li a:hover, .n li a.is-ima { transform: translateY(4px); box-shadow: 0 11px 0 -5px var(--k), 0 11px 0 0 var(--waku); } .n li a:active { transform: translateY(10px); box-shadow: 0 5px 0 -5px var(--k), 0 5px 0 0 var(--waku); transition: transform var(--oshi), box-shadow var(--oshi); }
@@ -262,7 +263,7 @@ html:not(.js) .n-mado { display: none; }
   html:not(.js) .n { display: block; } html:not(.js) .n > section { display: block; } html:not(.js) .n ul { display: grid; gap: 20px; } html:not(.js) .n li { grid-area: auto; } html:not(.js) #notes h2, html:not(.js) #samples h2 { margin: 40px 4px 18px; } html:not(.js) #samples .s-soe { margin: -10px 4px 18px; } html:not(.js) .n-hoka ul, html:not(.js) .n-ichiran { margin-top: 24px; }
 }
 
-/* ── 進め方：腕時計の帯が、画面を横切る ─────────────────────── */
+/* ── 進め方：腕時計の帯が、画面を横切る */
 .fl { background: var(--kami); padding: var(--a6) var(--fuchi); overflow: clip; }
 .fl h2 { font: 400 clamp(38px, 6vw, 132px)/1.2 var(--f-dai); font-feature-settings: "palt"; }
 .f-obi { position: relative; height: clamp(150px, 15vw, 216px); margin: 92px calc(var(--fuchi) * -1) 96px; border: solid var(--sumi); border-width: 6px 0; background: linear-gradient(90deg, var(--sora-t) 0 60%, transparent 0) 0 18px/24px 4px repeat-x, linear-gradient(90deg, var(--sora-t) 0 60%, transparent 0) 0 calc(100% - 18px)/24px 4px repeat-x, var(--sora); box-shadow: 0 16px 0 -6px var(--sora-k), 0 16px 0 0 var(--sumi); }
@@ -278,7 +279,7 @@ html:not(.js) .n-mado { display: none; }
   .fl ol { background: linear-gradient(var(--sora) 0 60%, transparent 0) 9px 40px/4px 24px repeat-y; } .fl li::before { box-shadow: 0 0 0 10px var(--kami); }
 }
 
-/* ── 社外監査役：電源の入っていない1本と、広い紙 ────────────────── */
+/* ── 社外監査役：電源の入っていない1本と、広い紙 */
 .y { background: var(--kami); padding: calc(var(--a6) + 40px) var(--fuchi) calc(var(--a6) + 72px); min-height: 760px; overflow: clip; }
 .y::before { content: ""; display: block; height: 6px; background: var(--sumi); margin-bottom: var(--a5); }
 .y-dai { margin-top: var(--a5); font: 800 clamp(26px, 3.15vw, 64px)/1.7 var(--f-hon); font-feature-settings: "palt"; } .y-dai .nb { display: block; }
@@ -286,7 +287,7 @@ html:not(.js) .n-mado { display: none; }
 .y-pen .den { width: 100%; } .y-pen { position: absolute; right: calc(var(--fuchi) + 6%); top: calc(var(--a6) + 130px); width: clamp(120px, 10.6vw, 170px); transform: rotate(24deg); transform-origin: 50% 0; }
 @media (max-width: 859px) { .y { padding-block: 96px 112px; min-height: 0; } .y-pen { position: relative; right: auto; top: auto; margin: 40px 13% 0 auto; width: clamp(118px, 32vw, 150px); } .y-dai { font-size: min(6.7vw, 40px); } }
 
-/* ── お問い合わせ：地いっぱいの、2本の棒 ─────────────────────── */
+/* ── お問い合わせ：地いっぱいの、2本の棒 */
 .c { background: var(--lemon); padding: 72px var(--fuchi) var(--a6); }
 .c-ik { --bw: min(100vw - var(--fuchi) * 2, (100svh - 296px) * 80 / 55, 1240px); width: var(--bw); margin-inline: auto; }
 .c-mae, .c-ato { font: 800 clamp(20px, 2.2vw, 32px)/1.5 var(--f-hon); } .c-mae { margin-bottom: 22px; } .c-ato { margin-top: 22px; text-align: right; }
@@ -302,13 +303,24 @@ html:not(.js) .n-mado { display: none; }
   .c-shita { display: block; margin-top: 96px; } .c-soe { margin-top: 20px; } .c-mado { margin: 32px -8px 0; padding: 12px 14px 14px; border-width: 12px; border-radius: 24px; outline-offset: -9px; } .c-mado input { height: 60px; } .c-saki { margin-top: 32px; }
 }
 
-/* ── 強制の配色のとき ─────────────────────────── */
+/* ── 字だけを大きくする設定：絵に重ねた字を、ふつうの並びに戻す ── */
+.moji-ooki .tp .nb { display: inline; white-space: normal; } .moji-ooki .tp article h3 { white-space: normal; } .moji-ooki .tp :is(h1, h2, h3, p, dd, li, a) { overflow-wrap: anywhere; }
+.moji-ooki .u { height: auto; min-height: 100svh; max-height: none; grid-template: 300px auto/minmax(0, 1fr); } .moji-ooki .u-tsu, .moji-ooki .a-dai { margin-right: 0; }
+.moji-ooki .u-shita { grid-template-columns: minmax(0, 1fr); gap: 20px; } .moji-ooki .u-shita > * { grid-area: auto; } .moji-ooki .u-saki { flex-wrap: wrap; justify-content: flex-start; white-space: normal; }
+.moji-ooki .a-hito { grid-template-columns: minmax(0, 1fr); } .moji-ooki .a-hito > * { grid-column: 1; }
+.moji-ooki .tp article { display: block; } .moji-ooki .tp article dl { display: block; margin: 40px 0 0; padding: 0; } .moji-ooki .tp article dl > div { position: static; width: auto; height: auto; margin: 0 0 28px; } .moji-ooki .tp article dl dt { position: static; margin: 0; } .moji-ooki .tp article dl dd::after { content: none; } .moji-ooki .tp article .den { width: min(100%, 560px); margin: 0; } .moji-ooki .tp .w1 .den { margin-top: min(29cqw, 163px); }
+.moji-ooki .den-k { transform: scale(calc(1 / var(--mj, 1))); } .moji-ooki .den-tate .den-k { transform-origin: 50% 0; }
+.moji-ooki .d-mado { height: auto; min-height: 120px; padding-block: 12px; } .moji-ooki .d-san { grid-template-columns: minmax(0, 1fr); }
+.moji-ooki .c-bou { height: auto; min-height: calc(var(--bw) * .25); padding-block: 14px; } .moji-ooki .d-kagi button { white-space: nowrap; letter-spacing: -.08em; } @media (min-width: 860px) { .moji-ooki #samples .s-soe { margin-top: calc(var(--s-h2) * var(--mj, 1) * 2.8); } }
+.moji-ooki .y-pen { position: relative; right: auto; top: auto; margin: 32px 0 0; }
+
+/* ── 強制の配色のとき */
 @media (forced-colors: active) {
   .c-bou, .k-gou::before, .w1 .w-suru dd::after, .t-rei-fuda, .d-mado, .d-san label, .d-kagi .g-ik, .n-mado, .n .nik a, .c-mado, .h-mizo, .h-tsu, .f-obi, .v-mado a, .a-koe .v-kei a { forced-color-adjust: none; }
   .d-san label.is-ima, .n li a.is-ima { outline: 4px solid Highlight; }
 }
 
-/* ── 紙に刷るとき：文だけを、紙の幅で組み直す ─────────────────── */
+/* ── 紙に刷るとき：文だけを、紙の幅で組み直す */
 @media print {
   .tp > section, .tp article, .n, .h { display: block !important; background: none !important; color: #000 !important; padding: 0 !important; margin: 0 0 9mm !important; min-height: 0 !important; height: auto !important; max-height: none; overflow: visible !important; }
   .u-e, .u-ba ul, .u-iki, .u-saki, .k-ki, .tp .den-e, .tp .den-i, .h-mizo, .h-tsu, .h-ban li::before, .h-ban li::after, .d-kagi, .d-suji, .d-ki::before, .d-kami::after, .d-ato, .n-mado, .n-ichiran, .n li i, .f-obi, .f-saki, .y-pen, .y-saki, .c-mado, .c-saki .soudan, .k-kami::before, .a-koe a::before, .a-koe a::after, .a-saki, .t-rei-fuda, .t-rei-naka::before, .t-rei-naka::after, .t-rei-soudan { display: none !important; }

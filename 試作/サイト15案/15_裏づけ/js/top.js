@@ -106,7 +106,7 @@ function kumu(i, j, k) {
   const ci = !!ba[i].chi, cj = !!ba[j].chi, h = { a: i, b: j, k, o: hanwo(i), u: hanwo(j) }; hen = h;
   if (i === w && ci || j === w && cj) { h.mai = mai91(i, j, ci, cj); h.dai = cj ? hanwo(w, false) : h.u; }
   else { h.mai = kiru(i, j, k); if ((i === w || j === w) && tatteiru()) { const m = tatsu(); m.kara = i === w ? .5 : 0; m.made = j === w ? .5 : 1; h.mai.push(m); } }
-  if ((i === ban.contact) !== (j === ban.contact)) for (const e of [$('.na', ue), toi]) { const r = e.getBoundingClientRect(); h.mai.push(Object.assign(sheet({ x: maru(r.left), y: maru(r.top), w: maru(r.right) - maru(r.left), h: maru(r.bottom) - maru(r.top) }, { j: 'x' }), { d: 0 })); }
+  if ((i === ban.contact) !== (j === ban.contact)) [$('.na', ue), toi].forEach((e, n) => { const w = e.offsetWidth; h.mai.push(Object.assign(sheet({ x: n*(W - w), y: n*(H - B), w, h: B }, { j: 'x' }), { d: 0 })); });
   const p = sha(i), q = sha(j); h.hito = p || q ? { tex: kao, r: q || p, omote: !!p, ura: !!q } : null; return h;
 }
 const kata = (i, j) => KIRI[ba[Math.min(i, j)].id + ' ' + ba[Math.max(i, j)].id] || { c: .5, n: naka, T: .95 };
@@ -146,6 +146,7 @@ function tsuku(isogu) {                                 // 着地
 }
 
 /* ── スクロールの位置から、いまどこを読んでいるかを決める ──────────────── */
+const nav0 = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], modotta = !!nav0 && nav0.type !== 'navigate';                 // 読み直しか、戻ってきた時
 let mita = 0, yasumi = 1, furi = null, muki = 1, maeY = 0, nagai = true, kashira = 0, furete = false, atode = false;
 const okure = i => (i === w && nagai ? .52 : .06), shiki = i => { const y = scrollY; let n = 0; while (n < ba.length - 1 && y >= Y[n + 1] - .5) n++; return n; };
 function mato() {
@@ -225,11 +226,11 @@ const mezasu = () => { const t = location.hash && d.getElementById(decodeURIComp
 async function hajimeru() {
   if (ugoku || !yoi()) { R.classList.remove('mae'); return; }
   if (!G) { cv = d.createElement('canvas'); cv.className = 'e'; cv.setAttribute('aria-hidden', 'true'); try { G = kami(cv); } catch (e) { G = null; } if (!G) { R.classList.remove('mae'); return; } d.body.append(cv); cv.addEventListener('webglcontextlost', e => { e.preventDefault(); yameru(); G = null; cv.remove(); }); }
-  const i0 = () => { const y = scrollY; let n = 0; ba.forEach((b, i) => { if (b.el.offsetTop - ue.offsetHeight*2 <= y) n = i; }); return n; }, nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], oboe = !hajimeta && !location.hash && nav && nav.type !== 'navigate' && KS ? ban[KS.toki('top-ba')] : undefined, m = hajimeta ? undefined : mezasu(), q = m !== undefined ? m : oboe !== undefined ? oboe : scrollY < 8 ? 0 : i0(); hajimeta = true; if (q > w) katazuita = true;
-  ba[w].chi = !katazuita; wm.classList.toggle('chiru', !katazuita); R.classList.add('ugoku'); ugoku = true; ima = q; miseru(q); hakaru(); if (q || scrollY) scrollTo({ top: Y[q], behavior: 'instant' });
+  const i0 = () => { const y = scrollY; let n = 0; ba.forEach((b, i) => { if (b.el.offsetTop - ue.offsetHeight*2 <= y) n = i; }); return n; }, oboe = !hajimeta && !location.hash && modotta && KS ? ban[KS.toki('top-ba')] : undefined, m = hajimeta ? undefined : mezasu(), q = m !== undefined ? m : oboe !== undefined ? oboe : scrollY < 8 ? 0 : i0(); hajimeta = true; if (q > w) katazuita = true;
+  ba[w].chi = !katazuita; wm.classList.toggle('chiru', !katazuita); R.classList.add('ugoku'); ugoku = true; history.scrollRestoration = 'manual'; ima = q; miseru(q); hakaru(); if (q || scrollY) scrollTo({ top: Y[q], behavior: 'instant' });
   const img = $('.hito'); if (!kao) (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(() => { if (G) { kao = G.shashin(img); } });
 }
-function yameru() { if (!ugoku) return; const i = ima; ugoku = false; hen = null; mieru = false; cv.classList.remove('on', 'kie'); R.classList.remove('ugoku'); delete R.dataset.ba; ba[w].el.style.removeProperty('--naga'); nagai = true; ba[w].chi = false; katazuita = true; wm.classList.remove('chiru'); $$('.ba.ima').forEach(e => e.classList.remove('ima')); if (toi) toi.setAttribute('href', 'contact.html'); scrollTo({ top: ba[i].el.offsetTop - ue.offsetHeight, behavior: 'instant' }); }
+function yameru() { if (!ugoku) return; const i = ima; ugoku = false; history.scrollRestoration = 'auto'; hen = null; mieru = false; cv.classList.remove('on', 'kie'); R.classList.remove('ugoku'); delete R.dataset.ba; ba[w].el.style.removeProperty('--naga'); nagai = true; ba[w].chi = false; katazuita = true; wm.classList.remove('chiru'); $$('.ba.ima').forEach(e => e.classList.remove('ima')); if (toi) toi.setAttribute('href', 'contact.html'); scrollTo({ top: ba[i].el.offsetTop - ue.offsetHeight, behavior: 'instant' }); }
 
 /* ── 押す道具。動く版でも、止めた版でも、同じように働く ─────────────────── */
 const live = d.createElement('p'); live.className = 'vh'; live.setAttribute('aria-live', 'polite');
@@ -278,7 +279,8 @@ const dogu = { saki: '' };
   b.addEventListener('click', () => kaeru(ban.auditor, k, () => { const on = M.classList.toggle('k-ura'); k.forEach(x => { x.classList.toggle('ai'); x.classList.toggle('ka'); }); b.setAttribute('aria-expanded', String(on)); }, { c: .35, n: (x, y) => (x*y > 0 ? 0 : 1), T: 1.05 }));
 }
 { // 向かいの席
-  const q = $('#q'), F = [$('.c-kaku'), $('.c-mukai')]; mukai(q, $('.c-mukai b'), v => { ba[ban.contact].ver++; F.forEach(e => e.classList.toggle('ka-ita', !!v)); });
+  const q = $('#q'), F = [$('.c-kaku'), $('.c-mukai')]; if (modotta && KS && !q.value) q.value = KS.toki('hitokoto') || ''; q.addEventListener('input', () => { if (KS) KS.toki('hitokoto', q.value || null); });
+  mukai(q, $('.c-mukai b'), v => { ba[ban.contact].ver++; F.forEach(e => e.classList.toggle('ka-ita', !!v)); });
   $('.c-kaku').addEventListener('submit', e => { e.preventDefault(); if (KS && q.value.trim()) KS.okuru(q.value); location.href = 'contact.html#form'; });
 }
 
@@ -291,6 +293,7 @@ d.addEventListener('focusin', e => { const b = ugoku && e.target.closest && e.ta
 d.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a || !ugoku || a.pathname !== location.pathname) return; const t = d.getElementById(decodeURIComponent(a.hash.slice(1))), b = t && t.closest('.ba'); if (!b) { if (a.hash === '#main') { e.preventDefault(); iku(0); } return; } e.preventDefault(); history.replaceState(null, '', a.hash); iku(ban[b.id]); });
 d.addEventListener('ks:ugoki', e => { if (e.detail) hajimeru(); else yameru(); });
 if (d.fonts && d.fonts.addEventListener) d.fonts.addEventListener('loadingdone', () => { if (!ugoku || hen) { ba.forEach(b => b.ver++); return; } hansute(); });
+if (window.IntersectionObserver) new IntersectionObserver(([e]) => R.classList.toggle('shimai', e.isIntersecting || e.boundingClientRect.top < 0), { rootMargin: '-50% 0px -50% 0px' }).observe(ba[ban.contact].el);      // 止めた版でも、最後の場面では帯の2つの角の色が入れかわる
 addEventListener('beforeprint', yameru); addEventListener('pagehide', () => { if (KS) KS.toki('top-ba', ba[ima].id); });
 window.__tick = (dt = 1/60, n = 1) => { for (let i = 0; i < n; i++) hitokoma(dt); if (G) G.gl.finish(); return hen ? +hen.x.toFixed(3) : ima; };
 window.__koma = (i, x) => { if (hen) tsuku(true); ima = i; miseru(i); maki(i); hen.x = x; utsusu(); G.gl.finish(); return hen.mai.length; };
@@ -301,9 +304,11 @@ window.__iku = i => iku(typeof i === 'string' ? ban[i] : i);
 (async () => {
   narabe(); const maku = R.classList.contains('mae') && scrollY < 8; katazuita = !URA.ugoki() || !!$('.t-rei[open]', wm); if (!maku) R.classList.remove('mae');
   const matsu = ms => new Promise(r => setTimeout(r, ms));
-  if (maku) await Promise.race([d.fonts ? d.fonts.ready : 0, matsu(800)]);
+  // 最初の画面に要る字だけを待つ。間に合わない回線でも、1.1秒で先へ進む
+  if (maku && d.fonts) { const t = ($('.na', ue).textContent + ba[0].el.textContent).replace(/\s+/g, ''); await Promise.race([Promise.all(['700 64px "Zen Old Mincho"', '500 16px "Zen Kaku Gothic New"', '700 16px "Zen Kaku Gothic New"'].map(f => d.fonts.load(f, t))).catch(() => {}), matsu(1100)]); }
+  const hiraku = maku && scrollY < 8; if (maku && !hiraku) R.classList.remove('mae');
   await hajimeru();
-  if (ugoku && maku && (!d.fonts || d.fonts.check('700 32px "Zen Old Mincho"', '裏')) && !hen) {
+  if (ugoku && hiraku && !hen) {
     await matsu(140); const b = ba[0]; const o = (b.ver = 'm', hanwo(0)); R.classList.remove('mae'); b.ver = 0; const u = hanwo(0), k = { j: 'y', T: 1.15 };
     hen = { a: 0, b: 0, k, o, u, x: 0, toki: 0, T: 1.15, mai: $$('.p', b.men).map(e => e.getBoundingClientRect()).map(r => sheet({ x: r.left, y: r.top, w: r.width, h: r.height }, k)) }; mawase();
   } else R.classList.remove('mae');

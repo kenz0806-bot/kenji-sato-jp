@@ -28,7 +28,7 @@ const FUTO = 6, HOSO = 3;                       // 外の線は太く、中の�
 // = の2本の棒。長さ：太さ：あいだ ＝ 8：2：1.5（どの大きさでも、この比のまま使う）
 export const IKORU = { naga: 8, futo: 2, aida: 1.5 };
 
-// ── 形 ───────────────────────────────────
+// ── 形
 const n = v => Math.round(v * 10) / 10;
 // 角を丸めた多角形。p = [[x, y, 丸み?], …]（時計まわり）
 export function katachi(p, r = 0) {
@@ -60,7 +60,7 @@ function oshidashi(p, dy, r) {
   return katachi(o, 0);
 }
 
-// ── 鍵に刷る字（丸い端の線で描く。10×14 の箱） ─────────────
+// ── 鍵に刷る字（丸い端の線で描く。10×14 の箱）
 const JI = {
   0: 'M5 0C8.3 0 9.6 2.4 9.6 7C9.6 11.6 8.3 14 5 14C1.7 14 .4 11.6 .4 7C.4 2.4 1.7 0 5 0Z', 1: 'M2.2 2.8L6 0V14',
   2: 'M.8 4C.8 1.6 2.5 0 5 0C7.6 0 9.3 1.6 9.3 3.9C9.3 6 8 7.3 6.2 8.9L.6 14H9.7', 3: 'M.9 2.6C1.6 .9 3.1 0 4.9 0C7.4 0 9 1.4 9 3.4C9 5.4 7.4 6.6 5 6.6C7.9 6.6 9.6 8.1 9.6 10.2C9.6 12.4 7.8 14 5 14C2.8 14 1.1 13 .4 11.2',
@@ -87,7 +87,7 @@ export function ikoruSen(cx, cy, naga) {
   return kaku(cx - naga / 2, cy - g / 2 - t, naga, t, t * .12) + kaku(cx - naga / 2, cy + g / 2, naga, t, t * .12);
 }
 
-// ── 7本の画素 ─────────────────────────────
+// ── 7本の画素
 // 1桁は、幅1・高さ1.8。画素の太さ ht、すきま hg
 const HT = .205, HG = .026, KH = 1.8, KATA_ = .1;       // KATA_ は右への傾き
 const GASO = (() => {
@@ -134,7 +134,7 @@ function gasoTate(s, m) {
   out.w = w; out.h = H; return out;
 }
 
-// ── 言葉を窓に組む ───────────────────────────
+// ── 言葉を窓に組む
 // 「|」で区切った文節を、字がいちばん大きくなる行の数に割る
 export function kumi(kotoba, m, { saidai = Infinity, tate = false, yohaku = .09 } = {}) {
   const B = String(kotoba).split('|').filter(Boolean), nagasa = s => [...s].reduce((a, c) => a + (/[ -~]/.test(c) ? .5 : 1), 0);
@@ -150,7 +150,7 @@ export function kumi(kotoba, m, { saidai = Infinity, tate = false, yohaku = .09 
   return yoi;
 }
 
-// ── 絵を組み立てる ───────────────────────────
+// ── 絵を組み立てる
 class E {
   constructor(w, h) { this.w = w; this.h = h; this.sou = []; this.kasane('do'); }
   kasane(na, o = {}) { this.k = { na, soto: [], op: [], ...o }; this.sou.push(this.k); return this; }         // 層をかさねる
@@ -207,7 +207,7 @@ function naraberu(b, dan, Y, { a = 7, r = 8, ms = .5, maru = false } = {}) {
   const o = []; dan.forEach((g, gy) => { let x = 0; for (const q of g) { const [m, cs = 1, rs = 1, iro] = Array.isArray(q) ? q : [q]; if (m === null) { x += cs; continue; } const z = iro || (m === '=' ? 'ik' : /^\d$|^\.$|^z$/.test(m) ? 'kazu' : m === 'C' ? 'lemon' : 'kigou'); o.push({ ...b(x, gy, cs, rs), a, r, ms, maru, m: m === '=' || m === '_' ? '' : m, ...Y[z] }); x += cs; } }); return o;
 }
 
-// ── 12の型 ─────────────────────────────
+// ── 12の型
 export const KATA = {
   // 窓の大きい卓上
   takujou(c) {
@@ -393,7 +393,7 @@ export function jiyuu(w, h, iro, f) {
   return { kata: 'jiyuu', iro, w, h, sou: e.sou.filter(s => s.soto.length || s.op.length), mado: e.madoBasho, ikoru: e.ikoru };
 }
 
-// ── SVG の文字列にする ─────────────────────────
+// ── SVG の文字列にする
 const at = (k, v) => v === undefined || v === '' ? '' : ` ${k}="${v}"`;
 export function souSVG(s, k = 1) {
   const soto = s.soto.join('');
@@ -409,7 +409,7 @@ export function svg(d, { suji = '', cls = '', sen: k = 1, title = '' } = {}) {
   return `<svg class="den-e${cls ? ' ' + cls : ''}" viewBox="0 0 ${d.w} ${d.h}" width="${d.w}" height="${d.h}"${title ? ` role="img" aria-label="${title}"` : ' aria-hidden="true"'} focusable="false" stroke-linejoin="round" stroke-linecap="round">${S}${suji !== '' ? madoSVG(d.mado, suji) : ''}</svg>`;
 }
 
-// ── 窓に言葉まで入った、ひとかたまりの HTML ───────────────
+// ── 窓に言葉まで入った、ひとかたまりの HTML
 // suji 数字、kotoba 言葉（文節を | で区切る）、yomi 読み上げ用の数字（無ければ suji）、oshi=false で = のボタンを置かない
 export function denHTML({ kata, iro, suji = '', kotoba = '', yomi, oshi = true, cls = '', sen: k = 1, at: zokusei = '', betsu, e }) {
   const d = e || dentaku({ kata, iro, suji, betsu }), m = d.mado, q = kumi(kotoba, m, { tate: m.tate }), pc = (v, z) => n(v / z * 100) + '%';

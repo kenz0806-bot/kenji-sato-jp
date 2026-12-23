@@ -47,6 +47,8 @@
     ha.textContent = ''; [].slice.call(t, 0, 40).forEach(function (c, i) { var e = d.createElement('span'); e.className = 'hk'; e.textContent = c; e.style.transform = 'translateX(1.6em)'; e.style.opacity = 0; e.style.transitionDelay = i * 14 + 'ms'; ha.appendChild(e); });
     void ha.offsetWidth; A('.hk', ha).forEach(function (e) { e.style.transform = e.style.opacity = ''; }); setTimeout(function () { if (imaHa === t) ha.textContent = t; }, 520 + t.length * 14);
   }
+  // キーで移るときは、その場所へすぐ動く。指やマウスのときは、なめらかに
+  addEventListener('keydown', function (e) { if (e.key === 'Tab') H.style.scrollBehavior = 'auto'; }, true); addEventListener('pointerdown', function () { H.style.scrollBehavior = ''; }, true);
   if (h1 && window.IntersectionObserver) new IntersectionObserver(function (L) { var x = L[L.length - 1]; H.classList.toggle('sagatta', !x.isIntersecting && x.boundingClientRect.top < innerHeight / 2); }, { rootMargin: '-56px 0px 0px' }).observe(h1);
   EN.daiji = function (s) { var h = s && (s.matches('.s-midashi') ? s : $('.s-midashi,.f-dai', s)); if (!h) return ''; h = h.cloneNode(true); A('.s-en,.s-bangou,.vh,canvas', h).forEach(function (x) { x.remove(); }); return h.textContent.trim(); };
 
@@ -147,8 +149,8 @@
   var nuriE = null, nuriL = d.createElement('div'); nuriL.setAttribute('aria-hidden', 'true');
   himatsubushi(function () {
     EN.kami(); himatsubushi(function () {
-      nuriE = EN.nuriji(); d.body.appendChild(nuriL); H.classList.add('nuri-ari');
-      var s = new EN.Sen({ w: 360, h: 5, dpr: 2, me: 1.4 }), o = { futosa: 2.3, atsu: .8, tane: 'yonda', nuke: 0, iri: 0, kona: 0 }, a = EN.ashidori([[-4, 3], [364, 3]], o), c = d.createElement('canvas'), g; EN.susumu(s, a, 0, a.n, o, EN.tane('y')); c.width = s.W; c.height = s.H; g = c.getContext('2d'); var im = g.createImageData(s.W, s.H); s.usu = .42; s.nuru(0, 0, s.W - 1, s.H - 1, im.data); g.putImageData(im, 0, 0); H.style.setProperty('--sen-usui', 'url(' + c.toDataURL() + ')');
+      EN.nuriji(function (u) { nuriE = u; d.body.appendChild(nuriL); H.classList.add('nuri-ari'); });
+      var s = new EN.Sen({ w: 360, h: 5, dpr: 2, me: 1.4 }), o = { futosa: 2.3, atsu: .8, tane: 'yonda', nuke: 0, iri: 0, kona: 0 }, a = EN.ashidori([[-4, 3], [364, 3]], o), c = d.createElement('canvas'), g; EN.susumu(s, a, 0, a.n, o, EN.tane('y')); c.width = s.W; c.height = s.H; g = c.getContext('2d'); var im = g.createImageData(s.W, s.H); s.usu = .42; s.nuru(0, 0, s.W - 1, s.H - 1, im.data); g.putImageData(im, 0, 0); EN.jusho(c, function (u) { H.style.setProperty('--sen-usui', 'url(' + u + ')'); });
       A('a[data-p]').forEach(function (a, i) { a.style.setProperty('--yx', -(i * 97 % 360) + 'px'); });
     });
   });

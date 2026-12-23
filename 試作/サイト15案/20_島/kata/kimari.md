@@ -105,19 +105,20 @@
 
 | 名 | 最初の画面の形 | 使うページ（決め方） |
 |---|---|---|
-| `mitsu` | 同じ高さの3つの島と、同じ高さの8つの小さな峰 | services（主役の業務3つと、そのほかの支援8つ） |
+| `mitsu` | 同じ高さの3つの島が1列、同じ高さの8つの小さな峰がもう1列 | services（主役の業務3つと、そのほかの支援8つ） |
 | `hantou` | 題が上。主役の1文の陸が、下の白い陸まで続く半島 | 手順が3つ以上ある業務：closing-improvement・consolidated-closing・internal-audit・ipo-preparation・lease-accounting・outside-cfo |
 | `misaki` | 右の外の広い陸から、水へ張り出す岬 | 表のあるページ：jsox-ipo・aup・fraud-investigation、お知らせ news |
 | `kaikyou` | 2つの島が、細い水をはさんで向かい合う | 図か、くらべる部品のあるページ：online・osaka・close-faster・accounting-changes-2027・subsidiary-closing |
 | `oki` | 1つの島と、質問の数だけの小さな島 | 残りの業務と記事：ai・closing-outsourcing・consolidation-package・intercompany-balances・ipo-audit-prep・ipo-internal-control・jsox-guide・jsox-outsourcing |
 | `rettou` | 10の島の列 | journal（記事の数） |
-| `guntou` | 5つの島のまとまり | sitemap（組の数） |
+| `guntou` | 5つの島のまとまり。まわりの小さな島は、その組のページの数（スマホは島の大きさ） | sitemap（組の数） |
 | `yattsu` | 8つの峰。高い4つだけが水の上 | sample-jsox（課題の数と高さ） |
-| `kaigan` | 岬の並ぶ海岸線 | sample-closing（期末から株主総会までの19の作業。左右の位置＝予定日、長さ＝作業の字数。スマホは12日ごとの件数） |
-| `hiroi` | 広い白い陸と、題のまわりの湖。頭の字は紺（`.k-atama.shiro`） | about・office・profile・candidate |
+| `koyomi` | 大小の島が、画面の左から右まで1列に並ぶ | sample-closing（期末から株主総会までの19の作業。左右の位置＝予定日、大きさ＝作業の字数。スマホは12日ごとの件数） |
+| `hiroi` | 広い白い陸と、題のまわりの湖。頭の字は紺（`.k-atama.shiro`）。続く数で湖の形が変わる：0＝閉じた丸い湖、1＝左の外へひらく入り江、2＝右の外から来るひと筋の流れ、3＝離れた2つの湖 | about（0）・office（1）・profile（2）・candidate（3） |
 | `hanare` | 広く深い水の中に、1つだけ離れて立つ島 | auditor・outside-auditor |
 | `maru` | 1つの大きな島 | contact |
 
+**島を、左右対称に置かない。** 2つの島の下に1つ、その下に大きな島、と並ぶと「顔」に、大きな島の上に4つ5つが弧で並ぶと「足あと」に見える。1列か、ななめに並べる。
 形を変えるときは、`KOUZU`（ページごとの指定）か `OKIBA`（主役の1文を置いてよい範囲。vw と svh）の数を変えて書き出す。CSS で `.shuyaku` を動かさない（地形は、描く時に文の位置を測って合わせる）。
 
 ### 6-1 材料の高さ
@@ -158,7 +159,26 @@
 - 線は 1px（主役の線だけ 1.6px）。塗りは `--m0`〜`--m3` の薄い水と白だけ。深い色は面積の1割まで。
 - 図の中の字は 14px 以上。スマホで縮んで小さくなる図は、縦に組み直したものを別に作る（`.z-pc` と `.z-sp`）。字は HTML の文か SVG の `text` で、絵にしない。
 - 図の数字は正本の数字と合わせる。長さや広さを数に比例させたら、比例していることが測って分かるようにする（面積なら面積で）。
-- `figure` に `role="group"` と `aria-label`、見えている言葉だけで意味が分かるときは絵の部分に `aria-hidden`。
+- `figure` には `aria-label` だけ（`role="group"` は付けない）。見えている言葉だけで意味が分かるときは、絵の部分に `aria-hidden`。
+
+### 7-1 正本の図の描き方
+
+`r-` で始まる図（手順・受け渡し・日程）は、もうこの案の段の姿になっている。`m-` で始まる図は、いまは言葉の並びか、線だけの下絵。**担当の側で、次のとおりに描き直す。**
+
+| 図 | ページ | 描き方 |
+|---|---|---|
+| `m-ito` | jsox-ipo | からんだ等高線が、右へ行くほどほどけて、1本の水際になる（いまは隠してある） |
+| `m-venn` | about | 2つの島の等高線が、真ん中で1つにつながる。重なりに点が1つ |
+| `m-basho` | online・osaka | 京都と先方の2つの島。オンラインは水の上の細い線1本、出張・訪問は地続き |
+| `m-itaku` `m-ita` | closing-outsourcing・jsox-outsourcing | 向かい合う2つの岸。渡す物の所だけ、間の水が切れてつながる。決めること・責任は会社の岸の高い所 |
+| `m-kimatsu` | close-faster | 期末の縦線から右へ伸びる水の長さが、2段目で短くなる |
+| `m-f4` | close-faster | 1本の海岸線を4つに分ける。止まっている2つは水、作業は陸、戻りは折り返す線 |
+| `m-jiku` `m-f2` `m-f3` | accounting-changes-2027 | 左から右の海岸線。決まったことは陸、案のことは浅い水の下。確実とはいえない期間も水の下 |
+| `m-zandaka` | intercompany-balances | 128万円と110万円の2つの段。差の18万円が水で、12万円と6万円の2つの深さに分かれる（幅は金額に比例） |
+| `m-variance` | consolidation-package | 円の面積を、島の広さに置き換える（面積の比は正本のまま） |
+| `m-niki` | ipo-audit-prep | N-3期からN期までの4段。監査証明が必要な2期だけが、水の上 |
+| `m-haji` `m-han` | ipo-internal-control・jsox-guide | 書類が3つ重なって1つの段になる／4段の手順で、対象にならない業務だけが水の下 |
+| `m-junban` `m-fm` | subsidiary-closing | 大きさの違う島の並び。確かめる順に並べ直すと、小さい島が前へ動く／対象外だけが水の下 |
 
 ## 8. 動き
 
@@ -240,7 +260,7 @@ Shima.oku(host, { tane:'a', w:12, hakaru: h => ({ w:h.clientWidth, h:h.clientHei
 | `guntou(host, 位置の入れ物)` | 全ページの群島の材料（メニューと同じ） |
 | `chizu(T)` | 等高線だけの絵 |
 
-頭の `div.shima` に書ける物：`data-kouzu`（構図の名と数。6-0）、`data-hi`（海岸線の岬 `[[位置, 長さ], …]`）、`data-w`（止まる水位）、`data-shizuka`（峰の名を出さない）。
+頭の `div.shima` に書ける物：`data-kouzu`（構図の名と数。6-0）、`data-hi`（暦の島 `[[位置, 大きさ], …]`）、`data-w`（止まる水位）、`data-shizuka`（峰の名を出さない）。
 
 ### 9-5 `kata` の作法
 

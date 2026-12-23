@@ -40,7 +40,7 @@
 <nav class="km-nav" aria-label="サイトの案内"><a href="services.html" data-p="services">業務内容</a><a href="about.html" data-p="about">事務所について</a><a href="journal.html" data-p="journal">代表ノート</a><a href="auditor.html" data-p="auditor">社外監査役</a></nav>
 <a href="#menyu" class="km-mado" data-menyu><span class="km-moji">メニュー</span><span class="komado" data-yomi-mado aria-hidden="true"></span></a>
 </header>
-<a href="contact.html#form" class="madoguchi" data-p="contact">お問い合わせ</a>
+<aside aria-label="お問い合わせ"><a href="contact.html#form" class="madoguchi" data-p="contact">お問い合わせ</a></aside>
 <!--/kata:atama-->
 
 <main id="main">
@@ -224,7 +224,7 @@
 <section id="about" class="kabe" data-iro="kabe" aria-labelledby="about-h">
   <h2 id="about-h">代表</h2>
   <div class="ichimai garasu" aria-hidden="true"></div>
-  <img src="profile.jpg" width="480" height="640" alt="佐藤 健司">
+  <img src="profile.jpg" width="480" height="640" alt="佐藤 健司" loading="lazy" decoding="async">
   <div class="na">
     <p class="shimei"><span class="nb">佐藤 健司</span><small class="nb">さとう けんじ</small></p>
     <p>公認会計士・税理士</p>
@@ -256,10 +256,12 @@
   <a class="saki" href="https://www.kenji-sato.jp/journal.html" target="_blank" rel="noopener">代表ノートの一覧</a>
 </section>
 
+</main>
+
 <!-- ===== お問い合わせ：もう一度、くもった窓 ===== -->
-<section id="contact" class="garasu" data-iro="mado" aria-labelledby="contact-h">
+<div id="contact" class="garasu" data-iro="mado">
   <div class="yubi-de" aria-hidden="true"></div>
-  <div class="mannaka">
+  <section class="mannaka" aria-labelledby="contact-h">
     <h2 id="contact-h"><span class="nb">まずは、</span><span class="nb">お話を</span><span class="nb">聞かせてください。</span></h2>
     <p><span class="nb">資料がそろう前でも</span><span class="nb">ご相談いただけます。</span><span class="nb">一文でも構いません。</span></p>
     <form>
@@ -272,7 +274,7 @@
       <p><span class="nb">初回 30〜60分・オンライン</span></p>
       <p><span class="nb">メールでご返信し、</span><span class="nb">初回のご相談の日程を</span><span class="nb">調整します。</span></p>
     </div>
-  </div>
+  </section>
 <!--kata:ashi-->
 <footer class="ashi" role="contentinfo" data-iro="yama"><div class="ashi-in">
 <div class="ashi-hito"><p class="ashi-na"><a href="index.html" data-p="index">佐藤健司公認会計士事務所</a></p><p><span class="nb">京都市　公認会計士登録番号 40449</span>　<span class="nb">近畿税理士会 所属</span></p><p class="ashi-mamoru">公認会計士法（第27条）と税理士法（第38条）による守秘義務を負っています。</p></div>
@@ -284,9 +286,7 @@
 <filter id="ks-nijimi" x="-4%" y="-12%" width="108%" height="128%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G" result="t"/><feOffset in="t" dy="1.8" result="o"/><feFlood flood-color="#fff" flood-opacity=".85"/><feComposite in2="o" operator="in" result="f"/><feMerge><feMergeNode in="f"/><feMergeNode in="t"/></feMerge></filter>
 </defs></svg>
 <!--/kata:ashi-->
-</section>
-
-</main>
+</div>
 <!--kata:menyu-->
 <section class="mn" id="menyu" aria-label="メニュー"><div class="mn-in">
 <div class="mn-ue"><p class="mn-dai">このサイトのすべてのページ</p><button type="button" class="mn-toji" data-menyu-toji hidden>閉じる</button></div>

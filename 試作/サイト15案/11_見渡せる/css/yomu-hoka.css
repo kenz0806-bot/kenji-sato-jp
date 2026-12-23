@@ -64,7 +64,7 @@ html:not(.js) .jb-kotae{margin-top:0}
 .e-nichi b{font:500 13px/1.6 var(--gothic);color:var(--usuzumi)}
 .e-tsuki{padding:10px 16px}.e-tsuki .j36{font-size:24px}
 .e-ka{display:flex;align-items:center;gap:12px;white-space:nowrap}.e-ka .j24{font-size:18px}.e-ka .j18{font-size:16px}.e-ka .g13:first-child{width:10px}
-.e-mata{padding:0 14px 0 0;z-index:2}.e-mata>.g13:first-child{margin-left:0;width:auto;padding-left:0}
+.e-mata{padding:0 14px;z-index:2}
 
 /* ── 4. 見本の表 ─────────────────────────────── */
 .hy{margin-top:var(--a6)!important}
@@ -194,7 +194,7 @@ html.js .cz-ba:not(.hiraita) .mk{transform:translate(calc(var(--dx)*1cqw),calc(v
   .jn-k{padding:24px 40px 28px 60px}
   .e-hi1{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:0 18px}.e-hi1 .g14{width:auto;font-size:14px;line-height:1.5}.e-hi1 .j18{font-size:18px;line-height:1.4}.e-hi1 .so{display:block;line-height:1.5}.e-hi1.main{flex-wrap:nowrap;gap:2px;padding:0 26px}.e-hi1.main .j36{font-size:36px;line-height:1.35}.e-hi1.main .ta{flex-basis:auto}
   .e-nichi b{font:800 24px/1.4 var(--mincho);color:var(--sumi)}
-  .e-tsuki{padding:22px 34px}.e-tsuki .j36{font-size:36px}.e-ka .j24{font-size:24px}.e-ka .j18{font-size:18px}.e-mata{gap:12px;padding:0 24px 0 0}.e-mata .so{margin-left:auto}
+  .e-tsuki{padding:22px 34px}.e-tsuki .j36{font-size:36px}.e-ka .j24{font-size:24px}.e-ka .j18{font-size:18px}.e-mata{padding:0 24px 0 22px}.e-mata .so{margin-left:auto}
   .cz .mk{min-height:44px}
   .cz{margin-inline:calc((var(--uchi) + var(--soto) - 40px)*-1)}.cz .jm-dai{padding-left:calc(var(--uchi) + var(--soto) - 40px)}
   .cz-l{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--a3) var(--a4)}.cz-0{order:5}.cz-1{grid-row:1/4}.cz-4{grid-row:1/4}.cz-3{order:3}.cz-2{order:4}.cz-5{order:6}
@@ -208,13 +208,14 @@ html.js .cz-ba:not(.hiraita) .mk{transform:translate(calc(var(--dx)*1cqw),calc(v
   :where(.m-mihon) .b-hyou{background:none;box-shadow:none}
   :where(.m-mihon) .b-hyou :is(table,tbody,tr,td),:where(.m-mihon) .b-hyou tbody th{display:block}
   :where(.m-mihon) .b-hyou thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :where(.m-mihon) .b-hyou caption{display:block;padding:0 0 12px}
   :where(.m-mihon) .b-hyou tbody{display:grid;gap:12px}
   :where(.m-mihon) .b-hyou tbody tr{padding:16px 18px 18px;background:var(--kami);box-shadow:var(--taka8),var(--fuchi)}
   :where(.m-mihon) .b-hyou tbody th,:where(.m-mihon) .b-hyou td{padding:0;border:0}
   :where(.m-mihon) .b-hyou tbody th{font-size:16px}
   :where(.m-mihon) .b-hyou td{margin-top:10px}
   :where(.m-mihon) .b-hyou td[data-k]::before{content:attr(data-k);display:block;font-size:13px;line-height:1.6;color:var(--usuzumi)}
-  .hy .b-hyou tbody{gap:10px}.hy thead th{white-space:nowrap;text-wrap:nowrap}
+  .hy .b-hyou tbody{gap:10px}:is(.hy,.hy-aku) thead th{white-space:nowrap;text-wrap:nowrap}
   .hy-ku{padding:0!important}.hy-ku button{padding-left:16px}.hy-g{position:relative}
   .hy tbody th[scope=row]{display:block}.hy-saki{background:none!important;box-shadow:none!important;padding:0 6px 10px!important}.hy-saki td{margin:0!important}
   .hk .b-dl dd{font-size:16px}.hy td{font-size:16px}

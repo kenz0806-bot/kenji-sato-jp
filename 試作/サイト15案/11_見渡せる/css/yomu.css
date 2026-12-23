@@ -177,3 +177,14 @@ html:not(.js) :is(.do-ire,.do-ato .bt,.js-dake){display:none}
   .s-naka>.hito1{width:max-content;max-width:460px;margin-left:auto;margin-right:calc(var(--migi)*-1 + 48px)}
   .s-naka>.hito1+.hito1{margin-top:12px;margin-right:calc(var(--migi)*-1 + 72px)}
 }
+@media (max-width:374px){.m .s-midashi{font-size:24px}.e .j24{font-size:18px}}
+/* 横に倒したスマホ：題を上へ寄せ、黒い紙は1行の高さに */
+@media (min-width:600px) and (max-height:520px){
+  :root{--atama-h:60px}
+  .m{margin-top:72px;padding-top:var(--a6)}
+  .m .d-atama{padding-top:0}
+  .m .d-atama::after{--kb:.17;top:calc(var(--a6)*-1)}
+  .m .d-dai{font-size:36px;margin-top:10px}
+  .kuro,.chiisai .kuro{width:auto;aspect-ratio:auto;right:16px;bottom:12px;padding:11px 18px 12px}
+  .kuro b,.chiisai .kuro b{font-size:16px}.kuro-soe{display:none}
+}

@@ -27,7 +27,7 @@
   let haba = innerWidth; addEventListener('resize', () => { if (innerWidth === haba && semai.matches) return; haba = innerWidth; clearTimeout(suru.t); suru.t = setTimeout(() => { $$('.oten.sutta').forEach(e => suru(e)); hakaru(); }, 160); });
 
   /* ---------- 頭の縮み ---------- */
-  const at = $('#at'), hajime = $('.d-michi,.t-dai'); let sakai = 60;
+  const at = $('#at'), hajime = $('.d-michi,.t-copy'); let sakai = 60;
   const chijimu = () => R.classList.toggle('chijimu', scrollY > sakai);          // はじめの字が、頭の帯に届く手前で縮む
 
   /* ---------- 読み進みの点 ----------
@@ -92,6 +92,7 @@
     me.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.pathname === location.pathname && !a.hash) { e.preventDefault(); menyu(false); scrollTo({ top: 0, behavior: ugoki() ? 'smooth' : 'auto' }); } });
   }
   addEventListener('pageshow', e => { if (e.persisted) menyu(false); });
+  addEventListener('pageswap', e => { if (e.viewTransition && !ugoki()) e.viewTransition.skipTransition(); });      // 動きを止めている間は、切り替わりも止める
 
   /* ---------- 探す：当たらない行は左右へ薄く引く。軸の上の行は動かない ---------- */
   const q = $('#me-q'), kekka = $('.me-kekka'), kazu = $('.me-kazu'); let machi = 0, ban = 0;
@@ -100,7 +101,8 @@
   async function sagasu() {
     const t = q.value.trim(), b = ++ban; me.classList.toggle('sagashichuu', !!t); me.scrollTop = 0;
     if (!t) { kekka.innerHTML = ''; kazu.textContent = ''; $$('.me-gyo', me).forEach(g => g.classList.remove('atari')); return; }
-    const L = await KS.sagasu(t, 12); if (b !== ban) return; const na = new Set(L.map(x => x.na || x.href.replace(/\.html.*$/, '')));
+    let L; try { L = await KS.sagasu(t, 12); } catch (e) { if (b === ban) { kekka.innerHTML = ''; me.classList.remove('sagashichuu'); kazu.textContent = 'いまは探せません。全部のページは、下の一覧から開けます。'; } return; }
+    if (b !== ban) return; const na = new Set(L.map(x => x.na || x.href.replace(/\.html.*$/, '')));
     $$('.me-gyo', me).forEach(g => { const a = $('a', g); g.classList.toggle('atari', na.has(a.dataset.p) || a.textContent.toLowerCase().includes(t.toLowerCase())); });
     kazu.textContent = L.length ? `「${t}」のあるところ ${L.length}か所` : `「${t}」は見つかりませんでした。言葉を短くすると、見つかることがあります。`;
     const ko = t.split(/[\s　]+/).filter(Boolean).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), re = new RegExp(`(${ko.join('|')})`, 'gi');

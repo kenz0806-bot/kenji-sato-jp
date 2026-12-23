@@ -101,7 +101,7 @@ export default function kakeru(dai) {
   // ── 動かす
   const te = { x: 0, y: 0, vx: 0, vy: 0, on: 0, t: 0 }; let toki = 0, kaze = 0, kuguri = 0, saki = 0, iki = 1, neteiru = 0;      // iki：風の強さ（0なら、布は止まる）
   function susumu() {
-    const { nx, ny, mai } = G, dt = KOTEI, g = .986 - .02 * (1 - iki); toki += dt; kuguri += (saki - kuguri) * .16; kaze *= .965;
+    const { nx, ny, mai } = G, dt = KOTEI, g = .986 - .045 * (1 - iki); toki += dt; kuguri += (saki - kuguri) * .16; kaze *= .965;
     const ikioi = Math.pow(Math.max(0, Math.sin(toki * .31 + 1.2) * .6 + Math.sin(toki * .173 + 4) * .5), 2), L = G.h - G.top, q = nameru(kuguri), nob = 1 - .55 * q;
     for (let p = 0, k = 0; p < mai; p++) { const s = p < G.ware ? -1 : 1, chikai = Math.max(0, 1 - (Math.abs(p + .5 - G.ware) - .5) / Math.max(1.2, mai * .62));
       for (let j = 0; j < ny; j++) { const v = j / (ny - 1); for (let i = 0; i < nx; i++, k += 3) {
@@ -144,9 +144,9 @@ export default function kakeru(dai) {
   let mawaru = 0, mae0 = 0, nokori = 0, mieru = true, katsu = 0, owari = false, koma = 0, osoi = 0, kaiY = scrollY;
   const ikiteru = () => !owari && mieru && !document.hidden && !window.__manual;
   function maru(t) {
-    mawaru = 0; if (!ikiteru()) return; const d = Math.min(.1, (t - mae0) / 1000 || KOTEI); mae0 = t; nokori = Math.min(nokori + d, KOTEI * 4); let n = 0; const hima = t - katsu; while (nokori >= KOTEI) { iki += ((hima < 1300 ? 1 : 0) - iki) * .045; susumu(); nokori -= KOTEI; n++; }
-    koma++; if (n && (hima < 1300 || koma % 2)) kaku();
-    if (hima > 1900 && iki < .04 && (hima > 3600 || shizuka() < .05)) { iki = 0; kaku(); return yasumu(); }
+    mawaru = 0; if (!ikiteru()) return; const d = Math.min(.1, (t - mae0) / 1000 || KOTEI); mae0 = t; nokori = Math.min(nokori + d, KOTEI * 4); let n = 0; const hima = t - katsu; while (nokori >= KOTEI) { iki += ((hima < 1000 ? 1 : 0) - iki) * .06; susumu(); nokori -= KOTEI; n++; }
+    koma++; if (n && (hima < 1000 || koma % 2)) kaku();
+    if (hima > 1600 && iki < .05 && (hima > 2500 || shizuka() < .06)) { iki = 0; kaku(); return yasumu(); }
     if (koma > 20 && koma < 90) { osoi += d; if (koma === 89) { const m = osoi / 68; if (m > .034 && G.otosu > .7) { G.otosu *= .75; koma = 0; osoi = 0; hakaru(); } else if (m > .05) return tomeru(); } }
     mawaru = requestAnimationFrame(maru);
   }

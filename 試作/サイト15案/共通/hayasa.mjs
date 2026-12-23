@@ -3,7 +3,7 @@
 //   node hayasa.mjs <本番の形に書き出したフォルダ> [--hayasa | --yomi | --js-nashi] [--bun=1/4] [--page=index,contact] [--gamen=sp,pc]
 //   --hayasa    Lighthouse：速さ・読みやすさ・作法・検索・AIの道具からの読みやすさ
 //   --yomi      axe-core：読みやすさ（WCAG 2.2 AA）を、動きを減らす設定で
-//   --js-nashi  JavaScript を切っても、本文が画面に見えるか（全ページ）
+//   --js-nashi  JavaScript を切っても、本文が画面に見えるか（全ページ。切ると見えなくなる字だけを数える）
 //   書かなければ --hayasa と --yomi。測るのは4枚（トップ・業務・記事・お問い合わせ）× スマホ・PC。--bun=1/4 で4つに分けた1つめ
 //   --kiroku=<ファイル>    結果を書きためる（分けて測っても、1つにまとまる）
 //   --kuraberu=<ファイル>  書きためた結果（いまのサイトなど）とくらべる
@@ -50,7 +50,7 @@ if (HAYASA && !MIRU) {
       const { lhr } = await lighthouse(U(p), { port: chrome.port, output: 'json', logLevel: 'silent', blockedUrlPatterns: ['https://*', 'http://*.com/*'] }, g === 'pc' ? desktopConfig : undefined);
       const A = lhr.audits, v = k => A[k]?.numericValue ?? null, ten = Object.fromEntries(Object.entries(lhr.categories).map(([k, c]) => [k, c.score === null ? null : Math.round(c.score * 100)]));
       const ochita = Object.entries(lhr.categories).flatMap(([c, x]) => c === 'performance' ? [] : x.auditRefs.filter(a => A[a.id]?.score !== null && A[a.id]?.score < 1 && !['notApplicable', 'manual', 'informative'].includes(A[a.id].scoreDisplayMode)).map(a => `${a.id}（${A[a.id].title.replace(/`/g, '')}）`));
-      const basho = k => [...new Set((A[k]?.details?.items || []).flatMap(i => [i, ...(i.items || []), ...(i.subItems?.items || [])]).flatMap(i => [i.node, i.relatedNode, i]).map(n => n?.selector).filter(Boolean))].slice(0, 3);   // 落ちた所（どの部品か）
+      const basho = k => [...new Set((A[k]?.details?.items || []).flatMap(i => [i, ...(i.value?.items || []), ...(i.items || []), ...(i.subItems?.items || [])]).map(i => [typeof i.description === 'string' ? i.description : '', (i.node || i.relatedNode || i).selector].filter(Boolean).join('：')).filter(Boolean))].slice(0, 3);   // 落ちた所（どの決まりに、どの部品が）
       const lcp = (A['lcp-breakdown-insight']?.details?.items || []).map(i => i.selector || i.node?.selector).find(Boolean) || '';
       oku(p, g, { lcp, basho: Object.fromEntries(ochita.map(s => [s, basho(s.split('（')[0])])), ten, LCP: v('largest-contentful-paint'), FCP: v('first-contentful-paint'), CLS: v('cumulative-layout-shift'), TBT: v('total-blocking-time'), omosa: v('total-byte-weight'), kikai: Math.round(lhr.environment?.benchmarkIndex || 0), ochita: [...new Set(ochita)], ...(lhr.runtimeError ? { ayamari: lhr.runtimeError.message } : {}) });
     }
@@ -69,18 +69,24 @@ if ((YOMI || JS) && !MIRU) {
       oku(p, g, { axe: r }); await cx.close();
     }
   }
-  if (JS) for (const { p, g } of SHIGOTO) {
-    const cx = await hiraku(g, { javaScriptEnabled: false, reducedMotion: 'no-preference' }), q = await cx.newPage(); await q.goto(U(p), { waitUntil: 'load' }); await q.waitForTimeout(250);
-    const r = await q.evaluate(() => {                                     // 本文の文字を1つずつ見る：画面に出ているか、開閉の中か、消えているか
-      const main = document.querySelector('main') || document.body, w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), o = { zen: 0, mieru: 0, naka: 0, kieta: [] }, R = document.createRange();
+  if (JS) {
+    const moji = () => {                                                   // 本文の字を1つずつ見る：画面に出ているか、開閉の中か、消えているか
+      const main = document.querySelector('main') || document.body, w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), o = { zen: 0, mieru: 0, naka: 0, kieta: [], mieta: [] }, R = document.createRange();
       for (let n; (n = w.nextNode());) {
         const s = n.data.replace(/\s+/g, ''), e = n.parentElement; if (!s || e.closest('script,style,noscript,template,svg,[hidden],[aria-hidden="true"],.vh,#askForm,#askDone')) continue; o.zen += s.length;
         const d = e.closest('details:not([open])'); if (d && !e.closest('summary')) { o.naka += s.length; continue; }
         let a = 1; for (let x = e; x; x = x.parentElement) a *= +getComputedStyle(x).opacity; R.selectNodeContents(n); const k = R.getBoundingClientRect(), c = getComputedStyle(e);
-        if (a > .1 && c.visibility === 'visible' && k.width > 1 && k.height > 1) o.mieru += s.length; else o.kieta.push(s);
+        if (a > .1 && c.visibility === 'visible' && k.width > 1 && k.height > 1) { o.mieru += s.length; o.mieta.push(s); } else o.kieta.push(s);
       } return o;
-    });
-    oku(p, g, { js: { zen: r.zen, mieru: r.mieru, naka: r.naka, kieta: r.kieta.join('').length, rei: r.kieta.filter(s => s.length > 5).slice(0, 4).map(s => s.slice(0, 30)) } }); await cx.close();
+    };
+    for (const { p, g } of SHIGOTO) {
+      const cx = await hiraku(g, { javaScriptEnabled: false, reducedMotion: 'no-preference' }), q = await cx.newPage(); await q.goto(U(p), { waitUntil: 'load' }); await q.waitForTimeout(250); const r = await q.evaluate(moji); await cx.close();
+      if (r.kieta.length) {                                                // JavaScript があっても出ない字（スマホでは出さない目次など）は、数えない
+        const cy = await hiraku(g), q2 = await cy.newPage(); await q2.goto(U(p), { waitUntil: 'load' }); await q2.waitForTimeout(400); await q2.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise(k => setTimeout(k, 15)); } }); const M = new Set((await q2.evaluate(moji)).mieta); await cy.close();
+        const hoka = r.kieta.filter(s => !M.has(s)); r.kieta = r.kieta.filter(s => M.has(s)); r.zen -= hoka.join('').length;
+      }
+      oku(p, g, { js: { zen: r.zen, mieru: r.mieru, naka: r.naka, kieta: r.kieta.join('').length, rei: r.kieta.filter(s => s.length > 5).slice(0, 4).map(s => s.slice(0, 30)) } });
+    }
   }
   await b.close();
 }

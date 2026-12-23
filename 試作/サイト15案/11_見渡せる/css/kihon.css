@@ -42,6 +42,7 @@
 /* ── 2. 土台 ──────────────────────────── */
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--kukan);color:var(--sumi);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:104px;scrollbar-color:#b9bfd6 var(--kukan)}
+html,body{overflow-x:clip}
 body{margin:0;background:var(--kukan);font:400 var(--t9)/1.95 var(--gothic);line-break:strict;overflow-wrap:anywhere;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
 p,li,dd,dt,td,th,figcaption,summary{text-wrap:pretty}
 h1,h2,h3,h4{margin:0;font-weight:500;text-wrap:balance}
@@ -59,7 +60,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .b-id{position:relative;display:block;height:0}
 [id]{scroll-margin-top:104px}
 .skip{position:fixed;left:16px;top:-80px;z-index:100;padding:12px 20px;background:var(--kami);box-shadow:var(--taka24);transition:top var(--m1)}
-.skip:focus{top:16px}
+.skip:focus{top:16px;transition:none}
 a{color:inherit;text-decoration:underline 1px rgb(var(--sumi-0)/.36);text-underline-offset:.3em;transition:text-decoration-color var(--m2),text-underline-offset var(--m2) var(--tomari)}
 a:hover{text-decoration-color:currentColor;text-underline-offset:.42em}
 a:active{text-underline-offset:.2em;transition-duration:.05s}
@@ -121,6 +122,9 @@ a[data-soto]::after{content:"";display:inline-block;width:.62em;height:.62em;mar
   box-shadow:inset 1px 1px 0 rgb(255 255 255/.1),inset -1px -1px 0 rgb(0 0 0/.5),1px 2px 4px -1px rgb(24 28 64/.5),4px 9px 14px -6px rgb(34 40 92/.45)}
 .kuro:focus-visible{outline-color:var(--sumi)}
 .kuro.shimau{opacity:0;visibility:hidden;transform:scale(1.12)}
+/* 書いている間は、狭い画面では紙をしまう */
+@media (max-width:760px){html[data-kaiteiru] .kuro{opacity:0;visibility:hidden;transform:translateY(40px)}}
+form[data-okurichuu]{cursor:progress}form[data-okurenai] button[type=submit]{box-shadow:var(--taka8)}
 
 /* ── 5. 全体（全ページの一覧・探す・紙の地図） ─────────────── */
 .zentai{position:relative;padding:var(--a2) var(--a3)}
@@ -183,6 +187,7 @@ html:not(.js) .sagasu,html:not(.js) .zentai-toji,html:not(.js) .zentai-zu{displa
 .ashi-nav a:hover{text-decoration-color:currentColor}
 .ashi-tomeru{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:14px}
 html:not(.js) .ashi-tomeru{display:none}
+html:not(.js) .ichi a{padding-block:12px}
 .ashi-tsumami{position:relative;width:34px;height:20px;background:var(--awa);box-shadow:inset 1px 1px 3px rgb(var(--kage)/.35)}
 .ashi-tsumami::before{content:"";position:absolute;left:2px;top:2px;width:15px;height:16px;background:#fff;box-shadow:1px 2px 3px rgb(var(--kage)/.45);transition:transform var(--m2) var(--tomari)}
 .ashi-tomeru[aria-pressed="true"] .ashi-tsumami::before{transform:translateX(15px)}
@@ -503,5 +508,6 @@ html:active-view-transition-type(yoko)::view-transition-new(kami){animation-name
   .b-dan>li,.b-kurabe>li,.b-zu,.b-kubari,.b-in,.b-hyou{margin-inline:0!important;outline:.4pt solid #999;padding-inline:4mm}
   .s-midashi,.b-h,.k{break-after:avoid}.b-dan>li,.b-kurabe>li,.b-hyou tr,.b-zu{break-inside:avoid}
   .b-hyou thead th{position:static}
+  a[data-soto]::after{display:inline;width:auto;height:auto;margin:0;background:none}
   a[href^="http"]::after{content:"（" attr(href) "）";font-size:8pt;word-break:break-all}
 }

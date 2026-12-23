@@ -1,0 +1,27 @@
+/* ── 上場準備の内部統制：下までたどって、同じだけ上がる ── */
+.v-zu{position:relative;margin-top:40px;--dan:min(76px,8.6vh);padding-bottom:28px}
+.v-la{position:absolute;left:0;bottom:8px;font-weight:700;color:var(--sumi2)}
+.v-zu ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:calc(var(--dan)*3 + 72px);position:relative;z-index:1}
+.v-zu li{transform:translateY(calc(var(--k)*var(--dan)));justify-self:center;height:72px;display:grid;place-items:center;padding:0 16px;background:#fff;border:3px solid var(--ai);font-weight:900;font-size:22px;line-height:28px;text-align:center;min-width:calc(var(--m1)*5.4)}
+.v-zu li.v-ato{background:var(--ai);color:#fff}
+.v-sen{position:absolute;left:0;top:36px;width:100%;height:calc(var(--dan)*3);max-width:none!important;overflow:visible}
+.v-sen path{fill:none;stroke:var(--ai);stroke-width:3;vector-effect:non-scaling-stroke}
+.v-zu .waku i{display:none!important}.v-zu li:has(.waku){border-color:#fff}.v-zu .waku{inset:-4px}
+.v-zu.tobu li{animation:tobidan .8s calc(var(--i)*.07s) both var(--shizuka)}
+@keyframes tobidan{0%{transform:none}45%{transform:translateY(calc(var(--k)*var(--dan) + 12px))}72%{transform:translateY(calc(var(--k)*var(--dan) - 12px))}100%{transform:translateY(calc(var(--k)*var(--dan)))}}
+@media (max-width:900px){.v-zu{--dan:28px;margin-top:20px}.v-zu ol{grid-template-columns:1fr;height:auto;gap:12px}.v-zu li{justify-self:start;margin-left:calc(var(--k)*var(--dan));transform:none;height:52px;min-width:200px;font-size:17px}.v-sen{display:none}.v-la{position:static;margin-bottom:8px!important}.v-zu.tobu li{animation:none}}
+.td-gyou{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
+.td-gyou li{border-top:1px solid var(--sumi);padding-top:14px}
+.td-gyou b{font-weight:900;font-size:var(--j1)}
+.td-gyou label{font-size:16px;line-height:24px}
+@media (max-width:900px){.td-gyou{grid-template-columns:1fr;gap:16px}}
+.y-konkyo{display:grid;gap:12px}
+.y-konkyo summary{display:grid;grid-template-columns:5em minmax(0,1fr) 28px;gap:0 24px;align-items:center;min-height:96px;padding:0 24px;font-size:var(--j3);line-height:40px}
+.y-konkyo summary b,.y-konkyo summary strong{font-weight:900}
+.y-konkyo summary::after{content:"";width:22px;height:22px;justify-self:end;border:1px solid currentColor;background:linear-gradient(currentColor,currentColor) 50%/12px 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 12px no-repeat;transition:background-size var(--t6) var(--shizuka)}
+.kk-1 summary{background:var(--ai);color:#fff}.m .kk-1 summary:hover{color:#fff}
+.kk-2 summary{border:2px solid var(--ai);color:var(--ai)}
+.kk-3 summary{border:2px dashed var(--ai);color:var(--ai)}
+.y-konkyo summary strong{color:var(--sumi)}.kk-1 summary strong{color:#fff}
+.y-konkyo .t-naka{padding:20px 0 var(--g) 24px}
+@media (max-width:600px){.y-konkyo summary{grid-template-columns:3em minmax(0,1fr) 24px;padding:10px 14px;gap:0 10px;font-size:18px;line-height:28px}}

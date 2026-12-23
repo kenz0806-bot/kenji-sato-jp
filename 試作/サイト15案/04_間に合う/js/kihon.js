@@ -70,7 +70,7 @@
     kr.style.inset = '-' + cs.borderTopWidth + ' -' + cs.borderRightWidth + ' -' + cs.borderBottomWidth + ' -' + cs.borderLeftWidth;
     var men = function (e, c) { var x = e.cloneNode(true); x.classList.add(c); x.style.cssText += ';position:absolute;inset:0;margin:0;width:100%;height:100%;max-width:none;min-height:0;animation:none;transition:none;background-color:' + iro; return x; };
     var shita = men(m, 'kr-l'), h = d.createElement('span'), omote = men(m, 'kr-u'), ura = men(a, 'kr-l'); h.className = 'kr-h'; h.append(omote, ura); kr.append(shita, h); el.append(kr);
-    var T = { duration: 380, delay: o.okure || 0, fill: 'both' }, ochi = 'cubic-bezier(.55,.06,.9,.5)';
+    var T = { duration: 380, delay: o.okure || 0, fill: 'both' }, ochi = getComputedStyle(R).getPropertyValue('--ochi').trim() || 'ease-in';
     ura.style.transform = 'rotateX(180deg)';
     omote.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(.55)', offset: .4 }, { filter: 'brightness(.55)' }], T); shita.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(.7)', offset: .5 }, { filter: 'brightness(.7)' }], T);
     return h.animate([{ transform: 'rotateX(0deg)', easing: ochi }, { transform: 'rotateX(-180deg)', offset: .62, easing: 'ease-out' }, { transform: 'rotateX(-168deg)', offset: .78, easing: 'ease-in' }, { transform: 'rotateX(-180deg)' }], T).finished.then(function () { kr.remove(); }, function () { kr.remove(); });
@@ -156,7 +156,7 @@
     var h1 = daiE(), moku = $('[data-mokuji] ol'), nagai = moku && moku.children.length > 1; if (!h1) return;
     var kr = $('.d-michi [aria-current]'); daiTxt = (kr || h1).textContent.trim();
     ima = d.createElement('button'); ima.type = 'button'; ima.className = 'hy-ima'; ima.innerHTML = '<b></b>'; imaB = ima.firstChild; imaB.textContent = daiTxt; $('.hy-na').after(ima);
-    ima.setAttribute('aria-label', nagai ? 'このページの目次' : 'ページの先頭へ');
+    var yobu = function (t) { ima.setAttribute('aria-label', t + '：' + (nagai ? 'このページの目次' : 'ページの先頭へ')); }; yobu(daiTxt);      // 見えている字を、読み上げの名前にも必ず入れる
     var mo = null, tojiru = function () { if (mo) { mo.remove(); mo = null; ima.setAttribute('aria-expanded', 'false'); } };
     if (nagai) ima.setAttribute('aria-expanded', 'false');
     ima.addEventListener('click', function () {
@@ -171,7 +171,7 @@
     new IntersectionObserver(function (L) { var on = !L[0].isIntersecting && L[0].boundingClientRect.top < 0; if (on === hy.classList.contains('saki')) return; hy.classList.toggle('saki', on); if (on) { KH.imaKaku && KH.imaKaku(); KH.kaesu(ima, null, { mae: kara(ima) }); } else tojiru(); }, { rootMargin: '-60px 0px 0px 0px' }).observe(h1);
     var nagasa = function () { hy.style.setProperty('--yomu', R.scrollHeight > innerHeight * 2.2 ? 1 : 0); }; nagasa(); addEventListener('load', nagasa); addEventListener('resize', nagasa);
     // 札に入りきらない題は、入る所までで「…」にする
-    var kakuT = '', kaku = function (t) { kakuT = t; imaB.textContent = t; if (!imaB.clientWidth) return; for (var n = t.length; n > 4 && imaB.scrollWidth > imaB.clientWidth; ) imaB.textContent = t.slice(0, --n) + '…'; };
+    var kakuT = '', kaku = function (t) { kakuT = t; yobu(t); imaB.textContent = t; if (!imaB.clientWidth) return; for (var n = t.length; n > 4 && imaB.scrollWidth > imaB.clientWidth; ) imaB.textContent = t.slice(0, --n) + '…'; };
     KS.yomi(function (o) { var t = hiroi.matches ? daiTxt : setsuNa(o); if (kakuT !== t) { if (hy.classList.contains('saki')) KH.kaesu(ima, function () { kaku(t); }); else kaku(t); } });
     KH.imaKaku = function () { kaku(kakuT || daiTxt); };
     var cta = $('.d-cta'); if (cta && 'IntersectionObserver' in window) new IntersectionObserver(function (L) { R.toggleAttribute('data-kaita', L[0].isIntersecting); }).observe(cta);

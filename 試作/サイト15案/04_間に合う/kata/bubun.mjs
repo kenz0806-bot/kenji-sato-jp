@@ -88,15 +88,21 @@ const ASHI = [
   ['代表ノート', [['journal', '代表ノートの一覧'], ['close-faster'], ['sample-closing', '決算スケジュール表の見本']]],
   ['事務所について', [['about', '代表と事務所'], ['auditor', '社外監査役について'], ['news']]],
 ];
-export const ashi = (p, H) => `<footer class="as">
+// 正本（代表と事務所のページ）の節の中から、形の合う文を1つ取り出す。書き写さない
+const hirou = (x, re) => { if (typeof x === 'string') return (x.replace(/<[^>]+>/g, '').match(re) || [])[0]; if (x && typeof x === 'object') for (const v of Object.values(x)) { const r = hirou(v, re); if (r) return r; } };
+export const ashi = (p, H) => {
+  const S = H.P.about.sections, toroku = hirou(S, /公認会計士登録番号 \d+ ／ [^／]+所属/), shuhi = hirou(S, /公認会計士法[^。]+負っています。/);
+  if (!toroku || !shuhi) throw new Error('足の文が、正本（about）から見つからない');
+  return `<footer class="as">
 <div class="as-n">
   <p class="as-hy"><span class="as-b">${KAKIDASHI.map(x => `<span class="nb">${x}</span>`).join('')}</span><span class="as-f"><span data-n="9">${TSUZUKI}</span></span></p>
   <div class="as-an">${ASHI.map(([na, L]) => `<div><p class="as-k">${na}</p><ul>${L.map(([n, t]) => `<li>${H.link(n, t, { ima: p.name })}</li>`).join('')}</ul></div>`).join('')}</div>
   <div class="as-j">
     <p><strong>佐藤健司公認会計士事務所</strong></p>
-    <p><span class="nb">京都市</span>　<span class="nb">公認会計士登録番号 40449</span>　<span class="nb">近畿税理士会 所属</span></p>
-    <p>公認会計士法（第27条）および税理士法（第38条）により、守秘義務を負っています。</p>
+    <p><span class="nb">京都市</span>　${toroku.split(' ／ ').map(t => `<span class="nb">${t}</span>`).join('　')}</p>
+    <p>${shuhi}</p>
   </div>
   <p class="as-s"><button type="button" data-ks-tomeru aria-pressed="false">動きを止める</button>${H.link('sitemap', 'サイトマップ', { ima: p.name })}${H.link('about', 'お取引にあたって', { hash: 'terms' })}<span class="as-c">© 佐藤健司公認会計士事務所</span></p>
 </div>
 </footer>`;
+};

@@ -1,10 +1,13 @@
 // 案03 頭・メニュー・足。全ページ（トップも）に同じものが入る。文は共通の正本（H.K）と、下の「画面の文」だけ
+import { readFileSync } from 'node:fs';
 import { ji, ichiji, akaku, kire, JUN, WARIATE } from './ji.mjs';
+import { kaki, tsuzuki, uri } from './kotoba.mjs';
 
 export const an = {
-  no: '03', na: '止まらない', dai: '止まらない。',
+  no: '03', na: tsuzuki.replace(/。$/, ''), dai: tsuzuki,
   mie: '1ページに漢字が1字。人偏だけが赤く、走ってきて字が立つ。白と黒と、極太の漢字。',
-  themeColor: '#ffffff', bg: '#ffffff', colorScheme: 'light',
+  themeColor: '#ffffff', colorScheme: 'light',
+  bg: '#ffffff}</style>\n<link rel="expect" href="#menyu" blocking="render">\n<style>html{background:#ffffff',   // ページが替わるとき、本文を読み終えてから1枚目を描く（main のすぐ後ろのメニューを待つ）
   fonts: ['https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],
 };
@@ -34,11 +37,24 @@ export const menyu = (p, H) => {
 </div></nav>`;
 };
 
+// トップに見えている字が、kotoba.mjs の言葉と同じかを確かめる。ちがえば、書き出しのときに知らせる
+const awaseru = () => {
+  const t = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ''), moji = x => x.replace(/<[^>]+>|\s+/g, '');
+  const h1 = (/<h1\b[\s\S]*?<\/h1>/.exec(t) || [''])[0], yomi = (/<h1\b[^>]*aria-label="([^"]*)"/.exec(t) || [])[1];
+  const nai = [...(moji(h1).includes(kaki + tsuzuki) ? [] : [`h1 が「${kaki}${tsuzuki}」でない（いまは「${moji(h1)}」）`]), ...(yomi === undefined || yomi.includes(kaki + tsuzuki) ? [] : ['h1 の aria-label も同じ文にする']), ...uri.filter(u => !moji(t).includes(moji(u))).map(u => `「${u}」が見えない`)];
+  if (nai.length) console.log(`  ！ トップの言葉が kata/kotoba.mjs とちがう：${nai.join('／')}`);
+};
+
+// 足の登録番号と守秘の文は、正本から引く（写さない）
+const hirou = (x, re) => { if (typeof x === 'string') return (x.replace(/<[^>]+>/g, '').match(re) || [])[0]; if (x && typeof x === 'object') for (const v of Object.values(x)) { const r = hirou(v, re); if (r) return r; } };
 export const ashi = (p, H) => {
+  if (p.name === 'index') awaseru();
+  const S = H.P.about.sections, touroku = hirou(S, /公認会計士登録番号 \d+ ／ [^／]+所属/), mamoru = hirou(H.P.contact, /公認会計士法と税理士法[^。]+負っています。/) || hirou(S, /公認会計士法[^。]+負っています。/);
+  if (!touroku || !mamoru) throw new Error('足の文が、正本から見つからない');
   const F = H.K.footer, ima = h => h === p.name + '.html' ? ' aria-current="page"' : '', a1 = i => `<li><a href="${i.href}"${ima(i.href)}>${i.t}</a></li>`;
   return `<footer class="o-ashi" data-tone="kuro">
 <div class="o-a-ue">
-<div class="o-a-jimu"><p class="o-a-na">${NA}</p><p>${F.legal.by.pre}<a href="${F.legal.by.href}">${F.legal.by.t}</a></p><p>公認会計士登録番号 40449 ／ 近畿税理士会 所属</p><p>公認会計士法と税理士法による守秘義務を負っています。</p></div>
+<div class="o-a-jimu"><p class="o-a-na">${NA}</p><p>${F.legal.by.pre}<a href="${F.legal.by.href}">${F.legal.by.t}</a></p><p>${touroku}</p><p>${mamoru}</p></div>
 <nav class="o-a-an" aria-label="足もとの案内">${F.cols.map(c => `<div><p><a href="${c.href}"${ima(c.href)}>${c.t}</a></p><ul>${c.items.map(a1).join('')}</ul></div>`).join('')}</nav>
 </div>
 <p class="o-a-dai" aria-hidden="true">${[...'佐藤健司'].map(c => ji(c)).join('')}</p>

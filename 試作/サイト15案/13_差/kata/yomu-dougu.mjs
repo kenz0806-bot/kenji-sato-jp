@@ -25,7 +25,7 @@ const v = (a, k) => a.map((x, i) => x === undefined || x === null ? '' : `--${k[
 export const L = (c, pc, sp, cls = '') => hk(c, v(pc, ['cx', 'cy', 'cw', 'ch']) + ';' + v(sp || pc, ['sx', 'sy', 'sw', 'sh']), cls);
 // sp に 'ato' を渡すと、スマホでは絵の下に、ふつうの文として続く
 export const T = (cls, html, pc, sp, tag = 'p') => `<${tag} class="pt ${cls}${sp === 'ato' ? ' ato' : ''}" style="${v(pc, ['cx', 'cy', 'cw'])}${sp === 'ato' ? '' : ';' + v(sp || pc, ['sx', 'sy', 'sw'])}">${html}</${tag}>`;
-export const zu = (H, b, naka, o = {}) => `<figure${H.at({ class: 'ya-zu ' + (o.cls || ''), id: b.id, role: 'group', 'aria-label': b.alt || o.alt, 'data-tsukamu': o.tsukamu === undefined ? '' : o.tsukamu })}>${H.mado(b.ids)}${naka}</figure>`;
+export const zu = (H, b, naka, o = {}) => `<figure${H.at({ class: 'ya-zu ' + (o.cls || ''), id: b.id, role: 'group', 'aria-label': b.alt || o.alt || (String(b.svg || '').match(/<(title|desc)[^>]*>[^<]*/g) || []).map(x => x.replace(/<[^>]*>/, '')).join('。') || undefined, 'data-tsukamu': o.tsukamu === undefined ? '' : o.tsukamu })}>${H.mado(b.ids)}${naka}</figure>`;
 export const iku = (...a) => `<p class="ya-iku">${a.filter(Boolean).map(([h, t, at = '']) => `<a class="shizuka" href="${h}"${at}>${t}</a>`).join('')}</p>`;
 export const soudan = (p) => { const l = (p.after.cta || []).find(b => b.type === 'links'); return l ? [l.items[0].href, l.items[0].t, ' data-soudan'] : null; };
 

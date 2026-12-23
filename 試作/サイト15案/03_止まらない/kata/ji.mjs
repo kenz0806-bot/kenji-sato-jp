@@ -86,4 +86,6 @@ const futatsu = html => {
 const kaitahito = html => html.replace(/(<h1 class="d-dai"[^>]*>(?:(?!<\/h1>).)*<\/h1>)(<div class="d-lead">(?:(?!<\/div><div class="b-hito")[\s\S])*<\/div>)(<div class="b-hito"(?:(?!<\/div>)[\s\S])*<\/div>)/, '$1$3$2');
 // 英語が先に来る題（業務内容・事務所について・社外監査役）：h1 の文は変えずに、見える所を日本語の題だけにする
 const eidai = html => html.replace(/<h1 class="d-dai" lang="en">([^<]*)<span class="vh">([（　])([^<]*?)(）?)<\/span><\/h1><p class="d-dai2">((?:(?!<\/p>).)*)<\/p>/, (m, en, hiraki, ja, toji, naka) => naka.replace(/<[^>]+>/g, '').replace(/\s/g, '') === ja.replace(/\s/g, '') ? `<h1 class="d-dai"><span class="vh" lang="en">${en}</span><span class="vh">${hiraki}</span>${naka}${toji && `<span class="vh">${toji}</span>`}</h1>` : m);
-export const shiage = html => orazu(futatsu(hitotsu(kaitahito(eidai(String(html))))));
+// 最初の画面より下の写真は、近づいてから読む（前に600字より多くある img が対象）
+const atomawashi = html => html.replace(/<img (?![^>]*loading=)/g, (m, i, s) => s.slice(0, i).replace(/<[^>]+>|\s+/g, '').length > 600 ? '<img loading="lazy" ' : m);
+export const shiage = html => atomawashi(orazu(futatsu(hitotsu(kaitahito(eidai(String(html)))))));

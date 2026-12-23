@@ -164,7 +164,7 @@
   // ── 1段を織る：開く → 通る → 打ち込む ───────────────────────
   // oru(段, {muki 1＝左から, tsuyosa 0〜1, hayasa 倍, hajime(), owari(段)})。続けて呼ぶと、順番に織る
   P.oru = function (dan, o) { this.matsu.push({ dan: dan, o: o || {} }); return this; };
-  P.isogashii = function () { return !!(this.ima || this.matsu.length || this.ato < 1.1 || this.hiraki > .001 || this.okuri !== this.okuriM); };
+  P.isogashii = function () { return !!(this.ima || this.matsu.length || this.ato < .8 || this.hiraki > .001 || this.okuri !== this.okuriM); };
   P.uchikomi = function (tsuyosa) { var T = this.takaku(this.tsugi); T.h = T.h || Math.round(this.dan * (1.09 - .22 * tsuyosa) * 2) / 2; this.D.push(T); this.kawatta = true; if (this.o.maki) { this.okuriM += T.h; while (this.D.length > 5 && this.soko() - this.D[0].h - this.H > this.dan * 1.4) { var S = this.D.shift(); this.okuri -= S.h; this.okuriM -= S.h; this.kasane += S.h; } } this.osu = 0; this.ato = 0; this.atoT = tsuyosa; this.tsugi = this.hashiri = null; };
   P.tick = function (dt) {
     var me = this, H = HAKU, ugoita = false;
@@ -177,9 +177,9 @@
       this.hashiri = { p: p, muki: muki, u: Math.max(0, oti * 1.6 - .6), y: function (x) { var s = x / W, saki = muki < 0 ? 1 - s : s, a = y0 - Math.sin(Math.PI * s) * A * (.45 + .55 * p) + (1 - saki) * dn * .30 * (1 - p * .4) + hare * Math.sin(s * 9.4) + (tarumi ? tarumi * dn * 1.05 * Math.sin(Math.PI * kagiru(saki / Math.max(.02, p), 0, 1)) : 0); return Math.min(yT, Math.max(a, osa)); } };
       if (w >= 1) { var o2 = i.o; this.uchikomi(o2.tsuyosa === undefined ? .5 : o2.tsuyosa); this.ima = null; if (o2.owari) o2.owari(this.D[this.D.length - 1], this); }
     } else if (this.ato < 3) {
-      this.ato += dt; ugoita = this.ato < 1.2; var a = this.ato, z = this.atoT || .5;
-      this.osu = a < .9 ? Math.exp(-a * 13) * Math.sin(a * 27) * 1.98 * this.dan * (.11 + .22 * z) : 0; this.hiraki = a < H * 3 ? .45 * (1 - tomari(a / (H * 3))) : 0;
-      this.yure = a < 1.2 ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (k) { return (1 - Math.exp(-a * 50)) * Math.exp(-a * 6.5) * Math.sin(a * 58 + k * 1.9) * me.ma * .020 * (.5 + z); }) : null;
+      this.ato += dt; ugoita = this.ato < .85; var a = this.ato, z = this.atoT || .5;
+      this.osu = a < .6 ? Math.exp(-a * 13) * Math.sin(a * 27) * 1.98 * this.dan * (.11 + .22 * z) : 0; this.hiraki = a < H * 3 ? .45 * (1 - tomari(a / (H * 3))) : 0;
+      this.yure = a < .8 ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (k) { return (1 - Math.exp(-a * 50)) * Math.exp(-a * 6.5) * Math.sin(a * 58 + k * 1.9) * me.ma * .020 * (.5 + z); }) : null;
     }
     if (Math.abs(this.okuriM - this.okuri) > .05 || Math.abs(this.okuriV) > 1) { if (this.ato > H * .9) for (var s2 = 0; s2 < 2; s2++) { this.okuriV += ((this.okuriM - this.okuri) * 170 - this.okuriV * 26) * dt / 2; this.okuri += this.okuriV * dt / 2; } ugoita = true; } else { this.okuri = this.okuriM; this.okuriV = 0; }   // 巻き取り：ひと呼吸おいて、すっと下がる
     if (this.hikariM !== undefined && Math.abs(this.hikariA - this.hikariM) > .004) { this.hikariA += (this.hikariM - this.hikariA) * Math.min(1, dt * 12); ugoita = true; } else if (this.hikariM === 0 && this.hikariA) { this.hikariA = 0; ugoita = true; }

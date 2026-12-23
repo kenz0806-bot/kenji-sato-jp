@@ -73,8 +73,8 @@ export const ashi = (p, H) => `<footer class="shikii">
 <div class="sh-naka">
 <address class="sh-tokoro"><p>${[SHOZAI, ...TOUROKU].map(t => `<span class="nb">${t}</span>`).join('　')}</p>
 <p>${H.nb(SHUHI)}</p></address>
-<ul class="sh-omo">${OMO.map(([n, t]) => `<li><a href="${n}.html">${t}</a></li>`).join('')}</ul>
-<ul class="sh-hoka"><li><a href="sitemap.html">サイトマップ</a></li><li><a href="about.html#terms">お取引にあたって</a></li><li><button type="button" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul>
+<ul class="sh-omo">${OMO.map(([n, t]) => `<li><a href="${n}.html"${n === p.name ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul>
+<ul class="sh-hoka"><li><a href="sitemap.html"${p.name === 'sitemap' ? ' aria-current="page"' : ''}>サイトマップ</a></li><li><a href="about.html#terms">お取引にあたって</a></li><li><button type="button" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul>
 </div>
 <p class="sh-hyosatsu">佐藤健司公認会計士事務所</p>
 </footer>`;

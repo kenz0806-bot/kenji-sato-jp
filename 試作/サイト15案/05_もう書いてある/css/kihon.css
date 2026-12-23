@@ -1,5 +1,8 @@
 /* 全ページの土台。決まりは kata/kimari.md。法則は1つ：高さの合計は、いつも同じ。1本が太った分だけ、ほかが細る */
 @view-transition{navigation:auto}
+/* 書体が届くまでの仮の書体。端末にある字を、本番（上 1.16・下 .288）と同じ寸法で組む。届いた時に、題も本文も動かない */
+@font-face{font-family:"Zen Machi";font-weight:100 600;src:local("HiraginoSans-W5"),local("HiraginoSans-W4"),local("HiraKakuProN-W3"),local("YuGothic-Medium"),local("YuGothic-Regular"),local("Meiryo"),local("NotoSansCJKjp-Medium"),local("NotoSansCJKjp-Regular"),local("Noto Sans CJK JP"),local("IPAGothic");ascent-override:116%;descent-override:28.8%;line-gap-override:0%}
+@font-face{font-family:"Zen Machi";font-weight:700 900;src:local("HiraginoSans-W8"),local("HiraginoSans-W7"),local("HiraginoSans-W6"),local("HiraKakuProN-W6"),local("YuGothic-Bold"),local("Meiryo-Bold"),local("NotoSansCJKjp-Black"),local("NotoSansCJKjp-Bold"),local("Noto Sans CJK JP Bold"),local("IPAGothic");ascent-override:116%;descent-override:28.8%;line-gap-override:0%}
 :root{
   --ao:#0A4EA0; --ao2:#84A6D0; --usui:#C9D6E6; --usui2:#E4EAF2; --usui3:#F2F5F9;      /* 藍 100・50・25・12.5・6.25。半分ずつ薄くなる */
   --sumi:#0B0D12; --shiro:#fff; --hai:#465162;                                        /* 墨・紙・補足の字（藍と同じ明るさの灰） */
@@ -17,7 +20,7 @@ body,h1,h2,h3,h4,h5,p,ul,ol,dl,dd,figure,blockquote,table{margin:0;padding:0}
 ul,ol{list-style:none}
 h1,h2,h3,h4,h5{font-size:inherit;font-weight:900}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--ue) + 32px)}
-body{background:var(--shiro);color:var(--sumi);font:500 17px/32px "Zen Kaku Gothic New",sans-serif;line-break:strict;text-wrap:pretty;overflow-wrap:anywhere}
+body{background:var(--shiro);color:var(--sumi);font:500 17px/32px "Zen Kaku Gothic New","Zen Machi",sans-serif;line-break:strict;text-wrap:pretty;overflow-wrap:anywhere}
 input,button,textarea,select{font:inherit;color:inherit;border:0;border-radius:0;background:none;padding:0;margin:0}
 button,summary{cursor:pointer}
 summary{list-style:none}
@@ -193,7 +196,7 @@ html:not(.js) .o-menyu>.o-sagasu,html:not(.js) .o-ue .o-sagasu,html:not(.js) .o-
 .m p a:hover,.m dt a:hover,.m dd a:hover,.m td a:hover,.m th a:hover,.m .b-ul a:hover,.m .b-ol a:hover,.m figcaption a:hover,.m li>p a:hover{background-size:100% 100%;color:var(--men)}
 .m p a[data-yonda]:not(:hover),.m dd a[data-yonda]:not(:hover),.m .b-ul a[data-yonda]:not(:hover){background-size:calc(100% - 1em) 1px}
 .m a[data-soto]::after{content:"";display:inline-block;width:.62em;height:.62em;margin:0 .1em 0 .35em;background:linear-gradient(currentColor,currentColor) 100% 0/75% 3px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/75% 1px no-repeat,linear-gradient(currentColor,currentColor) 0 0/1px 100% no-repeat}
-.m a[data-pdf]::after{content:"PDF";display:inline-block;margin-left:.5em;padding:0 6px;font:700 13px/20px "Zen Kaku Gothic New",sans-serif;background:var(--obi);color:var(--obi-ji);vertical-align:.08em}
+.m a[data-pdf]::after{content:"PDF";display:inline-block;margin-left:.5em;padding:0 6px;font:700 13px/20px "Zen Kaku Gothic New","Zen Machi",sans-serif;background:var(--obi);color:var(--obi-ji);vertical-align:.08em}
 
 /* 頭：画面の下に題を据え、上に白を広くとる。題が大きい頁ほど、上の白が減る（合計は同じ） */
 .d-atama{container-type:inline-size;min-height:calc(100svh - var(--ue));display:grid;grid-template-columns:var(--sage) minmax(0,1fr);grid-template-rows:auto 1fr auto;align-content:end;padding-bottom:32px}
@@ -591,7 +594,7 @@ details[open]:not(.o-tabane>*,.o-hakaru>*)::details-content{height:auto}
 
 /* 紙：A4。画面の帯は細い線に戻す。題は左、文は 4分の1 の線から、表と図は幅いっぱい */
 @media print{
-  @page{size:A4;margin:18mm 18mm 20mm;@bottom-left{content:"佐藤健司公認会計士事務所　www.kenji-sato.jp";font:500 7.5pt "Zen Kaku Gothic New",sans-serif}@bottom-right{content:counter(page) " / " counter(pages);font:700 7.5pt "Zen Kaku Gothic New",sans-serif}}
+  @page{size:A4;margin:18mm 18mm 20mm;@bottom-left{content:"佐藤健司公認会計士事務所　www.kenji-sato.jp";font:500 7.5pt "Zen Kaku Gothic New","Zen Machi",sans-serif}@bottom-right{content:counter(page) " / " counter(pages);font:700 7.5pt "Zen Kaku Gothic New","Zen Machi",sans-serif}}
   html:not([data-p="index"]){
     .skip,.o-ue,.o-hashira,.o-menyu,.d-mokuji,.o-soudan,.o-ashi-omo,.o-saki,.jimusho2,.f-bunrei,.f-soko,.f-utsusu,.f-kesu,.d-tsugi{display:none!important}
     body{font-size:9.5pt;line-height:1.8;color:#000}

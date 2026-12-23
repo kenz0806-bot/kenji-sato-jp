@@ -76,14 +76,19 @@
 
   // 奥で待つ紙の置き場所。空間に直に置いた文の裏には、置かない
   function oku() {
-    var T = $$('.ba-dai,.hoka-dai,.hoka-saki,.kimeru,.dg-erabu,.dg-ima,.dg-soudan,.mi-kotowari,.a-kotoba,.a-e,.a-hito,.a-saki,.n-dan>li>*,.n-saki,.o-atama,.b-contact', $('#main')).map(function (e) { var g = d.createRange(); g.selectNodeContents(e); var b = g.getBoundingClientRect(); return [b.left - 20, b.top + scrollY - 20, b.right + 20, b.bottom + scrollY + 20]; }).filter(function (b) { return b[2] - b[0] > 50; });
+    var T = $$('.ba-dai,.hoka-dai,.hoka-saki,.hoka-retsu,.kimeru,.dg-erabu,.dg-ima,.dg-soudan,.mi-kotowari,.a-kotoba,.a-e,.a-hito,.a-saki,.n-dan>li>*,.n-saki,.o-atama,.b-contact', $('#main')).map(function (e) { var g = d.createRange(); g.selectNodeContents(e); var b = g.getBoundingClientRect(); return [b.left - 20, b.top + scrollY - 20, b.right + 20, b.bottom + scrollY + 20]; }).filter(function (b) { return b[2] - b[0] > 50; });
     var mi = tate ? 1 : 0, jiyu = [];
     L.forEach(function (s) {
       var q = s.k[mi], r = rnd('oku' + s.n + s.F.length); s.V = [];
-      s.F.forEach(function (F) { var D = 2.3 + r() * .6, g = A.s * 1.9 / D, m = F.e.hasAttribute('data-kami') && !F.taba; s.V.push(uku(tate ? W * (.66 + r() * .24) : clamp(F.x + F.w * (.3 + r() * .4), W * .2, W * .9), F.y - H * (.42 - r() * .16), D, q[2] * g, q[3] * g, katamuki(r, 44), katamuki(r, 26), m ? .4 : 1)); });
+      s.F.forEach(function (F) {
+        var D = 2.3 + r() * .6, g = A.s * 1.9 / D, w = q[2] * g, h = q[3] * g, m = F.e.hasAttribute('data-kami') && !F.taba, X, Y;
+        for (var c = 0; c < 14; c++) { X = tate ? W * (.66 + r() * .24) : clamp(F.x + F.w * (.2 + r() * .6 + c * .03), W * .2, W * .92); Y = F.y - H * (.46 - r() * .22); if (!T.some(function (b) { return b[0] < X + w / 2 && b[2] > X - w / 2 && b[1] < Y + h / 2 + H * .1 && b[3] > Y - h / 2 - H * .1; })) break; }
+        s.V.push(uku(X, Y, D, w, h, katamuki(r, 44), katamuki(r, 26), m ? .4 : 1));
+      });
       if (s.hoka) { if (!s.V.length) s.V.push(uku(W / 2, H * 3, 3, 80, 80, 20, 10, 1)); return; } if (!s.F.length) jiyu.push(s);
       var D = 3 + r() * 2, g = A.s * 1.5 / D; s.V.push(uku(W * (.04 + r() * .92), Z.c + H * (r() - .5) * 1.4, D, q[2] * g, q[3] * g, katamuki(r, 50), katamuki(r, 34), 1));
     });
+    var hs = HASHI[tate ? 'tate' : 'yoko'].split(' '); L.forEach(function (s) { if (hs.indexOf(s.n) >= 0) s.V.forEach(function (v) { v.sumi = 0; }); });
     var ue2 = tate && waku.length ? waku[0].y - H * .1 : Z.y - H * 1.7; jiyu.sort(function (a, b) { return a.k[2] - b.k[2]; });
     for (var y = H * 1.02, i = 0, t = 0; y < ue2 && t < 90; t++) {
       var s = jiyu[i % jiyu.length], q = s.k[mi], r = rnd('slot' + t), D = 1.6 + r() * 1.5, g = A.s * (tate ? 3 : 1.7 + r() * .8) / D, w = q[2] * g, h = q[3] * g, best = null;
@@ -91,10 +96,12 @@
         var X = W * (.03 + .94 * r()), dan = (D - 1) * H * .42 + h / 2, l = X - w / 2, m = X + w / 2; if (T.some(function (b) { return b[0] < m && b[2] > l && b[1] < y + dan && b[3] > y - dan; })) continue;
         var u = waku.reduce(function (a, b) { return a + (b.x < m && b.x + b.w > l && b.y < y + H * .3 && b.y + b.h > y - H * .3 ? Math.min(m, b.x + b.w) - Math.max(l, b.x) : 0); }, 0) / w; if (!best || u < best[1]) best = [X, u];
       }
-      if (best && best[1] < .62) { s.V.push(uku(best[0], y, D, w, h, katamuki(r, 46), katamuki(r, 28), .2 + (D - 1.6) * .22)); i++; }
+      if (best && best[1] < .62) { var v = uku(best[0], y, D, w, h, katamuki(r, 46), katamuki(r, 28), .2 + (D - 1.6) * .22); if (best[1] > .02 || hs.indexOf(s.n) >= 0) v.sumi = 0; s.V.push(v); i++; }
       y += H * (y < H * 1.5 ? .13 : .36 + .2 * r());
     }
   }
+  // 字が、ほんの端だけの紙。離れて浮くときは白いまま
+  var HASHI = { yoko: 'journal profile lease-accounting consolidation-package jsox-ipo ipo-preparation', tate: 'jsox-guide about' };
   function katamuki(r, m) { var v = r() * 2 - 1; return (v < 0 ? -1 : 1) * (m * .35 + Math.abs(v) * m * .65); }
   // 画面の (X,Y) に、遠さ D・見かけの大きさ w×h で浮く、傾いた紙。Y は、画面の中央に来たときの文書の高さ
   function uku(X, Y, D, w, h, yoko, tt, kiri) {
@@ -259,11 +266,11 @@
   }
 
   function hirogeru() {                                  // 描画を始める。使えなければ、置いてある紙のまま
-    if (!KS.ugoki() || !TE) { root.classList.remove('gl'); return; }
+    if (!KS.ugoki() || !TE) { root.classList.remove('gl'); root.classList.toggle('hira', !TE); return; }
     if (!G) {
       ZU.yoko = null; var k = matchMedia('(max-aspect-ratio:9/10)').matches ? 'tate' : 'yoko';
       return Promise.all(['yoko', 'tate'].sort(function (a) { return a === k ? -1 : 1; }).map(function (n) { return fetch('img/moji-' + n + '.svg').then(function (r) { return r.text(); }).then(function (t) { var m = /\sd="([^"]+)"/.exec(t), q = K[n]; ZU[n] = MEN.ji(m[1], q.mw, q.mh, n === 'yoko' ? 3072 : 1536); }); })).then(function () {
-        root.classList.add('gl'); hakaru(); G = MEN.tsukuru(cv, ZU[tate ? 'tate' : 'yoko']); if (!G) { root.classList.remove('gl'); return; } S.ji = tate ? 'tate' : 'yoko'; hakaru(); G.modotta = okosu; te();
+        root.classList.add('gl'); hakaru(); G = MEN.tsukuru(cv, ZU[tate ? 'tate' : 'yoko']); if (!G) { root.classList.remove('gl'); root.classList.add('hira'); return; } S.ji = tate ? 'tate' : 'yoko'; hakaru(); G.modotta = okosu; te();
         yonda(); var mo = /([a-z0-9-]+)\.html/.exec(document.referrer.indexOf(location.origin + location.pathname.replace(/[^/]*$/, '')) === 0 ? document.referrer : '');
         if (scrollY > innerHeight * .3 || S.mise) maku.owari = true; else if (mo && na[mo[1]] && mo[1] !== 'index') { maku.owari = true; kaeri = { n: mo[1], t: 0 }; } L.forEach(function (s) { sugata(s, { y: scrollY + H / 2 }, null); }); koma(0); okosu();
       });
@@ -278,9 +285,10 @@
     if (window.ResizeObserver) new ResizeObserver(function () { if (Math.abs(root.scrollHeight - H - saigo) > 2) { hakaru(); okosu(); } }).observe($('#main'));
     d.addEventListener('ks:yonda', function () { yonda(); okosu(); });
     d.addEventListener('ks:ugoki', function () { if (KS.ugoki()) hirogeru(); else root.classList.remove('gl'); }); if (d.fonts) d.fonts.ready.then(function () { if (G) { hakaru(); okosu(); } });
-    Promise.resolve(hirogeru()).catch(function (e) { root.classList.remove('gl'); if (window.console) console.warn(e); }).then(function () { window.__ready = true; });
+    menA.addEventListener('click', function (e) { if (root.classList.contains('gl') || e.target.closest('a')) return; KH.ake(menA); });
+    Promise.resolve(hirogeru()).catch(function (e) { root.classList.remove('gl'); root.classList.add('hira'); if (window.console) console.warn(e); }).then(function () { window.__ready = true; });
     window.__tick = function (dt, n) { for (var i = 0; i < (n || 1); i++) KH.koma(dt || 1 / 60); };
-    window.__top = { KG: KG, KM: KM, L: L, maku: maku, A: function () { return A; }, Z: function () { return Z; }, G: function () { return G; }, fureru: fureru, erabu: erabu, hakaru: hakaru, okosu: okosu };
+    window.__top = { kukan: kukan, KG: KG, KM: KM, L: L, maku: maku, A: function () { return A; }, Z: function () { return Z; }, G: function () { return G; }, fureru: fureru, erabu: erabu, hakaru: hakaru, okosu: okosu };
   }
   var hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(function () { return { eranda: eranda, q: ($('#q') || {}).value || '' }; });
   if (hot && hot.ready) hot.ready(hajime); else hajime(hot && hot.data || {});

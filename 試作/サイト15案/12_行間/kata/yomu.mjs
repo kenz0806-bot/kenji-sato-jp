@@ -296,11 +296,12 @@ ${H.tsugi(p)}`;
 };
 
 // ── サイトマップ。全部のページを積んだ1枚の壁。探した言葉のある行だけふくらむ ──
+const SOUDAN = { after: { cta: [{ items: [{ href: 'contact.html#form', t: 'まずは、お話を聞かせてください。', kire: ['まずは、', 'お話を', '聞かせて', 'ください。'] }] }] } };
 const chizuPage = (p, H) => `${hon(1)}<div class="tsumi y-chizu" data-tsumi data-yomu data-hajime="0" style="--n:1"><div class="sm" data-dg="chizu"><header class="sm-ue">${H.michi(p)}${h1(p, H)}<div class="sm-lead">${H.lead(p)}</div>
 <form class="sm-s" role="search" data-js><label for="sm-q">言葉で探す</label><input id="sm-q" type="search" autocomplete="off" enterkeyhint="search"><p class="sm-kekka" role="status" aria-live="polite"></p></form></header>
 <div class="sm-n">${[p.sections.slice(0, 3), p.sections.slice(3)].map(r => `<div class="sm-r">${r.map(s => `<section${H.at({ id: s.id, class: 'sm-k', 'data-setsu': true })}>${H.mado(s.ids)}<h2>${s.title || s.label}</h2><ul>${s.blocks.flatMap(b => b.items).map(i => { const h = H.saki(i.href), n = na(h), q = H.P[n], pdf = /\.pdf/.test(h); return `<li${H.at({ 'data-p': pdf ? undefined : n })}><a${H.at({ href: i.href, type: i.mime, 'aria-label': i.label })}><span class="w-g">${futa(H, i.t, 24, 16)}</span><span class="vh">${i.t}${pdf ? '（PDF）' : ''}</span></a><p class="sm-a"><span>${q && !pdf ? H.esc(q.hito === H.text(i.t) ? H.text(L(q.hensyu).shuyaku || '') : q.hito) : ''}</span></p></li>`; }).join('')}</ul></section>`).join('\n')}</div>`).join('\n')}</div>
 </div>
-${soudan(p, H, 0)}
+${soudan(L(p.after.cta).length ? p : SOUDAN, H, 0)}
 </div>${H.tsugi(p)}`;
 
 // ── 404。閉じた黒い線が1本。開くと、行き先 ──
@@ -309,4 +310,9 @@ const nashiPage = (p, H) => { const l = p.hero.lead, sk = l.find(b => b.type ===
 <ul class="n4-s">${sk.items.map(i => `<li><a${H.at({ href: i.href })}><span class="w-g">${ji(H, [H.text(i.t)])}</span><span class="vh">${i.t}</span></a></li>`).join('')}</ul></div>`; };
 
 const TYPE = { note: kiji, mihon: kiji, 'note-ichiran': ichiranPage, shirase: shirasePage, chizu: chizuPage, nashi: nashiPage };
-export const page = (p, H) => (TYPE[p.shurui] || T.page)(p, H);
+// 専門の語・日付・号数は、途中で折らない。言葉に PDF があるリンクには、（PDF）を重ねない。文字は変えない
+const KATAI = /J-SOX|企業会計基準|内部統制報告書|内部統制|内部監査部|内部監査|内部管理|連結精算表|連結決算日|連結担当者|連結修正|会計方針|税効果会計|一時差異|企業結合|関係会社|全般統制|外部確認|毎期|架空|方法|\d{4}年\d{1,2}月(?:\d{1,2}日|期)?|\d{1,2}月\d{1,2}日(?:（[月火水木金土日]）)?|第\d+(?:条|項|号)(?:の\d+)?|\d+(?:,\d{3})*(?:万円|億円|か月|か所|営業日|時間|週間|ページ|項目)/g;
+const katameru = h => h.split(/(<(?:option|textarea|title|svg|script|style)\b[\s\S]*?<\/(?:option|textarea|title|svg|script|style)>|<[^>]*>)/).map((x, n) => n % 2 ? x : x.replace(KATAI, '<span class="tg">$&</span>')).join('')
+  .replace(/(資料がそろう前でもご相談いただけます。)(一文でも構いません。)/g, '<span class="nb">$1</span><span class="nb">$2</span>')
+  .replace(/<a ([^>]*\bhref="[^"]*\.pdf(?:[?#][^"]*)?"[^>]*)>((?:(?!<\/a>)[\s\S])*)<\/a>/g, (m, a, t) => /PDF/.test(t.replace(/<[^>]*>/g, '')) ? `<a ${/\bclass="/.test(a) ? a.replace(/\bclass="/, 'class="pdf-ari ') : a + ' class="pdf-ari"'}>${t}</a>` : m);
+export const page = (p, H) => katameru((TYPE[p.shurui] || T.page)(p, H));

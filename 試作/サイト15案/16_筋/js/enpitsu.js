@@ -258,19 +258,21 @@
     return { sen: L, zenbu: function () { L.slice().forEach(function (s) { s.toru(); }); } };
   };
 
+  // 描いた絵を、短い住所にして渡す（長い字のまま様式に入れると、書き直しのたびに読み直しが起きて重い）
+  EN.jusho = function (cv, watasu) { cv.toBlob(function (b) { var e = new Image(), u = URL.createObjectURL(b); EN.jusho.e.push(e); e.onload = function () { watasu(u); }; e.src = u; }); }; EN.jusho.e = [];
+
   // ── 塗り（字を選んだ所。継ぎ目のない1枚） ─────────────────
-  var nurie = null;
-  EN.nuriji = function () {
-    if (nurie) return nurie; var w = 256, r = tane('nuri' + EN.kai), sen = new Sen({ w: w, h: w, dpr: 1, me: 1.7 }), o = { futosa: 7.5, atsu: .62, tane: 'nuri', nuke: 0, iri: 0, kona: 0, suji: .5, heri: 0, dt: 1 }; sen.me(); var D = new Float32Array(w * w);
+  EN.nuriji = function (watasu) {
+    var w = 256, r = tane('nuri' + EN.kai), sen = new Sen({ w: w, h: w, dpr: 1, me: 1.7 }), o = { futosa: 7.5, atsu: .62, tane: 'nuri', nuke: 0, iri: 0, kona: 0, suji: .5, heri: 0, dt: 1 }; sen.me(); var D = new Float32Array(w * w);
     for (var i = 0; i < 64; i++) {                          // 斜めに、行っては戻る
       var x = i * 4 + (r() - .5) * 2.4; o.atsu = .5 + r() * .22; o._q = null; var A = EN.ashidori([[x, -8], [x + 74 + (r() - .5) * 5, w + 8]], Object.assign({}, o, { tane: 'n' + i + EN.kai })); 
       for (var k = 0; k <= A.n; k += 2) { for (var m = -1; m <= 1; m++) sen.fureru(A.X[k] - (m * w), A.Y[k], .28, .96, A.P[k], 3.6, A.S[k], o._q || (o._q = { katamuki: .3, suji: .5, sujihaba: 9, usu: .22, rate: .5, tani: .95, tane: i * 7 })); }
     }
-    var cv = d.createElement('canvas'); cv.width = cv.height = w; var g = cv.getContext('2d'), im = g.createImageData(w, w); sen.usu = .5; sen.nuru(0, 0, w - 1, w - 1, im.data); g.putImageData(im, 0, 0); return nurie = cv.toDataURL();
+    var cv = d.createElement('canvas'); cv.width = cv.height = w; var g = cv.getContext('2d'), im = g.createImageData(w, w); sen.usu = .5; sen.nuru(0, 0, w - 1, w - 1, im.data); g.putImageData(im, 0, 0); EN.jusho(cv, watasu);
   };
 
   // ── 大きな活字の墨のムラと、問いの字に掛ける紙の目（どちらも継ぎ目のない1枚） ──
-  function ita(f, watasu) { var cv = d.createElement('canvas'), M = EN.kami(), g, im, i, x, y; cv.width = cv.height = 512; g = cv.getContext('2d'); im = g.createImageData(512, 512); for (y = 0; y < 512; y++) for (x = 0; x < 512; x++) { i = (y * 512 + x) * 4; f(im.data, i, M[(y & 255) * 256 + (x & 255)], M[(y >> 1) * 256 + (x >> 1)], M[(y >> 3) * 256 + (x >> 3)]); } g.putImageData(im, 0, 0); cv.toBlob(function (b) { var e = new Image(), u = URL.createObjectURL(b); ita.e.push(e); e.onload = function () { watasu(u); }; e.src = u; }); } ita.e = [];
+  function ita(f, watasu) { var cv = d.createElement('canvas'), M = EN.kami(), g, im, i, x, y; cv.width = cv.height = 512; g = cv.getContext('2d'); im = g.createImageData(512, 512); for (y = 0; y < 512; y++) for (x = 0; x < 512; x++) { i = (y * 512 + x) * 4; f(im.data, i, M[(y & 255) * 256 + (x & 255)], M[(y >> 1) * 256 + (x >> 1)], M[(y >> 3) * 256 + (x >> 3)]); } g.putImageData(im, 0, 0); EN.jusho(cv, watasu); }
   EN.sumi = function (watasu) { ita(function (o, i, a, b, c) { var v = 20 + (c - .5) * 20 + (b - .5) * 11, w = a > .987 && b > .5 ? .55 : a > .95 && c > .6 ? .86 : 1; o[i] = v + 1; o[i + 1] = v; o[i + 2] = v + 2; o[i + 3] = 255 * w; }, watasu); };
   EN.mekire = function (watasu) { ita(function (o, i, a, b) { var t = a * .7 + b * .3; o[i] = o[i + 1] = o[i + 2] = 0; o[i + 3] = 255 * (t < .12 ? .52 : t < .3 ? .52 + (t - .12) / .18 * .36 : t < .5 ? .88 + (t - .3) * .6 : 1); }, watasu); };
 
@@ -331,7 +333,7 @@
     if (o.gyo) wakeru(o.gyo);
     function oku(u) {                                         // 変わった所だけを書きかえる
       var t = 'translate3d(' + u.x.toFixed(2) + 'px,' + u.y.toFixed(2) + 'px,0) scale(' + (u.s / MX).toFixed(5) + ')', a = u.a > .995 ? '1' : u.a.toFixed(3), w = u.w < .01 ? '0' : u.w.toFixed(3);
-      if (u.T !== t) u.e.style.transform = u.T = t; if (u.A !== a) u.e.style.opacity = u.A = a; if (u.W !== w) u.i.style.opacity = u.W = w;
+      if (u.T !== t) u.e.style.transform = u.T = t; if (u.A !== a) { u.e.style.opacity = u.A = a; u.e.style.visibility = +a ? '' : 'hidden'; } if (u.W !== w) u.i.style.opacity = u.W = w;
     }
     B.yotei = function (n) { var L = o.haba(), T = o.takasa ? o.takasa(n) : 0, ok = o.okuri || 1.2, k = o.gyo ? o.gyo[n].length : 1, w = 0; if (U[0].g) w = saidai(n); else U.forEach(function (u) { if (u.aru[n]) w += u.h; }); var s = Math.min(L / (w || 1), o.saidai ? o.saidai() : 9e9); if (T) s = Math.min(s, T / (1 + (k - 1) * ok)); return { s: s, y: T ? T - (1 + (k - 1) * ok) * s : 0, n: k }; };
     function sugu() { warifu(); U.forEach(function (u, i) { u.x = u.tx; u.y = u.ty; u.s = u.ts; u.a = ima[i]; u.w = 0; u.vx = u.vy = u.vs = 0; oku(u, i); }); if (o.kawatta) o.kawatta(B); }

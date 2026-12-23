@@ -9,13 +9,17 @@
 - トップから下層の節へ直接来るリンク（この id を消さない）：close-faster#s5・#closing-policy、about#terms・#profile・#message・#office、contact#form と文例の #ask-…（10個）、sample-closing#inventory・#s3、closing-improvement#position-paper、jsox-guide#remediation、sample-jsox#s4、jsox-ipo#remediation、ipo-audit-prep#s5、ipo-preparation#s6、services#other・#fees、online#s1
 
 - 12/23 16:59 に `css/kihon.css` へ足したもの：題の書体が届くまでの代わり（`Daigawari`。題の行の数が変わらない）、印刷では電卓の言葉を必ず出す、強制の配色での入力欄の枠、しゃべる前の言葉も読み上げとページ内検索に届く形。`js/kihon.js`：1画面に収まるページでは読み進みを出さない。どれも書き出し直さなくても効く。
+- 12/23 17:32 に足したもの（書き出し直さなくても効く）：
+  - 字だけを25％以上大きくする設定のとき、`<html>` に `moji-ooki` が付き、`--mj` に倍率が入る。頭は名前の行数に合わせて高くなり、`--at` もその高さになる。**絵に字を重ねた所（`position: absolute` の字）が下層にあれば、`.moji-ooki` のときだけ `position: static` に戻す**（やり方は `css/top.css` の「字だけを大きくする設定」の節）。電卓の窓の字は `.moji-ooki .den-k { transform: scale(calc(1 / var(--mj, 1))); }` で窓に収まる。
+  - 読み上げ用の `.vh` は、写したときに混ざらない（選べない字）。
+  - 動きを減らす設定で、電卓の数字と言葉が一瞬重なるのを直した。
 - `kata/bubun.mjs`：ページが替わるとき、本文がそろってから1枚目を描くようにした（切り替わりの途中に、白い紙だけが見えることがあるため）。**下層は、書き出し直すと効く。**
 - 下層に残っている所（道具 `zen-youso.mjs` の指摘。どれも下層の担当のファイル）：
   - 強制の配色でフォーカスの枠が消える：`outside-auditor` の `.hc-ji button:focus-visible`、404 の `.nf-m input` → `outline: 2px solid transparent` を足す。
   - 強制の配色で図の棒が消える：`sample-closing` `intercompany-balances` `subsidiary-closing` `ipo-internal-control` の `i.bou` → `forced-color-adjust: none` か、枠線を1本足す。
   - `css/gyoumu.css` に `#06060f`（5か所）と `#000014`（1か所）をじかに書いている → `var(--waku)` `var(--yami)`。
   - `candidate` の題が「候補者プロ／フィール」で折れる幅がある → 文節で割る。
-- `css/kihon.css` に、どのページもまだ使っていない部品が残っている（`b-kurabetai` `b-kumi` `k-io` `k-kara` `b-ran` `b-danzu` `d-hi` `z-dai` `s-no` など）。下層が仕上がってから、使わなかったものを消す。
+- `css/kihon.css` から、どのページにも出てこない部品（`b-kurabetai` `b-kumi` `k-io` `k-kara` `b-ran` `b-danzu` `d-hi` `z-*` `s-no`）を消した。残っている `.kao*`（`kao()` の頭）と `.buntan`（`buntan()`）も、いまのどのページも使っていない。下層が仕上がってから、`kata/douguya.mjs` の中身と一緒に消してよい。
 - 直下の `profile.jpg` は使っていない（写真は `img/` の方を読んでいる）。
 
 ## 文を直すとき

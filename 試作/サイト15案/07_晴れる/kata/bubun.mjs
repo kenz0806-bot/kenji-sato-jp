@@ -29,7 +29,7 @@ ${top ? '' : `<p class="km-koko">${kumi}<b>${H.esc(p.name === oya ? p.kumi.na : 
 <nav class="km-nav" aria-label="${K.nav.label}">${omo}</nav>
 <a class="km-mado" href="#menyu" data-menyu><span class="km-moji">メニュー</span><span class="komado" data-yomi-mado aria-hidden="true"></span></a>
 </header>${p.name === 'contact' ? '' : `
-<a class="madoguchi" href="contact.html#form">${H.K.sbar.strong}</a>`}`;
+<aside aria-label="${H.K.sbar.strong}"><a class="madoguchi" href="contact.html#form">${H.K.sbar.strong}</a></aside>`}`;
 };
 
 // ── メニュー：36枚の窓と、題の一覧と、探す欄 ──────────────────

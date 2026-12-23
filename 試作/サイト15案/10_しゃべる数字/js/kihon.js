@@ -10,19 +10,21 @@
   // ページの切り替わりは、止める設定のときは出さない
   addEventListener('pagereveal', function (e) { if (e.viewTransition && !KS.ugoki()) e.viewTransition.skipTransition(); });
 
-  // ── 頭：下へ読み進めると縮む ─────────────────────────
-  var atama = $('[data-atama]'), chiisai = null;
-  function takasa() { return innerWidth < 860 ? [68, 56] : [84, 60]; }
+  // ── 頭：下へ読み進めると縮む
+  var atama = $('[data-atama]'), na = $('.at-na'), chiisai = null;
   function chijimu() {
-    if (!atama) return; var t = takasa(), c = scrollY > 140; if (c === chiisai) return; chiisai = c;
-    atama.classList.toggle('is-chiisai', c); root.style.setProperty('--at', t[c ? 1 : 0] + 'px');
+    var c = scrollY > 140; if (!atama || c === chiisai) return; chiisai = c;
+    atama.classList.toggle('is-chiisai', c); root.style.setProperty('--at', Math.max(na ? na.offsetHeight + 12 : 0, innerWidth < 860 ? c ? 56 : 68 : c ? 60 : 84) + 'px');
   }
+  function hakarinaosu() { chiisai = null; chijimu(); }
   addEventListener('scroll', chijimu, { passive: true });
-  addEventListener('resize', function () { chiisai = null; chijimu(); });
+  addEventListener('resize', hakarinaosu);
+  // 字だけを大きくする設定（25％から）では、頭を組み替える。--mj が倍率
+  { let m = d.createElement('i'), f = function () { var b = m.offsetWidth / 32 || 1; root.classList.toggle('moji-ooki', b >= 1.25); root.style.setProperty('--mj', b); hakarinaosu(); }; m.className = 'moji-hakaru'; d.body.appendChild(m); f(); if (window.ResizeObserver) new ResizeObserver(f).observe(m); }
   // 1画面に収まるページには、読み進みを出さない
   { let y = $('.yomi'), shimau = function () { y.hidden = root.scrollHeight <= innerHeight + 60; }; if (y) { shimau(); addEventListener('load', shimau); addEventListener('resize', shimau); } }
 
-  // ── 電卓：数字が言葉になる ───────────────────────────
+  // ── 電卓：数字が言葉になる
   // KH.shaberu(el) … もう一度言う。しゃべるのは、いつも1台ずつ（順番を待つ）
   var machi = [], ima = null, tokei = [];
   function yasumu(ms, f) { tokei.push(ato(ms, f)); }
@@ -51,14 +53,14 @@
     new IntersectionObserver(function (E, o) { if (E.some(function (x) { return x.isIntersecting; })) { o.disconnect(); KH.shaberu(el); } }, { threshold: .8 }).observe($('.den-k', el) || el);
   };
 
-  // ── 印字：画面に入った瞬間に、一度だけ上から出る。入る前も読める状態のまま ────────
+  // ── 印字：画面に入った瞬間に、一度だけ上から出る。入る前も読める状態のまま
   KH.insatsu = function (els) {
     if (!('IntersectionObserver' in window)) return;
     var o = new IntersectionObserver(function (E) { E.forEach(function (x) { if (!x.isIntersecting) return; o.unobserve(x.target); if (ugoku()) { x.target.classList.add('is-utsu'); x.target.addEventListener('animationend', function f(e) { if (e.target !== x.target) return; x.target.classList.remove('is-utsu'); x.target.removeEventListener('animationend', f); }); } }); });
     els.forEach(function (e) { if (e.getBoundingClientRect().top > innerHeight) o.observe(e); });   // はじめから見えている分は動かさない
   };
 
-  // ── 表：見出しを鍵にして、押した列を濃くする ───────────────────
+  // ── 表：見出しを鍵にして、押した列を濃くする
   KH.hyou = function (h) {
     var t = $('table', h), M = $$('thead th', h); if (!t || !M.length) return;
     M.forEach(function (th, i) {
@@ -74,7 +76,7 @@
     hakaru(); addEventListener('resize', hakaru); if (d.fonts) d.fonts.ready.then(hakaru);
   };
 
-  // ── メニューと、探す ─────────────────────────────
+  // ── メニューと、探す
   var hako = $('[data-menyu-hako]'), aki = false, modosu = null;
   function menyu(on, kara) {
     if (!hako || on === aki) return; aki = on;

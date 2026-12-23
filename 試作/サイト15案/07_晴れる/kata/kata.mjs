@@ -7,4 +7,8 @@ export const css = p => dochira(p).css || [];
 export const js = p => dochira(p).js || [];
 export const buhin = p => dochira(p).buhin || {};
 export const setsu = (p, s, H) => dochira(p).setsu ? dochira(p).setsu(p, s, H) : H.setsu0(p, s);
-export const page = (p, H) => dochira(p).page ? dochira(p).page(p, H) : null;
+// 本文の写真は、近づいてから読む（最初の画面の写真は、すぐ読む）
+export const page = (p, H) => {
+  const h = (dochira(p).page && dochira(p).page(p, H)) ?? H.main(p), i = h.indexOf('class="d-hon"');
+  return i < 0 ? h : h.slice(0, i) + h.slice(i).replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" ');
+};

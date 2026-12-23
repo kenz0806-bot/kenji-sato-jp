@@ -3,7 +3,7 @@ body{position:relative}
 .sora-ire{position:absolute;inset:0;z-index:0;overflow:clip;pointer-events:none}
 #sora{position:absolute;left:0;top:0;transform:rotate(.001deg);opacity:0}
 .gl #sora{opacity:1}
-.top{position:relative;z-index:1;display:block;--mg:clamp(48px,6.7vw,144px)}
+.top{position:relative;z-index:1;display:block;word-break:auto-phrase;--mg:clamp(48px,6.7vw,144px)}
 .ba{position:relative;padding-inline:var(--mg)}
 .ba-dai{font:800 var(--t4)/1.4 var(--mincho);font-feature-settings:"palt"}
 .saki{font-weight:500}
@@ -41,6 +41,10 @@ html:not(.gl) .men-a>a:hover>span{opacity:1;visibility:visible}
 /* ── 1 最初の画面 ──────────────────────────── */
 .b-top{--mh:calc(100svh - 312px);--mw:min(100vw - 200px,var(--mh)*2.118);min-height:calc(100svh + 72vh);padding:0 0 0 var(--a3)}
 .b-top::before{content:"";position:absolute;inset:0 0 auto;height:236px;background:linear-gradient(rgb(var(--kukan-0)) 74%,rgb(var(--kukan-0)/0))}
+/* 紙が飛ばないときは、道のりを短く */
+html:not(.js) .b-top,html[data-ugoki] .b-top,.hira .b-top{min-height:calc(100svh + 8vh)}
+@media (prefers-reduced-motion:reduce){.b-top{min-height:calc(100svh + 8vh)}}
+html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){pointer-events:none}
 .t-waki::before,.t-tsugi::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--kukan);box-shadow:0 -6px 14px 8px var(--kukan)}
 .t-dai{position:absolute;left:var(--a3);top:112px;font:800 clamp(28px,2.5vw,48px)/1.4 var(--mincho);font-feature-settings:"palt"}
 .t-ato{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -164,7 +168,7 @@ html:not(.gl) .men-a>a:hover>span{opacity:1;visibility:visible}
 .mi2 .mi-dai{font-size:clamp(24px,2vw,30px)}
 .mi-tsuki{display:grid;grid-template-columns:1.12fr 1fr .88fr;gap:var(--a6);margin-top:72px;font-size:15px;line-height:1.75}
 .mi-tsuki dt{margin-bottom:8px;font-size:14px;color:var(--usuzumi)}
-.mi-tsuki dd+dd{margin-top:8px}
+.mi-tsuki dd+dd{margin-top:8px}.mi-tsuki dd{text-wrap:balance}
 
 /* ── 5 代表。白をいちばん多く ───────────────────── */
 .b-about{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:0 clamp(48px,7vw,120px);padding-top:calc(var(--a1)*2);align-items:start}
@@ -245,6 +249,8 @@ html:not(.gl) .men-a>a:hover>span{opacity:1;visibility:visible}
 @media (max-aspect-ratio:9/10),(max-width:760px){
   .top{--mg:clamp(20px,6vw,72px)}
   .b-top{--mh:min(100svh - 298px,(100vw - 84px)*1.9);--mw:calc(var(--mh)/1.8998);min-height:calc(100svh + 56vh);padding:0}
+  html:not(.js) .b-top,html[data-ugoki] .b-top,.hira .b-top{min-height:calc(100svh + 6vh)}
+  @media (prefers-reduced-motion:reduce){.b-top{min-height:calc(100svh + 6vh)}}
   .b-top::before{display:none}
   .men-a{left:16px;top:76px}
   .t-dai{left:calc(16px + var(--mw) + (100vw - 16px - var(--mw))/2);top:84px;transform:translateX(-50%);writing-mode:vertical-rl;font-feature-settings:normal;font-size:min(6vw,40px,var(--mh)/18.8);line-height:1.3;white-space:nowrap}
@@ -258,7 +264,7 @@ html:not(.gl) .men-a>a:hover>span{opacity:1;visibility:visible}
 }
 @media (max-width:760px){
   html:not(.chiisai) .atama::before{inset:0 0 -12px}
-  html:not(.js) .men-a>a{pointer-events:none}
+  html:not(.gl) .men-a>a{pointer-events:none}
   .b-works{padding-top:0}
   .g-kami{padding:28px 22px 32px}
   .waku[data-kami]::after{--kb:.24}

@@ -7,7 +7,9 @@
   var hosoi = matchMedia('(max-width:820px)'), hasami = MA.hasami;
   function q(s, o) { return (o || d).querySelector(s); }
   function qa(s, o) { return Array.prototype.slice.call((o || d).querySelectorAll(s)); }
-  function gyo(b, dan, tz) { var g = new MA.Gyo(b, dan, tz), h = g.hakaru; g.hakaru = function (W) { h.call(g, W); if (dan.length > 1 && g.ws[0]) g.ws[0].splice(1); return g; }; return g; }
+  function gyo(b, dan, tz) { var g = kakusu(new MA.Gyo(b, dan, tz), dan), h = g.hakaru; g.hakaru = function (W) { h.call(g, W); if (dan.length > 1 && g.ws[0]) g.ws[0].splice(1); return g; }; return g; }
+  // 2段の行では、1段目の右の端に、次の段の最初の字がのぞかないようにする
+  function kakusu(g, dan) { if (dan.length > 1) Array.prototype.slice.call(g.el[0].children, 1).forEach(function (x) { x.style.display = 'none'; }); return g; }
   function wari(e, k) { return (e.getAttribute(k) || '').split('|').filter(Boolean); }
 
   // ── 行と行間の絵 ─────────────────────────────
@@ -43,7 +45,7 @@
     this.r.forEach(function (y, i) { y.a = T.sakai(y, i); y.k.forEach(function (b, n) { var g = y.gy[n], o = g.k; g.hakaru(b.offsetWidth); if (T.nokosu) g.k = o; }); y.full = y.o ? y.o.offsetHeight : 0; if (y.c) y.c.style.height = ''; var m = y.c ? y.c.offsetHeight : y.usui ? 9 : y.osu ? Math.max(mi, 26 * y.L) : Math.max((sp ? 26 : 30) * Math.min(1.7, y.L), (+y.x.getAttribute('data-min') || 0) * (sp ? .72 : 1)); hm.push(m); h0.push(y.h * (y.L > 1 ? 1.5 : 1)); sm += m; sa += y.a; ss += y.full; mx = Math.max(mx, y.full); });
     this.nokosu = false; el.style.minHeight = ''; var iru = sm * 1.02 + 3 + (this.zen ? ss : sa + mx), t = Math.max(el.clientHeight, iru);
     // 狭い画面では、最初の画面の下の端まで壁を伸ばす
-    if (sp && this.saisho && !this.zen) { if (this.spW !== W) { this.spW = W; this.spT = this.saisho(el); } t = Math.max(t, Math.min(this.spT, iru + 130)); (el.parentNode.matches('.mei') ? el.parentNode : el).style.marginBottom = Math.max(0, this.spT - t).toFixed(0) + 'px'; }
+    if (sp && this.saisho && !this.zen) { if (this.spW !== W) { this.spW = W; this.spT = this.saisho(el); } t = Math.max(t, Math.min(this.spT, iru + (W > 600 ? 460 : 130))); (el.parentNode.matches('.mei') ? el.parentNode : el).style.marginBottom = Math.max(0, this.spT - t).toFixed(0) + 'px'; }
     if (t > el.clientHeight + .5) el.style.minHeight = Math.ceil(t) + 'px'; this.H0 = el.clientHeight; t = el.clientHeight;
     var g = this.hajimete ? null : Array.prototype.slice.call(k.g); k.oku(t, h0, hm); this.r.forEach(function (y, i) { k.G[i] = T.kihonG(i); }); 
     if (this.hajimete && MA.ugoki() && !this.zen) { var a = this.aki; this.aki = -1; this.r.forEach(function (y, i) { k.G[i] = T.kihonG(i); }); k.ochitsuku(); this.aki = a; this.r.forEach(function (y, i) { k.G[i] = T.kihonG(i); }); } else k.ochitsuku();
@@ -82,8 +84,11 @@
   // ── 文を写す・送る ─────────────────────────────
   d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-utsusu]'); if (!b || !KS) return; var s = q(b.getAttribute('data-utsusu')), t = b.textContent; KS.utsusu(s ? s.innerText.trim() : '', b).then(function () { shirase(b, 'コピーしました', t); }, function () { shirase(b, 'コピーできませんでした', t); }); });
   function shirase(b, t, moto) { b.textContent = t; b.setAttribute('data-sumi', ''); clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = moto; b.removeAttribute('data-sumi'); }, 2200); }
-  function bun(e, t) { e.innerHTML = t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/「[^」]{1,13}」(です|[はがをもで、。])*/g, '<span class="nb">$&</span>'); }
-  function kaku(e, t) { if (e && e.textContent !== t) e.textContent = t; }
+  // 途中で折らない語を包む。字は変えない
+  var TSU = /J-SOX|社外CFO|よくあるご質問|きょうから\d[\d,]*日|(?:N-\d期と)?N(?:-\d)?期|[（「]?\d[\d,]*(?:年\d+月(?:\d+日|期)?|年|月\d+日|月期?|日|行|期|件|つ|点セット)|[ァ-ヴー]{3,}|[一-龠]?[ぁ-ん]?っ[てた]|ここまで|(?:依頼|原則|根拠)として|[（「][^（）「」、。]{2}/g;
+  function tsu(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(TSU, '<span class="tg">$&</span>'); }
+  function bun(e, t) { e.innerHTML = tsu(t).replace(/「(?:<[^>]*>|[^」<]){1,13}」(です|[はがをもで、。])*/g, function (m) { return /<span[^>]*>[^<]*$/.test(m) ? m : '<span class="nb">' + m + '</span>'; }); }
+  function kaku(e, t) { if (e && e.textContent !== t) e.innerHTML = t.indexOf('\n') < 0 ? tsu(t) : t.split('\n').map(function (x, i) { return (i ? '<i hidden>\n</i>' : '') + '<span class="ln">' + tsu(x) + '</span>'; }).join(''); }
   function kyou() { var s = window.__kyou, n = s ? new Date(s + 'T12:00:00+09:00') : new Date(), p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(n).split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); }
   var HI = 864e5; function wa(t) { var x = new Date(t); return x.getUTCFullYear() + '年' + (x.getUTCMonth() + 1) + '月' + x.getUTCDate() + '日'; }
 
@@ -96,7 +101,7 @@
         var m = +tsuki.value, y = +nen.value; qa('option', nen).forEach(function (o) { o.textContent = o.value + '年' + m + '月期'; });
         var owari = Date.UTC(y, m, 1), ima = kyou(), Z = owari - Date.UTC(y - 4, m, 1), saki = null, naka = false;
         rows.forEach(function (r, n) { var a = Date.UTC(y - 1 - n, m, 1), w = (owari - a) / Z, b = r.k[0], s = q('[data-hi]', r.x), nokori = Math.round((a - ima) / HI); b.style.setProperty('--l', (1 - w).toFixed(4)); b.style.setProperty('--w', w.toFixed(4)); b.style.setProperty('--sl', ((1 - w) * .62).toFixed(4)); b.style.setProperty('--sw', (1 - (1 - w) * .62).toFixed(4)); r.x.style.setProperty('--l', (1 - w).toFixed(4)); r.x.style.setProperty('--sl', ((1 - w) * .62).toFixed(4));
-          s.innerHTML = '<time datetime="' + new Date(a).toISOString().slice(0, 10) + '">' + wa(a) + '</time>' + (nokori > 0 ? 'に始まります。きょうから<b>' + nokori.toLocaleString() + '日</b>' : (a <= ima && ima < Date.UTC(y - n, m, 1) ? 'に始まりました。いま、この期の途中です。' : 'に始まり、終わりました。')); if (n < 3 && nokori > 0) saki = r; if (n < 3 && nokori <= 0) naka = true; r.nokori = nokori; });
+          s.innerHTML = '<time datetime="' + new Date(a).toISOString().slice(0, 10) + '">' + wa(a) + '</time>' + (nokori > 0 ? 'に始まります。<span class="tg">きょうから<b>' + nokori.toLocaleString() + '日</b></span>' : (a <= ima && ima < Date.UTC(y - n, m, 1) ? 'に始まりました。いま、この期の途中です。' : 'に始まり、終わりました。')); if (n < 3 && nokori > 0) saki = r; if (n < 3 && nokori <= 0) naka = true; r.nokori = nokori; });
         var i = e.r.indexOf(saki || rows[0]); if (saki === null) i = 3; var N2 = rows[2], N1 = rows[1];
         kaku(kekka, (N2.nokori > 0 ? '監査証明が必要な2期（N-2期とN-1期）は、' + N2.nokori.toLocaleString() + '日後に始まります。' : N1.nokori > 0 ? 'N-2期は、すでに始まっています。途中の期からでも、一部だけでも承ります。' : 'N-1期まで、すでに始まっています。途中の期からでも、一部だけでも承ります。'));
         e.nokosu = !saisho; e.mada2 = true; e.aki = N2.nokori > 0 ? 1 : i; e.hakaru(); if (!saisho) { e.nobi = .62; clearTimeout(e.machi2); e.machi2 = setTimeout(function () { e.nokosu = true; e.mada2 = true; e.hakaru(); }, 660); }
@@ -110,7 +115,7 @@
       function naosu() {
         var n = 0, L = [], K = [], w = e.r.map(function (r) { var a = kotae(r), ok = a.some(Boolean), t = q('.e-moji', r.k[0]).textContent.trim(); r.usui = !ok; r.x.toggleAttribute('data-kezuru', !ok); if (ok) { n++; L.push('・' + t + '（' + RI.filter(function (x, i) { return a[i]; }).join('、') + '）'); } else K.push(t); return ok ? 2.2 : .42; });
         kaku(kazu, e.r.length + '行のうち、残す ' + n + '行'); e.mada2 = true; e.nokosu = true; var hm = e.k.hm; e.r.forEach(function (r, i) { hm[i] = r.usui ? 9 : e.mi; }); e.omomi(w);
-        bun.innerText = '経営会議の資料を見直したいです。\n残す行：\n' + (L.join('\n') || '・まだ決まっていません') + (K.length ? '\n削るか迷っている行：' + K.join('、') : '');
+        kaku(bun, '経営会議の資料を見直したいです。\n残す行：\n' + (L.join('\n') || '・まだ決まっていません') + (K.length ? '\n削るか迷っている行：' + K.join('、') : ''));
       }
       e.r.forEach(function (r, i) {
         r.k[0].addEventListener('click', function (v) { var m = e.dono(v, i); e.hiraku(e.aki === m ? -1 : m); e.r.forEach(function (x, n) { x.k[0].setAttribute('aria-expanded', String(n === e.aki)); }); });
@@ -130,29 +135,28 @@
       }
       function naosu() {
         e.r.forEach(function (r, i) { var on = sel.indexOf(i) >= 0; r.k[0].setAttribute('aria-pressed', String(on)); r.x.toggleAttribute('data-erabu', on); });
-        if (sel.length === 2) { var a = Math.min(sel[0], sel[1]), b = Math.max(sel[0], sel[1]), t = kekka(a, b); e.naka(b, '<div class="te-kekka" role="status"><p class="e-toi"></p><dl class="e-dl"><div><dt>分かること</dt><dd></dd></div><div><dt>まだ分からないこと</dt><dd></dd></div></dl></div>'); var o = e.r[b].o; q('.e-toi', o).textContent = t[0]; qa('dd', o)[0].textContent = t[1]; qa('dd', o)[1].textContent = t[2]; e.r[b].full = o.offsetHeight; if (e.r[b].full + e.r.length * 30 > e.k.T) { e.mada2 = true; e.aki = b; e.hakaru(); } e.aki = b; } else e.aki = -1;
+        if (sel.length === 2) { var a = Math.min(sel[0], sel[1]), b = Math.max(sel[0], sel[1]), t = kekka(a, b); e.naka(b, '<div class="te-kekka" role="status"><p class="e-toi"></p><dl class="e-dl"><div><dt>分かること</dt><dd></dd></div><div><dt>まだ分からないこと</dt><dd></dd></div></dl></div>'); var o = e.r[b].o; kaku(q('.e-toi', o), t[0]); qa('dd', o).forEach(function (x, n) { kaku(x, t[n + 1]); }); kaku(q('#te-bun', f), '締めたあとに仕訳を一つ直しました。' + na[a] + 'と' + na[b] + (a ? 'は、同じ金額です。' + (a === 1 ? '集計表そのものが修正後の元帳と合っているか' : 'この金額が修正後の数字かどうか') + '、確かめ方を相談したいです。' : 'を照らし合わせると、金額が合いません。どの書類まで修正前の数字が入っているか、確かめ方を相談したいです。')); e.r[b].full = o.offsetHeight; if (e.r[b].full + e.r.length * 30 > e.k.T) { e.mada2 = true; e.aki = b; e.hakaru(); } e.aki = b; } else e.aki = -1;
         e.omomi(e.r.map(function (r, i) { return sel.indexOf(i) >= 0 ? 1.8 : .8; }));
       }
       e.r.forEach(function (r, i) { r.k[0].addEventListener('click', function () { var n = sel.indexOf(i); if (n >= 0) sel.splice(n, 1); else { sel.push(i); if (sel.length > 2) sel.shift(); } naosu(); }); }); naosu();
     },
     // 手元にある資料の行はつぶれ、最初に欠けている段階が開く
     jsox: function (f) {
-      var e = q('.e', f).__e, box = qa('input', f), oki = q('#js-bun', f), okuri = q('[data-okuru-kara]', f), M = box.slice(0, 5).map(function (b) { return b.parentNode.textContent.trim(); }), na = e.r.map(function (r) { return q('.e-moji', r.x).textContent; }), S = ['ask-jsox-3', 'ask-jsox-1', 'ask-jsox-1', 'ask-jsox-1', 'ask-jsox-4', 'ask-audit'];
+      var e = q('.e', f).__e, box = qa('input', f), oki = q('#js-bun', f), M = box.slice(0, 5).map(function (b) { return b.parentNode.textContent.trim(); }), na = e.r.map(function (r) { return q('.e-moji', r.x).textContent; });
       function naosu() {
         var a = box.slice(0, 5).map(function (b) { return b.checked; }), s = box[5].checked, i = a.indexOf(false); if (i < 0) i = 5;
         e.r.forEach(function (r, n) { r.x.toggleAttribute('data-sumi', n < 5 && a[n]); r.x.toggleAttribute('data-narabe', s && n === 4); }); e.aki = i; e.omomi(e.r.map(function (r, n) { return n === i ? 1.5 : n < 5 && a[n] ? .62 : s && n === 4 ? 1.4 : 1; }));
         var aru = M.filter(function (x, n) { return a[n]; }); bun(oki, (aru.length ? '手元にあるのは、' + aru.join('、') + 'です。' : '手元にある資料は、まだありません。') + (s ? '監査法人から、不備の指摘を受けています。' : '') + '次は「' + na[i] + '」から進めたいと考えています。' + (s && i !== 4 ? '「' + na[4] + '」も、あわせて相談したいです。' : '') + 'どこまでをお願いできるか、伺えますか。');
-        okuri.setAttribute('href', 'contact.html#' + (s && i > 2 ? 'ask-jsox-4' : S[i]));
       }
       box.forEach(function (b) { b.addEventListener('change', naosu); }); naosu();
     },
     lease: function (f) {
-      var ka = q('#le-ka', f), tsuki = q('#le-tsuki', f), oki = q('#le-bun', f), itsu = q('#le-itsu', f), li = qa('.le-toi>li', f), okuri = q('[data-okuru-kara]', f), K = ['はい', 'いいえ', '分からない'];
+      var ka = q('#le-ka', f), tsuki = q('#le-tsuki', f), oki = q('#le-bun', f), itsu = q('#le-itsu', f), li = qa('.le-toi>li', f), K = ['はい', 'いいえ', '分からない'];
       function naosu() {
-        var a = li.map(function (x) { return +q('[aria-pressed=true]', x).getAttribute('data-k'); }), m = +tsuki.value, i0 = Date.UTC(m < 4 ? 2027 : 2027, m, 1); if (i0 < Date.UTC(2027, 3, 1)) i0 = Date.UTC(2028, m, 1); var n = Math.round((i0 - kyou()) / HI), y = new Date(Date.UTC(new Date(i0).getUTCFullYear() + 1, new Date(i0).getUTCMonth(), 0)), wakaranai = li.filter(function (x, i) { return a[i] === 2; }).map(function (x) { return x.getAttribute('data-na'); }), iie = li.filter(function (x, i) { return a[i] === 1; }).map(function (x) { return x.getAttribute('data-na'); });
+        var a = li.map(function (x) { return +q('[aria-pressed=true]', x).getAttribute('data-k'); }), m = +tsuki.value, i0 = Date.UTC(2027, m, 1); if (i0 < Date.UTC(2027, 3, 1)) i0 = Date.UTC(2028, m, 1); var n = Math.round((i0 - kyou()) / HI), y = new Date(Date.UTC(new Date(i0).getUTCFullYear() + 1, new Date(i0).getUTCMonth(), 0)), wakaranai = li.filter(function (x, i) { return a[i] === 2; }).map(function (x) { return x.getAttribute('data-na'); }), iie = li.filter(function (x, i) { return a[i] === 1; }).map(function (x) { return x.getAttribute('data-na'); });
         li.forEach(function (x, i) { x.setAttribute('data-a', a[i]); x.toggleAttribute('data-ki', a[i] === 2 && a.indexOf(2) === i); });
         bun(oki, '「' + ka.value + '」で支払っている契約を1件、確かめました。' + li.map(function (x, i) { return x.getAttribute('data-na') + 'は「' + K[a[i]] + '」'; }).join('、') + 'です。' + (wakaranai.length ? '分からなかった「' + wakaranai.join('」「') + '」は、契約書のどこを見ればよいでしょうか。' : iie.length ? 'この記録で、判断の根拠として足りるか確かめたいです。' : 'リースの識別の根拠として、ほかに何を残せばよいでしょうか。'));
-        itsu.textContent = m + '月決算の会社では、' + wa(i0) + 'に始まる' + y.getUTCFullYear() + '年' + (y.getUTCMonth() + 1) + '月期から、原則として適用されます。' + (n > 0 ? 'きょうから' + n.toLocaleString() + '日です。' : 'すでに始まっています。');
+        kaku(itsu, m + '月決算の会社では、' + wa(i0) + 'に始まる' + y.getUTCFullYear() + '年' + (y.getUTCMonth() + 1) + '月期から、原則として適用されます。' + (n > 0 ? 'きょうから' + n.toLocaleString() + '日です。' : 'すでに始まっています。'));
       }
       f.addEventListener('change', naosu); li.forEach(function (x) { qa('button', x).forEach(function (b) { b.addEventListener('click', function () { qa('button', x).forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); }); naosu(); }); }); }); naosu();
     }
@@ -168,14 +172,14 @@
   // ── お問い合わせ。上の行と、下の行（送るボタン）のあいだに書く ──────────
   function fomu(f) {
     var ue = q('.f-ue-gyo', f), oku = q('.f-okuru', f), ok = q('.f-ok-gyo', f), moto = q('.hr-moto', ok).textContent, done = q('#askDone'), ta = q('#f-message', f), noz = q('.f-nozoki', f);
-    function kaeru(t) { q('.hr-moto', ok).textContent = t; ok.__g && ok.__g.naoshi(t); }
+    function kaeru(on) { var t = on ? '送信しています' : moto; q('.hr-moto', ok).textContent = t; ok.__g && ok.__g.naoshi(t, on ? ['送信して', 'います'] : wari(ok, 'data-dan')); }
     // 送る直前の高さを覚えておく。送っているあいだ、上の行と下の行が近づいて、行間は細い明かりだけになる（全体の高さは同じ）
     var ma = q('.f-ma', f), so = q('.f-soko', f);
-    f.addEventListener('submit', function () { f.style.setProperty('--H', f.offsetHeight + 'px'); ma.style.height = ma.offsetHeight + 'px'; so.style.height = so.offsetHeight + 'px'; void f.offsetHeight; }, true);
+    f.addEventListener('submit', function () { f.style.setProperty('--H', f.offsetHeight + 'px'); f.style.setProperty('--B', (so.getBoundingClientRect().top - f.getBoundingClientRect().top).toFixed(0) + 'px'); ma.style.height = ma.offsetHeight + 'px'; so.style.height = so.offsetHeight + 'px'; void f.offsetHeight; }, true);
     function kasaneru(v) {
-      var s = (v.message || '').replace(/\s+/g, ''), k = s.split(/([^、。！？!?]+[、。！？!?]*)/).filter(Boolean), a = ''; while (k.length && (a.length < 7 || (a + k[0]).length < 15)) a += k.shift(); a = a.slice(0, 24); var b = s.slice(a.length); b = (/^.{6,24}?[。、]/.exec(b) || [b.slice(0, 24)])[0];
+      var s = (v.message || '').replace(/\s+/g, ''), k = s.split(/([^、。！？!?]+[、。！？!?]*)/).filter(Boolean), a = ''; while (k.length && (a.length < 7 || (a + k[0]).length < 15)) a += k.shift(); a = a.slice(0, hosoi.matches ? 17 : 24); var b = s.slice(a.length); b = (/^.{6,24}?[。、]/.exec(b) || [b.slice(0, 24)])[0].slice(0, hosoi.matches ? 17 : 24);
       if (b.length < 3) { b = a; a = q('.hr-moto', ue).textContent; }
-      [a, b].forEach(function (t, i) { var x = q(i ? '.ft-shita' : '.ft-ue', done); qa('.hira', x).forEach(function (h) { h.remove(); }); setTimeout(function () { MA.hira(x, [t]); }, 0); });
+      [a, b].forEach(function (t, i) { var x = q(i ? '.ft-shita' : '.ft-ue', done); qa('.hira', x).forEach(function (h) { h.remove(); }); x.style.setProperty('--ln', t.length); setTimeout(function () { MA.hira(x, [t]); }, 0); });
     }
     function modosu() { setTimeout(function () { if (!f.hasAttribute('data-okurichuu')) ma.style.height = so.style.height = ''; }, MA.ugoki() ? 640 : 0); }
     KS.fomu(f, {
@@ -183,20 +187,35 @@
       machigai: function (el) { el.closest('.f-ran').setAttribute('data-ng', ''); modosu(); },
       naotta: function (el) { el.closest('.f-ran').removeAttribute('data-ng'); },
       haitta: function (x) { var r = ta.closest('.f-ran'); r.setAttribute('data-haitta', ''); setTimeout(function () { r.removeAttribute('data-haitta'); }, 1400); var c = q('#consultChoices', f); if (c && x.dokokara === 'bunrei' && c.open) { c.open = false; ta.focus({ preventScroll: false }); } },
-      okurichuu: function (on) { kaeru(on ? '送信しています' : moto); if (!on) modosu(); },
-      okurenai: function () { kaeru(moto); modosu(); },
+      okurichuu: function (on) { kaeru(on); if (!on) modosu(); },
+      okurenai: function () { kaeru(false); modosu(); },
       okutta: function (v) { kasaneru(v); f.hidden = true; done.hidden = false; done.classList.add('ft-deru'); done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center', behavior: KS.ugoki() ? 'smooth' : 'auto' }); return false; }
     });
     // 文例の札に触れると、入る文が下に見える
     if (noz) KS.bunrei().then(function (B) { var m = {}; B.forEach(function (x) { m[x.k] = x.b; }); function miseru(e) { var b = e.target.closest && e.target.closest('[data-ask]'); if (b) noz.textContent = m['ask-' + b.getAttribute('data-ask')] || ''; } f.addEventListener('pointerover', miseru); f.addEventListener('focusin', miseru); noz.textContent = m['ask-scope'] || ''; }, function () {});
   }
 
+  // 何段かで立っている見出しは、1段目の右の端に、次の段の最初の字がのぞかないようにする。つぶれて1本になるときは、続きとして現れる
+  var gyoE = MA.Gyo.prototype.egaku;
+  MA.Gyo.prototype.egaku = function (h, dt, lh) {
+    var ug = gyoE.call(this, h, dt, lh), n = this.el.length, s = n > 1 && this.k === 0 && !this.v;
+    if (this._shimau !== s) { this._shimau = s; for (var c = this.el[0].children, i = 1; i < c.length; i++) c[i].style.visibility = s ? 'hidden' : ''; }
+    return ug;
+  };
+  // 壁の行は、いちばんつぶれたときも44pxを下回らない。足りない分だけ、壁の高さを先に取る
+  var kabeH = MA.Kabe.prototype.hakaru;
+  MA.Kabe.prototype.hakaru = function () {
+    kabeH.call(this); if (!this.W) return; var k = this.k, n = this.t.length, h = [], m = [], T = k.T, i, x;
+    for (i = 0; i <= n; i++) { x = i < n ? Math.max(0, 55.5 - k.hm[i]) : 0; h.push(k.hn[i] + x); m.push(k.hm[i] + x); T += x; }
+    this.el.style.height = T + 'px'; k.oku(T, h, m, k.kata); if (this.aki >= 0) { k.G[this.aki] = this.t[this.aki].full; k.ochitsuku(); } this.T = T; this._mada = true; MA.okosu();
+  };
+
   // ── はじめる ──────────────────────────────
   function hajimeru() {
     qa('[data-hira]').forEach(function (h) {
       var m = q('.hr-moto', h), t = m.cloneNode(true); qa('.vh', t).forEach(function (v) { v.remove(); }); var dan = wari(h, 'data-dan'); if (!dan.length || !hosoi.matches) dan = [t.textContent.replace(/\s+/g, h.lang === 'en' ? ' ' : '')];
-      function tsukuru(x) { qa('.hira', h).forEach(function (y) { y.remove(); }); return MA.hira(h, x, wari(h, hosoi.matches && h.hasAttribute('data-tz-sp') ? 'data-tz-sp' : 'data-tz')); }
-      h.__g = tsukuru(dan); h.__g.naoshi = function (x) { var g = tsukuru([x]); g.naoshi = h.__g.naoshi; h.__g = g; };
+      function tsukuru(x) { qa('.hira', h).forEach(function (y) { y.remove(); }); var g = MA.hira(h, x, wari(h, hosoi.matches && h.hasAttribute('data-tz-sp') ? 'data-tz-sp' : 'data-tz')), m = g.hakaru; if (x.length > 1) { kakusu(g, x); g.hakaru = function (W) { m.call(g, W); if (g.ws[0]) g.ws[0].splice(1); return g; }; g.naosu(); } return g; }
+      h.__g = tsukuru(dan); h.__g.naoshi = function (x, sp) { var g = tsukuru(sp && sp.length && hosoi.matches ? sp : [x]); g.naoshi = h.__g.naoshi; h.__g = g; };
     });
     qa('a[data-pdf]').forEach(function (a) { if (/PDF/.test(a.textContent)) a.classList.add('pdf-ari'); });
     qa('[data-e]').forEach(function (x) { x.__e = new E(x); });
@@ -212,7 +231,7 @@
     var ka = q('.ka'); if (ka && KS) KS.yomi(function (s) { qa('a', ka).forEach(function (a) { a.toggleAttribute('data-ima', a.getAttribute('href') === '#' + s.id); }); });
     // 閉じた壁は、見えたときに1つ目が開く。押すと開くことが、説明なしで分かる
     function mietara(el, f) { if (!window.IntersectionObserver) return f(); new IntersectionObserver(function (L, o) { if (L[0].isIntersecting) { o.disconnect(); f(); } }, { threshold: .35 }).observe(el); }
-    (MA.kabe || []).forEach(function (k) { mietara(k.el, function () { if (k.aki < 0 && k.t.length) k.hiraku(0); }); });
+    (MA.kabe || []).forEach(function (k) { k.hakaru(); mietara(k.el, function () { if (k.aki < 0 && k.t.length) k.hiraku(0); }); });
     qa('.e-ba').forEach(function (x) { mietara(x, function () { if (x.__e.aki < 0) x.__e.hiraku(0); }); });
     MA.naosu();
   }

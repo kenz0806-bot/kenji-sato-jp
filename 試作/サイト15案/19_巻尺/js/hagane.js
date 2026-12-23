@@ -238,14 +238,14 @@
     x.drawImage(this.cShita, 0, 0, nw, h);
     (o.ji || []).forEach(function (z) { var a = x0 + z[0] * hi, b = x0 + z[1] * hi; if (b - a < .2) return; x.save(); x.beginPath(); x.rect(a, 0, b - a, h); x.clip(); x.drawImage(jigane(self, L, h, dpr), 0, 0, L, h); x.fillStyle = 'rgba(8,20,15,.5)'; x.fillRect(a, 0, .5, h); x.fillStyle = 'rgba(8,20,15,.16)'; x.fillRect(a + .5, 0, 1.5, h); x.fillStyle = 'rgba(255,255,255,.75)'; x.fillRect(b - .5, 0, .5, h); x.restore(); });
     this.insatsu(x, x0);
-    x.drawImage(this.cTeri, 0, 0, nw, h);
+    x.drawImage(this.cTeri, 0, 0, nw, h); if (tate) this.insatsu(x, x0, .6);   // 縦の鋼は、光の帯が数字の上を通る。下の刷りが透けて読めるように
     x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(0, 0, L, 1); x.fillStyle = 'rgba(18,34,27,.1)'; x.fillRect(0, 1, L, 1.5); x.fillStyle = 'rgba(18,34,27,.3)'; x.fillRect(0, h - 2.5, L, .5); x.fillStyle = '#c9d1ca'; x.fillRect(0, h - 2, L, 1.5); x.fillStyle = 'rgba(8,22,15,.75)'; x.fillRect(0, h - .5, L, .5);
     x.restore();
   };
-  Q.insatsu = function (x, x0) {
+  Q.insatsu = function (x, x0, koi) {
     var c = this.cIn, dpr = this.dpr, a = x0 + this.kara * this.hi, v = Math.abs(this.hayasa), k = v > 5 ? Math.min(7, 1 + Math.round(v / 5)) : 1;   // 速いときは、目盛りが流れて見える
     var w = (this.tate ? c.height : c.width) / dpr, h = this.h; x.save(); a = k > 1 ? a : Math.round(a * dpr) / dpr;
-    for (var i = 0; i < k; i++) { x.globalAlpha = k > 1 ? 1.25 / k : 1; var d = k > 1 ? (i / (k - 1) - .5) * v : 0; if (this.tate) { x.save(); x.transform(0, 1, 1, 0, 0, 0); x.drawImage(c, 0, a + d, h, w); x.restore(); } else x.drawImage(c, a + d, 0, w, h); }
+    for (var i = 0; i < k; i++) { x.globalAlpha = (k > 1 ? 1.25 / k : 1) * (koi || 1); var d = k > 1 ? (i / (k - 1) - .5) * v : 0; if (this.tate) { x.save(); x.transform(0, 1, 1, 0, 0, 0); x.drawImage(c, 0, a + d, h, w); x.restore(); } else x.drawImage(c, a + d, 0, w, h); }
     x.restore();
   };
   Q.dispose = function () { this.cv.remove(); this.x = null; };

@@ -22,7 +22,7 @@ export const gamen = {
     const L = p.hero.lead, q = miru(L, 'p', 'quote'), h = miru(L, 'person'), l = miru(L, 'p', 'lead'), c = S(p, 'core'), j = miru(c.blocks, 'compare', 'join'), cl = miru(c.blocks, 'p', 'lead'), ot = S(p, 'other'), dv = S(p, 'deliverables'), ro = S(p, 'role'), fe = S(p, 'fees');
     const N = j.items.map(i => i.cols.map(x => naga(H, x.v))), sai = Math.max(...N.map(x => x[0] + x[1] + x[2]));
     const sv = miru(ot.blocks, 'links', 'services'), sheets = miru(dv.blocks, 'compare', 'sheets'), hand = miru(ro.blocks, 'compare', 'handover');
-    return ga(p, H, `${daiEi(p, H)}<div class="ga-lead"><p class="ga-shu">${H.nb(q.html)}</p>${hito(H, h)}<p class="sv-taishou">${l.html}</p></div>
+    return ga(p, H, `${daiEi(p, H)}<div class="ga-lead"><p class="ga-shu">${H.nb(q.html)}</p>${hito(H, h, { hajime: true })}<p class="sv-taishou">${l.html}</p></div>
 <section class="sv" id="core" data-setsu aria-labelledby="sv-dai" data-tomosu>${H.mado(c.ids)}<div class="sv-ue"><h2 id="sv-dai">${H.dai(c.title)}</h2><p>${H.nb(cl.html)}</p></div>
 <ul>${j.items.map((i, n) => `<li><a href="${H.attr(i.href)}" style="${st({ a: N[n][0] / sai, b: N[n][1] / sai, c: N[n][2] / sai })}">${GM}<strong>${H.dai(i.title)}</strong>${i.cols.map((x, k) => `<span class="sv-${k}"><small>${x.k}</small><span>${H.nb(x.v)}</span></span>`).join('')}</a></li>`).join('')}</ul></section>`)
       + mokuji({ ...p, toc: p.sections.map(s => ({ href: '#' + s.id, t: s.title })) }, H)
@@ -139,7 +139,7 @@ export const gamen = {
     const poem = pr.blocks.filter(b => b.role === 'poem'), say = miru(pr.blocks, 'p', 'say'), ce = miru(pr.blocks, 'p', 'copy-en'), cp = miru(pr.blocks, 'p', 'copy'), vn = miru(pr.blocks, 'figure'), cr = miru(pr.blocks, 'compare', 'creed'), pp = miru(pf.blocks, 'person');
     return `<div class="ga ga-about"><div class="hinata" aria-hidden="true"></div>${H.michi(p)}<h1 class="ab-dai">${H.dai(br(p.hero.h1).join(''))}<span class="d-ei" lang="en">${p.hero.en}</span></h1>
 <p class="ab-shu"><span>${H.nb(x)}</span><span>${H.nb(y)}</span></p>
-<figure class="ab-e"><img src="img/profile.jpg" alt="${H.attr(pe.img.alt)}" width="480" height="640" decoding="async"><figcaption><strong>${pe.name}</strong><span>${pe.title}</span></figcaption></figure></div>`
+<figure class="ab-e"><img src="img/profile.jpg" alt="${H.attr(pe.img.alt)}" width="480" height="640" fetchpriority="high"><figcaption><strong>${pe.name}</strong><span>${pe.title}</span></figcaption></figure></div>`
       + mokuji(p, H) + `<div class="hon hiru" data-yomu>
 <section class="ba aisatsu" id="message" data-setsu>${H.mado(m.ids)}${midashi(H, m)}<div class="as-naka"><p class="as-hajime">${pe.greet}</p>${H.blocks(nuki(m.blocks, sta, pe, sg))}<p class="r-sign">${sg.html}</p></div>
 <section class="as-suki"${H.at({ id: kodomo.id })}>${H.mado(kodomo.ids)}${midashi(H, kodomo, { h: 'h3' })}<div class="s-naka">${H.blocks(kodomo.blocks)}</div></section></section>
@@ -151,7 +151,7 @@ ${[of, te].map(s => `<section class="ba gaiyou" id="${s.id}" data-setsu>${H.mado
   // ── プロフィール：写真と名前。日本語と英語が、段落ごとに同じ高さで向き合う ──
   profile: (p, H) => {
     const [ja, en] = p.sections, L = s => s.blocks.filter(b => b.type === 'p'), R = s => s.blocks.filter(b => b.type !== 'p'), e = p.hero.lead;
-    return `<div class="ga ga-profile"><div class="hinata" aria-hidden="true"></div>${H.michi(p)}<figure class="pf-e"><img src="img/profile.jpg" alt="${H.attr('佐藤 健司（さとう けんじ）公認会計士・税理士')}" width="480" height="640" decoding="async"></figure>
+    return `<div class="ga ga-profile"><div class="hinata" aria-hidden="true"></div>${H.michi(p)}<figure class="pf-e"><img src="img/profile.jpg" alt="${H.attr('佐藤 健司（さとう けんじ）公認会計士・税理士')}" width="480" height="640" fetchpriority="high"></figure>
 <div class="pf-na"><h1>${p.hero.h1}</h1><p class="pf-en" lang="en">${H.text(e[0].html)}</p>${H.blocks(e.slice(1))}</div></div>
 <div class="hon hiru" data-yomu><div class="ba taiyaku"><section${H.at({ id: ja.id, 'data-setsu': true, class: 'ty-j' })}>${H.mado(ja.ids)}${midashi(H, ja)}${L(ja).map((b, i) => `<p style="--g:${i + 2}">${b.html}</p>`).join('')}<div class="ty-saki" style="--g:9">${H.blocks(R(ja))}</div></section><section${H.at({ id: en.id, 'data-setsu': true, class: 'ty-e', lang: 'en' })}>${H.mado(en.ids)}<h2${H.at({ class: 's-midashi', id: en.titleId })}>${en.title}</h2>${L(en).map((b, i) => `<p style="--g:${i + 2}">${b.html}</p>`).join('')}<div class="ty-saki" style="--g:9">${H.blocks(R(en))}</div></section></div></div>` + owari(p, H);
   },
@@ -167,7 +167,7 @@ ${[of, te].map(s => `<section class="ba gaiyou" id="${s.id}" data-setsu>${H.mado
   candidate: (p, H) => {
     const s8 = S(p, 's8'), [na, sub] = [p.hero.h1.slice(0, 5), p.hero.h1.slice(5).trim()];
     const JIJITSU = [['40449', '公認会計士 登録番号'], ['約9年', '監査法人での監査'], ['統括主査', '上場企業の監査の現場責任者'], ['2026年4月', '税理士登録']];
-    return `<div class="ga ga-candidate">${H.michi(p)}<div class="cd-hito"><img src="img/profile.jpg" alt="${H.attr('佐藤 健司（さとう けんじ）公認会計士・税理士')}" width="480" height="640" decoding="async"></div>
+    return `<div class="ga ga-candidate">${H.michi(p)}<div class="cd-hito"><img src="img/profile.jpg" alt="${H.attr('佐藤 健司（さとう けんじ）公認会計士・税理士')}" width="480" height="640" fetchpriority="high"></div>
 <div class="cd-dai"><h1 class="d-dai"><span>${na}</span> <span class="cd-sub">${H.dai(sub)}</span></h1><p class="cd-lead">${H.nb(leadP(p)[0])}</p><div class="cd-osu">${H.blocks(miru(s8.blocks, 'links', 'acts') ? [{ type: 'links', role: 'acts', items: miru(s8.blocks, 'links', 'acts').items.filter(i => i.href) }] : [])}</div></div>
 <dl class="cd-ji men awase">${JIJITSU.map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl></div>`
       + mokuji(p, H) + `<div class="hon shorui cd-shorui" data-yomu><div class="men">${p.sections.map(s => `<section class="sr" id="${s.id}" data-setsu>${H.mado(s.ids)}${midashi(H, s)}<div class="sr-naka s-naka">${H.blocks(H.naka1(p, s))}</div></section>`).join('\n')}</div></div>` + owari(p, H);

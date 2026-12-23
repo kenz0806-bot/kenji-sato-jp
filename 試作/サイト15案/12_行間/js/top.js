@@ -9,11 +9,11 @@ const iro = na => getComputedStyle(root).getPropertyValue(na).trim(), px = v => 
 const tsukuru = (na, cl, oya) => { const e = d.createElement(na); if (cl) e.className = cl; if (oya) oya.appendChild(e); return e; };
 
 // ── 壁 ───────────────────────────────────
-// 帯の高さは、中の文字の数に比例する。閉じても開いても、壁の全部の高さは変わらない
+// 1か所が開くと、開いた分だけほかの行が平たくなる。壁の全部の高さは、いつも同じ
 const DAKE = 15;                                                                   // 触れたときに開く幅のもと
 class Kabe {
   constructor(el, li, ji, hajime) {
-    this.el = el; this.hajime = hajime; this.aki = -1; this.t = 0; this.dan = 0; this.mieru = true; this.sawari = -1; this.te = null; this.hima = 0; this.sasoi = 0;
+    this.el = el; this.hajime = hajime; this.aki = -1; this.t = 0; this.dan = 0; this.mieru = true; this.sawari = -1; this.te = null; this.machi = 0; this.sasoi = 0;
     this.li = li.map(e => { const o = $('.kb-obi', e); return { e, b: $('.kb-gyo', e), o, kazu: o.textContent.replace(/\s/g, '').length, G: 0 }; });
     this.c = d.createElement('canvas'); this.c.setAttribute('aria-hidden', 'true'); el.prepend(this.c); this.waku = tsukuru('i', 'kb-waku', el); this.waku.setAttribute('aria-hidden', 'true');
     this.h = hekimen(this.c, { ji, iro: { sumi: iro('--sumi'), ki: iro('--ki'), naka: iro('--ki-naka'), fuchi: iro('--ki-fuchi') } });
@@ -22,8 +22,8 @@ class Kabe {
   }
   hakaru() {
     const W = this.el.clientWidth, n = this.li.length, sp = hosoi.matches; if (!W || !this.koma) return; this.el.classList.add('e');
-    let k = 0, g; const semai = sp ? 38 : Math.min(17, innerHeight * .0195); for (const x of this.li) { x.o.style.height = 'auto'; k = Math.max(k, Math.max(x.o.firstElementChild.offsetHeight + 24, x.o.lastElementChild.offsetHeight + 12) / x.kazu); }
-    if (sp) g = this.li.map(x => x.o.offsetHeight + 46);                             // 狭い画面は、文の高さそのまま
+    let k = 0, g; const semai = sp ? 30 : Math.min(17, innerHeight * .0195); for (const x of this.li) { x.o.style.height = 'auto'; k = Math.max(k, Math.max(x.o.firstElementChild.offsetHeight + 24, x.o.lastElementChild.offsetHeight + 12) / x.kazu); }
+    if (sp) g = this.li.map(x => x.o.offsetHeight + 32);                             // 狭い画面は、文の高さそのまま
     else { this.el.style.height = ''; this.moto = this.el.clientHeight; k = Math.max(k, this.moto * .56 / Math.max(...this.li.map(x => x.kazu))); g = this.li.map(x => k * x.kazu); }
     const T = Math.round(Math.max(sp ? 0 : this.moto, n * semai + Math.max(...g))), yoko = this.W !== W;
     if (!yoko && Math.abs(T - this.T) < 6 && this.li.every((x, i) => Math.abs(x.G - g[i]) < 6)) { this.el.style.height = this.T + 'px'; for (const x of this.li) x.o.style.height = px(x.G); return; }      // 書体が届いただけなら、動きを止めない
@@ -31,7 +31,7 @@ class Kabe {
     this.h.resize(W, T); if (this.aki >= 0) { this.h.hiraku(this.aki, this.li[this.aki].G, yoko ? W * .6 : undefined, yoko); if (yoko) this.h.ochitsuku(); } this.mada = true; MA.okosu();
   }
   hiraku(j, x) {
-    this.aki = j; this.sawari = -1; this.hima = 0; this.h.nozoku(-1, 0); this.h.hiraku(j, j < 0 ? 0 : this.li[j].G, x, !MA.ugoki()); if (!MA.ugoki()) this.h.ochitsuku();
+    this.aki = j; this.sawari = -1; this.sasou(); this.h.nozoku(-1, 0); this.h.hiraku(j, j < 0 ? 0 : this.li[j].G, x, !MA.ugoki()); if (!MA.ugoki()) this.h.ochitsuku();
     this.li.forEach((e, i) => e.b.setAttribute('aria-expanded', String(i === j))); if (j >= 0) this.el.dispatchEvent(new CustomEvent('ma:hiraku', { bubbles: true, detail: { li: this.li[j].e } })); this.mada = true; MA.okosu();
   }
   nozoku(j, hiro, x) { if (j === this.aki) j = -1; if (j < 0 && this.sawari < 0) return; this.sawari = j; this.h.nozoku(j, hiro, x); if (!MA.ugoki()) this.h.ochitsuku(); this.mada = true; MA.okosu(); }
@@ -44,7 +44,7 @@ class Kabe {
     const ac = this.ac = new AbortController(), kiku = (e, na, f) => e.addEventListener(na, f, { signal: ac.signal });
     const el = this.el, tokoro = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     kiku(el, 'pointermove', e => {
-      const [x, y] = tokoro(e), t = this.te; this.hima = 0;
+      const [x, y] = tokoro(e), t = this.te; this.sasou();
       if (t && t.id === e.pointerId) {
         const s = e.pointerType === 'mouse' ? Math.abs(y - t.y) : Math.abs(x - t.x); if (!t.hiku && s > 6) { t.hiku = true; this.el.classList.add('hiku'); if (e.pointerType === 'mouse') try { el.setPointerCapture(e.pointerId); } catch { /* 取れなくても動く */ } }
         if (t.hiku) { t.hiro = hasami(t.a + s * (e.pointerType === 'mouse' ? 1.7 : 1.1), 6, this.li[t.j].G * 1.06); this.h.hipparu(t.j, t.hiro, e.pointerType === 'mouse' ? t.x : x); this.mada = true; MA.okosu(); } return;
@@ -65,14 +65,18 @@ class Kabe {
       kiku(x.b, 'keydown', e => { const s = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (s) { const z = this.li[j + s]; if (z) { e.preventDefault(); z.b.focus(); } } else if (e.key === 'Escape' && this.aki >= 0) this.hiraku(-1); });
     });
   }
-  // 幕開け：閉じた壁から細い明かりがもれ、押し広げるように開く。そのあと、しばらく触れられなければ、別の所が一度だけ少し開く
+  // 幕開け：閉じた壁から細い明かりがもれ、押し広げるように開く
   junban(dt) {
-    if (this.dan > 3 || !this.kidou) return false; this.t += dt; const j = this.hajime, x = this.W * .6;
+    if (this.dan > 2 || !this.kidou) return false; this.t += dt; const j = this.hajime, x = this.W * .6;
     if (this.dan === 0) { this.dan = 1; if (!MA.ugoki() || this.isogu) { this.hiraku(j, x); this.dan = 3; } }
     else if (this.dan === 1 && this.t > .16) { this.dan = 2; this.h.nozoku(j, 11, x); }
-    else if (this.dan === 2 && this.t > .62) { this.dan = 3; if (this.aki < 0) this.hiraku(j, x); this.t = 0; }
-    else if (this.dan === 3) { if (!MA.ugoki() || this.aki !== j || this.sasoi > 1) { this.dan = 4; return false; } this.hima += dt; const k = (j + 3 - this.sasoi * 5 + 9) % this.li.length; if (this.hima > 4.2 && this.hima - dt <= 4.2) this.h.nozoku(k, 12, this.W * (.34 + .3 * this.sasoi)); else if (this.hima > 5.3) { this.h.nozoku(-1, 0); this.hima = 0; this.sasoi++; } }
-    return true;
+    else if (this.dan === 2 && this.t > .62) { this.dan = 3; if (this.aki < 0) this.hiraku(j, x); }
+    return this.dan < 3;
+  }
+  // しばらく触れられなければ、別の所が少しだけ開いて、閉じる。2回まで。待つあいだは描かない
+  sasou() {
+    clearTimeout(this.machi); if (this.sasoi > 1 || this.dan < 2 || !MA.ugoki()) return; const m = this.sasoi, n = this.li.length, k = n > 4 ? (this.hajime + 3 - m * 5 + n) % n : (this.hajime + 1 + m) % n, ugokasu = (j, h) => { this.h.nozoku(j, h, this.W * (.34 + .3 * m)); this.mada = true; MA.okosu(); };
+    this.machi = setTimeout(() => { if (this.aki !== this.hajime || this.te || this.sawari >= 0 || !this.mieru || d.hidden) return; this.sasoi++; ugokasu(k, 12); this.machi = setTimeout(() => { ugokasu(-1, 0); this.sasou(); }, 1100); }, 4200);
   }
   susumu(dt) {
     if (!this.T || !this.mieru) return false; const j = this.junban(dt), u = this.h.tick(dt); if (u || this.mada) this.utsusu(); this.mada = u; return u || j;
@@ -88,7 +92,7 @@ class Kabe {
       else { for (let i = 0; i <= N; i++) p.push(`${(W * i / N).toFixed(1)}px ${px(k.ue[i] - y)}`); for (let i = N; i >= 0; i--) p.push(`${(W * i / N).toFixed(1)}px ${px(k.sita[i] - y)}`); x.o.style.clipPath = `polygon(${p.join()})`; }
     }); if (!(this.shoten >= 0)) this.waku.style.visibility = 'hidden';
   }
-  dispose() { this.koma = null; this.ac.abort(); this.miru.disconnect(); this.h.dispose(); this.c.remove(); this.waku.remove(); this.T = 0; this.el.classList.remove('e'); this.el.style.height = ''; for (const x of this.li) { x.b.removeAttribute('style'); x.o.removeAttribute('style'); x.e.classList.remove('aku'); } }
+  dispose() { this.koma = null; clearTimeout(this.machi); this.sasoi = 9; this.ac.abort(); this.miru.disconnect(); this.h.dispose(); this.c.remove(); this.waku.remove(); this.T = 0; this.el.classList.remove('e'); this.el.style.height = ''; for (const x of this.li) { x.b.removeAttribute('style'); x.o.removeAttribute('style'); x.e.classList.remove('aku'); } }
 }
 
 const kabe9 = $('#kabe'), kumi = $$('.kb-kumi', kabe9), kabe = []; let katachi = '';

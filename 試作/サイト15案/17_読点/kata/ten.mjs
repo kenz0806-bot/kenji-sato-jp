@@ -121,31 +121,56 @@ export const atama0 = (p, H, naka = '', men = menwari(p)) => `<header class="d-a
 <div class="d-men">${H.michi(p)}${H.dai1(p)}${ookiiTen(p, { men: men[3] })}<div class="d-soba">${H.chosha(p)}${naka}</div></div>
 ${dounyu(p, H)}${H.atamazu(p)}</header>`;
 /* ---------- 章の頭の面 ----------
-   はじめの章を除き、字の量の多い章から2つ（となり合わない）を選び、題を大きく、点を大きく、面を敷く。点の大きさは、その章の字の量 */
-export function shou(html, p, H, erabu) {
-  const re = /<section id="([^"]*)" class="s s2([^"]*)"([^>]*)><h2 class="s-midashi([^"]*)">([\s\S]*?)<\/h2>/g, L = [...html.matchAll(re)];
-  L.forEach((m, i) => { m.n = moji(html.slice(m.index, i + 1 < L.length ? L[i + 1].index : html.indexOf('d-kanren', m.index) > 0 ? html.indexOf('d-kanren', m.index) : html.length)).replace(/\s/g, '').length; m.i = i; });
-  let E = erabu ? L.filter(m => erabu.includes(m[1])) : [];
-  if (!erabu) for (const m of L.filter(m => m.i > 0 && !/自主点検表|関連する/.test(moji(m[5]))).sort((a, b) => b.n - a.n)) { if (E.length < 2 && E.every(e => Math.abs(e.i - m.i) > 1)) E.push(m); }
-  E.sort((a, b) => a.i - b.i);
-  const hidari = p.mijikai && p.mijikai.length <= 12 ? p.mijikai : oya(p), men0 = menwari(p);
-  return html.replace(re, (zen, id, c, z, c2, naka) => {
-    const n = E.findIndex(e => e[1] === id); if (n < 0) return zen; const men = mawasu(men0, n + 1), dai = moji(naka.replace(/<span class="s-en"[\s\S]*$/, '')), i = dai.indexOf('、'), nashi = naka.includes('jk nashi');
-    const mae = tsumeru(nashi ? hidari : dai.slice(0, i)), ato = tsumeru(nashi ? dai : dai.slice(i + 1));
-    return `<section id="${id}" class="s s2 s-men men-${men[3]}${c}" style="--m:${Math.max(3, mae.haba).toFixed(2)};--a:${Math.max(4, ato.haba).toFixed(2)};--mv:${mae.tate};--av:${ato.tate};--hb:${ten(p).haba.toFixed(3)};--tk:${ookisa(E[n].n, 15)};${menStyle(men)}"${z}><h2 class="s-midashi${c2}">${naka.replace('<span class="jk nashi">', `<span class="jk nashi" data-oya="${hidari}">`)}${ookiiTen(p, { tag: 'span', men: men[3] })}</h2>`;
+   はじめの章を除き、字の量の多い章から2つ（できるだけ、となり合わない）を選び、題を大きく、点を大きく、面を敷く。点の大きさは、その章の字の量。
+   題が左右に分かれる所：読点があれば、そこ。無ければ WAKE（そこに点を打っても意味が変わらない所だけを、1つずつ読んで決めた。左に入る字の数）。
+   どちらも無ければ、左にそのページの名を置く。節に id が無いときの鍵は、i と何番目か（0 から） */
+const WAKE = {
+  'accounting-changes-2027': { s2: 12, s4: 12 }, auditor: { i2: 8 }, candidate: { s2: 7 }, 'close-faster': { s2: 4, s5: 10 }, 'closing-outsourcing': { s2: 5, s4: 9 },
+  'intercompany-balances': { s2: 11, s5: 12 }, 'ipo-audit-prep': { s2: 4, s4: 8 }, 'ipo-internal-control': { s3: 6, s5: 4 }, 'jsox-guide': { s5: 7 }, 'jsox-outsourcing': { s4: 7 },
+  office: { s3: 11, s6: 7 }, 'outside-auditor': { s6: 8 }, 'subsidiary-closing': { s2: 7, s4: 11 }
+};
+const SHOU = { 'intercompany-balances': ['s2', 's5'], osaka: ['s2', 's4'] };      // 字の量で選ばずに、手で選んだページ
+const hidariNa = p => { const k = String(p.mijikai || '').replace(/（[^）]*）/g, '').replace(/の一覧$/, ''); return k && k.length <= 12 ? k : oya(p); };
+export function shou(html, p, H, erabu = SHOU[p.name]) {
+  const zen2 = [...html.matchAll(/<section(?: id="[^"]*")? class="s s2/g)].map(m => m.index), owari = html.indexOf('d-kanren') > 0 ? html.indexOf('d-kanren') : html.length;
+  const re = /<section(?: id="([^"]*)")? class="s s2([^"]*)"([^>]*)>((?:<span class="b-id"[^>]*><\/span>)*)<h2 class="s-midashi([^"]*)"([^>]*)>([\s\S]*?)<\/h2>/g, L = [...html.matchAll(re)];
+  for (const m of L) { m.i = zen2.indexOf(m.index); m.id = m[1] || 'i' + m.i; m.n = moji(html.slice(m.index, zen2[m.i + 1] || owari)).replace(/\s/g, '').length; }
+  let E = erabu ? L.filter(m => erabu.includes(m.id)) : [];
+  if (!erabu) { const K = L.filter(m => m.i > 0 && !/lang="en"/.test(m[3]) && !/自主点検表|関連する/.test(moji(m[7]))).sort((a, b) => b.n - a.n); for (const hanare of [1, 0]) for (const m of K) if (E.length < 2 && !E.includes(m) && E.every(e => Math.abs(e.i - m.i) > hanare)) E.push(m); }
+  E.sort((a, b) => a.i - b.i); const hidari = hidariNa(p), men0 = menwari(p); let k = -1;
+  return html.replace(re, (zen, id, c, z, bid, c2, z2, naka) => {
+    const m = L[++k], n = E.indexOf(m); if (n < 0) return zen;
+    const men = mawasu(men0, n + 1), dai = moji(naka.replace(/<span class="s-en"[\s\S]*$/, '')), i = dai.indexOf('、'), w = i < 0 && WAKE[p.name] && WAKE[p.name][m.id] || 0;
+    if (w) naka = wakeru(naka, w); const nashi = naka.includes('jk nashi'), mae = tsumeru(nashi ? hidari : dai.slice(0, w || i)), ato = tsumeru(nashi ? dai : dai.slice(w || i + 1));
+    return `<section${id ? ` id="${id}"` : ''} class="s s2 s-men men-${men[3]}${c}" style="--m:${Math.max(3, mae.haba).toFixed(2)};--a:${Math.max(4, ato.haba).toFixed(2)};--mv:${mae.tate};--av:${ato.tate};--hb:${ten(p).haba.toFixed(3)};--tk:${ookisa(m.n, 15)};${menStyle(men)}"${z}>${bid}<h2 class="s-midashi${c2}"${z2}>${naka.replace('<span class="jk nashi">', `<span class="jk nashi" data-oya="${hidari}">`)}${ookiiTen(p, { tag: 'span', men: men[3] })}</h2>`;
   });
+}
+// 読点の無い題を、w 字めの後ろで左右に分ける。文節の切れ目でなければ、分けない
+function wakeru(naka, w) {
+  const re = /<span class="jk nashi"[\s\S]*?<span class="ato-n">([\s\S]*)<\/span><\/span><\/span>(?=<span class="s-en"|$)/, m = naka.match(re); if (!m) return naka; const L = m[1].match(/<span class="nb">(?:(?!<\/span>)[\s\S])*<\/span>/g) || []; let n = 0, k = 0;
+  while (k < L.length && n < w) n += moji(L[k++]).length;
+  if (n !== w || k === L.length) { console.warn('章の題を分けられない：', moji(m[1]), w); return naka; }
+  const kumi = (mae, ato) => `<span class="jk"><span class="mae">${mae}</span><span class="tou">${chiisaiTen}</span><span class="ato"><span class="ato-n">${ato}</span></span></span>`;
+  return naka.replace(re, kumi(L.slice(0, k).join(''), L.slice(k).join('')));
 }
 // 仕上げ：page の返り値は、かならずこれを通す。
 //   章の頭の面を敷き、相談の入口の1文を、軸ぞろえにする。o.shou に節の id の並びを渡すと、面を敷く章を自分で選べる（[] で無し）
 export function shiage(html, H, o = {}) {
-  const zoroe = s => sokubun(H.nb(s));
+  const zoroe = s => sokubun(H.nb(s)), ow = (m, a, b) => /[^\x00-\x7f]/.test(a) ? `<span class="ow">${a}</span>${b}` : m;
   return shou(String(html), H._p, H, o.shou)
-    .replace(/<(p|dt|dd)>([^<]{0,5}<a\b[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>[^<]{0,5})<\/\1>/g, '<$1 class="p-a">$2</$1>')      // リンクだけの行は、押せる高さを持つ
-    .replace(/([^<>\s&;]{4})(<br\b)/g, '<span class="ow">$1</span>$2')
-    .replace(/([^<>\s&;]{4})((?:<\/(?:a|strong|b|em|small|span|time)>)*<\/(?:p|li|dd|figcaption|blockquote)>)/g, '<span class="ow">$1</span>$2')      // 段落の終わりの4字は、離れない
-    .replace(/<section class="d-cta"[\s\S]*?<\/section>/, m => m
+    .replace(/<section class="d-cta"[\s\S]*?<\/section>/, m => m      // 相談の入口の1文は、先に軸ぞろえにする
       .replace(/<span class="s-dai">([^<]*、[^<]*)<\/span>/, (a, s) => `<span class="s-dai c-dai">${zoroe(s)}</span>`)
-      .replace(/<p class="r-state">([^<]*、[^<]*)<\/p>/, (a, s) => `<p class="r-state c-dai">${zoroe(s)}</p>`));
+      .replace(/<p class="r-state">([^<]*、[^<]*)<\/p>/, (a, s) => `<p class="r-state c-dai">${zoroe(s)}</p>`))
+    .replace(/<(p|dt|dd)>([^<]{0,5}<a\b[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>[^<]{0,5})<\/\1>/g, '<$1 class="p-a">$2</$1>')      // リンクだけの行は、押せる高さを持つ
+    .replace(/(<figure\b[^>]*?) role="group"([^>]*>(?:(?!<\/figure>)[\s\S])*<figcaption)/g, '$1$2')      // 説明のある図は、そのまま図として読まれる
+    .replace(/(<div class="d-hon"[\s\S]*)$/, m => m.replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" '))      // 下の写真は、近づいてから読む
+    .replace(/>([^<>]*（(?:PDF|A4)[^<>（）]{0,12}）[^<>]*)</g, (m, x) => `>${x.replace(/（(?:PDF|A4)[^（）]{0,12}）/g, k => `<span class="ow">${k}</span>`)}<`)      // 札は、途中で折らない
+    .replace(/([^<>\s&;]{4})(<br\b)/g, ow)
+    .replace(/([^<>\s&;]{4})((?:<\/(?:a|strong|b|em|small|span|time)>)*<\/(?:p|li|dd|figcaption|blockquote)>)/g, ow)      // 段落の終わりの4字は、離れない（英語の語は切らない）
+    .replace(/<(p|dd|li)(\s[^>]*)?>((?:(?!<\/?(?:p|dd|li|div|ul|ol|dl|dt|figure|table|details|h\d)\b)[\s\S])*)<\/\1>/g, (m, t, z = '', naka) => {      // 短い文は、文節で折る。長い段落は、行の右端がそろうほうを取る
+      const L = naka.split(/<br\b[^>]*>/).map(x => moji(x).length); if (Math.max(...L) > 46 || Math.max(...L) < 9) return m;
+      return `<${t}${/\bclass="/.test(z) ? z.replace(/\bclass="/, 'class="mj ') : z + ' class="mj"'}>${naka}</${t}>`;
+    });
 }
 export const ateru = (p, H) => `${atama0(p, H)}
 ${H.mokujiNav(p)}

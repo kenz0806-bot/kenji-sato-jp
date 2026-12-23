@@ -1,6 +1,8 @@
 // 業務の側の型：業務の一覧・業務12枚・代表と事務所・社外監査役・お問い合わせ
 // どのページも、最初の画面に「そのページの紙の並び」を1つ持つ。紙の幅は、その項目の字の量から決める
 import { kire, kami } from './bubun.mjs';
+/* css/gyoumu.css の並び。見出しと、そこから始まる名前（重さのため、css には大きな見出しだけを置く）
+   道具＝dg-saki　決算＝a-closing-improvement　一覧＝sn　J-SOX＝dn　IPO＝ki　連結＝at-bu　内部監査＝a-internal-audit　リース＝it-kami　社外CFO＝he　不正調査＝shizuka　AUP＝a-aup　AI＝sk-chu　全国・大阪＝ft-bu　進め方＝oku　残るもの＝tn-kashira　ご相談の場面＝ba　人と考え方＝k-hito　渡す＝wt　くわしく＝b-toi　相談の場所＝d-cta　関連＝kn　一覧の本文＝k-sanmai　3枚＝k-san　道具：直す順＝ns　道具：提出日＝ts-ba　3つの姿勢＝sn3　人のページ＝a-about　事務所について＝a-about　2枚の重なり＝ks　何もない部屋＝po-ba　経歴＝k-keireki　プロフィール＝pf-na　事務所案内＝a-office　候補者＝a-candidate　社外監査役＝a-auditor　就任のご相談＝a-outside-auditor　お問い合わせ＝a-contact　明朝＝sn-moji */
 export const css = ['css/gyoumu.css'];
 export const js = ['js/gyoumu.js'];
 
@@ -97,7 +99,7 @@ const ATAMA = {
     const m = b.items.map((i, k) => {
       const w = J[k] / W * (100 - hiku); if (i.group !== b.items[0].group && k && b.items[k - 1].group !== i.group) x += hiku; const at0 = x; x += w;
       return mai(H, { x: at0, y: 0, w, h: 100, t: [24, 8, 8, 2, 8][k], href: '#' + i.id, cls: 'ob', oku: [[.8, -16, 8], [1.12, 14, -7], [.94, -9, 9], [1.24, 17, 5], [.72, -20, -8]][k], at: { 'data-tsunagu': i.id } },
-        `<span class="ob-dai">${i.title}</span><span class="ob-mono">${wakeru(io(i, NOKORU)).map(s => `<span>${tenari(s)}</span>`).join('')}</span>`);
+        `<span class="ob-dai">${i.title}</span><span class="ob-mono">${wakeru(io(i, NOKORU)).map(s => `<span>${tenari(s).replace('キャッシュ・フロー', '<wbr>キャッシュ・<wbr>フロー')}</span>`).join('')}</span>`);
     }).join('');
     const kumi = [...new Set(b.items.map(i => i.group))], w4 = J.slice(0, 4).reduce((a, c) => a + c, 0) / W * (100 - hiku);
     return `${dai1(p, H)}${lead(p, H)}${butai(H, { na: 'obi', tag: 'nav', label: 'お手元に残るもの' }, `<p class="bu-fuda" style="--x:0%">${kumi[0]}</p><p class="bu-fuda" style="--x:${(w4 + hiku).toFixed(2)}%">${kumi[1]}</p>${m}`)}`;

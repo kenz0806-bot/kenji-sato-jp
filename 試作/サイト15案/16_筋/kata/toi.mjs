@@ -14,4 +14,4 @@ export const toi = (p, H, o = {}) => {
 };
 // 自分の版面の中に問いを置くページは、ここに名前を足す（頭には出さなくなる）
 export const JIBUN = new Set([]);
-export const toiHako = (p, H) => p.name === 'index' || JIBUN.has(p.name) ? '' : `<div class="toi-hako">${toi(p, H)}</div>`;
+export const toiHako = (p, H) => p.name === 'index' || JIBUN.has(p.name) ? '' : `<aside class="toi-hako" aria-label="このページの問い">${toi(p, H)}</aside>`;

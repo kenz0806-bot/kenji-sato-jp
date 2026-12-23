@@ -32,7 +32,7 @@ export function hekimen(canvas, o) {
   const c = new F(n * K), v = new F(n * K), g = new F(n * K), P = new F(n + 1);
   const a = new F(n), av = new F(n), at = new F(n), X = new F(n), Xt = new F(n), s = new F(n).fill(5), sv = new F(n), st = new F(n).fill(5);   // 行間ごとの、開き・中心・広がり（対数）
   const U = Array.from({ length: n }, () => new F(K + 3)), D = Array.from({ length: n }, () => new F(K + 3));      // 行ごとの上の線と高さ（両端に1つずつ余分）
-  const KR = 2600, KF = 22, KX = 5200;                          // 行の硬さ、もとの場所へ戻る力、となりの列との張り
+  const KR = 2600, KF = 9, KX = 5200;                          // 行の硬さ、もとの場所へ戻る力、となりの列との張り
   let aki = -1, akiT = 0;
 
   const rgba = (h, a) => { const m = parseInt(h.slice(1), 16); return `rgba(${m >> 16},${m >> 8 & 255},${m & 255},${a})`; };

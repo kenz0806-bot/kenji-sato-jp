@@ -87,7 +87,12 @@ html:not(.js) .o-hiraku{display:none}
   .o-hiraku{padding:0 4px;margin-right:-4px;font-size:14px}
   .chijimu .o-ue{height:var(--ue)}
   .chijimu.shita .o-ue{translate:0 calc(var(--ue)*-1)}                                  /* 読み進むあいだは隠れ、戻ると出る */
-  .o-ima{position:absolute;left:0;right:0;top:100%;display:flex;align-items:center;gap:12px;width:100%;height:var(--ue2);padding:0 36% 0 var(--pad);border:0;border-radius:0;background:#fff;color:var(--kuro);font:700 14px/1 "Noto Sans JP",Kari,sans-serif;text-align:left;visibility:hidden;translate:0 -100%;z-index:-1;transition:translate var(--t2) var(--sut),visibility 0s var(--t2)}
+  .o-ue>:not(.o-ima){transition:opacity .08s}
+  .chijimu.shita:not(.hiraku) .o-ue>:not(.o-ima){opacity:0}                             /* 板が動く前に字を消し、帯の字と重ねない */
+  .o-ue:has(>:not(.o-ima):focus-visible,>:not(.o-ima) :focus-visible){translate:0!important}   /* キーボードで頭へ戻ったときは、出す */
+  .o-ue:has(>:not(.o-ima):focus-visible,>:not(.o-ima) :focus-visible)>:not(.o-ima){opacity:1!important}
+  .o-ima{position:absolute;left:0;right:0;top:100%;display:flex;align-items:center;gap:12px;width:100%;height:var(--ue2);padding:0 36% 0 var(--pad);border:0;border-radius:0;background:#fff;color:var(--kuro);font:700 14px/1 "Noto Sans JP",Kari,sans-serif;text-align:left;visibility:hidden;translate:0 -100%;z-index:-2;transition:translate var(--t2) var(--sut),visibility 0s var(--t2)}
+  .o-ue::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit}          /* 帯は、頭の板の後ろから出てくる */
   .yomichu .o-ima{visibility:visible;translate:0;transition:translate var(--t2) var(--sut)}
   .o-ima::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--kuro)}
   .o-ima b{flex:none;font-weight:900}
@@ -273,7 +278,8 @@ html:not(.js) .o-menyu{padding:var(--m3) var(--pad)}
 @media (max-width:1024px){
   :root{--zs:min(112vw,52svh);--tw:calc(100vw - var(--pad)*2)}
   :root:where(:not([data-shurui=jimusho]):has(.d-dai>:nth-child(3 of .nb))){--zs:min(112vw,46svh)}      /* 題が3行のページは、そのぶん字を小さく */
-  [data-p=services]{--zs:min(112vw,47svh)}                                              /* 代表の写真まで、最初の画面に入れる */
+  [data-p=services]{--zs:min(112vw,47svh);--r:calc(100svh - var(--zs) - 332px)}         /* 代表の写真は、入りきるなら最初の画面、入りきらなければ次の画面の頭 */
+  .m-gyoumu-ichiran .d-lead>.b-hito{margin-top:calc(var(--m1) + clamp(0px,(107px - var(--r))*1000,max(0px,var(--r))))}
   .ichiji{--zk:calc(var(--zs)*min(1,var(--z)));height:var(--zk)}
   .ichiji svg{width:var(--zk);height:var(--zk);left:calc(var(--pad) - var(--zs)*.005 + max(0vw,(var(--x) - 46)*1vw));bottom:auto;top:0}      /* 狭い画面でも、右へ寄せる量はページごとに違う */
   .ichiji:is(.ichiji-yane,.ichiji-naka) svg{--zk:calc(var(--zs)*var(--z));left:calc(50vw - var(--zk)*.5)}
@@ -329,6 +335,7 @@ html:not(.js) .o-menyu{padding:var(--m3) var(--pad)}
 .b-dl>div:first-child{border-top:3px solid var(--ji)}
 .b-dl>div:last-child{border-bottom:3px solid var(--ji)}
 .b-dl dt{font-weight:900}
+.b-dl dd{max-width:var(--honbun)}
 .b-dl dd>*+*{margin-top:var(--m0)}
 .b-dl dd>.b-hitotsu:first-child>a{margin-top:-7.5px}                                      /* 左の語と、字の高さをそろえる */
 .b-chu{font-size:var(--s1);line-height:1.9;color:var(--ji2)}
@@ -667,7 +674,7 @@ details:not([open])>:not(summary){opacity:0;transition:opacity 0s var(--t3)}
 .f-hako :is(input,textarea):focus{outline:3px solid var(--ji);outline-offset:6px;border-bottom-color:transparent}   /* 触ると、下の線が枠になる */
 .f-hako :is(input,textarea)[aria-invalid=true]{border:3px solid var(--ji)!important;border-bottom-width:6px;padding:8px 14px 5px}
 .f-machigai{margin-top:var(--m0)!important;padding:4px 12px!important;background:var(--ji);color:var(--chi);font-weight:700;font-size:15px;line-height:1.7}
-.f-mamoru{font-size:var(--s1);line-height:1.9}
+.f-mamoru{max-width:var(--honbun);font-size:var(--s1);line-height:1.9}
 .f-shirase{font-weight:900}.f-shirase:empty{display:none}
 .f-shirase[data-ng]{padding:var(--m1);border:3px solid var(--ji);border-bottom-width:6px;line-height:1.8}
 .f-soko{display:grid;gap:var(--m0);justify-items:start}
@@ -751,7 +758,7 @@ details:not([open])>:not(summary){opacity:0;transition:opacity 0s var(--t3)}
 @media (min-width:1025px){[data-shurui=nashi] .o-an .o-toi{display:none}}                                       /* 本文に入口があるので、頭には置かない */
 /* 事務所・人・お知らせ・地図 */
 [data-shurui=shirase],[data-shurui=chizu]{--z:.7}
-@media (min-width:1025px){:is(.m-shirase,.m-chizu) .d-hon{padding-top:var(--m3)}.m-chizu .d-mokuji{margin-top:var(--m3)}:is(.m-shirase,.m-chizu) .d-atama{min-height:calc((100svh - var(--ue))*.7 + var(--ue))}:is([data-shurui=shirase],[data-shurui=chizu]) .ichiji{height:calc((100svh - var(--ue))*.7)}}
+@media (min-width:1025px){:is(.m-shirase,.m-chizu) .d-hon{padding-top:calc(var(--m3) + 14px)}.m-chizu .d-mokuji{margin-top:var(--m3)}:is(.m-shirase,.m-chizu) .d-atama{min-height:calc((100svh - var(--ue))*.7 + var(--ue))}:is([data-shurui=shirase],[data-shurui=chizu]) .ichiji{height:calc((100svh - var(--ue))*.7)}}
 
 /* 横長の小さい画面（小さなタブレットや、スマホを横にしたとき）：頭だけは、広い画面と同じ向き。字は右、題は左の下 */
 @media (min-width:600px) and (max-width:1024px) and (orientation:landscape){
@@ -760,6 +767,7 @@ details:not([open])>:not(summary){opacity:0;transition:opacity 0s var(--t3)}
   :root:not([data-p=contact]) .ichiji:is(.ichiji-yane,.ichiji-naka) svg{left:calc(var(--x)*1vw);top:0;bottom:auto}
   :root:not([data-p=contact]) .m .d-atama{min-height:max(var(--ue) + var(--zs)*min(1,var(--z)),min(100svh,480px));padding-top:calc(var(--ue) + var(--m0))}
   .m:not(.m-soudan) .d-michi{margin-bottom:auto!important}
+  [data-p=services]{--r:calc(100svh - 339px)}
   .m-note .d-atama{--g:calc(100svh - var(--ue) - var(--m0) - var(--mi))}
   :root[data-shurui=kansayaku]{--zz:min(100svh - var(--ue),46vw);--tw:calc(100vw - var(--x)*1vw - var(--zz) - var(--pad) - var(--m2))}
   .m-kansayaku .d-atama{padding-left:calc(var(--x)*1vw + var(--zz) + var(--m2))}
@@ -783,7 +791,8 @@ details:not([open])>:not(summary){opacity:0;transition:opacity 0s var(--t3)}
   [data-tone=kuro],.o-ue,.o-ima{background:Canvas!important;color:CanvasText!important}
   :is(.ichiji,.mj,.mk,.nin,.zu-nin,.h-e img,.b-saki a,.d-tsugi a,.gyo){forced-color-adjust:none}
   .ichiji{color:CanvasText!important}
-  :is([data-shurui=kansayaku],[data-p=candidate]) :is(body,.d-atama){background:Canvas!important}
+  :is([data-shurui=kansayaku],[data-p=candidate]) body{background:Canvas!important}
+  :is([data-shurui=kansayaku],[data-p=candidate]) .d-atama{background:none!important}
   .o-ue::after,.o-ima::after,.zu-ya,.b-ul>li::before,.b-hitotsu>a::after,.b-saki.r-cta a::after{forced-color-adjust:none;background-color:CanvasText}
   .m a[data-yonda]::after,.o-m-ichi a[data-yonda]::after{forced-color-adjust:none}
   summary::after{forced-color-adjust:none;background:linear-gradient(CanvasText,CanvasText) 50%/100% 5px no-repeat,linear-gradient(CanvasText,CanvasText) 50%/5px 100% no-repeat}
@@ -822,7 +831,18 @@ details:not([open])>:not(summary){opacity:0;transition:opacity 0s var(--t3)}
   .s2>*{grid-column:2}
   .m .s2>.s-midashi{grid-column:1;padding-right:8mm;margin:0;line-height:1.5}
   .s3{margin-top:var(--m2)}
-  .m .s-midashi,.m .b-h,.k,.b-kumi{break-after:avoid}
+  h1,h2,h3,h4,.k,.b-kumi{break-after:avoid}
+  figure:not(.b-danzu,.b-kurabezu){break-inside:avoid}
+  .b-kurabe{display:block}
+  .m .b-kurabe>li{padding:var(--m1) 0;border-left:0;border-top:1.5pt solid #000}
+  .m .b-saki:is(.r-ask,.r-acts) :is(a,button){min-height:0!important;padding:0!important;border:0!important;background:none!important;color:#000!important;text-decoration:underline}
+  /* トップ：場面を、ふつうの文の流れに戻す */
+  [data-p=index] main :is(section,.stage,.naka,.obi,.maku,.t-rei-naka){position:static!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;transform:none!important;clip-path:none!important;overflow:visible!important}
+  [data-p=index] main :is(canvas,.hashiru,.ichibun){display:none!important}
+  [data-p=index] main section{margin:0!important;padding:0 0 var(--m3)!important;break-inside:avoid}
+  [data-p=index] .nagareru{display:none!important}
+  [data-p=index] main .nagare li>div{opacity:1!important}
+  [data-p=index] main :is(.nagare li p,.maku){color:#000!important}
   :is(.b-dan>li,.b-dl>div,.b-hyou tr,.t,.b-kubari,.b-hito,.b-zu:not(.b-danzu,.b-kurabezu)){break-inside:avoid}
   p{orphans:3;widows:3}
   .b-hyou{overflow:visible;margin-left:calc(var(--hidari)*-1)}

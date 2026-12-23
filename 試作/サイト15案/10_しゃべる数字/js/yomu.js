@@ -1,20 +1,19 @@
-/* 読む側の動き。窓の画素が図の棒になる・触れた所の応え・答えの紙・道具の共通の所。基本の js（KS・KH）のあとに読む */
+/* 読む側の動き。基本の js（KS・KH）のあとに読む */
 (function () {
   'use strict';
   var d = document, KS = window.KS;
   var $ = function (s, e) { return (e || d).querySelector(s); }, $$ = function (s, e) { return [].slice.call((e || d).querySelectorAll(s)); };
-  var KY = window.KY = { $: $, $$: $$ };                       // ページごとの js から使う入口
+  var KY = window.KY = { $: $, $$: $$ };   // ページごとの js から使う
   function ugoku() { return KS.ugoki() && !d.hidden; }
 
-  // ── 六角の棒。中心・長さ・太さ・向きから、輪郭を作る（kata/yomu.mjs の bo と同じ） ──
+  // 六角の棒の輪郭（中心・長さ・太さ・向き。kata/yomu.mjs の bo と同じ）
   function r1(v) { return Math.round(v * 10) / 10; }
   var bo = KY.bo = function (x, y, l, t, r) {
     var k = l < 4 ? 0 : Math.min(t, l) / 2, h = t / 2, a = l / 2, c = Math.cos(r * Math.PI / 180), s = Math.sin(r * Math.PI / 180);
     return 'M' + [[-a, 0], [-a + k, -h], [a - k, -h], [a, 0], [a - k, h], [-a + k, h]].map(function (p) { return r1(x + p[0] * c - p[1] * s) + ' ' + r1(y + p[0] * s + p[1] * c); }).join('L') + 'Z';
   };
 
-  // ── 窓の画素が、図の棒になる ──
-  // 窓の数字が消える順（26ミリ秒ずつ）に、同じ画素がその場所から飛び立って、決まった所へ収まる
+  // 窓の画素が、消える順（26ミリ秒ずつ）に飛び立って、図の棒になる
   function tobasu(z) {
     var den = $('.den', z) || $('.hd .den'); if (!den || !$('.bo[data-i]', z)) return;
     var B = [], hajime = 0, tomo = 0, NAGASA = 720;
@@ -43,18 +42,18 @@
       else if (c.indexOf('is-koto') >= 0) z.classList.add('is-tobi');
     }).observe(den, { attributes: true, attributeFilter: ['class'] });
     if (!KS.ugoki()) { z.classList.add('is-tobi'); return; }
-    // 電卓が画面の外にあって、まだしゃべらないとき：図だけ見えていれば、棒は先に出しておく
+    // 電卓が画面の外なら、図の棒は先に出しておく
     if ('IntersectionObserver' in window) new IntersectionObserver(function (E, o) { if (E[0].isIntersecting) { o.disconnect(); setTimeout(function () { z.classList.add('is-tobi'); }, 1400); } }, { threshold: .3 }).observe(z);
   }
   $$('.zb').forEach(tobasu);
 
-  // ── 同じものを指す所が、いっしょに応える（data-z の名が同じ所） ──
+  // 同じものを指す所（data-z が同じ）が、いっしょに応える
   function teru(na, on) { if (na) $$('[data-z="' + na + '"]').forEach(function (e) { e.classList.toggle('is-teru', on); }); }
   function oya(e) { return e.target.closest && e.target.closest('[data-z]'); }
   ['pointerover', 'focusin'].forEach(function (n) { d.addEventListener(n, function (e) { var x = oya(e); if (x) teru(x.dataset.z, true); }); });
   ['pointerout', 'focusout'].forEach(function (n) { d.addEventListener(n, function (e) { var x = oya(e); if (x) teru(x.dataset.z, false); }); });
 
-  // ── 鍵の列と、1枚の紙：1つ開くと、ほかは閉じる。紙の高さだけ場所を空ける ──
+  // 鍵の列と1枚の紙：1つ開くと、ほかは閉じる
   $$('[data-kami]').forEach(function (z) {
     var T = $$('.t', z), hiroi = matchMedia('(min-width: 860px)'), RO = window.ResizeObserver && new ResizeObserver(taka);
     function taka() { var o = T.filter(function (t) { return t.open; })[0], n = o && $('.t-naka', o); if (n) z.style.setProperty('--th', n.offsetHeight + 'px'); }
@@ -67,7 +66,7 @@
     hajime(); hiroi.addEventListener('change', hajime);
   });
 
-  // ── 目次の上の小さな窓：読んだ分だけ、ページの数字の画素が点いていく ──
+  // 目次の小さな窓：読んだ分だけ、ページの数字の画素が点く
   var me = $('.m > .d-mokuji'), G = $$('.hd .den-g');
   if (me && G.length) {
     var bb = null, ns = 'http://www.w3.org/2000/svg', s = d.createElementNS(ns, 'svg'), M = d.createElement('p');
@@ -77,21 +76,21 @@
     M.appendChild(s); me.insertBefore(M, me.firstChild);
     KS.yomi(function (y) { var n = Math.round(y.wariai * P.length); P.forEach(function (p, i) { p.classList.toggle('on', i < n); }); });
   }
-  // 前に読んだ所：目次の鍵に「前回」の印を残す
+  // 前に読んだ所に「前回」の印
   if (me) {
     var na = 'yomi-' + KS.koko, saigo = KS.dasu(na), x0 = saigo && $('a[href="#' + saigo + '"]', me); if (x0) x0.setAttribute('data-mae', '');
     KS.yomi(function (y) { if (y.id && y.id !== saigo && y.wariai > .04) KS.shimau(na, saigo = y.id); });
   }
-  // 閉じていた所の表は、開いた時に、はみ出すかを測り直す
+  // 開いた所の表は、はみ出すかを測り直す
   d.addEventListener('toggle', function (e) { if (e.target.open && e.target.querySelector && e.target.querySelector('.b-hyou')) dispatchEvent(new Event('resize')); }, true);
 
-  // ── 7本の画素の数字。値が変わった画素だけ、点いたり消えたりする ──
+  // 7本の画素の数字
   var KEI = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g' };
   KY.n7 = function (svg, v) {
     var D = $$('g', svg), t = String(v); while (t.length < D.length) t = ' ' + t;
     D.forEach(function (g, i) { var k = KEI[t[i]] || ''; $$('path', g).forEach(function (p) { p.classList.toggle('on', k.indexOf(p.dataset.g) >= 0); }); });
   };
-  // ── 鍵の並び（絞り込み・並べ方）：組ごとに1つが押された形になり、押した番号を渡す ──
+  // 絞り込みと並べ方の鍵：組ごとに1つだけ押された形になる
   function erabu(K, x) { K.forEach(function (k) { k.setAttribute('aria-pressed', String(k === x)); }); }
   KY.narabi = function (mae, na, kumi) {
     var P = d.createElement('div'); P.className = 'sk-f'; P.setAttribute('role', 'group'); P.setAttribute('aria-label', na);
@@ -107,13 +106,11 @@
     var A = I.map(function (e) { return e.getBoundingClientRect(); }); f(); if (!ugoku()) return;
     I.forEach(function (e, n) { var q = e.getBoundingClientRect(), x = A[n].left - q.left, y = A[n].top - q.top; if ((x || y) && e.animate) e.animate([{ transform: 'translate(' + x + 'px,' + y + 'px)' }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.16,1,.3,1)' }); });
   };
-  // ── 道具の共通の所 ──
-  // KY.dougu('札', function (z, o) { … o.dasu({ suji, tani, o, n, bun }) … })
-  //   suji 窓の数字、tani その単位、o 大きな文、n 小さな文、bun 写す・相談へ渡す文
+  // 道具の共通の所。o.dasu に渡すもの：suji 窓の数字、tani 単位、o 大きな文、n 小さな文、bun 写す・相談へ渡す文
   KY.dougu = function (fuda, f) {
     var z = $('[data-dougu="' + fuda + '"]'); if (!z) return;
     var bun = '', ne = 0, u = $('[data-dg-utsusu]', z), a = $('[data-dg-okuru]', z), yomi = $('[data-dg-yomi]', z), hajimete = true;
-    function kaku(e, t) { if (!e || e.textContent === t) return; e.textContent = t; if (!hajimete && ugoku()) { e.classList.remove('is-iu'); void e.offsetWidth; e.classList.add('is-iu'); } }
+    function kaku(e, t) { if (!e || e.textContent === t) return; e.textContent = t; e.innerHTML = e.innerHTML.replace(/\d+月\d+日|N-\d期/g, '<span class="nb">$&</span>'); if (!hajimete && ugoku()) { e.classList.remove('is-iu'); void e.offsetWidth; e.classList.add('is-iu'); } }
     f(z, {
       $: function (s) { return $(s, z); }, $$: function (s) { return $$(s, z); }, kaku: kaku,
       erabu: erabu,

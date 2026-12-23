@@ -18,12 +18,12 @@
 .tk-ran[data-kara] { --ji: var(--akari); color: var(--akari); }
 
 @media (max-width: 999px) {
-  .wa-hako { margin-inline: 0 !important; margin-top: 28px; }
-  .wa-hako > dl { grid-template-columns: minmax(0, 1fr); margin-inline: 0; }
-  .wa-hako > dl > div { padding: 28px 40px 30px 24px; }
-  .wa-hako > dl > div:nth-child(2) { padding-block: 44px; }
-  .wa-hako > .hk.g { left: 0; right: 24px; top: 0; height: 100%; }
-  .wa-hako > .hk.m { left: 10px; right: 0; width: auto; top: 33%; height: 33%; }
+  .wa-hako { margin-inline: 0 !important; margin-top: 28px; grid-template: repeat(3, auto) / minmax(0, 1fr); }
+  .wa-hako > dl { grid-area: 1 / 1 / 4 / 2; grid-template: subgrid / minmax(0, 1fr); margin-inline: 0; }
+  .wa-hako > dl > div { padding: 28px 40px 30px 22px; }
+  .wa-hako > dl > div:nth-child(2) { padding: 30px 40px 32px 28px; }
+  .wa-hako > .hk.g { grid-area: 1 / 1 / 4 / 2; left: 0; right: 24px; top: 0; height: 100%; }
+  .wa-hako > .hk.m { grid-area: 2 / 1; left: 10px; right: 0; width: auto; top: 0; height: 100%; }
   .wa-hako dd { font-size: 16px; }
   .tk-san { grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 26px 0 32px; }
   .tk-ran { padding: 26px 18px 26px; }

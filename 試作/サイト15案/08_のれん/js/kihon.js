@@ -54,11 +54,13 @@
   }
 
   // ── 行そろえ：高さが行（--r）の倍数でない塊に、下へ少し足して、次の文を罫線に戻す。画面に見えている所は動かさない
-  var KATAMARI = '.s-naka > :is(p, ul, ol, dl, figure, div, blockquote, .b-h), .s-midashi, .t-naka';
+  var KATAMARI = '.s-naka > :is(p, ul, ol, dl, figure, div, blockquote), .t-naka, .f';
   function soroeru() {
-    if (top) return; mijikai(); var r = parseFloat(getComputedStyle(H).getPropertyValue('--r')) || 32, E = qa(KATAMARI, q('.d-hon')), shita = scrollY + innerHeight;
-    E.forEach(function (e) { if (e.dataset.soroe) { e.style.paddingBottom = ''; delete e.dataset.soroe; } });
+    if (top) return; mijikai(); var r = parseFloat(getComputedStyle(H).getPropertyValue('--r')) || 32, hon = q('.d-hon'), E = qa(KATAMARI, hon), M = qa('.s-midashi', hon), shita = scrollY + innerHeight, tasu = 0;
+    E.concat(M).forEach(function (e) { if (e.dataset.soroe) { e.style.paddingBottom = e.style.paddingTop = ''; delete e.dataset.soroe; } });
     E.map(function (e) { var b = e.getBoundingClientRect(); return [e, b.height, b.top + scrollY > shita, parseFloat(getComputedStyle(e).paddingBottom) || 0]; }).forEach(function (x) { var a = x[1] % r; if (!x[2] || !x[1] || a < .75 || r - a < .75) return; x[0].style.paddingBottom = (x[3] + r - a).toFixed(2) + 'px'; x[0].dataset.soroe = '1'; });
+    // 見出しは、すぐ下の文が、ページの上の端から数えた行の線に乗るように、上に足す
+    M.map(function (e) { var n = e.nextElementSibling, b = e.getBoundingClientRect(); return n && b.height ? [e, n.getBoundingClientRect().top + scrollY, b.top + scrollY > shita] : null; }).forEach(function (x) { if (!x) return; var a = (x[1] + tasu) % r; if (!x[2] || a < .75 || r - a < .75) return; x[0].style.paddingTop = (r - a).toFixed(2) + 'px'; x[0].dataset.soroe = '1'; tasu += r - a; });
   }
   // 最後の行に数文字だけ残った段落に、印を付ける（折り方は css の .mijika）
   function mijikai() {

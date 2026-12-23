@@ -8,7 +8,7 @@
 .t-hk .hk-su{grid-row:1;height:100%;margin-bottom:0} .t-hk .hg{grid-row:3}
 .t-dai{grid-row:2;grid-column:4;position:relative;z-index:1;font-weight:600;align-self:start}
 .t-mae{display:block;font-size:22px;line-height:calc(3*var(--hi));color:#dde6df} .t-ato{display:block;margin-top:calc(1*var(--hi));font-size:60px;line-height:calc(6.5*var(--hi));letter-spacing:-.02em}
-.t-iriguchi{grid-row:2;grid-column:4;align-self:end;margin-bottom:calc(1.5*var(--hi));position:relative;z-index:1;display:flex;align-items:center;gap:calc(3*var(--hi))} .t-gyo{font-size:16px}
+.t-iriguchi{grid-row:2;grid-column:4;align-self:end;margin-bottom:calc(1.5*var(--hi));position:relative;z-index:1;display:flex;align-items:center;gap:calc(3*var(--hi))} .t-gyo{font-size:16px;padding-block:4px}
 .t-b{grid-row:5;grid-column:2;padding-top:calc(2.5*var(--hi));font-size:15px;line-height:calc(2*var(--hi));color:var(--midori-u)}
 .t-shita{grid-row:5;grid-column:4;padding-top:calc(2.5*var(--hi))} .t-lead{font-size:17px;line-height:calc(2.5*var(--hi))} .t-lead b{display:block;font-size:26px;line-height:calc(3.5*var(--hi));font-weight:600;font-feature-settings:"palt"} .t-kyoto{margin-top:calc(1*var(--hi));font-size:15px;line-height:calc(2*var(--hi));color:var(--midori-u)} .t-kei{max-width:calc(44*var(--hi));font-size:14px;line-height:calc(2*var(--hi));color:var(--midori-u)}
 @media (max-height:800px) and (min-width:768px){.t-top{grid-template-rows:calc(9*var(--hi)) max(calc(20*var(--hi)),round(down,calc(100svh - 42*var(--hi)),var(--hi))) calc(3*var(--hi)) calc(10*var(--hi)) minmax(calc(17*var(--hi)),1fr)}.t-hk{--haba:10!important}}
@@ -19,6 +19,7 @@
 @media (max-width:767px){
   .t-top{grid-template-columns:20px 60px 20px minmax(0,1fr) 20px;grid-template-rows:70px calc(41*var(--hi)) auto auto auto auto 1fr;min-height:0}
   .t-hk{display:contents;--haba:6!important} .t-hk .hk-su{grid-column:4;grid-row:2;height:calc(var(--n)*var(--hi))} .t-hk .hg{grid-column:2;grid-row:2/8}
+  .t-top:has([data-hk-dan=hiki],[data-hk-dan=kake],[data-hk-dan=hashiri],[data-hk-dan=modori]) .t-b{opacity:0}
   .t-b{grid-column:4;grid-row:3;padding-top:calc(3.4*var(--hi));font-size:13px;line-height:20px} .t-dai{grid-column:4;grid-row:4;margin-top:16px} .t-mae{font-size:14px;line-height:22px} .t-ato{margin-top:2px;font-size:29px;line-height:40px}
   .t-shita{grid-column:4;grid-row:5;padding-top:14px} .t-lead{font-size:14px;line-height:24px} .t-lead b{font-size:18px;line-height:29px} .t-kyoto{margin-top:8px;font-size:13px;line-height:20px} .t-kei{margin-top:4px;font-size:13px;line-height:21px} .t-iriguchi{grid-column:4;grid-row:6;padding:22px 0 44px;gap:20px;align-self:start} .t-gyo{font-size:15px} .t-top .b-osu{min-width:0;padding:13px 22px}
 }
@@ -32,4 +33,8 @@
 .t-toi{margin-top:calc(var(--ma)*12);padding:calc(var(--ma)*8) calc(var(--ma)*4) calc(var(--ma)*8) calc(var(--zero)*var(--hi))} .t-toi-dai{font-size:48px;line-height:calc(var(--ma)*5.5);font-feature-settings:"palt";margin-bottom:calc(var(--ma)*2)} .t-kaku{max-width:calc(var(--ma)*60);margin:calc(var(--ma)*3) 0} .t-kaku input{color:var(--sumi)} .t-rei summary{cursor:pointer}
 .t-rei{margin-top:calc(var(--ma)*2);border-block:1px solid var(--sen)} .t-rei>summary{padding:calc(var(--ma)*1.25) calc(var(--ma)*5) calc(var(--ma)*1.25) 0;font-size:15px;line-height:calc(var(--ma)*2)} .t-rei-fuda{display:block;font-size:13px;color:var(--sumi-2)} .t-rei-dai{font-weight:600} .t-rei-naka{font-size:15px;line-height:calc(var(--ma)*2.5);padding-bottom:calc(var(--ma)*2)} .t-rei-naka>*+*{margin-top:var(--ma)} .t-rei-michi span{display:block} .t-rei>summary::before{top:calc(var(--ma)*1.75)!important} .t-rei>summary::after{top:calc(var(--ma)*1.75 - 4px)!important}
 @media (max-width:767px){.t-s{padding:80px 20px 0}.t-mitsu,.t-hoka .b-saki,.t-rei2,.t-hito{grid-template-columns:minmax(0,1fr)}.t-mitsu{gap:44px}.t-g h3{font-size:24px;line-height:36px}.t-hito img{max-width:240px}.t-negai,.t-lead2{font-size:22px;line-height:36px}.t-toi{padding:60px 20px;margin-top:90px}.t-toi-dai{font-size:30px;line-height:44px}}
+/* 押せる大きさ。爪は、見た目の太さのまま、箱だけ44px以上 */
+.t-g h3 a{display:inline-block;padding-block:4px;margin-block:-4px} .t-kimeru a,.t-s>.t-gyo a,.t-s p>a:only-child{display:inline-block;padding-block:8px}
+@media screen{.t-hk .hg-tsume{width:47px;margin-left:-20px} .t-hk .hg-tsume::before{inset:0 20px} .t-hk .hg-tsumami{left:27px} .t-hk .hg-fuda{left:calc(27px + var(--hi)*3)} .t-hk .hg-tsume[role=slider]::after{inset:-6px -20px -6px 0}}
+@media screen and (max-width:767px){.t-hk .hg-tsume{width:auto;height:46px;margin:-20px 0 0} .t-hk .hg-tsume::before{inset:20px 0} .t-hk .hg-tsumami{left:auto;top:26px} .t-hk .hg-fuda{left:calc(100% + 10px);top:24px} .t-hk .hg-tsume[role=slider]::after{inset:0 -20px -4px -8px} .t-b{word-break:auto-phrase}}
 @media print{.t-top{display:block;min-height:0}.t-hk{display:block}.t-hk .hk-su{height:58mm;margin:0 0 3mm}.t-hk .hg{--haba:5}.t-hakaru h2{break-after:avoid}.t-iriguchi,.t-kaku{display:none}.t-s,.t-toi{padding:8mm 0 0;max-width:none}}

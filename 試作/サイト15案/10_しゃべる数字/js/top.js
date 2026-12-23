@@ -5,7 +5,7 @@ import { gaso, MADO } from './dentaku.js';
 const d = document, $ = (s, e = d) => e.querySelector(s), $$ = (s, e = d) => [...e.querySelectorAll(s)], KS = window.KS, KH = window.KH;
 const ugoki = () => KS.ugoki();
 
-// ── 1コマずつ進める時計。動くものが無くなれば止まる ──────────────────
+// ── 1コマずつ進める時計。動くものが無くなれば止まる
 const kakari = []; let mae = 0, rid = 0;
 function koma(t) { rid = 0; const dt = Math.min(.05, Math.max(0, (t - mae) / 1000)); mae = t; if (susumu(dt)) okosu(); }
 function susumu(dt) { let on = false; for (const f of kakari) if (f(dt)) on = true; return on; }
@@ -13,7 +13,7 @@ function okosu() { if (!rid && !window.__manual && !d.hidden) { rid = requestAni
 window.__tick = (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) susumu(dt); };
 d.addEventListener('visibilitychange', () => { if (!d.hidden) okosu(); });
 
-// ── 最初の画面 ───────────────────────────────
+// ── 最初の画面
 const u = $('#top'), cv = $('.u-e'), ul = $('.u-ba ul'), L = $$('.u-ba a'), iki = $('.u-iki'), moji = $('.u-moji'), semai = () => innerWidth < 860, tate = () => semai() || innerWidth <= innerHeight || innerHeight <= 500;   // tate … 縦に積む並び（css の同じ条件とそろえる）
 const K0 = .36; let mieru = true, hajimatta = false, mojiTakasa = 0;
 const g = gassyou(cv, {
@@ -62,19 +62,19 @@ addEventListener('resize', () => { if (innerWidth === W0 && Math.abs(innerHeight
 new IntersectionObserver(E => { mieru = E[0].isIntersecting; if (mieru) okosu(); }).observe(u);
 d.addEventListener('ks:ugoki', e => { if (!e.detail) { u.classList.remove('is-yoru', 'is-mae'); u.style.removeProperty('--k'); g.seishi(); g.tick(1e-6); } });
 
-// ── 頭の地の色を、いまの場面にそろえる ─────────────────────
+// ── 頭の地の色を、いまの場面にそろえる
 const atama = $('[data-atama]'), IRO = { lemon: ['--lemon'], fuji: ['--fuji'], momo: ['--momo'], mint: ['--mint'], sora: ['--sora'], kami: ['--kami'], sumi: ['--sumi2'] }, bamen = $$('[data-ji]', $('#main'));
 let iro = '';
 function atamaIro() { const y = 58; let n = 'lemon'; for (const b of bamen) { const r = b.getBoundingClientRect(); if (r.top <= y && r.bottom > y) n = b.dataset.ji; } if (n === iro) return; iro = n; atama.style.setProperty('--ji', `var(${IRO[n][0]})`); atama.classList.toggle('is-yoru-ji', n === 'sumi'); }
 addEventListener('scroll', atamaIro, { passive: true }); atamaIro();
 
-// ── 代表のまわりへ、声が集まる ─────────────────────────
+// ── 代表のまわりへ、声が集まる
 {
   const A = $$('.a-koe li'); const o = new IntersectionObserver(E => { let n = 0; E.forEach(x => { if (!x.isIntersecting) return; o.unobserve(x.target); if (!ugoki()) return; const li = x.target, i = A.indexOf(li), r = li.getBoundingClientRect(), hidari = r.left + r.width / 2 < innerWidth / 2; li.style.setProperty('--n', n++); li.style.setProperty('--dx', (hidari ? -1 : 1) * (hidari ? r.right + 20 : innerWidth - r.left + 20) + 'px'); li.style.setProperty('--dr', (hidari ? -1 : 1) * (5 + i % 3 * 3) + 'deg'); li.classList.add('is-kuru'); li.addEventListener('animationend', () => li.classList.remove('is-kuru'), { once: true }); }); }, { threshold: 0 });
   A.forEach(li => { if (li.getBoundingClientRect().top > innerHeight) o.observe(li); });
 }
 
-// ── 計算の紙が、下の印刷機から送られてくる ─────────────────────
+// ── 計算の紙が、下の印刷機から送られてくる
 {
   const den = $('.k-ki .den'), kami = $('.k-kami'), P = $$('.k-kami p'), mizo = $('.den-mizo path', den), R = 55, KIZAMI = 13.5; let deta = -1, kage = null;
   const okuru = () => {
@@ -89,7 +89,7 @@ addEventListener('scroll', atamaIro, { passive: true }); atamaIro();
   if (mizo) { addEventListener('scroll', okuru, { passive: true }); addEventListener('resize', () => { kage = null; okuru(); }); okuru(); }
 }
 
-// ── そのほかの支援：触れた行へ、つまみがすべる ───────────────────
+// ── そのほかの支援：触れた行へ、つまみがすべる
 {
   const B = $('.h-ban'), T = $('.h-tsu'), A = $$('.h-ban li'), yubi = matchMedia('(hover: none)'); let ima = 0, hiku = null;
   const y = i => A[i].offsetTop + A[i].offsetHeight / 2, oku = i => { if (i !== ima) { A[ima].classList.remove('is-ima'); A[i].classList.add('is-ima'); ima = i; } if (!hiku) B.style.setProperty('--y', y(i) + 'px'); };
@@ -105,7 +105,7 @@ addEventListener('scroll', atamaIro, { passive: true }); atamaIro();
   const awase = () => oku(ima); awase(); addEventListener('resize', awase); if (d.fonts) d.fonts.ready.then(awase);
 }
 
-// ── 計算できる電卓 ─────────────────────────────
+// ── 計算できる電卓
 dougu();
 function dougu() {
   const f = $('[data-dougu]'); if (!f) return; const ki = $('.d-ki', f), kagi = $('.d-kagi', f), koto = $('.d-koto', f), suji = $('.d-suji', f), R = ['zen', 'tou', 'iki'].map(k => $('#d-' + k, f)), D = {}; $$('[data-d]', f).forEach(e => { D[e.dataset.d] = e; });
@@ -148,20 +148,23 @@ function dougu() {
   erabu(R[1]); keisan(false);
 }
 
-// ── 読みもの：触れた鍵の題が、窓に出る ─────────────────────
+// ── 読みもの：触れた鍵の題が、窓に出る
 {
-  const n = $('.n'), dai = $('.n-dai'), soe = $('.n-soe'), yomuTo = $('.n-yomu'), A = $$('.n li a'); let ima = null, oshita = false, suberu = false;
-  const miseru = (a, ugoku) => { if (a === ima) return; if (ima) ima.classList.remove('is-ima'); ima = a; a.classList.add('is-ima'); dai.innerHTML = $('b', a).innerHTML; soe.textContent = a.parentNode.querySelector('p').textContent; yomuTo.innerHTML = ''; const l = d.createElement('a'); l.href = a.getAttribute('href'); if (a.target) { l.target = a.target; l.rel = 'noopener'; } l.textContent = a.closest('.nik') ? '書く' : '読む'; l.tabIndex = matchMedia('(hover: hover)').matches ? -1 : 0; yomuTo.appendChild(l); if (ugoku && ugoki()) { n.classList.remove('is-iu'); void n.offsetWidth; n.classList.add('is-iu'); } };
+  const n = $('.n'), dai = $('.n-dai'), soe = $('.n-soe'), yomuTo = $('.n-yomu'), A = $$('.n li a'), l = yomuTo.appendChild(d.createElement('a')); l.id = 'n-yomu-a'; l.setAttribute('aria-labelledby', 'n-mado-dai n-yomu-a'); let ima = null, oshita = false, suberu = false;
+  const miseru = (a, ugoku) => { if (a === ima) return; if (ima) ima.classList.remove('is-ima'); ima = a; a.classList.add('is-ima'); dai.innerHTML = $('b', a).innerHTML; soe.textContent = a.parentNode.querySelector('p').textContent; l.href = a.getAttribute('href'); l.target = a.target; l.rel = a.target ? 'noopener' : ''; l.textContent = a.closest('.nik') ? '書く' : '読む'; if (ugoku && ugoki()) { n.classList.remove('is-iu'); void n.offsetWidth; n.classList.add('is-iu'); } };
   A.forEach(a => { a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') miseru(a, true); }); a.addEventListener('focus', () => miseru(a, true)); a.addEventListener('pointerdown', () => { oshita = ima === a; }); a.addEventListener('click', e => { if (semai() && e.detail && !oshita) { e.preventDefault(); miseru(a, true); } }); });
   // 見えない題と説明を、鍵の名前と説明に結ぶ。指を横にすべらせると、通った鍵の題が次々に窓へ出る
   A.forEach((a, i) => { const k = $('i', a), b = $('b', a), p = a.parentNode.querySelector('p'); if (k) k.id = 'n-kagi' + i; b.id = 'n-dai' + i; p.id = 'n-soe' + i; a.setAttribute('aria-labelledby', (k && /\d/.test(k.textContent) ? k.id + ' ' : '') + b.id); a.setAttribute('aria-describedby', p.id); });
   n.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') return; const x = d.elementFromPoint(e.clientX, e.clientY), a = x && x.closest('.n li a'), moto = e.target.closest && e.target.closest('.n li a'); if (a && moto && (a !== moto || suberu)) { suberu = true; miseru(a, true); } });
   for (const k of ['pointerup', 'pointercancel']) n.addEventListener(k, () => { suberu = false; });
-  miseru($('.n1 a'), false);
+  dai.id = 'n-mado-dai'; miseru($('.n1 a'), false);
 }
 
-// ── 一文は、お問い合わせの欄へそのまま渡る ───────────────────
+// ── 一文は、お問い合わせの欄へそのまま渡る
 { const q = $('#q'), s = $('[data-ichibun-saki]'), f = $('[data-ichibun]'); if (!q.value) q.value = KS.toki('q') || ''; q.addEventListener('input', () => KS.toki('q', q.value || null)); const okuru = () => { const v = q.value.trim(); if (v) { KS.okuru($('label[for="q"]').textContent + v); KS.toki('q', null); } }; s.addEventListener('click', okuru); f.addEventListener('submit', e => { e.preventDefault(); okuru(); s.click(); }); }
+
+// 窓いっぱいの大きな電卓は、絵のどこを押しても、もう一度しゃべる
+{ const e = $('.w3 .den'), b = e && $('.den-i', e); if (b) e.addEventListener('click', v => { if (v.target !== b && getSelection().isCollapsed) b.click(); }); }
 
 // 更新で読み直されても、書きかけを残す
 const ran = () => $$('#main input').map(e => [e.id, e.value]);

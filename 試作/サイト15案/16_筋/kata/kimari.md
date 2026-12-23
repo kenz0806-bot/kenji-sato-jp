@@ -159,6 +159,9 @@ HTML に次の形を置くだけで、`js/kihon.js` が組む（書体がそろ�
 - 罫は `box-shadow` で引いているので、端末が配色を決める設定（forced-colors）では消える。新しい部品に罫を付けたら、kihon.css の `@media (forced-colors:active)` と同じ書き方で、自分の css にも `border` を足す。
 - `word-break:auto-phrase` は、無い環境では普通の折り返しになる。題や短い文は `H.nb()` の `.nb` で包んで、どこでも文節で折れるようにする。
 - 高さは `svh`。書く欄の字は16px以上。
+- canvas に描いた絵を css に渡すときは、`EN.jusho(cv, function (u) { … 'url(' + u + ')' … })` を使う。`toDataURL()` の長い字を変数や style に入れない（組み直しの1こまが 29ms から 1.6ms になった）。
+- リンクが1つだけの行（`p` `dd` `strong` の中がリンク1つ）は、書き出しで `.hi` が付いて、押す所が44pxになる。
+- 毎こま書きかえるのは `transform` と `opacity` だけ。書きかえる前に、前の値と同じなら書かない（enpitsu.js の `oku()` の形）。
 
 ## 13. 印刷（A4）
 四隅の線と紙の番号は `@page` の余白に、罫は `border` に置きかえて `@media print` に入っている。開くものは全部開き、出典は住所まで出る。新しい部品の罫は、自分の css の `@media print` にも `border` で足す（`box-shadow` は、印刷では全部消える）。

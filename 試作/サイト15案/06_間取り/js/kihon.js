@@ -35,7 +35,7 @@
       $$('.d-mokuji[data-mokuji] a').forEach(function (a, i) { var j = bangou(decodeURIComponent(a.hash.slice(1)), i), h = Z.h[j]; if (!h) return; var s = d.createElementNS(SVG, 'svg'); s.setAttribute('class', 'mi'); s.setAttribute('viewBox', mz.getAttribute('viewBox')); s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<path d="' + zenbu + '"/><rect x="' + h[0] * U + '" y="' + h[1] * U + '" width="' + h[2] * U + '" height="' + h[3] * U + '"/>'; a.insertBefore(s, a.firstChild); });
       // 頭の中の平面図を押すと、このページの目次がおりてくる
       if (ima && moku && moku.hasAttribute('data-mokuji')) {
-        var oriru = el('nav', { 'class': 'hiraku-mokuji', 'data-mokuji': '', 'aria-label': 'このページの目次' }); oriru.innerHTML = $('ol', moku).outerHTML; d.body.appendChild(oriru);
+        var oriru = el('nav', { 'class': 'hiraku-mokuji', 'data-mokuji': '', 'aria-label': 'このページの目次' }); oriru.id = 'hiraku-mokuji'; oriru.innerHTML = $('ol', moku).outerHTML; d.body.appendChild(oriru); ima.setAttribute('aria-controls', 'hiraku-mokuji');
         var toji = function () { oriru.removeAttribute('data-aku'); ima.setAttribute('aria-expanded', 'false'); };
         ima.addEventListener('click', function () { var on = !oriru.hasAttribute('data-aku'); oriru.toggleAttribute('data-aku', on); ima.setAttribute('aria-expanded', String(on)); });
         oriru.addEventListener('click', function (e) { if (e.target.closest('a')) toji(); }); d.addEventListener('click', function (e) { if (!oriru.contains(e.target) && !ima.contains(e.target)) toji(); }); d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && oriru.hasAttribute('data-aku')) { toji(); ima.focus(); } });

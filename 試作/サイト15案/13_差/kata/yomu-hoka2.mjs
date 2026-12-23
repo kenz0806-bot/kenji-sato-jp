@@ -60,7 +60,7 @@ export const sampleJsox = (p, H) => {
   const s = id => S(p, id), s1 = s('s1'), s2 = s('s2'), s5 = s('s5'), U = miru(s2.blocks, 'ul').items, f2 = miru(s2.blocks, 'faq').items[0], K = f2.a[0].items, [k1, k2, k3] = K, [mae, shu] = bun(k2.html);
   return honYk(p, H,
     setsu(H, s1, 'y-retsu', `<div class="tq-atama">${midashi(H, s1)}</div><dl style="--n:2">${miru(s1.blocks, 'dl').items.map(i => `<div><dt>${H.dai(i.dt)}</dt><dd>${i.dd}</dd></div>`).join('')}</dl>`), men(p, H, {}, H.blocks(nuki(s1.blocks, miru(s1.blocks, 'dl'))), { cls: 'tsuzuki' }),
-    setsu(H, s2, 'y-so', `<div class="tq-atama">${midashi(H, s2)}</div><ul class="so"><li class="hl g sumi">${U[0].html}</li><li class="hl m sumi">${U[1].html}</li></ul><h3 class="re-dai so-dai">${H.dai(f2.q)}</h3><ul class="so-3"><li>${k1.html}</li><li class="shu"><span>${mae}</span><b>${H.nb(shu)}</b></li><li>${k3.html}</li></ul>`, { awaseru: true }),
+    setsu(H, s2, 'y-so', `<div class="tq-atama">${midashi(H, s2)}</div><ul class="so"><li class="hl g sumi"><p>${U[0].html}</p></li><li class="hl m sumi"><p>${U[1].html}</p></li></ul><h3 class="re-dai so-dai">${H.dai(f2.q)}</h3><ul class="so-3"><li>${k1.html}</li><li class="shu"><span>${mae}</span><b>${H.nb(shu)}</b></li><li>${k3.html}</li></ul>`, { awaseru: true }),
     kadai(p, H, s('s3')), kouteihyou(p, H, s('s4')),
     futa(H, miru(s5.blocks, 'dl').items, { s: s5 }));
 };

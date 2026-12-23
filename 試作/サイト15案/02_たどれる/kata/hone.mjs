@@ -5,6 +5,12 @@
 //   yami  穴の底に何もない（404）
 import { PAGE } from './ji.mjs';
 const aru = x => x && x.length;
+/* 数字と単位を、行の終わりで離さない（「約／9年」「18／万円」を防ぐ）。段落の終わりの4字も離さない（最後の行に1〜2字だけ残さない）。文は変えず、包むだけ */
+const TANI = /(?:約|第|[A-Z]-)?\d[\d,.]*(?:〜\d[\d,.]*)?(?:万円|億円|円|年度|年|か月|月|日|時間|分|件|社|本|枚|つ|段階|号|%|％|割|人|名|ページ|文字|回|期|点|行)/g;
+export const tani = h => String(h).replace(/<(p|dd)\b[^>]*>[\s\S]*?<\/\1>/g, d => d.replace(/<[^>]+>|[^<]+/g, x => x[0] === '<' ? x : x.replace(TANI, '<span class="kz">$&</span>'))
+  .replace(/(<span class="kz">[^<]*)<\/span>([^<>&;\s]{1,4})(<\/(?:p|dd)>)$/, '$1$2</span>$3').replace(/([^<>&;\s]{2,4})(<\/(?:p|dd)>)$/, (m, t, z) => d.length > 22 ? `<span class="kz">${t}</span>${z}` : m));   // 段落と説明の中だけ（横に並べる作りの中で包むと、字が離れる）
+/* 前に400字より多くある写真は、近づいてから読む */
+export const atomawashi = h => h.replace(/<img\b(?![^>]*\bloading=)[^>]*>/g, (x, i) => h.slice(0, i).replace(/<[^>]+>|\s/g, '').length > 400 ? x.replace('<img', '<img loading="lazy"') : x);
 /* 題の行を決める。切れ目（h1Kire）を、いちばん長い切れ目の長さで行に詰める。あと2字まで広げて行が減るなら、広げる
    --mj ＝ いちばん長い1行の字数（css が題の大きさと幅を決める）、data-gyou="3" ＝ 3行以上 */
 const nagasa = (x, H) => [...H.text(x)].reduce((a, c) => a + (/[\x20-\x7e]/.test(c) ? .6 : 1), 0);

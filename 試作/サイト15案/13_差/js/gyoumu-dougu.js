@@ -62,7 +62,9 @@
         E.style.setProperty('--kyou', Math.max(0, Math.min(48, tsuki)).toFixed(2)); $('[data-ky-kyou]', e).hidden = tsuki < 0; E.toggleAttribute('data-naka', tsuki > 18 && tsuki < 27);
         L.forEach(function (x, n) { var t = hizuke(H[n]).split('年'), c = $('[data-ky-hi]', x), s = d.createElement('span'); s.className = 'nb'; s.textContent = t[1] + 'から'; c.textContent = t[0] + '年'; c.append(s); });
         // きょうの線より左は壁（監査証明が必要な2期は、片方の光だけが残る）。字は、線の左に収まるなら左、収まらないなら線の右へ
-        L.forEach(function (x, n) { var s = tsuki - n * 12; x.classList.toggle('sugita', s >= 6.5 && n % 3 === 0); x.style.setProperty('--zu', s > 0 && s < 6.5 ? s.toFixed(2) : 0); });
+        L.forEach(function (x, n) { var s = tsuki - n * 12; var hashi = n % 3 === 0; x.classList.toggle('sugita', s >= 6.5 && hashi); x.style.setProperty('--zu', s > 0 && s < 6.5 ? s.toFixed(2) : 0);
+          // スマホでは線が横に走る。題と日付が、線の下に収まる・線をはさむ・線の上に収まる、の3通り
+          x.style.setProperty('--ima', Math.max(0, Math.min(12, s)).toFixed(2)); x.classList.toggle('shita', hashi && s > 0 && s <= 4.3); x.classList.toggle('hasamu', hashi && s > 4.3 && s < 8.4); });
         var ato = $('[data-ky-ato]', e); ato.textContent = ''; var b = d.createElement('b');
         if (nokori > 0) { b.textContent = nokori.toLocaleString('en-US'); ato.append('N-2期が始まるまで', b, '日'); } else { b.textContent = Math.abs(nokori).toLocaleString('en-US'); ato.append('N-2期が始まって', b, '日'); }
         fushi($('[data-ky-bun]', e), nokori > 0 ? '申請期の2期前（N-2期）が始まる前に、監査法人への依頼時期を検討します。' : '途中の期からでも、一部だけでも承ります。');

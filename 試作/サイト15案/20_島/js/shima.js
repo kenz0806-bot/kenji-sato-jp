@@ -113,30 +113,39 @@
   }
   // 構図。ページの中身から選んだ大きな形に、材料を組み替える（名と選び方は kata/kimari.md の6-0）。n＝その形で数える物の数
   function kouzu(z, k, n, hi_) {
-    var o = z.oka[0], W = z.w, H = z.h, hi = W > 760, r = tane(z.tane + 'z'), B = z.tana ? z.tana.y : H, i, m = [], u, v; if (!o) return z;
+    var o = z.oka[0], W = z.w, H = z.h, hi = W > 760, r = tane(z.tane + 'z'), B = z.tana ? z.tana.y : H, i, q, m = [], u, v; if (!o) return z;
     var cx = o.x + o.w / 2, cy = o.y + o.h / 2, D = function (x, y, a, b, t, s, yama) { z.dodai = { x: x, y: y, a: a, b: b, t: t, s: s, yama: yama }; };
-    var t0 = 1e9, t1 = 0; z.fuchi.forEach(function (q) { if (q.y > 90) { t0 = Math.min(t0, q.y); t1 = Math.max(t1, q.y + q.h); } });       // 題の上と下
+    var t0 = 1e9, t1 = 0; z.fuchi.forEach(function (q) { if (q.y > 160) { t0 = Math.min(t0, q.y); t1 = Math.max(t1, q.y + q.h); } });       // 題の上と下
     var ko = function (x, y, w, h, t, s) { z.oka.push({ x: x - w / 2, y: y - h / 2, w: w, h: h, t: t, A: 8, s: s || 6, fuchi: 0, k: 1.2 }); };
     if (k === 'oki') z.mine.forEach(function (q, i) { if (i < n) { q.t = 15.4 + 1.5 * r(); q.r = .1 + .3 * r(); } else q.t = Math.min(12.4, q.t); });                // 沖の島。まわりに、質問の数だけ小さな島
     else if (k === 'hantou') { D(cx + (hi ? W * .03 : 0), (cy + B) / 2, hi ? o.w * .6 : W * .4, (B - cy) * .55, 15.2, 11, 2.2); if (!hi) z.mine = []; }               // 半島。下の陸へ、段で下りてつながる
     else if (k === 'misaki') { if (hi) D(W * 1.05, H * .44, W * .3, H * .44, 14.8, 13, 3.4); else D(W * 1.1, cy + 40, W * .55, o.h * .9, 14.8, 9, 2.4); }                       // 岬。右の外の広い陸から、張り出す
     else if (k === 'kaikyou') { D(cx, cy + 40, o.w * .3, o.h * .4, 4, 13); if (hi) { ko(W * (.7 + .1 * r()), (cy + o.h / 2 + B) / 2 + 26, W * .24, 34, 18, 6.4); z.mine = z.mine.slice(0, 2); } else ko(W * .7, (o.y + o.h + t0) / 2 + 12, W * .3, 12, 18, 5); }   // 海峡。2つの島が、細い水をはさんで向かい合う
-    else if (k === 'hiroi') { z.ryou = 0; z.fuchi = z.fuchi.filter(function (q) { return q.y > 160; }); if (z.fuchi.length) { u = Math.min.apply(0, z.fuchi.map(function (q) { return q.x; })); v = Math.max.apply(0, z.fuchi.map(function (q) { return q.x + q.w; })); z.fuchi = [{ x: u, y: t0, w: v - u, h: t1 - t0, s: hi ? 12 : 8, k: hi ? 1.3 : 1.22, p: 2.5 }]; } D(W * (hi ? .66 : .5), hi ? H * .4 : cy, W * (hi ? .74 : .9), H * (hi ? .62 : .7), 14.6, 30, 3.8); z.mine = []; }   // 広い白い陸。水は、題のまわりの湖だけ
+    else if (k === 'hiroi') { z.ryou = 0; z.fuchi = z.fuchi.filter(function (q) { return q.y > 160; }); if (z.fuchi.length) { u = t0 = 1e9; v = t1 = 0; z.fuchi.forEach(function (q) { u = Math.min(u, q.x); v = Math.max(v, q.x + q.w); t0 = Math.min(t0, q.y); t1 = Math.max(t1, q.y + q.h); }); z.fuchi = [{ x: u, y: t0, w: v - u, h: t1 - t0, s: hi ? 12 : 8, k: hi ? 1.3 : 1.22, p: 2.5 }]; q = (t1 - t0) * .5;
+      if (n === 1) z.fuchi.push({ x: -W * .5, y: t0 - q * .3, w: W * .5 + u * .6, h: q * 2.7, s: hi ? 14 : 9, p: 3 });   // 左の外へひらく入り江
+      if (n === 2) z.fuchi.push({ x: v - 60, y: t1 - q * .22, w: W * 1.4 - v, h: q * .3, s: hi ? 7.5 : 6, p: 3 });   // 右の外から来る、ひと筋の流れ
+      if (n === 3 && hi) z.fuchi.push({ x: W * .865, y: t1 - 34, w: 84, h: 44, s: 7.5, k: 1.2, p: 2.3 });   // 離れた、もう1つの湖
+    } D(W * (hi ? .66 : .5), hi ? H * .4 : cy, W * (hi ? .74 : .9), H * (hi ? .62 : .7), 14.6, 30, 3.8); z.mine = []; }   // 広い白い陸。水は、題のまわりの湖だけ
     else if (k === 'hanare') { D(cx, cy, o.w * .3, o.h * .4, -2, 7); z.mine = []; o.s = 5.6; o.k = 1.5; if (hi) ko(W * 1.02, B - 40, W * .3, 60, 15, 12); }                       // 離れた島。広く深い水の中に、1つだけ立つ
     else if (k === 'maru') { D(cx, cy + (hi ? 34 : 14), o.w * (hi ? .8 : .56), o.h * (hi ? 1.15 : .7), 14.6, 12, 2.6); z.mine = z.mine.slice(0, 1); }                    // 1つの大きな島
-    else if (k === 'kaigan') {                                                                                                                                       // 海岸線。作業の数だけ、その日付の所に、岬が出る。長さは、その作業の字数
-      var L = hi_ && hi_.length ? hi_ : [[.1, .5], [.4, 1], [.7, .3], [.9, .7]], y9 = hi ? cy + o.h * .7 : o.y + o.h + 4; z.mine = [];
-      if (hi) D(W * .84, cy - 20, W * .4, o.h * .42, 15.4, 5.4); else D(W * .5, cy - 14, W * .62, o.h * .3, 15.4, 4.4);
-      if (!hi) { u = []; L.forEach(function (q) { v = Math.round(q[0] * 7); u[v] = (u[v] || 0) + .34; }); L = []; u.forEach(function (q, i) { L.push([i / 7, Math.min(1, q)]); }); }      // 狭い画面では、12日ごとにまとめる。長さは件数
-      L.forEach(function (q) { v = hi ? 30 + 104 * q[1] : 12 + 52 * q[1]; ko(hi ? W * (.535 + .43 * q[0]) : 24 + (W - 48) * q[0], y9 + v / 2, hi ? 13 : 12, v, 17.4, hi ? 2.5 : 2.3); });
+    else if (k === 'koyomi') {                                                                                                                                       // 暦。作業の数だけの島が、日付の間隔のまま、左から右へ並ぶ。大きさは、その作業の字数
+      var L = hi_ && hi_.length ? hi_ : [[.1, .5], [.4, 1], [.7, .3], [.9, .7]], mae = -1; z.mine = []; D(cx, cy, o.w * .3, o.h * .4, -2, 7); z.fuchi.forEach(function (q) { q.s = hi ? 6 : 7; });
+      if (!hi) { u = []; L.forEach(function (q) { v = Math.round(q[0] * 7); u[v] = (u[v] || 0) + .3; }); L = []; u.forEach(function (q, i) { L.push([i / 7, Math.min(1, q)]); }); }      // 狭い画面では、12日ごとにまとめる。大きさは件数
+      var y9 = hi ? (150 + t0) / 2 - 4 : (o.y + o.h + t0) / 2 + 8;
+      L.forEach(function (q) { v = q[0] === mae ? 30 : 0; mae = q[0]; ko(hi ? 88 + (W - 176) * q[0] : 30 + (W - 60) * q[0], y9 + (hi ? 22 * Math.sin(q[0] * 8 + 2) - (v ? -26 : 0) : 14 * Math.sin(q[0] * 8 + 2)), hi ? 6 + 40 * q[1] * q[1] : 2 + 20 * q[1], hi ? 4 + 18 * q[1] * q[1] : 2 + 9 * q[1], 17.8, hi ? 4.4 : 3.6); });
     }
     else {                                                                                                                                                          // 群島。数えられる物を、同じ数だけ島にする
-      var x0 = hi ? W * .5 : 26, x1 = W - (hi ? 80 : 26), y0 = hi ? 150 : o.y + o.h + 44, y1 = hi ? o.y - 76 : t0 - 34; z.mine = [];
+      var x0 = hi ? W * .5 : 26, x1 = W - (hi ? 80 : 26), y0 = hi ? 150 : o.y + o.h + 44, y1 = hi ? o.y - 76 : t0 - 40; z.mine = []; if (!hi) z.fuchi.forEach(function (q) { q.s = 7; });
       D(hi ? (x0 + x1) / 2 : cx, hi ? (y0 + y1) / 2 : cy, hi ? W * .12 : W * .2, hi ? 40 : 20, hi ? 5 : 3, 13);
       if (k === 'rettou') for (i = 0; i < n; i++) { u = (i + .5) / n; ko(x0 + (x1 - x0) * u, hi ? y0 + (y1 - y0) * (.5 + .42 * Math.sin(u * 5.2 + 3.6)) : y0 + (y1 - y0) * (i % 2 ? .82 : .2), hi ? 34 + 26 * r() : 9, hi ? 12 + 12 * r() : 5, 17.8, hi ? 4.6 : 4); }                     // 列島
-      else if (k === 'mitsu') { [[.16, .3], [.5, .62], [.83, .26]].forEach(function (p) { ko(x0 + (x1 - x0) * p[0], y0 + (y1 - y0) * (hi ? p[1] : .32), hi ? 108 : 44, hi ? 40 : 10, 18.6, hi ? 6.5 : 4.6); }); for (i = 0; i < n; i++) z.mine.push({ x: x0 + (x1 - x0) * (i + .5) / n, y: hi ? y0 + (y1 - y0) * (i % 2 ? .02 : 1.02) : y0 + (y1 - y0) * .98, t: 15, r: .02 }); }   // 3つの高い峰と、同じ高さの小さな峰
+      else if (k === 'mitsu') { [.15, .5, .85].forEach(function (p) { ko(x0 + (x1 - x0) * p, y0 + (y1 - y0) * (hi ? .78 - .28 * p : .32), hi ? 108 : 44, hi ? 40 : 10, 18.6, hi ? 6.5 : 4.6); }); for (i = 0; i < n; i++) z.mine.push({ x: x0 + (x1 - x0) * (i + .5) / n, y: y0 + (y1 - y0) * (hi ? .2 - .2 * (i + .5) / n : .84), t: hi ? 15 : 15.6, r: .02 }); }   // 3つの高い峰と、同じ高さの小さな峰
       else if (k === 'yattsu') [[.1, .18, 18.2], [.62, .1, 18.2], [.9, .5, 18.2], [.34, .62, 18.2], [.36, .06, 11], [.6, .56, 11], [.12, .8, 11], [.82, .95, 6]].forEach(function (p) { ko(x0 + (x1 - x0) * p[0], y0 + (y1 - y0) * p[1], hi ? 92 : 34, hi ? 26 : 8, p[2], hi ? 6.4 : 4.6); });                                              // 8つの峰。高い4つだけが出ている
-      else for (i = 0; i < n; i++) { u = 6.2832 * i / n + 1; ko((x0 + x1) / 2 + Math.cos(u) * (x1 - x0) * .36, (y0 + y1) / 2 + Math.sin(u) * (y1 - y0) * .4, (hi ? 60 : 22) * (.7 + .8 * r()), hi ? 24 : 7, 18, hi ? 7 : 4.6); if (hi) for (v = 0; v < 3; v++) z.mine.push({ x: (x0 + x1) / 2 + Math.cos(u) * (x1 - x0) * .36 + 100 * (r() - .5), y: (y0 + y1) / 2 + Math.sin(u) * (y1 - y0) * .4 + 90 * (r() - .5), t: 15 + 1.6 * r(), r: .03 }); }   // 群島
+      else {                                                                                                                                                        // 群島。組の数だけまとまりを作り、まわりの小さな島は、その組のページの数（狭い画面では、島の大きさで）
+        z.fuchi.forEach(function (q) { q.s = 6; }); D(hi ? W * .62 : cx, hi ? 250 : cy, hi ? W * .3 : W * .2, hi ? 50 : 20, hi ? 4 : 3, 13);
+        for (i = 0; i < n; i++) { q = hi_ && hi_[i] ? hi_[i][1] : 6; u = hi ? W * (.27 + .64 * i / (n - 1)) : 44 + (W - 88) * i / (n - 1); v = hi ? 160 + 170 * [.7, .12, .78, .2, .66][i % 5] : y0 + (y1 - y0) * [.34, .66, .42, .64, .4][i % 5];
+          ko(u, v, hi ? 14 + 7 * q : 5 + 2.3 * q, hi ? 8 + 2.4 * q : 3 + q, 18.2, hi ? 5.4 : 3.8);
+          if (hi) for (var j = 1; j < q; j++) ko(u + Math.cos(j * 2.4 + i) * (62 + 21 * Math.sqrt(j) + 3.4 * q), v + Math.sin(j * 2.4 + i) * (36 + 14 * Math.sqrt(j)), 8, 4, 16.6, 3.4); }
+      }                                                                                                                                                             // 群島
     }
     return z;
   }

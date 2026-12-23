@@ -15,16 +15,18 @@
   function toiX(n, x) { return n ? [0, n === 1 ? Math.max(qw, x) : qw] : [x, x + qw]; }
   function toiOku() { q[0].style.transform = 'translateX(' + qx[0].toFixed(2) + 'px)'; q[1].style.transform = 'translateX(' + (qx[1] - qw).toFixed(2) + 'px)'; }
   function tsuku(b, dt) {                                   // dt なし：すぐその場所へ
-    if (tate()) { q[0].style.transform = q[1].style.transform = ''; return; }
+    if (tate()) { if (dt) okuUe(); else q[0].style.transform = q[1].style.transform = ''; return; }
     var u = b.U.filter(function (u) { return u.c === '増'; })[0], p = dt && b.K ? b.k / b.K : 1, a = toiX(b.mae || 0, u.x), z = toiX(b.dan, u.x), k = dt ? 1 - Math.exp(-dt * 15) : 1; p = p * p * (3 - 2 * p);
     [0, 1].forEach(function (i) { var x = a[i] + (z[i] - a[i]) * p; qx[i] += (x - qx[i]) * k; }); toiOku();
   }
-  function tou() { q.forEach(function (e, i) { e.classList.toggle('kotaeta', i < KOTAE[B.dan]); }); if (!tate()) { qw = q[0].offsetWidth; tsuku(B); } else q[0].style.transform = q[1].style.transform = ''; }
+  function tou() { q.forEach(function (e, i) { e.classList.toggle('kotaeta', i < KOTAE[B.dan]); }); if (!tate()) { qw = q[0].offsetWidth; tsuku(B); } else { q[0].style.transform = q[1].style.transform = ''; if (han) han.style.transform = 'translateY(-100%)'; } }
   function furui(v) { li.forEach(function (l, k) { var b = l.querySelector('b'); if (k < v && !mukashi[k]) mukashi[k] = EN.shita(b, { tane: 'mae' + k, okure: .34, toki: .24, futosa: parseFloat(getComputedStyle(b).fontSize) * .17, aki: -.06 }); else if (k >= v && mukashi[k]) { mukashi[k].toru(); mukashi[k] = null; } }); }
   // 元の文の置き場：いまの字の上の端から決める。段が替わると、なめらかに上へ送られる
   var han = bun.querySelector('.bun-han'), M = function () { return parseFloat(getComputedStyle(d.body).fontSize); };
+  // 縦に長い画面では、いま組んでいる字の、いちばん上の行に付いて動く（重ならない）
+  var saki = 0; function okuUe() { var k = Math.min(0, Math.min.apply(0, B.U.map(function (u) { return u.a > .5 ? u.y : 9e9; })) - saki); han.style.transform = 'translateY(calc(-100% + ' + k.toFixed(1) + 'px))'; }
   function okuHan(f) {
-    var y = li.map(function (l) { return l.classList.contains('mae') ? l.getBoundingClientRect().top : null; }); if (f) f(); var m = M(), b = Math.min(tate() ? 9e9 : innerWidth / 80 * 3, B.yotei(B.dan).y - (sp() ? .25 : .75) * m); han.style.bottom = 'auto'; han.style.top = B.oki.offsetTop + b + 'px'; han.style.transform = 'translateY(-100%)';
+    var y = li.map(function (l) { return l.classList.contains('mae') ? l.getBoundingClientRect().top : null; }); if (f) f(); saki = B.yotei(B.dan).y; var m = M(), b = Math.min(tate() ? 9e9 : innerWidth / 80 * 3, saki - (sp() ? .25 : .75) * m); han.style.bottom = 'auto'; han.style.top = B.oki.offsetTop + b + 'px'; han.style.transform = 'translateY(-100%)'; if (f && tate() && EN.ugoki()) okuUe();
     if (EN.ugoki()) li.forEach(function (l, i) { var k = y[i] === null ? 0 : y[i] - l.getBoundingClientRect().top; if (Math.abs(k) > 1 && l.classList.contains('mae')) l.animate([{ transform: 'translateY(' + k + 'px)' }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' }); });
   }
   function susumu(n, ato) {

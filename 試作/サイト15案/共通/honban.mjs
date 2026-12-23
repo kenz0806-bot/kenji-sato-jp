@@ -102,6 +102,8 @@ for (const f of html) {
     const s = M.pdf.filter(x => x.f === g && x.ank === (ank || '')), s2 = s.length ? s : M.pdf.filter(x => x.f === g), dl = s2.length > 0 && s2.every(x => x.dl);
     m = m.replace(SITE + g, g); return dl ? m.replace(/\s(target|rel|type|download)="[^"]*"/g, '').replace(/>$/, ` type="application/pdf" download="${g}">`) : m;
   });
+  // 自分のサイトのページへの、頭からの住所は、ほかのリンクと同じ短い形に（公開前に見くらべるとき、いまのサイトへ飛ばないように）
+  body = body.replace(/(<a\b[^>]*\shref=")https:\/\/www\.kenji-sato\.jp\/(?:index\.html)?((?:[a-z0-9-]+\.html)?(?:#[^"]*)?)"/g, (m, x, y) => `${x}${/^(#|$)/.test(y) ? './' : ''}${y}"`);
   // 見本からは送らない、という断りを外す
   body = body.replace(/\s*<p\b[^>]*class="[^"]*\bf-mihon\b[^"]*"[^>]*>[\s\S]*?<\/p>/g, m => { mihon.push(f); return ''; });
   // トップ：前のトップにあった飛び先の名を、同じ役目の場所に残す（外から指されているかもしれないため）
@@ -132,7 +134,7 @@ await b.close();
 
 // ── 6. サイトマップの更新日（--uwanose のときは、案を重ねたページだけ。llms.txt と、公開前の検査の写しも直す） ──
 if (U) {
-  for (const [f, naosu] of [['sitemap.xml', t => U.sitemap(t, html)], ['llms.txt', t => U.llms(t, { top: html.includes('index.html') ? yomu(path.join(out, 'index.html')) : '' })], ['scripts/search-pages.mjs', U.kensa]]) { const g = path.join(out, f); if (aru(g)) kaku(g, naosu(yomu(g))); else chuui.push(`${f} が無い`); }
+  for (const [f, naosu] of [['sitemap.xml', t => U.sitemap(t, html)], ['llms.txt', t => U.llms(t, { top: html.includes('index.html') ? yomu(path.join(out, 'index.html')) : '' })], ['scripts/search-pages.mjs', t => U.kensa(t, html.filter(f => motoHtml.includes(f)).map(f => [f, yomu(path.join(out, f))]))]]) { const g = path.join(out, f); if (aru(g)) kaku(g, naosu(yomu(g))); else chuui.push(`${f} が無い`); }
   shirase.push(`上乗せで直した所 ${U.naoshita.length}か所：` + [...Map.groupBy(U.naoshita, x => x.nani)].map(([k, v]) => `${k} ${v.length}`).join('、') + '（中身は node uwanose.mjs）'); chuui.push(...U.chuui);
   if (opt.includes('--kuwashiku')) for (const s of ichiran(U.naoshita, true)) shirase.push('  ' + s);
 } else if (/^\d{4}-\d\d-\d\d$/.test(hidzuke)) { const f = path.join(out, 'sitemap.xml'); let c = 0; kaku(f, yomu(f).replace(/<lastmod>[^<]*<\/lastmod>/g, () => { c++; return `<lastmod>${hidzuke}</lastmod>`; })); shirase.push(`サイトマップの更新日 ${c}件を ${hidzuke} に`); }

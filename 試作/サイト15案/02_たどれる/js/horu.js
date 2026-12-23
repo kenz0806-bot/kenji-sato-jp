@@ -70,6 +70,14 @@ const IRO = (() => {
 })();
 const MU = [0, .16, .28, .5, .68, 1];                  // 面取りを5つの帯に分ける所
 
+/* 同じ向きの辺 L を、となり合うものはつないで、1枚の帯の形にする。(x0,y0) 手前の縁、(x1,y1) 奥の縁 */
+function tai(g, L, n, x0, y0, x1, y1) {
+  for (let u = 0; u < L.length; u++) {
+    let e = u; while (e + 1 < L.length && L[e + 1] === L[e] + 1) e++;
+    g.moveTo(x0[L[u]], y0[L[u]]); for (let w = u; w <= e; w++) { const j = (L[w] + 1) % n; g.lineTo(x0[j], y0[j]); }
+    for (let w = e; w >= u; w--) { const j = (L[w] + 1) % n; g.lineTo(x1[j], y1[j]); } g.lineTo(x1[L[u]], y1[L[u]]); g.closePath(); u = e;
+  }
+}
 /* 4. 1枚描く。me = {cx, cy, z（前の面までの隔たり）, f（引きのばし）, ox, oy（画面の中心）} */
 function kaku(g, F, me, o = {}) {
   const { cx, cy, z, f, ox, oy } = me, S = d => f / Math.max(.001, z + d);     // d = 前の面からの深さ
@@ -78,14 +86,15 @@ function kaku(g, F, me, o = {}) {
   const michi = (r, s, m = 0) => { for (let i = 0; i < r.n; i++) { const p = r.c[i], x = X(p[0] - r.mx[i] * r.b[i] * m, s), y = Y(p[1] - r.my[i] * r.b[i] * m, s); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); };
   /* 側面（奥ゆきを3つに分けて、壁の際ほど暗く） */
   const kabe = (r, d0, d1, dan, iro, v = 1) => {
-    const U = x => F.hx + (x - F.hx) * v, V = y => F.hy + (y - F.hy) * v, s = []; for (let k = 0; k <= dan; k++) s.push(S(mix(d0, d1, k / dan)));
+    const n = r.n, t = [], bins = new Array(BIN), [gx, gy, ...te] = r.te ||= [0, 1, 2, 3, 4, 5].map(() => new Float32Array(n)); let [x0, y0, x1, y1] = te;
+    for (let k = 0; k <= dan; k++) t.push(S(mix(d0, d1, k / dan)));
+    for (let i = 0; i < n; i++) { const a = r.c[i]; gx[i] = F.hx + (a[0] - F.hx) * v - cx; gy[i] = F.hy + (a[1] - F.hy) * v - cy; if (r.sx[i] * gx[i] + r.sy[i] * gy[i] < 0) (bins[r.bin[i]] ||= []).push(i); }      // 目のほうを向いた辺だけ
+    const oku = (s, x, y) => { for (let i = 0; i < n; i++) { x[i] = ox + gx[i] * s; y[i] = oy + gy[i] * s; } };
+    oku(t[dan], x1, y1);
     for (let k = dan - 1; k >= 0; k--) {
-      const bins = new Array(BIN);
-      for (let i = 0; i < r.n; i++) { const a = r.c[i]; if (r.sx[i] * (cx - U(a[0])) + r.sy[i] * (cy - V(a[1])) <= 0) continue; (bins[r.bin[i]] ||= []).push(i); }
-      for (let q = 0; q < BIN; q++) if (bins[q]) {
-        g.beginPath(); for (const i of bins[q]) { const a = r.c[i], b = r.c[(i + 1) % r.n]; const ax = U(a[0]), ay = V(a[1]), bx = U(b[0]), by = V(b[1]); g.moveTo(X(ax, s[k]), Y(ay, s[k])); g.lineTo(X(bx, s[k]), Y(by, s[k])); g.lineTo(X(bx, s[k + 1]), Y(by, s[k + 1])); g.lineTo(X(ax, s[k + 1]), Y(ay, s[k + 1])); g.closePath(); }
-        const c = iro(q, k, dan); g.fillStyle = c; g.fill(); g.strokeStyle = c; g.lineWidth = .8; g.stroke();
-      }
+      oku(t[k], x0, y0);
+      for (let q = 0; q < BIN; q++) if (bins[q]) { g.beginPath(); tai(g, bins[q], n, x0, y0, x1, y1); const c = iro(q, k, dan); g.fillStyle = c; g.fill(); g.strokeStyle = c; g.lineWidth = .8; g.stroke(); }
+      [x0, y0, x1, y1] = [x1, y1, x0, y0];
     }
   };
   const K = F.kuguru, kai = F.kai, OK = D + F.oku;
@@ -95,7 +104,7 @@ function kaku(g, F, me, o = {}) {
     const kuchi = (s, v) => { g.beginPath(); for (let i = 0; i < K.n; i++) { const p = K.c[i], x = X(F.hx + (p[0] - F.hx) * v, s), y = Y(F.hy + (p[1] - F.hy) * v, s); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); };
     g.save(); if (z + D > 8) { kuchi(sW, 1); g.clip(); } all('#23262d');
     for (let e = 0; e < n; e++) {
-      const d1 = dp(e + 1), d0 = Math.max(dp(e), ma); if (d1 <= ma + 1) continue; const nd = kai ? 1 + Math.round((o.dan || 0) * 3) : 6 + Math.round((o.dan || 0) * 12);
+      const d1 = dp(e + 1), d0 = Math.max(dp(e), ma); if (d1 <= ma + 1) continue; const nd = kai ? clamp(Math.round(F.kr * sc(e) * (S(d0) - S(d1)) / 14), 1, 1 + Math.round((o.dan || 0) * 3)) : 6 + Math.round((o.dan || 0) * 12);      // 段の壁は、画面で太く見えるときだけ細かく割る
       if (e && dp(e) > ma + 2) { kuchi(S(dp(e)), sc(e)); g.clip(); }
       kabe(K, d0, d1, nd, (q, k) => { const a = q / BIN * TAU, t = (mix(d0, d1, (k + .5) / nd) - D) / F.oku, m = .5 + .5 * Math.max(0, Math.cos(a) * LX + Math.sin(a) * LY), v = o.yami ? mix(26, 0, Math.pow(t, .6)) * mix(.4, 1, m) : mix(kai ? 34 : 56, kai ? 205 : 250, Math.pow(t, .9)) * mix(.5, 1, m); return rgb(v * .97, v * .985, v); }, sc(e));
       if (kai) {                                        // 踏む面。左上は、上の段の影
@@ -121,15 +130,13 @@ function kaku(g, F, me, o = {}) {
   const lg = g.createLinearGradient(gx0, gy0, gx1, gy1); lg.addColorStop(0, '#060709'); lg.addColorStop(clamp(ut - .34, .01, .9), '#08090b'); lg.addColorStop(clamp(ut - .07, .02, .95), '#1b1d23'); lg.addColorStop(ut, '#3f434e'); lg.addColorStop(clamp(ut + .12, .05, .98), '#2a2d35'); lg.addColorStop(1, '#0e0f13');
   g.fillStyle = lg; g.fill('evenodd');
   /* 面取り。5つの帯で、稜線の光を細く立てる */
-  for (const k of [0, 4, 1, 3, 2]) {
-    const bins = new Array(BIN), m0 = MU[k], m1 = MU[k + 1], s0 = mix(sB, sF, m0), s1 = mix(sB, sF, m1);
-    for (const r of F.wa) for (let i = 0; i < r.n; i++) (bins[r.bin[i]] ||= []).push(r, i);
-    for (let q = 0; q < BIN; q++) if (bins[q]) {
-      g.beginPath(); const L = bins[q];
-      for (let u = 0; u < L.length; u += 2) { const r = L[u], i = L[u + 1], j = (i + 1) % r.n, a = r.c[i], b = r.c[j], ab = r.b[i], bb = r.b[j];
-        g.moveTo(X(a[0] - r.mx[i] * ab * m0, s0), Y(a[1] - r.my[i] * ab * m0, s0)); g.lineTo(X(b[0] - r.mx[j] * bb * m0, s0), Y(b[1] - r.my[j] * bb * m0, s0)); g.lineTo(X(b[0] - r.mx[j] * bb * m1, s1), Y(b[1] - r.my[j] * bb * m1, s1)); g.lineTo(X(a[0] - r.mx[i] * ab * m1, s1), Y(a[1] - r.my[i] * ab * m1, s1)); g.closePath(); }
-      const c = IRO.men5[q][k]; g.fillStyle = c; g.fill(); g.strokeStyle = c; g.lineWidth = .6; g.stroke();
-    }
+  for (const r of F.wa) {
+    const n = r.n; r.men ||= MU.map(() => [new Float32Array(n), new Float32Array(n)]); if (!r.muki) { r.muki = new Array(BIN); for (let i = 0; i < n; i++) (r.muki[r.bin[i]] ||= []).push(i); }
+    MU.forEach((m, k) => { const s = mix(sB, sF, m), [x, y] = r.men[k]; for (let i = 0; i < n; i++) { const p = r.c[i], b = r.b[i] * m; x[i] = ox + (p[0] - r.mx[i] * b - cx) * s; y[i] = oy + (p[1] - r.my[i] * b - cy) * s; } });
+  }
+  for (const k of [0, 4, 1, 3, 2]) for (let q = 0; q < BIN; q++) {
+    let aru = false; for (const r of F.wa) if (r.muki[q]) { if (!aru) { g.beginPath(); aru = true; } tai(g, r.muki[q], r.n, r.men[k][0], r.men[k][1], r.men[k + 1][0], r.men[k + 1][1]); }
+    if (aru) { const c = IRO.men5[q][k]; g.fillStyle = c; g.fill(); g.strokeStyle = c; g.lineWidth = .6; g.stroke(); }
   }
 }
 
@@ -158,7 +165,7 @@ function butai(el) {
   const cv = document.createElement('canvas'), g = cv.getContext('2d', { alpha: true }); cv.setAttribute('aria-hidden', 'true'); el.appendChild(cv); el.classList.add('is-e');
   F.kai = +(el.dataset.kai || 0); if (F.kai) F.oku = TAKA * F.kai; const hikari = +(el.dataset.hikari || .74);
   const yami = el.hasAttribute('data-yami'), oki = { ...(OKI[el.dataset.oki] || OKI.migi), ...(el.dataset.okikata ? JSON.parse(el.dataset.okikata) : {}) };
-  let w = 0, h = 0, dpr = 1, z0 = 0, f = 0, scx = 0, scy = 0, ka = null, zEnd = 0, raf = 0, t = -1, hi = 0, mx = 0, my = 0, tx = 0, ty = 0, akari = 0, a0 = 0, shimatta = false, s0 = 0, s1 = 1, tK = .32, ba = null, kagi = '', chi = 0, chiT = 0;
+  let w = 0, h = 0, dpr = 1, z0 = 0, f = 0, scx = 0, scy = 0, ka = null, zEnd = 0, raf = 0, t = -1, hi = 0, mx = 0, my = 0, tx = 0, ty = 0, akari = 0, a0 = 0, shimatta = false, s0 = 0, s1 = 1, tK = .32, ba = null, kagi = '', chi = 0, chiT = 0, tsubuP = null;
   /* 字の入る所。頭・いる場所の列・題には決して重ねない。場所が足りなければ、字のほうが縮む */
   const daiE = [...ato.querySelectorAll('.d-dai,.d-dai2')].find(e => e.offsetWidth > 2);
   function moji() { if (!daiE) return null; const a = document.createRange(); a.selectNodeContents(daiE); const q = a.getBoundingClientRect(), o = ato.getBoundingClientRect(), l = ato.querySelector('.d-lead'); let right = q.right; if (l) { a.selectNodeContents(l); right = Math.max(right, a.getBoundingClientRect().right); } return { top: q.top - o.top, right }; }
@@ -166,8 +173,10 @@ function butai(el) {
     let k = Math.min((tate ? oki.sh : oki.h) * h / F.h, (tate ? oki.sw : oki.w) * w / F.w), x = (tate ? oki.sx : oki.x) * w, y = (tate ? oki.sy : oki.y) * h;
     const q = moji(), tateni = tate || el.dataset.oki === 'yoko', ue = Math.max(y - F.h * k / 2, (innerWidth < 1180 ? 64 : 88) + 46); let so = y + F.h * k / 2; kagi = q ? Math.round(q.top / 3) + ',' + Math.round(q.right / 3) : '';
     if (q && tateni) so = Math.min(so, q.top - (tate ? 20 : 32));
+    if (el.dataset.oki !== 'hami') { const he = tate ? 20 : w * .05; k = Math.min(k, (w - he * 2) / F.w); }      // 切らない置き方では、左右を本文の縁にそろえる
     const g = Math.max(so - ue, 72) / F.h; if (g < k) k = g; y = Math.max(y, ue + F.h * k / 2); if (y + F.h * k / 2 > so) y = ue + F.h * k / 2;
     if (q && !tateni) { const hi = q.right + 40, l = x - F.w * k / 2; if (l < hi) { if (el.dataset.oki === 'hami') x += hi - l; else { const mi = Math.min(w * .97, Math.max(x + F.w * k / 2, hi + w * .3)); k = Math.min(k, (mi - hi) / F.w); x = mi - F.w * k / 2; } } }
+    if (el.dataset.oki !== 'hami') { const he = (tate ? 20 : w * .05) + F.w * k / 2; x = Math.max(he, Math.min(w - he, x)); }
     return { k, x, y, w: F.w * k, h: F.h * k };
   }
   function hakaru() {
@@ -199,7 +208,7 @@ function butai(el) {
     if (m.z + D > 8) { const s = f / (m.z + D), r = s / ka.s0; g.drawImage(ka.c, m.ox + (ka.cx - m.cx) * s - ka.ox * r, m.oy + (ka.cy - m.cy) * s - ka.oy * r, ka.c.width / ka.q * r, ka.c.height / ka.q * r); }
     if (m.z + D > 8) { const s = f / (m.z + D), r = s / ka.s0, x0 = m.ox + (ka.cx - m.cx) * s - ka.ox * r, y0 = m.oy + (ka.cy - m.cy) * s - ka.oy * r, x1 = x0 + ka.c.width / ka.q * r, y1 = y0 + ka.c.height / ka.q * r; g.fillStyle = '#050506'; if (x0 > 0) g.fillRect(0, 0, x0 + 1, cv.height); if (y0 > 0) g.fillRect(0, 0, cv.width, y0 + 1); if (x1 < cv.width) g.fillRect(x1 - 1, 0, cv.width, cv.height); if (y1 < cv.height) g.fillRect(0, y1 - 1, cv.width, cv.height); }
     kaku(g, F, m, { kage: yami ? 0 : 1 - nameraka(.45, .95, t), dan: nameraka(.08, .4, t), soko: yami ? '#000' : '', yami });
-    g.globalCompositeOperation = 'source-atop'; g.fillStyle = g.createPattern(tsubu(), 'repeat'); g.fillRect(0, 0, cv.width, cv.height);
+    g.globalCompositeOperation = 'source-atop'; g.fillStyle = tsubuP ||= g.createPattern(tsubu(), 'repeat'); g.fillRect(0, 0, cv.width, cv.height);
     if (akari < 1) { const e = 1 - Math.pow(1 - akari, 3), a = mix(-.5, 1.1, e) * cv.width, lg = g.createLinearGradient(a, 0, a + cv.width * .55, cv.height * .2); lg.addColorStop(0, 'rgba(5,5,6,0)'); lg.addColorStop(1, 'rgba(5,5,6,.94)'); g.fillStyle = lg; g.fillRect(0, 0, cv.width, cv.height); }
     g.globalCompositeOperation = 'source-over';
   }

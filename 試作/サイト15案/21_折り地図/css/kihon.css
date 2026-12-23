@@ -9,7 +9,7 @@
   --yo: clamp(20px, 5vw, 72px); --w: calc((min(100vw, 1680px) - 2 * var(--yo) - 16px) / 12); --hashi: calc(50% + var(--w));
   --nana: .21256;                                                                       /* tan 12° */
   --atama: 72px; --ma: 24px;
-  --soto: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.4 2.4 8.6.9v7.9' fill='none' stroke='%23641d35' stroke-width='1.3'/%3E%3C/svg%3E"); --soto2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.4 2.4 8.6.9v7.9' fill='none' stroke='%23ffffff' stroke-width='1.3'/%3E%3C/svg%3E");
+  --soto: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 8.7 8.4 1.6M3 1.4h5.6V7' fill='none' stroke='%23641d35' stroke-width='1.3'/%3E%3C/svg%3E"); --soto2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 8.7 8.4 1.6M3 1.4h5.6V7' fill='none' stroke='%23ffffff' stroke-width='1.3'/%3E%3C/svg%3E");
   --pdf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 18' fill='none' stroke='%23641d35' stroke-width='1.1'%3E%3Cpath d='M.6.6h32.8v11.8l-5 5H.6zM33.4 12.4h-5v5'/%3E%3Cpath d='M6.2 13.4V4.6h2.9a2.7 2.7 0 0 1 0 5.4H6.2M14 13.4V4.6h1.9a4.4 4.4 0 0 1 0 8.8zM23.2 13.4V4.6h4.6M23.2 9h3.9' stroke-width='1.3'/%3E%3C/svg%3E"); --pdf2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 18' fill='none' stroke='%23ffffff' stroke-width='1.1'%3E%3Cpath d='M.6.6h32.8v11.8l-5 5H.6zM33.4 12.4h-5v5'/%3E%3Cpath d='M6.2 13.4V4.6h2.9a2.7 2.7 0 0 1 0 5.4H6.2M14 13.4V4.6h1.9a4.4 4.4 0 0 1 0 8.8zM23.2 13.4V4.6h4.6M23.2 9h3.9' stroke-width='1.3'/%3E%3C/svg%3E");
   --fg1: var(--sumi); --fg2: var(--sumi2); --acc: var(--enji); --gold: var(--enji-aka); --line: var(--sen);
   --haru: cubic-bezier(.16, 1, .3, 1); --nobi: cubic-bezier(.5, 0, .15, 1);              /* 紙が張って止まる／たたむ */
@@ -23,7 +23,9 @@ html { background: var(--kami); -webkit-text-size-adjust: 100%; scroll-padding-t
 /* 書体が届くまでの代わり。字の上下の取り方を IBM Plex Sans JP にそろえてあるので、入れ替わっても行が動かない */
 @font-face { font-family: Kawari; font-weight: 100 300; src: local("HiraginoSans-W2"), local("Hiragino Sans W2"), local("YuGothic-Light"), local("Yu Gothic Light"), local("HiraginoSans-W3"), local("Meiryo"); ascent-override: 106%; descent-override: 44%; line-gap-override: 0% }
 @font-face { font-family: Kawari; font-weight: 400 700; src: local("HiraginoSans-W3"), local("Hiragino Sans W3"), local("YuGothic-Medium"), local("Yu Gothic Medium"), local("Meiryo"); ascent-override: 106%; descent-override: 44%; line-gap-override: 0% }
-body { margin: 0; background: var(--kami); color: var(--sumi); font: 400 17px/1.9 "IBM Plex Sans JP", Kawari, "Hiragino Sans", "Yu Gothic Medium", "Meiryo", sans-serif; font-variant-numeric: tabular-nums; line-break: strict; overflow-wrap: anywhere; overflow-x: clip }
+@font-face { font-family: Kawari2; font-weight: 100 300; src: local("IPAGothic"), local("Noto Sans CJK JP Light"), local("Noto Sans CJK JP"); size-adjust: 94.5%; ascent-override: 112.2%; descent-override: 46.6%; line-gap-override: 0% }       /* Linux ほか。見出しは詰めて組むので、その分だけ幅をせまく */
+@font-face { font-family: Kawari2; font-weight: 400 700; src: local("IPAGothic"), local("Noto Sans CJK JP"); ascent-override: 106%; descent-override: 44%; line-gap-override: 0% }
+body { margin: 0; background: var(--kami); color: var(--sumi); font: 400 17px/1.9 "IBM Plex Sans JP", Kawari, Kawari2, "Hiragino Sans", "Yu Gothic Medium", "Meiryo", sans-serif; font-variant-numeric: tabular-nums; line-break: strict; overflow-wrap: anywhere; overflow-x: clip }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; border: 0 }
 ul, ol { list-style: none }
 h1, h2, h3, h4 { font-weight: 300; line-height: 1.35; font-feature-settings: "palt"; text-wrap: balance; word-break: auto-phrase }
@@ -113,7 +115,7 @@ main.m > .d-atama { grid-column: 1 / -1; position: relative; z-index: 0; color: 
 .d-dai .s-en, .d-en { display: block; font-size: 15px; font-weight: 300; color: var(--aji2, var(--sumi2)); margin-top: 12px; letter-spacing: .02em; font-feature-settings: normal }
 .d-dai2 { font-size: 20px; font-weight: 300; margin-top: 18px; color: var(--aji2, var(--sumi2)) }
 .d-lead { margin-top: 36px; max-width: calc(7 * var(--w)); font-size: 18px; line-height: 1.95; color: var(--aji, var(--sumi)) }
-.d-lead > * + * { margin-top: 1em } .d-lead :is(p, li), .d-hon blockquote { word-break: auto-phrase } .d-lead { text-spacing-trim: space-all }      /* 書体が届く前と後で、行の数が変わらない（行の終わりの「。」を詰めて入れない） */
+.d-lead > * + * { margin-top: 1em } .d-lead :is(p, li), .d-hon :is(blockquote, dd), .d-michi { word-break: auto-phrase } .d-lead { text-spacing-trim: space-all } .d-lead .r-quote { max-width: 22em }      /* 書体が届く前と後で、行の数が変わらない（行の終わりの「。」を詰めて入れない） */
 .d-atama .h-soe, .d-chosha, .d-hi { margin-top: 24px; font-size: 14px; color: var(--aji2, var(--sumi2)) }
 .d-atama .b-hito { margin-top: 30px; border: 0; padding: 0; color: var(--aji2); align-items: center; gap: 18px } .d-atama .h-e img { width: 66px; min-width: 0 } .d-atama .h-na { font-size: 18px } .d-atama .h-moji { gap: 0; font-size: 15px }
 .d-atama :is(.b-chu, .b-shutten, .s-soe, .k-soe, .b-dl dt, .s-no, .k-no, .k-toki) { color: var(--aji2) }
@@ -216,7 +218,7 @@ main.m { overflow-x: clip; isolation: isolate }
 .b-dl dt { font-weight: 500; color: var(--enji) }
 .b-dl dd > * + * { margin-top: .8em }
 .b-chu, .b-shutten { font-size: 14px; line-height: 1.85; color: var(--sumi2) }
-.b-shutten { padding-left: 14px; border-left: 1px solid var(--sen) }
+.b-shutten { padding-left: 14px; border-left: 1px solid var(--sen); word-break: auto-phrase }
 
 /* ---- 表：見出しは頭の下に留まる。スマホでは1行が1枚になる ---- */
 .b-hyou { overflow: visible }
@@ -509,7 +511,7 @@ html:not(.js) :is(.menyu-toji, .sagasu) { display: none }
   .d-michi { padding-right: 150px; font-size: 13px }
   .d-label { margin-top: 12px } .d-dai { font-size: clamp(31px, 8.7vw, 40px); margin-top: 6px; line-height: 1.34 } .d-dai, .d-michi + .d-dai { padding-top: 0 }
   .d-atama { --hyou: 168px } .d-michi { min-height: 128px }
-  .d-lead { font-size: 16px; margin-top: 26px }
+  .d-lead { font-size: 16px; margin-top: 26px; letter-spacing: -.01em }      /* 幅390・375・360で、1行に入る字の数が書体によらず同じになる */
   .tsutsumi { --hako: 148px; top: 56px; right: 14px } .tsumami > span { font-size: 13px }
   .d-mokuji ol { columns: 1 } .d-mokuji a { min-height: 44px }
   .s2 { padding: 44px 0 56px } .s-midashi { font-size: 26px; margin-bottom: 26px }
@@ -544,7 +546,7 @@ html[data-ugoki=tomeru]::view-transition-old(root), html[data-ugoki=tomeru]::vie
 html[data-ugoki=tomeru] .b-dan.matsu > li { transform: none; opacity: 1 }
 
 /* ---- 印刷：A4。頭と飾りを外し、折り目の細い線だけを残す ---- */
-@page { size: A4; margin: 18mm 17mm 20mm }
+@page { size: A4; margin: 18mm 17mm 20mm } @page nittei { size: A4 landscape; margin: 0 }
 @media print {
   html, body { background: #fff; font-size: 10pt; line-height: 1.75 }
   .atama, .menyu, .orizu, .tsutsumi, .hirogari, .d-mokuji, .d-cta, .d-tsugi, .d-kanren, .skip, .ue, .tomeru, .ashi-saki { display: none !important }
@@ -557,7 +559,8 @@ html[data-ugoki=tomeru] .b-dan.matsu > li { transform: none; opacity: 1 }
   main.m > .d-atama { display: block; background: none; color: #000; min-height: 0; padding: 0 0 8mm; margin: 0 0 6mm; border-bottom: .3mm solid #641d35 } .d-atama *, .d-lead, .d-michi { color: #000 !important }
   .d-dai { font-size: 22pt; font-weight: 300 } .d-lead { font-size: 10.5pt; max-width: none; margin-top: 5mm } .d-michi { min-height: 0 }
   .s2 { padding: 0 0 7mm; break-inside: auto } .s-midashi { font-size: 15pt; margin-bottom: 4mm; break-after: avoid } .s-naka > * { max-width: none }
-  .b-hyou table { font-size: 8.5pt } .b-hyou thead { display: table-header-group } .b-hyou thead th { position: static; background: none } .b-hyou tr, .b-dan > li, .b-kurabe > li, .b-zu, .b-kubari { break-inside: avoid }
+  .b-hyou table { font-size: 8.5pt } .b-hyou thead { display: table-header-group } .b-hyou thead th { position: static; background: none } h2, h3, h4, .b-hyou tr, .b-dan > li:not(:has(details)), .b-kurabe > li, .b-zu:not(.b-danzu), .b-kubari, .b-shutten, .b-chu, .b-dl > div { break-inside: avoid } caption, thead, summary, h3, h4, .b-hyou tbody tr:first-child { break-after: avoid } .s-naka, .t-naka, :is(.b-dl, .b-dan, .b-kurabe, .s-naka, .t-naka) > :first-child { break-before: avoid }
+  .b-zu[class*=" m-"] > :is(ol, ul, dl) > :nth-child(n) { border: .2mm solid #b98a99; margin-left: -.2mm; clip-path: none; background: none; padding: 2.5mm 3mm }      /* 面の色は刷らないので、図の面は細い線で囲む */
   .b-hyou th, .b-hyou td { padding: 2mm 3mm 2mm 0 } .b-dan > li { padding: 4mm 0 4mm 22mm; transform: none !important; opacity: 1 !important } .k-dai { font-size: 11pt }
   a { color: #000; text-decoration-color: #999; background: none } a[data-soto][data-soto], a[data-pdf][data-pdf] { padding-right: 0; background: none } summary::after { content: none }
   .ashi { color: #000; background: none; mask: none; -webkit-mask: none; padding: 5mm 0 0; margin: 6mm 0 0; border-top: .3mm solid #641d35 } .ashi * { color: #000 !important } .ashi-na { font-size: 12pt; margin: 0 } .ashi-naka { padding: 0; font-size: 8.5pt }

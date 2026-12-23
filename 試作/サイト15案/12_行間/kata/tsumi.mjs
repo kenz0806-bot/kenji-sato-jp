@@ -62,7 +62,7 @@ export function cta(p, H) {
   const bl = L(p.after.cta), x = bl.flatMap(b => L(b.items))[0]; if (!x) return '';
   const state = bl.find(b => b.role === 'state'), dai = state ? state.html : x.t, kire = state ? state.kire : x.kire, onaji = H.text(dai) === H.text(x.t);
   const i = honsuu(p) - 1, g = gyo(H, { dai, kire, saki: x.href, i, tsuzuki: ['初回 30〜60分', 'オンライン'] });
-  return `<section class="tsu tsu-soudan" style="${g.style}">${g.html}\n<div class="aida d-cta" id="soudan" data-setsu><div class="s-naka">${bl.filter(b => b !== state && b.type !== 'links').map(b => H.block(b)).join('\n')}<p>資料がそろう前でもご相談いただけます。一文でも構いません。</p><p>${H.a({ ...x, label: undefined }, onaji ? 'お問い合わせ' : x.t, { class: 'oshi' })}</p>${bl.flatMap(b => L(b.items)).slice(1).map(y => `<p>${H.a(y, y.t, { class: 'sen' })}</p>`).join('')}<p class="d-soe">初回 30〜60分・オンライン</p></div></div></section>`;
+  return `<section class="tsu tsu-soudan" style="${g.style}">${g.html}\n<div class="aida d-cta" id="soudan" data-setsu><div class="s-naka">${bl.filter(b => b !== state && b.type !== 'links').map(b => H.block(b)).join('\n')}<p><span class="nb">資料がそろう前でも</span><span class="nb">ご相談いただけます。</span><span class="nb">一文でも構いません。</span></p><p>${H.a({ ...x, label: undefined }, onaji ? 'お問い合わせ' : x.t, { class: 'oshi' })}</p>${bl.flatMap(b => L(b.items)).slice(1).map(y => `<p>${H.a(y, y.t, { class: 'sen' })}</p>`).join('')}<p class="d-soe">初回 30〜60分・オンライン</p></div></div></section>`;
 }
 
 // 下層の1枚。o.shuyaku を渡すと、最初の画面の壁のあいだに黄の行間が1つ開く。o.ato は何本目の行の下か

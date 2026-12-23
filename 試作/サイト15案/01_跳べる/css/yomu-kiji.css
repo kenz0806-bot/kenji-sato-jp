@@ -1,0 +1,71 @@
+/* 記事10本に共通の、本文の見せ方。頭の絵と図は yomu-<ページ>.css */
+
+/* 本文は22マス。図は、右の余白まで31マスに広げる */
+@media (min-width:1101px){
+  :is(.y-wake,.y-futari,.y-yoko,.y-kakomi,.y-mitsumata,.y-futa,.y-sandan,.y-kikan,.y-nidan,.y-fm,.y-nagare,.y-nissu,.y-kimatsu,.y-konkyo,.y-dougu,.y-tsunagu){margin-right:calc(var(--m1)*-9)}
+  .y-dougu,.y-en{position:relative;z-index:1;background:#fff}
+}
+
+/* ── 本文の見せ方 ── */
+.y-yoko{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;align-items:start}
+.y-yoko .t{border-bottom:1px solid transparent}
+.y-hiraku{display:grid;gap:var(--g)}
+.y-ko{border-top:1px solid var(--sen2);padding-top:20px}
+.y-ko>*+*{margin-top:12px}
+.y-ko>.b-h{margin:0!important}
+.y-ko>.b-h .k-soe{display:block;margin-top:4px;font-weight:500}
+.y-mitsumata{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g) 32px}
+.y-mitsumata .y-ko{border-top:3px solid var(--ai);padding-top:18px}
+.y-futatsume{grid-template-columns:repeat(2,minmax(0,1fr))}
+.y-kakomi .y-ko{border:0;border-left:3px solid var(--ai);padding:4px 0 4px 32px}
+.y-mittsu .b-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border:0}
+.y-mittsu .b-dl>div,.y-rei .b-dl>div{display:block;border-top:1px solid var(--sumi)}
+.y-mittsu .b-dl dt{margin-bottom:6px;font-size:var(--j1)}
+.y-uchi .y-ko{border-top:1px solid var(--sumi)}
+.y-hiku{font-weight:900;font-size:var(--j3);line-height:46px;letter-spacing:-.01em;word-break:auto-phrase;font-feature-settings:"palt";margin-block:var(--m3)!important}
+.y-hiku a{font-weight:900}
+.s-naka>.y-hiku:first-child{margin-top:0!important}
+.y-owari .s-naka>p:last-of-type:not(.y-hiku){font-size:var(--j1);line-height:40px}
+.y-futa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border:0}
+.y-futa>div{display:block;border-top:3px solid var(--ai);padding:20px 0 0}
+.y-futa>div>dt{font-size:var(--j3);font-weight:900;line-height:40px;letter-spacing:-.01em;margin-bottom:10px;word-break:auto-phrase}
+.y-sandan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:0}
+.y-sandan>div{display:block;border-top:3px solid var(--ai);padding:20px 28px 0 0;position:relative}
+.y-sandan>div::before{content:"";position:absolute;left:0;top:-9px;width:15px;height:15px;background:var(--ai)}
+.y-sandan dt{font-size:var(--j1);margin-bottom:8px}
+.y-dai1 dt{font-size:var(--j1)}
+.y-futari{display:block}
+.y-futari .b-kurabe,.y-waki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.y-futari .b-kurabe>li,.y-waki>div{border:0;padding:28px 32px;background:var(--men2)}
+.y-futari .b-kurabe>li:last-child,.y-waki>div:last-child{background:var(--ai);color:#fff}
+.y-waki>div>*+*{margin-top:10px}
+.y-waki>div:last-child a{color:#fff}
+.y-futari .b-kurabe>li:last-child :is(.k-dai,.b-ran,small){color:#fff}
+.y-futari .b-kurabe>li>:not(.k){font-size:var(--j1);line-height:36px;font-weight:700}
+.y-ookii .t-toi{font-size:var(--j3);line-height:40px;font-weight:900;letter-spacing:-.01em}
+.y-ookii .t-toi .k-soe{letter-spacing:0;margin-top:2px}
+.y-bangou{counter-reset:y}
+.y-bangou .t-toi{counter-increment:y;display:grid;grid-template-columns:36px minmax(0,1fr)}
+.y-bangou .t-toi>*{grid-column:2}
+.y-bangou .t-toi::before{content:counter(y);font:600 var(--j1)/var(--g) var(--mono);color:var(--ai);grid-column:1;grid-row:1}
+/* 手順：番号を大きく */
+.y-suji .b-dan summary{grid-template-columns:72px minmax(0,1fr) 28px;min-height:96px;padding:20px 0}
+.y-suji .b-dan summary>.k-no{font:600 var(--j6)/1 var(--mono);letter-spacing:-.04em;align-self:center;grid-row:1/3}
+.y-suji .b-dan summary .k-dai{font-size:var(--j3);line-height:38px;font-weight:900;letter-spacing:-.01em}
+.y-suji .b-dan .t-naka{padding-left:88px}
+.y-suji .b-dan .t-naka::before{left:30px}
+.y-suji .b-dan summary::after{grid-row:1/3}
+.y-suji .b-kashira{padding-left:88px!important}
+.y-tsuki .b-dan summary>.k-toki{font:600 var(--j1)/1.3 var(--mono)}
+
+@media (max-width:900px){
+  .y-yoko,.y-mitsumata,.y-futatsume,.y-mittsu .b-dl,.y-futa,.y-sandan,.u-gyou,.y-futari .b-kurabe,.y-waki{grid-template-columns:1fr}
+  .y-futa{gap:28px}.y-sandan{gap:22px 0}.y-sandan>div{padding-right:0}
+  .t-ran{grid-template-columns:1fr}
+  .y-hiku{line-height:36px}
+  .y-futari .b-kurabe>li,.y-waki>div{padding:22px 20px}
+  .y-suji .b-dan summary{grid-template-columns:48px minmax(0,1fr) 28px;gap:0 12px}.y-suji .b-dan .t-naka{padding-left:28px}.y-suji .b-dan .t-naka::before{left:10px}.y-suji .b-kashira{padding-left:60px!important}
+  .y-suji .b-dan summary .k-dai{line-height:32px}.y-ookii .t-toi{line-height:32px}
+  .y-kiku .b-dl>div{grid-template-columns:1fr}.y-kakomi .y-ko{padding-left:20px}
+}
+@media print{:is(.y-wake,.y-futari,.y-yoko,.y-kakomi,.y-mitsumata,.y-futa,.y-sandan,.y-dougu){margin-right:0!important}.y-dougu,.d-atama.y-a,.k-men,.z-bou,.z-ana{print-color-adjust:exact;-webkit-print-color-adjust:exact}.p-zu{height:120mm!important}.y-accounting-changes-2027{min-height:0!important}}

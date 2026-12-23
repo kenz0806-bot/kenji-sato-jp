@@ -32,16 +32,15 @@
   YOMU.nichi = function (a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); };
   YOMU.tasu = function (s, n) { return new Date(Date.parse(s) + n * 864e5).toISOString().slice(0, 10); };
 
-  /* 図の場：画面に入ったら、2つの光が合う */
-  var B = $$('[data-awaseru]');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (E) { E.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('atta'); } }); }, { rootMargin: '0px 0px -22% 0px' });
-    B.forEach(function (x) { io.observe(x); });
-  } else B.forEach(function (x) { x.classList.add('atta'); });
+  /* 図の場：光のある所が画面に入ったら、2つの光が合う（1か所ずつ） */
+  if ('IntersectionObserver' in window && KS.ugoki()) {
+    var io = new IntersectionObserver(function (E) { E.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.toggle('mada', false); } }); }, { rootMargin: '0px 0px -24% 0px' });
+    $$('[data-awaseru] .hk, [data-awaseru] .hl').map(function (x) { return x.classList.contains('hl') ? x : x.parentNode; }).filter(function (x, i, A) { return A.indexOf(x) === i && x.getBoundingClientRect().top > innerHeight * .76; }).forEach(function (x) { x.classList.add('mada'); io.observe(x); });
+  }
 
   /* 目次：図の場が横いっぱいに来ている間は、ゆずって消える */
   var M = $('.y-hon > .d-mokuji'), Z = $$('.y-hon > .y-ba, .y-hon > .hiro');
-  if (M && Z.length && !$('.y-yk')) KS.yomi(function () { var r = M.getBoundingClientRect(), k = innerWidth >= 1000 && Z.some(function (z) { var q = z.getBoundingClientRect(); return q.top < r.bottom - 8 && q.bottom > r.top + 8; }); if (k !== M.classList.contains('kakure')) { M.classList.toggle('kakure', k); M.inert = k; } });
+  if (M && Z.length && !$('.y-yk')) KS.yomi(function () { var r = M.getBoundingClientRect(), k = innerWidth >= 1000 && Z.some(function (z) { var q = z.getBoundingClientRect(); return q.top < r.bottom + 56 && q.bottom > r.top - 24; }); if (k !== M.classList.contains('kakure')) { M.classList.toggle('kakure', k); M.inert = k; } });
 
   /* 紙に出すとき：同じ組の開閉は、1つ開くとほかが閉じる。先に組の名前を外してから、全部開く */
   var KU = $$('details[name]').map(function (x) { return [x, x.getAttribute('name')]; });
@@ -49,7 +48,7 @@
   addEventListener('afterprint', function () { setTimeout(function () { KU.forEach(function (k) { k[0].open = k[2]; k[0].setAttribute('name', k[1]); }); }, 0); });
 
   /* ページ内検索：開く前に、閉じた答えの中も探せる形にする（見つかると、その答えが開く） */
-  function sagasu() { d.documentElement.classList.add('sagasu'); }
+  function sagasu() { d.documentElement.classList.add('y-sagasu'); }
   addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && /^[fg]$/i.test(e.key) || e.key === 'F3') sagasu(); }, true); addEventListener('blur', sagasu);
 
   /* 前に読んだ所：とちゅうで閉じたページには、戻る1行を出す */
@@ -68,8 +67,9 @@
   function oku(a) { return a.getBoundingClientRect().top - J.getBoundingClientRect().top; }
   function erabu(a, sugu) { if (!a) return; if (a !== ima) { if (ima) ima.parentNode.removeAttribute('data-ima'); ima = a; a.parentNode.setAttribute('data-ima', ''); } J.style.setProperty('--jh', a.offsetHeight + 'px'); if (sugu) y.ni(oku(a)); else y.he(oku(a)); }
   A.forEach(function (a) { a.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') erabu(a); }); a.addEventListener('focus', function () { erabu(a); }); });
-  erabu(J.querySelector('[data-hajime]') || A[0], true);
-  addEventListener('resize', function () { erabu(ima, true); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { erabu(ima, true); });
+  function hakaru() { A.forEach(function (a) { var s = a.querySelector('.jn-s'); a.parentNode.style.setProperty('--s', (s.offsetTop + s.offsetHeight) + 'px'); }); erabu(ima, true); }   // 場面の字の下の端で、2つの光を分ける
+  ima = J.querySelector('[data-hajime]') || A[0]; ima.parentNode.setAttribute('data-ima', ''); hakaru();
+  addEventListener('resize', hakaru);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(hakaru);
   KS.yomi(function () { if (innerWidth >= 1000) return; var m = innerHeight * .46, best = null, k = 1e9; A.forEach(function (a) { var r = a.getBoundingClientRect(), q = Math.abs((r.top + r.bottom) / 2 - m); if (q < k) { k = q; best = a; } }); if (scrollY > 40) erabu(best, true); });
 })();

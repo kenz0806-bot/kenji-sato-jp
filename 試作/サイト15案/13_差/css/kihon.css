@@ -23,11 +23,16 @@
   --midori-sen: #5f8a72;            /* 白い面の上の、緑の細い線 */
   --beni-sen: #a9627a;              /* 白い面の上の、紅紫の細い線 */
   --sumi: #21201e;                  /* 白い面の上の字 */
+  --sumi2: #3b3833;                 /* 色の面の上の、小さい副の字 */
+  --sumi-men: #2c2a27;              /* 墨の押す所 */
+  --ji-shiro: #fbf9f5;              /* 壁と墨の上の字 */
+  --hi-g-dai: rgb(46 89 72);        /* 大きな面で使う、1段落とした光。壁の明かりが足されても、白が飛ばない */
+  --hi-m-dai: rgb(109 67 83);
   --ji-g: #674e54;                  /* 緑の光に映った字（multiply で置く） */
   --ji-m: #495950;                  /* 紅紫の光に映った字（multiply で置く）。2つ重なると --sumi になる */
 
   /* いま居る面の色（壁の上が既定。白い面の中では .men などが置きかえる） */
-  --ji: #fbf9f5;
+  --ji: var(--ji-shiro);
   --ji2: #f1ede5;
   --sen: rgb(251 249 245 / .42);
   --waku: #fff;
@@ -37,7 +42,6 @@
   /* 寸法。版は18列（1列72px）、読む面は12列、脇は6列。あきは6の倍数 */
   --r: min(72px, calc((100vw - 96px) / 18));
   --zure-dai: 28px;                                            /* 読みはじめの、ふちのずれ */
-  --zure: calc((1 - var(--yomi, 0)) * var(--zure-dai));        /* 読み進むほど小さくなり、終わりで0 */
   --atama: 88px;
   --atama-chijimi: 56px;
 
@@ -49,7 +53,6 @@
   --hanareru: cubic-bezier(.5, 0, .2, 1);
   --t-sawaru: .18s;                 /* 触れた応え */
   --t-hiraku: .35s;                 /* 開閉 */
-  --t-kiri: .45s;                   /* ページの切り替わり、メニュー */
 }
 @media (max-width: 999px) { :root { --zure-dai: 10px; --atama: 64px; --atama-chijimi: 52px; --r: 24px; } }
 
@@ -57,7 +60,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--kabe); overflow-x: clip; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html body {
-  margin: 0; min-height: 100vh; isolation: isolate; position: relative; overflow-x: clip;
+  margin: 0; min-height: 100vh; min-height: 100svh; isolation: isolate; position: relative; overflow-x: clip;
   color: var(--ji); font: 400 17px/1.95 var(--sho); line-break: strict; overflow-wrap: anywhere;
   background: url(../img/kabe.webp) 0 0 / 640px, var(--kabe-ji); background-blend-mode: multiply;
 }
@@ -82,7 +85,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 [hidden] { display: none !important; }
 table, time, .su { font-variant-numeric: tabular-nums; }
 .nb { display: inline-block; white-space: nowrap; }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; }
 .b-id { display: block; height: 0; }
 ::selection { background: var(--midori); color: var(--sumi); }
 :focus-visible { outline: 2px solid var(--waku); outline-offset: 4px; }
@@ -92,9 +95,9 @@ span#top { position: absolute; top: 0; }
 
 /* ───────── 白い面（2つの光が重なった所）─────────
    .men を付けると白い面になる。下層の節（.s2）・関連・足も同じ面
-   左のふちに緑、右のふちに紅紫が --zure だけのぞく。読み進むと0になる */
+   左のふちに緑、右のふちに紅紫が --zure-dai だけのぞく。読み進むと0になる */
 .men, .d-hon > .s2, .d-kanren, .ashi, .menyu-men {
-  --ji: #21201e; --ji2: #575249; --sen: rgb(98 95 92 / .5); --waku: #21201e;
+  --ji: var(--sumi); --ji2: #575249; --sen: rgb(98 95 92 / .5); --waku: var(--sumi);
   --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen);
   color: var(--ji); background: var(--shiro) url(../img/shiro.webp) 0 0 / 640px;
 }
@@ -108,7 +111,7 @@ span#top { position: absolute; top: 0; }
 .men.awase::before, .men.awase::after { transform: scaleX(0); }      /* はじめから合っている面（ずれを出さない） */
 
 /* 片方の光だけの面 */
-.hi-g, .hi-m { --ji: #21201e; --ji2: #3b3833; --sen: rgb(66 63 60 / .5); --waku: #21201e; --shirushi-g: #3f6350; --shirushi-m: #7d4358; color: var(--ji); background: url(../img/kabe.webp) 0 0 / 640px, #9fcab5; background-blend-mode: multiply; }
+.hi-g, .hi-m { --ji: var(--sumi); --ji2: var(--sumi2); --sen: rgb(66 63 60 / .5); --waku: var(--sumi); --shirushi-g: #3f6350; --shirushi-m: #7d4358; color: var(--ji); background: url(../img/kabe.webp) 0 0 / 640px, #9fcab5; background-blend-mode: multiply; }
 .hi-m { background-color: #e3b3c0; }
 
 /* 幕：左から緑、右から紅紫が来て、重なった所から白くなる。js/kihon.js が、動く間だけ差し込む */
@@ -149,7 +152,7 @@ a[data-yonda] > .ai::before { transform: translateX(3.5px); } a[data-yonda] > .a
 /* ───────── 扉（押す所）─────────
    ふちのずれが、触れると0になって合う。押した瞬間は沈んで締まる */
 .tobira {
-  --t-men: var(--shiro); --t-ji: #21201e; --t-zure: 7px;
+  --t-men: var(--shiro); --t-ji: var(--sumi); --t-zure: 7px;
   position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 12px 34px 11px;
   background: var(--t-men); color: var(--t-ji); text-decoration: none; line-height: 1.5; white-space: nowrap; cursor: pointer;
   transition: transform var(--t-sawaru) var(--kasanaru), background-color var(--t-sawaru);
@@ -157,7 +160,7 @@ a[data-yonda] > .ai::before { transform: translateX(3.5px); } a[data-yonda] > .a
 .tobira::before, .tobira::after { content: ""; position: absolute; top: 0; bottom: 0; width: var(--t-zure); transition: transform var(--t-hiraku) var(--kasanaru); }
 .tobira::before { right: 100%; background: var(--midori); transform-origin: right; }
 .tobira::after { left: 100%; background: var(--beni); transform-origin: left; }
-.men .tobira, .s2 .tobira, .d-kanren .tobira, .ashi .tobira, .menyu .tobira { --t-men: #2c2a27; --t-ji: #fbf9f5; }
+.men .tobira, .s2 .tobira, .d-kanren .tobira, .ashi .tobira, .menyu .tobira { --t-men: var(--sumi-men); --t-ji: var(--ji-shiro); }
 @media (hover: hover) { .tobira:hover::before, .tobira:hover::after { transform: scaleX(0); } .tobira:hover { box-shadow: 0 0 34px rgb(255 250 240 / .22); } }
 .tobira:active { transform: scale(.985, .96); transition-duration: .05s; }
 .tobira:active::before, .tobira:active::after { transform: scaleX(0); transition-duration: .05s; }
@@ -173,10 +176,10 @@ a[data-yonda] > .ai::before { transform: translateX(3.5px); } a[data-yonda] > .a
 .gyo { position: relative; display: flex; align-items: center; gap: 18px; min-height: 60px; padding: 14px 24px 13px; margin-inline: -24px; text-decoration: none; color: var(--ji); transition: color .16s .05s; }
 .gyo::before, .gyo::after { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--hi-g); mix-blend-mode: plus-lighter; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--hanareru); }
 .gyo::after { background-color: var(--hi-m); transform-origin: right; }
-@media (hover: hover) { .gyo:hover { color: #21201e; --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); --ji2: #3b3833; } .gyo:hover::before, .gyo:hover::after { transform: scaleX(1); transition: transform .36s var(--kasanaru); } }
-.gyo:focus-visible { color: #21201e; --ji2: #3b3833; } .gyo:focus-visible::before, .gyo:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) { .gyo:hover { color: var(--sumi); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); --ji2: var(--sumi2); } .gyo:hover::before, .gyo:hover::after { transform: scaleX(1); transition: transform .36s var(--kasanaru); } }
+.gyo:focus-visible { color: var(--sumi); --ji2: var(--sumi2); } .gyo:focus-visible::before, .gyo:focus-visible::after { transform: scaleX(1); }
 .gyo:active::before, .gyo:active::after { transform: scaleX(1); transition-duration: .08s; }
-.gyo:active { color: #21201e; }
+.gyo:active { color: var(--sumi); }
 
 /* ───────── 頭 ───────── */
 .atama { position: absolute; inset: 0 0 auto; z-index: 40; height: var(--atama); display: flex; align-items: center; gap: 0 clamp(18px, 2.2vw, 34px); padding-inline: max(48px, calc((100% - 1296px) / 2)); font-size: 15px; line-height: 1.5; color: var(--ji); }
@@ -211,11 +214,11 @@ html:not(.js) .atama-menyu { display: none; }
 .atama-obi::after { right: 0; background: var(--beni); transform-origin: right; }
 .atama-obi i { position: absolute; top: 0; bottom: 0; width: var(--zure-dai); z-index: 1; transform: scaleX(calc(1 - var(--yomi, 0))); }
 .atama-obi i:first-child { left: 0; background: var(--midori); transform-origin: left; } .atama-obi i:last-child { right: 0; background: var(--beni); transform-origin: right; }
-.chijimu .atama, .menyu-aki .atama { --ji: #21201e; --ji2: #575249; --waku: #21201e; --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); }
+.chijimu .atama, .menyu-aki .atama { --ji: var(--sumi); --ji2: #575249; --waku: var(--sumi); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); }
 .chijimu .atama { height: var(--atama-chijimi); background: var(--shiro); }
 .chijimu .atama-obi { opacity: 1; transition: opacity .16s; }
 .chijimu .atama-obi::before, .chijimu .atama-obi::after { transform: scaleX(0); }
-.chijimu .atama .tobira { --t-men: #2c2a27; --t-ji: #fbf9f5; }
+.chijimu .atama .tobira { --t-men: var(--sumi-men); --t-ji: var(--ji-shiro); }
 .chijimu .atama .tobira::before, .chijimu .atama .tobira::after { opacity: .9; }
 .menyu-aki .atama-obi, .menyu-aki .atama-nav, .menyu-aki .atama-koko { opacity: 0; visibility: hidden; }
 
@@ -286,7 +289,7 @@ html:not(.js) .atama-menyu { display: none; }
 .ashi-kumi { display: grid; grid-template-columns: 6fr 3fr 3fr 3fr 3fr; gap: 0 24px; padding-bottom: 60px; }
 .ashi-na { font-size: 21px; line-height: 1.6; } .ashi-na [lang] { display: block; font-size: 15px; color: var(--ji2); }
 .ashi-kumi > div:first-child > * + * { margin-top: 14px; } .ashi-kumi > div:first-child { padding-right: 24px; }
-.ashi address { font-style: normal; } .ashi-mamoru { font-size: 14px; line-height: 1.85; color: var(--ji2); }
+.ashi address { font-style: normal; } .ashi a[aria-current="page"] { text-decoration: underline 2px; text-underline-offset: .4em; } .ashi-mamoru { font-size: 14px; line-height: 1.85; color: var(--ji2); }
 .ashi ul { margin-top: 2px; } .ashi li a, .ashi h2 a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: transparent; line-height: 1.5; }
 .ashi li a:hover, .ashi h2 a:hover { text-decoration-color: var(--ji); }
 .ashi h2 { font-size: 16px; line-height: 1.5; font-weight: 700; }
@@ -317,7 +320,7 @@ main.m > * { grid-column: han-a / han-z; min-width: 0; }
 .d-lead { grid-column: 7 / -1; margin-top: 48px; font-size: 18px; max-width: 720px; } .d-lead > * + * { margin-top: 18px; }
 .d-atama > .b-hito, .d-atama > .d-hi { grid-column: 1 / span 6; margin-top: 48px; grid-row: 5; } .d-atama > .d-lead { grid-row: 5; } .d-atama:not(:has(.d-label)) > .b-hito, .d-atama:not(:has(.d-label)) > .d-lead { grid-row: auto; }
 .d-atama > .b-zu { grid-column: 7 / -1; margin-top: 48px; }
-.d-mokuji { grid-column: han-a / span 6; grid-row: 2; position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow: auto; padding: 4px 36px 24px 0; font-size: 15px; line-height: 1.6; scrollbar-width: none; }
+.d-mokuji { grid-column: han-a / span 6; grid-row: 2; position: sticky; top: 96px; max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); overflow: auto; padding: 4px 36px 24px 0; font-size: 15px; line-height: 1.6; scrollbar-width: none; }
 .d-mokuji a { position: relative; display: flex; align-items: center; min-height: 44px; padding: 8px 0 8px 22px; text-decoration: none; box-shadow: none; }
 .d-mokuji a::before, .d-mokuji a::after { content: ""; position: absolute; left: 0; top: 50%; width: 3px; height: 16px; margin-top: -8px; background: var(--midori); opacity: 0; transition: transform .35s var(--kasanaru), opacity .2s; }
 .d-mokuji a::after { left: 9px; background: var(--beni); }
@@ -359,7 +362,7 @@ main.m:not(:has(> .d-mokuji)) > .d-hon { grid-column: men-a / han-z; }
 /* くらべる：左の列は緑の光、右の列は紅紫の光 */
 .b-kurabetai, .b-kurabezu { margin-inline: calc(var(--r) * -.75); } .b-kashira { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding-bottom: 8px; font-weight: 700; } .b-kashira span { padding-inline: 18px; } .b-kashira small { display: block; font-weight: 400; margin: 0; }
 .b-kurabe { display: grid; gap: 6px; } .b-kurabe > li, .b-kurabe > li > a { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0 6px; text-decoration: none; } .b-kurabe .k { grid-column: 1 / -1; grid-row: 1; padding: 10px 18px 4px; margin: 0; } .b-kurabe .k:last-child { grid-row: auto; } .b-kurabe > li > p:not([class]) { grid-column: 1 / -1; grid-row: 3; padding: 8px 18px; }
-.b-ran { padding: 14px 18px 13px; margin: 0 !important; background: var(--midori); color: var(--sumi); } .b-ran + .b-ran { background: var(--beni); } .b-ran + .b-ran + .b-ran { background: none; } .b-ran .k-dai { display: block; } .b-ran small { color: #3b3833; } .k-ashi { grid-column: 1 / -1; padding: 8px 18px; font-size: 15px; }
+.b-ran { padding: 14px 18px 13px; margin: 0 !important; background: var(--midori); color: var(--sumi); } .b-ran + .b-ran { background: var(--beni); } .b-ran + .b-ran + .b-ran { background: none; } .b-ran .k-dai { display: block; } .b-ran small { color: var(--sumi2); } .k-ashi { grid-column: 1 / -1; padding: 8px 18px; font-size: 15px; }
 /* 質問と開閉：たての緑と、よこの紅紫。開くと重なって1本の線になる */
 .b-toi { border-top: 1.5px solid var(--ji); } details { border-bottom: 1px solid var(--sen); } summary { position: relative; display: block; padding: 21px 48px 20px 0; cursor: pointer; list-style: none; font-size: 18px; line-height: 1.7; } summary::-webkit-details-marker { display: none; }
 summary::before, summary::after { content: ""; position: absolute; right: 9px; top: 36px; width: 18px; height: 3px; mix-blend-mode: multiply; background: var(--shirushi-m); transition: transform var(--t-hiraku) var(--kasanaru); } summary::before { background: var(--shirushi-g); transform: rotate(90deg); }
@@ -367,8 +370,8 @@ details[open] > summary::before { transform: rotate(0deg); } summary:hover::afte
 .t-naka { position: relative; padding: 2px 48px 30px 0; } .b-dan details { border: 0; } .b-dan summary { padding-top: 0; padding-bottom: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; } .b-dan summary::before, .b-dan summary::after { top: 14px; } .b-dan .t-naka { padding-top: 14px; padding-bottom: 6px; }
 @supports (interpolate-size: allow-keywords) { :root { interpolate-size: allow-keywords; } details::details-content { block-size: 0; visibility: hidden; overflow-x: visible; overflow-y: clip; transition: block-size var(--t-hiraku) var(--kasanaru), visibility var(--t-hiraku), content-visibility var(--t-hiraku) allow-discrete; } details[open]::details-content { block-size: auto; visibility: visible; } }
 /* 図・注・出典 */
-.b-zu { position: relative; margin-inline: calc(var(--r) * -.75); padding: 30px calc(var(--r) * .75) 30px; border-block: 1px solid var(--sen); --fg1: var(--ji); --acc: var(--midori-sen); --gold: var(--beni-sen); --line: var(--sen); } .b-zu > * + * { margin-top: 18px; } .z-dai { font-size: 21px; line-height: 1.6; } .b-zu figcaption { font-size: 14px; line-height: 1.8; color: var(--ji2); } .z-sp { display: none; }
-.d-atama > .b-zu { background: var(--shiro) url(../img/shiro.webp) 0 0 / 640px; --ji: #21201e; --ji2: #575249; --sen: rgb(98 95 92 / .5); color: var(--ji); margin-inline: 0; padding: 36px calc(var(--r) * 1.5); }
+.b-zu { position: relative; margin-inline: calc(var(--r) * -.75); padding: 30px calc(var(--r) * .75) 30px; border-block: 1px solid var(--sen); } .b-zu > * + * { margin-top: 18px; } .z-dai { font-size: 21px; line-height: 1.6; } .b-zu figcaption { font-size: 14px; line-height: 1.8; color: var(--ji2); } .z-sp { display: none; }
+.d-atama > .b-zu { background: var(--shiro) url(../img/shiro.webp) 0 0 / 640px; --ji: var(--sumi); --ji2: #575249; --sen: rgb(98 95 92 / .5); color: var(--ji); margin-inline: 0; padding: 36px calc(var(--r) * 1.5); }
 .b-chu, .b-shutten { font-size: 14px; line-height: 1.85; color: var(--ji2); } .b-shutten .s-fuda { font-size: 13px; padding: 1px 7px 0; margin-right: .4em; }
 :target { animation: atta 1.6s var(--kasanaru); } @keyframes atta { from { box-shadow: -18px 0 0 0 var(--midori), 18px 0 0 0 var(--beni); } 60%, to { box-shadow: 0 0 0 0 var(--midori), 0 0 0 0 var(--beni); } } .s2:target, .d-kanren:target, .men:target, #form:target, section:target { animation: none; }
 /* リンクの並び */
@@ -382,7 +385,7 @@ details[open] > summary::before { transform: rotate(0deg); } summary:hover::afte
 /* 終わりの帯と、次のページ（壁の上） */
 .d-cta p { font-size: clamp(27px, 3.4vw, 48px); line-height: 1.55; letter-spacing: -.015em; } .d-cta .b-saki { border: 0; margin-top: 30px; } .d-cta .b-saki > li { border: 0; } .d-cta .b-saki > li > a { position: relative; display: inline-flex; width: auto; min-height: 60px; padding: 14px 36px 13px; margin-inline: 7px; background: var(--shiro); color: var(--sumi); box-shadow: -7px 0 0 0 var(--midori), 7px 0 0 0 var(--beni); } .d-cta .b-saki > li > a:hover { box-shadow: 0 0 0 0 var(--midori), 0 0 0 0 var(--beni), 0 0 34px rgb(255 250 240 / .25); padding-left: 36px; } .d-cta .b-saki > li > a:active { transform: scale(.985, .96); }
 .d-tsugi a { position: relative; display: grid; gap: 2px; padding: 30px 36px; margin-inline: -36px; text-decoration: none; border-block: 1px solid var(--sen); box-shadow: none; transition: color .16s .05s; } .d-tsugi .s-fuda { justify-self: start; border: 0; padding: 0; } .d-tsugi .s-dai { font-size: clamp(24px, 2.8vw, 40px); font-weight: 400; line-height: 1.45; }
-.d-tsugi a::before, .d-tsugi a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hi-g); mix-blend-mode: plus-lighter; transform: scaleX(0); transform-origin: left; transition: transform .36s var(--kasanaru); } .d-tsugi a::after { background: var(--hi-m); transform-origin: right; } .d-tsugi a:hover, .d-tsugi a:focus-visible, .d-tsugi a:active { color: var(--sumi); --ji2: #3b3833; box-shadow: none; } .d-tsugi a:hover::before, .d-tsugi a:hover::after, .d-tsugi a:focus-visible::before, .d-tsugi a:focus-visible::after, .d-tsugi a:active::before, .d-tsugi a:active::after { transform: none; }
+.d-tsugi a::before, .d-tsugi a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--hi-g); mix-blend-mode: plus-lighter; transform: scaleX(0); transform-origin: left; transition: transform .36s var(--kasanaru); } .d-tsugi a::after { background: var(--hi-m); transform-origin: right; } .d-tsugi a:hover, .d-tsugi a:focus-visible, .d-tsugi a:active { color: var(--sumi); --ji2: var(--sumi2); box-shadow: none; } .d-tsugi a:hover::before, .d-tsugi a:hover::after, .d-tsugi a:focus-visible::before, .d-tsugi a:focus-visible::after, .d-tsugi a:active::before, .d-tsugi a:active::after { transform: none; }
 
 /* ───────── 入力欄 ─────────
    空：両ふちに2色が残る／書けている：合って消える／まちがい：紅紫だけが残り、文で知らせる */
@@ -391,12 +394,12 @@ details[open] > summary::before { transform: rotate(0deg); } summary:hover::afte
 .f-hako input, .f-hako textarea { display: block; width: 100%; min-height: 60px; padding: 15px 18px; font-size: 18px; line-height: 1.8; background: rgb(98 95 92 / .10); border: 0; border-bottom: 1.5px solid var(--ji); border-radius: 0; resize: vertical; transition: background-color .2s; } .f-hako textarea { min-height: 220px; } .f-hako :focus { background: #fff; outline: 2px solid var(--ji); outline-offset: 0; }
 .f-hako:has(:valid)::before, .f-hako:has(:valid)::after { transform: scaleX(0); } .f-hako:has([aria-invalid="true"])::before { transform: scaleX(0); } .f-hako:has([aria-invalid="true"])::after { transform: scaleX(1.6); } .f-machigai { font-size: 15px; color: #7a2f49; font-weight: 700; margin-top: 8px; }
 .f-bunrei { border-top: 1px solid var(--sen); } .f-bunrei .b-h { font-size: 16px; } .f-mail { margin-top: 48px; padding-top: 24px; border-top: 1.5px solid var(--ji); } .f-daitai { padding: 18px 0; border-block: 1.5px solid var(--ji); }
-.f-rei { display: flex; flex-wrap: wrap; gap: 8px; } .f-rei button, .f-kesu, .f-tasu, .f-utsusu { min-height: 44px; padding: 8px 14px; border: 1px solid var(--sen); font-size: 15px; line-height: 1.5; text-align: left; transition: box-shadow .2s var(--kasanaru); } .f-rei button:hover, .f-kesu:hover, .f-tasu:hover, .f-utsusu:hover { box-shadow: -4px 0 0 0 var(--midori), 4px 0 0 0 var(--beni); } .f-rei button:active { box-shadow: none; } .f-rei button[aria-pressed="true"] { background: #2c2a27; color: #fbf9f5; border-color: #2c2a27; }
-.f-okuru { min-height: 64px; padding: 14px 48px 13px; background: #2c2a27; color: #fbf9f5; font-size: 18px; box-shadow: -8px 0 0 0 var(--midori), 8px 0 0 0 var(--beni); transition: box-shadow .35s var(--kasanaru), transform .15s; margin-left: 8px; } .f[data-sorotta] .f-okuru, .f-okuru:hover { box-shadow: 0 0 0 0 var(--midori), 0 0 0 0 var(--beni); } .f-okuru:active { transform: scale(.985, .96); }
+.f-rei { display: flex; flex-wrap: wrap; gap: 8px; } .f-rei button, .f-kesu, .f-tasu, .f-utsusu { min-height: 44px; padding: 8px 14px; border: 1px solid var(--sen); font-size: 15px; line-height: 1.5; text-align: left; transition: box-shadow .2s var(--kasanaru); } .f-rei button:hover, .f-kesu:hover, .f-tasu:hover, .f-utsusu:hover { box-shadow: -4px 0 0 0 var(--midori), 4px 0 0 0 var(--beni); } .f-rei button:active { box-shadow: none; } .f-rei button[aria-pressed="true"] { background: var(--sumi-men); color: var(--ji-shiro); border-color: var(--sumi-men); }
+.f-okuru { min-height: 64px; padding: 14px 48px 13px; background: var(--sumi-men); color: var(--ji-shiro); font-size: 18px; box-shadow: -8px 0 0 0 var(--midori), 8px 0 0 0 var(--beni); transition: box-shadow .35s var(--kasanaru), transform .15s; margin-left: 8px; } .f[data-sorotta] .f-okuru, .f-okuru:hover { box-shadow: 0 0 0 0 var(--midori), 0 0 0 0 var(--beni); } .f-okuru:active { transform: scale(.985, .96); }
 .f-soko { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .f-mamoru, .f-mihon { font-size: 14px; line-height: 1.85; color: var(--ji2); } .f-todoita-dai { font-size: clamp(30px, 4vw, 60px); line-height: 1.5; } .f-todoita > p + p { margin-top: 18px; } .f-ate { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-size: 19px; }
 /* 送っている間：扉の両ふちが寄っては離れ、まだ合いきらない／送れなかった：紅紫だけが残り、文で知らせる／書いている間：頭の帯が上へ退く */
 .f-shirase { min-height: 0; font-size: 16px; line-height: 1.8; } .f-shirase:empty { display: none; }
-.f[data-okurichuu] .f-okuru { cursor: progress; color: #fbf9f5; box-shadow: -5px 0 0 0 var(--midori), 5px 0 0 0 var(--beni); }
+.f[data-okurichuu] .f-okuru { cursor: progress; color: var(--ji-shiro); box-shadow: -5px 0 0 0 var(--midori), 5px 0 0 0 var(--beni); }
 .f[data-okurichuu] .f-hako::before, .f[data-okurichuu] .f-hako::after { transform: scaleX(0); } .f[data-okurichuu] .f-hako :read-only { background: none; border-bottom-color: var(--sen); color: var(--ji2); } .f[data-okurichuu] .f-rei button:disabled, .f[data-okurichuu] :is(.f-kesu, .f-tasu) { color: var(--ji2); box-shadow: none; }
 .f[data-okurenai] .f-okuru { box-shadow: 0 0 0 0 var(--midori), 12px 0 0 0 var(--beni); } .f[data-okurenai] .f-shirase { padding: 14px 18px 13px; background: rgb(98 95 92 / .10); box-shadow: 10px 0 0 0 var(--beni); color: #7a2f49; font-weight: 700; } .f[data-okurenai] .f-shirase a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (prefers-reduced-motion: no-preference) { .js:not([data-ugoki="tomeru"]) .f[data-okurichuu] .f-okuru { animation: f-matsu .9s var(--kasanaru) infinite alternate; } }
@@ -407,10 +410,10 @@ details[open] > summary::before { transform: rotate(0deg); } summary:hover::afte
    行ごとに左（.g）と右（.m）の升を置く。--hanare 1 で離れ、0 で重なる。
    両方にある行は重なって白く、片方だけの行には色が残る。
    同じ文どうしは <span> に入れると、重なって1つの墨の字になる。ちがう文を並べるときは .tomaru（字は動かず、光だけが来る） */
-.utsushi { --hanare: 1; --haba-u: 62%; position: relative; isolation: isolate; padding: 12px 0; color: var(--ji); background: url(../img/kabe.webp) 0 0 / 640px, var(--kabe-ji); background-blend-mode: multiply; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; --ji: #fbf9f5; --ji2: #f1ede5; --sen: rgb(251 249 245 / .42); --waku: #fff; }
+.utsushi { --hanare: 1; --haba-u: 62%; position: relative; isolation: isolate; padding: 12px 0; color: var(--ji); background: url(../img/kabe.webp) 0 0 / 640px, var(--kabe-ji); background-blend-mode: multiply; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; --ji: var(--ji-shiro); --ji2: #f1ede5; --sen: rgb(251 249 245 / .42); --waku: #fff; }
 .utsushi[data-tsukami] { cursor: grabbing; }
 .u-gyo { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 0 !important; }
-.u-gyo > .g, .u-gyo > .m { --ji: #21201e; --ji2: #3b3833; --sen: rgb(66 63 60 / .5); --waku: #21201e; position: relative; grid-area: 1 / 1; width: var(--haba-u); min-height: 48px; margin: 0; padding: 11px 24px 10px; line-height: 1.6; color: var(--ji); }
+.u-gyo > .g, .u-gyo > .m { --ji: var(--sumi); --ji2: var(--sumi2); --sen: rgb(66 63 60 / .5); --waku: var(--sumi); position: relative; grid-area: 1 / 1; width: var(--haba-u); min-height: 48px; margin: 0; padding: 11px 24px 10px; line-height: 1.6; color: var(--ji); }
 .u-gyo > .g { justify-self: start; left: calc((1 - var(--hanare)) * (100% - var(--haba-u)) / 2); }
 .u-gyo > .m { justify-self: end; right: calc((1 - var(--hanare)) * (100% - var(--haba-u)) / 2); }
 .u-gyo > .g > span { color: var(--ji-g); mix-blend-mode: multiply; } .u-gyo > .m > span { color: var(--ji-m); mix-blend-mode: multiply; }
@@ -426,6 +429,7 @@ details[open] > summary::before { transform: rotate(0deg); } summary:hover::afte
   *, *::before, *::after { background-image: none !important; mix-blend-mode: normal !important; -webkit-mask: none !important; mask: none !important; }
   .men, .hi-g, .hi-m, .u-hi, .tobira, .atama, .menyu, .f-hako, .hk i, .w-hi, .te-ran, .b-ran { outline: 1px solid CanvasText; outline-offset: -1px; }
   summary::before, summary::after, .ai::before, .ai::after, .shizuka::before, .shizuka::after, .atama-menyu i::before, .atama-menyu i::after, .atama-nav a[aria-current]::before, .atama-nav a[aria-current]::after, .tomeru i::before, .tomeru i::after, .b-ul > li::before, .d-mokuji a[aria-current]::before { forced-color-adjust: none; background: CanvasText !important; }
+  [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], input:checked + span, main [aria-current] { outline: 3px solid Highlight; outline-offset: 1px; }
 }
 
 /* 光の足し算が使えない古いブラウザ：別の掛け合わせ（screen）で、同じくらいの明るさにする */
@@ -475,6 +479,7 @@ details[open] > summary::before { transform: rotate(0deg); } summary:hover::afte
   html, html body { background: #fff !important; } html body::before, .atama, .menyu, .skip, .d-mokuji, .d-cta .b-saki, .tomeru, .f-rei, .f-okuru, .maku { display: none !important; }
   html body { --ji: #000; --ji2: #333; --sen: #999; --r: 0px; color: #000; font-size: 10.5pt; line-height: 1.75; }
   main.m, .han, .d-atama, .d-hon, .d-lead { display: block; padding: 0; margin: 0; max-width: none; } .men, .d-hon > .s2, .d-kanren, .ashi, .d-atama > .b-zu { --ji: #000; --ji2: #333; --sen: #999; background: none !important; box-shadow: none; padding: 0 0 7mm; color: #000; } .men::before, .men::after, .s2::before, .s2::after, .d-kanren::before, .d-kanren::after { display: none !important; }
+  h2, h3, h4, .s-midashi, .b-h, summary { break-after: avoid; } figure { break-inside: avoid; }
   .d-dai { font-size: 22pt; } .s-midashi { font-size: 15pt; margin: 6mm 0 3mm; break-after: avoid; } .b-dan > li, .b-dl > div, tr, figure, .t { break-inside: avoid; } .b-hyou thead { display: table-header-group; } .b-hyou thead th { position: static; } a { text-decoration-color: #999; }
   .ashi { border-top: .35mm solid #000 !important; padding-top: 3mm !important; font-size: 8pt; line-height: 1.6; break-inside: avoid; } .ashi nav, .ashi-soko a, .ashi .shizuka { display: none; } .ashi-kumi, .ashi-soko { display: block; padding: 0; margin: 0; border: 0; } .ashi p, .ashi address, .ashi .ashi-mamoru { margin: 0 !important; font-size: 8pt; line-height: 1.6; } .ashi-soko { display: none; } .ashi-kumi > div:first-child { display: grid; grid-template-columns: 62mm 1fr; column-gap: 8mm; padding: 0; } .ashi-kumi > div:first-child > * { grid-column: 2; } .ashi-kumi > div:first-child > .ashi-na { grid-column: 1; grid-row: 1 / span 4; } .ashi .ashi-na, .ashi .ashi-na a { font-size: 11pt; } .ashi .ashi-na [lang] { display: block; font-size: 8pt; margin: 0; }
 }

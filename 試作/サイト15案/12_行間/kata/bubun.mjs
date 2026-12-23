@@ -36,16 +36,16 @@ ${H.KUMI.map(k => `<p class="me-kumi">${k.na}</p>\n<ul>\n${k.p.map(([n, , t]) =>
 }
 
 export function ashi(p, H) {
-  const f = H.K.footer;
+  const f = H.K.footer, ima = h => h === p.name + '.html' ? ' aria-current="page"' : '';
   return `<footer class="ashi" id="ashi">
 <div class="as-naka">
 <nav class="as-nav" aria-label="ページの案内">
-${f.cols.map(c => `<div class="as-kumi"><p class="as-oya"><a href="${c.href}">${c.t}</a></p><ul>${c.items.map(i => `<li><a href="${i.href}">${i.t}</a></li>`).join('')}</ul></div>`).join('\n')}
+${f.cols.map(c => `<div class="as-kumi"><p class="as-oya"><a href="${c.href}"${ima(c.href)}>${c.t}</a></p><ul>${c.items.map(i => `<li><a href="${i.href}"${ima(i.href)}>${i.t}</a></li>`).join('')}</ul></div>`).join('\n')}
 </nav>
 <div class="as-kaki">
 <p>京都市　<span class="nb">公認会計士登録番号 40449</span>　<span class="nb">近畿税理士会 所属</span></p>
 <p>公認会計士法と税理士法による守秘義務を負っています。</p>
-<ul class="as-sue"><li><a href="sitemap.html">サイトマップ</a></li><li><a href="about.html#terms">お取引にあたって</a></li><li class="as-ugoki"><button type="button" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul>
+<ul class="as-sue"><li><a href="sitemap.html"${ima('sitemap.html')}>サイトマップ</a></li><li><a href="about.html#terms">お取引にあたって</a></li><li class="as-ugoki"><button type="button" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul>
 </div>
 </div>
 <p class="as-na"><a href="index.html" data-p="index" aria-label="佐藤健司公認会計士事務所 トップへ"><span class="as-ji">佐藤健司公認会計士事務所</span></a></p>

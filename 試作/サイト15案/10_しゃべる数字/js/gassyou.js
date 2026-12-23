@@ -66,7 +66,7 @@ export const NARABI = {
 
 const PAD = 14, KABE = '#DDBB1E', MA = [.46, .4, .35, .3, .26, .22, .2, .18, .16, .62];   // MA … 次の1台がしゃべりだすまでの秒
 
-// ── 窓の言葉：16×16 の点の字を、横につないで1つの形にする ──────────
+// ── 窓の言葉：16×16 の点の字を、横につないで1つの形にする
 const hankaku = c => /[ -~]/.test(c);
 function ten(p, c, ox, oy, kaiten) {
   const h = MOJI[c]; if (!h) return;
@@ -111,7 +111,7 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
   };
   O = DAI.map(mk);
 
-  // ── 場所 ─────────────────────────────
+  // ── 場所
   function resize() {
     B = basho(); N = narabi(); dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(B.W * dpr); canvas.height = Math.round(B.H * dpr);
@@ -136,7 +136,7 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
     return new DOMMatrix().translate(X, Y).rotate(o.p.r * (1 - .7 * Math.max(0, Math.min(1, o.m))) + o.h * (o.i % 2 ? 1.6 : -1.6)).scale(S * (1 + .014 * o.o), S * (1 - .028 * o.o)).translate(-o.d.w / 2, -o.d.h);
   }
 
-  // ── 描く ─────────────────────────────
+  // ── 描く
   function souKaku(c, L) {
     c.lineJoin = c.lineCap = 'round';
     for (const s of L) {
@@ -240,7 +240,7 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (yuka) yuka(ctx); ctx.restore();
   }
 
-  // ── 動き ─────────────────────────────
+  // ── 動き
   function bane(o, k, vk, to, tsuyoi, g, dt) { const a = (to - o[k]) * tsuyoi - o[vk] * g; o[vk] += a * dt; o[k] += o[vk] * dt; if (Math.abs(to - o[k]) < .0012 && Math.abs(o[vk]) < .012) { o[k] = to; o[vk] = 0; return false; } return true; }
   function iu(o, { te = .017, ts = .26 } = {}) {              // 数字を言葉に変える
     o.ot = 1; ato(.1, () => { if (!o.osu) o.ot = 0; }); o.hv += 5.2; if (o.def.kata === 'temawashi' || o.def.kata === 'reji' || o.def.kata === 'pen') { o.b = 0; o.bv = 0; } o.bt = 1; if (o.def.kata === 'pen') ato(.14, () => { o.bt = 0; });

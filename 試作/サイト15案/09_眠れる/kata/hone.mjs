@@ -11,7 +11,7 @@ const TOBASU = '<(textarea|option|svg|script|style)\\b[\\s\\S]*?<\\/\\2>|<[^>]*>
 const SAGASU = new RegExp(`(${TOBASU})|（?J-SOX）?|連結キャッシュ・フロー計算書|${KAZU}`, 'g');
 export const totonoeru = s => s.replace(SAGASU, (m, t) => t || KIRU[m] || `<span class="nw">${m}</span>`)
   .replace(/(<(p|dd|dt|li|td|th|span|strong)\b[^>]*>)<a (?=[^>]*>(?:(?!<\/a>).)*<\/a>[。、]?<\/\2>)/g, '$1<a data-hitori ')   // 1本だけのリンクは、押せる範囲を上下に広げる
-  .replace(/(<a\b[^>]*>)((?:(?!<\/a>)[\s\S])*<span class="nw">(?:(?!<\/a>)[\s\S])*)<\/a>/g, (m, a, x) => /^<span class="(?!nw)/.test(x) ? m : `${a}<span>${x}</span></a>`)   // 押す所の中の字は、ひとまとめ
+  .replace(/(<a\b[^>]*>)((?:(?!<\/a>)[\s\S])*<span class="nw">(?:(?!<\/a>)[\s\S])*)<\/a>/g, (m, a, x) => /^<span class="(?!nw)|<(p|d[ltd]|div|[uo]l|table|figure|h[1-6])\b/.test(x) ? m : `${a}<span>${x}</span></a>`)   // 押す所の中の字は、ひとまとめ（段落や表を持つカードは、包まない）
   .replace(/<a\b([^>]*)>((?:(?!<\/a>)[\s\S])*)<\/a>/g, (m, at, x) => /\.pdf\b/.test(at) && !/ data-bun/.test(at) && /PDF/.test(x.replace(/<[^>]*>/g, '')) ? m.replace('<a', '<a data-bun') : m)   // 文に PDF とあれば、印は重ねない
   .replace(/(<figure\b[^>]*?) role="group"/g, '$1');   // figure は、名前（aria-label）だけで図と伝わる
 export const hone = (p, H, o = {}) => {

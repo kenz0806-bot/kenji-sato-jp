@@ -20,15 +20,23 @@ const moji = s => String(s ?? '').replace(/<[^>]+>/g, '');
 // 終わりの「。」「？」を、読み上げだけに残す（目には、漆の「？」「。」が見える）
 export const shimeru = s => String(s ?? '').replace(/([。？?])\s*$/, '<span class="vh">$1</span>');
 // 問いかけの文だけ、句点をわずかに大きく。タグの中と、図・欄の中には触らない
-export const toikake = html => { let tobasu = 0; return String(html).split(/(<[^>]+>)/).map(t => { if (t[0] === '<') { if (/^<(svg|textarea|button|h[1-6]|summary|title)\b/i.test(t)) tobasu++; else if (/^<\/(svg|textarea|button|h[1-6]|summary|title)>/i.test(t)) tobasu = Math.max(0, tobasu - 1); return t; } return tobasu ? t : t.replace(/([一-龠々ァ-ヶー]{0,4}[ぁ-ん]{0,6}か)。/g, '<span class="kk">$1<span class="k-maru">。</span></span>'); }).join(''); };
-// 段落の終わりの文節を、ひとかたまりにする（最後の行に、1〜2字だけが落ちない）
-export const shimekukuri = html => String(html).replace(/([^<>]{10,})((?:<\/a>)?<\/(?:p|li|dd|td|figcaption|strong)>)/g, (m, t0, z) => {
-  const t = t0.trimEnd(), k = /((?:お|ご)?[一-龠々ァ-ヶーA-Za-z0-9]{0,12}[ぁ-ん]{0,7}[一-龠々]?[。、）」』]*)$/.exec(t), o = k ? k[1] : '', mae = t.slice(-o.length - 1, -o.length);
-  const kire = (/^[一-龠々]/.test(o) && /[一-龠々]/.test(mae)) || (/^[ァ-ヶー]/.test(o) && /[ァ-ヶー]/.test(mae)) || (/^[A-Za-z0-9]/.test(o) && /[A-Za-z0-9,.\-–〜&]/.test(mae));      // 言葉の途中からになるときは、くくらない
-  return o.length < 3 || o.length > 14 || kire || /&|;/.test(o) ? m : `${t.slice(0, -o.length)}<span class="kk">${o}</span>${z}`;
-});
+export const toikake = html => { let tobasu = 0; return String(html).split(/(<[^>]+>)/).map(t => { if (t[0] === '<') { if (/^<(svg|textarea|button|h[1-6]|summary|title)\b/i.test(t)) tobasu++; else if (/^<\/(svg|textarea|button|h[1-6]|summary|title)>/i.test(t)) tobasu = Math.max(0, tobasu - 1); return t; } return tobasu ? t : t.replace(/([^。]*か)。/g, (m, b) => { const k = b.length <= 9 ? b : owariGo(b); return kk(b, k, '<span class="k-maru">。</span>'); }); }).join(''); };
+// 文の終わりを、言葉の切れ目でひとかたまりにする（最後の行に1〜2字だけが落ちない。言葉の途中でも切れない）
+const kugiru = new Intl.Segmenter('ja', { granularity: 'word' });
+export const owariGo = t => {
+  const W = [...kugiru.segment(String(t).slice(-44))].map(x => x.segment); let o = '', k = '';
+  const TSU = (a, b) => (/[一-龠々]$/.test(a) && /^[一-龠々]/.test(b)) || (/[0-9]$/.test(a) && /^[一-龠々ァ-ヶー]/.test(b)) || (/[ァ-ヶー]$/.test(a) && /^[ァ-ヶー]/.test(b)) || /^(お|ご|各|本|当|全|第|約|も?う|まだ)$/.test(a) || /[（「『【]$/.test(a);      // 前の言葉とひと続きに読む所では、切らない
+  for (let i = W.length - 1; i > 0; i--) {
+    o = W[i] + o; if (o.length > 15) break; if (/^[、。，）」』ー々ぁぃぅぇぉっゃゅょ・\s]/.test(o) || TSU(W[i - 1], W[i])) continue; k = o;
+    if (o.length >= 4 && (/[一-龠々ァ-ヶーA-Za-z0-9]/.test(W[i]) || (W[i].length >= 3 && !/^(しょう|ませ|まし|です|ます)/.test(W[i])))) break;
+  }
+  return k.length >= 3 ? k : '';
+};
+// くくった所のすぐ前の言葉も、途中で切らない
+const kk = (t, k, ushiro = '') => { const mae = t.slice(0, t.length - k.length), n = owariGo(mae), m = n.length <= 10 ? n : ''; return `${mae.slice(0, mae.length - m.length)}${m ? `<span class="kk">${m}</span>` : ''}<span class="kk">${k}${ushiro}</span>`; };
+export const shimekukuri = html => String(html).replace(/([^<>]{10,})((?:<\/a>)?(?:<br>|<\/(?:p|li|dd|td|figcaption|strong)>))/g, (m, t0, z) => { const t = t0.trimEnd(), k = /&[a-z#0-9]*;/.test(t.slice(-20)) ? '' : owariGo(t); return k ? kk(t, k) + z : m; }).replace(/([^<>\s])<a ([^>]*)>([^<>]{2,15}<\/a>[）。]{1,3}<\/(?:p|li|dd|td|figcaption)>)/g, (m, x, z, o) => `${x}<a ${/class="/.test(z) ? z.replace('class="', 'class="kk ') : `class="kk" ${z}`}>${o}`);
 // リンクだけの段落に印を付ける（1行ぜんぶを、押しやすい高さにする）
-export const iki = html => String(html).replace(/<(p|dd)((?: [^>]*)?)>(<a (?:(?!<\/a>|<(?:p|dd)[ >]).)*<\/a>。?)<\/\1>/gs, (m, tag, z, a) => /class="/.test(z) ? `<${tag}${z.replace('class="', 'class="b-iki ')}>${a}</${tag}>` : `<${tag} class="b-iki"${z}>${a}</${tag}>`);
+export const iki = html => String(html).replace(/(<figure\b[^>]*?) role="group"/g, '$1').replace(/<(p|dd)((?: [^>]*)?)>(<a (?:(?!<\/a>|<(?:p|dd)[ >]).)*<\/a>。?)<\/\1>/gs, (m, tag, z, a) => /class="/.test(z) ? `<${tag}${z.replace('class="', 'class="b-iki ')}>${a}</${tag}>` : `<${tag} class="b-iki"${z}>${a}</${tag}>`);
 // 文の終わりの文節に、席や印をくっつける（行の頭に、印だけが落ちない）
 const kuttsukeru = (html, shirushi) => { const h = '<span class="nb">', i = html.lastIndexOf(h); return i >= 0 && html.endsWith('</span>') && !html.slice(i + h.length, -7).includes('<') ? `${html.slice(0, i)}<span class="nb a-owari">${html.slice(i + h.length, -7)}${shirushi}</span>` : html + shirushi; };
 
@@ -49,7 +57,7 @@ export const urushi = p => `<div class="u" aria-hidden="true"><picture><source s
 // 答えの文の終わりの席。ここに「。」が収まる
 export const seki = (p, ookii) => `<span class="a-seki" data-seki aria-hidden="true"><picture><source srcset="img/wa-${maruE(p)}${ookii ? '' : '-s'}.avif" type="image/avif"><img src="img/wa.webp" alt="" width="${ookii ? 560 : 120}" height="${ookii ? 560 : 120}" decoding="async"></picture></span>`;
 
-const nagai = p => [...moji(p.hensyu.saisho_no_toi + p.hensyu.shuyaku)].length > 64 ? ' data-nagai' : '';      // 問いと答えが長いページ（スマホで「？」を少し小さくする）
+const nagai = p => [...moji(p.hensyu.saisho_no_toi + p.hensyu.shuyaku)].length > 60 ? ' data-nagai' : '';      // 問いと答えが長いページ（スマホで「？」を少し小さくする）
 const nagasa = s => { const n = [...moji(s)].length; return n <= 20 ? 's' : n <= 38 ? 'm' : 'l'; };
 // 2つの文でできた問い・答えは、文ごとに行を改める
 const bun = (s, H, owari) => { const B = String(s).split(/(?<=。)(?=[^。])/); return B.map((b, i) => { const h = i < B.length - 1 ? H.nb(b) : owari(H.nb(b)); return B.length > 1 ? `<span class="bun">${h}</span>` : h; }).join(''); };
@@ -58,7 +66,9 @@ export const toi = (p, H, nokosu) => { const t = p.hensyu.saisho_no_toi, o = !no
 export const kotae = (p, H, s) => { const a = p.hensyu.shuyaku, o = /。$/.test(a); return bun(o ? a.slice(0, -1) : a, H, h => kuttsukeru(h, (o ? '<span class="vh">。</span>' : '') + s)); };
 
 // 題。英語が大きいページは、日本語のほうを題にする（英語は読み上げと検索のために残す）
-export const dai1 = (p, H) => { const h = p.hero; return h.enMain && h.h1 ? `<h1 class="d-dai">${H.dai(h.h1, h.h1Kire || h.kire)}</h1><p class="vh"><span lang="en">${h.en}</span>${h.vh || ''}</p>` : H.dai1(p); };
+const daiSoe = (p, h) => { h = h.replace(/（([^（）<>]*)<\/span><span class="nb">([^（）<>]*)）/g, '（$1$2）'); return /^sample-/.test(p.name) ? h.replace(/<span class="nb">(説明用サンプル<\/span><\/h1>)/, ' <span class="nb d-soe">$1') : p.name === 'candidate' ? h.replace('<span class="nb">佐藤 健司</span>', '<span class="nb d-na">佐藤 健司</span> ') : h; };      // 題の中の、名前と肩書き・見本の断りを、字の間で分ける
+export const dai1 = (p, H) => daiSoe(p, dai0(p, H));
+const dai0 = (p, H) => { const h = p.hero; return h.enMain && h.h1 ? `<h1 class="d-dai">${H.dai(h.h1, h.h1Kire || h.kire)}</h1><p class="vh"><span lang="en">${h.en}</span>${h.vh || ''}</p>` : H.dai1(p); };
 
 // ── 最初の1画面：題 → 問い → 「？」 → 答え ─────────────────
 // ima の中身を足すときは o.ue（題の下）・o.shita（答えの下）に HTML を渡す
@@ -99,7 +109,7 @@ const sou = s => moji(s).replace(/&[a-z]+;|\s/g, '');
 export const maegaki = (p, H) => { const h = H.lead(p); return p.hensyu ? h.replace(/<(blockquote|p)\b[^>]*>(?:(?!<\/\1>).)*<\/\1>\s*/gs, m => sou(m) === sou(p.hensyu.shuyaku) ? '' : m) : h; };
 // 既定の並び。種類ごとの版面は gyoumu.mjs・yomu.mjs で組みかえる
 export const narabi = (p, H, o = {}) => `${hajimari(p, H, o)}
-${maegaki(p, H).trim() || p.hero.author || p.hero.dates || p.hero.figure ? `<div class="d-lead">${iki(shimekukuri(toikake(maegaki(p, H))))}${H.chosha(p)}${H.atamazu(p)}</div>` : ''}
+${maegaki(p, H).trim() || p.hero.author || p.hero.dates || p.hero.figure ? `<div class="d-lead">${iki(shimekukuri(toikake(maegaki(p, H))))}${H.chosha(p)}${iki(H.atamazu(p))}</div>` : ''}
 ${mokuji(p, H)}
 <div class="d-hon" data-yomu>${H.setsuZenbu(p)}</div>
 ${iki(H.kanren(p))}

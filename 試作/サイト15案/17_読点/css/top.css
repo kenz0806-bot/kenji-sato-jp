@@ -1,8 +1,11 @@
 /* トップ。最初の画面は、3本の行が読点の位置で軸にそろい、巨大な点が同じ軸に1つ。
-   事務所の1文（前半16字）と、すべる文（前半10字）は、どちらも左の余白から軸までを、ちょうど埋める大きさ */
+   題の1文（前半8字）と、すべる文（前半10字）は、どちらも左の余白から軸までを、ちょうど埋める大きさ */
 .m-top{--th:60svh}
-.t-hajime.d-men{--haba0:calc(var(--jiku) - var(--haji));--fh:calc(var(--haba0) / 15.7);--fo:calc(var(--haba0) / 9.44);height:max(100svh,calc(var(--y0) + var(--th) + 55px));overflow:clip}
-.t-dai{position:absolute;left:0;right:0;top:calc(var(--y0) - 1.0 * var(--fo) - 1.0 * var(--fh) - 40px);font-size:var(--fh);line-height:1;white-space:nowrap}
+.t-hajime.d-men{--k:max(1px,min(.0694vw,.111svh));--haba0:calc(var(--jiku) - var(--haji));--fo:calc(var(--haba0) / 9.44);--fh:min(calc(var(--haba0) / 7.77),max(28px,calc(var(--y0) - var(--fo) - 98px)));height:max(100svh,calc(var(--y0) + var(--th) + 55px));overflow:clip}
+.t-dai{font-size:var(--fh);line-height:1;white-space:nowrap}
+.t-copy{position:absolute;left:0;right:0;top:calc(var(--y0) - 1.0 * var(--fo) - 1.0 * var(--fh) - 42px)}
+/* 事務所の名は、題の一部のまま、軸の左の下、資格の上に置く */
+.t-dai small{position:absolute;right:calc(100% - var(--jiku) + var(--g));top:calc(var(--y0) + var(--th) - 52.6 * var(--k));transform:translateY(-100%);font-size:calc(17 * var(--k));line-height:1.95}
 .t-dai .mae{position:absolute;right:calc(100% - var(--jiku) + .1em);white-space:nowrap}
 .t-dai .tou{position:absolute;left:var(--jiku);top:0;width:0;height:0}
 .t-dai .tou-ji{position:absolute;opacity:0}
@@ -26,10 +29,10 @@
 .t-usui.deteiru{opacity:1}
 .t-hajime:has(.t-bun:hover) .t-usui,.t-usui:hover{color:var(--hojo)}
 
-.t-imi{position:absolute;left:0;right:0;top:calc(var(--y0) + var(--th) * .5 - 1.1em);font-size:var(--d4);line-height:1.62}
+.t-imi{position:absolute;left:0;right:0;top:min(calc(var(--y0) + var(--th) * .5 - 1.1em),calc(var(--y0) + var(--th) - 236 * var(--k) - 1.62em));font-size:calc(30.4 * var(--k));line-height:1.62}
 .t-imi .ato-n{display:inline-block}
-.t-dare{position:absolute;right:calc(100% - var(--jiku) + var(--g));top:calc(var(--y0) + var(--th));transform:translateY(-100%);text-align:right;font-size:var(--d1);line-height:1.9;white-space:nowrap}
-.t-sanbon{font-size:1.16rem;line-height:1.95;margin-bottom:21px}
+.t-dare{position:absolute;right:calc(100% - var(--jiku) + var(--g));top:calc(var(--y0) + var(--th));transform:translateY(-100%);text-align:right;font-size:calc(13.84 * var(--k));line-height:1.9;white-space:nowrap}
+.t-sanbon{font-size:calc(18.56 * var(--k));line-height:1.95;margin-bottom:calc(54.2 * var(--k))}
 .t-sanbon a{display:inline-block;text-decoration:none}
 .t-sanbon a span:not(.vh){background:linear-gradient(currentColor,currentColor) 100% 92%/0 1px no-repeat;transition:background-size var(--t4) var(--suberu)}
 .t-sanbon a:hover span:not(.vh){background-size:100% 1px;background-position:0 92%}
@@ -46,13 +49,13 @@
 .t-kimeru{padding-top:var(--m6)!important}
 .t-kaku{margin:var(--m5) var(--haji);display:flex;flex-wrap:wrap;align-items:baseline}
 .t-kaku input{flex:1 1 12em;min-width:0;height:56px;background:none;border:0;border-bottom:1px solid var(--matsu);border-radius:0;font-size:max(16px,1.3rem)}
-.t-rei{margin:var(--m3) var(--haji) 0 var(--migi);font-size:.97rem}
+.t-rei{margin:var(--m3) var(--haji) 0 var(--migi);font-size:1rem}
 .t-rei summary{min-height:44px;padding:8px 0}
 .t-rei-fuda{font-size:var(--d1);color:var(--hojo);margin-right:1em}
 .t-rei-michi span+span::before{content:"、"}
-@media (min-width:900px){.t-jo .t-k{position:absolute;left:var(--haji);top:1.1em}}
+@media print,(min-width:900px){.t-jo .t-k{position:absolute;left:var(--haji);top:1.1em}}
 
-@media (max-width:899px){
+@media screen and (max-width:899px){
   .m-top{--th:min(44svh,calc((100vw - var(--jiku) - 16px) / var(--hb,1.1)))}
   /* 縦組み。文は軸の列を上下にすべり、点は動かない */
   .t-hajime.d-men{--fo:min(calc((var(--y0) - 62px) / 9.75),calc((max(100svh,var(--y0) + 300px) - var(--y0) - 18px) / 11.8),36px);height:max(100svh,calc(var(--y0) + var(--th) + 21px))}
@@ -61,17 +64,20 @@
   .t-bun .mae i,.t-bun .ato i{letter-spacing:-.035em}
   .t-bun .mae{bottom:calc(100% - var(--y0) + 56px + .06em)} .t-bun .ato{top:calc(var(--y0) - 56px + .98em)}
   .t-bun.hakatta i{left:calc(24px - .5em);top:0;width:1em;text-align:center}
-  .t-dai{left:calc(var(--migi) + 24px);right:12px;top:calc(56px + 1.8svh);font-size:clamp(20px,min(3.3svh,7.2vw),28px);line-height:1.42;white-space:nowrap}
+  .t-hajime.d-men{--fd:min(calc((100vw - var(--migi) - 36px) / 8.95),3.9svh);--fsb:clamp(15px,2.1svh,17px);--us:calc(56px + 3.3svh + 3 * var(--fd))}
+  .t-dai{font-size:var(--fd);line-height:1.5}
+  .t-copy{left:calc(var(--migi) + 24px);right:auto;top:calc(56px + 1.8svh)}
   .t-dai :is(.mae,.tou,.ato){position:static;width:auto;height:auto}
   .t-dai .jk{display:block}.t-dai .tou-ji{position:static;opacity:1}.t-dai .ten{display:none}
-  .t-dai .mae .nb:first-child,.t-dai .ato{display:block}
+  .t-dai .ato{display:block}
+  .t-dai small{left:calc(var(--migi) + 24px);right:auto;top:calc(var(--us) + 5.16 * var(--fsb) + max(3px,.9svh));transform:none;font-size:14px;line-height:1.75}
   .t-imi{left:calc(var(--migi) + 24px);right:12px;top:auto;bottom:calc(100% - var(--y0) + 10px);font-size:1.22rem;line-height:1.5}
   .t-imi.jiku .jk{display:block}.t-imi.jiku :is(.mae,.ato){display:inline;writing-mode:horizontal-tb;margin:0}.t-imi.jiku .mae i{letter-spacing:inherit}
   .t-imi.jiku .tou{display:inline;margin:0}.t-imi.jiku .tou-ji{position:static;opacity:1;font-size:1em}.t-imi.jiku .ten{display:none}
   .t-imi .ato-n{display:inline-block}
-  .t-dare{font-size:13px;left:calc(var(--migi) + 24px);right:12px;top:calc(56px + 1.8svh + clamp(20px,min(3.3svh,7.2vw),28px) * 4.26 + 1.7svh);transform:none;text-align:left;line-height:1.75}
-  .t-sanbon{font-size:clamp(15px,2.25svh,17px);line-height:1.72;margin-bottom:max(3px,.9svh)}
+  .t-dare{font-size:13px;left:calc(var(--migi) + 24px);right:12px;top:var(--us);transform:none;text-align:left;line-height:1.75}
+  .t-sanbon{font-size:var(--fsb);line-height:1.72;margin-bottom:calc(max(3px,.9svh) + 25px)}
   .t-hoka{display:none}
-  .t-usui{width:44px;height:44px}.t-usui .ten{left:15px;top:15px;height:12px}
+  .t-usui{width:44px;height:44px}.t-usui .ten{left:13px;top:16px;height:11px}
   .t-setsumei,.t-na{margin-left:var(--migi)}.t-k{display:block;margin-left:var(--migi)}
 }

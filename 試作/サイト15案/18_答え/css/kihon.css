@@ -52,6 +52,7 @@ small{font-size:var(--ko)}
 :focus-visible{outline:3px solid var(--tame);outline-offset:5px;border-radius:3px}
 .nb{display:inline-block}
 .kk{white-space:nowrap}      /* 段落の終わりと、問いかけの終わり。1字だけ次の行へ落とさない */
+.b-hyou .kk,figcaption .kk{white-space:normal}
 .vh{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);opacity:0;white-space:nowrap}
 .b-id{display:block;height:0;scroll-margin-top:calc(var(--atama) + 24px)}
 .skip{position:fixed;z-index:90;left:var(--yoko);top:0;padding:.6em 1.4em;background:var(--urushi);color:var(--wara);border-radius:0 0 999px 999px;transform:translateY(-110%);text-decoration:none}
@@ -64,9 +65,9 @@ a{--sen:underline;--senk:#7B271670;--sent:1px;color:inherit;text-decoration:var(
 a .nb,.b-saki .s-dai{text-decoration:var(--sen) var(--senk) var(--sent);text-underline-offset:.32em;transition:text-decoration-color var(--fureru)}      /* 文節の箱にも、同じ線を引く */
 @media(hover:hover){a:hover{--senk:var(--fuchi);--sent:2px;color:var(--tame)}}
 a:active{color:var(--fuchi)}
-a[data-soto]::after{content:"";display:inline-block;width:.72em;height:.72em;margin:0 .1em 0 .28em;background:var(--hirata) center/contain no-repeat;vertical-align:-.02em}   /* 外へ出る：開いた輪 */
+a[data-soto]::after{content:"\2060";padding-left:.72em;margin:0 .1em 0 .28em;background:var(--hirata) 0 calc(50% + .04em)/.72em .72em no-repeat}   /* 外へ出る：開いた輪 */
 a[data-pdf]::after{content:"PDF";font:700 13px/1 var(--go);letter-spacing:.06em;margin-left:.5em;color:var(--tame)}
-main a[data-yonda]:not(.d-tsugi a):not(.b-urushi)::after{content:"";display:inline-block;width:.5em;height:.5em;margin-left:.24em;background:var(--tojita) center/contain no-repeat;vertical-align:-.02em}   /* 読んだ：閉じた輪 */
+main a[data-yonda]:not(.d-tsugi a):not(.b-urushi)::after{content:"\2060";padding-left:.5em;margin-left:.24em;background:var(--tojita) 0 calc(50% + .14em)/.5em .5em no-repeat}   /* 読んだ：閉じた輪 */
 
 /* ── 小さな漆の粒。「？」→「。」の12コマ。開くと閉じる ── */
 .tsubu,.t-toi:not(:has(>.k-dai))::after,.t-toi>.k-dai::after{content:"";display:inline-block;flex:none;width:1.3em;height:1.8056em;background:var(--tsubu) 0 0/1200% 100% no-repeat;transition:background-position .46s steps(11)}
@@ -86,6 +87,7 @@ details[open]>summary .t-toi::after,details[open]>summary .t-toi>.k-dai::after,.
 .atama>*{pointer-events:auto}
 .atama::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;pointer-events:none;background:linear-gradient(var(--wara) 62%,#E8DDC000);opacity:0;transition:opacity .3s}
 html[data-okutta] .atama::before{opacity:1}
+html[data-okutta]:not([data-menyu]) :is(.a-na,.a-ask,.a-menyu){background:var(--wara)}      /* 下を通る字が、頭の字と重ならない */
 .a-na{--sen:none;margin-right:auto;min-height:44px;display:flex;align-items:center;font:700 var(--k)/1.3 var(--min);letter-spacing:.06em;text-decoration:none;white-space:nowrap}
 .a-na br{display:none}
 .a-ask,.a-menyu{min-height:44px;display:inline-flex;align-items:center;gap:.35em;font-size:var(--k);text-decoration:none;transition:opacity .3s,visibility .3s}
@@ -120,6 +122,8 @@ html[data-kaiteiru]:not([data-menyu]) .atama,html[data-kaiteiru] .d-mokuji{opaci
 .d-label,.d-en,.s-en{font:500 var(--ko)/1.6 var(--go);letter-spacing:.04em;color:var(--sumi)}
 .d-label,.d-en,.s-en{display:none}                                             /* 英語の小見出しは、画面には出さない */
 .d-dai{font-size:var(--d3);line-height:1.42;margin-top:.22em;text-wrap:balance}
+.d-soe{font-size:.7071em;margin-left:.8em;color:var(--sumi)}
+.d-na{margin-right:.45em}
 .d-dai2{font:700 var(--d2)/1.6 var(--min);margin-top:.4em}
 .d-hi{margin:var(--d2) 0 0;font-size:var(--ko);color:var(--sumi);line-height:1.7}
 .d-lead{margin:var(--d5) 0 0 var(--hidari);max-width:var(--hon)}
@@ -456,6 +460,7 @@ html:not(.js) .sagasu{display:none}
   .a-na br{display:inline}
   .a-ask,.a-menyu{font-size:14px}
   .d-dai{font-size:var(--d2)}
+  .d-soe{display:block;margin:.3em 0 0}
   .d-dai2{font-size:calc(var(--k)*1.1892)}
   .d-lead{margin:var(--d3) var(--yoko) 0;max-width:none}
   .d-mokuji{margin:var(--d4) var(--yoko) 0}
@@ -549,6 +554,6 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
   details>*{opacity:1!important}
   .b-hyou{overflow:visible!important}
   a{text-decoration-color:#0006}
-  main a[href^="http"]::after{content:"（" attr(href) "）";font-size:8pt;background:none;width:auto;height:auto;word-break:break-all}
+  main a[href^="http"]::after{content:"（" attr(href) "）";font-size:8pt;background:none;padding:0;margin:0;word-break:break-all}
   .ashi{padding:8mm 0 0}
 }

@@ -16,6 +16,14 @@ html:not(.js) .e .men.kaesu>.ura{display:none}
 main{line-break:strict;word-break:auto-phrase}
 .vh{letter-spacing:-1em}
 .tategaki{writing-mode:vertical-rl;text-orientation:mixed}
+h1.tategaki{min-height:calc(var(--ji,0)*1em)}
+[data-utsusu]{min-width:44px;justify-content:center}
+.b-saki button{display:block;width:100%;min-height:56px;text-align:left;font-weight:700}
+.js .b-saki button[hidden]{visibility:hidden}
+@media (hover:hover){
+.b-saki button:hover{box-shadow:inset 0 -5px 0 currentColor}
+}
+.b-shutten a{border-block:9px solid transparent;background-clip:padding-box}
 .e .m2,.shitsumon .m2{font-size:var(--d2p,var(--d2));line-height:1.14}
 .g-s .m3,.e .m3{font-size:var(--d3p,var(--d3));line-height:1.32}
 .g-s .m4,.e .m4{font-size:var(--d4p,var(--d4));line-height:1.7}
@@ -157,10 +165,11 @@ code{font-family:inherit}
 .ryoumen h2>span{min-height:0;padding:4px 8px 24px 20px}
 .gyou>summary{grid-template-columns:clamp(44%,var(--x),56%) minmax(0,1fr);min-height:0}
 .gyou .m4 .g-no{display:block;font-size:16px;line-height:1.4;margin:0}
-.gyou .m4 .nb{display:inline;white-space:normal}
+.gyou .m4 .nb{white-space:normal}
 .gyou>summary>.ka{padding-right:44px}
 .gyou .masu{right:14px}
-.g-mokuji .nb{display:inline;white-space:normal}
+.g-mokuji .nb{white-space:normal}
+.b-hyou thead th{white-space:nowrap}
 .gyou>summary>span{padding:20px 16px 22px 20px}
 .gyou>.t-naka{grid-template-columns:minmax(0,1fr);gap:1em;padding:28px 20px 34px}
 .bamen,.shitsumon,.dougu{grid-template-columns:minmax(0,1fr);min-height:0}
@@ -539,7 +548,7 @@ code{font-family:inherit}
 .saki-retsu p:last-child{border-bottom:1px solid var(--sen)}
 .saki-retsu p>a:only-child{display:inline-flex;min-height:44px;align-items:center;font-weight:700}
 @media (max-width:1000px){
-.a-iaudit .tate-dai .m2.tategaki{writing-mode:horizontal-tb;margin:auto 0 0;font-size:min(14vw,8.2svh)}
+.a-iaudit .tate-dai .m2.tategaki{writing-mode:horizontal-tb;min-height:0;margin:auto 0 0;font-size:min(14vw,8.2svh)}
 .tate-shu .tategaki{writing-mode:horizontal-tb;margin:auto 0;font-size:clamp(24px,6.8vw,40px)}
 .go{font-size:min(16vw,9svh)}
 .go-oshi small{left:14px;top:8px}
@@ -625,7 +634,7 @@ code{font-family:inherit}
 .nokoru li:last-child{border-bottom:1px solid var(--sen)}
 .nokoru small{font:500 14px/1.6 var(--g);margin-left:1.2em}
 @media (max-width:1000px){
-.a-lease .tate-dai .m2.tategaki{writing-mode:horizontal-tb;font-size:min(13.4vw,7.1svh);line-height:1.18;margin:auto 0 0}
+.a-lease .tate-dai .m2.tategaki{writing-mode:horizontal-tb;min-height:0;font-size:min(13.4vw,7.1svh);line-height:1.18;margin:auto 0 0}
 .e.a-lease .men.tate-dai{padding-top:10px;padding-bottom:12px}
 .a-lease .tate-shu .tategaki{writing-mode:horizontal-tb;font-size:clamp(23px,6.4vw,38px);margin:auto 0}
 .kamoku>span{font-size:17px;margin:4px 0}
@@ -825,7 +834,8 @@ code{font-family:inherit}
 .roku .m3{font-size:var(--d3)}
 .roku .men{padding:26px var(--s) 28px}
 .iki>li>a{min-height:88px;grid-template-columns:clamp(44%,var(--x),56%) minmax(0,1fr)}
-.iki .nb{display:inline;white-space:normal}
+.iki .nb{white-space:normal}
+.iki strong{flex-wrap:wrap;align-content:center}
 .iki a>*{padding:16px 14px 16px 20px;font-size:15px}
 .iki a>.m4{font-size:19px}
 .iki a>.ka::after{display:none}
@@ -870,6 +880,7 @@ code{font-family:inherit}
 .hoka-fuda>a:active{box-shadow:inset 0 0 0 4px currentColor}
 .mihon2>*{padding:calc(var(--s)*1.1)!important}
 .mihon{position:relative}
+.mihon-iku{display:flex;align-items:center;min-height:44px}
 .mihon-iku::after{content:"";position:absolute;inset:0;z-index:1}
 .mihon{display:flex;flex-direction:column;gap:.7em;flex:1;padding:calc(var(--s)*.7);line-height:1.6;transition:transform var(--t3) var(--okiru);box-shadow:-1px 1px 1px rgb(4 20 48/.12),-14px 18px 22px -10px rgb(4 20 48/.3)}
 @media (hover:hover){
@@ -882,10 +893,10 @@ code{font-family:inherit}
 .hidori>span::before{content:"";position:absolute;left:-6px;top:.75em;width:18px;height:2px;background:currentColor}
 .hidori .omona{font-weight:700}
 .koutei{display:grid;gap:0;margin:14px 0}
-.koutei>span{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.2em repeat(3,minmax(0,.52fr));align-items:center;min-height:62px;border-top:1px solid var(--sen);font-size:16px;position:relative}
+.koutei>span{display:grid;grid-template-columns:42px minmax(0,1fr) 56px repeat(3,minmax(0,.52fr));align-items:center;min-height:62px;border-top:1px solid var(--sen);font-size:16px;position:relative}
 .koutei em,.koutei i{font-style:normal}
-.koutei .ko-atama{min-height:40px;border:0;font-size:14px}
-.koutei .obi{grid-column:calc(3 + var(--f))/calc(3 + var(--t));grid-row:1;height:26px;background:currentColor}
+.koutei .ko-atama{min-height:40px;border:0;font-size:14px;white-space:nowrap}
+.koutei .ko-obi{grid-column:calc(3 + var(--f))/calc(3 + var(--t));grid-row:1;height:26px;background:currentColor}
 .koutei .omona{font-weight:700}
 .koutei>span:last-child{border-bottom:1px solid var(--sen)}
 .hikitsugi{display:grid;grid-template-columns:1fr 1fr}
@@ -914,8 +925,8 @@ code{font-family:inherit}
 .hoka-fuda .m4.tategaki{writing-mode:horizontal-tb;font-size:20px}
 .mihon2>*{padding:28px var(--s)!important}
 .mihon{padding:22px 18px}
-.koutei>span{grid-template-columns:1.8em minmax(0,1fr) 3em repeat(3,minmax(0,.3fr));font-size:15px}
-.koutei .ko-atama{font-size:13px}
+.koutei>span{grid-template-columns:22px minmax(0,1fr) 44px repeat(3,minmax(0,.46fr));font-size:14px}
+.koutei .ko-atama{font-size:13px;letter-spacing:-.04em}
 .hidori>span{grid-template-columns:5.2em 1fr;font-size:15px;padding-left:16px}
 .hidori{min-height:360px}
 .hikitsugi>div{padding:20px 16px 32px 20px}
@@ -1021,13 +1032,12 @@ code{font-family:inherit}
 .keiken .m4{font-size:clamp(21px,1.9vw,30px)}
 .senmon-retsu{min-height:min(56svh,430px)}
 .senmon{justify-content:flex-end}
-.a-kansa .kansa-dai{justify-content:space-between;padding-bottom:0}
-.a-kansa h1{position:relative}
+.a-kansa .kansa-dai{justify-content:space-between;padding-bottom:0;position:relative}
 .kansa-ji{display:grid;grid-template-columns:repeat(5,1fr);font:500 min(18.4vw,34svh)/1.06 var(--m)}
 .kansa-ji span{text-align:center}
 .kansa-ji span:first-child{text-align:left}
 .kansa-ji span:last-child{text-align:right}
-.a-kansa .en-chi{position:absolute;right:0;top:-34px;font-size:18px;bottom:auto}
+.a-kansa .en-chi{position:absolute;right:var(--s);top:20px;font-size:18px;line-height:27px;bottom:auto}
 .kansa-shita{flex-direction:row!important;justify-content:space-between;gap:var(--s);align-items:stretch}
 .kansa-bun{display:flex;flex-direction:column;justify-content:space-between;gap:1em}
 .kansa-bun .m3{font-size:min(3.5vw,6.4svh)}
@@ -1185,7 +1195,10 @@ code{font-family:inherit}
 .ko-ji{grid-area:1/1/3/2;align-self:center;font-size:min(10.6vw,5.6svh);white-space:nowrap}
 .ko-fuda{grid-area:1/2;align-self:end}
 .ko-soe{grid-area:2/2;margin-top:.1em!important}
-.ko-iku{gap:4px!important}
+.ko-iku{gap:2px!important}
+.e.a-kouho .men.ko-iku{padding-block:min(14px,1.2svh)}
+.ko-iku .tobira{min-height:48px}
+.ko-iku .ln{line-height:1.4}
 .kei-retsu{grid-template-columns:minmax(0,1fr);gap:1.4em}
 .kei-dai .m2{font-size:min(13vw,60px)}
 .keiken-kumi{min-height:0}

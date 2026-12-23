@@ -50,9 +50,10 @@ const obi = (p, H, nuku = []) => {
   const A = L(p.hero.lead).filter((b, i) => !nuku.includes(i)), T = A.filter(b => b.role === 'take'), N = A.filter(b => b.role !== 'take'), d = p.hero.dates || {};
   const hi = [d.published && `${H.hi(d.published)} 公開`, d.updated && `${H.hi(d.updated)} 更新`].filter(Boolean);
   return `<div class="hd-yo">${T.length ? `<div class="yo-take">${H.blocks(T.filter(b => b.type === 'h'))}<div class="yo-w">${H.blocks(T.filter(b => b.type !== 'h'))}</div></div>` : ''}${N.length ? `<div class="yo-dare">${H.blocks(N)}</div>` : ''}
-<div class="yo-hito">${p.hero.author ? H.block({ type: 'person', ...p.hero.author, career: '' }) : ''}<p class="yo-hi">${hi.concat('').join('<br>')}<span class="yo-fun">読む時間は、約${p.fun}分</span></p></div></div>`;
+<div class="yo-hito">${p.hero.author ? H.block({ type: 'person', ...p.hero.author, career: '' }).replace(/src="[^"]*profile\.jpg"([^>]*?) width="480" height="640"/, 'src="img/profile-s.jpg"$1 width="216" height="288"') : ''}<p class="yo-hi">${hi.concat('').join('<br>')}<span class="yo-fun">読む時間は、約${p.fun}分</span></p></div></div>`;
 };
-const hd = (p, H, cls, naka, nuku) => `<header class="d-atama hd hd-${cls}"><div class="hd-n">${naka}</div>${obi(p, H, nuku)}</header>`;
+// saki：導入の文を、図より先に読む（見た目の順は変わらない）
+const hd = (p, H, cls, naka, nuku, saki) => { const o = obi(p, H, nuku); return `<header class="d-atama hd hd-${cls}"><div class="hd-n${saki ? ' hd-ob' : ''}">${saki ? naka.replace('<div class="zb ', () => o + '<div class="zb ') : naka}</div>${saki ? '' : o}</header>`; };
 // 題の置き場の幅（1440の紙の上で）
 const MW = { 'closing-outsourcing': 600, 'subsidiary-closing': 550, 'accounting-changes-2027': 850, 'jsox-guide': 800, 'jsox-outsourcing': 1000, 'ipo-internal-control': 530, 'ipo-audit-prep': 620, 'sample-closing': 760, 'sample-jsox': 590, 404: 820, journal: 1060, news: 800, sitemap: 800 };
 const mo = (p, H, naka) => `<div class="hd-mo"${MW[p.name] ? ` style="--mw:${MW[p.name]}"` : ''}>${H.michi(p)}${naka}</div>`;
@@ -99,7 +100,7 @@ HD['consolidation-package'] = (p, H) => {
     zb('z-variance', { w: 1440, h: 690, ...e(1440, 636, 560, 1184, 800, 232, 938, 6, 14, 690, 151) }, { w: 390, h: 474, ...e(390, 232, 218, 288, 66, 104, 146, 4, 8, 0, 79) },
       `<figure class="zb-f" id="variance" aria-describedby="variance-chu"><dl class="kara-ul"><div>${fu(`残高 <span class="nb">100万円 → 20万円</span>`, [800, 650], [66, 240, 132], { tag: 'dt', cls: 'chu2 fu-c' })}${fu('率 80%', [800, 456], [66, 136], { tag: 'dd', cls: 'ko fu-c' })}${fu('金額 80万円', [800, 568], [66, 199], { tag: 'dd', cls: 'ko ko-s fu-c' })}</div>
 <div>${fu(`売上 <span class="nb">100億円 → 103億円</span>`, [1184, 650], [272, 240, 150], { tag: 'dt', cls: 'chu2 fu-c' })}${fu('率 3%', [938, 556], [162, 206], { tag: 'dd', cls: 'ko ko-s fu-c1' })}${fu('金額<b>3億円</b>', [1184, 210], [288, 40], { tag: 'dd', cls: 'okii fu-c' })}${fu(H.nb('理由を書いてもらう'), [1184, 392], [288, 128], { tag: 'dd', cls: 'ko fu-c' })}</div></dl>
-${fu('閾値', [1400, 498], [124, 162], { cls: 'ko fu-m2' })}</figure>${fuDen(p.name, [78, 396, 572], [20, 296, 410])}`) + `<p class="hd-chu" id="variance-chu">${f.caption}</p>`);
+${fu('閾値', [1400, 498], [124, 162], { cls: 'ko fu-m2' })}</figure>${fuDen(p.name, [78, 396, 572], [20, 296, 410])}`) + `<p class="hd-chu" id="variance-chu">${f.caption}</p>`, [], 1);
 };
 
 // 18：窓の9つの画素が、棒9本（1本が2万円）になって、子会社の側の空いた所に入る
@@ -130,7 +131,7 @@ HD['subsidiary-closing'] = (p, H) => {
   return hd(p, H, 'sc', mo(p, H, `${daiG(p, H, ['子会社の決算と内部統制は、', 'どこから確かめるか'], { h: 45 })}
 <div class="hd-shu"><p class="hd-dai hd-dai2">${H.nb(le[1].html)}</p></div>${oriru('8社を、確かめる順に並べる', '#dougu')}`) +
     zb('z-junban', { w: 1440, h: 690, mae0: 1, ...P, mae: '<circle class="men" cx="1112" cy="330" r="478"/>' + P.mae }, { w: 390, h: 462, ...S, mae: '<circle class="men" cx="212" cy="214" r="262"/>' + S.mae },
-      `<figure class="zb-f" id="outline-figure" role="group" aria-label="${H.attr(f.alt)}"><ul class="kara-ul">${fu(lab.items[0].html, [728, -6], [22, -4], { tag: 'li', cls: 'ko' })}${fu(lab.items[1].html, [728, 172], [22, 98], { tag: 'li', cls: 'ko' })}</ul>
+      `<figure class="zb-f" id="outline-figure" role="group" aria-label="${H.attr(f.alt)}"><ul class="kara-ul">${fu(lab.items[0].html, [728, -6], [22, -4], { tag: 'li', cls: 'ko' })}${fu(lab.items[1].html, [728, 172], [20, 108], { tag: 'li', cls: 'ko' })}</ul>
 ${fu(nbG(H, ['起票と承認が同じ人で、', 'ほかの人の確認なし']), [1052, 400, 330], [226, 226, 150], { cls: 'riyuu' })}${fu(f.caption, [1052, 512, 290], [226, 334, 150], { tag: 'figcaption', cls: 'chu' })}</figure>${fuDen(p.name, [742, 300, 296], [2, 178, 214])}`), [1]);
 };
 
@@ -143,11 +144,11 @@ HD['accounting-changes-2027'] = (p, H) => {
   const sen = (x0, u, y1, y2, Y) => `<path class="tate" d="M${x0} ${y1}V${y2}${Y ? `M${x0 + u * 2} ${y1}V${Y[0][0]}${Y.map(([, b], n) => `M${x0 + u * 2} ${b}V${Y[n + 1] ? Y[n + 1][0] : y2}`).join('')}` : `M${x0 + u * 2} ${y1}V${y2}`}"/>`;
   return hd(p, H, 'ac', mo(p, H, `${daiG(p, H, ['2027年4月から、', '決算と開示で変わること'], { h: 52 })}
 <p class="hd-shu"><b class="hd-dai hd-dai3">${H.nb(hiku('新リースと後発事象の会計基準は決定、確認書への追加と継続企業の会計基準は、2026年12月16日の時点では案です。'))}</b></p>${oriru('決算月から、始まる日を見る', '#dougu')}`) +
-    zb('z-jiku', { w: 1440, h: 690, mae: '<rect class="men" x="620" y="370" width="1720" height="900"/>' + sen(620, 164, 318, 690), b: g(620, 164, [412, 468, 552, 608], 38) }, { w: 390, h: 640, mae: '<rect class="men" x="-100" y="48" width="700" height="284"/>' + sen(20, 74, 4, 332, [[88, 114], [137, 162], [226, 252], [276, 300]]), b: g(20, 74, [124, 172, 262, 310], 15) },
-      `<figure class="zb-f" id="outline-figure" role="group" aria-label="${H.attr(f.alt)}"><dl class="kara-ul">${jiku.items.map((i, k) => fu(`<dt class="suu">${i.dt}</dt><dd>${i.dd}</dd>`, [632 + k * 328, 308], [28 + k * 148, 0], { tag: 'div', cls: 'zu-hi' })).join('')}</dl>
+    zb('z-jiku', { w: 1440, h: 690, mae: '<rect class="men" x="620" y="370" width="1720" height="900"/>' + sen(620, 164, 318, 690), b: g(620, 164, [412, 468, 552, 608], 38) }, { w: 390, h: 666, mae: '<rect class="men" x="-100" y="48" width="700" height="284"/>' + sen(20, 74, 4, 332, [[88, 114], [137, 162], [226, 252], [276, 300]]), b: g(20, 74, [124, 172, 262, 310], 15) },
+      `<figure class="zb-f" id="outline-figure" role="group" aria-label="${H.attr(f.alt)}">${fu(H.dai(f.title, f.kire), [78, 372], [20, 340], { cls: 'z-na' })}<dl class="kara-ul">${jiku.items.map((i, k) => fu(`<dt class="suu">${i.dt}</dt><dd>${i.dd}</dd>`, [632 + k * 328, 308], [28 + k * 148, 0], { tag: 'div', cls: 'zu-hi' })).join('')}</dl>
 <ul class="kara-ul"><li>${fu(kettei.title, [78, 407], [30, 56], { cls: 'zd zd-g' })}<ul class="kara-ul">${fu(A[0].html, [600, 397], [30, 92], { tag: 'li', cls: 'ko fu-m2' })}${fu(A[1].html, [600, 453], [30, 140], { tag: 'li', cls: 'ko fu-m2' })}</ul></li>
 <li>${fu(an.title, [78, 547], [30, 194], { cls: 'zd zd-g' })}<ul class="kara-ul">${fu(`${B[0].html} <small>${B[0].note}</small>`, [600, 537], [30, 230], { tag: 'li', cls: 'ko fu-m2' })}${fu(B[1].html, [600, 593], [178, 278], { tag: 'li', cls: 'ko fu-m2' })}</ul></li></ul>
-${fu(H.nb(f.caption), [78, 650, 520], [20, 342, 350], { tag: 'figcaption', cls: 'chu' })}</figure>${fuDen(p.name, [980, 0, 392], [44, 396, 304])}`));
+${fu(H.nb(f.caption), [78, 650, 520], [20, 368, 350], { tag: 'figcaption', cls: 'chu' })}</figure>${fuDen(p.name, [980, 0, 392], [44, 422, 304])}`));
 };
 
 // 25：2の5本が、範囲を決める前の5つ。5の5本が、範囲の中で進む5段。範囲の外の1本は消えたまま
@@ -199,7 +200,7 @@ HD['ipo-audit-prep'] = (p, H) => {
 <p class="hd-shu"><b class="hd-dai hd-dai2">${H.nb(le[4].html)}</b><span class="hd-ato">${H.nb(hiku('上場を申請する期の直前2期分（N-2期とN-1期）の財務諸表に、監査証明が必要です。'))}</span></p>${oriru('決算月から、N-2期の開始日を見る', '#dougu')}`) +
     zb('z-niki', { w: 1440, h: 690, ...g(752, 80, 492, -52, 100, 11) }, { w: 390, h: 526, ...g(4, 103, 338, 10, 71, 8) },
       `${fuDen(p.name, [752, 80, 492], [4, 103, 338], { betsu: { haba: 120, naga: 182, muji: true } })}<figure class="zb-f" id="outline-figure" role="group" aria-label="${H.attr(f.alt)}"><ol class="kara-ul">${ki.items.map((i, n) => fu(`<b>${i.html}</b><span class="suu" data-ki="${n}">${D[n][0]}<span class="nb">〜${D[n][1]}</span></span>`, [872, -38 + n * 100], [84, 16 + n * 71], { tag: 'li', cls: 'ki' })).join('')}</ol>
-<ul class="kara-ul">${fu(H.nb(lab.items[0].html), [1166, 30, 200], [286, 60, 96], { tag: 'li', cls: 'ko ki-ya' })}${fu(H.nb(lab.items[2].html), [1186, 122, 190], [302, 128, 84], { tag: 'li', cls: 'ko' })}${fu(H.nb(lab.items[1].html), [1186, 246, 200], [286, 222, 96], { tag: 'li', cls: 'ko' })}</ul>
+<ul class="kara-ul">${fu(H.nb(lab.items[0].html), [1166, 30, 200], [286, 60, 96], { tag: 'li', cls: 'ko ki-ya' })}${fu(H.nb(lab.items[2].html), [1186, 122, 190], [302, 128, 84], { tag: 'li', cls: 'ko' })}${fu(H.nb(lab.items[1].html), [1186, 246, 200], [299, 212, 86], { tag: 'li', cls: 'ko' })}</ul>
 ${fu('3月決算で、<span class="nb">2030年3月期に</span><span class="nb">申請する場合の例</span>', [78, 654], [20, 506, 350], { tag: 'figcaption', cls: 'chu', at: ' data-kirei' })}</figure>`), [4]);
 };
 
@@ -211,7 +212,7 @@ HD['sample-closing'] = (p, H) => {
   return hd(p, H, 'sk', mo(p, H, `${daiG(p, H, ['決算スケジュール表', '説明用サンプル'], { h: 72, sh: 36 }).replace('<span class="gy"><span class="nb">説明用サンプル</span></span>', '<small class="gy">説明用サンプル</small>')}
 <p class="hd-shu"><b class="hd-dai hd-dai2">${H.nb(hiku('子会社の提出日は、親会社がその資料を使う日から逆算します。'))}</b></p>${oriru('作業を1つ選んで、行き着く先を見る', '#dougu')}`) +
     zb('z-hi', { w: 1440, h: 690, mae: '<rect class="obi" x="-900" y="322" width="3240" height="900"/>', b: b(X, (c, l, q) => [c, 501, l, 36, 0, q]), ato: `<path class="hashira" d="${hashira}"/>` }, { w: 390, h: 958, mae: '<rect class="obi" x="-20" y="344" width="440" height="900"/>', b: b(Y, (c, l, q) => [38, c, l, 18, 90, q]), ato: `<path class="hashira" d="${dd.map(d => `M38 ${Y(d)}H58`).join('')}"/>` },
-      `<ol class="kara-ul" aria-label="${buhinNo(setsuNo(p, 's3'), 'steps').alt}">${s.map((i, n) => { const ue = n % 2, r = n > 4; return fu(`<span class="suu">${i.time}</span> <b>${i.title}</b> <span>${i.sub}</span>${i.tag ? ` <em>${i.tag}</em>` : ''}`, [X(i.day), ue ? 450 : 548, n === 5 ? 214 : 0].filter((v, k) => k < 2), [64, Y(i.day) - 13], { tag: 'li', cls: `hi${ue ? ' hi-ue' : ''}${r ? ' hi-m' : ''}${i.main ? ' hi-omo' : ''}`, at: ` data-z="h${n}"` }); }).join('')}</ol>${fuDen(p.name, [1010, -90, 332], [60, 0, 276])}`));
+      `<ol class="kara-ul" aria-label="${buhinNo(setsuNo(p, 's3'), 'steps').alt}">${s.map((i, n) => { const ue = n % 2, r = n > 4; return fu(`<span class="suu">${i.time}</span> <b>${i.title}</b> <span>${i.sub}</span>${i.tag ? ` <em>${i.tag}</em>` : ''}`, [X(i.day), ue ? 450 : 548, n === 5 ? 214 : 0].filter((v, k) => k < 2), [64, Y(i.day) - 13], { tag: 'li', cls: `hi${ue ? ' hi-ue' : ''}${r ? ' hi-m' : ''}${i.main ? ' hi-omo' : ''}`, at: ` data-z="h${n}"` }); }).join('')}</ol>${fuDen(p.name, [1010, -90, 332], [60, 0, 276])}`), [], 1);
 };
 
 // 8と点：縦の4本が優先度の高い課題、横の3本が中、点が低い課題。どれも、その課題へ下りる入口
@@ -373,7 +374,7 @@ const DG = {
   // 委託：3つの欄が、窓の3つの画素を点ける
   'closing-outsourcing': { ato: 's3', f: (p, H) => dg('co', '委託する作業を、1行で書く', '作業を1つ選び、3つの欄を書きます。空いた欄は、まだ決まっていないことです。', `<div class="co"><fieldset class="co-s"><legend>作業</legend><div class="co-k">${['親子間の残高照合', '決算整理の計算', '税効果の計算', '勘定科目の増減の分析', '連結パッケージの確認', '連結精算表の作成', '連結キャッシュ・フロー計算書の作成', '注記の案の作成', '決算短信の原稿の作成', '数値の照合', '監査法人に提出する資料の準備', '質問への回答の案の作成'].map((t, n) => ek(H.nb(t), ` data-co-s="${t}"`, !n)).join('')}</div></fieldset>
 <div class="co-r">${ran('co-0', '元資料', '同じ基準日の、売掛金と買掛金の明細')}${ran('co-1', '成果物', '片方の明細にだけ載っている取引の一覧')}${ran('co-2', '社内で確認する人', '連結担当者')}</div>
-<div class="co-q"><fieldset><legend>${H.nb('誰がやっても同じ結論になり、やり方がマニュアルで決まっているか')}</legend><div class="eks" data-co-q="a">${ek('決まっている', ' data-v="1"', true)}${ek('これから決める', ' data-v="0"')}</div></fieldset><fieldset><legend>${H.nb('どの判断をとるかで、数字が大きく変わるか')}</legend><div class="eks" data-co-q="b">${ek('変わらない', ' data-v="0"', true)}${ek('変わる', ' data-v="1"')}</div></fieldset></div></div>
+<div class="co-q"><fieldset><legend>${H.nb(hiku('誰がやっても同じ結論になり、やり方がマニュアルで決まっている') + 'か')}</legend><div class="eks" data-co-q="a">${ek('決まっている', ' data-v="1"', true)}${ek('これから決める', ' data-v="0"')}</div></fieldset><fieldset><legend>${H.nb('どの判断をとるかで、数字が大きく変わるか')}</legend><div class="eks" data-co-q="b">${ek('変わらない', ' data-v="0"', true)}${ek('変わる', ' data-v="1"')}</div></fieldset></div></div>
 ${kotae(3, 1, 'つとも書けた', '外部に任せてよい仕事です。', '<p data-dm-n></p>')}`) },
   // 増減：金額のものさしの上に、3つの例が立つ
   'consolidation-package': { ato: 's2', f: (p, H) => dg('cp', '閾値を動かして、3つの例を分ける', '金額の閾値を動かすと、理由を書いてもらう例が変わります。金額と率は、説明のための数値です。', `<div class="cp"><div class="cp-b" aria-hidden="true"><span class="cp-s"></span>${[['zan', 80], ['jin', 600], ['uri', 30000]].map(([k, m]) => `<i class="cp-i cp-${k}" style="--x:${R1(Math.log10(m / 10) / 4 * 100)}"></i>`).join('')}</div><input class="rg" type="range" min="0" max="80" value="60" aria-label="金額の閾値" data-cp><p class="cp-j" aria-hidden="true"><span>10万円</span><span>100万円</span><span>1,000万円</span><span>1億円</span><span>10億円</span></p>
@@ -383,8 +384,8 @@ ${kotae(1, 1, '億円', '閾値を1億円にすると、理由を書いてもら
   'intercompany-balances': { ato: 's3', f: (p, H) => dg('ib', '差額18万円を、2枚の請求書でほどく', '親会社の明細にだけある請求書が、2枚あります。子会社の元帳で、1枚ずつ確かめます。', `<div class="ib">${[['0', '請求書 A', '12万円', 6], ['1', '請求書 B', '6万円', 3]].map(([n, a, k, b]) => `<div class="ib-k" data-ib="${n}"><p class="ib-n"><b>${a}</b><span class="suu">${k}</span></p><p class="ib-b" aria-hidden="true">${bou().repeat(b)}</p><fieldset><legend>${H.nb('子会社の元帳に、期末の残高はあるか')}</legend><div class="eks" data-q="a">${ek('ある', ' data-v="1"')}${ek('ない', ' data-v="0"')}</div></fieldset><fieldset><legend>${H.nb('計上した月は、両社で同じか')}</legend><div class="eks" data-q="b">${ek('同じ', ' data-v="1"')}${ek('違う', ' data-v="0"')}</div></fieldset><p class="ib-w" data-w></p></div>`).join('')}</div>
 ${kotae(18, 2, '万円', 'まだ説明できない差です。', '<p data-dm-n></p>')}<div class="ib-t js-dake" data-ib-t></div>`) },
   // 子会社：丸い鍵が、確かめる順に並びかわる
-  'subsidiary-closing': { ato: 's1', f: (p, H) => dg('sc', '8社を、確かめる順に並べる', '会社の鍵を押して、当てはまる事情を選びます。大きさは会社の規模です。数と並びは、説明のための例です。', `<div class="sc"><ol class="sc-o" data-sc-o>${[...'AHBCDEFG'].map(k => `<li data-na="${k}"><button type="button" class="sc-k" style="--r:${HANKEI['ABCDEFGH'.indexOf(k)]}" aria-pressed="${k === 'H'}"><span>${k}社</span><i class="bou"></i></button></li>`).join('')}</ol>
-<fieldset class="sc-j"><legend><b data-sc-na>H社</b>に当てはまる事情</legend>${['人やシステムが変わった', '起票と承認が同じ人で、ほかの人の確認がない', '長期間、評価範囲外'].map((t, n) => ek(H.nb(t), ` data-sc-j="${n}"`, n === 1)).join('')}</fieldset></div>
+  'subsidiary-closing': { ato: 's1', f: (p, H) => dg('sc', '8社を、確かめる順に並べる', '会社の鍵を押して、当てはまる事情を選びます。' + hiku('大きさは会社の規模です。数と並びは、説明のための例です。'), `<div class="sc"><ol class="sc-o" data-sc-o>${[...'AHBCDEFG'].map(k => `<li data-na="${k}"><button type="button" class="sc-k" style="--r:${HANKEI['ABCDEFGH'.indexOf(k)]}" aria-pressed="${k === 'H'}"><span>${k}社</span><i class="bou"></i></button></li>`).join('')}</ol>
+<fieldset class="sc-j"><legend><b data-sc-na>H社</b>に当てはまる事情</legend>${['人やシステムが変わった', hiku('起票と承認が同じ人で、ほかの人の確認がな') + 'い', '長期間、評価範囲外'].map((t, n) => ek(H.nb(t), ` data-sc-j="${n}"`, n === 1)).join('')}</fieldset></div>
 ${kotae(1, 1, '社', 'H社を、2番めに確かめます。', '<p data-dm-n></p>')}`) },
   // 2027年：決算月の鍵を押すと、4つの帯の始まりが動く
   'accounting-changes-2027': { ato: 's1', f: (p, H) => dg('ac', '決算月から、始まる日を見る', '決算月を押すと、最初に適用される期首と、その年度末が出ます。', `<div class="ac">${tsukiBan('決算月', 3)}<div class="ac-e" aria-hidden="true"><p class="ac-j"><span>2027年</span><span>2028年</span><span>2029年</span></p><p class="ac-r"><b>新リース・後発事象</b>${bou()}</p><p class="ac-r"><b>継続企業（案）</b>${bou('bou-w')}</p></div></div>
@@ -393,7 +394,7 @@ ${kotae(1, 1, '社', 'H社を、2番めに確かめます。', '<p data-dm-n></p
   'jsox-guide': { ato: 's3', f: (p, H) => dg('jg', '是正が終わる日から、扱いを見る', '3月決算の会社が、内部統制報告書を6月17日に提出する場合の例です。是正が終わる予定の日を動かします。', `<div class="jg"><div class="jg-e" aria-hidden="true"><i class="bou jg-a"></i><i class="jg-b"></i><span class="jg-h jg-h1">期末日<small>3月31日</small></span><span class="jg-h jg-h2">提出日<small>6月17日</small></span></div><input class="rg" type="range" min="0" max="167" value="58" aria-label="是正が終わる予定の日" data-jg><p class="jg-j" aria-hidden="true"><span>1月1日</span></p></div>
 ${kotae(31, 2, '日前', '2月28日に是正が終わると、期末日の31日前です。', '<p data-dm-n></p>')}`) },
   // J-SOXの委託：4つの欄で1枚の取り決め
-  'jsox-outsourcing': { ato: 's2', f: (p, H) => dg('jo', '委託の取り決めを、1枚にする', '決算整理仕訳の確認手続について、運用状況の評価を委託する例です。欄を空けると、決まっていない留意事項が出ます。', `<div class="jo tape">${[['評価の対象期間', '当期の4月から12月まで', '基本的な要件'], ['どの仕訳から、何件をどう選ぶか', '決算整理仕訳の一覧から。件数と選び方の根拠を残す', '基本的な要件'], ['報告に書く内容', '抜き出した仕訳と、誰が、いつ、何を確認したか', '報告に含める事項'], ['進み具合を確かめる日', '毎月の終わり', '進捗の確認']].map(([a, v, k], n) => `<div class="jo-r"><label for="jo-${n}">${H.nb(a)}</label><input id="jo-${n}" type="text" value="${v}" maxlength="80" autocomplete="off" data-ryui="${k}"><button type="button" class="f-kesu" data-jo-k="${n}" aria-label="${a}を空ける">空ける</button></div>`).join('')}</div>
+  'jsox-outsourcing': { ato: 's2', f: (p, H) => dg('jo', '委託の取り決めを、1枚にする', '決算整理仕訳の確認手続について、運用状況の評価を委託する例です。欄を空けると、決まっていない留意事項が出ます。', `<div class="jo tape">${[['評価の対象期間', '当期の4月から12月まで', '基本的な要件'], ['どの仕訳から、何件をどう選ぶか', '決算整理仕訳の一覧から。件数と選び方の根拠を残す', '基本的な要件'], ['報告に書く内容', '抜き出した仕訳と、誰が、いつ、何を確認したか', '報告に含める事項'], ['進み具合を確かめる日', '毎月の終わり', '進捗の確認']].map(([a, v, k], n) => `<div class="jo-r"><label for="jo-${n}">${H.nb(a)}</label><textarea id="jo-${n}" rows="2" maxlength="80" autocomplete="off" data-ryui="${k}">${v}</textarea><button type="button" class="f-kesu" data-jo-k="${n}" aria-label="${a}を空ける">空ける</button></div>`).join('')}</div>
 ${kotae(4, 1, 'つとも決まった', '委託前に決める欄が、そろいました。', '<p data-dm-n></p>')}`) },
   // 監査を受ける前に：決算月と申請期から、4つの期
   'ipo-audit-prep': { ato: 's3', f: (p, H) => dg('ia', '決算月から、N-2期の開始日を見る', '決算月と、上場を申請する期を選びます。', `<div class="ia"><div class="ia-s">${tsukiBan('決算月', 3)}<div class="ia-n"><p id="ia-l">上場を申請する期（N期）</p><div class="ia-o"><button type="button" class="ek" data-ia="-1" aria-label="1年早くする">−</button><output aria-labelledby="ia-l" data-ia-n>2030年3月期</output><button type="button" class="ek" data-ia="1" aria-label="1年遅くする">＋</button></div></div></div>
@@ -404,7 +405,7 @@ ${kotae(4, 1, 'つとも決まった', '委託前に決める欄が、そろい�
 ${kotae(2, 2, 'つの論点', '次の所から、確かめます。', '')}<div class="b-hyou ic-h js-dake"><table><caption>論点の一覧（たたき台）</caption><thead><tr><th scope="col">記録</th><th scope="col">確かめること</th><th scope="col">担当者</th><th scope="col">期限</th></tr></thead><tbody data-ic-t></tbody></table></div>`) },
   // 決算スケジュール表：作業を1つ選ぶと、使う作業をたどって灯る
   'sample-closing': { ato: 's3', f: (p, H) => dg('sk', '作業を1つ選んで、行き着く先を見る', '番号を押すと、その資料を使う作業が、表の「次に使う作業」をたどって灯ります。', `<div class="sk"><div class="sk-b" data-sk>${Array.from({ length: 22 }, (_, k) => `<button type="button" class="ek" data-no="${k + 1}" aria-pressed="${k === 5}">${k + 1}</button>`).join('')}</div><p class="sk-n"><b data-sk-n></b></p></div>
-${kotae(9, 2, 'の作業へ', '連結パッケージの提出は、9つの作業へつながります。', '<ul class="sk-u" data-sk-u></ul>')}`, { chu: 'うしろの作業の日付は、動かしません。' }) },
+${kotae(9, 2, 'つの作業', 'No.6の結果は、9つの作業で使います。', '<ul class="sk-u" data-sk-u></ul>')}`, { chu: 'うしろの作業の日付は、動かしません。' }) },
   // 現状診断：当てはまる課題だけの、一覧と工程表
   'sample-jsox': { ato: 's4', f: (p, H) => { const K = L(setsuNo(p, 's3').blocks).find(b => b.role === 'issue').items; return dg('sj', '自社にも当てはまる課題を選ぶ', '番号を押して外すと、上の一覧と工程表から、その課題がうすくなります。', `<div class="sj" data-sj>${K.map(i => `<button type="button" class="ek" data-no="${i.no}" data-z="i${i.no}" aria-pressed="true"><span class="k-no">${i.no}</span>${H.nb(i.q)}</button>`).join('')}</div>
 ${kotae(8, 1, '件', '8つとも選んでいます。', '<ol class="sj-u" data-sj-u></ol>')}`); } },
@@ -437,10 +438,10 @@ HON.journal = (p, H) => {
 HD.news = (p, H) => `<header class="d-atama hd hd-nw"><div class="hd-n">${mo(p, H, daiG(p, H, ['お知らせ'], { h: 88, sh: 44 }))}<div class="nw-den">${den(p.name)}</div></div></header>`;
 HON.news = (p, H) => {
   const s = p.sections[0], I = s.blocks[0].items, hi = I.map(i => { const [y, m, d] = H.text(i.dt).split('.').map(Number); return Date.UTC(y, m - 1, d) / 864e5; }), D = hi.map(d => hi[0] - d), zen = D[5];
-  const Y = d => 18 + d * 492 / zen, gy = n => 44 + n * 88, X = d => 346 - d * 338 / zen, IJ = [0, 1, 2, 3, 4];
-  const pc = { w: 342, h: 528, b: IJ.map(n => [40, (Y(D[n]) + Y(D[n + 1])) / 2, Math.max(1.6, Y(D[n + 1]) - Y(D[n]) - 1.4), 26, 90, { i: n }]), ato: D.map((d, n) => `<path class="nw-s" data-z="w${n}" d="M56 ${R1(Y(d))}H64L286 ${gy(n)}H342"/>`).join('') };
+  const Y = d => 18 + d * 536 / zen, gy = n => n ? 88 + n * 88 : 66, X = d => 346 - d * 338 / zen, IJ = [0, 1, 2, 3, 4];
+  const pc = { w: 342, h: 572, b: IJ.map(n => [40, (Y(D[n]) + Y(D[n + 1])) / 2, Math.max(1.6, Y(D[n + 1]) - Y(D[n]) - 1.4), 26, 90, { i: n }]), ato: D.map((d, n) => `<path class="nw-s" data-z="w${n}" d="M56 ${R1(Y(d))}H64L286 ${gy(n)}H342"/>`).join('') };
   const sp = { w: 350, h: 64, b: IJ.map(n => [(X(D[n]) + X(D[n + 1])) / 2, 22, Math.max(1.4, X(D[n]) - X(D[n + 1]) - 1.2), 20, 0, { i: n }]), ato: D.map((d, n) => `<path class="nw-s" data-z="w${n}" d="M${R1(X(d))} 36V${46 + (n < 4 ? n * 4 : 0)}"/>`).join('') };
-  return `<section id="${s.id}" class="s s2 nw" data-setsu>${H.midashi(s)}<div class="nw-naka"><div class="zb z-nw" aria-hidden="true">${bz(pc, 'pc')}${bz(sp, 'sp')}</div><dl class="nw-dl">${I.map((i, n) => `<div data-z="w${n}"><dt>${i.dt}</dt><dd>${i.dd}</dd></div>`).join('')}</dl></div></section>`;
+  return `<section id="${s.id}" class="s s2 nw" data-setsu>${H.midashi(s)}<div class="nw-naka"><div class="zb z-nw" aria-hidden="true">${bz(pc, 'pc')}${bz(sp, 'sp')}</div><dl class="nw-dl">${I.map((i, n) => `<div data-z="w${n}"><dt>${/<time/.test(i.dt) ? i.dt : `<time datetime="${H.text(i.dt).replace(/\./g, '-')}">${i.dt}</time>`}</dt><dd>${i.dd}</dd></div>`).join('')}</dl></div></section>`;
 };
 
 // 20：1ページが1つの鍵。鍵の下の棒は、そのページの長さ（1本が500字）
@@ -461,11 +462,16 @@ export const page = (p, H) => {
   IMA = p; HH = H;
   const uchi = /^(journal|news|sitemap|404)$/.test(p.name);    // 一覧の目次は頭の中。短いページには目次を置かない
   // 文節の切れ目が言葉の中に入った所を、つなぎ直す
-  const tsunagu = h => h.replace(/規程ど<\/span><span class="nb">おりの/g, '規程どおりの');
-  return tsunagu(`${HD[p.name](p, H)}
+  const tsunagu = h => h.split(/(<svg[\s\S]*?<\/svg>|<script[\s\S]*?<\/script>)/).map((x, n) => n % 2 ? x : x
+    .replace(/規程ど<\/span><span class="nb">おりの/g, '規程どおりの')
+    .replace(/(<a [^>]*\.pdf[^>]*)>(?=[^<]{1,9}<\/a>)/g, '$1 data-o>')
+    .replace(/(<span class="s-bangou">\d+)<|(?=<span class="s-en")/g, (m, a) => a ? a + ' <' : ' ')
+    .replace(/>([^<]+)</g, m => m.replace(/\d{1,2}月\d{1,2}日(?:（[月火水木金土日]）)?|N-[123]期|（架空の[AB]社）/g, '<span data-o>$&</span>'))).join('');
+  // 説明の付いた図は、図のまま読ませる
+  return (HD[p.name](p, H) + tsunagu(`
 ${uchi ? '' : H.mokujiNav(p)}
 <div class="d-hon d-hon-${p.shurui}" data-yomu>${HON[p.name] ? HON[p.name](p, H) : H.setsuZenbu(p)}</div>
 ${H.kanren(p)}
 ${H.cta(p)}
-${H.tsugi(p)}${/^(journal|sitemap|404)$/.test(p.name) ? '<script src="js/yomu-ichiran.js" defer></script>' : ''}`);
+${H.tsugi(p)}${{ journal: 1, sitemap: 1, 404: 1 }[p.name] ? `<script src="js/yomu-${{ journal: 'ichiran', sitemap: 'chizu', 404: 'nashi' }[p.name]}.js" defer></script>` : ''}`)).replace(/<figure\b[^>]*? role="group"[\s\S]*?<\/figure>/g, f => f.includes('<figcaption') ? f.replace(' role="group"', '') : f);
 };

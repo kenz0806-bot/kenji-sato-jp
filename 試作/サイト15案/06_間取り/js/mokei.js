@@ -6,7 +6,7 @@
  * 単位：描き手の1目盛り＝半間 */
 import { tatemono } from '../tatemono.js';
 const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t, shizuka = t => 1 - (1 - clamp(t)) ** 3.6, yawara = t => (t = clamp(t), t * t * (3 - 2 * t));
-const RAD = Math.PI / 180, H = 1.24, HI = { hougaku: 41, takasa: 47.99 }, IRO = { yuka: '#e7e4dc', sumi: '#17181b', kabe: '#f6f3ea', tobira: '#0a4ea0' };
+const RAD = Math.PI / 180, H = 1.24, HI = { hougaku: 41, takasa: 47.99 }, IRO = { yuka: '#e7e4dc', sumi: '#17181b', kabe: '#f7f4ec', tobira: '#0a4ea0' };
 const sen = s => { const n = parseInt(s.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255].map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); };
 const YUKA = sen('#efece4'), AKARI = sen('#fffdf4'), KABE = sen(IRO.kabe);
 

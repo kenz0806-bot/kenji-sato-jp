@@ -52,7 +52,7 @@ export const toi = (H, b) => `<div${H.at({ class: 'toi', id: b.id })}>${H.mado(b
 export const shitsumon = (p, H, s) => { const bl = H.naka1(p, s), f = miru(bl, 'faq', 'qa'), nokori = nuki(bl, f); return ba(H, s, 'shitsumon', `<div class="sm-naka">${toi(H, f)}${nokori.length ? `<div class="s-naka">${H.blocks(nokori)}</div>` : ''}</div>`); };
 
 // ── 支援の考え方：写真と、代表の言葉 ──
-export const hito = (H, b, o = {}) => `<div${H.at({ class: 'hi ' + (o.cls || ''), id: b.id })}>${H.mado(b.ids)}${b.img ? `<a href="${H.attr(b.href || 'about.html#profile')}" tabindex="-1" aria-hidden="true"><img src="${b.img.src}" alt="" width="${b.img.w}" height="${b.img.h}" loading="lazy" decoding="async"></a>` : ''}<p>${b.pre ? `<span>${b.pre}</span>` : ''}<a href="${H.attr(b.href || 'about.html#profile')}">${b.name}</a><span>${b.title || ''}</span>${b.extra ? `<span>${b.extra}</span>` : ''}</p></div>`;
+export const hito = (H, b, o = {}) => `<div${H.at({ class: 'hi ' + (o.cls || ''), id: b.id })}>${H.mado(b.ids)}${b.img ? `<a href="${H.attr(b.href || 'about.html#profile')}" tabindex="-1" aria-hidden="true"><img src="${b.img.src}" alt="" width="${b.img.w}" height="${b.img.h}"${o.hajime ? '' : ' loading="lazy" decoding="async"'}></a>` : ''}<p>${b.pre ? `<span>${b.pre}</span>` : ''}<a href="${H.attr(b.href || 'about.html#profile')}">${b.name}</a><span>${b.title || ''}</span>${b.extra ? `<span>${b.extra}</span>` : ''}</p></div>`;
 export const kangae = (p, H, s, o = {}) => { const bl = H.naka1(p, s), h = miru(bl, 'person'); return shiro(H, s, H.blocks(nuki(bl, h)), { waki: h ? hito(H, h) : '', cls: 'kangae ' + (o.cls || '') }); };
 
 // ── 関連・相談の入口・次のページ ──

@@ -12,6 +12,6 @@ window.KY.dougu('jo', function (z, o) {
     o.dasu({ suji: 4 - aki.length, tani: aki.length ? 'つ決まった' : 'つとも決まった', o: aki.length ? 'まだ決まっていない留意事項は、' + RY.join('と') + 'です。' : '委託前に決める欄が、そろいました。', n: aki.length ? 'まだの欄：' + aki.map(function (i) { return NA[i]; }).join('、') : ATO,
       bun: '決算整理仕訳の確認手続について、運用状況の評価を委託するときの取り決め。' + R.map(function (r, i) { return NA[i] + '：' + (r.value.trim() || '（まだ）') + '。'; }).join('') + ATO });
   }
-  R.forEach(function (r, i) { r.addEventListener('input', kaku); o.$('[data-jo-k="' + i + '"]').addEventListener('click', function () { r.value = r.value.trim() ? '' : MOTO[i]; kaku(); }); });
+  R.forEach(function (r, i) { r.addEventListener('input', kaku); r.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) e.preventDefault(); }); o.$('[data-jo-k="' + i + '"]').addEventListener('click', function () { r.value = r.value.trim() ? '' : MOTO[i]; kaku(); }); });
   kaku();
 });

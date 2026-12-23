@@ -30,7 +30,7 @@
 .f-daitai { font-weight: 700; }
 /* 送っている間：札が返り続ける（ボタンの字は道具が「送信しています」に替える） */
 form[data-okurichuu] .f-okuru { background: var(--ita); } form[data-okurichuu] .f-hako :is(input, textarea) { background: var(--rangai); color: var(--usu); }
-form[data-okurichuu] .f-okuru::after { content: ""; display: inline-block; width: 15px; height: 27px; margin-left: .8em; vertical-align: -7px; background: linear-gradient(transparent 12px, var(--ita) 0 15px, transparent 0), var(--akari); animation: matsu-fuda .9s cubic-bezier(.55, .06, .9, .5) infinite; }
+form[data-okurichuu] .f-okuru::after { content: ""; display: inline-block; width: 15px; height: 27px; margin-left: .8em; vertical-align: -7px; background: linear-gradient(transparent 12px, var(--ita) 0 15px, transparent 0), var(--akari); animation: matsu-fuda .9s var(--ochi) infinite; }
 @keyframes matsu-fuda { 0% { transform: perspective(60px) rotateX(-88deg); } 45%, 100% { transform: perspective(60px) rotateX(0); } }
 /* 送れなかった：書いた内容は残る。何をすればよいかを、太い枠で */
 .m form[data-okurenai] .f-shirase { position: relative; margin-bottom: calc(var(--tan) * 4); padding: 14px 18px 14px 44px; box-shadow: inset 0 0 0 3px var(--sumi); } form[data-okurenai] .f-shirase::before { content: "▲"; position: absolute; left: 18px; }

@@ -24,16 +24,16 @@ body{margin:0;background:var(--shiro);color:var(--moji);font:400 17px/1.9 var(--
 @media (max-width:820px){body{font-size:16px}}
 ::selection{background:var(--ki);color:var(--sumi)}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0;font-weight:inherit}
-ul,ol{list-style:none} img,svg{max-width:100%;height:auto;display:block}
+ul,ol{list-style:none} img,svg{max-width:100%;height:auto;display:block} img[src$="profile.jpg"]{filter:grayscale(1) contrast(1.06) brightness(1.04)}
 strong,b,th,dt{font-weight:500} small{font-size:inherit} i,em{font-style:normal}
 .nb{display:inline-block} .vh{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;clip-path:inset(50%);white-space:nowrap}
 .b-id{display:block;position:relative;height:0;overflow:hidden}
 button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit} button{background:none;border:0;padding:0;cursor:pointer}
-a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em} a .nb{text-decoration:inherit} .tg{white-space:nowrap}
 @media (hover:hover){a:hover{text-decoration-thickness:3px}}
 :focus-visible{outline:3px solid var(--sumi);outline-offset:3px;border-radius:0}
 .skip{position:fixed;left:0;top:0;z-index:90;background:var(--sumi);color:var(--shiro);padding:14px 24px;transform:translateY(-110%)} .skip:focus{transform:none}
-a[data-pdf]:not(:has(.s-dai))::after,a[data-pdf] .s-dai::after{content:"（PDF）";font-size:.82em}
+a[data-pdf]:not(:has(.s-dai),.pdf-ari)::after,a[data-pdf]:not(.pdf-ari) .s-dai::after{content:"（PDF）";font-size:.82em}
 a[data-soto]:not(:has(.s-dai))::after,a[data-soto] .s-dai::after{content:"（別の画面で開きます）";font-size:.82em;color:var(--soe)}
 
 /* ── 頭 ── */
@@ -45,12 +45,12 @@ a[data-soto]:not(:has(.s-dai))::after,a[data-soto] .s-dai::after{content:"（別
 .at-nav a span::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--sumi);transform:scaleY(0);transform-origin:0 100%;transition:transform .3s var(--hiraku)}
 .at-nav a:hover span::after,.at-nav a[aria-current] span::after{transform:none}
 .at-menyu{display:flex;align-items:center;gap:12px;min-height:44px;min-width:44px;text-decoration:none;font-size:14px;white-space:nowrap;position:relative;z-index:62}
-.at-sen{display:block;position:relative;width:34px;height:22px;background:linear-gradient(var(--ki),var(--ki)) 0 0/100% 0 no-repeat}
+.at-sen{display:block;flex:none;position:relative;width:34px;height:22px;background:linear-gradient(var(--ki),var(--ki)) 0 0/100% 0 no-repeat}
 .at-sen b{position:absolute;left:0;right:0;height:6px;background:var(--sumi);transition:transform .4s var(--hiraku)}
 .at-sen b:nth-child(1){top:0}.at-sen b:nth-child(2){top:8px}.at-sen b:nth-child(3){bottom:0}
 .at-menyu:hover .at-sen,.at-menyu[aria-expanded=true] .at-sen{background:linear-gradient(var(--ki),var(--ki)) 0 6px/100% 10px no-repeat}
 .at-menyu:hover b:nth-child(2),.at-menyu[aria-expanded=true] b:nth-child(2){transform:translateY(7px) scaleY(.6)}
-@media (max-width:1100px){.at-en{display:none}} @media (max-width:900px){.at-nav{display:none}.atama{gap:12px}.at-ja{font-size:15px}}
+@media (max-width:359px){.at-ja{font-size:13px!important}.at-menyu{gap:8px!important}} @media (max-width:1100px){.at-en{display:none}} @media (max-width:900px){.at-nav{display:none}.atama{gap:12px}.at-ja{font-size:15px}}
 
 /* ── 積もる行（見出し）と、行間（中身） ── */
 .tsu{display:contents;--L:var(--lp);--K:var(--kp);--HM:var(--hm);--H:calc(var(--L)*min(var(--HM),92vw/var(--K)));--C:calc(var(--n)*var(--u) + 30svh);--mb:calc(var(--C) - var(--i)*var(--u) - var(--H))}
@@ -64,9 +64,9 @@ html:not(.js) .gyo{font-size:clamp(30px,4.6vw,64px);padding:.5em var(--fuchi) .1
 .js .gyo-oshi{position:absolute;inset:0}
 .js .gyo-moto{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;clip-path:inset(50%);white-space:nowrap}
 .gyo-hako{--m:0px;position:absolute;left:0;top:0;width:100%;height:100%;overflow:clip;contain:strict;pointer-events:auto;background:linear-gradient(to top,var(--ki) var(--m),var(--shiro) var(--m))}
-.kagi{scroll-behavior:auto} .gyo-oshi:focus-visible{outline:3px solid transparent} .gyo-oshi:focus-visible .gyo-hako{outline:3px solid var(--sumi);outline-offset:-3px}
+.kagi{scroll-behavior:auto} .js .gyo-oshi:focus-visible{outline-color:transparent} .gyo-oshi:focus-visible .gyo-hako{outline:3px solid var(--sumi);outline-offset:-3px}
 /* 平たい字。中は 100px で組み、js/kihon.js が左右いっぱい・行の高さいっぱいに伸ばす */
-.hira{position:absolute;left:0;top:0;font:900 100px/1 var(--kabe);letter-spacing:0;white-space:pre;transform-origin:0 0;color:var(--sumi);font-kerning:none}
+.hira{position:absolute;left:0;top:0;font:900 100px/1 var(--kabe);letter-spacing:0;white-space:pre;transform-origin:0 0;color:var(--sumi);font-kerning:none;-webkit-user-select:none;user-select:none}
 .hira span{display:inline-block} .hira .y{width:.5em} .hira .yo{width:.5em;text-indent:-.5em} .hira .n{width:.66em;text-indent:-.17em}
 .hira .t{font-weight:500;padding-left:.42em}
 .aida{position:relative;background:var(--shiro);padding:clamp(56px,9svh,104px) 0 clamp(96px,20svh,210px);scroll-margin-top:calc(var(--H) + var(--a) + var(--i)*var(--u) - var(--sp))}
@@ -170,7 +170,7 @@ th,td{text-align:left;vertical-align:top;padding:14px 18px 15px 0;border-bottom:
 .ashi{position:relative;z-index:7;background:var(--shiro);padding:clamp(80px,14svh,150px) 0 0;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - var(--a));overflow:clip}
 .as-naka{padding:0 var(--fuchi)} .as-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px} .as-oya{font-weight:500} .as-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none} .as-nav a:hover{text-decoration:underline;text-decoration-thickness:3px} .as-oya a{font:900 17px/1.4 var(--kabe);color:var(--sumi)}
 .as-kaki{margin-top:64px;font-size:14px;color:var(--soe)} .as-sue{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:8px} .as-sue a,.as-sue button{display:inline-flex;align-items:center;min-height:44px;color:var(--moji);font-size:14px} .as-sue button{text-decoration:underline;text-underline-offset:.32em}
-.as-sue button[aria-pressed=true]{text-decoration-thickness:3px} html:not(.js) .as-ugoki{display:none}
+.as-sue button[aria-pressed=true],.ashi a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.32em} html:not(.js) .as-ugoki{display:none}
 .as-na{position:relative;margin-top:72px;height:clamp(46px,6.6vw,108px)} .as-na a{display:block;position:absolute;inset:0;text-decoration:none;color:var(--sumi)} .as-ji{font:900 8.2vw/1 var(--kabe);display:block;white-space:nowrap}
 html:not(.js) .as-na{height:auto} html:not(.js) .as-na a{position:static;display:flex;align-items:end;min-height:44px} html:not(.js) .as-ji{font-size:min(8.2vw,100vw/12.2);padding-bottom:.12em}
 .js:not(.shizuka) .as-ji,.js .as-ji.moto{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;clip-path:inset(50%)}
@@ -182,16 +182,22 @@ html:not(.js) .as-na{height:auto} html:not(.js) .as-na a{position:static;display
 ::view-transition-image-pair(root){isolation:auto} ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:none}
 ::view-transition-old(root){animation:tojiru .22s var(--tsubusu) both;z-index:2} ::view-transition-new(root){animation:hiraku .34s .2s var(--hiraku) both;z-index:3}
 @keyframes tojiru{to{clip-path:inset(50% 0)}} @keyframes hiraku{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none} html{scroll-behavior:auto} *,*::before,*::after{transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important}}
-:root[data-ugoki=tomeru]{scroll-behavior:auto} :root[data-ugoki=tomeru] *{transition-duration:.01s!important}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none} html{scroll-behavior:auto} *,*::before,*::after{transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+:root[data-ugoki=tomeru]{scroll-behavior:auto} :root[data-ugoki=tomeru] :is(*,*::before,*::after){transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
 
 /* ── 印刷。全部の行間が開いた、ふつうの文書 ── */
 @media print{
   @page{size:A4;margin:16mm 15mm}
   body{font-size:10.5pt;line-height:1.8} .atama,.menyu,.skip,.d-mokuji,.as-nav,.as-sue,.gyo-hako,.hira,.d-tsugi,.shuyaku{display:none!important} .ashi{min-height:0;padding:10mm 0 0} .as-na{height:auto} .as-ji{position:static!important;font-size:14pt;width:auto;height:auto;clip-path:none}
   .js:not(.shizuka) .gyo,.gyo{position:static!important;height:auto!important;margin:0!important;transform:none!important;font-size:18pt;padding:8mm 0 2mm;break-after:avoid} details>*,details:not([open])>:not(summary){display:block!important} details::details-content{content-visibility:visible!important;display:block!important;block-size:auto!important} .gyo-moto,.t-toi,.as-ji{opacity:1!important;position:static!important;width:auto!important;height:auto!important;clip-path:none!important;white-space:normal!important}
-  .js:not(.shizuka) .gyo-oshi{position:static} .aida{margin:0!important;padding:0 0 6mm!important} .d-atama{min-height:0;padding:0} .s-naka{display:block} .s-naka>*+*{margin-top:1em}
+  .js:not(.shizuka) .gyo-oshi{position:static;height:auto!important} .aida{margin:0!important;padding:0 0 6mm!important} .d-atama{min-height:0;padding:0} .s-naka{display:block} .s-naka>*+*{margin-top:1em}
   .kabe{height:auto!important} .kabe>.t{position:static!important;transform:none!important} .kabe>.t>summary,.kabe>.t>.t-naka{height:auto!important;background:none} .kabe .t-oku{padding:0;transform:none!important}
+}
+
+/* 強制の配色。黒い行は端末の字の色、帯はふちの線で分かるようにする */
+@media (forced-colors:active){
+  .at-sen{background:none!important} .at-sen b,.b-ul>li::before,.gyo-hako::after{background:CanvasText} .at-nav a[aria-current] span{text-decoration:underline;text-decoration-thickness:3px}
+  .kabe>.t>.t-naka,.shuyaku,.ma-obi,.me-oku,.f-hako,.wa-aida,.so-ma,.no-l p,.mi-ka p{border-block:1px solid CanvasText} .kabe9,.kabe9 *{forced-color-adjust:none} .kabe9{background:#fff}
 }
 
 /* 終わりの2本と、送ったあとの画面 */

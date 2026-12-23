@@ -98,11 +98,11 @@ ${T('jo-shu j1', H.nb(take), [0, 72, 6.9], 'ato')}${T('ya-chu', H.nb(chu), [13.2
 
   'ipo-audit-prep': (p, H) => {
     const f = p.hero.figure, [q, la] = f.blocks, shu = p.hero.lead.slice(-1)[0].html, Y = [64, 42, 20, -2], SW = [44, 62, 80, 104], dy = 25.4;
-    return atama(p, H, zu(H, f, `${q.items.map((i, n) => L('g', [n * 4.5 - (n ? 0 : 4), Y[n], n === 3 ? 9 : n ? 4.5 : 8.5, (n ? 150 : 104) - Y[n]], [0, n * dy, SW[n], 24.4])).join('')}${L('m', [4.74, 44.6, 8.6, 104], [23, dy + 1.5, 84, dy * 2 - 3])}
+    return atama(p, H, zu(H, f, `${q.items.map((i, n) => L('g', [n * 4.5 - (n ? 0 : 4), Y[n], n === 3 ? 9 : n ? 4.5 : 8.5, (n ? 150 : 104) - Y[n]], [0, n * dy, SW[n], 24.4])).join('')}${L('m', [4.74, 44.6, 8.6, 104], [26, dy + 1.5, 81, dy * 2 - 3])}
 ${q.items.map((i, n) => T('sumi ia-ki', i.html, [n * 4.5 + (n === 1 ? .6 : n ? .4 : 0), Y[n] + (n === 1 ? 7 : 5)], [5, n * dy + 3, 40])).join('')}
 ${T('ia-shirushi', la.items[0].html, [4.5, 35.5], [65, dy - 5.6, 34])}<i class="pt ia-sen" style="--cx:4.5;--cy:34;--sx:44;--sy:${dy - .5};--sw:56"></i>
-${T('sumi j3', la.items[1].html, [13.9, 17.5], [28, dy * 3 + 4.4, 60])}${T('sumi j3', la.items[2].html, [5.1, 61], [28, dy + 5.6, 60])}
-${T('sumi ia-shu', H.nb(shu), [5.1, 71, 8], [28, dy + 14.9, 68])}`)
+${T('sumi j3', la.items[1].html, [13.9, 17.5], [30, dy * 3 + 4.4, 60])}${T('sumi j3', la.items[2].html, [5.1, 61], [30, dy + 5.6, 60])}
+${T('sumi ia-shu', H.nb(shu), [5.1, 71, 8], [30, dy * 2 + 3.4, 66])}`)
       + iku(['#hajimari', 'N-2期の始まりを調べる'], soudan(p)), { st: '--sH:560px' });
   },
 
@@ -111,6 +111,6 @@ ${T('sumi ia-shu', H.nb(shu), [5.1, 71, 8], [28, dy + 14.9, 68])}`)
     return atama(p, H, zu(H, f, `${fl.items.slice(0, 4).map((i, n) => L(n % 2 ? 'm' : 'g', [n * 2.95, 7 + n * 5.5, 3.75, 38], [n * 9 - (n ? 0 : 2), 7 + n * 13.4, n ? 58 : 60, 18.6])).join('')}
 ${fl.items.map((i, n) => n < 4 ? T('sumi j3 ii-na', `<b class="su">${n + 1}</b>${H.nb(i.html)}`, [n * 2.95 + (n ? 1.1 : .3), 12 + n * 5.5, 2.5], [n * 9 + 5, 7 + n * 13.4 + (n ? 7.2 : 5.6), 50]) : `<p class="pt j3 ii-mada" style="--cx:${n2(12.95 + (n - 4) * 2.62)};--cy:${29 + (n - 4) * 5.5};--cw:2.43;--ch:38;--sx:${n === 4 ? 36 : 45};--sy:${n === 4 ? 67.5 : 84.5};--sw:52;--sh:14.5"><span>${H.nb(i.html)}</span></p>`).join('')}
 ${T('j4', na.html, [0, 0], [5, 0, 60])}`)
-      + `<p class="ii-shu"><b>${H.nb(a)}</b><span>${H.nb(b)}</span><b class="j1">${H.nb(c)}</b></p>` + iku(['#tadoru', '取引を1つ選んで、たどる'], soudan(p)), { st: '--sH:430px' });
+      + `<p class="ii-shu"><b>${H.nb(a)}</b><span>${H.nb(b)}</span><b class="j1">${H.nb(c)}</b></p>` + iku(['#tadoru', '取引を1つ選んで、たどる'], soudan(p)), { st: '--sH:318px' });
   },
 };

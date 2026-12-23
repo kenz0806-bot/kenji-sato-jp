@@ -1,5 +1,5 @@
 // 業務の側：services・業務12枚・about・office・profile・candidate・auditor・outside-auditor・contact
-import { jinuno } from './hone.mjs';
+import { jinuno, totonoe } from './hone.mjs';
 export const css = ['css/gyoumu.css'], js = ['js/gyoumu.js'];
 export const buhin = {};
 // 業務ごとの「目指す状態」。布の字になる1文。ことばは、すべて正本の文から。そのページの本文に無いもの（一覧のページの「目指す状態」）は、3つめに札を渡すと、布の下に DOM の字でも出る
@@ -10,6 +10,6 @@ const JI = {
   ai: [['定型作業を任せ、', '判断に時間を使う']], online: [['オンラインと', '出張で対応します。']], osaka: [['京都市の事務所から', '訪問して']],
 };
 export const page = (p, H) => {
-  const t = H.main(p), j = p.shurui === 'gyoumu' && JI[p.name]; if (!j) return t;
+  const t = totonoe(H.main(p)), j = p.shurui === 'gyoumu' && JI[p.name]; if (!j) return t;
   let n = 0; return t.replace(/<section (?:id="[^"]*" )?class="s s2/g, m => ++n === 2 ? jinuno(...j) + '\n' + m : m);      // 1つめの節のあと
 };

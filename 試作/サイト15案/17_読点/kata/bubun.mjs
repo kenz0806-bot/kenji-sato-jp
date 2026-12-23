@@ -43,18 +43,22 @@ ${H.KUMI.map(k => k.p.map(([n, , t], i) => gyo(n, t, k.na, i === 0)).join('\n'))
 </nav>`;
 }
 
+// 資格・登録・守秘の文は、正本から取り出す（案の側に写さない）
+const kioku = new Map();
+const tori = (H, n, re) => { const k = n + re; if (!kioku.has(k)) { const m = JSON.stringify(H.P[n]).match(re); if (!m) throw new Error('正本に見つからない：' + re); kioku.set(k, H.nb(m[0].trim())); } return kioku.get(k); };
+
 export function ashi(p, H) {
-  const f = H.K.footer;
+  const f = H.K.footer, b = f.legal.by, L = (i, naka) => `<a href="${i.href}"${i.href === p.name + '.html' ? ' aria-current="page"' : ''}>${naka}</a>`;
   return `<footer class="as" id="ashi">
 <div class="as-ichi">
-${f.cols.map(c => `<section class="as-gyo"><p class="as-oya"><a href="${c.href}">${c.t}</a></p><ul>${c.items.map(i => `<li><a href="${i.href}">${H.nb(i.t)}</a></li>`).join('')}</ul></section>`).join('\n')}
-<section class="as-gyo as-kimari"><p class="as-oya">サイト</p><ul>${f.legal.links.map(i => `<li><a href="${i.href}">${i.t}</a></li>`).join('')}<li><button type="button" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul></section>
+${f.cols.map(c => `<section class="as-gyo"><p class="as-oya">${L(c, c.t)}</p><ul>${c.items.map(i => `<li>${L(i, H.nb(i.t))}</li>`).join('')}</ul></section>`).join('\n')}
+<section class="as-gyo as-kimari"><p class="as-oya">サイト</p><ul>${f.legal.links.map(i => `<li>${L(i, i.t)}</li>`).join('')}<li><button type="button" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul></section>
 </div>
 <div class="as-na">
 <p class="as-basho">京都</p>
 ${ookiiTen(p, { men: 'm' })}
 <p class="as-jimusho"><a href="index.html" data-p="index">${tsumeru('<span class="nb">佐藤健司</span><span class="nb">公認会計士事務所</span>').html}</a></p>
-<p class="as-kaki"><span class="nb">公認会計士・税理士</span>　<span class="nb"><a href="about.html#profile" data-p="about">佐藤健司（さとう けんじ）</a></span><br><span class="nb">公認会計士登録番号 40449</span>　<span class="nb">近畿税理士会 所属</span><br>公認会計士法と税理士法による守秘義務を負っています。</p>
+<p class="as-kaki"><span class="nb">${b.pre.split('　')[1]}</span>　<span class="nb"><a href="${b.href}" data-p="about">${b.t}</a></span><br><span class="nb">${tori(H, 'office', /公認会計士登録番号[^／"<]*/)}</span>　<span class="nb">${tori(H, 'office', /近畿[^／。"<]*所属/)}</span><br>${tori(H, 'contact', /公認会計士法と[^。"<]*守秘[^。"<]*。/)}</p>
 <p class="as-copy">${f.legal.copy}</p>
 </div>
 </footer>`;

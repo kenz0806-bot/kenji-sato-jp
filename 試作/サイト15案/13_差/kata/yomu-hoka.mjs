@@ -12,7 +12,7 @@ export const hoka = {
     const G = ['closing', 'controls', 'ipo'].map(id => S(p, id)); let n = 0;
     const gyo = i => `<li><a class="jn-a" href="${i.href}" data-jn="${n++}"${na(i) === 'intercompany-balances' ? ' data-hajime' : ''}><span class="jn-s">${H.nb(i.sub)}</span><span class="jn-t">${H.dai(i.t, i.kire)}</span>${eSvg(E[na(i)], H)}</a></li>`;
     return atama(p, H, `<div class="jn-lead">${H.blocks(p.hero.lead)}</div>
-<div class="ya-zu jn" id="contents" style="--jy:176px"><i class="hk g jn-men"></i><i class="hk m jn-men"></i><i class="hk g jn-shita"></i><i class="hk m jn-shita"></i>
+<div class="ya-zu jn" id="contents" role="group" aria-label="${p.sections[0].group}" style="--jy:176px"><i class="hk g jn-men"></i><i class="hk m jn-men"></i><i class="hk g jn-shita"></i><i class="hk m jn-shita"></i>
 ${G.map(s => `<section class="jn-gun sumi" id="${s.id}" data-setsu><div class="jn-na"><h2>${s.title}</h2>${H.a(miru(s.blocks, 'links', s.id === 'closing' ? 'acts' : 'end').items[0], undefined)}</div><ul>${s.blocks.find(b => b.role === 'index').items.map(gyo).join('\n')}</ul></section>`).join('\n')}</div>`, { st: '--sH:0px' })
       + `<div class="y-hon jn-hon" data-yomu>${journalShita(p, H, E)}</div>` + owari(p, H);
   },
@@ -26,8 +26,8 @@ ${G.map(s => `<section class="jn-gun sumi" id="${s.id}" data-setsu><div class="j
     return atama(p, H, `<div class="ya-zu sk" role="group" aria-label="${H.esc('期末から決算短信の発表まで、前期は44日、今期は41日。1本の光が1日です。')}">${g.join('')}${m.join('')}
 ${T('sk-zen shita', `前期<b class="n2">${zen}<small>日</small></b>`, [zen * c + .25, 22, 3], [4, 0, 50])}${T('sk-kon', `今期<b class="n2">${kon}<small>日</small></b>`, [zen * c + .25, 26, 3], [4, 87, 50])}
 ${T('sk-shu j1', H.nb(shu), [zen * c + 2.4, 3, 18 - zen * c - 2.4], 'ato')}${T('j4 sk-chu', p.hero.lead.map(b => b.html).join('<br>'), [zen * c + 2.4, 40, 18 - zen * c - 2.4], 'ato')}
-<ol class="sk-jiku">${D.map((d, i) => `<li style="--cx:${n2(d.day * c)};--dan:${dan[i]};--sy:${n2(d.day / saigo * 100)}"${i > 4 ? ' class="migi"' : ''}${d.main ? ' data-shu' : ''}><b class="su">${H.nb(d.time)}</b><span>${H.nb(d.title)}</span><small>${H.nb(d.sub)}</small>${d.tag ? `<small class="sk-tag">${H.nb(d.tag)}</small>` : ''}</li>`).join('')}</ol></div>`
-      + iku(['#s3', '22の作業の日程表を見る'], soudan(p)), { n: 1, st: '--sH:430px' }).replace(/<h1[\s\S]*?<\/h1>/, dai2(p, H))
+<ol class="sk-jiku" aria-label="主な日と担当">${D.map((d, i) => `<li style="--cx:${n2(d.day * c)};--dan:${dan[i]};--sy:${n2(d.day / saigo * 100)}"${i > 4 ? ' class="migi"' : ''}${d.main ? ' data-shu' : ''}><b class="su">${H.nb(d.time)}</b><span>${H.nb(d.title)}</span><small>${H.nb(d.sub)}</small>${d.tag ? `<small class="sk-tag">${H.nb(d.tag)}</small>` : ''}</li>`).join('')}</ol></div>`
+      + iku(['#s3', '22の作業の日程表を見る'], soudan(p)), { n: 1, st: '--sH:376px' }).replace(/<h1[\s\S]*?<\/h1>/, dai2(p, H))
       + sampleClosing(p, H) + owari(p, H);
   },
 
@@ -37,7 +37,7 @@ ${T('sk-shu j1', H.nb(shu), [zen * c + 2.4, 3, 18 - zen * c - 2.4], 'ato')}${T('
     return atama(p, H, `<div class="ya-zu jk">${K.map((k, i) => { const q = z[k.level], w = zs[k.level]; return L('g', [6.6 - q, i * h, 20, h - 1.5], [0, i * h, 100 - w, h - 1.5]) + L('m', [6.6, i * h + .6, 20, h - 1.5], [w, i * h + .6, 100, h - 1.5]).replace('</i>', '</i>'); }).join('')}
 <ol class="jk-l">${K.map((k, i) => `<li class="sumi" style="--cy:${n2(i * h)};--q:${z[k.level]};--sq:${zs[k.level]}"><a href="#${k.id}"><b class="jk-yu"><span class="vh">優先度</span>${k.io[0].v}</b><span class="jk-q"><i class="su">${k.no}</i>${H.dai(k.q)}</span><span class="jk-s">${H.nb(k.sub)}</span></a></li>`).join('')}</ol>
 ${T('j2 jk-shu', H.nb(p.hero.lead[0].html), [0, 2, 3.9], 'ato')}${T('j4', H.nb(p.hero.lead[1].html), [0, 58, 3.7], 'ato')}</div>`
-      + iku(['#s4', '3か月の工程表を見る'], soudan(p)), { n: 1, st: '--sH:600px' }).replace(/<h1[\s\S]*?<\/h1>/, dai2(p, H))
+      + iku(['#s4', '3か月の工程表を見る'], soudan(p)), { n: 1, st: '--sH:474px' }).replace(/<h1[\s\S]*?<\/h1>/, dai2(p, H))
       + sampleJsox(p, H) + owari(p, H);
   },
 
