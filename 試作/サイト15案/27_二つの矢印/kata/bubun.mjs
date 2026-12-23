@@ -13,7 +13,9 @@ export const an = {
 };
 
 // トップの <!--k:名前-->…<!--/k--> の中へ、kotoba.mjs の言葉を入れる
-const KOTOBA = { kopi: ['kp1', 'kp2', 'kp3', 'kp4'].map((c, i) => `<span class="kp ${c}">${T.kopi[i]}</span>`).join(''), hitorigoto: T.uri.hitorigoto, hitokoto: T.uri.hitokoto, kotowari: T.annai.kotowari, hanare: T.annai.hanare, hajimaru: T.uri.hajimaru, sasoi: T.uri.sasoi, zenbun: T.zenbun, hito1: T.uri.hito[0], hito2: T.uri.hito[1], hito3: T.uri.hito[2], g1: T.uri.gyoumu[0][2], g2: T.uri.gyoumu[1][2], g3: T.uri.gyoumu[2][2], kimeru: T.awase.kimeru };
+const nb = a => a.map(x => `<span class="nb">${x}</span>`).join('');
+const KOTOBA = { kopi: ['kp1', 'kp2', 'kp3', 'kp4'].map((c, i) => `<span class="kp ${c}">${T.kopi[i]}</span>`).join(''), hitorigoto: T.uri.hitorigoto, soba: T.uri.soba, kotowari: T.annai.kotowari, hanare: T.annai.hanare, zenbun: T.zenbun, naze: nb(T.uri.naze[0]), nazeso: T.uri.naze[1], hajimaru: nb(T.uri.hajimaru[0]), hajimaruso: T.uri.hajimaru[1], botan: T.uri.hajimaru[2], yoin: T.uri.yoin, kimeru: T.awase.kimeru };
+T.uri.gyoumu.forEach((g, i) => { KOTOBA['g' + (i + 1)] = g[2].join(''); KOTOBA['o' + (i + 1)] = g[2].join('<br>'); KOTOBA['s' + (i + 1)] = g[3]; });
 try { const f = new URL('../index.html', import.meta.url), t = readFileSync(f, 'utf8'), u = t.replace(/<!--k:(\w+)-->[\s\S]*?<!--\/k-->/g, (m, k) => KOTOBA[k] === undefined ? m : `<!--k:${k}-->${KOTOBA[k]}<!--/k-->`); if (u !== t) writeFileSync(f, u); } catch (e) { /* index.html がまだ無いとき */ }
 
 const NAV = [['services', '業務内容'], ['about', '事務所について'], ['journal', '代表ノート'], ['auditor', '社外監査役']];
@@ -74,7 +76,7 @@ export function ashi(p, H) {
 <p class="as-kirikae"><button type="button" data-hanare>${T.annai.hanare}</button><button type="button" data-ks-tomeru>動きを止める</button></p>
 </div>
 <div class="as-k">
-<div class="as-retsu">
+${p.name === 'index' ? `<p class="as-yoin">${T.uri.yoin}</p>\n` : ''}<div class="as-retsu">
 ${f.cols.map(c => `<nav class="as-kumi" aria-label="${H.esc(c.t)}の主なページ"><p class="as-dai"><a href="${c.href}">${c.t}</a></p><ul>${c.items.map(i => `<li><a href="${i.href}">${i.t}</a></li>`).join('')}</ul></nav>`).join('\n')}
 </div>
 <p class="as-kimari">${f.legal.links.map(l => `<a href="${l.href}">${l.t}</a>`).join('')}</p>

@@ -15,6 +15,12 @@ const SOE = { 'closing-improvement': '答えは、3行にしておく。', 'jsox
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const moji = s => String(s ?? '').replace(/<[^>]+>/g, '');
 
+// ── 正本の文を、頭の数文字で引く。正本が変われば、ここも変わる。見つからなければ、書き出しを止める ─────────
+const SHOUHON = path.join(DIR, '..', '共通', 'naiyou', 'pages'), shouhon = {};
+const zenbun = n => shouhon[n] || (shouhon[n] = (() => { const o = []; (function w(x) { if (typeof x === 'string') o.push(moji(x)); else if (x && typeof x === 'object') Object.values(x).forEach(w); })(JSON.parse(fs.readFileSync(path.join(SHOUHON, n + '.json'), 'utf8'))); return o; })());
+const hiku = (n, a, z = '。') => { for (const s of zenbun(n)) { const i = s.indexOf(a), j = i < 0 ? -1 : s.indexOf(z, i + Math.max(0, a.length - z.length)); if (j >= 0) return s.slice(i, j + z.length); } throw new Error(`正本に無い：${n}「${a}…${z}」`); };
+const kugiru = (s, Z) => { let o = '', i = 0; for (const z of Z) { const j = s.indexOf(z, i) + z.length; o += `<span class="nb">${s.slice(i, j)}</span>`; i = j; } return o; };      // 折れてよい所で、文節に包む
+
 // ── 黒い物の連番の、好きな1コマ（t：0＝「？」、1＝「。」）。動きの絵と同じファイルなので、通信は増えない ─────
 const oku = {}; const okisa = n => oku[n] || (oku[n] = (() => { try { const b = fs.readFileSync(path.join(DIR, 'img', `ren-${n}.avif`)), i = b.indexOf('ispe'); return { w: b.readUInt32BE(i + 8), h: b.readUInt32BE(i + 12) }; } catch { return { w: 2304, h: 1600 }; } })());
 const koma = (p, t, c = '', z = '') => { const o = okisa(e(p)), X = 8, Y = Math.max(1, Math.round(o.h / 400)), n = Math.round(t * (X * Y - 1)), x = n % X, y = Math.floor(n / X); return `<i class="koma${c ? ' ' + c : ''}" aria-hidden="true" style="background-image:url(img/ren-${e(p)}.avif);background-size:${X * 100}% ${Y * 100}%;background-position:${(x / (X - 1) * 100).toFixed(3)}% ${Y > 1 ? (y / (Y - 1) * 100).toFixed(3) : 0}%${z ? ';' + z : ''}"></i>`; };
@@ -71,7 +77,7 @@ const ATAMA = {
   'internal-audit': p => ({ seki: 'zu', alt: '当事務所は、監査する部門・業務と時期を提案し、資料を読み、担当者に尋ね、業務を観察し、結果と根拠を報告書にまとめます。貴社は、年間の監査計画を承認し、担当部門で事実関係を確かめ、改善の方法を決め、実行します。', zu: `<svg class="g-wamoji" viewBox="0 0 640 640" aria-hidden="true" focusable="false"><defs><path id="g-ue" d="M44 332A276 276 0 0 1 596 332"/><path id="g-shita" d="M26 352A294 294 0 0 0 614 352"/></defs><g><text class="g-w-ue"><textPath href="#g-ue" startOffset="23" textLength="820" lengthAdjust="spacing">時期を提案する。担当者に尋ね、業務を観察する。報告書にまとめる。</textPath></text><text class="g-w-shita"><textPath href="#g-shita" startOffset="26" textLength="872" lengthAdjust="spacing">計画を承認する。事実関係を確かめる。改善の方法を決め、実行する。</textPath></text></g></svg><p class="g-f g-w1 g-ato-de">当事務所</p><p class="g-f g-w2 g-ato-de">貴社</p>${maruSeki(p)}`, shita: iku(0, ['contact.html#ask-iaudit-3', '社内と外部の分担を相談する'], ['jsox-ipo.html', '内部統制・J-SOX']) }),
 
   // 科目の名前だけでは、分からない
-  'lease-accounting': p => ({ zu: `<ul class="g-kamoku">${['賃借料', '地代家賃', 'リース料'].map(t => `<li>${t}</li>`).join('')}${['業務委託費', '保管料', '運賃'].map((t, k) => `<li data-toi-aru>${t}${koma(p, 0, 'g-k-toi')}</li>`).join('')}</ul>`, aida: '<p class="g-itsu"><strong>2027年4月1日</strong><span>以後に始まる年度から原則適用です。</span></p>', shita: iku(0, ['contact.html#ask-lease-1', 'どの契約が当たるか相談する'], ['accounting-changes-2027.html#s6', '期首までの準備']) }),
+  'lease-accounting': p => ({ zu: `<ul class="g-kamoku">${['賃借料', '地代家賃', 'リース料'].map(t => `<li>${t}</li>`).join('')}${['業務委託費', '保管料', '運賃'].map((t, k) => `<li data-toi-aru>${t}${koma(p, 0, 'g-k-toi')}</li>`).join('')}</ul>`, aida: `<p class="g-itsu"><strong>2027年4月1日</strong><span>${hiku('lease-accounting', '以後に始まる年度から原則', '適用')}です。</span></p>`, shita: iku(0, ['contact.html#ask-lease-1', 'どの契約が当たるか相談する'], ['accounting-changes-2027.html#s6', '期首までの準備']) }),
 
   // ならんだ数字から、決められる数字だけが残る
   'outside-cfo': p => ({ mae: 1, alt: 'たくさんの数字から、前月との差、前年との差、予算との差とその理由を残す。', seki: 'zu', zu: `<div class="g-tenba">${hyou()}<span class="g-t1">${hira(p)}</span><span class="g-t2">${hira(p)}</span>${maruSeki(p)}<p class="g-f g-tn1">前月との差</p><p class="g-f g-tn2">前年との差</p><p class="g-f g-tn3">予算との差と、<span class="nb">その理由</span></p></div>`, shita: iku(0, ['contact.html#ask-cfo', '社外CFOについて相談する'], ['close-faster.html#s1', '決算早期化の進め方']) }),
@@ -91,7 +97,7 @@ const ATAMA = {
   osaka: p => ({ alt: '京都市の事務所から、大阪府の会社へ。', seki: 'zu', c: 'g-ana', zu: `<div class="g-kawa2"><svg class="g-sen" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${kawa()}"/></svg><p class="g-f g-kyoto">京都市の事務所</p><p class="g-f g-osaka">大阪府の会社</p>${maruSeki(p)}</div>`, shita: iku(0, ['contact.html#ask-osaka', '大阪府内への訪問について相談する'], ['online.html', '全国の会社へのご支援']) }),
 
   // 写真と、2つの文
-  about: (p, H) => { const i = blk(p, x => x.type === 'person').img; return { a: '<span class="bun"><span class="nb">バックオフィスは、</span><span class="nb">単なる</span><span class="nb">コストセンターでは</span><span class="nb">ありません。</span></span> <span class="bun"><span class="nb">高く跳ぶための</span><span class="nb">セーフティーネットです。</span></span>', zu: `<div class="g-shashin">${H.gazou(i)}</div>${sen('<path class="g-ami" d="M0 20H1000"/>', '', '0 0 1000 200')}`, shita: iku(H, ['office.html', '事務所案内'], ['contact.html#form', '相談する']) }; },
+  about: (p, H) => { const i = blk(p, x => x.type === 'person').img; return { a: `<span class="bun">${kugiru(hiku('about', 'バックオフィスは、'), ['は、', '単なる', 'では', '。'])}</span> <span class="bun">${kugiru(hiku('about', '高く跳ぶための'), ['ための', '。'])}</span>`, zu: `<div class="g-shashin">${H.gazou(i)}</div>${sen('<path class="g-ami" d="M0 20H1000"/>', '', '0 0 1000 200')}`, shita: iku(H, ['office.html', '事務所案内'], ['contact.html#form', '相談する']) }; },
   // 1枚の書類
   office: (p, H) => ({ a: kotae(p, H, seki(p, true)).replace('<span class="vh">。</span>', '<span class="g-ku">。</span>'), shita: '' }),
   profile: (p, H) => { const i = H.P.about.sections.flatMap(s => s.blocks).find(b => b.type === 'person').img; return { zu: `<div class="g-shashin">${H.gazou(i)}</div>` }; },
@@ -139,18 +145,18 @@ ${tsuzuki(p, H)}
 // ════ ② 道具と、会議で答える3行 ════
 // ── 会議で、このまま答えられる3行。文は、そのページの本文から短くしたもの。書き換えて、写せる ─────────
 const SAN = {
-  'closing-improvement': ['決算と開示の作業の一部は、決算期だけでも頼めます。会計処理は会社が決め、開示書類は会社が作成します。', '範囲、成果物、期間、報酬の提案を受け、了承してから着手します。', '決算スケジュール表、進捗の管理表、手順書、判断と根拠の文書が、社内に残ります。', 'ask-close-2'],
-  'jsox-ipo': ['評価範囲を決め、評価の結論を出すのは経営者です。文書化と評価作業の一部は、社外に頼めます。', '見つかった不備は、期末日に間に合う日程で直します。', '評価範囲の検討資料、3点セット、評価の記録が残ります。', 'ask-jsox-1'],
-  'ipo-preparation': ['いつまでに、何を、どの順で整えるかを、工程表の案にします。方針を決めて、準備を進めるのは会社です。', '申請期の2期前（N-2期）が始まる前に、監査法人への依頼時期を検討します。', '課題の一覧と対応方針、工程表の案が残ります。', 'ask-ipo-2'],
+  'closing-improvement': ['決算と開示の作業の一部は、決算期だけでも頼めます。' + hiku('closing-improvement', '会計処理は会社が決め'), '範囲、成果物、期間、報酬の提案を受け、了承してから着手します。', '決算スケジュール表、進捗の管理表、手順書、判断と根拠の文書が、社内に残ります。', 'ask-close-2'],
+  'jsox-ipo': [hiku('jsox-ipo', '評価範囲を決め、評価') + '文書化と評価作業の一部は、社外に頼めます。', '見つかった不備は、期末日に間に合う日程で直します。', '評価範囲の検討資料、3点セット、評価の記録が残ります。', 'ask-jsox-1'],
+  'ipo-preparation': [hiku('ipo-preparation', 'いつまでに、何を、どの順で', 'か') + 'を、工程表の案にします。方針を決めて、準備を進めるのは会社です。', hiku('jsox-ipo', '申請期の2期前'), '課題の一覧と対応方針、工程表の案が残ります。', 'ask-ipo-2'],
   'consolidated-closing': ['連結の作業の一部は、決算期だけでも頼めます。会計処理を決めるのは会社です。', '内訳がそろう日と、親会社が照合する日から、提出日を決めます。', '報告の様式、差のある取引の一覧、根拠を仕訳ごとに残した精算表が残ります。', 'ask-group'],
-  'internal-audit': ['計画案の作成から報告書の作成まで、社外に頼めます。計画の承認と、改善の判断と実行は会社が担います。', '報酬は、範囲と成果物、見込まれる稼働日数をもとに、着手前に提案を受けます。', '年間の監査計画、手順書、結果と根拠をまとめた報告書が残ります。', 'ask-iaudit-3'],
-  'lease-accounting': ['名前に「リース」と付かない契約にも、リースが含まれることがあります。支払の記録と契約書の両方から調べます。', '2027年4月1日以後に始まる年度の期首からです。3月決算なら、2028年3月期の期首です。', '契約の一覧、リースに当たるかの判断と根拠、影響額の試算表が残ります。', 'ask-lease-1'],
-  'outside-cfo': ['会議の資料は、見た人が何かを決められる数字に絞ります。投資や採用を決めるのは会社です。', '費用は、範囲と成果物、資料を作る頻度、月あたりの稼働日数の見込みで決まります。', '月次の報告書に、前月、前年、予算との差と、その理由が残ります。', 'ask-cfo-2'],
-  'fraud-investigation': ['確認できた事実と、未確認のことを分けます。いまの段階で、不正と決めつけません。', '記録の保全と相談は、必要に応じて並行して進めます。', '気づいた経緯の記録、元の資料と変更履歴を残します。', 'ask-fraud'],
-  aup: ['監査ではないので、保証はありません。結論を出すのは、報告書を利用する方です。', 'どの資料のどの欄を照合し、何を報告するかを、行う前に合意します。', '実施した手続と、その結果を記載した報告書が残ります。', 'ask-aup'],
+  'internal-audit': ['計画案の作成から報告書の作成まで、社外に頼めます。計画の承認と、改善の判断と実行は会社が担います。', '報酬は、' + hiku('internal-audit', '範囲と成果物、見込', 'もとに') + '、着手前に提案を受けます。', '年間の監査計画、手順書、結果と根拠をまとめた報告書が残ります。', 'ask-iaudit-3'],
+  'lease-accounting': ['名前に' + hiku('lease-accounting', '「リース」と付かない') + '支払の記録と契約書の両方から調べます。', hiku('lease-accounting', '2027年4月1日以後に', '期首からです。') + '3月決算なら、2028年3月期の期首です。', '契約の一覧、リースに当たるかの判断と根拠、影響額の試算表が残ります。', 'ask-lease-1'],
+  'outside-cfo': ['会議の資料は、見た人が何かを決められる数字に絞ります。投資や採用を決めるのは会社です。', '費用は、' + hiku('outside-cfo', '範囲と成果物、資料'), '月次の報告書に、前月、前年、予算との差と、その理由が残ります。', 'ask-cfo-2'],
+  'fraud-investigation': [hiku('fraud-investigation', '確認できた事実と、') + 'いまの段階で、不正と決めつけません。', hiku('fraud-investigation', '記録の保全と相談は'), '気づいた経緯の記録、元の資料と変更履歴を残します。', 'ask-fraud'],
+  aup: ['監査ではないので、保証はありません。' + hiku('aup', '結論を出すのは、'), hiku('aup', 'どの資料のどの欄', '報告するか') + 'を、行う前に合意します。', '実施した手続と、その結果を記載した報告書が残ります。', 'ask-aup'],
   ai: ['繰り返し行う定型作業は任せ、資料にないことの確認や判断は人が担います。', '任せる前に、入力してよい項目と、出力の確かめ方を決めます。', '業務要件の整理表、運用の決まり、手順書が残ります。', 'ask-ai-1'],
   online: ['資料や記録で確かめられる作業はオンラインで、現場を見る作業は出張で進められます。', '交通費と宿泊費は実費で、見込みは事前に分かります。', '範囲、成果物、期間の提案を受け、了承してから着手します。', 'ask-online'],
-  osaka: ['大阪府の会社には、京都市の事務所から訪問してもらえます。オンラインでも進められます。', '初回の相談は、オンラインで30〜60分です。', '範囲と進め方の案を受け、了承してから着手します。', 'ask-osaka'],
+  osaka: [hiku('osaka', '大阪府の会社には', '訪問して') + 'もらえます。オンラインでも進められます。', '初回の相談は、オンラインで30〜60分です。', '範囲と進め方の案を受け、了承してから着手します。', 'ask-osaka'],
 };
 const CHUUI = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIR, '..', '共通', 'naiyou', 'pages', 'contact.json'), 'utf8')).sections[0].blocks[0].fields[0].hint[0].html; } catch { return ''; } })();
 const san = (p, H) => {
@@ -183,8 +189,8 @@ ${kekka([['wakaru', '分かること', '2つの案は、同じ数字です。'],
   // 決算月と申請する期から、4つの期の始まりの日が決まる
   'ipo-preparation': (p, H) => hako(H, 'koyomi', ['申請する期から、逆算する。', ['申請する期から、', '逆算する。']], '決算月と、上場を申請する期を選んでください。12か月ごとに決算をする会社の例です。',
     `<div class="g-dg-ran"><label>決算月<select id="ky-tsuki">${[...Array(12)].map((_, i) => `<option value="${i + 1}"${i === 2 ? ' selected' : ''}>${i + 1}月</option>`).join('')}</select></label><label>申請する期<select id="ky-nen">${[2028, 2029, 2030, 2031, 2032, 2033].map(y => `<option value="${y}"${y === 2030 ? ' selected' : ''}>${y}年3月期</option>`).join('')}</select></label></div>
-<ol class="g-koyomi" aria-live="polite">${[['N-3期', '2026年4月1日', '課題の一覧と対応方針、工程表の案をつくる。'], ['N-2期', '2027年4月1日', '会計処理の判断と根拠を文書にする。決算と開示の様式を整える。J-SOXの準備を始める。'], ['N-1期', '2028年4月1日', '決めた手順で運用しながら、決算日程の短縮を目指す。'], ['N期', '2029年4月1日', '審査の質問への回答の案を用意する。回答し、説明するのは貴社。']].map(([n, d, t], k) => `<li data-k="${k}"${k === 1 || k === 2 ? ' data-kansa' : ''}><i class="g-ko-wa" aria-hidden="true"></i><strong>${n}</strong><span class="g-ko-hi">${d}から</span><span class="g-ko-t">${t}</span><span class="g-ko-ato"></span></li>`).join('')}</ol>
-<p class="g-dg-soe">N-2期とN-1期が、監査証明が必要な2期です。申請期の2期前（N-2期）が始まる前に、監査法人への依頼時期を検討します。</p>`, p),
+<ol class="g-koyomi" aria-live="polite">${[['N-3期', '2026年4月1日', '課題の一覧と対応方針、工程表の案をつくる。'], ['N-2期', '2027年4月1日', '会計処理の判断と根拠を文書にする。決算と開示の様式を整える。J-SOXの準備を始める。'], ['N-1期', '2028年4月1日', `決めた${hiku('ipo-preparation', '手順で運用しながら', '短縮')}を目指す。`], ['N期', '2029年4月1日', '審査の質問への回答の案を用意する。回答し、説明するのは貴社。']].map(([n, d, t], k) => `<li data-k="${k}"${k === 1 || k === 2 ? ' data-kansa' : ''}><i class="g-ko-wa" aria-hidden="true"></i><strong>${n}</strong><span class="g-ko-hi">${d}から</span><span class="g-ko-t">${t}</span><span class="g-ko-ato"></span></li>`).join('')}</ol>
+<p class="g-dg-soe">N-2期とN-1期が、監査証明が必要な2期です。${hiku('jsox-ipo', '申請期の2期前')}</p>`, p),
 
   // 3つの日を動かして、提出日を決める
   'consolidated-closing': (p, H) => hako(H, 'teishutsu', ['提出日は、いつにできるか。', ['提出日は、', 'いつにできるか。']], '3つの日を動かしてください。架空のB社の、4月の日程です。',
@@ -194,7 +200,7 @@ ${kekka([['haba', '提出日にできる幅', '4月13日から、15日まで。'
   // 契約を1件、3つの問いで確かめる
   'lease-accounting': (p, H) => hako(H, 'keiyaku', ['契約を1件、確かめて残す。', ['契約を1件、', '確かめて残す。']], '3つの問いに答えると、判断の記録の下書きになります。はじめは、保管料の見本です。',
     `<div class="g-kei"><label class="g-kei-na">支払の名前<input id="kei-na" type="text" value="保管料" maxlength="30" autocomplete="off"></label>
-${[['使う資産が、特定されているか。', 0], ['使うことによる経済的利益のほとんどすべてを得る権利が、自社にあるか。', 2], ['その使用を指図する権利が、自社にあるか。', 0]].map(([t, v], k) => `<fieldset class="g-kei-toi"><legend>${t}</legend><div>${['はい', 'いいえ', '分からない'].map((x, i) => erabu('kei-' + k, i, x, i === v)).join('')}</div><label class="g-kei-konkyo"><span>根拠にした条項・資料</span><input id="kei-k${k}" type="text" maxlength="80" autocomplete="off"></label></fieldset>`).join('')}</div>
+${[['使う資産が、特定されているか。', 0], [`使うことによる${hiku('lease-accounting', '経済的利益の', '得る権利')}が、自社にあるか。`, 2], ['その使用を指図する権利が、自社にあるか。', 0]].map(([t, v], k) => `<fieldset class="g-kei-toi"><legend>${t}</legend><div>${['はい', 'いいえ', '分からない'].map((x, i) => erabu('kei-' + k, i, x, i === v)).join('')}</div><label class="g-kei-konkyo"><span>根拠にした条項・資料</span><input id="kei-k${k}" type="text" maxlength="80" autocomplete="off"></label></fieldset>`).join('')}</div>
 ${kekka([['kiroku', '判断の記録', '保管料。1つ目は「はい」、2つ目は「分からない」、3つ目は「はい」。'], ['tsugi', '次にすること', '使っている部門へ、「ほかの会社も、同じ場所を使いますか」と尋ねる。'], ['kimeru', '決める人', 'リースに当たるかを判断し、会計処理を決めるのは会社です。']])}
 <div class="g-itsukara"><label>決算月<select id="it-tsuki">${[...Array(12)].map((_, i) => `<option value="${i + 1}"${i === 2 ? ' selected' : ''}>${i + 1}月</option>`).join('')}</select></label><p aria-live="polite"><strong data-k="hi">2027年4月1日</strong><span data-k="ki">2028年3月期の期首から、原則適用です。</span><span data-k="ato"></span></p></div>`, p),
 
@@ -212,9 +218,9 @@ ${b.items.map((i, k) => `<div class="g-hiku-r" data-r="${k}"><p class="g-dg-fuda
   },
 
   // 資料を重ねるごとに、分かることが1つ増える
-  aup: (p, H) => hako(H, 'kasane', ['どの資料で、どこまで分かるか。', ['どの資料で、', 'どこまで', '分かるか。']], 'その人のIDで、今も単価を変更できるのでしょうか。手元の資料に、印を付けてください。',
+  aup: (p, H) => hako(H, 'kasane', ['どの資料で、どこまで分かるか。', ['どの資料で、', 'どこまで', '分かるか。']], hiku('aup', 'その人のIDで、') + '手元の資料に、印を付けてください。',
     `<fieldset class="g-kasa"><legend class="vh">手元の資料</legend>${[['利用者一覧と、在籍者名簿', '利用者一覧にだけ載っている名前。'], ['アクセス権限の設定', 'そのIDに、単価の変更が許可されているか。'], ['単価の変更履歴', '対象期間中に、そのIDが記録されているか。']].map(([a, t], k) => `<div class="g-kasa-gyou">${tsukeru('ks-' + k, a, !k)}<p><span class="g-kasa-w">分かる</span><span class="g-kasa-m">まだ分からない</span>${t}</p></div>`).join('')}</fieldset>
-<p class="g-dg-soe">権限や利用記録も確かめる場合は、それぞれの手続をあらかじめ合意します。</p>`, p),
+<p class="g-dg-soe">${hiku('aup', '権限や利用記録も')}</p>`, p),
 
   // 就任の前に確かめる7つ
   'outside-auditor': (p, H) => { const U = p.sections[0].blocks.find(b => b.type === 'ul').items; return hako(H, 'nanatsu', ['確かめたことに、印を付ける。', ['確かめたことに、', '印を付ける。']], 'まだの事項が、そのまま相談の文になります。はじめの2つは、見本です。',
@@ -225,12 +231,12 @@ ${b.items.map((i, k) => `<div class="g-hiku-r" data-r="${k}"><p class="g-dg-fuda
   'internal-audit': (p, H) => hako(H, 'onaji', ['同じ一覧を、3つの目で見る。', ['同じ一覧を、', '3つの目で見る。']], '目的を選ぶと、見る所が変わります。会計システムの利用者一覧の、架空の例です。',
     `<fieldset class="g-me"><legend class="vh">目的</legend>${['内部監査', 'J-SOX', '合意された手続（AUP）'].map((t, k) => erabu('me', k, t, !k)).join('')}</fieldset>
 <div class="g-me-hyou"><table data-me="0" aria-label="会計システムの利用者一覧。架空の例"><thead><tr><th scope="col">利用者</th><th scope="col">いまの部署</th><th scope="col">権限</th><th scope="col">見直しの記録</th><th scope="col">在籍者名簿</th></tr></thead><tbody>${[['利用者1', '経理', '仕訳の入力', 'あり', 'あり', ''], ['利用者2', '購買（異動前は経理）', '仕訳の承認', 'なし', 'あり', '0 1'], ['利用者3', '営業', '単価の変更', 'あり', 'あり', ''], ['利用者4', '記載なし', '単価の変更', 'なし', 'なし', '1 2']].map(r => `<tr data-m="${r[5]}"><th scope="row">${r[0]}</th>${r.slice(1, 5).map((c, i) => `<td data-k="${['いまの部署', '権限', '見直しの記録', '在籍者名簿'][i]}" data-c="${[0, 0, 1, 2][i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-${kekka([['miru', '確かめること', '異動した人に、今の業務に不要な権限が残っていないか。'], ['kimeru', 'そのあと決める人', '改善の方法を決め、実行するのは貴社です。']])}`, p),
+${kekka([['miru', '確かめること', hiku('internal-audit', '異動した人に、', 'いないか') + '。'], ['kimeru', 'そのあと決める人', hiku('internal-audit', '改善の方法を決め、')]])}`, p),
 
   // どの作業を、どちらで進めるか
   online: (p, H) => hako(H, 'dochira', ['この作業は、どちらで進めるか。', ['この作業は、', 'どちらで', '進めるか。']], '会社の場所と、作業を選んでください。',
     `<div class="g-dg-ran"><label>会社の場所<select id="dc-basho"><option value="kansai">京都・大阪・兵庫・滋賀・奈良</option><option value="soto" selected>そのほかの地域</option></select></label><label>作業<select id="dc-sagyou"><option value="on">評価範囲の案づくり</option><option value="on">3点セットの作成</option><option value="on">記録に基づくJ-SOXの評価</option><option value="gen" selected>業務の観察</option><option value="on">決算と開示の資料づくり</option><option value="on">IPO準備の論点整理と工程表</option><option value="sou">対面で話したい論点</option></select></label></div>
-<div class="g-dg-tsugi" aria-live="polite"><p class="g-dg-fuda">進め方</p><p class="g-dg-ookii" data-k="dochira">出張で、現場を見て確かめます。</p><p data-k="hiyou">交通費と宿泊費は、実費をご請求します。金額の見込みは、事前にお伝えします。</p></div>`, p),
+<div class="g-dg-tsugi" aria-live="polite"><p class="g-dg-fuda">進め方</p><p class="g-dg-ookii" data-k="dochira">出張で、現場を見て確かめます。</p><p data-k="hiyou">交通費と宿泊費は、${hiku('online', '実費をご請求')}${hiku('online', '金額の見込みは')}</p></div>`, p),
   'fraud-investigation': sanDake, ai: sanDake, osaka: sanDake,
 };
 
@@ -324,7 +330,8 @@ const naraberu = (p, H) => {
 };
 
 const junban = h => h.replace(/(<nav class="d-mokuji"[^>]*><ol>)([\s\S]*?)(<\/ol><\/nav>)/, (m, a, l, z) => { const I = l.match(/<li>[\s\S]*?<\/li>/g) || [], basho = x => { const k = /href="#([^"]+)"/.exec(x); return k ? h.indexOf(` id="${k[1]}"`) : -1; }; return I.some(x => basho(x) < 0) ? m : a + I.sort((x, y) => basho(x) - basho(y)).join('') + z; });
-export const page = (p, H) => { ima = p; return junban(kumu(p, H)); };
+const atokara = (p, h) => URUSHI_NASHI.has(p.name) ? h : h.replace(/<img(?![^>]*loading=)(?=[^>]*img\/profile\.jpg)/g, '<img loading="lazy"');      // 顔写真は、近づいてから読む
+export const page = (p, H) => { ima = p; return atokara(p, junban(kumu(p, H))); };
 const kumu = (p, H) => {
   const T = ATAMA.page && ATAMA.page[p.name]; if (T) return T(p, H, { atama, lead, okuri });
   return `${atama(p, H)}

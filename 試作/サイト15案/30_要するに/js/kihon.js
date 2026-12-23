@@ -15,7 +15,7 @@
     if (location.hash === '#menyu') kae(true);
     let ban = 0, tm; const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
     const shirushi = (t, k) => { let s = esc(t); for (const w of k) s = s.replace(new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), m => `<mark>${m}</mark>`); return s; };
-    const dasu = async () => { const q = ran.value.trim(), n = ++ban; if (!q) { kekka.hidden = true; hyou.hidden = false; kazu.textContent = ''; return; } const r = await KS.sagasu(q, 12); if (n !== ban) return; const k = q.split(/[\s　]+/).filter(Boolean); kekka.hidden = false; hyou.hidden = r.length > 0; kazu.textContent = r.length ? `${r.length}件` : '見つかりませんでした'; kekka.innerHTML = r.map(x => `<li><a href="${x.href}"><b>${shirushi(x.dai, k)}</b><span>${esc(x.na)}${x.nuki ? '　' + shirushi(x.nuki, k) : ''}</span></a></li>`).join(''); };
+    const dasu = async () => { const q = ran.value.trim(), n = ++ban; if (!q) { kekka.hidden = true; hyou.hidden = false; kazu.textContent = ''; return; } let r; try { r = await KS.sagasu(q, 12); } catch { r = null; } if (n !== ban) return; if (!r) { hyou.hidden = false; kekka.hidden = true; kazu.textContent = '索引を読めませんでした。下の一覧からお選びください。'; return; } const k = q.split(/[\s　]+/).filter(Boolean); kekka.hidden = false; hyou.hidden = r.length > 0; kazu.textContent = r.length ? `${r.length}件` : '見つかりませんでした'; kekka.innerHTML = r.map(x => `<li><a href="${x.href}"><b>${shirushi(x.dai, k)}</b><span>${esc(x.na)}${x.nuki ? '　' + shirushi(x.nuki, k) : ''}</span></a></li>`).join(''); };
     ran.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(dasu, 140); });
   }
 

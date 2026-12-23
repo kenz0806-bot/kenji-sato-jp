@@ -13,7 +13,7 @@ ${o.gyou.map((g, i) => `<li><button type="button" aria-pressed="false"><span>${g
 <p class="aw-mou">${T.mou}</p>
 <p class="aw-riyuu">${o.riyuu}</p>
 </div>
-${b ? `<p class="aw-soudan"><a class="btn" href="contact.html#${o.bunrei}" data-okuru="${at(b.b)}">${uri.sasoi}</a></p>` : ''}
+${b ? `<p class="aw-soudan"><a class="btn" href="contact.html#${o.bunrei}" data-okuru="${at(b.b)}">${uri.hajimaru[2]}</a></p>` : ''}
 <p class="aw-kimeru">${T.kimeru}</p>
 </div>`;
 }

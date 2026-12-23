@@ -2,9 +2,9 @@
 (() => {
   'use strict';
   const D = document, W = window, R = D.documentElement, N = W.NOBE, $ = s => D.querySelector(s), t1 = $('.t1'); if (!t1 || !N) return;
-  const cv = $('.t1-cv'), ban = $('.t1-ban'), ji = ban.querySelector('.ita-ji'), obi = $('.t1-obi'), iro = obi.querySelector('.o-iro'), fuchi = $('.t1-fuchi'), mei = $('.t1-mei'), ue = $('.t1-ue'), dai = $('.t1-dai'), kazu = $('.t1-kazu .kazu'), tsu = $('.t1-tsumami');
+  const cv = $('.t1-cv'), ban = $('.t1-ban'), ji = ban.querySelector('.ita-ji'), obi = $('.t1-obi'), iro = obi.querySelector('.o-iro'), fuchi = $('.t1-fuchi'), mei = $('.t1-mei'), ue = $('.t1-ue'), dai = $('.t1-dai'), kazu = $('.t1-kazu .kazu'), tsu = $('.t1-tsumami'), suki = $('.t1-suki'), fuda = $('.t1-fuda'), FUDA = fuda ? fuda.textContent : '';
   const issho = [$('.t1-ba')], hosoi = matchMedia('(max-width:899px)'), M = N.ichimai(cv, { taru: hosoi.matches ? 0 : .06 }), { ss, kan, clamp } = N;
-  const bun = N.bun([...D.querySelectorAll('main section:not(#top)')]), KAZU = [...bun].length, OWARI = 10;
+  const mieru = [...D.querySelectorAll('main section:not(#top)')].map(e => { const c = e.cloneNode(true); c.querySelectorAll('.t-rei-naka, form, button, canvas, [hidden]').forEach(x => x.remove()); return c; }), bun = N.bun(mieru), KAZU = [...bun].length, OWARI = 10;
   let G = null, ima = { h: 0, suki: 0 }, p = 0, id = 0, tm = 0, saigoKazu = 0;
 
   const hakaru = () => {
@@ -17,12 +17,13 @@
   // いまの姿を1つの値（高さ h と、すき間）から、ぜんぶ計算し直す
   const oku = s => {
     ima = s; const dy = G.yuka - s.h - s.suki - G.B, t = y => Math.abs(y) < .01 ? '' : `translate3d(0,${y.toFixed(2)}px,0)`;
-    obi.style.transform = fuchi.style.transform = mei.style.transform = t(dy); iro.style.transform = t(-dy); if (G.sp) for (const e of issho) e.style.transform = t(dy);
+    obi.style.transform = fuchi.style.transform = mei.style.transform = t(dy); iro.style.transform = t(-dy); suki.style.transform = t(dy); suki.style.opacity = clamp(0, 1, s.suki / G.suki).toFixed(3); if (G.sp) for (const e of issho) e.style.transform = t(dy);
     dai.style.transform = t(s.tawami || 0); M.egaku({ h: s.h, x: G.x, yuka: G.yuka + (s.tawami || 0), utsuri: s.utsuri, akari: s.akari, be: s.be, shizuka: s.shizuka });
     const a = M.wariai(s.h), n = Math.round(OWARI + (KAZU - OWARI) * a), nw = performance.now(); kazu.style.fontStretch = (62 + 63 * clamp(0, 1, (M.haba(s.h) - G.w0) / (G.w1 - G.w0))).toFixed(1) + '%';
     if (s.shizuka || !s.ugoku || nw - saigoKazu > 70) { saigoKazu = nw; kazu.textContent = n.toLocaleString('ja-JP'); }
   };
-  const tomaru = () => { cancelAnimationFrame(id); id = 0; p = 0; R.dataset.top = 'tomatta'; oku({ h: G.h1, suki: G.suki, be: 1, utsuri: .5, akari: .12, shizuka: true }); for (const e of issho) e.style.transform = ''; aria(); };
+  const DAN = q => q < .002 ? FUDA : q < .3 ? '要するに' : q < .62 ? '理由' : q < .998 ? '根拠' : '全文';   // 上げると、この順で全文へ戻る
+  const tomaru = () => { cancelAnimationFrame(id); id = 0; p = 0; if (fuda) fuda.textContent = FUDA; R.dataset.top = 'tomatta'; oku({ h: G.h1, suki: G.suki, be: 1, utsuri: .5, akari: .12, shizuka: true }); for (const e of issho) e.style.transform = ''; aria(); };
 
   // ── 最初の3秒 ──  間 → 3px沈む → 延びる → 間 → 離れる
   const J = W.__J = { ma: 320, shizumu: 80, nobiru: 1280, yasumu: 226, hanareru: 453 }, S = 3;
@@ -39,8 +40,8 @@
 
   // ── つまみ ──  上げると全文、下ろすと1行
   const aria = () => { tsu.setAttribute('aria-valuenow', Math.round(p * 100)); tsu.setAttribute('aria-valuetext', p < .002 ? '1行' : p > .998 ? '全文' : `${kazu.textContent}字`); };
-  const nagasa = q => { cancelAnimationFrame(id); id = 0; clearTimeout(tm); p = q; if (p < .002) return tomaru(); R.dataset.top = 'ugoku'; oku({ h: G.h1 + (G.h0 - G.h1) * p, suki: G.suki * (1 - p), utsuri: .5 + .5 * p }); };
-  const modoru = () => { const q = p, t0 = performance.now(), ms = KS.ugoki() ? 640 : 0, a = G.h1 + (G.h0 - G.h1) * q, f = t => { const s = ms ? clamp(0, 1, (t - t0) / ms) : 1; if (s >= 1) return tomaru(); const h = a * Math.pow(G.h1 / a, kan(s)); p = (h - G.h1) / (G.h0 - G.h1); oku({ h, suki: G.suki * (1 - p), utsuri: .5 + .5 * p, ugoku: 1 }); id = requestAnimationFrame(f); }; id = requestAnimationFrame(f); };
+  const nagasa = q => { cancelAnimationFrame(id); id = 0; clearTimeout(tm); p = q; if (p < .002) return tomaru(); if (fuda) fuda.textContent = DAN(p); R.dataset.top = 'ugoku'; oku({ h: G.h1 + (G.h0 - G.h1) * p, suki: G.suki * (1 - p), utsuri: .5 + .5 * p }); };
+  const modoru = () => { const q = p, t0 = performance.now(), ms = KS.ugoki() ? 640 : 0, a = G.h1 + (G.h0 - G.h1) * q, f = t => { const s = ms ? clamp(0, 1, (t - t0) / ms) : 1; if (s >= 1) return tomaru(); const h = a * Math.pow(G.h1 / a, kan(s)); p = (h - G.h1) / (G.h0 - G.h1); if (fuda) fuda.textContent = DAN(p); oku({ h, suki: G.suki * (1 - p), utsuri: .5 + .5 * p, ugoku: 1 }); id = requestAnimationFrame(f); }; id = requestAnimationFrame(f); };
   N.tsumami(tsu, { ima: () => p, oku: q => { if (G) nagasa(q); }, nagasa: () => G.h0 - G.h1 + G.suki, tsukanda: () => { clearTimeout(tm); if (id) tomaru(); }, hanashita: () => { aria(); clearTimeout(tm); tm = setTimeout(modoru, 1500); } });
 
   const okutta = () => R.toggleAttribute('data-okutta', scrollY > 24);

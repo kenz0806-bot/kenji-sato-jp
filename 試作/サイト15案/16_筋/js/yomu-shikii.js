@@ -10,8 +10,8 @@ Y.dogu('shikii', function (e, kotae) {
   }
   r.min = 0; r.max = 8; r.addEventListener('input', miru); Y.junbi(jiku); Y.nao.push(jiku);
   // 率と金額
-  var z = Y.q('#ritsu'); if (!z) return; var B = Y.qa('.z-kiri button', z), en = Y.q('.wa-uri', z), en2 = Y.q('.wa-zan', z), aoi;
-  function hiku(okure) { if (aoi) aoi.toru(); var k = z.dataset.mi === 'kingaku' ? en : en2, u = Y.u(), c = getComputedStyle(k); aoi = EN.hiku(z, Y.maru(k.offsetLeft, k.offsetTop, parseFloat(c.width) / 2 + u * .1), { futosa: Y.pc.matches ? EN.m * .5 : 5, toki: 1.3, okure: okure, me: 1 }); }
-  B.forEach(function (b) { b.addEventListener('click', function () { if (z.dataset.mi === b.dataset.mi) return; z.dataset.mi = b.dataset.mi; B.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); if (aoi) { aoi.toru(); aoi = null; } setTimeout(function () { hiku(0); }, EN.ugoki() ? 760 : 0); }); });
+  var z = Y.q('#ritsu'); if (!z) return; var B = Y.qa('.z-kiri button', z), aoi;
+  function hiku(okure) { if (aoi) aoi.toru(); var k = Y.q(z.dataset.mi === 'kingaku' ? '.wa-uri' : '.wa-zan', z), w = parseFloat(getComputedStyle(k.firstElementChild).width) / 2; aoi = EN.hiku(z, Y.maru(k.offsetLeft, k.offsetTop, w + Y.u() * .1), { futosa: Y.pc.matches ? EN.m * .5 : 5, toki: okure < 0 ? 0 : 1.3, okure: Math.max(0, okure), me: 1 }); }
+  B.forEach(function (b) { b.addEventListener('click', function () { if (z.dataset.mi === b.dataset.mi) return; z.dataset.mi = b.dataset.mi; B.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); if (aoi) { aoi.toru(); aoi = null; } setTimeout(function () { hiku(0); }, EN.ugoki() ? 900 : 0); }); });
   Y.junbi(function () { hiku(1.1); }); Y.nao.push(function () { hiku(-9); });
 });

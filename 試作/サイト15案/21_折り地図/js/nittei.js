@@ -1,7 +1,7 @@
 /* 決算月を1つ決めると、1年の日程がぜんぶ決まる。その計算と、紙に刷る HTML（トップと sample-closing の両方で使う。Node でも読める）
    日付は「1970年1月1日からの日数」という整数で持つ（時差で1日ずれない）
      var d = ORI.nittei(3, ORI.kyou());     3月決算。きょうを含む期（終わっていれば次の期）
-     ORI.nitteiE(d)                          12か月 × 5段の紙（PC）  中身は、折り目の升にそろう
+     ORI.nitteiE(d)                          12か月 × 5段の紙（PC）  中身は、折り目の升にそろう。d.dansuu = 6 なら、下に1段あけた紙（題は下から3段）
      ORI.nitteiShuu(d)                       期末からの13週（スマホ・タブレット。横の折り目がまっすぐな紙）
      ORI.nitteiSen()                         A4横に印刷して折るための線（nitteiE には入っている）
      ORI.nitteiBun(d)                        写すための文
@@ -42,16 +42,16 @@
   var f = function (x) { return Math.round(x * 1000) / 1000; }, iso = function (n) { var b = bun(n), z = function (x) { return ('0' + x).slice(-2); }; return b.y + '-' + z(b.m) + '-' + z(b.d); }, YA = '<span class="vh">（休日に当たります）</span>';
   var rei = function (d) { return d.sagyo.some(function (s) { return s.yasumi; }) ? '<p class="n-rei"><i class="n-ten" aria-hidden="true"></i>休日に当たります</p>' : ''; };
   // 印刷して折るための線。山折りは実線、谷折りは破線。紙いっぱい（A4横＝12×5、1面 24.75×42mm）に通るので、切らずに折れる
-  ORI.nitteiSen = function () { var k = ORI.kami({ retsu: 12, dan: 5, h: 42 / 24.75 }); return '<svg class="n-ori" viewBox="0 0 297 210" aria-hidden="true" focusable="false">' + ORI.sen(k, 24.75) + '</svg>'; };
+  ORI.nitteiSen = function (dan) { var k = ORI.kami({ retsu: 12, dan: dan || 5, h: 210 / (dan || 5) / 24.75 }); return '<svg class="n-ori" viewBox="0 0 297 210" aria-hidden="true" focusable="false">' + ORI.sen(k, 24.75) + '</svg>'; };
   // 縦の線（期末・きょう）は、字の所で切れる（地図の等高線と同じ）。ほかにも字を足すときは d.aki に升を足す。升は [左, 右, 段, 上, 高さ]。左右は列、上と高さは列の幅の何倍か
   function tatesen(d, x) {
-    var B = [[8.04, 8.97, .4215, .1847, .24], [.04, 2.66, 2.5, -.34, .68], [.04, 1.8, 3.5, -.32, .64], [.04, 2.5, 4.5, -.42, .24], [.04, 1, 4.5, -.08, .42], [2.04, 3.3, 4.5, 0, .2]], y = [0, 0], h = '', na = function (a, b) { return 'calc(var(--v)*' + f(a) + ' + var(--u)*' + f(b) + ')'; }, t = function (a, b) { return a * 1.3 + b; };
-    d.tsukizuki.forEach(function (m, c) { B.push([c + .04, c + (m.m > 9 ? .79 : .52), .4215, -.3153, .48]); });
+    var six = d.dansuu === 6, z = six ? 1 : 0, m0 = six ? 0 : .4215, mu = six ? .5353 : 0, B = [[8.04, 8.97, m0, .1847 + mu, .24], [.04, 2.66, 2.5 + z, -.34, .68], [.04, 1.8, 3.5 + z, -.32, .64], [.04, 2.5, 4.5 + z, -.42, .24], [.04, 1, 4.5 + z, -.08, .42], [2.04, 3.3, 4.5 + z, 0, .2]], y = [0, 0], h = '', na = function (a, b) { return 'calc(var(--v)*' + f(a) + ' + var(--u)*' + f(b) + ')'; }, t = function (a, b) { return a * (six ? 1.06 : 1.3) + b; };
+    d.tsukizuki.forEach(function (m, c) { B.push([c + .04, c + (m.m > 9 ? .79 : .52), m0, mu - .3153, .48]); });
     DAN.forEach(function (n, j) {
-      var L = d.sagyo.filter(function (s) { return s.dan === j; }), ue = j === 3 ? -.515 : -.4, hc = Math.min.apply(null, L.map(function (s) { return s.mae === undefined ? s.c - 2 : Math.floor(s.mae) - 1; })); B.push([hc + .04, hc + .12 + n.length / 7.1, j + 1.5, ue, .2]);
+      var L = d.sagyo.filter(function (s) { return s.dan === j; }), ue = j === 3 && !six ? -.515 : -.4, hc = Math.min.apply(null, L.map(function (s) { return s.mae === undefined ? s.c - 2 : Math.floor(s.mae) - 1; })); B.push([hc + .04, hc + .12 + n.length / 7.1, j + 1.5, ue, .2]);
       L.forEach(function (s, g) { B.push([s.c + .04, s.c + .93, j + 1.5, ue + g * .2, .2], [s.c + .99, s.c + 1.05 + s.na.length / 7.1, j + 1.5, ue + g * .2, .2]); });
     });
-    B.concat(d.aki || []).filter(function (b) { return x > b[0] && x < b[1]; }).sort(function (p, q) { return t(p[2], p[3]) - t(q[2], q[3]); }).concat([[0, 0, 5, 0, 0]]).forEach(function (b) {
+    B.concat(d.aki || []).filter(function (b) { return x > b[0] && x < b[1]; }).sort(function (p, q) { return t(p[2], p[3]) - t(q[2], q[3]); }).concat([[0, 0, d.dansuu || 5, 0, 0]]).forEach(function (b) {
       if (t(b[2], b[3]) > t(y[0], y[1]) + .05) h += '<i style="top:' + na(y[0], y[1]) + ';height:' + na(b[2] - y[0], b[3] - y[1]) + '"></i>'; if (t(b[2], b[3] + b[4]) > t(y[0], y[1])) y = [b[2], b[3] + b[4]];
     });
     return h;
@@ -65,7 +65,7 @@
       return '<section class="n-dan" style="--j:' + (j + 1) + ';--h:' + Math.min.apply(null, L.map(function (s) { return s.mae === undefined ? s.c - 2 : Math.floor(s.mae) - 1; })) + '"><h3>' + na + '</h3><ol>' + L.map(function (s, g) {
         var n = s.na.length, u = (s.x - s.c) - 1 - n / 7; return '<li style="--c:' + s.c + ';--g:' + g + ';--n:' + n + ';--x:' + f(s.x) + '"' + (s.yasumi ? ' class="yasumi"' : '') + '><time' + (s.toki ? '' : ' datetime="' + iso(s.hi) + '"') + '>' + (s.toki || hiE(s.hi)) + '</time><span class="n-na">' + s.na + '</span>' + (s.yasumi ? YA : '') + (s.mae !== undefined ? '<i class="n-mae" style="--m:' + s.mae + '"></i>' : '') + (s.ten || []).map(function (t) { return '<i class="n-ten" style="--t:' + t + '"></i>'; }).join('') + (u > .1 ? '<i class="n-sen"></i>' : '') + '<i class="n-ten' + (s.toki && !s.ten ? ' n-owari' : '') + '"></i></li>';
       }).join('') + '</ol></section>';
-    }).join('') + rei(d) + ORI.nitteiSen();
+    }).join('') + rei(d) + ORI.nitteiSen(d.dansuu);
   };
   // 期末からの13週。1つの週が、紙の1段
   ORI.nitteiShuu = function (d) {

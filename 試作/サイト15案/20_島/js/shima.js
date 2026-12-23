@@ -47,6 +47,7 @@
            fuchi:[{x,y,w,h}]     この四角の下は、必ず深い水（題を置く所）
            tana: {y, s, kata}    y の手前から陸へ上がり、y より下は必ず陸（1段あたり s px。kata は左右の傾き）
            dodai:{t, x,y,a,b,s}  峰を1つにつなぐ低い土台。無ければ峰から決まる
+           yure: 文から、岸の揺れが始まるまでの近さ（既定 250。小さいほど、文のすぐ外から岸が入り組む）,
            ryou: 紙の量（島のまわりの平均の段数）。渡すと、裾の広さを変えて、その量にそろえる } */
   var SOKO = -14;                                // いちばん深い底
   function chikei(o) {
@@ -58,13 +59,13 @@
     var FU = (o.fuchi || []).map(function (b) { return { x: b.x + b.w / 2, y: b.y + b.h / 2, a: b.w / 2 * (b.k || 1.12) + 26 * S, b: b.h / 2 * (b.k || 1.12) + 22 * S, p: b.p || 4, d: b.d === undefined ? -3.4 : b.d, s: (b.s || 15) * S }; });
     var D = o.dodai;
     if (!D && OK.length + MI.length) { var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; OK.forEach(function (p) { x0 = Math.min(x0, p.x - p.a); x1 = Math.max(x1, p.x + p.a); y0 = Math.min(y0, p.y - p.b); y1 = Math.max(y1, p.y + p.b); }); MI.forEach(function (p) { x0 = Math.min(x0, p.x - 24); x1 = Math.max(x1, p.x + 24); y0 = Math.min(y0, p.y - 24); y1 = Math.max(y1, p.y + 24); }); D = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, a: (x1 - x0) / 2, b: (y1 - y0) / 2, t: 5 }; }
-    var mm = 1, TA = o.tana, ts = TA ? (TA.s || 8.2) * S : 0, ty = TA ? TA.y - 15 * ts - 40 * S - Math.abs(TA.kata || 0) / 2 : 0;
+    var YU = (o.yure || 250) * S, mm = 1, TA = o.tana, ts = TA ? (TA.s || 8.2) * S : 0, ty = TA ? TA.y - 15 * ts - 40 * S - Math.abs(TA.kata || 0) / 2 : 0;
     // 1点の高さ
     function takasa(px, py) {
       // 文の近くでは揺れを弱める（文がかならず陸に載り、題がかならず水に載るように）
       var chika = 1e9, k, b, dx, dy, v, d;
       for (k = 0; k < OK.length; k++) { b = OK[k]; dx = Math.abs(px - b.x) - b.a * .8; dy = Math.abs(py - b.y) - b.b * .8; d = dx > dy ? dx : dy; if (d < chika) chika = d; }
-      var yu = chika < 0 ? 0 : chika > 250 * S ? 1 : chika / (250 * S); yu = yu * yu * (3 - 2 * yu);
+      var yu = chika < 0 ? 0 : chika > YU ? 1 : chika / YU; yu = yu * yu * (3 - 2 * yu);
       var ax = n1(px / 270 / S, py / 270 / S), ay = n2(px / 270 / S, py / 270 / S), bx = n1(px / 96 / S + 40, py / 96 / S), by = n2(px / 96 / S, py / 96 / S + 40), cx = n3(px / 41 / S, py / 41 / S + 9);
       var qx = px + (ax * 84 + bx * 24 + cx * 4) * yu * S, qy = py + (ay * 84 + by * 24 + cx * 4) * yu * S, h = SOKO, u;
       if (D) { dx = (qx - D.x) / (D.a + 34 * S); dy = (qy - D.y) / (D.b + 34 * S); v = Math.sqrt(dx * dx + dy * dy); d = Math.sqrt((qx - D.x) * (qx - D.x) + (qy - D.y) * (qy - D.y)); d = v > 1 ? d * (1 - 1 / v) : (v - 1) * 90 * S; h = D.t - (d > 0 ? d / ((D.s || 13) * S * mm) : D.yama ? -D.yama * (1 - v * v) : d / (110 * S)); }

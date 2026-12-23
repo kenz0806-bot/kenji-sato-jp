@@ -199,4 +199,4 @@ ${owari(p, H)}`;
 };
 // 道具の台本は、使うページだけが読む（js/yomu-○○.js）
 const DAIHON = { 'close-faster': 'hi', 'closing-outsourcing': 'itaku', 'consolidation-package': 'iki', 'intercompany-balances': 'sagaku', 'subsidiary-closing': 'junban', 'accounting-changes-2027': 'jiku', 'jsox-guide': 'zesei', 'ipo-audit-prep': 'ki', 'ipo-internal-control': 'kiroku', 'sample-closing': 'hyo', 'sample-jsox': 'kadai', journal: 'hoka', news: 'hoka', sitemap: 'hoka', 404: 'hoka' };
-export const page = (p, H) => { ima = p; const h = PAGE[p.name] ? PAGE[p.name](p, H) : ATAMA[p.name] ? kiji(p, H) : narabi(p, H), n = DAIHON[p.name]; return n ? `${h}\n<script src="js/yomu-${n}.js" defer></script>` : h; };
+export const page = (p, H) => { ima = p; const h = (PAGE[p.name] ? PAGE[p.name](p, H) : ATAMA[p.name] ? kiji(p, H) : narabi(p, H)).replace('紙をホチキスで', '紙を<span class="nb">ホチキスで</span>'), n = DAIHON[p.name]; return n ? `${h}\n<script src="js/yomu-${n}.js" defer></script>` : h; };

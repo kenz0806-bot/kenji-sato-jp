@@ -39,11 +39,11 @@ main h2 { font-size: clamp(28px, 2.7778vw, 48px); line-height: 1.4; }
 
 /* ════ 最初の画面。「間」の間取りが建ち、言葉は、その部屋の床にある ════ */
 .omoya { position: relative; }
-.soto > .kb { top: var(--y0); bottom: 0; width: var(--w); } .soto-l { left: var(--fuchi); } .soto-r { right: var(--fuchi); }
+.soto > .kb { top: 0; bottom: 0; width: var(--w); } .soto-l { left: var(--fuchi); } .soto-r { right: var(--fuchi); }
 #top { height: clamp(calc(var(--u) * 850), 100svh, calc(var(--u) * 960)); }
 #ita { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; transform: rotate(.001deg); visibility: hidden; }
-.js:not(.owari) :is(.ma, .soto) .kb { visibility: hidden; } .js:not(.owari) #ita { visibility: visible; }
-.ma > .kb { height: var(--w); } .k-l { left: var(--naka); right: calc(50% + var(--u) * 192); } .k-r { left: calc(50% + var(--u) * 192); right: var(--naka); }
+.js:not(.owari) .ma > * { visibility: hidden; } .js:not(.owari) #ita { visibility: visible; }
+.ma { position: absolute; inset: 0; pointer-events: none; } .ma > .kb { height: var(--w); } .ma > :is(.p-l, .p-r) { top: var(--y0); bottom: 0; width: var(--w); height: auto; } .p-l { left: var(--fuchi); } .p-r { right: var(--fuchi); } .owari #top { --k: 1; } .k-l { left: var(--naka); right: calc(50% + var(--u) * 192); } .k-r { left: calc(50% + var(--u) * 192); right: var(--naka); }
 .k1 { top: var(--y0); } .k2 { top: calc(var(--y0) + var(--u) * 80); } .k3 { top: calc(var(--y0) + var(--u) * 160); }
 .ma > :is(.n-l, .n-r) { top: var(--y1); width: var(--w); height: calc(var(--u) * 400); } .n-l { left: calc(50% - var(--u) * 312); } .n-r { left: calc(50% + var(--u) * 280); }
 .n1 { top: var(--y1); } .n2 { top: calc(var(--y1) + var(--u) * 184); } .n3 { top: calc(var(--y1) + var(--u) * 368); }
@@ -89,7 +89,7 @@ main h2 { font-size: clamp(28px, 2.7778vw, 48px); line-height: 1.4; }
 .g-ie { position: relative; padding: var(--w); } .g-kita { left: 0; right: 0; top: 0; height: var(--w); } .g-nishi { left: 0; top: 0; bottom: 0; width: var(--w); } .g-higashi { right: 0; top: 0; bottom: 0; width: var(--w); } .g-minami1, .g-minami2 { bottom: 0; height: var(--w); }
 .g-heyas { display: flex; position: relative; } .g-heya { position: relative; flex: 1 1 0; min-width: 0; display: flex; } .g-heya::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--kg); transition: background-color var(--t6) var(--shizuka); } .g-heya[data-hitori]::before { background: var(--iro-hikari); }
 .g-heya b { font-weight: 700; font-feature-settings: "palt"; } .g-heya button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; font-weight: 700; font-size: 18px; background: var(--ji); box-shadow: inset 0 0 0 1.5px var(--sumi); transition: background-color var(--t2), color var(--t2); } .g-heya button:hover { background: var(--sumi); color: #fff; } .g-heya button:active { background: var(--iro-sumi2); color: #fff; }
-.g-kabe { position: relative; flex: 0 0 auto; transition: flex-basis var(--t3) var(--shizuka), --k var(--t6) var(--shizuka) var(--t2); --k: 0; } .g-kabe[data-ari] { flex-basis: var(--w); --k: 1; } .g-kabe:not([data-ari]) > * { visibility: hidden; }
+.g-kabe { position: relative; flex: 0 0 auto; transition: flex-basis var(--t3) var(--shizuka), --k var(--t6) var(--shizuka) var(--t2); --k: 0; } .g-kabe[data-ari] { flex-basis: var(--w); --k: 1; } .g-kabe:not([data-ari]) > * { visibility: hidden; } .g-hi { position: absolute; z-index: -1; display: none; background: var(--iro-hikari); } .g-heya[data-mado] { overflow: hidden; } .g-heya[data-mado] .g-hi { display: block; left: calc(50% - var(--men) * 2.239); bottom: 0; width: var(--k1); height: 100%; transform: skewX(65.93deg); transform-origin: 0 100%; animation: hi var(--t6) var(--shizuka); } @keyframes hi { 0% { width: 0; } }
 .g-na { font-size: clamp(40px, 4.4444vw, 72px); font-weight: 700; line-height: 1.3; font-feature-settings: "palt"; margin-left: -.04em; } .g-wake { margin-top: 12px; } .g-osu { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; } .g-utsusu { min-height: 56px; padding: 0 26px; background: var(--sumi); color: #fff; font-weight: 700; transition: background-color var(--t2); } .g-utsusu:hover { background: var(--iro-sumi2); } .g-utsusu:active { background: var(--usu); } .g-utsushita { min-height: 1.8em; margin-top: 8px; font-size: 15px; font-weight: 700; } .g-moji { width: 100%; height: 9em; padding: 12px; font-size: 16px; line-height: 1.7; background: var(--iro-hikari); border: 1px solid var(--sumi); }
 .g-kiroku table { width: 100%; } .g-kiroku :is(th, td) { text-align: left; font-weight: 400; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--keisen); line-height: 1.6; } .g-kiroku thead th { font-size: 14px; color: var(--usu); border-bottom: 2px solid var(--sumi); } .g-kiroku tbody th { font-weight: 700; } .g-kiroku td input { width: 100%; max-width: 9em; min-height: 44px; font-size: 16px; border-bottom: 1px dashed var(--usu); } .g-kiroku td:has(input) { padding-top: 4px; padding-bottom: 4px; } .g-tashika { margin-top: 24px; } .g-tashika p + p { margin-top: 12px; }
 html:not(.js) :is(.g-nagare, .g-setsu, .g-mado, .g-utsusu) { display: none; }
@@ -148,7 +148,7 @@ html:not(.js) :is(.g-nagare, .g-setsu, .g-mado, .g-utsusu) { display: none; }
 /* ════════════ 縦に長い画面。別の組み方：柱は画面の縁、部屋は上下に並ぶ ════════════ */
 @media (max-width: 899px) {
   html[data-p="index"] { --u: min(100vw / 390, 100svh / 640); --w: calc(var(--u) * 11); --th: calc(var(--u) * 20); --k1: calc(var(--u) * 56); --naka: var(--w); --pl: 24px; --pr: 28px; --y0: calc(var(--ue) + var(--u) * 10); --y1: calc(var(--y0) + var(--u) * 166); }
-  .soto-l { left: 0; } .soto-r { right: 0; }
+  .soto-l, .p-l { left: 0; } .soto-r, .p-r { right: 0; }
   #top { height: auto; min-height: calc(var(--u) * 700); padding: calc(var(--y1) + var(--u) * 214) 28px 40px 24px; } #ita { height: 100%; }
   .k-l { left: var(--w); right: calc(50% + var(--u) * 58); } .k-r { left: calc(50% + var(--u) * 58); right: var(--w); } .k2 { top: calc(var(--y0) + var(--u) * 40); } .k3 { top: calc(var(--y0) + var(--u) * 80); }
   .ma > :is(.n-l, .n-r) { height: calc(var(--u) * 191); } .n-l { left: calc(50% - var(--u) * 169); } .n-r { left: calc(50% + var(--u) * 158); } .n2 { top: calc(var(--y1) + var(--u) * 90); } .n3 { top: calc(var(--y1) + var(--u) * 180); }

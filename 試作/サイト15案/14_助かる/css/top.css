@@ -1,25 +1,39 @@
 /* トップだけの組み方 */
 .t1{min-height:100svh;container-type:inline-size}
 .t1 .ka{position:absolute;inset:0}
-.t1-naka{--kotei:352px;--e1:max(84px,min(calc((100cqw - 2*var(--fuchi))/5.529),calc((100svh - var(--kotei))/2.28)));position:relative;box-sizing:border-box;min-height:100svh;padding:84px var(--fuchi) 32px;display:flex;flex-direction:column;align-items:flex-start}
+.t1-naka{--kotei:352px;--e1:max(84px,min(calc((100cqw - 2*var(--fuchi))/5.529),calc((100svh - var(--kotei))/2.28)));position:relative;box-sizing:border-box;min-height:100svh;padding:92px var(--fuchi) 48px;display:flex;flex-direction:column;align-items:flex-start}
 .t1-naka p{margin:0}
-.t1-hito{font:500 20px/26px var(--wa)}
-.t1-dai{margin:10px 0 0;font:inherit}
+.t1-dai{margin:0;font:inherit}
 .t1-na{display:block;font:600 46px/56px var(--wa);letter-spacing:-.04em;white-space:nowrap}
-.t1-oo{display:block;margin-top:32px}
+.t1-oo{display:block;margin-top:36px}
 .t1-g1,.t1-g2{display:flex;align-items:flex-start}
 .t1-g1{--e:var(--e1);gap:calc(var(--e)*.05)}
 .t1-g2{--e:calc(var(--e1)*1.392);margin-top:calc(var(--e1)*.104)}
 .ji{position:relative;display:block;flex:none}
 .ji b{position:absolute;left:0;top:0;width:100%;height:100%;font:800 var(--e)/.9 var(--wa);letter-spacing:-.15em;white-space:nowrap;color:transparent}
 .ji b::selection{color:var(--sumi);background:var(--kage)}
-.t1-nani{position:absolute;left:calc(var(--fuchi) + 774px);right:var(--fuchi);top:125px;font:400 14px/23px var(--wa)}
-.t1-nani span{display:block}
+.t1-soba{position:absolute;left:calc(var(--fuchi) + 774px);right:var(--fuchi);top:93px;font:500 16px/28px var(--wa);letter-spacing:-.01em}
+.t1-soba>span{display:block}
+.t1-shita{margin-top:auto;padding-top:44px;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.t1-nani{font:400 14px/24px var(--wa)}
+.t1-iri ul{margin:4px 0 0;padding:0;list-style:none;display:flex;gap:40px}
+.t1-iri a{display:block;font:600 26px/44px var(--wa);letter-spacing:-.03em;white-space:nowrap;color:inherit;text-decoration:none}
+.t1-reki{width:min(404px,34%);font:400 13px/22px var(--wa);padding-bottom:8px}
+.t1-reki span{display:block}.t1-reki .nb{display:inline-block}
 .t1-shimei{font-weight:600}
-.t1-iri{margin-top:auto;padding-top:40px;width:100%}
-.t1-iri ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:284fr 310fr 330fr 404fr}
-.t1-iri a{display:inline-block;color:inherit;text-decoration:none}
-.t1-iri strong{display:block;font:600 26px/36px var(--wa);letter-spacing:-.03em;white-space:nowrap}
-.t1-iri a span{display:block;font:500 16px/28px var(--wa)}
-.t1-reki{position:absolute;right:var(--fuchi);bottom:38px;width:calc((100% - 2*var(--fuchi))*404/1328);font:400 13px/22px var(--wa)}
 .t1-tobira{display:none}
+@media (max-height:849px) and (min-aspect-ratio:1/1){.t1-naka{--kotei:262px;padding-top:70px;padding-bottom:20px}.t1-na{font-size:40px;line-height:48px}.t1-oo{margin-top:26px}.t1-soba{top:68px;left:calc(var(--fuchi) + 678px);font-size:15px;line-height:25px}.t1-shita{padding-top:34px}}
+@media (max-aspect-ratio:1/1){
+.t1-naka{--e1:max(60px,min(calc((100cqw - 2*var(--fuchi))/2.915),calc((100svh - 508px)/2.8)));padding:62px var(--fuchi) 20px}
+.t1-na{font-size:min(21px,5.6cqw);line-height:30px}
+.t1-oo{margin-top:12px}
+.t1-g1{flex-direction:column;gap:11px}
+.t1-g2{--e:calc(var(--e1)*.91);margin-top:11px}
+.t1-soba{position:static;margin-top:28px;font-size:14px;line-height:23px}.t1-soba>span{display:inline}
+.t1-shita{padding-top:10px;display:block}
+.t1-nani{display:none}
+.t1-iri ul{display:block;margin:0}
+.t1-iri a{font-size:18px;line-height:42px}
+.t1-reki{width:auto;margin-top:8px;line-height:20px;padding:0}
+.t1-tobira{display:block;width:100%;margin-top:12px}
+}

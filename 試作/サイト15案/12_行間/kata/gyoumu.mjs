@@ -2,6 +2,7 @@
 //   e()    行と行間の絵。行の位置・長さ・厚みは、中身の数と文字数から決まる。1か所だけ開いて、ほかがつぶれる（js/gyoumu.js の E）
 //   KAO    ページごとの最初の画面。返す nuku は、最初の画面へ移した節の id
 import * as T from './tsumi.mjs';
+import { ATAMA } from './kotoba.mjs';
 const L = x => x || [], haba = T.haba;
 export const css = ['css/gyoumu.css'], js = ['js/gyoumu.js'];
 
@@ -35,7 +36,9 @@ const eng = t => t ? `<p class="aida-en" lang="en">${t}</p>` : '';
 const saki = (H, a, b) => `<p class="a-saki">${H.a({ href: a[0] }, a[1], { class: 'oshi' })}${b ? H.a({ href: b[0], ...b[2] }, b[1], { class: 'sen' }) : ''}</p>`;
 const omosa = (a, lo = 1, hi = 2) => { const m = Math.min(...a), M = Math.max(...a); return a.map(x => n2(lo + (hi - lo) * (M > m ? Math.sqrt((x - m) / (M - m)) : .5))); };   // 文字数を、行の厚みの重みにする
 
-const dai = (p, H) => `<div class="d-ji">${H.dai1(p)}</div>`;
+// 題のそばに添える1行。文は kata/kotoba.mjs にあり、読点の所で折る
+const soe = p => ATAMA[p.name] ? `<p class="d-wake">${ATAMA[p.name].split(/(?<=、)/).map(x => `<span class="nb">${x}</span>`).join('')}</p>` : '';
+const dai = (p, H) => `<div class="d-ji${ATAMA[p.name] ? ' wake' : ''}">${H.dai1(p)}${soe(p)}</div>`;
 const lead = (p, H, nuki) => `<div class="d-lead">${H.blocks(L(p.hero.lead).filter(b => !nuki || !nuki(b)))}</div>`;
 const dankai = p => sagasu(p.sections, b => b.type === 'steps' && b.role === 'dankai');
 // 段階1つを、行間の中身にする：問い・ご用意・残るもの・くわしく
@@ -125,11 +128,11 @@ ${e(H, { na: 'ipo', rows, ki: 1, hosoku: hosoku(H, p), label: '申請期まで�
   // 名前の1本だけ。いちばん広い行間に、写真と、2つの文
   about(p, H) {
     const s = hirou(p.sections, 'message'), st = s.blocks.find(b => b.role === 'state'), hito = s.blocks.find(b => b.type === 'person'), bun = st.html.split(/<br\s*\/?>/);
-    return { nuki: b => b === st || b === hito, html: `${hira(H, '佐藤健司', { c: 'ab-na', tz: [] })}<div class="ab"><div class="ab-e">${H.gazou(hito.img || { src: 'img/profile.jpg', w: 480, h: 640, alt: '' })}</div><div class="ab-ji"><div class="d-ji"><h1 class="d-dai" lang="en">About<span class="vh">${p.hero.vh}</span></h1><p class="d-dai2" aria-hidden="true">${H.text(p.hero.vh).trim().split(/(?=（)|(?<=）と)/).map((x, i) => `${i === 2 ? '<wbr>' : ''}<span class="nb">${x}</span>`).join('')}</p></div><p class="state ab-bun">${bun.map(x => `<span>${H.dai(x)}</span>`).join('')}</p><p class="ab-hito"${H.at({ id: hito.id })}><span>はじめまして。</span><strong>${hito.name}</strong><span>${hito.title}</span></p>${saki(H, ['contact.html#form', 'お問い合わせ'], ['office.html', '事務所案内（回覧用）'])}</div></div>` };
+    return { nuki: b => b === st || b === hito, html: `${hira(H, '佐藤健司', { c: 'ab-na', tz: [] })}<div class="ab"><div class="ab-e">${H.gazou(hito.img || { src: 'img/profile.jpg', w: 480, h: 640, alt: '' })}</div><div class="ab-ji"><div class="d-ji"><h1 class="d-dai" lang="en">About<span class="vh">${p.hero.vh}</span></h1><p class="d-dai2" aria-hidden="true">${H.text(p.hero.vh).trim().split(/(?=（)|(?<=）と)/).map((x, i) => `${i === 2 ? '<wbr>' : ''}<span class="nb">${x}</span>`).join('')}</p></div><p class="state ab-bun">${bun.map(x => `<span>${H.dai(x)}</span>`).join('')}</p><div class="ab-jiko"><p class="ab-hito"${H.at({ id: hito.id })}><span>はじめまして。</span><strong>${hito.name}</strong><span>${hito.title}</span></p>${soe(p)}</div>${saki(H, ['contact.html#form', 'お問い合わせ'], ['office.html', '事務所案内（回覧用）'])}</div></div>` };
   },
   // 上に和名、下に英名。2本のあいだに、2つの言葉の紹介
   profile(p, H) {
-    const [ja, en] = [hirou(p.sections, 'ja'), hirou(p.sections, 'en')], hako = s => `<section${H.at({ class: 'pf-' + s.id, id: s.id, lang: s.lang || (s.id === 'en' ? 'en' : undefined), 'data-setsu': true })}>${H.mado(s.ids)}<h2 class="pf-dai">${H.dai(s.title, s.kire)}</h2>${H.blocks(s.blocks)}</section>`;
+    const [ja, en] = [hirou(p.sections, 'ja'), hirou(p.sections, 'en')], hako = s => `<section${H.at({ class: 'pf-' + s.id, id: s.id, lang: s.lang || (s.id === 'en' ? 'en' : undefined), 'data-setsu': true })}>${H.mado(s.ids)}<h2 class="pf-dai">${H.dai(s.title, s.kire)}</h2>${H.blocks(s.blocks)}</section>`.replace(/pre-IPO(?![^<]*>)/g, '<span class="tg">pre-IPO</span>');
     return { nuku: ['ja', 'en'], html: `${hira(H, '佐藤健司', { c: 'pf-na', tag: 'div' })}<div class="pf"><div class="pf-ue">${dai(p, H)}${lead(p, H)}<p class="pf-toi"><a${H.at({ class: 'tan', href: 'contact.html' })}>お問い合わせ</a></p></div><div class="pf-e">${H.gazou({ src: 'img/profile.jpg', w: 480, h: 640, alt: '佐藤 健司' })}</div>${hako(ja)}${hako(en)}</div>${hira(H, 'Kenji Sato', { c: 'pf-na', tag: 'div', lang: 'en' })}` };
   },
   // 稟議に添える1枚。脇に、このページの文字数で組んだ小さなA4

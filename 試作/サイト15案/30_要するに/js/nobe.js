@@ -6,7 +6,7 @@
   const ss = N.ss = (a, b, x) => { x = clamp(0, 1, (x - a) / (b - a)); return x * x * (3 - 2 * x); };
   // 緩急は1つだけ：速く始まり、止まり際が長く重い
   const kan = N.kan = s => 1 - Math.pow(1 - clamp(0, 1, s), 2.4);
-  const SUMI = '#1C1114', SHOTAI = 'Murecho, "Hiragino Sans", "Noto Sans JP", sans-serif', KAMI = '#F6F7F8';
+  const SUMI = '#1C1114', SHOTAI = 'Murecho, "Hiragino Sans", "Noto Sans JP", sans-serif', KAMI = '#FBFCFD';
   const E = {}, BAI = () => Math.min(2, W.devicePixelRatio || 1);
   N.e = src => E[src] || (E[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }));
   // 書体を待つ。来なければ false（待つのは最大で ms まで）
@@ -16,8 +16,8 @@
   const nuno = (w, h) => { const c = D.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
   // 画面の文字を、そのまま1本の文にする（空白は除く）
   N.bun = e => { let s = ''; for (const x of [].concat(e)) s += x.textContent; return s.replace(/\s+/g, ''); };
-  // 板の上の字（span.z）が、いまどこにあるか。x は板の左から、y は字の下の線
-  N.jiwari = (ji, ban) => { const b = ban.getBoundingClientRect(); return [...ji.querySelectorAll('.z')].map(e => { const r = e.getBoundingClientRect(), z = parseFloat(getComputedStyle(e).fontSize); return { c: e.textContent, x: r.left - b.left, y: r.top - b.top + (r.height - 1.448 * z) / 2 + 1.16 * z, z }; }); };
+  // 板の上の字（span.j）が、いまどこにあるか。x は板の左から、y は字の下の線
+  N.jiwari = (ji, ban) => { const b = ban.getBoundingClientRect(); return [...ji.querySelectorAll('.j')].map(e => { const r = e.getBoundingClientRect(), z = parseFloat(getComputedStyle(e).fontSize); return { c: e.textContent, x: r.left - b.left, y: r.top - b.top + (r.height - 1.448 * z) / 2 + 1.16 * z, z }; }); };
 
   // 全文を、1枚に余りなく流す。字の大きさは、広さと字数から決まる
   const nagasu = (n, w, h, mx, my) => {
@@ -92,7 +92,7 @@
     return S;
   };
 
-  // 板ひとつを、そのまま使える部品にする。箱の中に canvas と .ita（.ita-ji に span.z の字）を置く
+  // 板ひとつを、そのまま使える部品にする。箱の中に canvas と .ita（.ita-ji に span.j の字）を置く
   // o.bun 中身の文、o.h0 全文のときの高さ、o.yose 'hidari'｜'naka'｜'migi'、o.taru、o.kawatta(p, 字数)
   N.ita = (hako, o = {}) => {
     const ban = hako.querySelector('.ita'), ji = hako.querySelector('.ita-ji'), cv = hako.querySelector('canvas') || hako.insertBefore(Object.assign(D.createElement('canvas'), { className: 'ita-cv' }), hako.firstChild);

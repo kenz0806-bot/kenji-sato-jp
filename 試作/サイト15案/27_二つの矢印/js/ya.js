@@ -20,6 +20,8 @@
   YA.e = function (ura, cls) { return '<svg class="ya ' + (ura ? 'ya-m' : 'ya-k') + (cls ? ' ' + cls : '') + '" viewBox="' + (ura ? '-12 0 12 19.1' : '0 0 12 19.1') + '" aria-hidden="true" focusable="false"><path d="M' + KATA.map(function (p) { return (ura ? -p[0] : p[0]) + ' ' + p[1]; }).join('L') + 'Z"/></svg>'; };
   // 速さの型。hairu＝先に一気に、あとは静かに　te＝人の手の動き
   var hairu = YA.hairu = function (t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return 1 - Math.pow(1 - t, 3); }, te = YA.te = function (t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * t * (10 + t * (6 * t - 15)); };
+  // ゆっくり動き出して、長く静かに止まる曲線（4つの値は、CSS の cubic-bezier と同じ）
+  YA.kyoku = function (a, b, c, e) { function v(p, q, s) { var r = 1 - s; return 3 * r * r * s * p + 3 * r * s * s * q + s * s * s; } return function (x) { if (x <= 0) return 0; if (x >= 1) return 1; var l = 0, h = 1, m = x; for (var i = 0; i < 18; i++) { m = (l + h) / 2; if (v(a, c, m) < x) l = m; else h = m; } return v(b, e, m); }; };
   YA.jikan = function (kyori, haba) { return (0.18 + 0.16 * Math.log2(kyori / Math.max(12, haba || 24) + 1)) * 1000; };   // 遠いほど、的が小さいほど、長くかかる
   var ugoki = function () { return window.KS ? KS.ugoki() : !matchMedia('(prefers-reduced-motion:reduce)').matches; };
   YA.ugoki = ugoki;
@@ -56,10 +58,12 @@
       if (T >= 2000) { kaku(MEN()); hiku(1); naru('men'); }
     }
     function mato() { var e; if (mado.x !== null) return { x: mado.x, y: mado.y + scrollY, u: YA.TE, a: 0 }; e = Z.te; return { x: e[0], y: e[1] + (e[3] ? scrollY : 0), u: e[2], a: 0 }; }
+    // 縮む：黒が先に手元へ。緑は、少しあとから追いついて、同じ1点を指す
+    var NAGASA = 820, OKURE = 110;
+    var hayasa = YA.kyoku(.36, .02, .14, 1);
     function chijimu(T) {
-      var B = mato(), A = moto, L = 750, k = hairu(T / L), P = aida(A, B, k);
-      if (T >= L) { var j = Math.min(1, (T - L) / 90), n = Math.hypot(B.x - A.x, B.y - A.y) || 1, s = 2 * (1 - j); P = { x: B.x + (B.x - A.x) / n * s, y: B.y + (B.y - A.y) / n * s, u: B.u, a: 0 }; }
-      kaku(P); if (T >= L + 90) { naru('shiro'); if (o.tsuita) o.tsuita(B.x, B.y, mado.x !== null); }
+      var B = mato(), A = moto, f = function (T) { var P = aida(A, B, hayasa(T / NAGASA)); if (T >= NAGASA) { var j = Math.min(1, (T - NAGASA) / 90), n = Math.hypot(B.x - A.x, B.y - A.y) || 1, s = 2 * (1 - j); P = { x: B.x + (B.x - A.x) / n * s, y: B.y + (B.y - A.y) / n * s, u: B.u, a: 0 }; } return P; };
+      kaku(f(T - OKURE), f(T)); if (T >= NAGASA + OKURE + 90) { naru('shiro'); if (o.tsuita) o.tsuita(B.x, B.y, mado.x !== null); }
     }
     function hirogaru(T) { var k = hairu(T / 900); kaku(aida(moto, MEN(), k)); if (T >= 900) naru('men'); }
     // 送りに合わせて縮む（スマホ）。280px ぶんで、頭の印に入る

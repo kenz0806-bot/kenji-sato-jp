@@ -1,10 +1,10 @@
 // 読む側の動き：絵の青い線、道具の答えの詰め直し、文を写す
 (function () {
   'use strict';
-  var Y = window.Y = {}, pc = matchMedia('(min-width:1180px)'), naka = matchMedia('(min-width:720px)'), hiita = [];
+  var Y = window.Y = {}, pc = matchMedia('(min-width:1180px)'), hiita = [];
   Y.q = function (s, e) { return (e || document).querySelector(s); };
   Y.qa = function (s, e) { return [].slice.call((e || document).querySelectorAll(s)); };
-  Y.pc = pc; Y.u = function () { return EN.m * (pc.matches || !naka.matches ? 1 : 2); };
+  Y.pc = pc; Y.u = function () { return pc.matches ? EN.m : Y.q('.y').clientWidth / 20; };
 
   // 点のあいだを、手の動きのようになめらかにつなぐ
   Y.nameraka = function (P) {
@@ -26,7 +26,8 @@
   function basho(t, o) { var R = document.createRange(), L = []; for (var i = 0; i < t.data.length; i++) { R.setStart(t, i); R.setEnd(t, i + 1); var r = R.getClientRects(), k = r[r.length - 1]; L.push(k ? [k.left - o.left, k.top - o.top] : [0, 0]); } return L; }
   function nokoru(a, b) { var n = a.length, m = b.length, D = [], i, j; for (i = n; i >= 0; i--) { D[i] = []; for (j = m; j >= 0; j--) D[i][j] = i === n || j === m ? 0 : a[i] === b[j] ? D[i + 1][j + 1] + 1 : Math.max(D[i + 1][j], D[i][j + 1]); } var T = {}; for (i = j = 0; i < n && j < m;) if (a[i] === b[j]) T[j++] = i++; else if (D[i + 1][j] >= D[i][j + 1]) i++; else j++; return T; }
   Y.kumi = function (el, bun) {
-    var t = el.firstChild, mae = t.data; if (mae === bun) return; if (el.sou) { el.sou.remove(); el.sou = null; }
+    if (el.sou) { el.sou.remove(); el.sou = null; } if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3) el.textContent = el.textContent;
+    var t = el.firstChild, mae = t.data; if (mae === bun) return;
     var o = el.getBoundingClientRect(), A = basho(t, o); t.data = bun; el.classList.remove('kumu'); if (!EN.ugoki() || !el.animate) return;
     o = el.getBoundingClientRect(); var B = basho(t, o), T = nokoru(mae, bun), nuki = {}, s = document.createElement('span'), W = parseFloat(getComputedStyle(el).fontSize), ku = 'cubic-bezier(.16,1,.3,1)', owari = 0; for (var k in T) nuki[T[k]] = 1;
     s.className = 'y-sou'; s.setAttribute('aria-hidden', 'true');

@@ -43,6 +43,13 @@ export function atamaE(p, H, kurai = true, o = {}) {
   return { s, pc: { ...pc, png: png(pc.w, pc.h, pc.px, iro) }, sp: { ...sp, png: png(sp.w, sp.h, sp.px, iro) } };
 }
 
+// 面：文を1枚の面に並べ、z 行ずれた逆の1枚と重ねて止めた絵（3色。合っている所は、すけて地の色）
+export function menE(b, W, m, z = 1, iro = [null, IRO.koi, IRO.awai]) {
+  const n = Math.floor(W / m), R = Math.ceil(b.length / n), g = okuri(m), w = n * m, h = R * g, px = new Uint8Array(w * h), A = (r, c) => b[(r * n + c) % b.length];
+  for (let r = 0; r < R; r++) for (let c = 0; c < n; c++) { const v = A(r, c) - A(r + z, c); if (v) for (let y = 0; y < m; y++) px.fill(v > 0 ? 2 : 1, (r * g + y) * w + c * m, (r * g + y) * w + c * m + m); }
+  return { m, g, n, R, w, h, png: png(w, h, px, iro) };
+}
+
 // ── 文の影：1文＝1行 ──────────────────────────
 // トップの画面に出ている文（「。」で終わるもの）を、出てくる順に。data-nashi を付けた行は数えない
 export function toppuBun(html) {

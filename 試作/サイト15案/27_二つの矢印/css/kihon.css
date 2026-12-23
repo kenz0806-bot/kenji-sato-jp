@@ -41,9 +41,8 @@ main:focus{outline:none}
 .ko,.me-ko{fill:currentColor;overflow:visible}
 
 /* ── リンク ── 緑の線が1本。触れると、黒の線が左から引かれて二重線。読んだページと、いまのページは、二重線のまま */
-.sen1,.m p a,.m dd a,.m td a,.m li>a:not([class]),.b-ul a,.b-ol a,.as-kimari a,.d-michi a{color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor),linear-gradient(var(--midori),var(--midori));background-repeat:no-repeat;background-position:0 100%,0 calc(100% - 4px);background-size:0 2px,100% 2px;padding-bottom:5px;transition:background-size .38s var(--hairu)}
-.sen1:hover,.m p a:hover,.m dd a:hover,.m td a:hover,.m li>a:not([class]):hover,.b-ul a:hover,.b-ol a:hover,.as-kimari a:hover,.d-michi a:hover,.m a[data-yonda]:not([class]),.m a[aria-current]:not([class]){background-size:100% 2px,100% 2px}
-.m p a:active,.m dd a:active,.m td a:active{color:var(--midori)}
+.sen1,:where(.m p,.m dd,.m td,.b-ul,.b-ol,.t-rei-saki,.as-kimari,.d-michi) a:not([class]){color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor),linear-gradient(var(--midori),var(--midori));background-repeat:no-repeat;background-position:0 100%,0 calc(100% - 4px);background-size:0 2px,100% 2px;padding-bottom:5px;transition:background-size .38s var(--hairu)}
+.sen1:is(:hover,[data-yonda],[aria-current]),:where(.m p,.m dd,.m td,.b-ul,.b-ol,.t-rei-saki,.as-kimari,.d-michi) a:not([class]):is(:hover,[data-yonda],[aria-current]){background-size:100% 2px,100% 2px}
 .m a[target=_blank]:not([class])::after{content:"";display:inline-block;width:.6em;height:.6em;margin:0 .15em 0 .3em;background:currentColor;clip-path:polygon(18% 0,100% 0,100% 82%,78% 82%,78% 38%,16% 100%,0 84%,62% 22%,18% 22%)}
 
 /* ── 押す所 ── 黒い面。右上の角が45度で切れている。触れると開き、押すと、切れ目が無くなる */
@@ -66,7 +65,7 @@ main:focus{outline:none}
 .ten-nav a{display:flex;align-items:center;min-height:48px;font-size:15px}
 .ten-nav span{padding:3px 0 7px;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s var(--hairu)}
 .ten-nav a:hover span,.ten-nav a[aria-current] span{background-size:100% 2px}
-.ten-menyu{position:absolute;left:calc(var(--g) + 28px + 404px);display:flex;align-items:center;gap:10px;min-height:48px;font-size:15px;z-index:2;white-space:nowrap}
+.ten-menyu{position:absolute;left:calc(var(--g) + 28px + 428px);display:flex;align-items:center;gap:10px;min-height:48px;font-size:15px;z-index:2;white-space:nowrap}
 .tm-sen{display:grid;gap:4px;width:20px}
 .tm-sen i{display:block;height:3px;background:var(--midori);transition:transform .3s var(--hairu)}
 .tm-sen i+i{background:currentColor;transform:scaleX(.6);transform-origin:0 50%}
@@ -112,6 +111,7 @@ html[data-p=sitemap] .ookii svg{fill:var(--menkuro)}
 .d-dai br{display:none}
 [data-naga] ~ main .d-dai{font-size:calc(var(--c)*2/3);line-height:1.2;max-width:calc(var(--c)*12)}
 .d-dai2{font:700 28px/1.5 var(--mi);margin-top:16px}
+.d-atama>.d-soe{grid-column:1/-1;font:700 28px/1.5 var(--mi);margin-top:20px}
 .d-lead{margin-top:56px;font-size:20px;line-height:1.85}
 .d-lead p+p{margin-top:.9em}
 .d-lead>p:first-child{font-weight:700;font-family:var(--mi);font-size:24px;line-height:1.7}
@@ -317,6 +317,7 @@ html:not(.js) .d-hon::after{--han:100%}
 .as-kirikae button{min-height:44px;font-size:14px;padding:0 0 2px;background:linear-gradient(#fff,#fff) 0 calc(50% + 12px)/100% 1px no-repeat}
 .as-kirikae button:hover{background-size:100% 3px}
 .as-k{padding:72px var(--hoka) 48px 28px}
+.as-yoin{font:700 28px/1.5 var(--mi);margin-bottom:56px}
 .as-retsu{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:32px 24px}
 .as-kumi a{display:flex;align-items:center;min-height:36px;text-decoration:none;color:var(--usui);font-size:14px;line-height:1.5}
 .as-kumi .as-dai a{font:700 15px/1.5 var(--mi);color:#fff}
@@ -445,7 +446,7 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important;transition-delay:0s!important;scroll-behavior:auto!important}@view-transition{navigation:none}}
 
 /* ── 幅がせまいPC ── */
-@media (max-width:1279px){.ten-kata{display:none}.ten-nav ul{gap:22px}.ten-nav a,.ten-menyu{font-size:14px}.ten-menyu{left:calc(var(--g) + 28px + 362px)}}
+@media (max-width:1279px){.ten-kata{display:none}.ten-nav ul{gap:22px}.ten-nav a,.ten-menyu{font-size:14px}.ten-menyu{left:calc(var(--g) + 28px + 376px)}}
 /* ── スマホと、縦に長い画面 ── 左28pxは、となりの矢印の席 */
 @media (max-width:999px),(max-height:559px){
   :root{--hoka:28px;--migi:20px;--atama:56px;--se:4px;--c:calc((var(--W) - 48px)/8);--ah:clamp(520px,calc(var(--H)*.88),760px);--g:50%;--T:112px}
@@ -471,7 +472,7 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
   .d-michi{font-size:13px;margin-bottom:20px}.d-michi li{min-height:28px}
   .d-dai{font-size:var(--c);line-height:1.16;max-width:none}
   [data-naga] ~ main .d-dai{font-size:calc(var(--c)*8/11);line-height:1.28;max-width:none}
-  .d-dai2{font-size:22px;margin-top:10px}
+  .d-dai2,.d-atama>.d-soe{font-size:19px;margin-top:10px}
   .d-lead{margin-top:32px;font-size:16px;line-height:1.85}.d-lead>p:first-child{font-size:19px;line-height:1.7}
   .d-atama>.b-zu{margin-top:48px}.d-atama>.b-hito{margin-top:28px}
   .m:not(.m-top)>.d-mokuji{position:static;padding:40px 0 0;font-size:15px}

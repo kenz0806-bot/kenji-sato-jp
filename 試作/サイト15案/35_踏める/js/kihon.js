@@ -91,7 +91,8 @@
     var x = yomu(E); if (!x) return;
     var na = innerWidth < 760 ? 'sp' : 'pc', g = $('.e-' + na + ' g', E), me = x[na].me, t = x.T - nokori, tomatta = nokori <= 0;
     if (me.zoom && !tomatta) { var m2 = {}; for (var i in me) m2[i] = me[i]; m2.y = me.y - MICHI.nokori(x.m, t); me = m2; }
-    g.innerHTML = MICHI.egaku(x[na].hyou, me, tomatta ? undefined : t, x.ji);
+    var s = MICHI.egaku(x[na].hyou, me, tomatta ? undefined : t, x.ji);
+    g.innerHTML = na === 'pc' && !x.na ? s : s.replace(/url\(#(g-michi|t[123])/g, 'url(#$1' + na + x.na);
   }
   function hashiru(E, byo) {
     var x = yomu(E), t0; if (!x) return; byo = Math.min(byo || 1, x.T); cancelAnimationFrame(E.__r);

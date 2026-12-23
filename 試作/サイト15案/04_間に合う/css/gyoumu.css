@@ -1,0 +1,48 @@
+/* 業務の側（業務内容・業務12枚・代表と事務所・社外監査役・お問い合わせ）に共通：節の並べ方と、図の線。型は kata/gyoumu.mjs */
+
+/* 図 */
+.d-atama > .e { grid-area: zu; min-width: 0; container-type: inline-size; }
+.e :is(ul, ol) { list-style: none; }
+.l { display: block; width: 3px; background: var(--sumi); } .l.ha { background: repeating-linear-gradient(0deg, var(--sumi) 0 9px, transparent 0 18px); }
+@media (min-width: 1024px) { .d-atama > .e { grid-column: 1 / -1; } .l { width: auto; height: 3px; } .l.ha { background: repeating-linear-gradient(270deg, var(--sumi) 0 9px, transparent 0 18px); } }
+/* 線は、期限の側（右・下）から、きょうへ向かって引かれる */
+@keyframes e-l { from { scale: var(--hx, 0) var(--hy, 1); } }
+@keyframes e-ue { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 -20px 0); } }
+@keyframes e-hiku { from { stroke-dashoffset: -400; } }
+@keyframes e-modoru { from { stroke-dashoffset: 1; } }
+@keyframes e-kaeru { from { transform: scaleY(0); } }
+html[data-ugoki="tomeru"] .e *, html[data-ugoki="tomeru"] .e *::before, html[data-ugoki="tomeru"] .e *::after { animation: none !important; }
+
+/* 頭：対象は左の欄外、導入は右、図はその下 */
+.d-tai { grid-area: hito; margin-top: calc(var(--tan) * 4); } .d-tai .b-dl { border-top: 0; } .d-tai .b-dl > div { display: block; padding: 0; border: 0; } .d-tai dt { font-size: 14px; line-height: 27px; color: var(--usu); font-weight: 500; } .d-tai dd { font-size: 15px; line-height: 27px; }
+@media (min-width: 1024px) { .d-tai { margin: 0; padding: calc(var(--tan) * 10) calc(var(--tan) * 7) 0 0; } .d-tai .b-dl > div { display: grid; grid-template-columns: 1fr 3fr; gap: 0; padding-top: 9px; border-top: 1px solid var(--sumi); } .d-tai dd { max-width: 26em; }
+  .d-atama:has(> .e) ~ .d-mokuji { grid-row: 2 / span 2; margin-top: calc(var(--tan) * 18); }
+  .d-atama:has(> .e-kiri, > .e-ten) ~ .d-mokuji { grid-row: 1 / span 3; margin-top: calc(var(--takasa) + var(--tan) * 24); } html[data-p="online"] .d-atama:has(> .e-ten) ~ .d-mokuji { grid-row: 2 / span 2; margin-top: calc(var(--tan) * 18); } }
+
+/* 節の並べ方 */
+.m .b-toi .t-toi .k-dai { font-size: 1.06em; }
+@media (min-width: 1024px) {
+  .d-hon > .s2:is(.yoko, .hiro, .kuroi) { width: 180%; margin-left: -80%; background: var(--kami); }
+  .s2.yoko { display: grid; grid-template-columns: 4fr 5fr; align-items: start; }
+  .yoko > :is(.s-midashi, .yo-h) { grid-column: 1; position: sticky; top: calc(var(--atama-c) + var(--tan) * 5); padding-right: calc(var(--tan) * 6); }
+  .yoko > :is(.s-naka, .s3) { grid-column: 2; padding-top: 3px; }
+  .d-kanren { grid-column: 1 / -1 !important; display: grid; grid-template-columns: 4fr 5fr; background: var(--kami); }
+  .d-kanren > * { grid-column: 2; } .d-kanren > .s-midashi { grid-column: 1; grid-row: 1 / span 4; } .d-kanren > .s-midashi + * { margin-top: 6px !important; }
+}
+/* 代表の写真：見出しの下に、縦長のまま大きく */
+.hitoari .b-hito { margin-top: calc(var(--tan) * 5); } .hitoari .h-e { width: 108px; }
+@media (min-width: 1024px) { .hitoari .b-hito { margin-top: calc(var(--tan) * 6); } .hitoari .h-e { width: calc((100vw - var(--yoko) * 2) / 18 * 3); } }
+
+/* 押して進む所を載せる、黒い標（ご相談の場面） */
+.kuroi::before { content: none; } .s2.kuroi { padding-top: 0; }
+.ku { --sumi: var(--shiro); --usu: var(--hai); --ao: var(--akari); margin: 0 calc(var(--yoko) * -1); padding: calc(var(--tan) * 9) var(--yoko); color: var(--shiro); background-color: #101113; background-color: var(--ita); }
+.ku .r-tip::before { background: linear-gradient(transparent 8px, var(--ita) 0 10px, transparent 0), var(--akari) !important; } .ku .r-tip { font-size: 15px; font-weight: 500; color: var(--hai); }
+.ku .b-saki { margin-top: calc(var(--tan) * 5); border-top: 1px solid var(--mizo); } .ku .b-saki > li, .ku .b-saki > li:last-child { border-bottom: 1px solid var(--mizo); }
+.m .ku .b-saki > li > a { min-height: 72px; padding: 14px 0; color: var(--shiro); background: linear-gradient(var(--ao-2), var(--ao-2)) 0 0 / 0 100% no-repeat; transition: background-size .35s var(--tsuku); } .ku .s-dai { font-size: 18px; line-height: 30px; }
+@media (hover: hover) { .m .ku .b-saki > li > a:hover { color: #fff; background-position: 100% 0; background-size: 100% 100%; } }
+@media (min-width: 1024px) { .ku { display: grid; grid-template-columns: 4fr 5fr; align-items: start; padding-block: calc(var(--tan) * 12); } .ku .yo-h { padding-right: calc(var(--tan) * 7); } .ku .b-saki { margin: 0; } .m .ku .b-saki > li > a { min-height: calc(var(--tan) * 9); padding: 0 18px 0 0; } .m .ku .b-saki > li > a:hover { padding-left: 18px; } .m .ku .b-saki > li > a { transition: background-size .35s var(--tsuku), padding .35s var(--tsuku); } .ku .s-dai { font-size: calc(var(--tan) * 2.4); }
+  .kuroi > .s-naka { width: 55.555%; margin-left: 44.444%; } }
+.ku :focus-visible { outline-color: var(--akari); }
+
+@media print { .d-hon > .s2 { width: 100% !important; margin-left: 0 !important; display: block !important; } .ku { display: block; margin: 0; padding: 0; color: #000; background: none; --sumi: #000; --shiro: #000; --hai: #333; } .m .ku .b-saki > li > a { color: #000; min-height: 0; } .e { break-inside: avoid; } .e * { animation: none !important; } .hitoari .h-e { width: 28mm; } .d-kanren { display: block; } }
+@media (forced-colors: active) { .ku { border-block: 1px solid CanvasText; } .l { forced-color-adjust: none; } }

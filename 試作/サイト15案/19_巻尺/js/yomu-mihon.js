@@ -60,7 +60,7 @@
   /* 図や表の番号を押したら、たたんだ所を開いて、その行の頭まで送る */
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#task-"],a[href^="#issue-"]'), r = a && d.getElementById(a.hash.slice(1)); if (!r || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); d.dispatchEvent(new CustomEvent('hr:iku', { detail: r })); KS.hiraku(r);
-    if (location.hash !== a.hash) history.pushState(null, '', a.hash); requestAnimationFrame(function () { r.scrollIntoView({ behavior: KS.ugoki() ? 'smooth' : 'auto', block: 'start' }); r.setAttribute('data-kita', ''); setTimeout(function () { r.removeAttribute('data-kita'); }, 2600); var s = q('summary', r) || r; if (!s.hasAttribute('tabindex') && s.tagName !== 'SUMMARY') s.tabIndex = -1; s.focus({ preventScroll: true }); });
+    if (location.hash !== a.hash) history.pushState(null, '', a.hash); var y0 = scrollY, iku = function (b) { r.scrollIntoView({ behavior: b, block: 'start' }); }; setTimeout(function () { iku(KS.ugoki() ? 'smooth' : 'auto'); setTimeout(function () { if (Math.abs(scrollY - y0) < 2) iku('auto'); }, 320); r.setAttribute('data-kita', ''); setTimeout(function () { r.removeAttribute('data-kita'); }, 2600); var s = q('summary', r) || r; if (!s.hasAttribute('tabindex') && s.tagName !== 'SUMMARY') s.tabIndex = -1; s.focus({ preventScroll: true }); }, 30);
   });
   Y.go(function () { var z = q('.y-nittei'), k = q('.y-koutei'); if (z) nittei(z); if (k) koutei(k); hyou(); kadai(); });
 })();

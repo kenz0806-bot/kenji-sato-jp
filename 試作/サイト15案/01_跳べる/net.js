@@ -71,6 +71,7 @@ export class Noru {
   otosu(h) { this.jou = 'kuu'; this.y = h; this.v = 0; this.on = false; this.hazumu = 0; }
   osu(d) { this.jou = 'osu'; this.d = d; this.on = true; }                                       // 指で d まで
   hanasu(d) { this.shizumu(Math.max(d, -this.y)); }                                              // d まで沈みきってから、d だけ跳ぶ
+  /* tameru は、沈みきった所でとどまる秒 */
   shizumu(d) { this.d = d; this.jou = 'shizumi'; this.on = true; this.t = 0; this.y0 = this.y; this.v0 = Math.min(0, this.v); this.naga = Math.max(.04, 1.5 * (d + this.y) / Math.max(-this.v0, sokudo(d) * .55)); }
   susumu(dt) { const n = Math.max(1, Math.ceil(dt * 240)), s = dt / n; for (let i = 0; i < n; i++) this.ippo(s); return this.jou !== 'yasumi'; }
   ippo(s) {
@@ -80,7 +81,8 @@ export class Noru {
       if (q.v < 0 && q.y <= 0) { q.on = true; if (q.hazumu) { const d = q.hazumu; q.hazumu = 0; q.shizumu(d); } else q.jou = 'uke'; }
     } else if (q.jou === 'shizumi') {                            // ちょうど d の深さで、止まる
       q.t += s; const t = Math.min(1, q.t / q.naga), u = 1 - t, y = (1 + 2 * t) * u * u * q.y0 + t * u * u * q.v0 * q.naga - t * t * (3 - 2 * t) * q.d; q.v = (y - q.y) / s; q.y = y;
-      if (t === 1) { q.y = -q.d; q.v = 0; q.t = 0; q.fukasa = q.d; q.jou = 'agari'; }
+      if (t === 1) { q.y = -q.d; q.v = 0; q.t = 0; q.fukasa = q.d; q.jou = q.tameru ? 'tamaru' : 'agari'; }
+    } else if (q.jou === 'tamaru') { q.t += s; if (q.t >= q.tameru) { q.t = q.tameru = 0; q.jou = 'agari'; }
     } else if (q.jou === 'agari') {                              // 網に押されて、平らな高さまで
       q.t += s; const w = sokudo(q.d) / q.d, k = q.t * w; if (k < Math.PI / 2) { q.y = -q.d * Math.cos(k); q.v = q.d * w * Math.sin(k); } else { q.y = 0; q.v = sokudo(q.d); q.jou = 'kuu'; q.on = false; q.takasa = 0; }
     } else if (q.jou === 'osu') { q.v += (190 * (-q.d - q.y) - 27 * q.v) * s; q.y += q.v * s; }  // 指についてくる

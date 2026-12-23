@@ -12,6 +12,6 @@ export const tsumeru = html => {
   let mae = '';
   return String(html).split(/(<[^>]+>|&[#a-z0-9]+;)/).filter(Boolean).map(x => {
     if (x[0] === '<') return x; if (x[0] === '&') { mae = ''; return x; }
-    return [...x].map(c => { const z = zure(mae, c); mae = c; return `<span class="z"${Math.abs(z) >= .004 ? ` style="margin-left:${z.toFixed(3).replace(/^(-?)0/, '$1').replace(/0+$/, '')}em"` : ''}>${c}</span>`; }).join('');
+    return [...x].map(c => { const z = zure(mae, c); mae = c; return `<span class="j"${Math.abs(z) >= .004 ? ` style="margin-left:${z.toFixed(3).replace(/^(-?)0/, '$1').replace(/0+$/, '')}em"` : ''}>${c}</span>`; }).join('');
   }).join('');
 };

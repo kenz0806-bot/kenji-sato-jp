@@ -82,7 +82,7 @@ const shiraseE = (p, H) => { const d = p.sections[0].blocks[0].items.map(i => T(
 ${ob({ hidari: 1, migi: 1, y: 15, h: 9, koyomi: d[0], kazoe: 1e5, tane: 'shirase', hagane: 1, tsume: 0, yomi: 'hi', sp: { y: 13, h: 8, kazoe: 1e5 } })}<i class="y-tsume n-tsume"></i></div>`; };
 
 /* ── サイトマップ：吊した鋼。1目盛りが1ページ ─────────────────── */
-const chizu = (p, H) => { const J = [[1], [4], [0, 2, 3, 5]]; const kumi = (s, i, r) => { const l = s.blocks[0].items, z = r.length > 1 && i ? 4 : 5.5; return `<section class="c-kumi" data-setsu><h2 class="c-na">${H.dai(s.title)}${s.en ? `<span lang="en">${s.en}</span>` : ''}</h2><div class="c-hako" style="--n:${l.length}">${`<div class="y-ob y-tate y-tatesp c-bo" data-ob="${A(JSON.stringify({ tate: 1, tatesp: 1, kazoe: 4, bai: 4, zero: z, kiri: l.length * 4, tane: s.en, sp: { kazoe: 5, bai: 5, kiri: l.length * 5 } }))}"><div class="y-ita"></div></div><i class="y-tsume"></i>`}${H.blocks(s.blocks)}</div></section>`; };
+const chizu = (p, H) => { const J = [[1], [4], [0, 2, 3, 5]]; const kumi = (s, i, r) => { const l = s.blocks[0].items, z = r.length > 1 && i ? 4 : 5.5; return `<section class="c-kumi" data-setsu><h2 class="c-na">${H.dai(s.title)}${s.en ? `<span lang="en">${s.en}</span>` : ''}</h2><div class="c-hako" style="--n:${l.length}">${`<div class="y-ob y-tate y-tatesp c-bo" style="--n:${l.length}" data-ob="${A(JSON.stringify({ tate: 1, tatesp: 1, kazoe: 4, bai: 4, zero: z, kiri: l.length * 4, tane: s.en, sp: { kazoe: 5, bai: 5, kiri: l.length * 5 } }))}"><div class="y-ita"></div></div><i class="y-tsume"></i>`}${H.blocks(s.blocks)}</div></section>`; };
   return `${link('ichiran')}<header class="d-atama y-atama y-sitemap"><div class="d-men midori">${H.michi(p)}<div class="d-na">${H.dai1(p)}</div><div class="d-lead">${H.lead(p)}</div>
 <div class="c-zen">${J.map(r => `<div class="c-retsu">${r.map((i, k) => kumi(p.sections[i], k, r)).join('')}</div>`).join('')}</div></div></header>${H.cta(p)}${H.tsugi(p)}${scr('ichiran')}`; };
 
@@ -97,7 +97,7 @@ const DG = (() => {
 const A = s => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const TSUKE = ['<link rel="stylesheet" href="css/yomu-dougu.css">', '<script src="js/yomu-dougu.js" defer></script>'];
 const FUZOKU = Object.fromEntries(['intercompany-balances', 'consolidation-package', 'ipo-audit-prep', 'accounting-changes-2027', 'jsox-guide', 'jsox-outsourcing'].map(n => [n, TSUKE]));
-const men = (na, dai, naka, o = {}) => `<div class="dg-men midori" data-dg="${na}"${o.d ? ` data-d="${A(JSON.stringify(o.d))}"` : ''}><h3 class="dg-dai">${dai}</h3>${naka}<div class="dg-kekka" role="status">${o.kekka || ''}</div>${o.osu === 0 ? '' : `<p class="dg-osu">${o.utsusu ? `<button type="button" class="dg-utsusu">${o.utsusu}</button>` : ''}<a class="dg-okuru" href="contact.html#form">この結果を、お問い合わせに書く</a></p>`}${o.chu ? `<p class="dg-chu">${o.chu}</p>` : ''}</div>`;
+const men = (na, dai, naka, o = {}) => `<div class="dg-men midori" data-dg="${na}"${o.d ? ` data-d="${A(JSON.stringify(o.d))}"` : ''}><h3 class="dg-dai">${dai.split(/(?<=、)/).map(t => `<span class="nb">${t}</span>`).join('')}</h3>${naka}<div class="dg-kekka" role="status">${o.kekka || ''}</div>${o.osu === 0 ? '' : `<p class="dg-osu">${o.utsusu ? `<button type="button" class="dg-utsusu">${o.utsusu}</button>` : ''}<a class="dg-okuru" href="contact.html#form">この結果を、お問い合わせに書く</a></p>`}${o.chu ? `<p class="dg-chu">${o.chu}</p>` : ''}</div>`;
 const erabi = (na, dai, l, ima) => `<fieldset class="dg-erabi"><legend>${dai}</legend>${l.map((t, i) => `<label><input type="radio" name="${na}" value="${i}"${i === ima ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>`;
 // 爪は動かず、鋼のほうが送られる（どの幅でも、測りたい日を手元へ寄せられる）
 const okuri = (o, naka = '') => `<div class="ok"${o.tsumamu ? ` role="slider" tabindex="0" aria-label="${A(o.na)}" aria-valuemin="${o.min}" aria-valuemax="${o.max}" aria-valuenow="${o.n}" aria-valuetext="${HG.hizuke(HG.hi(o.koyomi) + o.n, { nen: 1 })}"` : ' aria-hidden="true"'} data-ok="${A(JSON.stringify(o))}" style="--n:${o.n}">${(o.shirushi || []).map(([n, t]) => `<span class="ok-shirushi" style="--m:${n}">${t}</span>`).join('')}<div class="ok-ita"><div class="y-ita"></div></div><i class="y-tsume"></i>${naka}</div>`;
@@ -220,6 +220,10 @@ const enzu = (p, H) => { const g = p.hero.figure.svg, w = [...g.matchAll(/<text[
   return H.atamazu(p).replace(/<svg[\s\S]*<\/svg>/, `<p class="z-dai">${dai}</p><div class="z-en"><div class="z-enkami"><p>${zan}<small>${zanK}</small></p><p>${uri}<small>${uriK}</small></p></div><p class="z-enmei">${ritsu}</p><div class="z-enban">${en(r[0], v1)}${en(r[1], v2)}</div><p class="z-enmei">${kin}</p><div class="z-enban">${en(r[3], v3)}${en(r[2], v4)}</div><p class="z-enriyu">${riyu}</p></div>`); };
 export const setsu = (p, s, H) => { const h = H.setsu0(p, s), f = DG.OKU[p.name + '/' + s.id]; let r = MI.setsu(p, s, H, h);
   if (p.name === 'consolidation-package' && s.id === 's2') r = tsuke(r, enzu(p, H));
+  // 本文の段落を、書いてある中身の形に置く（文は変えない）：任せる仕事と残す仕事／読む順／確かめる3つ
+  if (p.name === 'closing-outsourcing' && s.id === 's2') r = r.replace(/(<p>外部に任せてよいのは[\s\S]*?<\/p>)\s*(<p>会社に残した方がよいのは[\s\S]*?<\/p>)/, '<div class="w-wake">$1$2</div>');
+  if (p.name === 'subsidiary-closing' && s.id === 's2') r = r.replace(/(<p>まず、[\s\S]*?<\/p>\s*<p>次に、[\s\S]*?<\/p>\s*<p>それから、[\s\S]*?<\/p>)/, '<div class="w-jun">$1</div>');
+  if (p.name === 'ipo-internal-control' && s.id === 's1') r = r.replace('<div class="s-naka"><dl class="b-dl">', '<div class="s-naka"><dl class="b-dl w-tsuri">');
   if (p.name === 'close-faster' && s.id === 's1') return tsuke(r, dougu({}, `<h3 class="hr-midashi">4つの日付を動かして、自社の遅れを測る</h3>`));
   return f ? tsuke(r, f(p, s, H)) : r; };
 

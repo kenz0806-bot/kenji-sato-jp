@@ -106,8 +106,9 @@
 .z-sa dt{font:700 var(--k)/1.6 var(--go);color:var(--sumi)}
 .z-sa dd{font:700 var(--d2)/1 var(--min)}
 .sa-a b,.sa-b b{font-size:var(--em);line-height:.86;letter-spacing:-.02em;margin-right:.04em}
-.z-sa .z-seki{--dia:clamp(110px,12vw,230px);left:50.5%;top:calc(1.6em + var(--em)*.29)}
-.z-sa .u{--u:min(12vw,19svh);left:calc(50.5% - var(--u)*.47);top:calc(1.6em + var(--em)*.29 - var(--u)*.5926 - 16px)}
+.z-sa :is(.sa-a,.sa-b) dt{position:absolute;right:calc(var(--d2)*2 - 1.4em);top:calc(var(--em)*.13);max-height:calc(var(--em)*.73 - 1.7em);writing-mode:vertical-rl;line-height:1.4;letter-spacing:.02em}
+.z-sa .z-seki{--dia:clamp(110px,12vw,230px);left:50.5%;top:calc(var(--em)*.29)}
+.z-sa .u{--u:min(12vw,19svh);left:calc(50.5% - var(--u)*.47);top:calc(var(--em)*.29 - var(--u)*.5926 - 10px)}
 .sa-d{grid-area:1/1;justify-self:center;align-self:end;text-align:center;left:.5%}
 .sa-1,.sa-2{grid-area:2/1;align-self:end;display:grid;grid-template-columns:auto auto;column-gap:18px;align-items:center;justify-self:end}
 .sa-1 i,.sa-2 i{grid-row:1/3;width:calc(clamp(110px,12vw,230px)*.8165);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--sumi)}
@@ -270,9 +271,9 @@
 .y-sample-jsox .q{grid-area:2/1/3/3;width:66vw}
 .y-sample-jsox .y-a{grid-area:3/1/4/3;width:60vw}
 .z-tsuki{grid-area:4/1/5/3;align-self:end;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--d3)}
-.z-tsuki>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--d2);align-items:end}
-.ts-m{font:700 var(--d2)/1.4 var(--min);writing-mode:vertical-rl;display:flex;align-items:center}
-.ts-m b{writing-mode:horizontal-tb;font-size:clamp(150px,17vw,320px);line-height:.8;letter-spacing:-.03em;margin-bottom:.12em}
+.z-tsuki>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--d1);align-items:end}
+.ts-m{font:700 var(--d2)/1.3 var(--min);writing-mode:vertical-rl;display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:flex-end}
+.ts-m b{writing-mode:horizontal-tb;font-size:clamp(150px,17vw,320px);line-height:.8;letter-spacing:-.03em}
 .z-tsuki ul{display:grid;gap:.5em;padding-bottom:.2em}
 .z-tsuki a{--sen:none;display:grid;grid-template-columns:var(--d4) minmax(0,1fr);gap:.8em;align-items:center;min-height:52px;text-decoration:none;font:700 calc(var(--k)*1.1892)/1.35 var(--go)}
 .z-tsuki a>:is(.wm,.ts-s){justify-self:center;--m:52px;width:var(--m)}
@@ -285,7 +286,7 @@
 /* 代表ノートの一覧：10の問い。大きな「？」が、触れた問いの形に替わる */
 .y-journal{--yq:var(--d4);--ya:calc(var(--k)*1.6818);min-height:max(460px,60svh);grid-template-rows:auto minmax(0,1fr) auto;row-gap:var(--d2);padding-bottom:var(--d2)}
 .y-journal .q{align-self:center;width:56vw}
-.y-journal .a a{display:inline-block;padding:3px 0 2px}
+.y-journal .a a{display:inline-block;padding:5px 0}
 .y-journal .y-a{grid-area:3/1/4/2;padding-right:var(--d3)}
 .y-journal .h-shita{grid-area:3/2}
 .y-journal .h-shita .d-lead{margin:0}
@@ -323,7 +324,7 @@
 .ne-l dt{font:700 var(--d2)/1.4 var(--min)}
 .ne-y{font-size:var(--k);color:var(--sumi);margin-right:.2em}
 .ne-l dd{max-width:30em;line-height:1.9}
-.ne-l dd li a{display:inline-flex;align-items:center;min-height:44px}.ne-l dd li{margin:0;padding-block:0}
+.ne-l dd :is(li,strong)>a{display:inline-flex;align-items:center;min-height:44px}.ne-l dd li{margin:0;padding-block:0}.ne-l dd strong+br{display:none}.ne-l dd strong:has(>a){display:block}
 .ne-ma{position:absolute;left:-36.75px;top:-.6em;height:calc(min(var(--sa)*2.2px,100svh) + .6em);width:1.5px;background:var(--sumi);opacity:.55;font-style:normal}
 .ne-ma span{display:none}
 .ne-l [data-toi-hi] .ne-ma span{display:block;position:absolute;left:14px;top:50%;translate:0 -50%;white-space:nowrap;font:700 var(--ko)/1.4 var(--go)}
@@ -533,7 +534,7 @@ p>.y-oo:first-child{margin-top:0}
 .iki-a{width:calc(var(--im)*.05164);aspect-ratio:1;border-radius:50%;background:var(--kuro);left:auto!important;right:8%}
 .iki-l{display:grid;gap:.5em}
 .iki-l li{display:grid;grid-template-columns:4em minmax(0,1fr) minmax(0,1.1fr);gap:.2em 1em;align-items:baseline}
-.iki-l strong{font:700 calc(var(--k)*1.1892)/1.6 var(--go)}
+.iki-l strong{font:700 calc(var(--k)*1.1892)/1.6 var(--go);white-space:nowrap}
 .iki-l [data-on] b{color:var(--kuro)}
 .sa-m{display:grid;grid-template-columns:1fr 1fr;gap:var(--d3)}
 .sa-k{font-weight:700;color:var(--kuro);line-height:1.7;min-height:3.4em}
@@ -638,7 +639,7 @@ p>.y-oo:first-child{margin-top:0}
   .z-sen .u{--u:min(35vw,17svh);right:calc(21vw - var(--u)*.52)}
 
   .y-consolidation-package{--ya:calc(var(--k)*2);--en:72vw}
-  .z-en{position:relative;inset:auto;margin:0 calc(var(--yoko)*-1) 0;height:calc(72vw + 214px);padding-top:44px;overflow:hidden}
+  .z-en{position:relative;inset:auto;margin:0 calc(var(--yoko)*-1) 0;height:calc(72vw + 234px);padding-top:44px;overflow:hidden}
   .z-en>:not(.en-kiri,figcaption,.u){position:relative;height:100%;width:100%}.en-a{position:absolute!important;inset:44px 0 0}
   .en-b .z-seki{top:calc(var(--dia)*.5 + 6px);left:calc(100% - var(--dia)*.36)}
   .z-en .u{--u:min(56vw,29svh);right:6vw;top:40px}
@@ -656,11 +657,12 @@ p>.y-oo:first-child{margin-top:0}
   .y-intercompany-balances{--yq:calc(var(--k)*1.4142);--ya:calc(var(--k)*1.4142);gap:var(--d2)}
   .y-intercompany-balances .z-sa{--em:20.6vw;--rd:min(25vw,13svh);width:100%;margin-top:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto max(132px,17svh) auto auto}
   .z-sa dt{font-size:14px;line-height:1.45}
+  .z-sa :is(.sa-a,.sa-b) dt{position:static;max-height:none;writing-mode:horizontal-tb;margin-top:18px}.z-sa :is(.sa-a,.sa-b){display:flex;flex-direction:column-reverse}
   .z-sa .sa-a dd,.z-sa .sa-b dd{font-size:15px;font-family:var(--go);white-space:nowrap}.sa-a b,.sa-b b{font-family:var(--min);letter-spacing:-.05em}
   .sa-b{grid-area:1/2;text-align:right}
   .z-sa .sa-d{grid-area:2/1/3/3;justify-self:start;align-self:center;left:calc(6vw + var(--rd) + 18px);text-align:left}
-  .z-sa .z-seki{--dia:var(--rd);left:calc(6vw + var(--rd)*.5);top:calc(1.45*14px + var(--em)*.86 + max(132px,17svh)*.5)}
-  .z-sa .u{--u:min(26vw,13svh);left:calc(6vw + var(--rd)*.5 - var(--u)*.47);top:calc(1.45*14px + var(--em)*.86 + max(132px,17svh)*.5 - var(--u)*.72)}
+  .z-sa .z-seki{--dia:var(--rd);left:calc(6vw + var(--rd)*.5);top:calc(1.45*14px + 18px + var(--em)*.86 + max(132px,17svh)*.5)}
+  .z-sa .u{--u:min(26vw,13svh);left:calc(6vw + var(--rd)*.5 - var(--u)*.47);top:calc(1.45*14px + 18px + var(--em)*.86 + max(132px,17svh)*.5 - var(--u)*.72)}
   .z-sa :is(.sa-1,.sa-2){grid-area:3/1;justify-self:start;align-self:center;margin:0;column-gap:10px}
   .z-sa .sa-2{grid-area:3/2;justify-self:end}
   .sa-1 i{width:calc(var(--rd)*.8165)}.sa-2 i{width:calc(var(--rd)*.57735)}
@@ -740,7 +742,7 @@ p>.y-oo:first-child{margin-top:0}
   .z-haji .dg-chu{bottom:0}
 
   .y-sample-closing{--yq:calc(var(--k)*1.4142);--ya:calc(var(--k)*1.4142)}
-  .z-koyo{--c:calc((100vw - 44px)/13);--r:min(36px,4.4svh);margin:0 -14px 0 -6px;padding-left:20px;width:auto}
+  .z-koyo{--c:calc((100vw - 44px)/13);--r:44px;margin:0 -14px 0 -6px;padding-left:20px;width:auto}
   .ko-y{right:calc(100% + 1px);font-size:13px}
   .ko-k{min-width:0;min-height:0}
   .ko-k .wm{--m:calc(14px*var(--n))}.ko-m .wm{--m:calc(20px*var(--n))}
@@ -752,13 +754,13 @@ p>.y-oo:first-child{margin-top:0}
   .y-sample-jsox .q,.y-sample-jsox .y-a{width:auto}
   .z-tsuki{grid-template-columns:minmax(0,1fr);row-gap:var(--d2);width:100%;align-self:auto}
   .z-tsuki>div{grid-template-columns:6.6em minmax(0,1fr);column-gap:6px;align-items:start}
-  .ts-m{white-space:nowrap;writing-mode:horizontal-tb;font-size:15px;font-family:var(--go);align-items:flex-end}
+  .ts-m{white-space:nowrap;writing-mode:horizontal-tb;flex-direction:row;justify-content:flex-start;font-size:15px;font-family:var(--go);align-items:flex-end}
   .ts-m b{font-family:var(--min);font-size:var(--d6);line-height:.86;margin:0 .04em 0 0}
   .z-tsuki a{font-size:var(--k);min-height:50px;grid-template-columns:44px minmax(0,1fr)}
   .z-tsuki a>:is(.wm,.ts-s){--m:44px}.ts-s .z-seki{--dia:44px}.z-tsuki [data-y=mid] .wm{--m:31px}.z-tsuki [data-y=low] .wm{--m:22px}
   .z-tsuki .u{--u:17vw;right:auto;left:0;bottom:auto;top:calc(var(--d6)*.86 + 12px)}
 
-  .y-journal{--yq:var(--d3);--ya:calc(var(--k)*1.4142);min-height:0}
+  .y-journal{--yq:min(var(--d3),7.5vw);--ya:calc(var(--k)*1.4142);min-height:0}
   .z-jo{position:relative;inset:auto;height:21svh;margin-bottom:calc(var(--k)*-1.4)}
   .z-jo .z-seki{--dia:31vw;left:auto;right:17vw;top:50%}
   .z-jo .u{--u:min(36vw,15.2svh);right:0;top:auto;bottom:0}
@@ -850,13 +852,22 @@ p>.y-oo:first-child{margin-top:0}
   .dg-na,.dg-dai{font-size:calc(var(--k)*1.1892);font-family:var(--go)}
   .sa-m,.ro,.ka{grid-template-columns:minmax(0,1fr)}
   .sa-k{min-height:0}
-  .iki-l li{grid-template-columns:3.4em minmax(0,1fr)}.iki-l b{grid-column:2}
+  .iki-l li{grid-template-columns:4em minmax(0,1fr)}.iki-l b{grid-column:2}
   .iki-zu{--im:33vw}.iki-s{left:calc(var(--im) + 14px)!important}.iki-a{right:0}
   .ju-h,.ju li{grid-template-columns:38px 2.6em repeat(3,minmax(0,1fr));gap:0 .5em}
   .ju-h{font-size:13px;line-height:1.4}.ju .wm{--m:calc(var(--r)*2.4px)}
   .ze-j{font-size:13px}
   .hy-dg{display:block}.hy-dg>*+*{margin-top:.7em}
-  .b-hyou .hy-no{margin:0 0 .2em}
+  .b-hyou .hy-no{margin:0}
+  /* 日程表は、1つの作業を1枚の札に：番号・作業・いつ／誰が、の順に */
+  .b-hyou tr[id^=task-]{display:grid;grid-template-columns:46px auto minmax(0,1fr);gap:.1em 1em;align-items:start;scroll-margin-top:60px}
+  .b-hyou tr[id^=task-] td{grid-column:2/-1;margin:0}
+  .b-hyou tr[id^=task-] td[data-k="No."]{grid-area:1/1/6/2}
+  .b-hyou tr[id^=task-] td[data-k="作業"]{font-weight:700;font-size:var(--k);padding-top:.5em!important}
+  .b-hyou tr[id^=task-] td[data-k="予定日"]{grid-column:2;font-weight:700;color:var(--kuro)}
+  .b-hyou tr[id^=task-] td[data-k="担当"]{grid-column:3}
+  .b-hyou tr[id^=task-] td:is([data-k="No."],[data-k="作業"],[data-k="予定日"],[data-k="担当"])::before{display:none}
+  .b-hyou tr[id^=task-] td:is([data-k="次に使う作業"],[data-k="前期からの変更"])::before{display:inline;margin-right:.8em}
   .b-hyou tr[data-hi],.b-hyou tr[data-moto]{padding-left:14px!important;box-shadow:inset 5px 0 0 var(--kuro)}
   .b-hyou tr[data-hi]{background:none!important}
   .r-issue .t-toi{grid-template-columns:44px minmax(0,1fr)}

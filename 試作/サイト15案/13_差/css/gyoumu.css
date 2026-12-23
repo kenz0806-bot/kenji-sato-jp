@@ -47,9 +47,9 @@ h-n { white-space: nowrap; }      /* 途中で折らない所の印（書き出�
 /* ───────── 最初の画面 ───────── */
 .ga { position: relative; min-height: min(100svh, 1000px); padding: calc(var(--atama) + 6px) 0 48px; align-content: start; }
 .ga > .d-dai { grid-column: han-a / span 9; margin-top: 12px; }
-.ga-lead > p { margin: 0; } @media (min-width: 1400px) { .ga-jsox-ipo .ga-shu, .ga-ipo-preparation .ga-lead > .ga-shu + p { white-space: nowrap; } }
+.ga-lead > p { margin: 0; } @media (min-width: 1280px) { .ga-jsox-ipo .ga-shu { white-space: nowrap; } } @media (min-width: 1400px) { .ga-ipo-preparation .ga-lead > .ga-shu + p { white-space: nowrap; } } @media (min-width: 1280px) and (max-width: 1399px) { .ga-jsox-ipo .ga-lead > .ga-shu { font-size: 1.8vw; } .ga-lease-accounting .ga-lead > .ga-shu + p { font-size: 16px; } }
 .ga-lead { grid-column: 11 / han-z; margin-top: 20px; display: grid; gap: 14px; align-content: start; font-size: 17px; line-height: 1.9; }
-.o-sp { display: none; } .ga-shu { font-size: clamp(22px, 2vw, 28px); line-height: 1.65; letter-spacing: -.01em; }
+.o-sp { display: none; } .o-zen { display: inline; } @media screen and (min-width: 1000px) and (max-width: 1279px) { .o-pc { display: inline; } } .ga-shu { font-size: clamp(22px, 2vw, 28px); line-height: 1.65; letter-spacing: -.01em; }
 .ga-tai { font-size: 15px; line-height: 1.75; color: var(--ji2); display: grid; grid-template-columns: auto 1fr; gap: 0 1.2em; } .ga-tai b { font-weight: 700; }
 
 /* 頭の「いる場所」：親の名は並びの下線で分かるので、そのページの名だけを、途中で切らずに書く */

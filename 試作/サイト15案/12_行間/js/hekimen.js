@@ -16,7 +16,7 @@
 const A = {}; 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.split('').forEach((c, i) => { A[c.charCodeAt(0)] = i; });
 
 // 点の並びを読む。x 0〜1、v 0〜1（行の上〜下）、f 輪郭の始まり
-function yomu(ten) {
+export function yomu(ten) {
   const x = [], v = [], f = [];
   for (const q of ten.split('.')) for (let i = 0; i < q.length; i += 5) {
     const a = k => A[q.charCodeAt(i + k)];

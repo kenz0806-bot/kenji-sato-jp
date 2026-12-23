@@ -1,12 +1,37 @@
-// トップだけの動き。最初の画面の壁に手ごたえを付け、実務支援の舞台・代表ノートの3行・書く欄を、同じ「行と行間」の仕組みで動かす
+// トップだけの動き。題を押し分けて出し、壁に手ごたえを付け、実務支援の舞台・代表ノートの3行・書く欄を、同じ「行と行間」の仕組みで動かす
 import { hekimen } from './hekimen.js';
-import JI from './hekimen-ji.js';
+import { dai } from './dai.js';
+import JI, { DAI } from './hekimen-ji.js';
 
 const d = document, root = d.documentElement, MA = window.MA, KS = window.KS;
 const $ = (s, o = d) => o.querySelector(s), $$ = (s, o = d) => [...o.querySelectorAll(s)];
 const hosoi = matchMedia('(max-width:820px)'), mausu = matchMedia('(hover:hover) and (pointer:fine)');
 const iro = na => getComputedStyle(root).getPropertyValue(na).trim(), px = v => v.toFixed(2) + 'px', hasami = MA.hasami;
 const tsukuru = (na, cl, oya) => { const e = d.createElement(na); if (cl) e.className = cl; if (oya) oya.appendChild(e); return e; };
+
+// ── 題 ───────────────────────────────────
+// つぶれた1本の黒い行を、上下に押し分けると、2行の題になり、あいだに、そばの一文が出る。押し分け終わるまで1秒ほど
+class Daimei {
+  constructor(sugu) {
+    this.o = $('.ha-ato'); this.p = $('.ha-soba'); this.n = $('.ha-soba-n'); this.c = d.createElement('canvas'); this.c.setAttribute('aria-hidden', 'true'); this.o.prepend(this.c); this.e = dai(this.c, { ji: DAI, iro: { sumi: iro('--sumi'), ki: iro('--ki') } }); this.mieru = true; this.sugu = sugu || !MA.ugoki();
+    this.o.classList.add('e'); this.p.classList.add('e'); this.hakaru(); this.utsusu();
+    const ba = this.o.closest('.ha-ue'), te = e => { const r = this.c.getBoundingClientRect(), y = e.clientY - r.top; if (y < 0 || y > r.height || !this.e.hiraita || !MA.ugoki()) { this.e.fureru(0, 0); MA.okosu(); return; } const s = Math.min(Math.abs(y - this.h), Math.abs(y - (r.height - this.h))); this.e.fureru(e.clientX - r.left, 6 + 14 * hasami(1 - s / (r.height * .22), 0, 1)); MA.okosu(); }, yame = () => { this.e.fureru(0, 0); MA.okosu(); };
+    ba.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) te(e); }, { passive: true }); ba.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') te(e); }, { passive: true }); for (const na of ['pointerleave', 'pointerup', 'pointercancel']) ba.addEventListener(na, e => { if (na !== 'pointerup' || e.pointerType !== 'mouse') yame(); }, { passive: true });
+    new IntersectionObserver(r => { this.mieru = r[r.length - 1].isIntersecting; if (this.mieru) MA.okosu(); }).observe(this.o); addEventListener('scroll', () => this.okuru(), { passive: true });
+    this.koma = MA.koma(dt => this.susumu(dt)); Promise.race([d.fonts ? d.fonts.load('400 30px "Shippori Mincho"', this.n.textContent) : 0, new Promise(f => setTimeout(f, 450))]).catch(() => 0).then(() => { this.e.hajimeru(this.sugu); MA.okosu(); });
+  }
+  hakaru() {
+    const o = this.o, W = o.clientWidth; o.style.height = ''; this.h = parseFloat(getComputedStyle(this.p).marginTop); const T = Math.round(Math.max(o.clientHeight, 2 * this.h + this.n.offsetHeight + (hosoi.matches ? 28 : 36))); o.style.height = T + 'px'; if (W === this.W && T === this.T) return; this.W = W; this.T = T; this.e.resize(W, T, this.h); this.mada = true; MA.okosu();
+  }
+  // 読み終えて上へ送られたら、静かに閉じる（行が太くなって、全体の高さは同じ）。もどれば、また開く
+  okuru() { if (!MA.ugoki() || !this.e.hiraita) return; const r = this.o.getBoundingClientRect(), c = (r.top + r.height / 2) / innerHeight, b = c < .13 ? true : c > .2 ? false : this.toji; if (b !== this.toji) { this.toji = b; this.e.tojiru(b); MA.okosu(); } }
+  susumu(dt) { if (!this.mieru) return false; const u = this.e.tick(dt); if (u || this.mada) this.utsusu(); this.mada = u; return u; }
+  utsusu() {
+    const e = this.e, p = this.p.style, m = e.kata(this.W * .3), W = this.W, K = 20, q = []; p.opacity = hasami((m[2] - m[1] - 14) / 28, 0, 1).toFixed(3); if (e.shizuka()) { p.clipPath = ''; return; }
+    for (let i = 0; i <= K; i++) q.push(`${(W * i / K).toFixed(1)}px ${px(e.kata(W * i / K)[1] - this.h)}`); for (let i = K; i >= 0; i--) q.push(`${(W * i / K).toFixed(1)}px ${px(e.kata(W * i / K)[2] - this.h)}`); p.clipPath = `polygon(${q.join()})`;
+  }
+}
+const daimei = $('.ha-ato') && $('.ha-soba') ? new Daimei(location.hash && location.hash !== '#top' || scrollY > innerHeight * .5) : null;
 
 // ── 壁 ───────────────────────────────────
 // 1か所が開くと、開いた分だけほかの行が平たくなる。壁の全部の高さは、いつも同じ
@@ -101,7 +126,7 @@ function kabeKumu(aki) {                                                        
   kabe.splice(0).forEach(k => k.dispose()); katachi = hosoi.matches ? 's' : 'h';
   if (hosoi.matches) kumi.forEach((el, i) => kabe.push(new Kabe(el, $$('.kb', el), JI.slice(i * 3, i * 3 + 3), 1))); else kabe.push(new Kabe(kabe9, $$('.kb', kabe9), JI, 1));
   const hima = window.requestIdleCallback || (f => setTimeout(f, 60)); let m = 16; const narasu = () => { const k = kabe[0]; if (k && !k.kidou && m-- > 0) { k.h.narasu(); hima(narasu); } }; hima(narasu);      // 開く前に、計算を慣らしておく
-  kabe.forEach((k, i) => { k.hakaru(); if (aki) { k.isogu = true; } if (!i || !hosoi.matches) ji.then(() => { k.kidou = true; MA.okosu(); }); else { const m = new IntersectionObserver(r => { if (r.some(e => e.isIntersecting)) { k.kidou = true; k.hayame = .45; k.t = 0; MA.okosu(); m.disconnect(); } }, { rootMargin: '0px 0px -8% 0px' }); m.observe(k.el); } });
+  kabe.forEach((k, i) => { k.hakaru(); if (aki) { k.isogu = true; } if (aki) ji.then(() => { k.kidou = true; MA.okosu(); }); else { const m = new IntersectionObserver(r => { if (r.some(e => e.isIntersecting)) { m.disconnect(); ji.then(() => { k.kidou = true; k.hayame = .45; k.t = 0; MA.okosu(); }); } }, { rootMargin: `0px 0px -${hosoi.matches ? i ? 8 : 26 : 34}% 0px` }); m.observe(k.el); } });      // 目の前に来てから開く
 }
 
 // ── 開いた行の、添える資料 ─────────────────────────
@@ -200,6 +225,6 @@ $$('.mi-ka b').forEach(b => MA.hira(b, [b.textContent.trim()]));
 // ── はじめる ─────────────────────────────────
 kabeKumu(location.hash && location.hash !== '#top' || scrollY > innerHeight * .6); butai(); rei(); nooto(); kaku(); annai();
 const zenbu = () => { if (katachi !== (hosoi.matches ? 's' : 'h')) kabeKumu(true); else kabe.forEach(k => { if (k.el.clientWidth !== k.W || k.jiban !== kabe.jiban || !hosoi.matches && k.vh !== innerHeight) { k.jiban = kabe.jiban; k.vh = innerHeight; k.hakaru(); } }); naosu.forEach(f => f()); };
-d.addEventListener('ma:ji', () => { kabe.jiban = (kabe.jiban || 0) + 1; }); d.addEventListener('ma:naoshita', zenbu); naosu.forEach(f => f()); MA.naosu();
+d.addEventListener('ma:ji', () => { kabe.jiban = (kabe.jiban || 0) + 1; }); d.addEventListener('ma:naoshita', zenbu); if (daimei) naosu.push(() => { daimei.hakaru(); daimei.okuru(); }); naosu.forEach(f => f()); MA.naosu();
 kabe9.removeAttribute('data-matsu'); (d.fonts ? d.fonts.ready : Promise.resolve()).then(() => setTimeout(() => { window.__ready = true; }, 80));
-window.__kabe = kabe;
+window.__kabe = kabe; window.__dai = daimei;

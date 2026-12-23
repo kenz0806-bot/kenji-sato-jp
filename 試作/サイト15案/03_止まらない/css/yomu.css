@@ -35,17 +35,24 @@
 .y-hanrei{display:flex;flex-wrap:wrap;gap:0 var(--m2);margin-top:var(--m1)!important;font-size:var(--s1);font-weight:700}
 .y-hanrei i{display:inline-block;width:1em;height:1em;margin-right:.5em;border:3px solid;border-radius:50%;vertical-align:-.12em}
 /* ── 3 道具：1画面。文の幅を抜けて、左右いっぱい ── */
-.y-do{position:relative;z-index:2;display:flex;flex-direction:column;gap:var(--m2);min-height:100svh;margin-block:var(--m4);padding:var(--m3) var(--pad);background:var(--chi);color:var(--ji)}
+.y-do{position:relative;z-index:2;display:flex;flex-direction:column;gap:var(--m1);min-height:calc(100svh - var(--ue2));margin-block:var(--m4);padding:var(--m2) var(--pad);background:var(--chi);color:var(--ji);scroll-margin-top:calc(var(--m2)*-1)}
 .y-do:not([data-tone]){border-block:3px solid}
-.m .y-do>.s-midashi{margin:0;font-size:min(var(--s7),5.2vw);line-height:1.25}
-.y-ue{max-width:var(--honbun)}
+.m .y-do>.s-midashi{margin:0;font-size:min(var(--s7),4.7vw,8.4svh);line-height:1.25}
+.m .y-ue{max-width:none}
 .y-g{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:var(--m2)}
 .y-kotae{margin-top:auto!important;padding-top:var(--m1);border-top:3px solid}
 .y-ten{font-weight:900;font-size:var(--s5);line-height:1.5;letter-spacing:-.02em}
 .y-ten~*{margin-top:var(--m0)}
+/* 答えの右に、写すボタン。応えの字があるときは、左36に字 */
+.js .y-kotae:has(>p>.f-utsusu){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--m0) var(--m2)}
+.y-kotae>p:has(>.f-utsusu){margin:0}
+.js .y-kotae:has(>.y-soroi){display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:0 var(--m2)}
+.y-kotae .soroi{width:min(100%,30svh)}
+.js .y-nashi,html:not(.js) .y-soroi{display:none}
+.y-nashi li{padding:6px 0;border-top:1px solid var(--sen);font-weight:700}
 .y-saki{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--m2)}
 .y-saki .b-hitotsu>a{font-size:var(--s4)}
-html:not(.js) :is(.y-ire:not(.y-hizuke),.y-do .f-rei,.f-utsusu,.y-furui){display:none}
+html:not(.js) :is(.y-ire:not(.y-hizuke,.y-kigen),.y-kigen input,.y-do .f-rei,.f-utsusu,.y-furui,.y-sagasu){display:none}
 .y-ire label{position:relative;display:block;font-size:var(--s1);font-weight:700;line-height:1.7}
 .y-ire :is(input:not([type=range],[type=checkbox]),select,textarea){display:block;width:100%;min-height:56px;padding:8px 2px;border:0;border-bottom:3px solid var(--ji);border-radius:0;background:var(--chi);color:inherit;color-scheme:light;font:900 var(--s3)/1.7 "Noto Sans JP",Kari,sans-serif;appearance:none;resize:none;field-sizing:content}
 [data-tone=kuro] .y-ire :is(input,select,textarea){color-scheme:dark}
@@ -58,11 +65,12 @@ html:not(.js) :is(.y-ire:not(.y-hizuke),.y-do .f-rei,.f-utsusu,.y-furui){display
 [type=range]::-webkit-slider-thumb{width:44px;height:44px;margin-top:-20.5px;border:0;border-radius:0;background:var(--ji);appearance:none;transition:scale var(--t2) var(--don)}
 [type=range]::-moz-range-thumb{width:44px;height:44px;border:0;border-radius:0;background:var(--ji)}
 [type=range]:active::-webkit-slider-thumb{scale:1.18}
-.y-ire output{display:block;font-weight:900;font-size:var(--s8);line-height:1.15;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.y-ire output{display:block;font-weight:900;font-size:min(var(--s8),11.5svh);line-height:1.15;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 :is(.y-narabu,.y-kiroku,.y-shirushi,.y-tsuki)>label,.y-do li>label,.y-tsuki{display:flex;align-items:center;gap:10px;min-height:44px;font-size:var(--s1);font-weight:700;line-height:1.5;cursor:pointer}
 .m [type=checkbox]{flex:none;width:26px;height:26px;margin:0;padding:4px;border:3px solid var(--ji);border-radius:0;background:none;appearance:none;cursor:pointer;transition:background-color var(--t1)}
 .m [type=checkbox]:checked{background:var(--ji) content-box}
-.y-soroi .soroi{width:min(100%,46svh);height:auto;aspect-ratio:1}
+.y-g .soroi{width:min(100%,46svh)}
+.y-soroi .soroi{height:auto;aspect-ratio:1}
 .y-hibi b{font-weight:900;font-size:min(var(--s9),10vw);line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 /* ── 4 一覧・見本・お知らせ・地図 ── */
 .b-saki:is(.r-index,.r-map) a{align-items:center}
@@ -105,7 +113,9 @@ html:not(.js) :is(.y-ire:not(.y-hizuke),.y-do .f-rei,.f-utsusu,.y-furui){display
   .y-ire output{font-size:var(--s8)}
 }
 @media (max-width:759px){
-  .y-g,.y-do-仕 .y-kotae{grid-template-columns:minmax(0,1fr)}
+  .y-g{grid-template-columns:minmax(0,1fr)}
+  .js .y-kotae:has(>.y-soroi){grid-template-columns:88px minmax(0,1fr);gap:0 var(--m1)}
+  .y-g .soroi{width:min(56vw,26svh)}
   .y-saki .b-hitotsu>a{font-size:var(--s3)}
   .y-hibi b{font-size:19vw}
   .b-hyou{overflow:clip}
@@ -119,4 +129,39 @@ html:not(.js) :is(.y-ire:not(.y-hizuke),.y-do .f-rei,.f-utsusu,.y-furui){display
   .y-shu small{font-size:var(--s1)}
   .m .y-bun>.b-hito{margin-top:0}
   .y-bun{padding-bottom:calc(var(--yk) + var(--m1))}
+}
+/* 横に長い小さな画面：字は右、文は左 */
+@media (min-width:600px) and (max-width:1024px) and (orientation:landscape){
+  :root:root:root{--zs:calc(100svh - var(--ue));--dh:13svh;--hx:calc(100vw - var(--zz)*.98);--mg:calc(var(--hx) + var(--zz)*.978);--tw:calc(var(--hx) - var(--pad) - var(--m1))}
+  :root:root:root .ichiji svg{left:var(--hx);bottom:auto;top:0}
+  :root:root:root .m .y-atama{padding-top:calc(var(--ue) + var(--m0))}
+  :root:root .y-bun{width:var(--tw);min-height:calc(100svh - var(--ue) - var(--m0) - 40px)}
+  .y-ichi{min-height:0}
+  .y-bun .h-moji{gap:0 .8em}
+  .m .y-atama :is(.y-kabe,.y-na,.y-hi2,.y-sun,.y-kime){display:none}
+  .m .y-atama::before{content:none!important}
+  :root:root .m .y-atama>.b-zu{position:static;width:auto;height:auto;padding:var(--m2) 0 0}
+}
+/* ── 7 強制の配色：面と枠の区別、いま選んでいる所を残す ── */
+@media (forced-colors:active){
+  :is(.kuro:not([data-tone]),.y-kabe,.y-kime b,.y-kimatsu i,.y-f4 li,.y-zan i,.y-kasa li,.y-fm li,.y-hanrei i,.y-maru,.y-wake3 i,.y-men i,.y-f2 ol,.y-kigen,.y-michi i,.y-tadoru button,.y-kiroku li::before,.y-sa b,[type=range],[type=checkbox]){forced-color-adjust:none}
+  .y-kabe{background:CanvasText;color:Canvas}
+  .y-kime b:first-child{color:Canvas}
+}
+/* ── 8 紙：道具は、答えの文だけ。字は、共通の1字に戻す ── */
+@media print{
+  .y-ji,.y-kabe,.y-na,.y-hi2,.y-sun,.y-kime,.y-saku,.y-okisa,.y-mado,.y-kyou,.y-iku,.y-yane,.y-furui,.y-soroi,.m .y-do>:not(.s-midashi,.y-kotae){display:none!important}
+  .m .ichiji .ij-r{visibility:visible!important;translate:none!important}
+  .ichiji .ij-r{visibility:visible!important;translate:none!important}
+  .m .y-atama::before{content:none!important}
+  .m .y-atama>*{margin:var(--m1) 0 0!important}
+  .y-bun{display:block;width:auto!important;min-height:0!important;margin:0!important;padding:0!important}
+  .y-ichi{min-height:0}
+  .m .y-bun .d-dai{font-size:var(--s8)!important;line-height:1.25}
+  .m .y-atama>.b-zu{position:static!important;width:auto!important;height:auto!important;padding:var(--m2) 0 0!important}
+  .y-ni{padding:0 0 var(--m2) var(--hidari)}
+  .m .y-do{display:grid;grid-template-columns:var(--hidari) minmax(0,1fr);gap:0;min-height:0;margin:0!important;padding:var(--m2) 0 var(--m3);border:0;border-top:1.5pt solid #000;break-inside:avoid}
+  .m .y-do>.s-midashi{padding-right:8mm;font-size:var(--s5);line-height:1.5}
+  .js .y-kotae,.y-kotae{display:block!important;margin:0!important;padding:0;border:0}
+  .y-tadoru,.b-hyou.y-atsume{break-inside:auto}
 }

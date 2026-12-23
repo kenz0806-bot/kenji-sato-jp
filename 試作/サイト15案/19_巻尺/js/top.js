@@ -1,4 +1,4 @@
-/* トップの動き。1 最初の画面の鋼（44日まで伸び、1日ずつ戻って41日で止まる。爪は手で動かせる）
+/* トップの動き。1 最初の画面の鋼（線の32目まで伸びて止まる。引きすぎても、ばねで線へ戻る）　1の2 道具「どこまでやるか」
    2 実務支援の3つ　3 代表・進め方　4 お問い合わせの欄　5 頭の「お問い合わせ」の出し入れ */
 (function () {
   'use strict';
@@ -8,15 +8,42 @@
 
   /* ── 1. 最初の画面 ── */
   function saisho(kiri) {
-    var el = q('.t-hk'); if (!el) return; var fuda = q('.hg-fuda', el), tsume = q('.hg-tsume', el), zero = HG.hi('2027-03-31'), mae = 41, tsu = null;
-    function shirusu(b) { var n = Math.max(1, Math.round(b.n)); if (n === mae) return; mae = n; var h = HG.hizuke(zero + n), i = HG.iwai(zero + n); fuda.textContent = h + (i ? ' ' + i : ''); tsume.setAttribute('aria-valuenow', n); tsume.setAttribute('aria-valuetext', '期末から' + n + '日、' + h + (i ? '、' + i : '')); }
-    var B = HG.hakari(el, { ugoita: shirusu }); KH.hakari.push(B); window.__hk = B; if (KS.ugoki()) B.hirake(kiri ? 'kake' : undefined);
-    var su = q('.hk-su', el); if (su) su.addEventListener('click', function () { if (KS.ugoki() && B.dan === '') B.hirake('kake'); });      // 大きな数字を押すと、もう一度はじめから測る
+    var el = q('.t-hk'); if (!el) return; var ji = q('.t-dekai', el), tsume = q('.hg-tsume', el), tsu = null, N = 32;
+    function hiku() { el.setAttribute('data-hiita', ''); }
+    function shirusu(b) { var nokori = 100 - Math.max(0, Math.min(N, b.n)) / N * 100; ji.style.clipPath = nokori < .05 ? '' : b.tate ? 'inset(0 -9% ' + nokori.toFixed(2) + '% -9%)' : 'inset(-9% ' + nokori.toFixed(2) + '% -9% 0)'; }      // 爪が通った分だけ、字が現れる
+    var B = HG.hakari(el, { ugoita: shirusu, tomatta: hiku }), sm = B.shimau; B.shimau = function () { sm.call(B); hiku(); shirusu(B); }; KH.hakari.push(B); window.__hk = B;
+    if (KS.ugoki()) { B.hirake(kiri ? 'kake' : undefined); shirusu(B); } else hiku();
+    ji.addEventListener('click', function () { if (KS.ugoki() && B.dan === '') B.hirake('kake'); });      // 大きな字を押すと、もう一度、線まで伸びる
     function ichi(e) { var r = B.ita.getBoundingClientRect(); return (B.tate ? e.clientY - r.top : e.clientX - r.left) / B.hg.hi; }
-    tsume.addEventListener('pointerdown', function (e) { tsu = ichi(e) - B.n; tsume.setPointerCapture(e.pointerId); B.tsumamu(B.n); e.preventDefault(); });
-    tsume.addEventListener('pointermove', function (e) { if (tsu !== null) B.tsumamu(Math.max(1, Math.min(85, ichi(e) - tsu))); });
-    function hanasu() { if (tsu === null) return; tsu = null; B.hanasu(); } tsume.addEventListener('pointerup', hanasu); tsume.addEventListener('pointercancel', hanasu);
-    tsume.addEventListener('keydown', function (e) { var k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key], m = e.key === 'Home' ? 1 : e.key === 'End' ? 85 : k ? Math.round(B.tomeru === undefined ? B.n : B.tomeru) + k : e.key === 'Escape' ? 41 : null; if (m === null) return; e.preventDefault(); B.hanasu(Math.max(1, Math.min(85, m))); });
+    tsume.addEventListener('pointerdown', function (e) { tsu = ichi(e) - B.n; tsume.setPointerCapture(e.pointerId); hiku(); B.tsumamu(B.n); e.preventDefault(); });
+    tsume.addEventListener('pointermove', function (e) { if (tsu === null) return; var n = ichi(e) - tsu; B.tsumamu(n > N ? N + (n - N) * 22 / (n - N + 22) : Math.max(1, n)); });      // 線を越えると、だんだん重くなる
+    function hanasu() { if (tsu === null) return; tsu = null; B.hanasu(N); } tsume.addEventListener('pointerup', hanasu); tsume.addEventListener('pointercancel', hanasu);
+  }
+
+  /* ── 1の2. 道具「どこまでやるか」。線の位置を決めると、書く所と書かない所が分かれる ── */
+  function dogu() {
+    var sec = q('.t-dogu'), okuru = sec && q('.dg-okuru', sec), K = {}; if (!sec) return;
+    function kumu(g) {
+      var el = q('.dm', g), dan = +g.getAttribute('data-dan'), sai = +g.getAttribute('data-sai'), bun = JSON.parse(g.getAttribute('data-bun')), tsume = q('.hg-tsume', el), li = qa('.dg-ji li', g), dai = q('.dg-dai', g), naka = q('.dg-bun', g), na = +tsume.getAttribute('aria-valuenow'), tsu = null, b, T, me = { g: g };
+      function oku(e, s) { s = s.replace('{n}', na); e.textContent = ''; s.split('|').forEach(function (x) { var n = d.createElement('span'); n.className = 'nb'; n.textContent = x; e.appendChild(n); }); }
+      function na2() { return dan === 1 ? na + '件' : (li[na - 1].querySelector('span') || li[na - 1].querySelector('b')).textContent + 'まで'; }
+      me.okuru = function () { okuru.setAttribute('data-okuru', 'どこまでやるかを相談したいです（' + g.getAttribute('data-na') + '：' + na2() + '）。'); };
+      function shirusu() { var s = bun[dan === 1 ? 0 : na - 1]; oku(dai, s[0]); oku(naka, s[1]); tsume.setAttribute('aria-valuenow', na); tsume.setAttribute('aria-valuetext', na2()); if (dan > 1) li.forEach(function (l, i) { l.toggleAttribute('data-saki', i >= na); }); me.okuru(); }
+      function ugoita(x) { if (x.dan === 'hashiri' || x.dan === 'modori' || x.dan === 'hiki' || x.dan === 'kake') return; var v = Math.max(1, Math.min(sai, Math.round(x.n / dan))); if (v !== na) { na = v; shirusu(); } }
+      function oke(v) { b.hanasu(Math.max(1, Math.min(sai, v)) * dan); }
+      me.hajimeru = function (kakeru) { if (b) { b.resize(); return; } if (kakeru) { b = HG.hakari(el, { ugoita: ugoita }); KH.hakari.push(b); } else b = hari(el, { ugoita: ugoita }); var r = b.resize; b.resize = function () { if (el.offsetWidth) r.call(b); }; if (kakeru && KS.ugoki()) b.hirake('kake'); };
+      function ichi(e) { return (e.clientY - b.ita.getBoundingClientRect().top) / b.hg.hi; }
+      tsume.addEventListener('pointerdown', function (e) { tsu = ichi(e) - b.n; tsume.setPointerCapture(e.pointerId); b.tsumamu(b.n); e.preventDefault(); tsume.focus({ preventScroll: true }); });
+      tsume.addEventListener('pointermove', function (e) { if (tsu !== null) b.tsumamu(Math.max(dan * .6, Math.min(sai * dan + 1.4, ichi(e) - tsu))); });
+      function hanasu() { if (tsu === null) return; tsu = null; oke(Math.round(b.mokuhyo / dan)); } tsume.addEventListener('pointerup', hanasu); tsume.addEventListener('pointercancel', hanasu);
+      q('.hg-ita', el).addEventListener('click', function (e) { oke(Math.round(ichi(e) / dan)); });
+      if (dan > 1) li.forEach(function (l, i) { l.style.cursor = 'pointer'; l.addEventListener('click', function () { oke(i + 1); }); });
+      tsume.addEventListener('keydown', function (e) { var k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, PageDown: 5, PageUp: -5 }[e.key], v = e.key === 'Home' ? 1 : e.key === 'End' ? sai : k ? Math.round((b.tomeru === undefined ? b.n : b.tomeru) / dan) + k : null; if (v === null) return; e.preventDefault(); oke(v); });
+      if (dan > 1) li.forEach(function (l, i) { l.toggleAttribute('data-saki', i >= na); }); return me;
+    }
+    qa('.dg-kumi', sec).forEach(function (g) { K[g.id.slice(3)] = kumu(g); });
+    var R = qa('.dg-erabu input', sec); function erabu(kakeru) { var v = R.filter(function (r) { return r.checked; })[0].value; for (var k in K) K[k].g.toggleAttribute('data-mieru', k === v); K[v].hajimeru(kakeru); K[v].okuru(); }
+    R.forEach(function (r) { r.addEventListener('change', function () { erabu(true); }); }); erabu(false);
   }
 
   // 場面の鋼は、はじめから置いてある（右から滑り込むのは、最初の画面だけ）。動くのは爪だけ。出番の前と、止めたときに、書き足した部品の姿もそろえる
@@ -26,13 +53,15 @@
   }
 
   /* ── 2. 実務支援 ── */
-  function kessan() {     // 爪が通った日の作業だけ、名前が出る。作業の名に触れると、その日まで測り直す
-    var g = q('.g1'), el = q('.tg', g); if (!el) return; var li = qa('.g1-ji li', g), fuda = q('.hg-fuda', el), zero = HG.hi('2027-03-31');
-    function shirusu(b) { li.forEach(function (l) { l.toggleAttribute('data-mada', +l.getAttribute('data-d') > b.n + .3); }); fuda.textContent = HG.hizuke(zero + Math.max(0, Math.round(b.n))); }
-    var b = hari(el, { ugoita: shirusu, tomatta: function () { g.setAttribute('data-sunda', ''); } }, shirusu, function (b) { shirusu(b); g.setAttribute('data-sunda', ''); }), t; if (!b) return;
-    li.forEach(function (l) { l.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch' || b.dan === 'hiki' || b.dan === 'kake' || b.dan === 'hashiri') return; clearTimeout(t); if (KS.ugoki()) b.hanasu(+l.getAttribute('data-d')); });
-      l.addEventListener('click', function () { if (!g.hasAttribute('data-sunda') || !KS.ugoki()) return; clearTimeout(t); b.hanasu(+l.getAttribute('data-d')); t = setTimeout(function () { b.hanasu(85); }, 2600); }); });
-    q('.g1-ji', g).addEventListener('pointerleave', function () { clearTimeout(t); t = setTimeout(function () { if (b.tomeru !== undefined && b.tomeru !== 85) b.hanasu(85); }, 240); });
+  function kessan() {     // 線の右は、理由を書く。左は、書かない。金額に触れると、線をその額へ動かしてみられる
+    var g = q('.g1'), el = q('.tg', g), t; if (!el) return; var li = qa('.g1-ji li', g);
+    function kaku(n) { li.forEach(function (l) { var x = +l.getAttribute('data-d'), s = x === 23 && x < n, k = x >= n - .5; l.toggleAttribute('data-usui', !k && !s); q('small', l).textContent = k ? '理由を書く' : s ? '少額でも、書く' : '書かない'; }); }
+    function shirusu(b) { if (g.hasAttribute('data-sunda')) return; li.forEach(function (l) { l.toggleAttribute('data-mada', +l.getAttribute('data-d') > b.n + .3); }); }
+    function sumu() { g.setAttribute('data-sunda', ''); li.forEach(function (l) { l.removeAttribute('data-mada'); }); }
+    var b = hari(el, { ugoita: shirusu, tomatta: sumu }, function (b) { shirusu(b); }, sumu); if (!b) return;
+    function he(n) { clearTimeout(t); if (b.dan === 'hiki' || b.dan === 'kake' || b.dan === 'hashiri' || !g.hasAttribute('data-sunda') || !KS.ugoki()) return; b.hanasu(n); kaku(n); }
+    li.forEach(function (l) { var x = +l.getAttribute('data-d'); l.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') he(x); }); l.addEventListener('click', function () { he(x); t = setTimeout(function () { he(30); }, 2600); }); });
+    q('.g1-ji', g).addEventListener('pointerleave', function () { clearTimeout(t); t = setTimeout(function () { if (b.tomeru !== undefined && b.tomeru !== 30) he(30); }, 240); });
   }
   function jsox() {       // 今期の刷りが止まってから、翌期の鋼が、その下から出てくる
     var g = q('.g2'), E = qa('.tg', g); if (E.length < 2) return; var li = qa('.g2-dan:first-child .g2-ji li', g);
@@ -70,6 +99,6 @@
   /* ── 5. 大きなお問い合わせのボタンが見えている間は、頭の同じ言葉を引っこめる ── */
   function osu() { var M = new Set(), o = new IntersectionObserver(function (E) { E.forEach(function (e) { if (e.isIntersecting) M.add(e.target); else M.delete(e.target); }); root.toggleAttribute('data-osu', M.size > 0); }, { rootMargin: '-60px 0px 0px 0px', threshold: .5 }); qa('main .b-osu').forEach(function (b) { o.observe(b); }); }
 
-  function hajime(kiri) { saisho(kiri); kessan(); jsox(); ipo(); hoka(); ran(); osu(); window.__ready = true; }
+  function hajime(kiri) { saisho(kiri); dogu(); kessan(); jsox(); ipo(); hoka(); ran(); osu(); window.__ready = true; }
   if (KH.hajimatta) hajime(KH.hajimatta.kiri); else d.addEventListener('kh:hajime', function (e) { hajime(e.detail.kiri); });
 })();

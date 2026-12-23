@@ -1,0 +1,51 @@
+/* 業務12枚：進め方（横の線・階段・大きな数字）と、段階の表（時刻表の行）。1ページだけの図は kata/gyoumu.mjs の C */
+
+/* 進め方。見出しは、はじめに伺うことを言う大きな文 */
+.r-flow .b-dl { border-top: 0; } .r-flow .b-dl > div { display: block; padding: 0; border: 0; } .r-flow .b-dl > div + div { margin-top: calc(var(--tan) * 2); }
+.r-flow dt { font-size: 14px; line-height: 27px; font-weight: 500; color: var(--usu); } .r-flow dd { line-height: 1.7; }
+.r-flow .k-dai { font: 800 20px/32px var(--jp); font-feature-settings: "palt"; }
+.m .nagare .r-sum { margin-top: calc(var(--tan) * 7); }
+@media (min-width: 1024px) {
+  .nagare > .s-midashi { font-size: calc(var(--tan) * 4.6); line-height: calc(var(--tan) * 7); }
+  .m .nagare .s-naka > .r-flow { margin-top: calc(var(--tan) * 3); }
+  .r-flow .b-dan { display: grid; grid-template-columns: var(--w, repeat(3, 1fr)); gap: 0; padding: 0; } .r-flow .b-dan::before { content: none; }
+  .r-flow .b-dan > li, .r-flow .b-dan > li:first-child, .r-flow .b-dan > li:last-child { padding: 0 calc(var(--tan) * 4) 0 0; border: 0; } .r-flow .b-dan > li > .k { display: block; } .r-flow .k-dai { font-size: calc(var(--tan) * 2.8); line-height: calc(var(--tan) * 4.5); }
+  .r-flow .b-dan > li::before { content: none; } .r-flow .k-no, .r-flow .b-dan > li:first-child .k-no { left: 0; top: 0; }
+  /* 横の線：線の上に番号の札。右の端に止め。幅は、書いてあることの長さの比 */
+  .n-sen .b-dan { background: linear-gradient(var(--sumi), var(--sumi)) 100% 21px / 100% 3px no-repeat; transition: background-size 1.1s var(--tsuku); } .n-sen .b-dan.mada { background-size: 0 3px; }
+  .n-sen .b-dan::after { content: ""; position: absolute; right: 0; top: 13px; width: 3px; height: 19px; background: var(--sumi); }
+  .n-sen .b-dan > li > .k { padding-top: calc(var(--tan) * 8); } .n-sen .b-dl { margin-top: calc(var(--tan) * 2); }
+  /* 階段：1段ごとに、線が下がる */
+  .n-dan .b-dan > li { position: relative; margin-top: calc(var(--i, 0) * var(--tan) * 8); padding-top: calc(var(--tan) * 3) !important; padding-left: 0; background: linear-gradient(var(--sumi), var(--sumi)) 100% 0 / 100% 3px no-repeat; transition: background-size .8s var(--tsuku); }
+  .n-dan .b-dan > li:nth-child(2) { --i: 1; transition-delay: .1s; } .n-dan .b-dan > li:nth-child(3) { --i: 2; } .n-dan .b-dan > li:first-child { transition-delay: .2s; } .n-dan .mada > li { background-size: 0 3px !important; }
+  .n-dan .b-dan > li + li::before { content: ""; left: 0; top: auto; bottom: calc(100% - 3px); width: 3px; height: calc(var(--tan) * 8); background: var(--sumi); } .n-dan .b-dan > li:last-child::after { content: ""; position: absolute; right: 0; top: -8px; width: 3px; height: 19px; background: var(--sumi); }
+  .n-dan .b-dan > li + li { padding-left: calc(var(--tan) * 2); } .n-dan .k-no, .n-dan .b-dan > li:first-child .k-no { position: static; display: block; margin-bottom: calc(var(--tan) * 1.5); } .n-dan .b-dl { margin-top: calc(var(--tan) * 1.5); }
+  .n-dan .s-naka > .r-sum { margin-top: calc(var(--tan) * 5); }
+  /* 大きな数字：1段ずつ、横に読む */
+  .n-su .b-dan { display: block; border-top: 1px solid var(--sumi); } .n-su .b-dan > li, .n-su .b-dan > li:first-child, .n-su .b-dan > li:last-child { display: grid; grid-template-columns: 8fr 10fr; align-items: start; padding: calc(var(--tan) * 4) 0; border-bottom: 1px dotted var(--usu); } .n-su .b-dan > li:last-child { border-bottom: 1px solid var(--sumi) !important; }
+  .n-su .b-dan > li > .k { display: grid; grid-template-columns: 3fr 5fr; align-items: baseline; } .n-su .b-dan .k-no, .n-su .b-dan > li:first-child .k-no { position: static; width: auto; font: 700 calc(var(--tan) * 10)/1 var(--en); letter-spacing: -.04em; text-align: left; color: var(--sumi); background: none; }
+  .n-su .b-dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(var(--tan) * 3); margin: calc(var(--tan) * 2) 0 0 !important; } .n-su .b-dl > div + div { margin: 0; }
+}
+
+/* 段階の表：標の下に、時刻表の行がならぶ。開くと、ご用意いただくものの列の下に中身が入る */
+.jikoku .b-kumi { font-size: 15px; }
+@media (min-width: 1024px) {
+  .m .r-dankai .b-kashira { position: sticky; top: var(--atama-c); z-index: 2; display: grid; grid-template-columns: 7fr 5fr 6fr; max-width: none; height: calc(var(--tan) * 5); color: var(--shiro); background: var(--fuda); } .b-kashira span { font: 700 16px/calc(var(--tan) * 5) var(--jp); } .b-kashira span:first-child { grid-column: 2; } .b-kashira small { margin-left: .9em; font-size: 14px; color: var(--hai); }
+  .r-dankai .b-dan { padding-left: 0; } .r-dankai .b-dan::before, .r-dankai .b-dan > li::before { content: none; }
+  .r-dankai .b-dan > li, .r-dankai .b-dan > li:first-child, .r-dankai .b-dan > li:last-child { padding: 0; border-top: 1px dotted var(--usu); } .r-dankai .b-dan > li:first-child { border-top: 1px solid var(--sumi); } .r-dankai .b-dan:last-of-type > li:last-child { border-bottom: 1px solid var(--sumi); } .r-dankai .b-kashira + .b-dan > li:first-child { border-top: 0; }
+  .m .r-dankai .b-kumi { padding: 0 0 6px 5.555%; margin-top: calc(var(--tan) * 5); max-width: none; } .m .r-dankai .b-kumi + .b-dan { margin-top: 0; }
+  .r-dankai summary, .r-dankai .b-dan > li > .k { display: grid; grid-template-columns: 1fr 6fr 5fr 5.4fr .6fr; align-items: center; gap: 0; min-height: calc(var(--tan) * 9); padding: calc(var(--tan) * 1.5) 0; background: linear-gradient(var(--ao-usu), var(--ao-usu)) 0 0 / 0 100% no-repeat; transition: background-size .35s var(--tsuku); }
+  .r-dankai .b-dan .k-no, .r-dankai .b-dan > li:first-child .k-no { position: static; grid-area: 1 / 1 / 3 / 2; } .r-dankai .k-dai { grid-area: 1 / 2; padding-right: 18px; font: 800 calc(var(--tan) * 2.3)/1.5 var(--jp); font-feature-settings: "palt"; align-self: end; } .r-dankai .k-dai:not(:has(+ .k-soe)) { grid-row: 1 / 3; align-self: center; } .r-dankai .k-soe { grid-area: 2 / 2; align-self: start; padding-right: 27px; }
+  .r-dankai .k-io { display: block; grid-area: 1 / 3 / 3 / 4; padding-right: 27px; font-size: 16px; line-height: 27px; } .r-dankai .k-io ~ .k-io { grid-column: 4; font-weight: 700; } .r-dankai .k-io small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .r-dankai summary::after { position: static; grid-area: 1 / 5 / 3 / 6; justify-self: end; width: 25px; font-size: 20px; } .r-dankai details[open] > summary .k-no { background: var(--fuda-ao); }
+  .r-dankai .t-naka { padding: calc(var(--tan) * 1.5) 5.555% calc(var(--tan) * 7) 38.888%; }
+}
+@media (hover: hover) and (min-width: 1024px) { .r-dankai summary:hover { background-position: 100% 0; background-size: 100% 100%; } }
+.r-dankai .r-toi { font-size: 1.12em; }
+/* ご依頼の前と後 */
+.r-before-after dt { font-weight: 800; }
+/* 渡す・戻す */
+.r-handoff .b-dan > li > .k { min-height: 0; }
+
+@media print { .r-flow .b-dan, .n-su .b-dan > li, .r-dankai summary { display: block !important; } .r-dankai .t-naka { padding: 2mm 0 4mm; } .m .r-dankai .b-kashira { display: none !important; } .r-dankai .k-io small { position: static; width: auto; height: auto; clip-path: none; } .k-no { position: static !important; } }
+@media (forced-colors: active) { .r-flow .b-dan, .n-dan .b-dan > li { border-top: 3px solid CanvasText !important; } .m .r-dankai .b-kashira { outline: 1px solid CanvasText; background: Canvas; } }

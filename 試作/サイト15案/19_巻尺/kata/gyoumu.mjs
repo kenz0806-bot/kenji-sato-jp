@@ -26,7 +26,8 @@ const kg = (c = '') => `<i class="hg-kagi${c ? ' ' + c : ''}" aria-hidden="true"
 
 // ── 頭の小さな部品 ───────────────────────────
 const atama = (p, H, na, men, ue) => `<header class="d-atama gk gk-${na}"><div class="d-men midori">${H.michi(p)}${men}</div>${ue ? `\n<div class="d-ue">${ue}</div>` : ''}</header>`;
-const na = (p, H) => `<div class="d-na">${H.dai1(p)}</div>`;
+const KOTO = { 'closing-improvement': '増減の理由は、全部には要らない。', 'jsox-ipo': 'ホチキスで留める話は、書かなくていい。', 'ipo-preparation': '期限か、目安か。まず分ける。', contact: '書きすぎなくて、いい。', about: '足すより先に、確かめる。' };   // 題のそばに置く1行。1字も変えない
+const na = (p, H) => `<div class="d-na">${H.dai1(p)}${KOTO[p.name] ? `<p class="d-koto">${KOTO[p.name]}</p>` : ''}</div>`;
 // 主役の文に出した1文は、導入からは外す（同じ画面で2度読ませない）
 const lead = (p, H, nuku) => `<div class="d-lead">${H.blocks(p.hero.lead.map(b => nuku && b.html && b.html.includes(nuku) ? { ...b, html: b.html.replace(nuku, '').replace(/^(?:<br>)+|(?:<br>)+$/g, '') } : b).filter(b => b.html !== ''))}</div>`;
 const omo = (H, kire, c = '') => `<p class="gk-omo${c ? ' ' + c : ''}">${H.dai(kire.join(''), kire)}</p>`;
@@ -144,7 +145,7 @@ ${hk(p, { n: 3, hitotsu: 13, kazoe: 13, bai: 13, haba: 5, cls: 'hk-tate hk-tt', 
   // 事務所案内：緑の机に、A4の1枚。上と左の縁を、鋼で測る
   office(p, H) {
     const s = setsuNo(p, 's1');
-    return atama(p, H, 'kami', `<div class="of-hidari">${na(p, H).replace(/(<h1[^>]*>)[\s\S]*?(<\/h1>)/, '$1<span class="nb">佐藤健司</span><span class="nb">公認会計士</span><span class="nb">事務所</span>$2')}<div class="of-lead">${H.blocks(p.hero.lead)}</div></div>
+    return atama(p, H, 'kami', `<div class="of-hidari">${na(p, H).replace(/(<p class="d-dai2">)[\s\S]*?(<\/p>)/, '$1<span class="nb">佐藤健司</span><span class="nb">公認会計士</span><span class="nb">事務所</span>$2')}<div class="of-lead">${H.blocks(p.hero.lead)}</div></div>
 <div class="of-kami"><div class="of-ue">${gi({ haba: 2, made: 110, tane: p.name, usui: 1 })}</div><div class="of-tate">${gi({ haba: 2, muki: 'tate', made: 130, tane: p.name + 't', usui: 1 })}</div>
 <section${H.at({ id: s.id, class: 's of-1', 'data-setsu': true })}>${H.mado(s.ids)}${H.midashi(s, 2)}<div class="s-naka">${H.blocks(H.naka1(p, s))}</div></section></div>`, '');
   },
@@ -218,7 +219,8 @@ function dankai(b, H) {
   const tag = i => {
     const toi = L(i.blocks).find(x => x.role === 'toi'), sub = i.sub || '', st = /[。？]$/.test(sub), t = toi ? toi.html : st ? sub : '';
     const io1 = L(i.io).map((o, k) => `<span class="dk-io dk-io${k + 1}"><small>${o.k}</small><span>${H.nb(o.v)}</span></span>`).join('');
-    const m = `<span class="k-no">${i.no || ''}</span><span class="dk-mae"><strong class="k-dai">${H.nb(i.title)}</strong>${sub && !st ? `<span class="k-soe">${sub}</span>` : ''}${t ? `<span class="dk-toi">${H.nb(t)}</span>` : ''}</span>${io1}`;
+    const ki = ima.name === 'ipo-preparation' ? ['N-3期', 'N-2期', 'N-1期', 'N期'].findIndex(x => sub.includes('（' + x + '）')) : -1;
+    const m = `<span class="k-no">${i.no || ''}</span>${ki < 0 ? '' : `<i class="dk-ima" style="--k:${ki}" aria-hidden="true"></i>`}<span class="dk-mae"><strong class="k-dai">${H.nb(i.title)}</strong>${sub && !st ? `<span class="k-soe">${sub}</span>` : ''}${t ? `<span class="dk-toi">${H.nb(t)}</span>` : ''}</span>${io1}`;
     const n = H.blocks(L(i.blocks).filter(x => x !== toi)) + (i.html ? `<p>${i.html}</p>` : '');
     return `<li>${H.mado(i.ids)}${n ? `<details${H.at({ id: i.id })}><summary>${m}</summary>\n<div class="t-naka">${n}</div></details>` : `<div class="dk-gyo"${H.at({ id: i.id })}>${m}</div>`}</li>`;
   };

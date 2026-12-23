@@ -2,6 +2,7 @@
    使い方：
      var k = ORI.kami({retsu:12, dan:5, h:1.27});   retsu 横の面の数、dan 縦の面の数、w・h 1面の大きさ（w は 1 が基準）
                                                      muki:'yoko' で、まっすぐな折り目を横にする（縦に長い紙はこちら）
+                                                     atsu で、1枚の厚みを変える（重ねる枚数が増えたとき。無ければ、どの紙も同じ ORI.ATSU）
      var o = k.oku(.5);        0＝たたんだ包み、1＝ひらいた紙。途中の値も、全部の面が同じ割合だけひらく
      o.ten（頂点）o.M（向き）o.theta（角度）    k.sen()（折り目。山と谷）    k.menseki(o)（面積の合計）
      ORI.e(k, {...})           絵にする（SVG の文字列）。頭の包み、題のアイコン、折り図に使う */
@@ -44,8 +45,8 @@
     var kado = K.kado = function (th) { var n = K.nagasa(th), p = ten1(n, 0, 0), r = ten1(n, ni, nj); return [r[0] - p[0], r[1] - p[1], r[2] - p[2]]; };
     var taikaku = K.taikaku = function (th) { var d = kado(th); return Math.hypot(d[0], d[1], d[2]); };
     // たたみきった角度：重なった紙の厚みで止まる。厚みは面の数に比例する
-    var usui = ORI.ATSU * nj / b, sg = usui / Math.sqrt(1 - usui * usui);
-    K.toji = Math.acos(hasami(sg / TAN, 0, 1)); K.atsumi = ORI.ATSU * ni * nj;
+    var AT = K.atsu = o.atsu || ORI.ATSU, usui = AT * nj / b, sg = usui / Math.sqrt(1 - usui * usui);
+    K.toji = Math.acos(hasami(sg / TAN, 0, 1)); K.atsumi = AT * ni * nj;
     var Dt = taikaku(K.toji), Dh = taikaku(0);
     // 引いた割合 p → 角度。左上から右下までの長さが、引いた分だけ伸びるように解く
     K.theta = function (p) {

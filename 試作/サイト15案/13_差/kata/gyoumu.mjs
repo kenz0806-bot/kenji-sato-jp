@@ -44,8 +44,10 @@ const owari = s => s.replace(/<a ((?:[^>]*\s)?href="([^"]*)"[^>]*)>((?:(?!<\/a>)
   const x = t.match(/（?<h-n>[^<]*<\/h-n>[^<\s]{0,2}$/) || t.match(/（[^（）<>]{1,12}）$/) || t.match(/(?:^|(?<=\s))[^<>\s]{1,9}$/) || t.match(/[ァ-ヶー]{2,8}$/) || t.match(/[一-龠々]{2,6}$/) || t.match(/[^<>]{1,4}$/);
   return x ? `<a ${/\bclass="/.test(at) ? at.replace(/\bclass="/, 'class="owari-ari ') : 'class="owari-ari" ' + at}>${t.slice(0, x.index)}<span class="owari">${x[0]}</span></a>` : m;
 });
-// スマホの最初の画面で、文を折る所。書体が届く前と後で、行の数が変わらない
+// 最初の画面で、文を折る所。書体が届く前と後で、行の数が変わらない（|＝スマホだけ、¦＝スマホと狭いPC、‖＝いつも）
 const ORU = {
+  'jsox-ipo': ['内部統制は、複雑にしすぎると¦機能しにくくなります。'],
+  auditor: ['役員への就任と、‖内部監査の外部委託や‖社外CFOなどの実務支援は、‖別のご依頼として扱います。'],
   online: ['東京を含む全国の会社に、|京都市の事務所から、|オンラインと出張で対応します。', '佐藤健司公認会計士事務所（京都市）は、|東京を含む全国の上場企業とその子会社、|上場準備企業の決算・開示、J-SOX、|IPO準備、不正調査・不正対応を、|オンラインと出張で支援します。'],
   aup: ['報告された結果から結論を出すのは、|報告書を利用する方です。', '公認会計士が依頼者と合意した手続を行い、|結果を報告します。監査との違いは、|意見の表明や保証を行わないことです。'],
   'ipo-preparation': ['上場審査から逆算し、どの課題に、|いつまでに取り組むかを整理します。'],
@@ -54,12 +56,12 @@ const ORU = {
   candidate: ['社外監査役の候補として、|ご検討・ご紹介いただくための|公開用の資料です。'],
 };
 const oru = s => (ORU[ima && ima.name] || []).reduce((h, l) => {
-  const kugi = l.split('|'), bun = kugi.join(''); let ari = false;
+  const kugi = l.split(/[|¦‖]/), shi = l.match(/[|¦‖]/g).map(c => ({ '|': 'o-sp', '¦': 'o-sp o-pc', '‖': 'o-sp o-pc o-zen' })[c]), bun = kugi.join(''); let ari = false;
   const o = h.replace(/(<p\b[^>]*>)((?:(?!<\/p>)[\s\S])*)(<\/p>)/g, (m, a, x, z) => {
     if (ari || x.replace(/<[^>]*>/g, '').replace(/\s/g, '') !== bun) return m; ari = true; let t = '', i = 0;
-    return a + x.split(/(<[^>]*>)/).map((c, k) => { if (k % 2) { const e = c === '</span>' && i < kugi.length - 1 && t === kugi.slice(0, i + 1).join(''); if (e) i++; return c + (e ? '<br class="o-sp">' : ''); } t += c.replace(/\s/g, ''); return c; }).join('') + z;
+    return a + x.split(/(<[^>]*>)/).map((c, k) => { if (k % 2) { const e = c === '</span>' && i < kugi.length - 1 && t === kugi.slice(0, i + 1).join(''); return c + (e ? `<br class="${shi[i++]}">` : ''); } t += c.replace(/\s/g, ''); return c; }).join('') + z;
   });
-  if (!ari || (o.match(/o-sp/g) || []).length - (h.match(/o-sp/g) || []).length !== kugi.length - 1) throw new Error('折る所が合わない：' + ima.name + '「' + kugi[0] + '」');
+  if (!ari || (o.match(/<br class="o-sp/g) || []).length - (h.match(/<br class="o-sp/g) || []).length !== kugi.length - 1) throw new Error('折る所が合わない：' + ima.name + '「' + kugi[0] + '」');
   return o;
 }, s);
 export const page = (p, H) => { ima = p; return yomu(p) + oru(owari(masu(pdf(hitori(tsunagu(joshi(wakeru(musubu(G.gamen[p.name] ? G.gamen[p.name](p, H) : H.main(p)))))))))); };

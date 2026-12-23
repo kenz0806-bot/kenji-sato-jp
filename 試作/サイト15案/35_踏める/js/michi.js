@@ -50,14 +50,14 @@
   var JI = {};
   // ── 描く ──
   function egaku(hyou, me, byo, J) {
-    var U = utsusu(me), o = [], ji = J || JI;
+    var U = utsusu(me), o = [], ue_ = [], ku_ = [], ji = J || JI;
     function men(p, c, z) { p = kiru(p, U.oku); if (p.length < 3) return; o.push('<path fill="' + c + '"' + (z || '') + ' d="M' + p.map(function (q) { var a = U(q[0], q[1]); return S(a[0]) + ' ' + S(a[1]); }).join('L') + 'Z"/>'); }
     function sen(p, c, w, z) { // 画面の上で同じ太さの線（帯のふちなど）
       if (U.oku > -1e8) p = p.filter(function (q) { return q[1] >= U.oku; }); if (p.length > 1) o.push('<path fill="none" stroke="' + c + '" stroke-width="' + w + '"' + (z || '') + ' d="M' + p.map(function (q) { var a = U(q[0], q[1]); return S(a[0]) + ' ' + S(a[1]); }).join('L') + '"/>');
     }
     function kuruma(x, y, r, c) { // 車の先が (x,y)。真上に近い眺めだけ
       var a = U(x, y), k = me.fx / a[2], q = U(x + Math.sin(r * Math.PI / 180), y + Math.cos(r * Math.PI / 180)), d = Math.atan2(q[1] - a[1], q[0] - a[0]) * 180 / Math.PI, L = 5 * k;
-      o.push('<g transform="translate(' + S(a[0]) + ' ' + S(a[1]) + ') rotate(' + S(d) + ')"><ellipse cx="' + S(-2.25 * k) + '" cy="' + S(.10 * k) + '" rx="' + S(2.34 * k) + '" ry="' + S(1.03 * k) + '" fill="#0E2B26" opacity=".13"/><image href="img/' + (c ? 'kuruma' : 'kuruma-shiro') + '.webp" x="' + S(-L + .25 * k) + '" y="' + S(-L / 4) + '" width="' + S(L) + '" height="' + S(L / 2) + '" preserveAspectRatio="none"/></g>');
+      ku_.push('<g transform="translate(' + S(a[0]) + ' ' + S(a[1]) + ') rotate(' + S(d) + ')"><ellipse cx="' + S(-2.25 * k) + '" cy="' + S(.10 * k) + '" rx="' + S(2.34 * k) + '" ry="' + S(1.03 * k) + '" fill="#0E2B26" opacity=".13"/><image href="img/' + (c ? 'kuruma' : 'kuruma-shiro') + '.webp" x="' + S(-L + .25 * k) + '" y="' + S(-L / 4) + '" width="' + S(L) + '" height="' + S(L / 2) + '" preserveAspectRatio="none"/></g>');
     }
     hyou.forEach(function (e) {
       if (e.k === 'm') men(e.p, I[e.c] || e.c || I.michi, e.z); else if (e.k === 's') men(haba(e.p, e.w || .3), I[e.c] || e.c || I.shiro, e.z);
@@ -70,13 +70,18 @@
       } else if (e.k === 'h') { // 止まる所を持つ、1本の走り
         var m = e.v ? kyori(e.v) : e.m || nagasa(e.p), r = e.nokori !== undefined ? e.nokori : byo === undefined ? 0 : nokori(m, Math.max(0, byo - (e.o || 0))), w = e.w || 1.75, s = e.saki === undefined ? 2.247 : e.saki;
         if (e.yoko) yokosen(m).forEach(function (y) { var q = soko(e.p, y); men(haba(owari(e.p, y - .06, y + .06), e.yoko > 1 ? e.yoko : w * 1.9), I.shiro, ' opacity=".95"'); });
-        if (e.ato) { var A = owari(e.p, 0, m); [-1, 1].forEach(function (x) { sen(haba(A, w * .62).slice(x < 0 ? 0 : A.length, x < 0 ? A.length : undefined), I.sakura, e.ato, ' opacity=".9"'); }); }
+        var mo = o; o = ue_; if (e.ato) { var A = owari(e.p, 0, m); [-1, 1].forEach(function (x) { sen(haba(A, w * .62).slice(x < 0 ? 0 : A.length, x < 0 ? A.length : undefined), I.sakura, e.ato, ' opacity=".9"'); }); }
         if (r > .02) { var B = owari(e.p, 0, r), P = haba(B, w); men(P, I.sakura, ' opacity=".94"'); sen(P.slice(0, B.length), I.ji, e.fuchi || 1.6); sen(P.slice(B.length), I.ji, e.fuchi || 1.6); }
-        if (e.c !== undefined) { var K = soko(e.p, r + s); kuruma(K.x, K.y, K.r, e.c); }
-      } else if (e.k === 't') { var Q = U(e.x, e.y); o.push('<text x="' + S(Q[0] + (e.dx || 0)) + '" y="' + S(Q[1] + (e.dy || 0)) + '" font-size="' + (e.s || 14) + '"' + (e.a ? ' text-anchor="' + e.a + '"' : '') + ' fill="' + (I[e.c] || e.c || I.ji) + '"' + (e.b ? ' font-weight="' + e.b + '"' : '') + '>' + e.t + '</text>'); }
-      else if (e.k === 'g') { var V = e.px ? [e.x, e.y] : U(e.x, e.y); o.push('<image href="' + e.href + '" x="' + S(V[0]) + '" y="' + S(V[1]) + '" width="' + S(e.w) + '" height="' + S(e.h) + '" preserveAspectRatio="none"/>'); }
+        o = mo; if (e.c !== undefined) { var K = soko(e.p, r + s); kuruma(K.x, K.y, K.r, e.c); }
+      } else if (e.k === 't') { var Q = U(e.x, e.y); ku_.push('<text x="' + S(Q[0] + (e.dx || 0)) + '" y="' + S(Q[1] + (e.dy || 0)) + '" font-size="' + (e.s || 14) + '"' + (e.a ? ' text-anchor="' + e.a + '"' : '') + ' fill="' + (I[e.c] || e.c || I.ji) + '"' + (e.b ? ' font-weight="' + e.b + '"' : '') + '>' + e.t + '</text>'); }
+      else if (e.k === 'g') { var V = e.px ? [e.x, e.y] : U(e.x, e.y); ku_.push('<image href="' + e.href + '" x="' + S(V[0]) + '" y="' + S(V[1]) + '" width="' + S(e.w) + '" height="' + S(e.h) + '" preserveAspectRatio="none"/>'); }
     });
-    return o.join('');
+    return o.join('') + tsubu(me) + ue_.join('') + ku_.join('');
+  }
+  // 舗装の粒。先のある眺めでは、遠いほど細かく、うすく
+  function tsubu(me) {
+    var w = me.w, h = me.h, r = function (y0, y1, n, a) { return '<rect y="' + S(h * y0) + '" width="' + w + '" height="' + S(h * (y1 - y0)) + '" fill="url(#t' + n + ')" opacity="' + a + '"/>'; };
+    return me.utsu > 80 ? r(0, 1, 3, .85) : r(0, .14, 1, .4) + r(.14, .42, 2, .65) + r(.42, 1, 3, .9);
   }
   g.MICHI = { G: G, HAN: HAN, IRO: I, kyori: kyori, hayasa: hayasa, byou: byou, nokori: nokori, yokosen: yokosen, ue: ue, unten: unten, tou: tou, utsusu: utsusu, yumi: yumi, nagasa: nagasa, soko: soko, owari: owari, haba: haba, egaku: egaku };
 })(typeof window !== 'undefined' ? window : globalThis);

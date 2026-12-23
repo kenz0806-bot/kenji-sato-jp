@@ -95,7 +95,7 @@ window.Y && Y(function (d, K, $, $$, ow, kae, ten, soe, iku, b, fuda, ima, kiku,
 
   'jsox-guide': function () {
     var r = $('[type=range]', K), z = $('.y-kigen', K), T = $('.y-ten', K), MATSU = 89, n = A3.nin(), mae = 0;
-    $('i', z).replaceWith(n.el);
+    $('.y-obi>i', z).replaceWith(n.el);
     kiku(function () {
       var v = +r.value, t = ka(new Date(Date.UTC(2027, 0, 1 + v))), h = Math.min(v, MATSU) / 167;
       kae($('output', K), t); r.setAttribute('aria-valuetext', t); z.style.setProperty('--h', h); z.classList.toggle('koeta', v > MATSU);
@@ -110,13 +110,13 @@ window.Y && Y(function (d, K, $, $$, ow, kae, ten, soe, iku, b, fuda, ima, kiku,
     kiku(function () {
       var A = N.filter(function (x, i) { return !I[i].value.trim(); }), t = N.map(function (x, i) { return x + '：' + I[i].value.trim(); }).join('\n');
       s.ikutsu(4 - A.length, 4); ko.setAttribute('data-kopi-bun', t + '\n' + toi);
-      ten(A.length ? (A.length < 4 ? 'あと、' : '決めることは、') + A.map(b).join('、') + '。' : '4つとも決まりました。');
+      ten(A.length > 3 ? '決めることは、' + b('4つ') + 'です。' : A.length ? 'あと' + b(A.length + 'つ') + 'です。' : '4つとも決まりました。');
       iku('J-SOXの評価の一部を、外部に委託することを考えています。' + (A.length < 4 ? '\n' + t : '決めること：' + N.join('、') + '。'));
     });
   },
 
   'ipo-audit-prep': function () {
-    var U = $$('select', K), T = $('.y-ten', K), B = $('.y-hibi b', K), E = $$('.y-ki4 span', K);
+    var U = $$('select', K), T = $('.y-ten', K), B = $('.y-hibi b', K), E = $$('.y-ki4 li>span', K);
     function kishu(y, m, i) { return hi(y - 1 - i, m + 1, 1); }                              // i期前の期首
     function erabi(saki) { var m = +U[0].value, y = 2026, k = kyou(); while (kishu(y, m, 2) < k) y++; U[1].innerHTML = ''; for (var i = -1; i < 5; i++) U[1].add(new Option(y + i + '年' + m + '月期', y + i)); U[1].value = saki && saki >= y - 1 && saki < y + 5 ? saki : y; }
     function kaku() {

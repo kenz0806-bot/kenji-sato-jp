@@ -153,13 +153,15 @@ export const buhin = {};
 // 語の途中で折れると読みにくい言葉を、つなぐ（タグの中は触らない）
 // 文節のまとまりを、n個目で2行に分ける
 const futaGyou = (h, n) => { let k = 0; return '<span class="gyo">' + h.replace(/<span class="nb">/g, m => (k++ === n ? '</span><span class="gyo">' : '') + m) + '</span>'; };
-const NW = /近畿税理士会 所属|J-SOX|N-[123]期?|PwC Japan|有価証券(?:報告書|届出書|上場規程)|有限責任監査法人|[ⅠⅡⅢⅣ] ?\d+\.\(\d+\)(?:の\d+)?|https?:\/\/www\.kenji-sato\.jp\/?|M&amp;A|R601\.6項|東京証券取引所|第\d+条(?:の\d+)?(?:第\d+項)?(?:第\d+号)?|第\d+[項号]|\d+年\d+月(?:\d+日|期)?|\d+月\d+日|約?\d[\d,.]*(?:[〜～]\d+)?(?:年度|年間?|か月|週間|営業日|日間?|時間|分|人|件|枚|社|回|段階|つ|％|円|期)(?:以内|以上|以下|前|後)?/g;
+const NW = /近畿税理士会 所属|ときの分担|J-SOX|N-[123]期?|PwC Japan|有価証券(?:報告書|届出書|上場規程)|有限責任監査法人|[ⅠⅡⅢⅣ] ?\d+\.\(\d+\)(?:の\d+)?|https?:\/\/www\.kenji-sato\.jp\/?|M&amp;A|R601\.6項|東京証券取引所|第\d+条(?:の\d+)?(?:第\d+項)?(?:第\d+号)?|第\d+[項号]|\d+年\d+月(?:\d+日|期)?|\d+月\d+日|約?\d[\d,.]*(?:[〜～]\d+)?(?:年度|年間?|か月|週間|営業日|日間?|時間|分|人|件|枚|社|回|段階|つ|％|円|期)(?:以内|以上|以下|前|後)?/g;
 const tsunagu = h => h.split(/(<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<select[\s\S]*?<\/select>|<textarea[\s\S]*?<\/textarea>|<[^>]+>)/).map(t => t[0] === '<' ? t : t.replace(NW, m => `<span class="nw">${m}</span>`)).join('');
 // 質問の題は、文節で折る
 const toiOri = h => h.replace(/(<strong class="k-dai">)([\s\S]*?)(<\/strong>)/g, (m, a, t, z) => a + H.nb(t, { nagasa: 12 }) + z);
 // 外へ出る行き先の印は、最後の2字と離さない
 const sotoJirushi = h => h.replace(/(<a\b[^>]*href="https?:[^>]*>)([\s\S]*?)(<\/a>)/g, (m, a, t, z) => a + t.replace(/([^<>&;\s]{1,2})((?:\s*<\/[a-z]+>)*)$/, '<span class="nw soto">$1</span>$2') + z);
-export const page = (p, h) => { H = h; P = p; return tsunagu(sotoJirushi(toiOri(uraDuke(PG[p.name] ? PG[p.name](p) : H.main(p))))); };
+// 表のみじかい欄は1行に。項目名の長い言葉は、意味の切れ目で折る
+const hyouOri = h => h.replace(/(<th scope="row"[^>]*>|<td[^>]*>)([^<]{3,9})(?=<\/t[hd]>)/g, '$1<span class="nw">$2</span>').replace('<dt>内部統制報告書の記載', '<dt>内部統制<wbr>報告書の記載');
+export const page = (p, h) => { H = h; P = p; return tsunagu(hyouOri(sotoJirushi(toiOri(uraDuke(PG[p.name] ? PG[p.name](p) : H.main(p)))))); };
 
 // ── 組のちがい：進め方・場面・質問・支援 ───────────────────
 const bun2 = h => { const i = h.indexOf('。') + 1; return [h.slice(0, i), h.slice(i)]; };       // 1つ目の文と、残り

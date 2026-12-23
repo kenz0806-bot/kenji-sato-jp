@@ -1,6 +1,7 @@
 /* 押す物を、低い1つの光で描く部品。window.BAN（WebGL2。使えないときは null を返すので、置いてある絵のままにする）
 
-   var b = BAN.tateru(canvas, { men:'#D0E2AB' });          canvas は、置き場所と大きさを CSS で決めておく
+   var b = BAN.tateru(canvas, { men:'#D0E2AB', tsubu:'img/tsubu.webp', ushinatta: fn });   canvas は、置き場所と大きさを CSS で決めておく
+   b.awaseru(BAN.bai(true)); b.dekitara(fn)                 画素を合わせる／描けるようになったら呼ばれる
    b.kaku([物, 物, …], { ox, oy, k });                      1コマ描く。ox,oy＝canvas の左上に来る世界の座標、k＝寄り（1で等倍）
    b.sute();
 
@@ -27,95 +28,95 @@
   var FS = `#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;
 uniform int uN;uniform vec4 A[${M}],B[${M}],C[${M}],D[${M}],E[${M}],F[${M}],G[${M}];
-uniform vec2 uO,uP;uniform float uK,uBai,uTaka;uniform vec3 uMen,uSky;uniform sampler2D uT;
+uniform vec2 uO;uniform float uK,uBai,uTaka;uniform vec3 uMen,uSky;uniform sampler2D uT;
 out vec4 o;
 const float NAN_=${NAN.toFixed(5)},TAN_=${TAN.toFixed(5)},SI=${Math.sin(Math.atan(TAN)).toFixed(5)},CO=${Math.cos(Math.atan(TAN)).toFixed(5)};
 const vec2 H=vec2(${HX.toFixed(5)},${HY.toFixed(5)});
-float hako(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 vec2 maw(int i,vec2 p){vec2 c=G[i].xy;return vec2(p.x*c.x+p.y*c.y,p.y*c.x-p.x*c.y);}
-// 形の縁までの距離（中が負）
-float sd(int i,vec2 p){
-  p=maw(i,p-A[i].xy);vec2 b=A[i].zw;float k=B[i].y,r=B[i].x;
-  if(k<.5)return hako(p,b,r);
-  if(k<1.5)return length(p)-b.x;
-  if(k<2.5){float u=B[i].z;return abs(length(p)-(b.x+u)*.5)-(b.x-u)*.5;}
-  float dn=B[i].z,a=hako(p+vec2(0.,b.y*.5),vec2(b.x,b.y*.5),r),c=hako(p-vec2(dn*.5,0.),vec2(b.x-dn*.5,b.y),r),m=min(a,c);
-  vec2 q=p-vec2(dn-b.x,0.);                                        // 内側の角の、小さな丸み
-  if(q.x<r&&q.y>-r&&q.x>-dn){vec2 u=max(vec2(r*.7)-vec2(a,c),0.);m=max(r*.7,m)-length(u);}
-  return m;}
-vec2 muki(int i,vec2 p,float e){return vec2(sd(i,p+vec2(e,0.))-sd(i,p-vec2(e,0.)),sd(i,p+vec2(0.,e))-sd(i,p-vec2(0.,e)))/(2.*e);}
+vec3 hako(vec2 p,vec2 b,float r){vec2 s=vec2(p.x<0.?-1.:1.,p.y<0.?-1.:1.),q=abs(p)-b+r,m=max(q,0.);float g=max(q.x,q.y),l=max(length(m),1e-5);return g>0.?vec3(l-r,s*m/l):vec3(g-r,q.x>q.y?vec2(s.x,0.):vec2(0.,s.y));}
+// 形の縁までの距離（中が負）と、その向き
+vec3 sd(int i,vec2 w){
+  vec2 p=maw(i,w-A[i].xy),b=A[i].zw,c=G[i].xy;float k=B[i].y,r=B[i].x,l=max(length(p),1e-5);vec3 v;
+  if(k<.5)v=hako(p,b,r);
+  else if(k<1.5)v=vec3(l-b.x,p/l);
+  else if(k<2.5){float u=B[i].z,m=(b.x+u)*.5;v=vec3(abs(l-m)-(b.x-u)*.5,(l<m?-p:p)/l);}
+  else{float dn=B[i].z,R=r*.7;vec3 a=hako(p+vec2(0.,b.y*.5),vec2(b.x,b.y*.5),r),e=hako(p-vec2(dn*.5,0.),vec2(b.x-dn*.5,b.y),r);v=a.x<e.x?a:e;
+    vec2 q=p-vec2(dn-b.x,0.);if(q.x<r&&q.y>-r&&q.x>-dn){vec2 u=max(vec2(R)-vec2(a.x,e.x),0.);float n=length(u);if(n>1e-4)v=vec3(max(R,v.x)-n,(u.x*a.yz+u.y*e.yz)/n);}}
+  return vec3(v.x,v.y*c.x-v.z*c.y,v.y*c.y+v.z*c.x);}
 float s3(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
-// 四角・丸が、光をどれだけさえぎるか。p は物から見た受ける点、h は光の来る方、T は影の届く長さ
+// 物が、光をどれだけさえぎるか。p は物から見た受ける点、h は光の来る方、T は影の届く長さ
 float saegiru(vec2 p,vec2 h,vec2 b,float r,float maru,float T,float px){
   float u=abs(p.x*-h.y+p.y*h.x),g,tn,tf;
   if(maru>.5){float bb=-dot(p,h),q=sqrt(max(b.x*b.x-u*u,0.));g=b.x-u;tn=bb-q;tf=bb+q;}
   else{vec2 v=vec2(abs(h.x)<1e-4?1e-4:h.x,abs(h.y)<1e-4?1e-4:h.y),s=sign(v)*b,t1=(-s-p)/v,t2=(s-p)/v;tn=max(t1.x,t1.y);tf=min(t2.x,t2.y);g=abs(h.y)*(b.x-r)+abs(h.x)*(b.y-r)+r-u;}
-  float t0=max(tn,0.),w1=t0*.012+.55*px,w2=t0*.085+.55*px;
+  float t0=max(tn,0.),w1=t0*.012+.55*px,w2=t0*.075+.55*px;
   return s3(-w1,w1,g)*s3(-w2,w2,T-t0)*s3(-.5*px,px,tf);}
 float kageru(int i,vec2 u,float T,float px){
-  vec2 p=maw(i,u-A[i].xy),h=maw(i,H),b=A[i].zw;float k=B[i].y,r=B[i].x;
-  if(k<.5)return saegiru(p,h,b,r,0.,T,px);
-  if(k<1.5)return saegiru(p,h,b,r,1.,T,px);
-  if(k<2.5){float ui=B[i].z,c=abs(p.x*-h.y+p.y*h.x),s=saegiru(p,h,b,r,1.,T,px);if(length(p)<ui){float q=sqrt(max(ui*ui-c*c,0.))-dot(p,h),w=q*.085+px;return s3(-w,w,T-q);}return s;}
-  float dn=B[i].z;return max(saegiru(p+vec2(0.,b.y*.5),h,vec2(b.x,b.y*.5),r,0.,T,px),saegiru(p-vec2(dn*.5,0.),h,vec2(b.x-dn*.5,b.y),r,0.,T,px));}
+  vec2 p=maw(i,u-A[i].xy),h=maw(i,H),b=A[i].zw;float k=B[i].y,r=B[i].x,dn=B[i].z,ma=(k>.5&&k<2.5)?1.:0.,s;
+  if(k>2.5){s=saegiru(p-vec2(dn*.5,0.),h,vec2(b.x-dn*.5,b.y),r,0.,T,px);p+=vec2(0.,b.y*.5);b.y*=.5;}else s=0.;
+  s=max(s,saegiru(p,h,b,r,ma,T,px));
+  if(k>1.5&&k<2.5&&length(p)<dn){float c=abs(p.x*-h.y+p.y*h.x),q=sqrt(max(dn*dn-c*c,0.))-dot(p,h),w=q*.075+px;s=s3(-w,w,T-q);}
+  return s;}
 float tsubu(vec2 p){float a=texture(uT,p/256.).r/.95-1.;if(uK<1.01)return a;
   float l=log2(uK),i=floor(l),f=l-i,w=s3(0.,1.6,l),n=mix(texture(uT,p*exp2(i)/256.+.37).r,texture(uT,p*exp2(i+1.)/256.+.37).r,f)/.95-1.;return mix(a,a*.75+n*.8,w);}
 vec3 toL(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
 vec3 toS(vec3 c){c=clamp(c,0.,1.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
 vec4 mieru(vec2 p,float px,out float edge){
-  float z=0.,soku=0.,mt=0.,ana=0.,suri=0.,kabe=0.;vec2 n=vec2(0.);vec3 al=vec3(1.);int hit=-1,heko=-1;edge=9e3;
+  float z=0.,soku=0.,mt=0.,ana=0.,suri=0.,kabe=0.;vec2 n=vec2(0.);vec3 al=vec3(1.),v;int hit=-1,heko=-1;edge=9e3;
   for(int i=0;i<uN;i++){float w=D[i].w;if(w<.5)continue;                                    // 溝と、へこみ
-    float d=sd(i,p),zb=C[i].x;edge=min(edge,abs(d));if(d<0.&&zb<z){
+    float zb=C[i].x;v=sd(i,p);edge=min(edge,abs(v.x));if(v.x<0.&&zb<z){
       if(w<1.5){z=zb;ana=1.;}
-      else{float d2=sd(i,p+vec2(0.,zb*NAN_));edge=min(edge,abs(d2));heko=i;ana=0.;
-        if(d2>0.){float a=zb,b=0.;for(int j=0;j<6;j++){float m=(a+b)*.5;if(sd(i,p+vec2(0.,m*NAN_))>0.)a=m;else b=m;}z=b;n=-muki(i,p+vec2(0.,z*NAN_),px);kabe=1.;}
+      else{v=sd(i,p+vec2(0.,zb*NAN_));edge=min(edge,abs(v.x));heko=i;ana=0.;kabe=0.;
+        if(v.x>0.){float a=zb;for(int j=0;j<3;j++){a=clamp(a-v.x/(min(v.z,-.05)*NAN_),zb,0.);v=sd(i,p+vec2(0.,a*NAN_));}z=a;n=-v.yz;kabe=1.;}
         else z=zb;}}}
   for(int i=0;i<uN;i++){if(D[i].w>.5)continue;                                              // 出っぱる物
     vec2 ka=D[i].xy,q;float zt=C[i].x;q=p+vec2(0.,zt*NAN_);
-    if(dot(ka,ka)>0.){for(int j=0;j<2;j++){vec2 l=maw(i,q-A[i].xy)/A[i].zw;zt=C[i].x+dot(ka,clamp(l,-1.,1.));q=p+vec2(0.,zt*NAN_);}}
+    if(dot(ka,ka)>0.){vec2 l=maw(i,q-A[i].xy)/A[i].zw;zt=C[i].x+dot(ka,clamp(l,-1.,1.));q=p+vec2(0.,zt*NAN_);}
     if(zt<z-.002)continue;
-    float dt=sd(i,q);edge=min(edge,abs(dt));
-    if(dt<0.){
-      float mw=B[i].w,t=clamp(1.+dt/mw,0.,1.);vec2 g=t>0.?muki(i,q,px*.7):vec2(0.);
-      n=g*t*.93;vec2 l=maw(i,q-A[i].xy)/A[i].zw;float ku=C[i].y,kk=C[i].z;
-      if(ku!=0.){vec2 s=kk<.5?vec2(l.x,0.):kk<1.5?l:vec2(0.,l.y);s*=ku;vec2 c=G[i].xy;n-=vec2(s.x*c.x-s.y*c.y,s.x*c.y+s.y*c.x)*(1.-t);}
+    v=sd(i,q);edge=min(edge,abs(v.x));
+    if(v.x<0.){
+      float t=clamp(1.+v.x/B[i].w,0.,1.);n=v.yz*t*.93;vec2 l=maw(i,q-A[i].xy)/A[i].zw;float ku=C[i].y,kk=C[i].z;
+      if(ku!=0.){vec2 s=kk<.5?vec2(l.x,0.):kk<1.5?l:vec2(0.,l.y),c=G[i].xy;s*=ku;n-=vec2(s.x*c.x-s.y*c.y,s.x*c.y+s.y*c.x)*(1.-t);}
       n-=ka/A[i].zw;z=zt;soku=0.;kabe=0.;ana=0.;hit=i;mt=E[i].w;al=E[i].rgb;suri=G[i].z*exp(-dot(l,l)*2.4);
     }else{
-      vec2 q0=p+vec2(0.,z*NAN_);float db=sd(i,q0);edge=min(edge,abs(db));
-      if(db<0.){float a=z,b=zt;for(int j=0;j<7;j++){float m=(a+b)*.5;if(sd(i,p+vec2(0.,m*NAN_))<0.)a=m;else b=m;}
-        z=a;n=muki(i,p+vec2(0.,a*NAN_),px);soku=1.;kabe=0.;ana=0.;hit=i;suri=0.;
+      float d0=sd(i,p+vec2(0.,z*NAN_)).x;edge=min(edge,abs(d0));
+      if(d0<0.){float a=zt;for(int j=0;j<4;j++){a=clamp(a-v.x/(max(v.z,.05)*NAN_),z,zt);v=sd(i,p+vec2(0.,a*NAN_));}
+        z=a;n=v.yz;soku=1.;kabe=0.;ana=0.;hit=i;suri=0.;
         float kn=clamp((a-(zt-D[i].z))/(.5*px)+.5,0.,1.);mt=E[i].w*kn;al=mix(vec3(1.),F[i].rgb,kn);edge=min(edge,abs(a-(zt-D[i].z))*NAN_);}
     }}
   vec2 u=p+vec2(0.,z*NAN_);
   // 影・すき間の暗さ・照り返し
   float hi=1.,ao=1.;vec3 te=vec3(0.);
-  for(int i=0;i<uN;i++){if(D[i].w>.5)continue;float dh=C[i].x-z;if(dh<.05)continue;
-    float ks=G[i].w>.5?kageru(i,u,dh/TAN_,px):0.;hi=min(hi,1.-ks);
-    float d=max(sd(i,u),0.),tk=min(dh/8.,1.);ao*=1.-.42*exp(-d/(3.+dh*.55))*tk;
-    if(E[i].w>.5){float m=clamp(dot(muki(i,u,px),H),0.,1.);te+=E[i].rgb*(exp(-d/20.)*min(dh/10.,1.)*.30+m*exp(-d/(dh*.9+1.))*.55*(1.-ks));}}
-  if(heko>=0){vec2 q=maw(heko,u-A[heko].xy),h=maw(heko,H),b=A[heko].zw;float tf;
-    if(B[heko].y>.5){float c=abs(q.x*-h.y+q.y*h.x);tf=sqrt(max(b.x*b.x-c*c,0.))-dot(q,h);}else{vec2 v=vec2(abs(h.x)<1e-4?1e-4:h.x,abs(h.y)<1e-4?1e-4:h.y);vec2 t=(sign(v)*b-q)/v;tf=min(t.x,t.y);}
-    if(z<-.05){float T=-z/TAN_,w=max(tf,0.)*.085+.55*px;hi=min(hi,1.-s3(-w,w,T-tf));float d=max(-sd(heko,u),0.);ao*=1.-.34*exp(-d/(2.-z*.5));}}
+  for(int i=0;i<uN;i++){float dh=C[i].x-z;if(D[i].w>.5||dh<.05)continue;
+    float ks=G[i].w>.5?kageru(i,u,dh/TAN_,px):0.;hi=min(hi,1.-ks);v=sd(i,u);
+    float d=max(v.x,0.);ao*=1.-.42*exp(-d/(3.+dh*.55))*min(dh/8.,1.);
+    if(E[i].w>.5)te+=E[i].rgb*(exp(-d/16.)*min(dh/10.,1.)*.17+clamp(dot(v.yz,H),0.,1.)*exp(-d/(dh*.7+1.))*.34*(1.-ks));}
+  if(heko>=0&&z<-.05){vec2 q=maw(heko,u-A[heko].xy),h=maw(heko,H),b=A[heko].zw;float tf;
+    if(B[heko].y>.5){float c=abs(q.x*-h.y+q.y*h.x);tf=sqrt(max(b.x*b.x-c*c,0.))-dot(q,h);}else{vec2 w=vec2(abs(h.x)<1e-4?1e-4:h.x,abs(h.y)<1e-4?1e-4:h.y),t=(sign(w)*b-q)/w;tf=min(t.x,t.y);}
+    float T=-z/TAN_,w=max(tf,0.)*.075+.55*px;hi=min(hi,1.-s3(-w,w,T-tf));ao*=1.-.34*exp(-max(-sd(heko,u).x,0.)/(2.-z*.5));}
   // 光
-  float L=length(n),up=soku>.5||kabe>.5?0.:sqrt(max(1.-L*L,.02)),nl=dot(n,H)*CO+up*SI,e=max(nl,0.)/SI;if(e>1.)e=1.+(1.-exp(-(e-1.)*.5))*1.1;
-  float s=tsubu(u);vec3 men=uMen;
-  vec3 ks=(mt>.5||hit>=0&&E[hit].w>.5&&soku>.5)?mix(toL(uMen),al,1.):toL(uMen);if(hit>=0&&E[hit].w<.5&&soku<.5)ks=toL(uMen);
-  float zr=s*(1.-suri)*(1.-soku*.6);ks*=pow(1.+zr*mix(.35,1.,hi),2.2);if(suri>0.)ks*=1.+suri*.10;
+  float L=length(n),up=soku>.5||kabe>.5?0.:sqrt(max(1.-L*L,.02)),e=max(dot(n,H)*CO+up*SI,0.)/SI;if(e>1.)e=1.+(1.-exp(-(e-1.)*.5))*.95;
+  float s=tsubu(u),zr=s*(1.-suri)*(1.-soku*.6);vec3 ks=mt>.5||(hit>=0&&E[hit].w>.5&&soku>.5)?mix(toL(uMen),al,1.):toL(uMen);
+  ks*=pow(1.+zr*mix(.35,1.,hi),2.2)*(1.+suri*.10);
   vec3 sk=uSky*ao*(.55+.45*up)*(ana>.5?.62:1.),sn=(1.-uSky)*e*hi*(ana>.5?0.:1.);
   vec3 c=ks*(sk+sn)+te*ks*.9;float ov=max(max(c.r,c.g),c.b)-1.;if(ov>0.)c+=ov*.7;
   vec3 T=toS(c),bg=min(uMen*(1.+tsubu(p)),1.);
-  vec3 q=mix((T-bg)/max(1.-bg,vec3(.02)),1.-T/bg,step(T,bg));float a=clamp(max(max(q.r,q.g),q.b),0.,1.);if(mt>.5)a=1.;
+  vec3 q=mix((T-bg)/max(1.-bg,vec3(.02)),1.-T/bg,step(T,bg));float a=mt>.5?1.:clamp(max(max(q.r,q.g),q.b),0.,1.);
   return vec4(clamp(T-(1.-a)*bg,vec3(0.),vec3(a)),a);}
 void main(){
-  vec2 f=vec2(gl_FragCoord.x,uTaka-gl_FragCoord.y);float px=1./(uBai*uK),ed;vec2 p=f*px+uO;vec4 c=mieru(p,px,ed);
-  if(ed<px*1.1){float x;c=(mieru(p+vec2(.125,.375)*px,px,x)+mieru(p+vec2(-.375,.125)*px,px,x)+mieru(p+vec2(.375,-.125)*px,px,x)+mieru(p+vec2(-.125,-.375)*px,px,x))*.25;}
+  float px=1./(uBai*uK),ed;vec2 p=vec2(gl_FragCoord.x,uTaka-gl_FragCoord.y)*px+uO;vec4 c=vec4(0.);int n=1;
+  for(int i=0;i<5;i++){if(i>=n)break;                                                     // 縁だけ、4点で描いてなめらかに
+    vec2 f=i==0?vec2(0.):i==1?vec2(.125,.375):i==2?vec2(-.375,.125):i==3?vec2(.375,-.125):vec2(-.125,-.375);vec4 v=mieru(p+f*px,px,ed);
+    if(i==0){c=v;if(ed<px*1.1)n=5;}else c=i==1?v*.25:c+v*.25;}
   o=c;}`;
 
   // 描く機械の速さ。画面の部品が無く、計算だけで描いている機械では、動かさずに1枚だけ描く
   BAN.osoi = function () { return !!BAN._osoi; };
-  function program(gl) {
-    var p = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); gl.attachShader(p, s); p['s' + x[0]] = s; });
-    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.warn('ban', gl.getShaderInfoLog(p['s' + gl.FRAGMENT_SHADER]) || gl.getProgramInfoLog(p)); return null; } return p;
+  // 組み立ては裏で進めてもらい、できたら知らせる
+  function program(gl, dekita) {
+    var x = gl.getExtension('KHR_parallel_shader_compile'), p = gl.createProgram(), f; [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (y) { var s = gl.createShader(y[0]); gl.shaderSource(s, y[1]); gl.compileShader(s); gl.attachShader(p, s); f = s; });
+    gl.linkProgram(p); (function matsu(n) { if (x && !gl.getProgramParameter(p, x.COMPLETION_STATUS_KHR) && n < 900) return setTimeout(function () { matsu(n + 1); }, 16);
+      if (gl.isContextLost() || !gl.getProgramParameter(p, gl.LINK_STATUS)) { console.warn('ban', gl.getShaderInfoLog(f) || gl.getProgramInfoLog(p)); return dekita(null); } dekita(p); })(0);
   }
   var SHURUI = { h: 0, m: 1, w: 2, l: 3 };
   // 影・側面・照り返しが届く範囲（世界の座標）
@@ -127,18 +128,21 @@ void main(){
   BAN.tateru = function (cv, o) {
     o = o || {}; var gl = null; try { gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true, powerPreference: 'low-power' }); } catch (e) { gl = null; } if (!gl) return null;
     var inf = gl.getExtension('WEBGL_debug_renderer_info'), na = inf ? String(gl.getParameter(inf.UNMASKED_RENDERER_WEBGL)) : ''; if (/swiftshader|llvmpipe|software|basic render/i.test(na)) BAN._osoi = true;
-    var P = program(gl); if (!P) return null; gl.useProgram(P); var U = {}, b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); var la = gl.getAttribLocation(P, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
-    'uN uO uK uBai uTaka uMen uSky uT uW A B C D E F G'.split(' ').forEach(function (n) { U[n] = gl.getUniformLocation(P, n); });
-    var tx = gl.createTexture(), tsubuAru = false; gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([242, 242, 242, 255])); gl.uniform1i(U.uT, 0); gl.uniform3fv(U.uSky, KAGE);
-    var S = { gl: gl, men: o.men || '#D0E2AB', bai: 1, w: 0, h: 0, kawari: true }, mae = {}, saigo = null, B7 = 'ABCDEFG'.split('').map(function () { return new Float32Array(M * 4); });
+    if (BAN._osoi && !window.__egaku) return null;                       // 画面の部品が無い機械では、置いてある絵のまま（試すときだけ window.__egaku = true）
+    var P = null, U = {}, machi = [];
+    var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([242, 242, 242, 255])); 
+    program(gl, function (p) { if (!p) { S.dame = true; if (o.ushinatta) o.ushinatta(); return; } P = p; gl.useProgram(P); var b = gl.createBuffer(), la = gl.getAttribLocation(P, 'a'); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+      'uN uO uK uBai uTaka uMen uSky uT uW A B C D E F G'.split(' ').forEach(function (n) { U[n] = gl.getUniformLocation(P, n); }); gl.uniform1i(U.uT, 0); gl.uniform3fv(U.uSky, KAGE); tsuita(); });
+    var nokori = o.tsubu ? 2 : 1; function tsuita() { if (--nokori) return; S.junbi = true; if (saigo) S.kaku(saigo[0], saigo[1]); machi.forEach(function (f) { f(S); }); machi = []; }
+    var S = { gl: gl, men: o.men || '#D0E2AB', bai: 1, w: 0, h: 0, junbi: false, dekitara: function (f) { if (S.junbi) f(S); else machi.push(f); } }, mae = {}, saigo = null, B7 = 'ABCDEFG'.split('').map(function () { return new Float32Array(M * 4); });
     // 塗装の粒。面（CSS の背景）と同じ1枚を使うので、平らになった物は、面とつながって見える
-    if (o.tsubu) { var im = new Image(); im.onload = function () { if (gl.isContextLost()) return; gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); tsubuAru = true; mae = {}; if (saigo) S.kaku(saigo[0], saigo[1]); if (o.yondara) o.yondara(); }; im.src = o.tsubu; }
+    if (o.tsubu) { var im = new Image(); im.onload = function () { if (gl.isContextLost()) return; gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); mae = {}; tsuita(); }; im.onerror = tsuita; im.src = o.tsubu; }
     S.awaseru = function (bai) { // canvas の画素を、いまの大きさに合わせる
       var r = cv.getBoundingClientRect(), w = cv.clientWidth || r.width, h = cv.clientHeight || r.height, W = Math.max(1, Math.round(w * bai)), Hh = Math.max(1, Math.round(h * bai));
       if (cv.width !== W || cv.height !== Hh || S.bai !== bai) { cv.width = W; cv.height = Hh; mae = {}; } S.bai = bai; S.w = w; S.h = h; return S;
     };
     S.kaku = function (mono, c) {
-      if (gl.isContextLost()) return; saigo = [mono, c]; c = c || {}; var k = c.k || 1, ox = c.ox || 0, oy = c.oy || 0, W = cv.width, Hh = cv.height, bai = S.bai, men = iro(c.men || S.men), kagi0 = [k.toFixed(4), ox.toFixed(2), oy.toFixed(2), c.men || S.men].join(), px, i, j, y, x;
+      saigo = [mono, c]; if (!S.junbi || gl.isContextLost()) return; c = c || {}; var k = c.k || 1, ox = c.ox || 0, oy = c.oy || 0, W = cv.width, Hh = cv.height, bai = S.bai, men = iro(c.men || S.men), kagi0 = [k.toFixed(4), ox.toFixed(2), oy.toFixed(2), c.men || S.men].join(), px, i, j, y, x;
       gl.viewport(0, 0, W, Hh); gl.uniform1f(U.uK, k); gl.uniform1f(U.uBai, bai); gl.uniform1f(U.uTaka, Hh); gl.uniform2f(U.uO, ox, oy); gl.uniform3fv(U.uMen, men); gl.enable(gl.SCISSOR_TEST);
       var han = mono.map(hanni), nx = Math.max(1, Math.round(W / bai / KOMA)), ny = Math.max(1, Math.round(Hh / bai / KOMA)), n = 0;
       for (y = 0; y < ny; y++) for (x = 0; x < nx; x++) {

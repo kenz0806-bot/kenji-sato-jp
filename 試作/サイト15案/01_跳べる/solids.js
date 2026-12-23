@@ -42,7 +42,7 @@ precision highp float; in vec2 aP; in vec3 aH; uniform mat4 uP; uniform vec4 uS;
 void main(){ vW = vec3(aP.x * uS.x + uS.z, aH.x, aP.y * uS.y + uS.w); vG = aH.yz; gl_Position = uP * vec4(vW, 1.); }`;
 const AMI_F = `#version 300 es
 precision highp float; in vec3 vW; in vec2 vG; out vec4 o;
-uniform vec3 uE, uB; uniform vec2 uHan, uFuto; uniform vec4 uKoi, uK; uniform float uFuchi, uWaku, uZen, uTat, uQ, uD, uOku; uniform sampler2D uKage, uNe, uMoji; uniform vec4 uAna[2]; uniform float uYawa;
+uniform vec3 uE, uB; uniform vec2 uHan, uFuto; uniform vec4 uKoi, uK; uniform float uFuchi, uWaku, uZen, uTat, uQ, uD, uOku; uniform sampler2D uKage, uNe, uMoji; uniform vec4 uAna[3]; uniform float uYawa;
 const vec3 AI = vec3(.0392, .3059, .6275); ${SEN}
 vec3 kage(sampler2D t, vec2 p){ return texture(t, p).rgb; }
 void main(){
@@ -68,7 +68,7 @@ void main(){
   // 選んだ範囲の枠
   if (uFuchi > 0.) { vec2 e = uHan - abs(vW.xz), d = e / vec2(length(vec2(dFdx(vW.x), dFdy(vW.x))), length(vec2(dFdx(vW.z), dFdy(vW.z)))); float f = uFuchi * uQ * en, r = max(1. - clamp(abs(d.x) - f * .5 + .5, 0., 1.), 1. - clamp(abs(d.y) - f * .5 + .5, 0., 1.)); r *= step(-f * .5 - .5, min(d.x, d.y)); if (min(e.x, e.y) < 0.) c = vec4(0.); c = mix(c, vec4(AI, 1.), r * mix(1., oku, .5) * uWaku); }
   // 文字の置いてある所は、糸を出さない
-  for (int i = 0; i < 2; i++) if (uAna[i].z > 0.) { vec2 h = abs(gl_FragCoord.xy - uAna[i].xy) - uAna[i].zw; c *= clamp(max(h.x, h.y) / (uYawa * uQ) + .5, 0., 1.); }
+  for (int i = 0; i < 3; i++) if (uAna[i].z > 0.) { vec2 h = abs(gl_FragCoord.xy - uAna[i].xy) - uAna[i].zw; c *= clamp(max(h.x, h.y) / (uYawa * uQ) + .5, 0., 1.); }
   o = c * uZen; }`;
 const KAI_V = `#version 300 es
 precision highp float; in vec3 aP, aN; in float aA; uniform mat4 uP; uniform vec3 uO; uniform vec4 uR; uniform vec4 uJ; out vec3 vN, vW, vL; out float vA;
@@ -127,7 +127,7 @@ export function butai(canvas, han) {
   const nuru = o => g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, o.W, o.H, 0, g.RGBA, g.UNSIGNED_BYTE, o.out);
   tex(0, () => nuru(kageru(kt.wa, false, SX, SZ))); tex(1, () => nuru(kageru(kt.wa, true)));
   tex(2, () => g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0])));
-  const P = new Float32Array(16), ANA = new Float32Array(8); let W = 0, Hh = 0, q = 1, ME = null;
+  const P = new Float32Array(16), ANA = new Float32Array(12); let W = 0, Hh = 0, q = 1, ME = null;
   return {
     g, ji, H, NX, NZ,
     moji(c) { g.activeTexture(g.TEXTURE2); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, c); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); const x = g.getExtension('EXT_texture_filter_anisotropic'); if (x) g.texParameterf(g.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, 8); },
@@ -146,7 +146,7 @@ export function butai(canvas, han) {
       g.viewport(0, 0, canvas.width, canvas.height); g.clearColor(0, 0, 0, 0); g.clearStencil(0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT | g.STENCIL_BUFFER_BIT); g.disable(g.CULL_FACE);
       const men = (sen, kazu) => {
         g.useProgram(A.p); g.uniformMatrix4fv(A.u.uP, false, P); g.uniform3fv(A.u.uE, E); g.uniform3f(A.u.uB, s.B[0], s.B[1], s.B[2]); g.uniform2f(A.u.uHan, w / 2, d / 2); g.uniform1i(A.u.uKage, 0); g.uniform1i(A.u.uNe, 1); g.uniform1i(A.u.uMoji, 2);
-        g.uniform2f(A.u.uFuto, s.futo[0], s.futo[1]); g.uniform4f(A.u.uKoi, sen[0], sen[1], sen[2], kazu); g.uniform4f(A.u.uK, SX, SZ, s.kage, s.uku || 0); g.uniform1f(A.u.uTat, 1 - s.neru); g.uniform1f(A.u.uQ, q); g.uniform1f(A.u.uD, D); g.uniform1f(A.u.uOku, s.oku); g.uniform1f(A.u.uYawa, s.yawa || 40); g.uniform1f(A.u.uWaku, s.waku === undefined ? 1 : s.waku); const h = s.ana || []; for (let i = 0; i < 2; i++) { const o = i * 4; ANA[o] = (h[o] || 0) * q; ANA[o + 1] = (Hh - (h[o + 1] || 0)) * q; ANA[o + 2] = (h[o + 2] || 0) * q; ANA[o + 3] = (h[o + 3] || 0) * q; } g.uniform4fv(A.u['uAna[0]'], ANA);
+        g.uniform2f(A.u.uFuto, s.futo[0], s.futo[1]); g.uniform4f(A.u.uKoi, sen[0], sen[1], sen[2], kazu); g.uniform4f(A.u.uK, SX, SZ, s.kage, s.uku || 0); g.uniform1f(A.u.uTat, 1 - s.neru); g.uniform1f(A.u.uQ, q); g.uniform1f(A.u.uD, D); g.uniform1f(A.u.uOku, s.oku); g.uniform1f(A.u.uYawa, s.yawa || 40); g.uniform1f(A.u.uWaku, s.waku === undefined ? 1 : s.waku); const h = s.ana || []; for (let i = 0; i < 3; i++) { const o = i * 4; ANA[o] = (h[o] || 0) * q; ANA[o + 1] = (Hh - (h[o + 1] || 0)) * q; ANA[o + 2] = (h[o + 2] || 0) * q; ANA[o + 3] = (h[o + 3] || 0) * q; } g.uniform4fv(A.u['uAna[0]'], ANA);
       };
       g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.disable(g.DEPTH_TEST); g.disable(g.STENCIL_TEST);
       if (s.soto > .003) { men([s.soto * .5, s.soto * .5, 0], 0); g.uniform1f(A.u.uFuchi, 0); g.uniform1f(A.u.uZen, 1); g.uniform4f(A.u.uS, w * 5, d * 7, 0, 0); g.bindVertexArray(vb); g.enable(g.STENCIL_TEST); g.stencilFunc(g.ALWAYS, 0, 255); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.disable(g.STENCIL_TEST); }

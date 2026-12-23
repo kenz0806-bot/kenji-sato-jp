@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const W = window, D = document, KOKO = D.documentElement;
-  const OBI = 26, B = .5, HIRO = .68, COT = 7;                       // 距離を正確に出す帯、地図の細かさ、肩の幅÷浮き、影の長さ÷浮き
+  const OBI = 15, HIRO = .68, COT = 7;                                // 距離を正確に出す帯（px）、肩の幅÷浮き、影の長さ÷浮き
   const HI = { hidari: [COT * Math.SQRT1_2, COT * Math.SQRT1_2], migi: [-COT * Math.SQRT1_2, COT * Math.SQRT1_2], ue: [0, COT] };
   const MEN = [];
   const kagiru = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -59,7 +59,7 @@
   };
 
   /* ---- 線分 → ふちまでの距離（中は−） ---- */
-  const kyori = (S, w, h, sen) => {
+  const kyori = (S, w, h, sen, B) => {
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (let i = 0; i < S.length; i += 2) { if (S[i] < x0) x0 = S[i]; if (S[i] > x1) x1 = S[i]; if (S[i + 1] < y0) y0 = S[i + 1]; if (S[i + 1] > y1) y1 = S[i + 1]; }
     const o = OBI + (sen || 0), a0 = Math.max(0, Math.floor((x0 - o) * B)), b0 = Math.max(0, Math.floor((y0 - o) * B)), a1 = Math.min(w, Math.ceil((x1 + o) * B)), b1 = Math.min(h, Math.ceil((y1 + o) * B));
@@ -105,15 +105,15 @@
   /* ---- 高さの地図 ---- */
   const kata = u => u >= 1 ? 1 : u <= 0 ? 0 : u * (u * (3 - 2 * u) * .6 + .4);
   const chizu = (m, G) => {
-    const { w, h } = m, n = w * h, P = new Float32Array(n), Q = new Float32Array(n), K = new Float32Array(n).fill(1e3), N = new Float32Array(n); let U = null, saidai = 0;
+    const { w, h, B } = m, n = w * h, P = new Float32Array(n), Q = new Float32Array(n), K = new Float32Array(n).fill(1e3), N = new Float32Array(n); let U = null, saidai = 0, hx0 = 1e9, hx1 = 0, hy0 = 1e9, hy1 = 0;
     for (const g of G) {
-      const q = kyori(g.S, w, h, g.sen); if (!q) continue;
+      const q = kyori(g.S, w, h, g.sen, B); if (!q) continue;
       if (g.une) {
         U = U || new Uint8Array(n * 2);
         for (let r = 0, j = 0; r < q.m; r++) for (let c = 0, i = (r + q.b0) * w + q.a0; c < q.n; c++, i++, j++) { const v = kagiru(.5 - q.d[j] * B, 0, 1) * 255; if (v > U[i * 2 + g.une - 1]) U[i * 2 + g.une - 1] = v; }
         continue;
       }
-      if (!g.h) continue;
+      if (!g.h) continue; hx0 = Math.min(hx0, q.a0); hx1 = Math.max(hx1, q.a0 + q.n); hy0 = Math.min(hy0, q.b0); hy1 = Math.max(hy1, q.b0 + q.m);
       const H = g.h, k = g.kata || Math.abs(H) * HIRO, X = H > 0 ? P : Q; saidai = Math.max(saidai, H);
       for (let r = 0, j = 0; r < q.m; r++) for (let c = 0, i = (r + q.b0) * w + q.a0; c < q.n; c++, i++, j++) {
         const d = q.d[j], a = d < 0 ? -d : d; if (d < 0) { const v = H * kata(a / k); if (H > 0 ? v > X[i] : v < X[i]) X[i] = v; }
@@ -121,18 +121,21 @@
       }
     }
     for (let i = 0; i < n; i++) P[i] += Q[i];
-    const t = (i, j, s) => { if (K[j] + s < K[i]) { K[i] = K[j] + s; N[i] = N[j]; } };                     // 帯の外の距離は、となりから伝える（少し短めに）
-    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) if (K[i] >= OBI - 1) { if (x) t(i, i - 1, 1.88); if (y) { t(i, i - w, 1.88); if (x) t(i, i - w - 1, 2.6); if (x < w - 1) t(i, i - w + 1, 2.6); } }
-    for (let y = h - 1, i = n - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--, i--) if (K[i] >= OBI - 1) { if (x < w - 1) t(i, i + 1, 1.88); if (y < h - 1) { t(i, i + w, 1.88); if (x < w - 1) t(i, i + w + 1, 2.6); if (x) t(i, i + w - 1, 2.6); } }
-    for (let y = 0; y < h; y++) for (let x = 0, i = y * w; x < w; x++, i++) Q[i] = (P[x ? i - 1 : i] + 4 * P[i] + P[x < w - 1 ? i + 1 : i]) / 6;       // しなり
-    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) P[i] = (Q[y ? i - w : i] + 4 * Q[i] + Q[y < h - 1 ? i + w : i]) / 6;
+    const e1 = .94 / B, e2 = 1.31 / B, t = (i, j, s) => { if (K[j] + s < K[i]) { K[i] = K[j] + s; N[i] = N[j]; } };                  // 帯の外の距離は、となりから伝える（少し短めに）
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) if (K[i] >= OBI - 1) { if (x) t(i, i - 1, e1); if (y) { t(i, i - w, e1); if (x) t(i, i - w - 1, e2); if (x < w - 1) t(i, i - w + 1, e2); } }
+    for (let y = h - 1, i = n - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--, i--) if (K[i] >= OBI - 1) { if (x < w - 1) t(i, i + 1, e1); if (y < h - 1) { t(i, i + w, e1); if (x < w - 1) t(i, i + w + 1, e2); if (x) t(i, i + w - 1, e2); } }
+    const X0 = Math.max(1, hx0 - 5), X1 = Math.min(w - 1, hx1 + 5), Y0 = Math.max(1, hy0 - 5), Y1 = Math.min(h - 1, hy1 + 5);                       // しなり：形のまわりだけ、なだらかにする
+    for (let k = Math.max(1, Math.round(3 * B * B)); k--;) {
+      for (let y = Y0; y < Y1; y++) for (let x = X0, i = y * w + X0; x < X1; x++, i++) Q[i] = (P[i - 1] + P[i] + P[i + 1]) / 3;
+      for (let y = Y0; y < Y1; y++) for (let x = X0, i = y * w + X0; x < X1; x++, i++) P[i] = (Q[y > Y0 ? i - w : i] + Q[i] + Q[y < Y1 - 1 ? i + w : i]) / 3;
+    }
     return { H: P, K, N, U, saidai };
   };
 
   /* ---- 描く所（1つを全部の面で使い回す） ---- */
   const KYOTSU = `#version 300 es
 precision highp float; precision highp int;
-uniform sampler2D u_t, u_m, u_u; uniform vec2 u_ok, u_tb, u_v, u_l, u_okure; uniform vec4 u_ten, u_ut, u_yubi; uniform float u_b, u_me, u_sori;
+uniform sampler2D u_t, u_m, u_u; uniform vec2 u_ok, u_tb, u_v, u_l, u_okure; uniform vec4 u_ten, u_ut, u_yubi; uniform float u_b, u_me, u_sori, u_B, u_meko;
 vec2 koko(){ return vec2(gl_FragCoord.x, u_ok.y*u_b - gl_FragCoord.y)/u_b; }
 vec2 kage(vec2 p){ vec2 q=p-u_ten.xy; float r=length(q)+1e-3; return mix(u_v, q/r*clamp(r/8.,20.,130.)/8., u_ten.z); }`;
   const YAKU = KYOTSU + `
@@ -141,14 +144,15 @@ float soto(vec2 p){ float h=0.; if(u_yubi.z>0.){ vec2 q=(p-u_yubi.xy)/u_yubi.w; 
   if(u_sori>0.){ float a=(p.x-u_ok.x*.70)*.94-(p.y-u_ok.y*.5)*.34; h+=u_sori*(a<0.?exp(-a*a/(u_ok.x*u_ok.x*.10)):exp(-a*a/3800.)); } return h; }
 float ima(vec4 t, vec2 p){ float v=clamp((u_ut.x-dot(p,u_okure))/u_ut.y,0.,1.); v=1.-(1.-v)*(1.-v)*(1.-v); return mix(t.r,t.g,v); }
 float ara(vec2 p){ return ima(texture(u_t,p*u_tb),p)+soto(p); }
-float taka(vec2 p){ vec2 z=1./u_tb*${B.toFixed(1)}, q=p*${B.toFixed(1)}-.5, f=fract(q), i=q-f+.5, f2=f*f, f3=f2*f, w0=(1.-3.*f+3.*f2-f3)/6., w1=(4.-6.*f2+3.*f3)/6., w3=f3/6., w2=1.-w0-w1-w3, g0=w0+w1, g1=w2+w3, a=(i-1.+w1/g0)/${B.toFixed(1)}, b=(i+1.+w3/g1)/${B.toFixed(1)};
+float taka(vec2 p){ vec2 q=p*u_B-.5, f=fract(q), i=q-f+.5, f2=f*f, f3=f2*f, w0=(1.-3.*f+3.*f2-f3)/6., w1=(4.-6.*f2+3.*f3)/6., w3=f3/6., w2=1.-w0-w1-w3, g0=w0+w1, g1=w2+w3, a=(i-1.+w1/g0)/u_B, b=(i+1.+w3/g1)/u_B;
   return ((ima(texture(u_t,a*u_tb),p)*g0.x+ima(texture(u_t,vec2(b.x,a.y)*u_tb),p)*g1.x)*g0.y+(ima(texture(u_t,vec2(a.x,b.y)*u_tb),p)*g0.x+ima(texture(u_t,b*u_tb),p)*g1.x)*g1.y)+soto(p); }
 float M(vec2 p){ return texture(u_m,p/(512.*u_me)).r*u_me; }
 void main(){
-  vec2 p=koko(), v=kage(p); float c=length(v); vec2 l=c>1e-3?-v/c:u_l; vec4 t0=texture(u_t,p*u_tb); float h0=taka(p), T=u_ut.z, ue=clamp(h0/max(T,.01),0.,1.), mk=1.-.72*ue*ue;
-  float t=1.4, hz=0.; float te=u_sori>0.?20.:400.;
-  for(int i=0;i<30;i++){ vec2 q=p+l*t; vec4 s=texture(u_t,q*u_tb); float h=ima(s,q)+soto(q), yk=h<s.a*.4 ? s.a*clamp(1.-s.b/(t*.07+.1),0.,1.)*smoothstep(7.,26.,t) : 0.;
-    hz=max(hz,(max(h,yk)-h0)/t); if(t>300.||(T+u_sori-h0)/t<hz*.999) break; t+=min(max(s.b*.96-.6,1.1),te); }
+  vec2 p=koko(), v=kage(p); float c=length(v); vec2 l=c>1e-3?-v/c:u_l; vec4 t0=texture(u_t,p*u_tb); float h0=taka(p), T=u_ut.z, ue=clamp(h0/max(T,.01),0.,1.), mk=(1.-.72*ue*ue)*u_meko;
+  float t=1.4, hz=0., pk=1e4, te=u_sori>0.?20.:400.;
+  for(int i=0;i<40;i++){ vec2 q=p+l*t; vec4 s=texture(u_t,q*u_tb); float h=ima(s,q)+soto(q), yk=0.;
+    if(h<s.a*.3){ float y=min(s.b*s.b/(2.*pk),s.b), tt=max(t-y,1.); yk=s.a*clamp(1.-sqrt(max(s.b*s.b-y*y,0.))/(tt*.055),0.,1.)*smoothstep(8.,30.,tt); } pk=max(s.b,.5);
+    hz=max(hz,(max(h,yk)-h0)/t); if(t>300.||(T+u_sori-h0)/t<hz*.999) break; t+=min(max(s.b*.88-.5,1.),te); }
   float mz=0., m0=M(p); const float Q[10]=float[10](1.2,2.2,3.7,5.8,8.8,13.,20.,31.,50.,82.); for(int i=0;i<10;i++) mz=max(mz,(M(p+l*Q[i]*u_me)-m0)*mk/(Q[i]*u_me));
   const float e=1.; vec2 g=vec2(taka(p+vec2(e,0.))-taka(p-vec2(e,0.)), taka(p+vec2(0.,e))-taka(p-vec2(0.,e)))/(2.*e);
   const float d=.8; vec2 m=vec2(M(p+vec2(d,0.))-M(p-vec2(d,0.)), M(p+vec2(0.,d))-M(p-vec2(0.,d)))/(2.*d)*mk;
@@ -163,7 +167,7 @@ void main(){
   float k=clamp((1.5708-al)/.6109,0.,1.); k=.02+.98*k*k*(3.-2.*k);
   float nl=a.a-cot*a.b, rm=u_ko.y; nl=cot>.05?(a.a-cot*a.b):a.a; if(nl>1.) nl=1.+(rm-1.)*(1.-exp(-(nl-1.)/(rm-1.))); float r=1.+(max(nl,0.)-1.)*k;
   float dl=radians(min(6.,kd*.7))*.5, t1=tan(max(al-dl,.001)), t2=tan(min(al+dl,1.553)), lit=1.-smoothstep(t1,t2,a.r), lm=1.-smoothstep(ta*.5,ta*1.5,a.g); lit=1.-(1.-lit*(.25+.75*lm))*k;
-  float q=clamp((kd-8.13)/51.87,0.,1.), q2=clamp((8.13-kd)/6.33,0.,1.); vec3 F=mix(mix(u_F,u_F0,q),u_kurai,q2), A=u_A*(1.-.38*q2);
+  float q=smoothstep(24.,66.,kd), q2=clamp((8.13-kd)/6.33,0.,1.); vec3 F=mix(mix(u_F,u_F0,q),u_kurai,q2), A=u_A*(1.-.38*q2);
   float soto=step(0.,b.g), chika=exp(-abs(b.g)/7.)*soto, ao=(1.-u_ko.z*clamp((1.-1./(1.+a.r*1.15))*1.6,0.,1.)*k)*(1.-.12*chika*k)+.10*chika*b.b*k;
   vec3 c=A*ao+(F-A)*r*lit; c*=1.+(u_ko.x-1.)*b.r*b.r; c+=max(r-1.,0.)*lit*b.a*u_ko.w;
   c=mix(c,.94+.06*(1.-exp(-(c-.94)/.06)),step(.94,c));
@@ -209,8 +213,8 @@ void main(){ vec2 u=gl_FragCoord.xy/512.; float z=0.; const float N[8]=float[8](
   const hame = (u, i, t, n) => { if (u[n] == null) return; GL.activeTexture(GL.TEXTURE0 + i); GL.bindTexture(GL.TEXTURE_2D, t); GL.uniform1i(u[n], i); };
   const egaku = (m, bai) => {
     const w = Math.round(m.W * bai), h = Math.round(m.H * bai); if (!w || !h || !m.tex || GL.isContextLost()) return; oku(w, h);
-    const V = m.V, c = Math.hypot(V[0], V[1]), l = c > .02 ? (m.l = [-V[0] / c, -V[1] / c]) : m.l, kagi = [m.no, m.han, bai, m.maze > .001 ? NaN : (l[0].toFixed(4) + l[1].toFixed(4)), m.ut < m.un ? NaN : 0, m.yubi[2], m.sori.toFixed(2)].join();
-    const kyotsu = (g) => { const u = g.u, f = (n, k, ...a) => u[n] != null && GL['uniform' + k + 'f'](u[n], ...a); GL.useProgram(g.p); GL.viewport(0, 0, w, h); f('u_ok', 2, m.W, m.H); f('u_tb', 2, B / m.w, B / m.h); f('u_v', 2, V[0], V[1]); f('u_l', 2, l[0], l[1]); f('u_ten', 4, m.L[0], m.L[1], m.maze, 0); f('u_ut', 4, m.ut, m.un, Math.max(m.saidai, .01), 0); f('u_okure', 2, m.okure[0], m.okure[1]); f('u_yubi', 4, ...m.yubi); f('u_b', 1, bai); f('u_me', 1, m.me); f('u_sori', 1, m.sori); return f; };
+    const V = m.V, c = Math.hypot(V[0], V[1]), meko = Math.round((.5 + .5 * kagiru((c / COT - 1) / 2.2, 0, 1)) * 20) / 20, l = c > .02 ? (m.l = [-V[0] / c, -V[1] / c]) : m.l, kagi = [m.no, m.han, bai, m.maze > .001 ? NaN : (l[0].toFixed(4) + l[1].toFixed(4)), m.ut < m.un ? NaN : 0, meko, m.yubi[2], m.sori.toFixed(2)].join();
+    const kyotsu = (g) => { const u = g.u, f = (n, k, ...a) => u[n] != null && GL['uniform' + k + 'f'](u[n], ...a); GL.useProgram(g.p); GL.viewport(0, 0, w, h); f('u_ok', 2, m.W, m.H); f('u_tb', 2, m.B / m.w, m.B / m.h); f('u_B', 1, m.B); f('u_v', 2, V[0], V[1]); f('u_l', 2, l[0], l[1]); f('u_ten', 4, m.L[0], m.L[1], m.maze, 0); f('u_ut', 4, m.ut, m.un, Math.max(m.saidai, .01), 0); f('u_okure', 2, m.okure[0], m.okure[1]); f('u_yubi', 4, ...m.yubi); f('u_b', 1, bai); f('u_me', 1, m.me); f('u_meko', 1, meko); f('u_sori', 1, m.sori); return f; };
     if (kagi !== yaki || kagi.includes('NaN')) { GL.bindFramebuffer(GL.FRAMEBUFFER, fbo); kyotsu(prg.yaku); const u = prg.yaku.u; hame(u, 0, m.tex, 'u_t'); hame(u, 1, tM, 'u_m'); hame(u, 2, m.texU || tU0, 'u_u'); GL.drawArrays(GL.TRIANGLES, 0, 3); yaki = kagi; }
     GL.bindFramebuffer(GL.FRAMEBUFFER, null); const f = kyotsu(prg.nuru), u = prg.nuru.u, i = m.iro; hame(u, 3, t1, 'u_1'); hame(u, 4, t2, 'u_2'); f('u_F', 3, ...i.F); f('u_F0', 3, ...i.F0); f('u_A', 3, ...i.A); f('u_kurai', 3, ...i.K); f('u_ko', 4, i.ue, i.rm, i.ne, i.ts); f('u_fuchi', 4, ...m.fuchi); GL.drawArrays(GL.TRIANGLES, 0, 3);
     if (m.cv.width !== w || m.cv.height !== h) { m.cv.width = w; m.cv.height = h; } m.c2.drawImage(cv, 0, cv.height - h, w, h, 0, 0, w, h);
@@ -241,9 +245,9 @@ void main(){ vec2 u=gl_FragCoord.xy/512.; float z=0.; const float N[8]=float[8](
   };
   const kumu = (m, utsuru, nagasa, okure) => {                           // utsuru＝いまの高さから、次の高さへ移る
     const r = m.el.getBoundingClientRect(), Wn = Math.round(r.width), Hn = Math.round(r.height); if (!Wn || !Hn) return false;
-    const onaji = Wn === m.W && Hn === m.H && m.b; if (!onaji) { m.W = Wn; m.H = Hn; m.w = Math.ceil(Wn * B); m.h = Math.ceil(Hn * B); }
+    const onaji = Wn === m.W && Hn === m.H && m.b; if (!onaji) { m.W = Wn; m.H = Hn; m.B = Math.min(1, Math.sqrt(1.7e6 / (Wn * Hn))); m.w = Math.ceil(Wn * m.B); m.h = Math.ceil(Hn * m.B); }
     const mae = m.b, s0 = m.saidai || 0; let a = null;
-    if (onaji && utsuru) { a = new Float32Array(m.w * m.h); for (let y = 0, i = 0; y < m.h; y++) for (let x = 0; x < m.w; x++, i++) { let v = kagiru((m.ut - (x * m.okure[0] + y * m.okure[1]) / B) / m.un, 0, 1); v = 1 - (1 - v) ** 3; a[i] = m.a[i] + (mae.H[i] - m.a[i]) * v; } }
+    if (onaji && utsuru) { a = new Float32Array(m.w * m.h); for (let y = 0, i = 0; y < m.h; y++) for (let x = 0; x < m.w; x++, i++) { let v = kagiru((m.ut - (x * m.okure[0] + y * m.okure[1]) / m.B) / m.un, 0, 1); v = 1 - (1 - v) ** 3; a[i] = m.a[i] + (mae.H[i] - m.a[i]) * v; } }
     m.b = chizu(m, yomitoru(m)); m.a = a || m.b.H; m.saidai = Math.max(m.b.saidai, a ? s0 : 0, .01); m.okure = okure || [0, 0]; m.un = nagasa || .6; m.ut = a ? 0 : 1e3; m.iro = irodori(m.el); okuru(m); return true;
   };
   const tomeru = m => { m.ba.classList.remove('tatta'); m.ba.classList.add('seishi'); m.tatta = false; m.shinda = true; };
@@ -262,7 +266,7 @@ void main(){ vec2 u=gl_FragCoord.xy/512.; float z=0.; const float N[8]=float[8](
   const takasa = { san: t => t < .2 ? 90 : t < .8 ? 1.8 + 88.2 * (1 - (t - .2) / .6) ** 2 : t < 3 ? 1.8 + 6.33 * (1 - (1 - (t - .8) / 2.2) ** 1.5) : 8.13, hito: t => t >= .6 ? 8.13 : 8.13 + 81.87 * (1 - t / .6) ** 3, nashi: () => 8.13 };
   const nagai = { san: 3, hito: .6, nashi: 0 };
   let nibui = 0, hakari = [];                                            // 0〜2＝動いている間の細かさを落とす段、3＝灯りを追わせない
-  const BAI = [1, .75, .55, .55], tomari = m => Math.min(Math.max(devicePixelRatio || 1, 1.5), 2, Math.sqrt(4e6 / (m.W * m.H)));
+  const BAI = [1, .75, .55, .55], tomari = m => Math.min(nibui > 2 ? 1 : Math.max(devicePixelRatio || 1, 1.5), 2, Math.sqrt(4e6 / (m.W * m.H)));
   const susumu = (m, dt, kaku = true) => {                               // 1コマ。まだ動いていれば true
     if (m.shinda || !m.b) return false; let ugoku = false; const ok = ugoki(), k = (r, s) => 1 - Math.exp(-dt * r * (s || 1));
     if (!m.owari) { m.t += dt * (m.isogu ? 9 : 1); if (m.t >= nagai[m.okori] || !ok) { m.owari = true; m.t = 99; } ugoku = true; }
@@ -279,9 +283,10 @@ void main(){ vec2 u=gl_FragCoord.xy/512.; float z=0.; const float N[8]=float[8](
     if (ugoku) { m.shizuka = 0; if (kaku) egaku(m, m.owari && (m.maze > 0 || m.mazeT > 0) ? BAI[nibui] : m.owari ? Math.min(1.5, tomari(m)) : tomari(m)); return true; }
     if (m.shizuka < 0) return false; m.shizuka += dt; if (m.shizuka < .12 && ok && m.tatta) return true; if (kaku) { egaku(m, tomari(m)); m.shizuka = -1; } return false;
   };
-  let raf = 0, mae = 0;
+  let raf = 0, mae = 0, noro = 0;
   const koma = now => {
     raf = 0; const dt = Math.min(Math.max((now - mae) / 1000, 0), .05), rk = now - mae; mae = now; let mada = false, ou = false; if (D.hidden || W.__manual) return;
+    noro = rk > 110 && rk < 4000 ? noro + 1 : 0; if (noro === 2) { nibui = 3; MEN.forEach(m => { m.owari = true; }); }                              // 遅い機械では、止まった絵だけにする
     for (const m of MEN) if (m.mieru || m.kieru != null) { if (susumu(m, dt)) mada = true; if (m.maze > .01) ou = true; }
     if (ou && rk < 400) { hakari.push(rk); if (hakari.length === 9) { hakari.shift(); if (hakari.reduce((a, b) => a + b) / 8 > 24 && nibui < 3) nibui++; hakari = []; } }
     if (mada) raf = requestAnimationFrame(koma);
@@ -326,6 +331,6 @@ void main(){ vec2 u=gl_FragCoord.xy/512.; float z=0.; const float N[8]=float[8](
   };
   addEventListener('pageshow', e => { if (e.persisted) MEN.forEach(m => { m.kieru = null; m.shizuka = 0; hashiru(); }); });
   W.__tick = (dt, n = 1) => { for (let i = 1; i <= n; i++) for (const m of MEN) { if (m.shizuka < 0) m.shizuka = 0; susumu(m, dt, i === n); } };
-  W.__sa = () => MEN.map(m => ({ na: m.el.id || m.no, tai: m.b ? m.b.H.reduce((a, v) => a + v, 0) / B / B : 0, sori: m.sori, al: m.t }));
+  W.__sa = () => MEN.map(m => ({ na: m.el.id || m.no, tai: m.b ? m.b.H.reduce((a, v) => a + v, 0) / m.B / m.B : 0, sori: m.sori, al: m.t }));
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', W.KAMI.hajimeru); else W.KAMI.hajimeru();
 })();

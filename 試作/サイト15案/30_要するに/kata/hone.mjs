@@ -41,6 +41,8 @@ export const mokuji = (p, H) => {
 };
 export const owari = (p, H) => `${H.kanren(p)}${H.cta(p)}${H.tsugi(p)}`;
 // 既定の1ページ。o.hon で本文だけ差し替えられる
-export const hone = (p, H, o = {}) => `${obi(p, H, o)}${shita(p, H, o)}${o.moku === false ? '' : mokuji(p, H)}<div class="d-hon" data-yomu>${o.hon || H.setsuZenbu(p)}</div>${owari(p, H)}`;
+// 下の方の絵は、あとから読む
+const ato = s => s.replace(/<img(?![^>]*loading=)/g, '<img loading="lazy"');
+export const hone = (p, H, o = {}) => `${obi(p, H, o)}${shita(p, H, o)}${o.moku === false ? '' : mokuji(p, H)}<div class="d-hon" data-yomu>${ato(o.hon || H.setsuZenbu(p))}</div>${owari(p, H)}`;
 // 人のページ（事務所について・プロフィール・候補者）：帯は細く、束は無い。頭の上を、広く空ける
-export const hitoNoPage = (p, H, o = {}) => `<header class="o o-hosoi" style="--j:0"><div class="o-iro"></div></header><div class="o-fuchi"></div><div class="hi"><div class="hi-moji">${H.michi(p)}${H.dai1(p)}${soe(p)}${ichigyou(p, H, { you: false, naga: 2 })}<div class="d-lead">${H.lead(p)}</div></div>${H.chosha(p)}${H.atamazu(p)}</div>${o.moku === false ? '' : mokuji(p, H)}<div class="d-hon" data-yomu>${o.hon || H.setsuZenbu(p)}</div>${owari(p, H)}`;
+export const hitoNoPage = (p, H, o = {}) => `<header class="o o-hosoi" style="--j:0"><div class="o-iro"></div></header><div class="o-fuchi"></div><div class="hi"><div class="hi-moji">${H.michi(p)}${H.dai1(p)}${soe(p)}${ichigyou(p, H, { you: false, naga: 2 })}<div class="d-lead">${H.lead(p)}</div></div>${H.chosha(p)}${H.atamazu(p)}</div>${o.moku === false ? '' : mokuji(p, H)}<div class="d-hon" data-yomu>${ato(o.hon || H.setsuZenbu(p))}</div>${owari(p, H)}`;

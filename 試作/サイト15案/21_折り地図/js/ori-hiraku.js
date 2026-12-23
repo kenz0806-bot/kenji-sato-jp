@@ -67,6 +67,7 @@
      e         刷る絵が先にあるとき（無ければ kami を測って刷る）
      mae()     触れる前。mukau(true/false) ひらき始め・たたみ始め。hiraita(true/false) HTML に替わる・戻る。owatta(p) 落ち着いたとき
      kawatta(p, 状態)   ひらき具合が変わるたび
+     mawasu(p) 机の上での回し方（度）。閉じた包みの表の字を、読む向きにそろえるとき
      itsumo()  true なら、たたんだままでも刷っておく（表紙に字があるとき）
      S.michi   関数を入れると、その間だけ {p, cx, cy, shaku, katamuki, kyori, koi, kage} のとおりに描く（ひらき具合 S.p と、角の button は動かさない）
      shin      進みを外で決めるとき（トップは、スクロールの位置が決める）{hiita(p), hanashita(先), oshita()} */
@@ -75,6 +76,9 @@
     var g = ORI.gaka(cv, z.iro); if (!g) return null; B.insertBefore(cv, B.firstChild);
     var S = { p: z.hajime || 0 }, k = null, w = 1, h = 1, s0 = 1, s1 = 1, c0 = [0, 0], c1 = [0, 0], hyou = [], P = ORI.bane(S.p, z.hayasa || 4.4), uki = ORI.bane(.42, 16, .55), zx = ORI.bane(0, 13, .72), zy = ORI.bane(0, 13, .72), sawari = ORI.bane(0, 10, .8), nigiri = null, shizuka = 0, yoko = false, surimachi = true, akete = null, d0 = ORI.MIRU, mieru = true;
     S.k = function () { return k; };
+    var oru = function (p) { return z.mawasu ? k.oku(p, { mawasu: z.mawasu(p, k) * Math.PI / 180 }) : k.oku(p); }, f0 = null;
+    // 紙の枚数が増えた分だけ厚くする。包みの置き場所と大きさは変えない
+    S.atsuku = function (a) { f0.atsu = a; k = ORI.kami(f0); g.kami(k); if (hyou.length) S.kaku(); };
     // 閉じた居場所から、ひらいた居場所まで。大きさは比で、場所はまっすぐに移る
     var moto = function (p) { var e = nameraka(0, 1, p) * .35 + p * .65; return { cx: lerp(c0[0], c1[0], e), cy: lerp(c0[1], c1[1], e), shaku: Math.exp(lerp(Math.log(s0), Math.log(s1), Math.pow(p, .8))), katamuki: d0 * (1 - nameraka(.12, .97, p)), kyori: lerp(9, 24, p) }; };
     // 途中の紙が画面の外へ出ないように、ひらき具合ごとに、収まる大きさと場所を先に計算しておく（両端では、動かさない）
@@ -82,7 +86,7 @@
     function osame() {
       var mx = Math.max(12, w * .028), mt = z.ue || 66, mb = Math.max(24, h * .04), hh = Math.min(h, innerHeight), t = [], i, n;
       for (i = 0; i <= 60; i++) {
-        var q = moto(i / 60), c = ORI.kamera(q), T = k.oku(i / 60).ten, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (n = 0; n < T.length; n += 3) { var g2 = ORI.gamen(c, [T[n], T[n + 1], T[n + 2]]); x0 = Math.min(x0, g2[0]); x1 = Math.max(x1, g2[0]); y0 = Math.min(y0, g2[1]); y1 = Math.max(y1, g2[1]); } if (!i) S.soto = [x0, y0, x1, y1];       // たたんだ包みの外形
+        var q = moto(i / 60), c = ORI.kamera(q), T = oru(i / 60).ten, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (n = 0; n < T.length; n += 3) { var g2 = ORI.gamen(c, [T[n], T[n + 1], T[n + 2]]); x0 = Math.min(x0, g2[0]); x1 = Math.max(x1, g2[0]); y0 = Math.min(y0, g2[1]); y1 = Math.max(y1, g2[1]); } if (!i) S.soto = [x0, y0, x1, y1];       // たたんだ包みの外形
         var s = Math.min(1, (w - 2 * mx) / (x1 - x0), (hh - mt - mb) / (y1 - y0)); x0 = q.cx + (x0 - q.cx) * s; x1 = q.cx + (x1 - q.cx) * s; y0 = q.cy + (y0 - q.cy) * s; y1 = q.cy + (y1 - q.cy) * s;
         t.push([x0 < mx ? mx - x0 : x1 > w - mx ? w - mx - x1 : 0, y0 < mt ? mt - y0 : y1 > hh - mb ? hh - mb - y1 : 0, s]);
       }
@@ -90,19 +94,19 @@
       for (n = 0; n < 4; n++) t = t.map(function (v, i) { if (i < 1 || i > 59) return v; var r = Math.min(4, i >> 1, 60 - i), a = [0, 0, 0], m; for (m = -r; m <= r; m++) t[i + m].forEach(function (x, j) { a[j] += x / (2 * r + 1); }); return a; });
       yose = t;
     }
-    var kado = function (p) { var o = k.oku(p), T = o.ten, n = T.length - 3; return ORI.gamen(ORI.kamera(oki(p)), [T[n], T[n + 1], T[n + 2]]); };
+    var kado = function (p) { var o = oru(p), T = o.ten, n = T.length - 3; return ORI.gamen(ORI.kamera(oki(p)), [T[n], T[n + 1], T[n + 2]]); };
     S.hakaru = function () {
       var b = B.getBoundingClientRect(), t = z.tsutsumi.getBoundingClientRect(), m = KA.getBoundingClientRect(), f = z.kata(); if (!b.width || !m.width) return false; yoko = f.muki === 'yoko';
       w = b.width; h = b.height; f.w = 1; f.h = (m.height / f.dan) / (m.width / f.retsu); var na = JSON.stringify(f);
-      if (na !== S.na) { S.na = na; k = ORI.kami(f); g.kami(k); }
-      s0 = ORI.osameru(k, t.width, t.height); s1 = m.width / k.haba; TL.forEach(function (e) { var q = (e.offsetParent || B).getBoundingClientRect(); e._o = [b.left - q.left, b.top - q.top]; e.style.left = e.style.top = 0; });
+      if (na !== S.na) { S.na = na; f0 = f; k = ORI.kami(f); g.kami(k); }
+      s0 = ORI.osameru(f.atsu ? ORI.kami(Object.assign({}, f, { atsu: 0 })) : k, t.width, t.height) * (z.ookisa || 1); s1 = m.width / k.haba; TL.forEach(function (e) { var q = (e.offsetParent || B).getBoundingClientRect(); e._o = [b.left - q.left, b.top - q.top]; e.style.left = e.style.top = 0; });
       c0 = [t.left - b.left + t.width / 2, t.top - b.top + t.height / 2]; c1 = [m.left - b.left + m.width / 2, m.top - b.top + m.height / 2];
       g.okisa(w, h, Math.min(W.devicePixelRatio || 1, 2)); yose = null; osame(); hyou = []; for (var i = 0; i <= 60; i++) hyou.push(kado(i / 60)); S.saki = hyou[0]; surimachi = true; S.kaku(); return true;
     };
     S.suru = function () { surimachi = true; if (akete) return; ugokidasu(); };
     S.kaku = function (saigo) {
       if (!k) return; if (surimachi && (S.p > .004 || z.itsumo && z.itsumo())) { surimachi = false; g.suru(z.e || ORI.suri(KA)); }
-      var m = S.michi && S.michi(), p = m ? m.p : S.p, q = m || oki(Math.min(1, p)); q.o = k.oku(p); q.cx += zx.x; q.cy += zy.x; q.tsumami = m && m.tsumami !== undefined ? m.tsumami : uki.x; q.saigo = !!saigo; if (!m) q.koi = akete && !S.hakkiri ? 0 : 1; q.sure = yoko ? lerp(1, .46, nameraka(.7, 1, p)) : 1;       // 横長の面では、字が折り目をまたぐ。平らになるほど、擦れを薄くして字を立てる
+      var m = S.michi && S.michi(), p = m ? m.p : S.p, q = m || oki(Math.min(1, p)); q.o = oru(p); q.cx += zx.x; q.cy += zy.x; q.tsumami = m && m.tsumami !== undefined ? m.tsumami : uki.x; q.saigo = !!saigo; if (!m) q.koi = akete && !S.hakkiri ? 0 : 1; q.sure = yoko ? lerp(1, .46, nameraka(.7, 1, p)) : 1;       // 横長の面では、字が折り目をまたぐ。平らになるほど、擦れを薄くして字を立てる
       g.kaku(q); if (m) return;
       var C = g.gamen(g.saki), E = g.gamen(g.kadoTen); TL.forEach(function (e) { e.style.transform = 'translate(' + ((C[0] + E[0]) / 2 + (e._o ? e._o[0] : 0)).toFixed(1) + 'px,' + ((C[1] + E[1]) / 2 + (e._o ? e._o[1] : 0)).toFixed(1) + 'px)'; });
     };

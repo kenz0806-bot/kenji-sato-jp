@@ -21,12 +21,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&amp;family=Murecho:wght@400..800&amp;display=swap">
 <link rel="stylesheet" href="css/kihon.css">
+<link rel="stylesheet" href="css/yomu.css">
 <style>html,body{background:#ffffff}</style>
 <link rel="expect" href="#menyu" blocking="render">
 <script>addEventListener('pagereveal',function(e){try{var R=document.documentElement,h=document.querySelector('.hy[data-d]'),v=e.viewTransition,o=JSON.parse(sessionStorage.getItem('ks04:hyo'));if(!v)return;if(localStorage.getItem('ks04:tomeru')==='true')return v.skipTransition();window.__kiri=v;if(h&&o&&innerWidth>1023&&o.mai===18&&!o.y&&o.dan.length==h.dataset.d&&Date.now()-o.t<5000){R.setAttribute('data-onaji','');R.style.setProperty('--ds',h.dataset.d)}}catch(x){}},{once:true})</script>
 <style>:root{}:root{color-scheme:light}</style>
 <script src="js/kyotsu.js" defer></script>
 <script src="js/kihon.js" defer></script>
+<script src="js/yomu.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.kenji-sato.jp/sample-closing.html#webpage","dateModified":"2026-12-23T08:00:00+09:00","relatedLink":["https://www.kenji-sato.jp/consolidated-closing.html#package","https://www.kenji-sato.jp/intercompany-balances.html#s1","https://www.kenji-sato.jp/closing-controls-check.pdf","https://www.kenji-sato.jp/closing-improvement.html#disclosure"],"url":"https://www.kenji-sato.jp/sample-closing.html","name":"決算スケジュール表の例（3月決算の上場企業、期末前から株主総会まで）｜佐藤健司公認会計士事務所","description":"架空の3月決算の上場会社を例に、決算から開示までの22の作業を、予定日・担当者・次に使う作業とともに示します。監査法人と会計処理を協議する例、海外子会社からの報告が遅れた場合の対応、次の決算に向けた日程の見直しも紹介します。","inLanguage":"ja","isPartOf":{"@type":"WebSite","@id":"https://www.kenji-sato.jp/#website","name":"佐藤健司公認会計士事務所","url":"https://www.kenji-sato.jp/"},"about":{"@type":"Service","@id":"https://www.kenji-sato.jp/closing-improvement.html#service","name":"決算・開示支援","url":"https://www.kenji-sato.jp/closing-improvement.html"},"author":{"@type":"Person","@id":"https://www.kenji-sato.jp/#kenji-sato","name":"佐藤 健司","jobTitle":"公認会計士・税理士","url":"https://www.kenji-sato.jp/about.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.kenji-sato.jp/"},{"@type":"ListItem","position":2,"name":"代表ノート","item":"https://www.kenji-sato.jp/journal.html"},{"@type":"ListItem","position":3,"name":"決算スケジュール表（説明用サンプル）","item":"https://www.kenji-sato.jp/sample-closing.html"}]}]}</script>
 </head>
 <body>
@@ -41,23 +43,25 @@
   </div>
 </header>
 <main id="main" class="m m-mihon">
-<header class="d-atama"><nav class="d-michi" aria-label="いまの位置"><ol><li><a href="index.html" data-p="index">ホーム</a></li><li><a href="journal.html" data-p="journal">代表ノート</a></li><li><span aria-current="page">決算スケジュール表（説明用サンプル）</span></li></ol></nav><p class="d-label" lang="en">Journal / Sample</p><h1 class="d-dai"><span class="nb">決算スケジュール表</span><span class="nb">説明用サンプル</span></h1><div class="d-lead"><p>3月決算の上場会社（架空のB社）を例に、決算から開示までの22の作業を示します。</p>
+<link rel="stylesheet" href="css/yomu-sample-closing.css">
+<header class="d-atama ya ya-m"><nav class="d-michi" aria-label="いまの位置"><ol><li><a href="index.html" data-p="index">ホーム</a></li><li><a href="journal.html" data-p="journal">代表ノート</a></li><li><span aria-current="page">決算スケジュール表（説明用サンプル）</span></li></ol></nav><p class="d-label" lang="en">Journal / Sample</p><h1 class="d-dai"><span class="nb">決算スケジュール表</span><span class="nb">説明用サンプル</span></h1><div class="d-lead"><p>3月決算の上場会社（架空のB社）を例に、決算から開示までの22の作業を示します。</p>
 <p>順番と日数は、会社の体制によって変わります。</p></div></header>
 <nav class="d-mokuji" aria-label="このページの中" data-mokuji><ol><li><a href="#s3">1. 日程表</a></li><li><a href="#s1">2. 前提</a></li><li><a href="#s2">3. 前期の遅れ</a></li><li><a href="#s4">4. 監査法人との協議</a></li><li><a href="#s5">5. 期限・目安</a></li><li><a href="#s6">6. 遅れない仕組み</a></li><li><a href="#s7">7. 遅れが出たとき</a></li><li><a href="#s8">8. 次の決算から</a></li></ol></nav>
-<div class="d-hon" data-yomu><section id="s3" class="s s2" data-setsu><h2 class="s-midashi"><span class="nb">1. 決算日程表</span></h2>
-<div class="s-naka"><figure class="b-zu b-danzu r-dates" role="group" aria-label="主な日と担当"><ol class="b-dan"><li><p class="k"><span class="k-toki">3月31日（期末）</span><strong class="k-dai">実地棚卸</strong><span class="k-soe">製造部、経理</span></p></li>
-<li><p class="k"><span class="k-toki">4月16日</span><strong class="k-dai">単体の数値を確定</strong><span class="k-soe">経理課長</span></p></li>
-<li><p class="k"><span class="k-toki">4月23日</span><strong class="k-dai">連結精算表の数値を確定</strong><span class="k-soe">連結担当</span></p></li>
-<li><p class="k"><span class="k-toki">5月11日</span><strong class="k-dai">決算短信を発表</strong><span class="k-soe">経理部長</span><span class="k-fuda">期末から41日（前期は44日）</span></p></li>
-<li><p class="k"><span class="k-toki">5月21日</span><strong class="k-dai">計算書類などを承認</strong><span class="k-soe">取締役会</span></p></li>
-<li><p class="k"><span class="k-toki">6月17日</span><strong class="k-dai">有価証券報告書などを提出</strong><span class="k-soe">経理部長</span></p></li>
-<li><p class="k"><span class="k-toki">6月24日</span><strong class="k-dai">定時株主総会</strong><span class="k-soe">総務部</span></p></li></ol></figure>
-<div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">期末の前</strong><span class="k-soe">年間および2月26日まで</span><span class="k-fuda">No.1〜3</span></span></summary>
+<div class="d-hon y-mihon" data-yomu><section id="s3" class="s s2 sc" data-setsu><h2 class="s-midashi"><span class="nb">1. 決算日程表</span></h2>
+<div class="s-naka"><figure class="b-zu yz sc-sen" role="group" aria-label="主な日と担当"><ol><li style="--x:0;--n:0"><span class="k-toki">3月31日（期末）</span> <strong class="k-dai">実地棚卸</strong> <span class="k-soe">製造部、経理</span></li>
+<li style="--x:16;--n:1"><span class="k-toki">4月16日</span> <strong class="k-dai">単体の数値を確定</strong> <span class="k-soe">経理課長</span></li>
+<li style="--x:23;--n:2"><span class="k-toki">4月23日</span> <strong class="k-dai">連結精算表の数値を確定</strong> <span class="k-soe">連結担当</span></li>
+<li style="--x:41;--n:3" class="shu"><span class="k-toki">5月11日</span> <strong class="k-dai">決算短信を発表</strong> <span class="k-soe">経理部長</span> <span class="sc-tag">期末から41日（前期は44日）</span></li>
+<li style="--x:51;--n:4"><span class="k-toki">5月21日</span> <strong class="k-dai">計算書類などを承認</strong> <span class="k-soe">取締役会</span></li>
+<li style="--x:78;--n:5"><span class="k-toki">6月17日</span> <strong class="k-dai">有価証券報告書などを提出</strong> <span class="k-soe">経理部長</span></li>
+<li style="--x:85;--n:6"><span class="k-toki">6月24日</span> <strong class="k-dai">定時株主総会</strong> <span class="k-soe">総務部</span></li></ol></figure>
+<div class="sc-d hiroi" role="group" aria-label="日程表の見方" hidden><p class="sc-t"><span>担当で絞る</span><select id="sc-tan" aria-label="担当で絞る"><option value="">22の作業すべて</option></select></p><p class="sc-j"><button type="button" aria-pressed="false" id="sc-gyaku">期限の側から並べる</button><button type="button" aria-pressed="false" id="sc-ake">4つとも開く</button></p><p class="sc-u" role="status">行を押すと、次に使う作業が順に灯ります。</p></div>
+<div class="b-toi r-detail hiroi sc-hyou" id="sc-hyou"><details class="t sc-g" id="sc-g0"><summary><span class="t-toi"><strong class="k-dai">期末の前</strong><span class="k-soe">年間および2月26日まで</span><span class="k-fuda">No.1〜3</span></span></summary>
 <div class="t-naka"><div class="b-hyou" role="region" tabindex="0" aria-label="期末の前の日程"><table><caption>期末の前の日程</caption><thead><tr><th scope="col">No.</th><th scope="col">作業</th><th scope="col">予定日</th><th scope="col">担当</th><th scope="col">次に使う作業</th><th scope="col">前期からの変更</th></tr></thead>
 <tbody><tr id="task-1"><td data-k="No.">1</td><td data-k="作業">資料の置き場所、フォルダ、版、フォーマットの決まりを確認。グループの会計方針を統一し、各社のビジネスモデルと商流、新しい取引を整理</td><td data-k="予定日">年間を通じて</td><td data-k="担当">連結担当、子会社4社</td><td data-k="次に使う作業">会計処理の論点（<a href="#task-2" aria-label="No.2 の作業と担当">No.2</a>）</td><td data-k="前期からの変更">今期から追加</td></tr>
 <tr id="task-2"><td data-k="No.">2</td><td data-k="作業">会社の課題、会計基準の制約条件、会計処理の論点を一覧にし、ポジションペーパー（会計処理の検討と結論をまとめた文書）にまとめて監査法人と協議し、各四半期の決算日までに会社の結論を固める（<a href="#s4">4章</a>）</td><td data-k="予定日">5月、8月、11月、2月26日（金）。新しい論点が出たときは、そのつど</td><td data-k="担当">経理部長、経理課長</td><td data-k="次に使う作業">決算整理（<a href="#task-5" aria-label="No.5 の作業と担当">No.5</a>）</td><td data-k="前期からの変更">前期は4月下旬に協議</td></tr>
 <tr id="task-3"><td data-k="No.">3</td><td data-k="作業">監査法人と監査役を交えて、監査報告の日程を決める</td><td data-k="予定日">2月26日（金）</td><td data-k="担当">経理部長、総務部</td><td data-k="次に使う作業">会計監査報告（<a href="#task-14" aria-label="No.14 の作業と担当">No.14</a>）、監査役会の監査報告（<a href="#task-15" aria-label="No.15 の作業と担当">No.15</a>）</td><td data-k="前期からの変更">今期から追加</td></tr></tbody></table></div></div></details>
-<details class="t"><summary><span class="t-toi"><strong class="k-dai">期末から、数値の確定まで</strong><span class="k-soe">3月31日〜4月23日</span><span class="k-fuda">No.4〜9</span></span></summary>
+<details class="t sc-g" id="sc-g1" open><summary><span class="t-toi"><strong class="k-dai">期末から、数値の確定まで</strong><span class="k-soe">3月31日〜4月23日</span><span class="k-fuda">No.4〜9</span></span></summary>
 <div class="t-naka"><p class="r-lead">子会社の提出日は、親会社がその資料を使う日から逆算します。子会社が4月13日に提出する<a href="#task-6">連結パッケージ</a>（子会社が親会社へ提出する報告資料）は、15日の残高照合と23日の連結精算表の確定に使います。</p>
 <div class="b-hyou" role="region" tabindex="0" aria-label="期末から、数値の確定までの日程"><table><caption>期末から、数値の確定までの日程</caption><thead><tr><th scope="col">No.</th><th scope="col">作業</th><th scope="col">予定日</th><th scope="col">担当</th><th scope="col">次に使う作業</th><th scope="col">前期からの変更</th></tr></thead>
 <tbody><tr id="task-4"><td data-k="No.">4</td><td data-k="作業">実地棚卸</td><td data-k="予定日">3月31日（水）</td><td data-k="担当">製造部、経理</td><td data-k="次に使う作業">在庫の金額（<a href="#task-5" aria-label="No.5 の作業と担当">No.5</a>）</td><td data-k="前期からの変更">変更なし</td></tr>
@@ -66,7 +70,7 @@
 <tr id="task-7"><td data-k="No.">7</td><td data-k="作業">グループ内取引は、<a href="intercompany-balances.html#s1" data-p="intercompany-balances">期間中の取引高と期末の債権債務の残高</a>を分けて照合</td><td data-k="予定日">4月15日（木）</td><td data-k="担当">連結担当</td><td data-k="次に使う作業">連結の消去（<a href="#task-9" aria-label="No.9 の作業と担当">No.9</a>）</td><td data-k="前期からの変更">変更なし</td></tr>
 <tr id="task-8"><td data-k="No.">8</td><td data-k="作業">単体の数値を確定</td><td data-k="予定日">4月16日（金）</td><td data-k="担当">経理課長</td><td data-k="次に使う作業">連結精算表（<a href="#task-9" aria-label="No.9 の作業と担当">No.9</a>）、計算書類（<a href="#task-10" aria-label="No.10 の作業と担当">No.10</a>）</td><td data-k="前期からの変更"><a href="#task-2" aria-label="No.2 の作業と担当">No.2</a>を早めた結果、3営業日早い</td></tr>
 <tr id="task-9"><td data-k="No.">9</td><td data-k="作業"><a href="consolidated-closing.html#worksheet" data-p="consolidated-closing">連結精算表</a>の数値を確定</td><td data-k="予定日">4月23日（金）</td><td data-k="担当">連結担当</td><td data-k="次に使う作業">連結計算書類（<a href="#task-11" aria-label="No.11 の作業と担当">No.11</a>）、決算短信の原稿（<a href="#task-12" aria-label="No.12 の作業と担当">No.12</a>）</td><td data-k="前期からの変更"><a href="#task-6" aria-label="No.6 の作業と担当">No.6</a>を早めた結果、3営業日早い</td></tr></tbody></table></div></div></details>
-<details class="t"><summary><span class="t-toi"><strong class="k-dai">書類の提出と、監査報告</strong><span class="k-soe">4月23日〜5月20日</span><span class="k-fuda">No.10〜15</span></span></summary>
+<details class="t sc-g" id="sc-g2"><summary><span class="t-toi"><strong class="k-dai">書類の提出と、監査報告</strong><span class="k-soe">4月23日〜5月20日</span><span class="k-fuda">No.10〜15</span></span></summary>
 <div class="t-naka"><div class="b-hyou" role="region" tabindex="0" aria-label="書類の提出と、監査報告の日程"><table><caption>書類の提出と、監査報告の日程</caption><thead><tr><th scope="col">No.</th><th scope="col">作業</th><th scope="col">予定日</th><th scope="col">担当</th><th scope="col">次に使う作業</th><th scope="col">前期からの変更</th></tr></thead>
 <tbody><tr id="task-10"><td data-k="No.">10</td><td data-k="作業">計算書類とその附属明細書を監査法人と監査役へ、事業報告とその附属明細書を監査役へ提出</td><td data-k="予定日">4月23日（金）</td><td data-k="担当">経理課長、総務部</td><td data-k="次に使う作業">会計監査報告（<a href="#task-14" aria-label="No.14 の作業と担当">No.14</a>）、監査役会の監査報告（<a href="#task-15" aria-label="No.15 の作業と担当">No.15</a>）</td><td data-k="前期からの変更">変更なし</td></tr>
 <tr id="task-11"><td data-k="No.">11</td><td data-k="作業">連結計算書類を、監査法人と監査役へ提出</td><td data-k="予定日">4月30日（金）</td><td data-k="担当">連結担当</td><td data-k="次に使う作業">会計監査報告（<a href="#task-14" aria-label="No.14 の作業と担当">No.14</a>）、監査役会の監査報告（<a href="#task-15" aria-label="No.15 の作業と担当">No.15</a>）</td><td data-k="前期からの変更">変更なし</td></tr>
@@ -74,7 +78,7 @@
 <tr id="task-13"><td data-k="No.">13</td><td data-k="作業">決算短信を取締役会で承認し、同じ日に発表</td><td data-k="予定日"><a href="#earnings-target" aria-label="5月11日（火）の予定日を決算短信の発表の目安と比べる">5月11日（火）</a></td><td data-k="担当">経理部長</td><td data-k="次に使う作業">―</td><td data-k="前期からの変更">前期は期末から44日、今期は41日</td></tr>
 <tr id="task-14"><td data-k="No.">14</td><td data-k="作業">会計監査報告を通知（計算書類、連結計算書類）</td><td data-k="予定日">5月14日（金）</td><td data-k="担当">監査法人</td><td data-k="次に使う作業">監査役会の監査報告（<a href="#task-15" aria-label="No.15 の作業と担当">No.15</a>）</td><td data-k="前期からの変更">変更なし</td></tr>
 <tr id="task-15"><td data-k="No.">15</td><td data-k="作業">監査役会の監査報告を通知</td><td data-k="予定日">5月20日（木）</td><td data-k="担当">監査役会</td><td data-k="次に使う作業">取締役会の承認（<a href="#task-16" aria-label="No.16 の作業と担当">No.16</a>）</td><td data-k="前期からの変更">変更なし</td></tr></tbody></table></div></div></details>
-<details class="t"><summary><span class="t-toi"><strong class="k-dai">株主総会と、有価証券報告書</strong><span class="k-soe">5月21日〜6月24日</span><span class="k-fuda">No.16〜22</span></span></summary>
+<details class="t sc-g" id="sc-g3"><summary><span class="t-toi"><strong class="k-dai">株主総会と、有価証券報告書</strong><span class="k-soe">5月21日〜6月24日</span><span class="k-fuda">No.16〜22</span></span></summary>
 <div class="t-naka"><div class="b-hyou" role="region" tabindex="0" aria-label="株主総会と、有価証券報告書の日程"><table><caption>株主総会と、有価証券報告書の日程</caption><thead><tr><th scope="col">No.</th><th scope="col">作業</th><th scope="col">予定日</th><th scope="col">担当</th><th scope="col">次に使う作業</th><th scope="col">前期からの変更</th></tr></thead>
 <tbody><tr id="task-16"><td data-k="No.">16</td><td data-k="作業">計算書類、事業報告、これらの附属明細書、連結計算書類を取締役会で承認。株主総会の招集を決定</td><td data-k="予定日">5月21日（金）</td><td data-k="担当">取締役会</td><td data-k="次に使う作業">総会資料（<a href="#task-19" aria-label="No.19 の作業と担当">No.19</a>）</td><td data-k="前期からの変更">変更なし</td></tr>
 <tr id="task-17"><td data-k="No.">17</td><td data-k="作業">有価証券報告書の原稿を作成し、監査法人へ提出</td><td data-k="予定日">5月28日（金）</td><td data-k="担当">経理課長</td><td data-k="次に使う作業">有価証券報告書の提出（<a href="#task-21" aria-label="No.21 の作業と担当">No.21</a>）</td><td data-k="前期からの変更">変更なし</td></tr>
@@ -83,12 +87,12 @@
 <tr id="task-20"><td data-k="No.">20</td><td data-k="作業">招集の通知を発送</td><td data-k="予定日">6月3日（木）</td><td data-k="担当">総務部</td><td data-k="次に使う作業">―</td><td data-k="前期からの変更">変更なし</td></tr>
 <tr id="task-21"><td data-k="No.">21</td><td data-k="作業">有価証券報告書、確認書、内部統制報告書を提出</td><td data-k="予定日"><a href="#filing-deadline" aria-label="6月17日（木）の予定日を有価証券報告書などの提出期限と比べる">6月17日（木）</a></td><td data-k="担当">経理部長</td><td data-k="次に使う作業">―</td><td data-k="前期からの変更">前期は総会の翌日</td></tr>
 <tr id="task-22"><td data-k="No.">22</td><td data-k="作業">定時株主総会</td><td data-k="予定日">6月24日（木）</td><td data-k="担当">総務部</td><td data-k="次に使う作業">―</td><td data-k="前期からの変更">変更なし</td></tr></tbody></table></div></div></details></div></div>
-</section>
-<section id="s1" class="s s2" data-setsu><h2 class="s-midashi"><span class="nb">2. 日程を</span><span class="nb">組む前提</span></h2>
+<div class="yd zen sc-ki" data-yd role="group" aria-labelledby="yd-d"><div class="yd-h"><h3 class="yd-d" id="yd-d"><span class="nb">決算月を、</span><span class="nb">替えてみる</span></h3><p class="yd-s">上の表は、架空のB社の例のまま変わりません。主な10の作業だけを、選んだ決算月の期末に当てはめます。</p><p class="yd-r"><label for="sc-0">決算月</label><select id="sc-0"><option value="1">1月決算</option><option value="2">2月決算</option><option value="3" selected>3月決算</option><option value="4">4月決算</option><option value="5">5月決算</option><option value="6">6月決算</option><option value="7">7月決算</option><option value="8">8月決算</option><option value="9">9月決算</option><option value="10">10月決算</option><option value="11">11月決算</option><option value="12">12月決算</option></select></p></div><div class="yd-k"><ol class="sc-e" aria-live="off"><li><span class="yd-s">決算月を選ぶと、ここに10の日付が並びます。</span></li></ol><p class="yd-s">土日と祝日に当たる作業は、前の営業日に置いています。決まりではなく、見本の日数を当てはめたものです。</p><p class="yd-o"><a href="contact.html#form" class="bt ao" data-p="contact" data-okuru="決算の日程を相談したいです。" id="sc-so">この日程で相談する</a></p></div></div></section>
+<section id="s1" class="s s2 y-mi" data-setsu><h2 class="s-midashi"><span class="nb">2. 日程を</span><span class="nb">組む前提</span></h2>
 <div class="s-naka"><dl class="b-dl"><div><dt>題材</dt><dd>B社（架空）。製造業、3月決算の上場会社。連結子会社は国内3社と海外1社。監査役会と会計監査人を置き、株主総会の資料はウェブサイトに掲載。</dd></div>
 <div><dt>対象の決算</dt><dd>2027年3月期。</dd></div></dl></div>
 </section>
-<section id="s2" class="s s2" data-setsu><h2 class="s-midashi"><span class="nb">3. 前期の遅れを</span><span class="nb">今期の日程に反映する</span></h2>
+<section id="s2" class="s s2 y-mi" data-setsu><h2 class="s-midashi"><span class="nb">3. 前期の遅れを</span><span class="nb">今期の日程に反映する</span></h2>
 <div class="s-naka"><p>前期の決算短信は、期末から44日でした。今期は41日を予定します。前期に日数が延びた理由は、次の2つです。</p>
 <dl class="b-dl"><div><dt>資料の受領待ち</dt><dd>海外子会社の連結パッケージが、予定より4営業日遅れた。連結精算表が、その間止まっていた。</dd></div>
 <div><dt>判断待ち</dt><dd>見積りについての監査法人との協議が、4月下旬まで残っていた。単体の数値を確定できなかった。</dd></div></dl>
@@ -97,7 +101,7 @@
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">今期の注意点</strong></span></summary>
 <div class="t-naka"><p>今期の注意点は、監査役会の監査報告（5月20日）の翌日に、計算書類を承認する取締役会（<a href="#task-16" aria-label="No.16 の作業と担当">No.16</a>）があることです。監査報告の受領が遅れると、取締役会の日程に影響します。日程は期末前に、監査法人と監査役を交えて決めておきます（<a href="#task-3" aria-label="No.3 の作業と担当">No.3</a>）。</p></div></details></div></div>
 </section>
-<section id="s4" class="s s2" data-setsu><h2 class="s-midashi"><span class="nb">4. 監査法人との協議</span></h2>
+<section id="s4" class="s s2 y-hai" data-setsu><h2 class="s-midashi"><span class="nb">4. 監査法人との協議</span></h2>
 <div class="s-naka"><p>11月の協議の例です。第3四半期の決算日（12月31日）までに、監査法人の検討の結果を受けて、会社の結論を固めます。</p>
 <p>会計処理を決めるのは会社です。その後に状況が変わったときは、見積りを見直し、監査法人と改めて協議します。</p>
 <div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">前期に営業損失だった工場が、今期も営業損失の見込み</strong></span></summary>
@@ -128,7 +132,7 @@
 <tr><td data-k="書類">招集の通知</td><td data-k="予定日">6月3日（木）</td><td data-k="期限・目安">6月9日（水）</td><td data-k="差（暦日）">6日</td><td data-k="決まりと出典">総会の2週間前まで<br>会社法 第299条第1項</td></tr>
 <tr id="filing-deadline"><td data-k="書類">有価証券報告書、確認書、内部統制報告書</td><td data-k="予定日"><a href="#task-21" aria-label="6月17日（木）の作業と担当者を日程表で見る">6月17日（木）</a></td><td data-k="期限・目安">6月30日（水）</td><td data-k="差（暦日）">13日</td><td data-k="決まりと出典">事業年度の経過後3か月以内<br>金融商品取引法 第24条第1項、第24条の4の2第1項、第24条の4の4第1項</td></tr></tbody></table></div></div></details></div></div>
 </section>
-<section id="s6" class="s s2" data-setsu><h2 class="s-midashi"><span class="nb">6. 遅れない</span><span class="nb">仕組み</span></h2>
+<section id="s6" class="s s2 y-mi" data-setsu><h2 class="s-midashi"><span class="nb">6. 遅れない</span><span class="nb">仕組み</span></h2>
 <div class="s-naka"><p>期末に持ち越す判断を、できるだけ減らします。決算を見越した戦略と方針を事前に決め、文書にします。</p>
 <div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">時期と担当を決める</strong></span></summary>
 <div class="t-naka"><p>決算の作業を細かく分け、一つひとつの時期、目的、担当を明確にします。目的は、結果を次に使う作業で示しています。作業の時期と目的は、順番や分担を見直す手がかりになります。</p>

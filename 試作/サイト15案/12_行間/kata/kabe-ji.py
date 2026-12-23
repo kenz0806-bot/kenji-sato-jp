@@ -1,4 +1,4 @@
-# トップの壁の行の字を、輪郭の点にして js/hekimen-ji.js に書き出す。index.html の .kb-gyo の文を変えたら、1度だけ動かす
+# トップの壁の行の字と、題の上下2行（kata/kotoba.mjs の TSUZUKI）を、輪郭の点にして js/hekimen-ji.js に書き出す。文を変えたら、1度だけ動かす
 #   python3 -I kata/kabe-ji.py <M PLUS 1 の可変フォント.ttf> [出力.js]      （pip install fonttools。書体は Google Fonts の「M PLUS 1」）
 import sys, os, re, statistics
 from fontTools.ttLib import TTFont
@@ -8,6 +8,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 KOKO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(KOKO, 'js/hekimen-ji.js')
 L = [re.sub(r'<[^>]+>', '', t).strip() for t in re.findall(r'<button class="kb-gyo"[^>]*>(.*?)</button>', open(os.path.join(KOKO, 'index.html'), encoding='utf-8').read(), re.S)]
+DAI = re.findall(r"'([^']+)'", re.search(r'export const TSUZUKI = \[(.*?)\]', open(os.path.join(KOKO, 'kata/kotoba.mjs'), encoding='utf-8').read()).group(1)); NL = len(L); L = L + DAI
 AIDA, KANA = .05, .86                # 字と字のあいだ（1字の幅に対して）、かなをどこまで上下いっぱいに近づけるか
 
 f = instancer.instantiateVariableFont(TTFont(sys.argv[1]), {'wght': 900}); gs = f.getGlyphSet(); cm = f.getBestCmap()
@@ -66,5 +67,6 @@ for s in L:
             if len(pts) > 1 and pts[0] == pts[-1]: pts.pop()
             if len(pts) > 2: o.append(''.join(pts)); tot += len(pts)
     R.append((s, round(X / 1000, 3), '.'.join(o)))
-open(OUT, 'w', encoding='utf-8').write('// 壁の9行の字の輪郭（M PLUS 1 の最も太い字。横は左端0〜右端1、縦は上0〜下1）。haba は字の幅の合計\nexport default [' + ',\n'.join('{bun:"%s",haba:%s,ten:"%s"}' % r for r in R) + '];\n')
+kaku = lambda q: '[' + ',\n'.join('{bun:"%s",haba:%s,ten:"%s"}' % r for r in q) + ']'
+open(OUT, 'w', encoding='utf-8').write('// 壁の行と、題の上下2行の、字の輪郭（M PLUS 1 の最も太い字。横は左端0〜右端1、縦は上0〜下1）。haba は字の幅の合計\nexport default ' + kaku(R[:NL]) + ';\nexport const DAI = ' + kaku(R[NL:]) + ';\n')
 print(len(L), '行', tot, '点', '→', OUT)

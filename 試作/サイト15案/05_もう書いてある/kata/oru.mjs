@@ -91,5 +91,7 @@ export function oru(html) {
     if (na === 'small' && !m[1] && L.length && !/[\s（]$/.test(T[L[L.length - 1]]) && T[i - 1] !== '<wbr>') T[i] = '<wbr>' + t;                    // 名前と、添える小さい字の間は折ってよい
     if (!FUTATSU.test(na)) { owaru(); hako = m[1] ? '' : na; }
   }
-  owaru(); return T.join('');
+  owaru();
+  // 「（76ページ）」のように、括弧の中が短いリンク1つのときは、括弧ごと離さない
+  return T.join('').replace(/(?<!<span class="o-owari">)（(<a\b[^>]*>(?:<span class="o-owari">)?[^<>]{1,12}(?:<\/span>)?<\/a>)）/g, '<span class="o-owari">（$1）</span>');
 }

@@ -27,7 +27,7 @@ export const buhin = {
     const u = moto(b).replace(/<li(?=[ >])/g, () => { i++; return `<li style="--o:${R((N[i] - x) / Math.max(1, y - x))};--i:${i}"`; }).replace('class="b-saki r-scenes"', `class="b-saki r-scenes g-fuda" style="--n:${N.length}"`);
     return `<div class="g-obi">${suji(H, P.name, { cx: APEX[P.name] || 720, cy: -360 - 60 * N.length, koi: .66 })}${u}</div>`;
   },
-  figure: (b, H, moto) => { const z = b.moto && ZU[b.moto + (b.moto === 'basho' ? '-' + P.name : '')]; return z ? z(b, H, moto, P) : moto(b); },
+  figure: (b, H, moto) => { if (b.moto === 'ito') return ''; const z = b.moto && ZU[b.moto + (b.moto === 'basho' ? '-' + P.name : '')]; return z ? z(b, H, moto, P) : moto(b); },
 };
 
 // ── 節の見分け ───────────────────────────────────────

@@ -15,8 +15,8 @@
   // ── 頭 ── 最初の画面を過ぎたら、細い帯になって降りる
   var ten = $('#ten');
   function atama() {
-    var y = scrollY, kyou = sumaho() ? 220 : 340; if (top) kyou = innerHeight * (sumaho() ? .5 : .75);
-    var h = root.getAttribute('data-ten') === 'hoso'; if (!h && y > kyou) root.setAttribute('data-ten', 'hoso'); else if (h && y < kyou - 120) root.removeAttribute('data-ten');
+    var y = scrollY, kyou = sumaho() ? 220 : 340; if (top) kyou = sumaho() ? 150 : innerHeight * .75;
+    var h = root.getAttribute('data-ten') === 'hoso'; if (!h && y > kyou) root.setAttribute('data-ten', 'hoso'); else if (h && y < kyou - (top && sumaho() ? 60 : 120)) root.removeAttribute('data-ten');
   }
 
   // ── 大きな形の縁で、字の色を切り替える ── 白い字の写しを1枚重ね、形と同じ線で切り抜く

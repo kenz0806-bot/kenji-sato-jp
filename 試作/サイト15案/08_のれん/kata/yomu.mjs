@@ -3,8 +3,7 @@
 import * as N from './noren.mjs';
 const S = x => x || [], r2 = v => Math.round(v * 100) / 100, jun = {};
 const NOTE = /^(note|mihon)$/;
-export const css = ['css/yomu.css'];
-export const js = p => ['js/yomu.js', p.shurui === 'note' ? 'js/yomu-dougu.js' : 'js/yomu-ichiran.js'];
+export const css = ['css/yomu.css'], js = ['js/yomu.js'];
 
 // ── 幕1枚。x・w・h は舞台の幅と高さに対する％、n はひだの数。sp は、せまい画面での [x, w, h]
 export const mk = (x, w, h, n, o = {}) => {
@@ -238,5 +237,5 @@ export const setsu = (p, s, H) => { const d = dougu(p, s, H), h = H.setsu0(p, s)
 export const page = (p, H) => {
   N.totonoeru(p); ima = p; delete jun[p.name];
   const hon = `<div class="d-hon" data-yomu>${H.setsuZenbu(p)}</div>`, owari = `${H.kanren(p)}\n${H.cta(p)}\n${H.tsugi(p)}`;
-  return `${atama(p, H)}\n${H.mokujiNav(p)}\n${hon}\n${owari}`;
+  return `${atama(p, H)}\n${H.mokujiNav(p)}\n${hon}\n${owari}\n<script src="js/${p.shurui === 'note' ? 'yomu-dougu' : 'yomu-ichiran'}.js" defer></script>`;
 };

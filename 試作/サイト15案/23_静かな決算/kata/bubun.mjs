@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 import { KAKIDASHI, KOPII, URI } from './kotoba.mjs';
 import { IRO } from './iro.mjs';
-import { atamaE, toppuBun, kageE, kakuZen, bit, tsume } from './masu.mjs';
+import { atamaE, menE, toppuBun, kageE, kakuZen, bit, tsume } from './masu.mjs';
 const kigou = '―ⅠⅡⅢⅥ→①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭〔〕〜％＋－．／１３５８：＝？｜';
 export const an = {
   no: '23', na: '静かな決算', dai: KOPII, mie: '焦げ茶の画面いっぱいに、このサイトの全文を1字1升にしたざらつきがある。逆の1枚が寄ってきて、ずれが0になった瞬間に無地になり、太く鳴っていた見出しが細く静まる。',
@@ -17,7 +17,12 @@ const hirou = (H, x) => (JSON.stringify(H.P.about).match(x) || [''])[0];
 
 // 頭の柱：1節＝1本、1字＝1升。いちばん長い節が、高さいっぱいになる
 function hashira(p, H) {
-  const kurai = !AKARUI.includes(p.shurui), e = atamaE(p, H, kurai), d = path.join(H.an.dir, 'img/h'); fs.mkdirSync(d, { recursive: true });
+  const kurai = !AKARUI.includes(p.shurui), d = path.join(H.an.dir, 'img/h'); fs.mkdirSync(d, { recursive: true });
+  if (p.shurui === 'nashi') {   // 見つからないページ：全文が大きな升で、1行ずれたまま止まっている
+    const b = bit(tsume(H.main(p))), L = [['pc', menE(b, 1440, 80)], ['sp', menE(b, 390, 39)]]; L.forEach(([k, e]) => fs.writeFileSync(path.join(d, `${p.name}-${k}.png`), e.png));
+    return `<div class="ha" aria-hidden="true">${L.map(([k, e]) => `<div class="ha-men ha-${k}" style="background-image:url(img/h/${p.name}-${k}.png)"></div>`).join('')}</div>`;
+  }
+  const e = atamaE(p, H, kurai, p.shurui === 'soudan' ? { T: 240, t: 96 } : {});
   for (const k of ['pc', 'sp']) fs.writeFileSync(path.join(d, `${p.name}-${k}.png`), e[k].png);
   const hon = k => e.s.map((x, i) => `<i${x.id ? ` data-h="${x.id}"` : ''} style="left:${i * e[k].haba}px;width:${e[k].haba}px;height:${e[k].gyou[i] * e[k].g}px"></i>`).join('');
   return `<div class="ha" aria-hidden="true" data-n="${e.s.length}">${['pc', 'sp'].map(k => `<div class="ha-${k}" style="width:${e[k].w}px;height:${e[k].h}px;background-image:url(img/h/${p.name}-${k}.png)">${hon(k)}</div>`).join('')}<p class="ha-na"></p></div>`;

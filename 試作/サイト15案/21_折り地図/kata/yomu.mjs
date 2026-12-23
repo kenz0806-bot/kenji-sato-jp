@@ -130,7 +130,7 @@ const KI = {
   'subsidiary-closing': { kumi: 'ue', dougu: ['s2', 'junban'] }, 'accounting-changes-2027': { kumi: 'shita', shiro: 1, dougu: ['s1', 'kessan'] }, 'jsox-guide': { kumi: 'naname', dougu: ['s3', 'zesei'] }, 'jsox-outsourcing': { kumi: 'tate', shiro: 1 },
   'ipo-audit-prep': { kumi: 'zenmen', dougu: ['s3', 'kinohi'] }, 'ipo-internal-control': { kumi: 'dan', shiro: 1 },
 };
-const dougu = na => YD[na] ? `<div class="y-dougu y-d-${na}" data-dougu="${na}" role="group" aria-label="${YD[na].dai}"><p class="y-dg-dai">${YD[na].dai}</p>${YD[na].html()}<p class="y-dg-soe">会計処理を決めるのは、貴社です。</p></div>` : '';
+const dougu = na => YD[na] ? `<link rel="stylesheet" href="css/yomu-dougu.css"><div class="y-dougu y-d-${na}" data-dougu="${na}" role="group" aria-label="${YD[na].dai}"><p class="y-dg-dai">${YD[na].dai}</p>${YD[na].html()}<p class="y-dg-soe">会計処理を決めるのは、貴社です。</p></div>` : '';
 export const setsu = (p, s, H) => { const h = H.setsu0(p, s), d = Z && Z.dougu; return d && d[0] === s.id ? h.replace(/<\/(section|div)>\n[^\n]*<\/section>$/, m => dougu(d[1]) + m) : h; };
 
 const kao = (p, H, mae = '') => `${H.michi(p)}<div class="y-dai">${H.dai1(p)}</div>${mae}`;

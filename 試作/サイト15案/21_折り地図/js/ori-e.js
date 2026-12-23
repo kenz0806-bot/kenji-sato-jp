@@ -234,7 +234,7 @@ precision highp float; layout(location=0) in vec3 a_p; uniform mat4 u_P; void ma
 
     G.kaku = function (z) {
       if (kowareta || !K) return; var o = z.o, k = kamera = ORI.kamera(z), L = HI, i;
-      narabe(o, z.tsumami === undefined ? .42 : z.tsumami, Math.min(ORI.ATSU * K.nj * .55, .013)); gl.bindBuffer(gl.ARRAY_BUFFER, buf.p); gl.bufferSubData(gl.ARRAY_BUFFER, 0, ugoku);
+      narabe(o, z.tsumami === undefined ? .42 : z.tsumami, Math.min((K.atsu || ORI.ATSU) * K.nj * .55, .013 * Math.max(1, (K.atsu || ORI.ATSU) / ORI.ATSU))); gl.bindBuffer(gl.ARRAY_BUFFER, buf.p); gl.bufferSubData(gl.ARRAY_BUFFER, 0, ugoku);
       // 光から見た範囲
       var lz = [-L[0], -L[1], -L[2]], lx = [L[1], -L[0], 0], ll = Math.hypot(lx[0], lx[1]); lx = [lx[0] / ll, lx[1] / ll, 0]; var ly = [lz[1] * lx[2] - lz[2] * lx[1], lz[2] * lx[0] - lz[0] * lx[2], lz[0] * lx[1] - lz[1] * lx[0]];
       var r = [1e9, -1e9, 1e9, -1e9, 1e9, -1e9], P = ugoku, b = [1e9, -1e9, 1e9, -1e9, 0];
