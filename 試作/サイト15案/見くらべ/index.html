@@ -48,6 +48,7 @@ header p{margin:0;color:var(--sumi2);max-width:25em;word-break:auto-phrase;text-
 .san3 label{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;border-top:1px solid var(--sen);font-size:15px}
 .san3 label:last-child{border-bottom:1px solid var(--sen)}
 .san3 select{min-height:46px;width:100%;border:0;background:var(--kami);color:var(--sumi);font-size:16px}
+.yakata .kumis{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.kumis button{min-height:44px;padding:0 16px;border:1px solid var(--sen);border-radius:2px;font-size:15px;background:none;color:inherit;cursor:pointer}.kumis button:hover{border-color:var(--ai);color:var(--ai)}.kumis button[aria-pressed=true]{border-color:var(--ai);color:var(--ai);font-weight:700}
 .yakata .kumi{margin-top:14px}.kumi b{color:var(--sumi);font-weight:700;user-select:all}
 .na b[data-kan]::after{content:attr(data-kan);display:block;width:max-content;margin-top:4px;padding:1px 6px 2px;background:var(--ai);color:var(--on);font:700 12px/1.4 var(--b)}
 .te select,.atama select{min-height:44px;border:0;background:var(--kami);color:var(--ai);font-size:15px;max-width:5.4em;cursor:pointer}
@@ -172,11 +173,11 @@ const AN=window.AN, IMA=AN.find(a=>a.n==='now'), TEN=AN.some(a=>a.ten);
 let st={page:'top',vp:'pc',narabi:'ban',hyoji:'zen',nk:[],ka:'hon'};
 try{st={...st,...JSON.parse(localStorage.getItem('kurabe')||'{}')}}catch(e){}
 if(!TEN)st.narabi='ban';
-const KAN=[['hon','本館'],['betsu','別館'],['hana','離れ']], HAJIME={hon:'15',betsu:'14',hana:'09'};
+const KAN=[['hon','本館'],['betsu','別館'],['hana','離れ']], HAJIME={hon:'15',betsu:'14',hana:'09'}, KUMI=[['15,14,09','おすすめ'],['39,40,41','水・海・空']].filter(([v])=>v.split(',').every(n=>AN.some(a=>a.n===n)));
 st.kan={...HAJIME,...(st.kan||{})}; for(const[k]of KAN)if(!AN.some(a=>a.n===st.kan[k]))st.kan[k]=HAJIME[k];
 const shimau=()=>{try{localStorage.setItem('kurabe',JSON.stringify(st))}catch(e){}};
 const e=(n,p='top',v=st.vp)=>`e/${n}${p==='hoka'?'-hoka':''}-${v}.webp`, ookii=(n,p,v=st.vp)=>`src="${e(n,p,v)}"`, ten=v=>v==null?'—':v.toFixed(1), sizuka=matchMedia('(prefers-reduced-motion:reduce)');
-const KAZU=AN.length-1; if(KAZU<38)$('#setsumei').insertAdjacentHTML('beforeend',`<br>いまは${KAZU}案。磨く前の途中版です。残りは順に足します。`);
+const KAZU=AN.length-1; if(KAZU<41)$('#setsumei').insertAdjacentHTML('beforeend',`<br>いまは${KAZU}案。磨く前の途中版です。残りは順に足します。`);
 const na=(k,p)=>(p.find(x=>x[0]===k)||[])[1];
 const seg=(k,ti,ps,id='')=>`<fieldset><legend>${ti}</legend><div class="seg">${ps.map(([v,t])=>`<label><input type="radio" name="${id}${k}" value="${v}"${st[k]===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
 
@@ -186,16 +187,18 @@ $('#kiri').innerHTML=seg('vp','画面',VP)+(TEN?seg('narabi','並び',[['ban','�
 const ya=$('#yakata'), sono=n=>AN.find(a=>a.n===n), okuSen=a=>`<select data-oku="${a.n}" aria-label="${esc(a.na)}を館に置く"><option value="">置く</option>${KAN.map(([k,t])=>`<option value="${k}">${t}に置く</option>`).join('')}</select>`;
 ya.innerHTML=`<button type="button" class="michi"><span>${KAN.map(([k])=>`${k==='hana'?'<i></i>':''}<img data-e="${k}" alt="" width="1280" height="800">`).join('')}</span></button>
 <div><h2 id="yakataDai">3つの館を、切り替える</h2><p>本館・別館・離れに置く案を選べます。はじめは、おすすめの組み合わせです。</p>
+${KUMI.length>1?`<p class="kumis" role="group" aria-label="組み合わせの例">${KUMI.map(([v,t])=>`<button type="button" data-kumi="${v}" aria-pressed="false">${t}</button>`).join('')}</p>`:''}
 <fieldset class="kan"><legend class="vh">いま見る館</legend>${KAN.map(([k,t])=>`<label><input type="radio" name="ka" value="${k}"><i></i>${t}</label>`).join('')}</fieldset>
 <div class="san3">${KAN.map(([k,t])=>`<label>${t}<select data-k="${k}">${AN.filter(a=>a.n!=='now').map(a=>`<option value="${a.n}">${a.n}　${esc(a.na)}</option>`).join('')}</select></label>`).join('')}</div>
 <p class="kumi">決まったら、この番号をお知らせください。<br><b id="kumi" aria-live="polite"></b></p></div>`;
 function tateru(){ ya.dataset.k=st.ka; const a=sono(st.kan[st.ka]);
   for(const[k]of KAN){ const m=$(`[data-e=${k}]`,ya), s=`e/${st.kan[k]}-pc.webp`; if(m.getAttribute('src')!==s)m.src=s; $(`select[data-k=${k}]`,ya).value=st.kan[k]; }
   $(`input[value=${st.ka}]`,ya).checked=true; $('.michi',ya).setAttribute('aria-label',`${na(st.ka,KAN)}の案${a.n}「${a.na}」を大きく見る`);
-  $('#kumi').textContent=KAN.map(([k,t])=>t+st.kan[k]).join('・'); }
+  $('#kumi').textContent=KAN.map(([k,t])=>t+st.kan[k]).join('・'); const ima3=KAN.map(([k])=>st.kan[k]).join(','); $$('[data-kumi]',ya).forEach(b=>b.setAttribute('aria-pressed',b.dataset.kumi===ima3)); }
 function oku(k,n){ const m=KAN.map(x=>x[0]).find(x=>st.kan[x]===n); if(m&&m!==k)st.kan[m]=st.kan[k]; st.kan[k]=n; st.ka=k; tateru(); kaku(); }
 ya.addEventListener('change',ev=>{ const x=ev.target; if(x.name==='ka'){st.ka=x.value;tateru();shimau()} else oku(x.dataset.k,x.value); });
 $('.michi',ya).onclick=()=>hiraku(st.kan[st.ka]);
+ya.addEventListener('click',ev=>{ const b=ev.target.closest('[data-kumi]'); if(!b)return; const v=b.dataset.kumi.split(','); KAN.forEach(([k],i)=>st.kan[k]=v[i]); st.ka='hon'; tateru(); kaku(); });
 
 const men=$('#men');
 men.innerHTML=AN.map((a,i)=>`<article class="a${a.n==='now'?' ima':''}" data-n="${a.n}">

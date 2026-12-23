@@ -114,7 +114,7 @@ ${m ? `<p class="u3-m">${H.nb(m.html)}</p>` : ''}${iku(p, H)}` };
   about: (p, H) => {
     const m = sec(p, 'message'), st = m.blocks[0], per = m.blocks[1];
     return { nuku: [st, per], html: `<div class="k-na">${H.dai1(p)}</div>
-<div class="t1">${per.pre ? `<p class="t1-pre">${H.text(per.pre)}</p>` : ''}<p class="t1-bun">${H.nb(st.html.replace(/。(?=.)/, '。\u200b'))}</p><figure class="t1-e"><i class="kado4" aria-hidden="true"></i>${H.gazou({ ...per.img, alt: '代表の佐藤健司' })}<figcaption><span>${per.title}</span><strong>${per.name}</strong></figcaption></figure></div>` };
+<div class="t1">${per.pre ? `<p class="t1-pre">${H.text(per.pre)}</p>` : ''}<p class="t1-bun">${H.nb(st.html.replace(/。(?=.)/, '。\u200b'))}</p><figure class="t1-e"><i class="kado4" aria-hidden="true"></i>${H.gazou({ ...per.img, alt: '代表の佐藤健司' })}<figcaption>${per.greet ? `<span class="t1-greet">${per.greet}</span>` : ''}<span>${per.title}</span><strong>${per.name}</strong></figcaption></figure></div>` };
   },
   // 事務所の名前を、紙の幅いっぱいに
   office: (p, H) => {

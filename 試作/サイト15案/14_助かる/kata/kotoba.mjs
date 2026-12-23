@@ -1,5 +1,5 @@
 // この案の言葉は、ぜんぶここ。題・最初の画面・下層の頭・404・印刷・共有の絵は、ここから読む（index.html へは node kata/top.mjs で写す）
-export const kaki = '佐藤健司公認会計士事務所がいれば、';
+export const kaki = '佐藤健司がいれば、';
 export const tsuzuki = 'めちゃめちゃ、助かる。';
 export const gyou = ['めちゃ', 'めちゃ、', '助かる。'];          // 絵にするときの切れ目
 export const sugata = '助かった。';                               // 「る」が「った」になった姿

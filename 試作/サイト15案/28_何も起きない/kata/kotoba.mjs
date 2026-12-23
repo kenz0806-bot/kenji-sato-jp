@@ -1,6 +1,6 @@
 // この案の言葉は、ここ1か所で決める。題・404・印刷・共有の絵・下層は、ここから読む
 // 替える時：ここを直す → index.html の h1 と場面の文を同じ言葉に → 書き出し
-export const KAKIDASHI = '佐藤健司のおかげで、';                 // 書き出し
+export const KAKIDASHI = '佐藤健司がいれば、';                 // 書き出し
 export const TSUZUKI = ['何も、', '起きない。'];                   // 続き。間に、水の入ったコップが立つ
 export const ICHIBUN = KAKIDASHI + TSUZUKI.join('');
 export const NA = '佐藤健司公認会計士事務所', SHIKAKU = '公認会計士・税理士', BASHO = '京都市';

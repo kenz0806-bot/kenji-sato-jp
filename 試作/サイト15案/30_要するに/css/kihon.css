@@ -238,3 +238,6 @@ html[data-nagasa=youten] .y-oru:not([data-aketa]){grid-template-rows:0fr}html[da
 :root{interpolate-size:allow-keywords}details::details-content{block-size:0;overflow-y:clip;transition:block-size var(--t3) var(--kan),content-visibility var(--t3) allow-discrete}details[open]::details-content{block-size:auto}
 @media (max-width:899px){.o{min-height:min(60svh,calc(100svh - 260px))}.u-shita{padding-top:40px}.hi{display:block;padding-top:57px}.hi .b-hito{margin-top:28px}.y-oru>div{padding-right:0;margin-right:0}}
 @media print{.o{min-height:0!important}.nokori{display:none}.y-oru{display:block}.y-oru>div{visibility:visible!important;overflow:visible}}
+
+.o-ichi{word-break:auto-phrase}
+@media (max-width:767px){.o-ichi,.o-ichi[data-naga="2"]{font-size:clamp(1.75rem,7.9vw,2.6rem)}}

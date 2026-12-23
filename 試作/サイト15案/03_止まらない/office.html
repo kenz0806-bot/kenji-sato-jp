@@ -28,13 +28,14 @@
 <script src="js/kyotsu.js" defer></script>
 <script src="js/kihon.js" defer></script>
 <script src="js/gyoumu.js" defer></script>
+<style data-rogo-css>[data-rogo]{display:flex!important;align-items:center;gap:0px}.rogo{display:block;flex:none;width:auto;height:40px;fill:currentColor;overflow:visible}.rogo-sp{display:none}@media (max-width:719px){.rogo-pc{display:none}.rogo-sp{display:block;height:34px}}@media (max-width:359px){.rogo-sp{height:30px}}</style>
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
 <span id="top"></span>
 <script>(function(h,d){var t;try{t=JSON.parse(localStorage.getItem('ks03:tomeru'))}catch(e){}if(t)h.setAttribute('data-ugoki','tomeru');addEventListener('pagereveal',function(e){if(e.viewTransition&&h.getAttribute('data-ugoki')==='tomeru')e.viewTransition.skipTransition()});window.__seki=function(){var s=d.querySelector('.ichiji svg');if(!s)return;var b=s.getBoundingClientRect(),k=b.width/1000,m=+s.getAttribute('data-migi'),W=innerWidth;if(!k)return;h.style.setProperty('--seki',((b.left+m*k)/W).toFixed(4));h.style.setProperty('--haba',(m*k/W).toFixed(4));h.style.setProperty('--hashi',Math.round(b.left/k+m))}})(document.documentElement,document)</script>
 <header class="o-ue">
-<a href="index.html" class="o-na" data-p="index"><span><span class="mji">佐<svg class="mj mj-hen" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><use class="mj-r" href="img/ji.svg#r4f50"/><use class="mj-m" href="img/ji.svg#m4f50"/></svg></span>藤<span class="mji">健<svg class="mj mj-hen" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><use class="mj-r" href="img/ji.svg#r5065"/><use class="mj-m" href="img/ji.svg#m5065"/></svg></span>司</span><small>公認会計士事務所</small></a>
+<a href="index.html" class="o-na" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg><svg class="rogo rogo-sp" viewBox="0.1 4.0 143.5 36.0" aria-hidden="true" focusable="false"><use href="img/rogo.svg#sp"/></svg></a>
 <nav class="o-an" aria-label="サイトの案内"><ul><li><a href="services.html" data-p="services">業務内容</a></li><li><a href="about.html" data-p="about" aria-current="true">事務所について</a></li><li><a href="journal.html" data-p="journal">代表ノート</a></li><li><a href="auditor.html" data-p="auditor">社外監査役</a></li><li><a href="contact.html" data-p="contact" class="o-toi">お問い合わせ</a></li></ul></nav>
 <button class="o-hiraku" type="button" aria-expanded="false" aria-controls="menyu">メニュー</button>
 </header>

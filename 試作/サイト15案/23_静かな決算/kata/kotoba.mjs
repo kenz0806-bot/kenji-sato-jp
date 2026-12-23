@@ -1,5 +1,5 @@
 // 言葉はここの1か所にまとめる。題・404・印刷・共有の絵・頭は、ここから読む
-export const KAKIDASHI = '佐藤健司のおかげで、';       // 決定。変えない
+export const KAKIDASHI = '佐藤健司がいれば、';       // 決定。変えない
 export const NARU = '決算なのに、';                     // 続きの一文の、鳴っている側。決定。変えない
 export const SHIZUKA = '静か。';                       // 続きの一文の、はじめから静かな側。決定。変えない
 export const KOPII = NARU + SHIZUKA;                    // 決算なのに、静か。

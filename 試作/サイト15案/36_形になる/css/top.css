@@ -37,7 +37,8 @@
 /* 頭 */
 [data-p=index] .a{transition:background .3s,color .3s,height .3s,padding .3s}[data-p=index] .a-hiraku{transition:margin .3s}
 html:not([data-okutta],[data-menyu]) .a{height:var(--ay);padding-inline:var(--fuchi)}
-html:not([data-okutta],[data-menyu]) .a-na{visibility:hidden}
+html:not([data-okutta],[data-menyu]) .a-na{color:var(--mizu)}
+html[data-maku=mae]:not([data-okutta],[data-menyu]) .a-na{color:var(--kuri)}
 html:not([data-okutta],[data-menyu]) .a-nav{color:var(--mizu)}html:not([data-okutta],[data-menyu]) .a :focus-visible{outline-color:currentColor}
 html:not([data-okutta],[data-menyu]) .a-hiraku{margin-left:calc(25vw - 206px)}
 html:not([data-okutta],[data-menyu]) .a-soudan{background:none;color:inherit;padding-inline:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.45em}
@@ -75,7 +76,7 @@ html[data-maku=men] .t-hyou{display:grid}
   html:not([data-okutta],[data-menyu]) .a{right:auto;width:100vw;height:var(--a);padding-right:calc(100% - var(--lx) + 14px)}
   html:not([data-okutta],[data-menyu]) .a-hiraku{color:var(--mizu)}
   html[data-maku=mae]:not([data-okutta],[data-menyu]) .a-hiraku{color:var(--kuri)}
-  html:not([data-okutta],[data-menyu]) .a-na{position:absolute}html:not([data-okutta],[data-menyu]) .a-hiraku{margin-left:auto}
+  html:not([data-okutta],[data-menyu]) .a-na{margin-right:auto}html:not([data-okutta],[data-menyu]) .a-hiraku{margin-left:auto}
 }
 
 /* 業務3つ */
@@ -87,3 +88,6 @@ html[data-maku=men] .t-hyou{display:grid}
 
 /* 相談の欄 */
 .t-soudan form{grid-template-columns:minmax(0,1fr)}.t-soudan input{width:100%;min-width:0}
+
+/* 頭にロゴが出るので、題の中の事務所名は読み上げ用にだけ置く */
+.t-hero .t-mei{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

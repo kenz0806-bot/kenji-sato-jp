@@ -2,6 +2,8 @@
 // 1つの案の、全ページの HTML を書き出す。使い方は 使い方.md
 //   node kakidashi.mjs <案のフォルダ> [--page=close-faster,contact | --gawa=gyoumu | --gawa=yomu | --gawa=top]
 // 中身：naiyou/（正本）、見た目：<案>/kata/bubun.mjs（頭・メニュー・足）と <案>/kata/kata.mjs（下層の中身）
+import { rogoIreru } from './rogo.mjs';
+import { hondanaIreru } from './hondana.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -198,13 +200,13 @@ async function main() {
       ireru('head', head(p, an, H, an.css, an.js)); if (bubun.atama) ireru('atama', naosu(bubun.atama(p, H))); if (bubun.menyu) ireru('menyu', naosu(bubun.menyu(p, H))); if (bubun.ashi) ireru('ashi', naosu(bubun.ashi(p, H)));
       const reiNai = []; for (const r of ['stock', 'control', 'ipo']) { const k = nai.length; ireru('rei-' + r, naosu(H.rei(r))); if (nai.length > k) { nai.pop(); if (!t.includes(`id="example-${r}"`)) reiNai.push('rei-' + r); } }
       t = t.replace(/<html\b[^>]*>/, m => { const c = /\sclass="[^"]*"/.exec(m); return `<html${zokusei(p, an)}${c ? c[0] : ''}>`; });
-      fs.writeFileSync(f, t); kaita++; if (nai.length) dame.push('index.html に目印が無い：' + nai.join('、'));
+      t = rogoIreru(t, dir, true); fs.writeFileSync(f, t); kaita++; if (nai.length) dame.push('index.html に目印が無い：' + nai.join('、'));
       if (reiNai.length) dame.push(`【お願い】トップの3つの業務の中に、「ご相談の例」の目印を1つずつ置く：${reiNai.map(r => `<!--kata:${r}--><!--/kata:${r}-->`).join(' ')}（決算・開示＝stock、内部統制＝control、IPO＝ipo）。いまのトップにある例3つで、下層の記事から #example-stock・#example-control が指されている。中身は道具が入れる。ふだんは題の1行だけが見え、押すと開く。見た目は .t-rei で、この案の世界に合わせる（使い方.md の2）`);
       continue;
     }
     let naka, ue, naka2, shita; try { naka = (kata.page ? kata.page(p, H) : null) ?? H.main(p); ue = bubun.atama ? naosu(bubun.atama(p, H)) : ''; naka2 = bubun.menyu ? naosu(bubun.menyu(p, H)) : ''; shita = bubun.ashi ? naosu(bubun.ashi(p, H)) : ''; } catch (e) { dame.push(`${n}：${decodeURIComponent(e.stack.split('\n').slice(0, 3).join(' ').replace(/file:\/\/\S*\//g, '')).slice(0, 260)}`); continue; }
     const t = `<!DOCTYPE html>\n<html${zokusei(p, an)}>\n<head>\n${head(p, an, H, css, js)}\n</head>\n<body>\n<a class="skip" href="#main">本文へ</a>\n<span id="top"></span>\n${ue}\n<main id="main" class="m m-${p.shurui}">\n${naosu(naka)}\n</main>\n${naka2}\n${shita}\n</body>\n</html>\n`;
-    fs.writeFileSync(path.join(dir, n + '.html'), t); kaita++;
+    fs.writeFileSync(path.join(dir, n + '.html'), hondanaIreru(rogoIreru(t, dir), dir, n)); kaita++;
   }
   // 担当への知らせ：全ページの土台（kihon.css）に、見た目がまだ無い既定の部品
   if (gawa !== 'gyoumu' && gawa !== 'yomu') {

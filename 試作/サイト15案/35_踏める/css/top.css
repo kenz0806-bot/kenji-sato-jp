@@ -65,3 +65,5 @@ html.js .r[data-e="matsu"] .r-ji{visibility:hidden}
   .r-dougu:is(:hover,:focus-visible) .z-obi{animation:nobiru .6s var(--tomaru)}
 }
 @keyframes nobiru{from{stroke-dashoffset:282}}
+/* 頭にロゴ（事務所名入り）があるので、低い画面では題の下の名前を見た目から外す */
+@media (max-width:719px) and (max-height:760px){.r-na{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}

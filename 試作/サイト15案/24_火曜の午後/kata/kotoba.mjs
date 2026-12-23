@@ -1,5 +1,5 @@
 // この案の言葉は、ここだけに置く。題・トップ・404・印刷・共有の絵・下層の頭は、ここから読む
-export const KAKI = '佐藤健司のおかげで、', TSUZUKI = '火曜の午後が、空く。', ICHIBUN = KAKI + TSUZUKI;
+export const KAKI = '佐藤健司がいれば、', TSUZUKI = '火曜の午後が、空く。', ICHIBUN = KAKI + TSUZUKI;
 export const SOBA = ['やり直しが、減るから。', '数字が1つ戻れば、CFOの会議が1つ増える。', '公認会計士が、決算を戻りにくい順番に組み直します。'];
 export const GYOUMU = {
   'closing-improvement': ['3回目の読み合わせが、消える。', '決算短信、計算書類、有価証券報告書に載る同じ数字を、1つの集計表から転記する形に。直す元が1つになります。'],
