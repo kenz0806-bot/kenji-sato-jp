@@ -1,0 +1,52 @@
+/* 売上の段階とアサーションの表。円は、重要な虚偽記載が起こりうる所 */
+main#main figure.kasane.zu1 {margin:64px 0 0;width:min(100%,420px)}
+main#main .kasane.zu1 svg {display:block;width:112.5%;max-width:none;margin-left:-6.25%;height:auto;font-family:var(--sans);color:var(--fg);letter-spacing:normal}
+main#main .kasane.zu1 figcaption {margin:20px 0 0;font:500 .8125rem/1.8 var(--sans);letter-spacing:.03em;color:var(--fg2)}
+main#main .kasane.zu1 figcaption .nb {display:inline-block}
+main#main .kasane.zu1 figcaption p {margin:0;font:inherit;letter-spacing:inherit;color:inherit}
+main#main .kasane.zu1 figcaption p+p {margin-top:10px}
+main#main .kasane.wait svg:not(.seen) .maru {fill-opacity:0}
+main#main .kasane.wait svg.seen .maru {transition:fill-opacity 1.4s ease .3s}
+main#main .kasane.wait svg.seen .maru.d2 {transition-delay:0.6s}
+main#main .kasane.wait svg.seen .maru.d3 {transition-delay:1.0s}
+main#main .kasane.wait svg.seen .maru.d4 {transition-delay:1.3s}
+main#main .kasane.wait svg.seen .maru.d5 {transition-delay:1.7s}
+main#main .kasane.wait svg.seen .maru.d6 {transition-delay:2.0s}
+main#main .kasane .nokosu {stroke-dasharray:1;stroke-dashoffset:0}
+main#main .kasane.wait svg:not(.seen) .nokosu {stroke-dashoffset:1}
+main#main .kasane.wait svg.seen .nokosu {transition:stroke-dashoffset 1.6s ease 2.6s}
+main#main .doc>.blk2:first-child {padding-top:var(--ys)!important}
+@media (max-width:700px) {main#main figure.kasane.zu1 {margin-top:48px}}
+@media (max-width:349px) {main#main .kasane .na text,main#main .kasane .maru text {font-size:16px} main#main .kasane .im,main#main .kasane .im text {font-size:14px}}
+main#main .guide-detail>div>dl.rw2+p {margin-top:36px}
+main#main .guide-detail ol.mi {list-style:none;counter-reset:mi;margin:16px 0;padding:0}
+main#main .guide-detail ol.mi li {display:grid;grid-template-columns:1.75em minmax(0,1fr);align-items:baseline;margin:4px 0 0}
+main#main .guide-detail ol.mi li::before {counter-increment:mi;content:counter(mi);font:500 .875rem/1.9 var(--en);color:var(--fg2)}
+@media print {main#main figure.kasane.zu1 {break-inside:avoid;display:grid;grid-template-columns:auto 1fr;column-gap:24px;align-items:end;width:auto;max-width:none;margin-top:32px} main#main .kasane.zu1 svg {width:345px;margin-left:-19px} main#main .guide-detail {break-inside:avoid} main#main .bd2 .pp p:has(+ .p-src) {break-after:avoid} main#main .bd2 .p-src {break-before:avoid;break-inside:avoid}}
+:root[data-jt] main.yh#main .bd2 .guide-detail {margin-top:40px !important}
+/* 原文の抜粋：出典の続きとして、押すとその場で開く。左端は、出典の名前の列にそろえる */
+:root[data-jt] main.yh#main .bd2 .guide-detail.genbun {margin:0 !important;padding-left:calc(var(--j-t)*2.2 + var(--j-n)*.9);border:0}
+:root[data-jt] main.yh#main .bd2 .genbun>summary {display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0;margin:0}
+:root[data-jt] main.yh#main .bd2 .genbun>summary>span {font:400 var(--j-n)/1.7 var(--j-sans) !important;letter-spacing:.03em !important;color:var(--fg1) !important;text-decoration:underline 1px var(--fg3);text-underline-offset:.45em}
+:root[data-jt] main.yh#main .bd2 .genbun>summary:is(:hover,:focus-visible,:active) {text-decoration:none}
+:root[data-jt] main.yh#main .bd2 .genbun>summary:is(:hover,:focus-visible,:active)>span {text-decoration-color:currentColor}
+:root[data-jt] main.yh#main .bd2 .guide-detail .sd+.sd {margin-left:0}
+:root[data-jt] main.yh#main .bd2 .genbun>summary::after {position:static;font:400 1rem/1 var(--j-sans)}
+:root[data-jt] main.yh#main .bd2 .genbun>div {padding:8px 0 16px}
+:root[data-jt] main.yh#main .bd2 .genbun .nk+.nk {margin-top:40px}
+:root[data-jt] main.yh#main .bd2 .genbun .sd+.sd {margin-top:10px}
+:root[data-jt] main.yh#main .bd2 .genbun .nk .p-src {margin-top:10px !important}
+:root[data-jt] main.yh#main .bd2 .genbun .nk .nk-m+.p-src {margin-top:4px !important}
+:root[data-jt] main.yh#main .bd2 .genbun .nk .nk-d+.p-src {margin-top:16px !important}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-m {font:500 .875rem/1.7 var(--j-sans);letter-spacing:.04em;color:var(--fg)}
+:root[data-jt] main.yh#main .bd2 .genbun blockquote {margin:8px 0 0;padding:0;border:0}
+:root[data-jt] main.yh#main .bd2 .genbun blockquote p {margin:0 !important;font-size:15px !important;line-height:1.95 !important}
+:root[data-jt] main.yh#main .bd2 .genbun blockquote .nb {display:inline}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-d {margin:12px 0 0 !important;padding:0;border:0}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-d>div {display:grid;grid-template-columns:3.4em minmax(0,1fr);row-gap:12px;padding:0;border:0}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-d>div+div {margin-top:20px}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-d dt {grid-column:1;font:500 .875rem/1.7 var(--j-sans);letter-spacing:.04em;color:var(--fg)}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-d dd {grid-column:2;margin:0;font:400 .875rem/1.7 var(--j-sans) !important;letter-spacing:.03em !important;color:var(--fg1) !important}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-d dd b {display:block;font-weight:500;color:var(--fg)}
+:root[data-jt] main.yh#main .bd2 .genbun+.guide-detail {margin-top:28px !important}
+@media print {:root[data-jt] main.yh#main .bd2 .guide-detail.genbun {break-inside:auto} :root[data-jt] main.yh#main .bd2 .genbun:not([open]) {display:none !important} :root[data-jt] main.yh#main .bd2 .genbun .nk {break-inside:avoid} :root[data-jt] main.yh#main .bd2 .genbun>summary {display:block;min-height:0;break-after:avoid}}
