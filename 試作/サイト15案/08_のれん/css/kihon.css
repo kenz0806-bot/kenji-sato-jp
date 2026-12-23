@@ -60,7 +60,7 @@ summary { list-style: none; } summary::-webkit-details-marker { display: none; }
 :is([data-p="online"], [data-p="ipo-preparation"], [data-p="jsox-outsourcing"], [data-p="lease-accounting"], [data-p="sample-closing"], [data-p="index"], [data-p="closing-improvement"], [data-p="services"], [data-p="intercompany-balances"], [data-p="aup"], [data-p="outside-cfo"], [data-p="close-faster"], [data-p="closing-outsourcing"], [data-p="accounting-changes-2027"], [data-p="fraud-investigation"], [data-p="ipo-internal-control"], [data-p="subsidiary-closing"]) { --kohida: 7; }
 :is([data-p="internal-audit"], [data-p="ipo-audit-prep"], [data-p="jsox-guide"], [data-p="jsox-ipo"], [data-p="about"]) { --kohida: 11; }
 
-/* ───── 頭：竿の上の帯。下層の見え方（トップは style.css） */
+/* ───── 頭：画面の上の帯。下層の見え方（トップは style.css） */
 .kami { view-transition-name: kami; } .migi { display: flex; gap: var(--r); align-self: stretch; align-items: center; } .kami > .yomi { display: none; }
 @media (max-width: 767px) { .migi { gap: calc(var(--k) * 2); } }
 :where(html:not([data-p="index"])) .kami { position: fixed; z-index: 40; inset: 0 0 auto; height: var(--obi); padding: 0 var(--m); display: flex; align-items: center; justify-content: space-between; background: var(--shiro); transition: height .32s var(--yuru); font-size: 15px; }
@@ -238,7 +238,7 @@ figcaption { margin-top: calc(var(--k) * 2); font-size: 14px; line-height: 24px;
 .r-audience { font-size: 16px; & > div { grid-template-columns: calc(var(--k) * 6) minmax(0, 1fr); } & dt { color: var(--usui); } }
 :is(.b-dan, .b-kurabe) .b-dl { font-size: 16px; & > div { display: block; padding: var(--k) 0; } & > div:first-child { padding-top: 0; } & dt { font-size: 14px; line-height: 24px; color: var(--usui); font-weight: 700; } }
 
-/* 表：行の倍数に、ぴたりと乗る。見出しは、送っても竿の下に残る */
+/* 表：行の倍数に、ぴたりと乗る。見出しは、送っても帯の下に残る */
 .b-hyou { max-width: calc(var(--r) * 29); margin-top: calc(var(--r) * 2) !important; & table { width: 100%; border-collapse: collapse; font-size: 16px; } & tr > * + * { min-width: 5.6em; } & caption { text-align: left; font-weight: 700; padding-bottom: calc(var(--k) * 2); }
   & :is(th, td) { text-align: left; vertical-align: top; padding: calc(var(--k) * 2) calc(var(--k) * 3) calc(var(--k) * 2) 0; text-wrap: pretty; word-break: auto-phrase; line-break: strict; } & tr > :last-child { padding-right: 0; }
   & thead th { position: sticky; top: 48px; z-index: 2; padding-block: var(--k); font-size: 14px; line-height: 24px; color: var(--usuzumi); background: linear-gradient(var(--sumi), var(--sumi)) 0 100% / 100% 2px no-repeat var(--shiro); vertical-align: bottom; }

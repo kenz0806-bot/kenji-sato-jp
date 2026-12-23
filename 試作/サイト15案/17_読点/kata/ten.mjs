@@ -6,6 +6,7 @@
 //   ookiiTen(p)     ページの頭に置く、巨大な点
 import fs from 'node:fs';
 import '../js/ten.js';
+import { ATAMA } from './kotoba.mjs';
 const { Ten } = globalThis;
 const TSUME = JSON.parse(fs.readFileSync(new URL('./tsume.json', import.meta.url), 'utf8'));
 
@@ -118,7 +119,7 @@ export function dounyu(p, H) {
 }
 // 頭：いる場所｜札 → 題（点を軸に）→ 左に、だれが・いつ → 導入
 export const atama0 = (p, H, naka = '', men = menwari(p)) => `<header class="d-atama men-${men[3]}" style="${daiSun(p)};--hb:${ten(p).haba.toFixed(3)};--tk:${tenTakasa(p)};${menStyle(men)}">
-<div class="d-men">${H.michi(p)}${H.dai1(p)}${ookiiTen(p, { men: men[3] })}<div class="d-soba">${H.chosha(p)}${naka}</div></div>
+<div class="d-men">${H.michi(p)}${H.dai1(p)}${ookiiTen(p, { men: men[3] })}<div class="d-soba">${H.chosha(p)}${naka}</div>${ATAMA[p.name] ? `<p class="d-hitokoto">${[].concat(ATAMA[p.name]).map((s, i, L) => L.length > 1 ? `<span class="nb">${s}</span>` : s).join('')}</p>` : ''}</div>
 ${dounyu(p, H)}${H.atamazu(p)}</header>`;
 /* ---------- 章の頭の面 ----------
    はじめの章を除き、字の量の多い章から2つ（できるだけ、となり合わない）を選び、題を大きく、点を大きく、面を敷く。点の大きさは、その章の字の量。

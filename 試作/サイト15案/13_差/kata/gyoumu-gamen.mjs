@@ -1,9 +1,10 @@
 // 業務の側：ページごとの最初の画面と、節の並び
 import { GM, naga, n2, st, hasamu, S, miru, nuki, br, ba, midashi, shiro, nagare, awase, bamen, toi, shitsumon, hito, kangae, owari, mokuji, tewatashi } from './gyoumu-bamen.mjs';
 import * as D from './gyoumu-dougu.mjs';
+import { soeru } from './kotoba.mjs';
 
 const ga = (p, H, naka, cls = '') => `<div class="ga ga-${p.name} ${cls}">${H.michi(p)}${naka}</div>`;
-const dai = (p, H) => `<h1 class="d-dai">${H.dai(p.hero.h1, p.hero.kire)}</h1>`;
+const dai = (p, H) => soeru(p, `<h1 class="d-dai">${H.dai(p.hero.h1, p.hero.kire)}</h1>`);
 const daiEi = (p, H) => `<h1 class="d-dai d-gyaku"><span class="d-ei" lang="en">${p.hero.en}</span><span><span class="vh">（</span>${p.hero.h1}<span class="vh">）</span></span></h1>`;
 const taishou = (p, H) => { const b = miru(p.hero.lead, 'dl', 'audience'); return b ? b.items.map(i => `<p class="ga-tai"><b>${i.dt}</b><span>${i.dd}</span></p>`).join('') : ''; };
 const leadP = p => p.hero.lead.filter(b => b.type === 'p').flatMap(b => br(b.html));
@@ -137,7 +138,7 @@ export const gamen = {
   about: (p, H) => {
     const m = S(p, 'message'), sta = miru(m.blocks, 'p', 'state'), pe = miru(m.blocks, 'person'), sg = miru(m.blocks, 'p', 'sign'), [x, y] = H.text(sta.html).split('。').filter(Boolean).map(v => v + '。'), kodomo = m.children[0], pr = S(p, 'principles'), pf = S(p, 'profile'), of = S(p, 'office'), te = S(p, 'terms');
     const poem = pr.blocks.filter(b => b.role === 'poem'), say = miru(pr.blocks, 'p', 'say'), ce = miru(pr.blocks, 'p', 'copy-en'), cp = miru(pr.blocks, 'p', 'copy'), vn = miru(pr.blocks, 'figure'), cr = miru(pr.blocks, 'compare', 'creed'), pp = miru(pf.blocks, 'person');
-    return `<div class="ga ga-about"><div class="hinata" aria-hidden="true"></div>${H.michi(p)}<h1 class="ab-dai">${H.dai(br(p.hero.h1).join(''))}<span class="d-ei" lang="en">${p.hero.en}</span></h1>
+    return `<div class="ga ga-about"><div class="hinata" aria-hidden="true"></div>${H.michi(p)}${soeru(p, `<h1 class="ab-dai">${H.dai(br(p.hero.h1).join(''))}<span class="d-ei" lang="en">${p.hero.en}</span></h1>`)}
 <p class="ab-shu"><span>${H.nb(x)}</span><span>${H.nb(y)}</span></p>
 <figure class="ab-e"><img src="img/profile.jpg" alt="${H.attr(pe.img.alt)}" width="480" height="640" fetchpriority="high"><figcaption><strong>${pe.name}</strong><span>${pe.title}</span></figcaption></figure></div>`
       + mokuji(p, H) + `<div class="hon hiru" data-yomu>

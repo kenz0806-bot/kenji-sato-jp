@@ -1,6 +1,7 @@
 // 業務の側の型：services・業務12枚・about・office・profile・candidate・auditor・outside-auditor・contact
 // 文は正本（p.hero・p.sections・p.after）から取る。ここで足した短い言葉は、道具の札・見出し・結果の文だけ
 import { ou } from './bubun.mjs';
+import { soe, oru } from './kotoba.mjs';
 export const css = ['css/gyoumu.css'], js = ['js/gyoumu.js'];
 
 let H, P;                                                                       // 道具と、いま書いているページ
@@ -40,7 +41,8 @@ const iro = (x, y, hajime = 'ai') => (x + y) % 2 ? (hajime === 'ai' ? 'ka' : 'ai
 
 // ── 題まわり ──────────────────────────────────
 const michi = p => H.michi(p).replace('d-michi', 'g-michi');
-const h1 = (p, cls = 'm2', kire) => { const h = p.hero, vh = h.vh ? `<span class="vh">${h.vh}</span>` : '', ji = /tategaki/.test(cls) ? ` style="--ji:${Math.max(...(kire || [h.h1]).map(t => [...t].length))}"` : ''; return `<h1 class="${cls}"${ji}>${h.enMain ? `<span lang="en">${h.en}</span>${vh}` : ou(H.dai(h.h1, kire || h.kire || h.h1Kire)) + vh}</h1>`; };
+const soeru = p => soe[p.name] ? `<p class="uri-soe">${oru(soe[p.name])}</p>` : '';                       // 題のすぐ下に添える1行
+const h1 = (p, cls = 'm2', kire) => { const h = p.hero, vh = h.vh ? `<span class="vh">${h.vh}</span>` : '', ji = /tategaki/.test(cls) ? ` style="--ji:${Math.max(...(kire || [h.h1]).map(t => [...t].length))}"` : ''; return `<h1 class="${cls}"${ji}>${h.enMain ? `<span lang="en">${h.en}</span>${vh}` : ou(H.dai(h.h1, kire || h.kire || h.h1Kire)) + vh}</h1>${soeru(p)}`; };
 const taishouSha = p => { const d = L(p.hero.lead).find(b => b.role === 'audience'); return d ? H.block(d) : ''; };
 const leadP = p => L(p.hero.lead).filter(b => b.type === 'p' && b.role !== 'state').map(b => H.block(b)).join('');
 const eyebrow = p => p.hero.label ? `<p class="g-fuda" lang="en">${p.hero.label}</p>` : '';
@@ -394,7 +396,7 @@ PG['about'] = p => {
   const ab = (k, t, m = '') => `${m}<a class="ab-oshi" href="#message" data-kaesu="#ab${k}"><span class="tategaki">${t.split('|').map(x => `<span class="nb">${x}</span>`).join('')}</span>${masu}</a>`;
   const abU = (k, n, b, kire) => { const t = T(pm.filter(x => !x.role)[n - 1].html).split(/(?<=。)/)[b]; return `<a class="ab-oshi" href="#message" data-kaesu="#ab${k}"><span class="tategaki">${H.dai(t, kire)}</span>${masu}</a>`; };
   const men = [
-    { c: 'ai', pc: [0, 0, 63.7, 16], sp: [0, 0, 74, 33], cls: 'hito-dai', n: `${michi(p)}<h1><span class="en-chi" lang="en">About</span><span class="vh">　</span><span class="nb">佐藤健司<small>（さとうけんじ）</small>と</span><br><span class="nb">事務所について</span></h1>` },
+    { c: 'ai', pc: [0, 0, 63.7, 16], sp: [0, 0, 74, 33], cls: 'hito-dai', n: `${michi(p)}<h1><span class="en-chi" lang="en">About</span><span class="vh">　</span><span class="nb">佐藤健司<small>（さとうけんじ）</small>と</span><br><span class="nb">事務所について</span></h1>${soeru(p)}` },
     { ...futae('ka', ab(1, 'バックオフィスは、|単なるコストセンターでは|ありません。', `${H.mado([me.id, ...L(me.ids)].filter(Boolean))}`), abU(1, 4, 1, ['管理部門という', '土台があるからこそ、', '会社は挑戦できます。']), { id: 'ab1', tsui: 'ab2', jiku: 'tate' }), pc: [63.7, 0, 36.3, 84], sp: [74, 0, 26, 67], cls: 'kaesu futa-bun' },
     { c: 'ai', pc: [36.3, 16, 27.4, 34], sp: [26, 33, 48, 17] }, { c: 'ka', pc: [36.3, 50, 27.4, 34], sp: [26, 50, 48, 17] },
     { c: 'ka', pc: [36.3, 16, 27.4, 68], sp: [26, 33, 48, 34], ue: true, cls: 'shashin', n: shashin() },
@@ -750,7 +752,7 @@ PG['contact'] = p => {
   const no = kiri(/<noscript>[\s\S]*?<\/noscript>/), fo = kiri(/<form[\s\S]*?<\/form>/), dn = kiri(/<div class="f-todoita"[\s\S]*?<\/div>/), ma = kiri(/<div class="f-mail"[\s\S]*$/), id = html.slice(0, html.indexOf('<noscript>'));
   const hito = hj.blocks.find(b => b.type === 'person'), ho = hj.blocks.filter(b => b !== hito);
   return `<div class="seki" data-seki><div class="seki-naka">
-<header class="ai a-toi"><div class="toi-hidari2">${michi(p)}<h1 class="m2">${p.hero.h1}</h1><div class="toi-lead">${H.blocks(ld)}</div></div><p class="mukai-ji" data-mukai aria-hidden="true"></p></header>
+<header class="ai a-toi"><div class="toi-hidari2">${michi(p)}<h1 class="m2">${p.hero.h1}</h1>${soeru(p)}<div class="toi-lead">${H.blocks(ld)}</div></div><p class="mukai-ji" data-mukai aria-hidden="true"></p></header>
 <section${setsuAt(f, 'ka toi-kami')}>${H.mado(f.ids)}${id}${no}<div class="kaesu saigo" data-saigo><div class="omote ka">${fo}</div><div class="ura ai">${dn}</div></div></section>
 </div></div>
 <div class="mail-men ka">${ma}</div>` + hon([

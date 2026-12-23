@@ -1,4 +1,4 @@
-/* 案03 業務の側：道具の小さな共通の手。window.G だけを外に出す */
+/* 業務の側：道具の小さな共通の手。window.G だけを外に出す */
 (function () {
   'use strict';
   var d = document;

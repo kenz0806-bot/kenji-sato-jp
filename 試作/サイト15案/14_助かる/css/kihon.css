@@ -52,7 +52,7 @@ a[data-yonda]:not(.tobira):not(.d-tsugi a)::before{opacity:.55}
 .ka{--ka-bai:1;background-color:var(--kami);overflow:hidden}
 @media (max-width:760px){.ka{--ka-bai:.625}}
 .ka-e{position:absolute;left:0;top:0;width:100%;height:100%;transform:rotate(.001deg);object-fit:none;object-position:0 0;pointer-events:none}
-.tatta .ka-e{object-fit:fill}
+.ka-e{visibility:hidden}.tatta .ka-e{object-fit:fill;visibility:visible}
 .go{display:block;flex:none;width:calc(var(--w)*var(--e));height:calc(var(--t)*var(--e));max-width:none;overflow:visible}
 .men svg{--ka-u:color-mix(in srgb,var(--kami) calc(35% + 50%*var(--koi)),#fff);--ka-f:color-mix(in srgb,var(--kami) calc(60%*var(--koi)),#fff);--ka-s:color-mix(in srgb,#5E6B82 calc(62% - 62%*var(--koi)),rgba(0,0,0,calc(.55*var(--koi))))}
 .men svg [data-h]{fill:var(--ka-u)}
@@ -72,6 +72,7 @@ html.js .men:not(.seishi):not(.tatta) svg:has([data-h]){animation:ka-miseru 0s 3
 .a-na{margin-right:auto!important;display:flex;align-items:baseline;gap:20px;min-width:0}
 .a-na a{font-weight:700;font-size:15px;letter-spacing:-.01em;line-height:44px;white-space:nowrap}
 .a-na::after{content:attr(data-setsu);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.a a[data-p]{--k:inherit;--ki:inherit}
 .a-nav ul{display:flex}
 .a-nav a,.a-hiraku{display:block;padding:0 14px;line-height:44px;background:linear-gradient(currentColor,currentColor) 14px 33px/0 2px no-repeat;transition:background-size .35s var(--suu)}
 .a-nav a:hover,.a-nav a[aria-current],.a-nav .a-koko,.a-hiraku:hover{background-size:calc(100% - 28px) 2px}
@@ -86,6 +87,7 @@ html[data-p="contact"] .a-tobira .tobira{background:none!important;color:inherit
 @media (max-width:1000px){.a-nav{display:none}}
 @media (max-width:760px){.a-na a{font-size:14px}.a-na::after{display:none}.a .tobira{min-width:0;padding:0 12px;font-size:13px}.a-hiraku{padding:0 10px;margin-right:4px}.a-hiraku:hover{background-size:0 2px}
 html[data-p="index"]:not(.a-oriru) .a-tobira{display:none}html[data-p="index"]:not(.a-oriru) .a-hiraku{margin-right:-10px}}
+@media (max-width:380px){.a-na a{font-size:12.5px;letter-spacing:-.04em}.a .tobira{padding:0 8px;font-size:12px}.a-hiraku{padding:0 6px}}
 html:not(.js) .a{position:absolute}
 
 /* ---- 全ページの一覧と、探す ---- */
@@ -122,7 +124,7 @@ mark{background:var(--saki);color:inherit}
 .men-a .ka{position:absolute;inset:0}
 .men-go{--e:min(340px,calc((100cqw - 2*var(--fuchi))/var(--w1)));position:absolute;left:var(--fuchi);bottom:44px;display:flex;gap:calc(var(--e)*.05)}
 .men-soe{position:absolute;margin:0;right:var(--fuchi);top:118px;font-weight:600;font-size:20px;line-height:1.6;letter-spacing:-.02em}
-@media (max-width:760px){.men-go{--e:min(150px,calc((100cqw - 2*var(--fuchi))/var(--w2)),calc(230px/(var(--n)*.99)));bottom:36px}.men-tate .men-go{flex-direction:column}.men-soe{left:var(--fuchi);right:auto;top:auto;bottom:calc(36px + min(150px,calc((100cqw - 40px)/var(--w2)))*.95 + 22px);font-size:16px}}
+@media (max-width:760px){.men-go{--e:min(150px,calc((100cqw - 2*var(--fuchi))/var(--w2)),calc(230px/(var(--n)*.99)));bottom:36px}.men-tate .men-go{flex-direction:column}.men-soe{left:var(--fuchi);right:auto;top:auto;bottom:calc(36px + min(150px,calc((100cqw - 40px)/var(--w2)))*.95 + 22px);font-size:16px}.men-tate .men-soe{bottom:calc(36px + min(150px,calc((100cqw - 40px)/var(--w2)),calc(230px/(var(--n)*.99)))*var(--n)*.99 + 14px)}}
 .d-atama{position:relative;z-index:1;padding:var(--a) var(--fuchi) 0}
 .d-atama::before{content:"";float:left;width:0;height:calc(var(--atama) - var(--a))}
 .d-michi,.d-label,.d-dai,.d-dai2,.d-en{color:var(--ki)}
@@ -133,6 +135,7 @@ mark{background:var(--saki);color:inherit}
 .d-label{float:right;margin:0;font:500 14px/28px var(--su);position:relative;top:-28px}
 .d-dai{padding-top:10px;font-size:44px;line-height:56px;max-width:1240px}
 .d-dai2{margin:6px 0 0;font-weight:600;font-size:20px;line-height:32px}
+.d-dai2 br{display:none}
 .d-en{margin:4px 0 0;font:500 14px/24px var(--su)}
 .d-lead{clear:both;padding-top:56px;margin-left:var(--hida);max-width:760px;font-size:20px;line-height:1.85;font-weight:500}
 .d-lead p:last-child{margin-bottom:0}

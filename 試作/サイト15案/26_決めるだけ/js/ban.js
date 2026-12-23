@@ -101,7 +101,7 @@ vec4 mieru(vec2 p,float px,out float edge){
   vec3 sk=uSky*ao*(.55+.45*up)*(ana>.5?.62:1.),sn=(1.-uSky)*e*hi*(ana>.5?0.:1.);
   vec3 c=ks*(sk+sn)+te*ks*.9;float ov=max(max(c.r,c.g),c.b)-1.;if(ov>0.)c+=ov*.7;
   vec3 T=toS(c),bg=min(uMen*(1.+tsubu(p)),1.);
-  vec3 q=mix((T-bg)/max(1.-bg,vec3(.02)),1.-T/bg,step(T,bg));float a=mt>.5?1.:clamp(max(max(q.r,q.g),q.b),0.,1.);
+  vec3 q=mix((T-bg)/max(1.-bg,vec3(.02)),1.-T/bg,step(T,bg));float a=mt>.5||z>.05?1.:clamp(max(max(q.r,q.g),q.b),0.,1.);
   return vec4(clamp(T-(1.-a)*bg,vec3(0.),vec3(a)),a);}
 void main(){
   float px=1./(uBai*uK),ed;vec2 p=vec2(gl_FragCoord.x,uTaka-gl_FragCoord.y)*px+uO;vec4 c=vec4(0.);int n=1;
@@ -115,8 +115,8 @@ void main(){
   // 組み立ては裏で進めてもらい、できたら知らせる
   function program(gl, dekita) {
     var x = gl.getExtension('KHR_parallel_shader_compile'), p = gl.createProgram(), f; [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (y) { var s = gl.createShader(y[0]); gl.shaderSource(s, y[1]); gl.compileShader(s); gl.attachShader(p, s); f = s; });
-    gl.linkProgram(p); (function matsu(n) { if (x && !gl.getProgramParameter(p, x.COMPLETION_STATUS_KHR) && n < 900) return setTimeout(function () { matsu(n + 1); }, 16);
-      if (gl.isContextLost() || !gl.getProgramParameter(p, gl.LINK_STATUS)) { console.warn('ban', gl.getShaderInfoLog(f) || gl.getProgramInfoLog(p)); return dekita(null); } dekita(p); })(0);
+    gl.linkProgram(p); var matsu = function (n) { if (x && !gl.getProgramParameter(p, x.COMPLETION_STATUS_KHR) && n < 900) return setTimeout(function () { matsu(n + 1); }, 16);
+      if (gl.isContextLost() || !gl.getProgramParameter(p, gl.LINK_STATUS)) { console.warn('ban', gl.getShaderInfoLog(f) || gl.getProgramInfoLog(p)); return dekita(null); } dekita(p); }; setTimeout(function () { matsu(0); }, 0);
   }
   var SHURUI = { h: 0, m: 1, w: 2, l: 3 };
   // 影・側面・照り返しが届く範囲（世界の座標）

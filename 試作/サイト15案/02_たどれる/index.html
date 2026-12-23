@@ -70,7 +70,8 @@ if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduc
     <div class="text">
       <h1><!--kotoba:h1--><small class="mei">佐藤健司公認会計士事務所</small><span class="lead">佐藤健司が<wbr>いれば、</span><span class="ans"><span>どこまで</span><span>聞かれても、</span><br><span>平気。</span></span><!--/kotoba:h1--></h1>
       <div class="who">
-        <p><span>上場企業・上場準備企業の</span><span>決算・開示、</span><span>内部統制・J-SOX、</span><span>IPO準備の</span><span>実務支援。</span></p>
+        <!--kotoba:soba--><p class="soba bun">「その根拠は？」の3つ目で、いつも詰まる。監査で聞く側にいた公認会計士が、決算と開示の根拠を、聞かれる順に残します。</p><!--/kotoba:soba-->
+        <p class="nani"><span>上場企業・上場準備企業の</span><span>決算・開示、</span><span>内部統制・J-SOX、</span><span>IPO準備の</span><span>実務支援。</span></p>
         <p class="meta">京都　公認会計士・税理士　佐藤 健司</p>
       </div>
     </div>
@@ -80,6 +81,7 @@ if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduc
     <b class="fallnum" aria-hidden="true">406</b>
     <div class="text">
       <h2>決算・開示支援</h2>
+      <!--kotoba:closing-improvement--><p class="dai">3つ目の質問にも、資料がある。</p><p class="bun">在庫の評価額なら、出荷の記録、売れる見込み、承認した人が確かめた点まで。1つの文書でたどれる形にします。</p><!--/kotoba:closing-improvement-->
       <p class="q"><span>この <b>1,284</b> は、</span><span>どこから来たか。</span></p>
       <dl>
         <div><dt>いま</dt><dd>担当者に聞かないと、分からない。</dd></div>
@@ -94,7 +96,16 @@ if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduc
     <b class="fallnum" aria-hidden="true">196</b>
     <div class="text">
       <h2>内部統制・J-SOX</h2>
+      <!--kotoba:jsox-ipo--><p class="dai">「見ました」に、記録がついている。</p><p class="bun">評価範囲を選んだ理由、抽出の件数の決め方、だれがいつ見たか。あとで聞かれる所を、先に手順と記録の様式にします。</p><!--/kotoba:jsox-ipo-->
       <p class="q"><span><b>406</b> を、誰が、</span><span>いつ確かめたか。</span></p>
+    </div>
+  </section>
+
+  <section class="floor" id="f3" data-floor="3" data-tone="blue">
+    <b class="fallnum" aria-hidden="true">8</b>
+    <div class="text">
+      <p class="na">内部統制・J-SOX</p>
+      <p class="q"><span>帳簿は <b>196</b>。</span><span>数えたら <b>188</b>。</span></p>
       <dl>
         <div><dt>いま</dt><dd>評価の作業まで、手が回らない。</dd></div>
         <div><dt>担うこと</dt><dd>文書化と評価作業の<wbr>一部を担う。</dd></div>
@@ -104,24 +115,11 @@ if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduc
     </div>
   </section>
 
-  <section class="floor" id="f3" data-floor="3" data-tone="blue">
-    <b class="fallnum" aria-hidden="true">8</b>
-    <div class="text">
-      <h2>不正調査・不正対応</h2>
-      <p class="q"><span>帳簿は <b>196</b>。</span><span>数えたら <b>188</b>。</span></p>
-      <dl>
-        <div><dt>いま</dt><dd>どこまで調べるか、迷っている。</dd></div>
-        <div><dt>担うこと</dt><dd>疑いと、確認できた事実を分ける。</dd></div>
-        <div class="goal"><dt>目指す状態</dt><dd><span>事実と再発防止策を、</span><span>説明できる。</span></dd></div>
-      </dl>
-      <a class="more" href="fraud-investigation.html" data-p="fraud-investigation"><span>不正調査・不正対応を</span>詳しく見る</a>
-    </div>
-  </section>
-
   <section class="floor" id="f4" data-floor="4" data-tone="dark">
     <b class="fallnum" aria-hidden="true">60</b>
     <div class="text">
       <h2>IPO準備支援</h2>
+      <!--kotoba:ipo-preparation--><p class="dai">審査の質問に、もう下書きがある。</p><p class="bun">売上をどの期に計上したか。その判断と、契約の条項や取引の記録を申請期の前から残し、回答の案につなげます。</p><!--/kotoba:ipo-preparation-->
       <p class="q"><span>この <b>8</b> を、</span><span>いつまでに直すか。</span></p>
       <dl>
         <div><dt>いま</dt><dd>何から始めるか、決めかねている。</dd></div>
@@ -135,11 +133,13 @@ if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduc
   <section class="floor person" id="about" data-floor="5" data-tone="light">
     <div class="text">
       <h2><span>数えたのは、</span><span>人です。</span></h2>
+      <div class="naze"><!--kotoba:naze--><p class="dai">次に何を聞かれるか、見当がつく。</p><p class="bun">監査する側が何を根拠に判断するのかを、<span class="nw">PwC Japan有限責任監査法人</span>での<span class="nw">約9年</span>で学びました。統括主査として上場企業の監査の現場をまとめ、いまは、答える会社の側にいます。</p><!--/kotoba:naze--></div>
       <img src="profile.jpg" width="480" height="640" alt="代表の佐藤健司">
       <div class="bio">
         <p class="say"><span>困りごとが</span><span><span>「助かった」に</span><span>変わる瞬間が、</span></span><span><span>この仕事で</span><span>いちばんの喜びです。</span></span></p>
         <p class="nm">佐藤 健司<small><span>さとう けんじ　</span><span>公認会計士・税理士</span></small></p>
         <p class="cv"><span class="w"><span class="nw">PwC Japan有限責任監査法人</span>に約9年。</span><span class="w">上場企業の財務諸表監査と</span><span class="w"><span class="nw">内部統制監査（J-SOX）</span>を</span><span class="w">統括主査として担当。</span></p>
+        <!--kotoba:shoumei--><p class="chui">監査証明は行いません。</p><!--/kotoba:shoumei-->
         <a class="more" href="about.html#profile" data-p="about">代表プロフィールを見る</a>
       </div>
     </div>
@@ -205,6 +205,7 @@ if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduc
         <li>内部監査の外部委託</li>
         <li>社外CFO<small>中小企業の方も</small></li>
         <li>AUP業務<small>合意された手続</small></li>
+        <li>不正調査・不正対応</li>
         <li>AI・ITの活用</li>
       </ul>
       <a class="more" href="services.html#other" data-p="services">そのほかの支援を見る</a>
@@ -221,6 +222,7 @@ if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduc
 
     <section class="flow" id="flow">
       <h2>進め方</h2>
+      <div class="hajime"><!--kotoba:hajimari--><p class="q">どの質問で、止まりましたか。</p><p class="bun">どの科目で、何と聞かれたか。それだけで十分です。金額も、根拠の資料も、はじめは要りません。</p><a class="btn" href="contact.html#form" data-p="contact">この質問を相談する</a><!--/kotoba:hajimari--></div>
       <ol>
         <li>
           <h3>初回のご相談</h3>
@@ -256,8 +258,11 @@ if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduc
       <input id="rest" name="rest" type="text" maxlength="28" autocomplete="off" enterkeyhint="done" placeholder="続きを、お聞かせください。" aria-describedby="askmemo">
       <a class="btn" href="contact.html#form" data-p="contact" data-okuru-kara="#rest">この一文で相談する</a>
     </form>
-    <p id="askmemo"><span class="w">一文でも構いません。</span><span class="w">初回のご相談は</span><span class="w">30〜60分・オンラインです。</span><span class="w">ここに書いた文は</span><span class="w">送信されません。</span><span class="w">次の画面の</span><span class="w">ご相談フォームに、</span><span class="w">そのままお書きください。</span></p>
+    <p id="askmemo"><span class="w">一文でも構いません。</span><span class="w">初回のご相談は</span><span class="w">30〜60分・オンラインです。</span><span class="w">ここに書いた文は</span><span class="w">送信されません。</span><span class="w">次の画面の</span><span class="w">ご相談フォームに、</span><span class="w">そのままお書きください。</span><!--kotoba:kakanai--><span class="chui bun">公表前の情報、顧客・取引先の名称、関係者の氏名は書かずにお送りください。</span><!--/kotoba:kakanai--></p>
   </section>
+
+  <!-- いちばん下の、白い床 -->
+  <section class="yuka" id="yuka"><div><!--kotoba:yoin--><p class="hei">平気。</p><p class="yoin">次のご質問を、どうぞ。</p><!--/kotoba:yoin--></div></section>
 </main>
 
 <!--kata:menyu-->

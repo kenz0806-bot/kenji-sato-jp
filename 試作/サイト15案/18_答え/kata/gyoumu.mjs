@@ -8,8 +8,8 @@ import * as KOTOBA from './kotoba.mjs';
 
 export const css = ['css/gyoumu.css'], js = ['js/gyoumu.js'];
 const L = x => x || [];
-// 題のそばに添える1行（設計書の確定版）。kotoba.mjs に soe が入ったら、そちらを使う
-const SOE = { 'closing-improvement': '答えは、3行にしておく。', 'jsox-ipo': '不備には、直し方まで答える。', 'ipo-preparation': '「足りるのか」から、話を始める。', contact: '質問になっていなくても、どうぞ。', about: '「わからない」と言える相手。', ...(KOTOBA.soe || {}) };
+// 題のそばに添える1行は kotoba.mjs から読む
+const SOE = KOTOBA.soe;
 
 // ════ ① 最初の画面の絵 ════
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');

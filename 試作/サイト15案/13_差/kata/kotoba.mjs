@@ -29,4 +29,6 @@ export const KOTOBA = {
 };
 export const taira = s => s.replace(/[/|]/g, '');
 export const nb = s => s.split('|').map(g => g.split('/').map(b => `<span class="nb">${b}</span>`).join('')).join('<br>');
+// 下層の題のすぐ下に、小さな1行を添える。言葉が決まっているページだけ、題と1つの箱に入る
+export const soeru = (p, dai) => { const s = KOTOBA.sita[p.name]; return s ? `<div class="d-kumi">${dai}<p class="d-sita">${nb(s)}</p></div>` : dai; };
 export const tsuzuki = KOTOBA.tsuzuki.map(g => g.join('')).join('');

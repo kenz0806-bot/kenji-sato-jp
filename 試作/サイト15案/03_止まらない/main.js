@@ -1,4 +1,4 @@
-/* 案03 トップの動き。時計は1本だけ。赤い人は、いつも1人。人が消えているあいだは、画面のどこも動かない */
+/* トップの動き。時計は1本だけ。赤い人は、いつも1人。人が席を離れているあいだは、画面のどこも動かない */
 import { maku, sugata, sen, ATAMA } from './glyphs.js';
 const d = document, h = d.documentElement, KS = window.KS, C = h.classList, NS = 'http://www.w3.org/2000/svg';
 const $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)];
@@ -14,14 +14,13 @@ const mawasu = () => { if (iku || window.__manual || d.hidden) return; maeno = p
 window.__tick = (dt = 1 / 60, n = 1) => { cancelAnimationFrame(iku); iku = 0; for (let i = 0; i < n; i++) susumu(dt); };
 d.addEventListener('visibilitychange', () => { if (!d.hidden) mawasu(); });
 
-/* ── 最初の画面：人が走って来て、字に乗る ── */
-const ba = $('.hajime'), kao = $('.h-kao'), yami = $('.yami'), ko = $('.ko'), na = $('.o-na'), ya = $('.ya', kao), shi = $$('.shi rect', kao), moto = shi.map(r => ['x', 'y', 'width', 'height'].map(k => r.getAttribute(k)));
-let M = null, t = 0, naniga = '', hito = null, nami = null, naX = 0;
+/* ── 最初の画面：脇に立っていた人が、走って字に乗る ── */
+const ba = $('.hajime'), kao = $('.h-kao'), yami = $('.yami'), ko = $('.ko'), ya = $('.ya', kao), shi = $$('.shi rect', kao), moto = shi.map(r => ['x', 'y', 'width', 'height'].map(k => r.getAttribute(k)));
+let M = null, t = 0, naniga = '', hito = null, nami = null;
 const waku = (r, q) => { r.setAttribute('x', q[0].toFixed(1)); r.setAttribute('y', q[1].toFixed(1)); r.setAttribute('width', (q[2] - q[0]).toFixed(1)); r.setAttribute('height', (q[3] - q[1]).toFixed(1)); };
 function hakaru() {
   const Z = kao.offsetWidth, cy = kao.offsetTop, W = ba.clientWidth;
-  M = maku({ W, Z, cx: kao.offsetLeft, cy, G: cy + .949 * Z, ten: 6, semai: W < 760 });
-  const b = $('.mji', na); naX = b ? b.getBoundingClientRect().left : 0;
+  M = maku({ W, Z, cx: kao.offsetLeft, cy, G: cy + .949 * Z, ten: 6 });
 }
 /* 書き出しを、動いているあいだだけ1字ずつ重ねる（元の文はそのまま残し、色だけ消す） */
 function kasaneru() {
@@ -33,24 +32,24 @@ function kasaneru() {
 }
 function kaku(E) {
   hito[1].setAttribute('d', E.d); shi.forEach((r, i) => waku(r, E.shita[i]));
-  yami.style.transform = `translateX(${E.kabe.toFixed(1)}px)`; if (E.kabe > naX) C.add('kita');
+  yami.style.transform = `translateX(${E.kabe.toFixed(1)}px)`;
   for (const l of nami.L) l.e.style.transform = `translate(${l.x.toFixed(2)}px,${(l.y + E.moji(l.m, l.n) * nami.em).toFixed(2)}px)`;
 }
 function hajimeru(nani) {
   if (!ugoku()) return owaru(); if (naniga) owaru();
   hakaru(); hito = svg('hashiru'); ba.append(hito[0]); nami = kasaneru(); naniga = nani; t = 0;
-  C.remove('mae', 'inai', 'kita'); C.add(nani); if (nani === 'hane') C.add('kita'); kaku((nani === 'hane' ? M.haneru : M)(0)); mawasu();
+  C.remove('mae', 'inai'); C.add(nani); kaku((nani === 'hane' ? M.haneru : M)(0)); mawasu();
 }
 function owaru() {
-  C.remove('mae', 'inai', 'kuru', 'hane', 'kita', 'wakete'); if (hito) hito[0].remove(); if (nami) nami.o.remove(); hito = nami = null; naniga = ''; yami.style.transform = '';
+  C.remove('mae', 'inai', 'kuru', 'hane', 'wakete'); if (hito) hito[0].remove(); if (nami) nami.o.remove(); hito = nami = null; naniga = ''; yami.style.transform = '';
   shi.forEach((r, i) => ['x', 'y', 'width', 'height'].forEach((k, j) => r.setAttribute(k, moto[i][j])));
 }
 shigoto.push(dt => { if (!naniga) return false; t += dt; const E = (naniga === 'hane' ? M.haneru : M)(t); if (E.iru) { owaru(); return false; } kaku(E); return true; });
-/* 長く押すと、人がいなくなって、字も画面も止まる。離すと、また走って来る。短く押すと、跳ねる */
+/* 長く押すと、人が席を離れて脇に立ち、字も画面も止まる。離すと、同じ人が席へ戻る。短く押すと、跳ねる */
 let oshi = 0, px = 0, py = 0, fureta = false;
-const kieru = () => { oshi = 0; owaru(); C.add('mae', 'inai'); };
+const hanareru = () => { oshi = 0; owaru(); C.add('mae', 'inai'); };
 const hanasu = () => { if (oshi) { clearTimeout(oshi); oshi = 0; if (fureta) hajimeru('hane'); } else if (C.contains('inai')) hajimeru('kuru'); fureta = false; };
-kao.addEventListener('pointerdown', e => { if (e.button || !ugoku() || naniga === 'kuru' || scrollY > innerHeight * .5) return; px = e.clientX; py = e.clientY; fureta = true; clearTimeout(oshi); oshi = setTimeout(kieru, 260); });
+kao.addEventListener('pointerdown', e => { if (e.button || !ugoku() || naniga === 'kuru' || scrollY > innerHeight * .5) return; px = e.clientX; py = e.clientY; fureta = true; clearTimeout(oshi); oshi = setTimeout(hanareru, 260); });
 addEventListener('pointermove', e => { if (oshi && Math.hypot(e.clientX - px, e.clientY - py) > 12) { clearTimeout(oshi); oshi = 0; fureta = false; } }, { passive: true });
 addEventListener('pointerup', hanasu); addEventListener('blur', () => { fureta = false; hanasu(); });
 addEventListener('pointercancel', () => { fureta = false; hanasu(); });

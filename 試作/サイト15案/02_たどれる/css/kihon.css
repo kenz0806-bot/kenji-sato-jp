@@ -720,6 +720,7 @@ html:not(.js) .as-js{display:none}
 .d-atama.is-tsukue{min-height:0;padding-bottom:64px;background:var(--kuro) radial-gradient(80% 120% at 60% 100%,#24262d,var(--oku) 60%,var(--kuro))!important}
 .m-soudan .d-hon>.s2:first-child{padding-top:var(--a4)}   /* 書く欄を、最初の画面へ引き上げる */
 .is-tsukue .d-dai{padding-top:64px}
+.is-tsukue .d-soe{padding-top:48px}.is-tsukue .d-soe~.d-dai{padding-top:0}   /* 上の1行があるときは、余白をその1行の上に置く */
 .is-tsukue .d-lead{margin-top:16px;max-width:none}
 .is-tsukue .d-lead p{text-wrap:pretty}
 /* 何もない底 */

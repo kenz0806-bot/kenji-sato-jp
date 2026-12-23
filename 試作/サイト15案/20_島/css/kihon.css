@@ -71,6 +71,7 @@ time,.k-no,.k-toki{font-variant-numeric:tabular-nums}
 .shima{position:absolute;z-index:0;inset:0 0 auto;height:var(--shima-h,100svh);background:var(--m18);overflow:hidden}
 .shima-e{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:rotate(.001deg);transition:opacity var(--t12)}
 .dekita>.shima-e{opacity:1}
+:is(.shima,.t-shima).dekita>.shima-e{transition:none}   /* 陸の上の文を、0秒から読めるように、絵は薄く重ねずに出す */
 .shima-s{position:absolute;inset:0;width:100%;height:100%}
 .shuyaku{position:absolute;z-index:2;left:var(--sx,59.5vw);top:max(158px,var(--sy,27svh));width:min(29.5vw,440px,calc(95.5vw - var(--sx,59.5vw)));color:var(--ji);font-size:clamp(20px,1.88vw,29px);line-height:1.72;font-weight:400}
 .shuyaku>[data-oka]{display:block}
@@ -105,7 +106,7 @@ main>*,.d-atama>*{pointer-events:auto}
 [data-kouzu^=hantou]~main .d-lead{margin-top:clamp(330px,47svh,470px)}
 [data-kouzu^=hanare]~main .d-michi+*{margin-top:clamp(220px,39svh,420px)!important}
 [data-nagasa="4"]~main .d-dai{font-size:clamp(31px,4.1vw,64px);max-width:min(11.5em,56vw);line-height:1.32}
-.d-dai2{color:#fff;font-size:clamp(17px,1.5vw,22px);line-height:1.7;margin-top:18px}
+.d-dai2,.d-soe{color:#fff;font-size:clamp(17px,1.5vw,22px);line-height:1.7;margin-top:18px}
 .d-en{color:#fff;font:400 15px/1.5 var(--su);margin-top:16px}
 .d-atama>:is(.d-lead,.d-hi,.b-hito,.b-zu,.d-mokuji){color:var(--ji);background:var(--kami);box-shadow:0 0 0 100vmax var(--kami);clip-path:inset(0 -100vmax)}
 .mizu .d-atama>:is(.d-lead,.d-hi,.b-hito,.b-zu,.d-mokuji){background:none;box-shadow:none;clip-path:none}
@@ -582,7 +583,7 @@ footer.k-ashi a:hover{text-decoration-color:currentColor}
 }
 /* ── 動きを減らす ── */
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important;scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
-[data-ugoki=tomeru] :is(*,::before,::after){transition-duration:.01ms!important;animation-duration:.01ms!important}
+[data-ugoki=tomeru] *,[data-ugoki=tomeru] *::before,[data-ugoki=tomeru] *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 
 /* ── 印刷（A4） ── 水のない地形図になる */
 @media print{
@@ -596,7 +597,7 @@ footer.k-ashi a:hover{text-decoration-color:currentColor}
   .shima .shuyaku>[data-oka]{background:none!important;box-shadow:none!important}
   .d-atama{min-height:0;padding:0}
   .d-atama>*{margin-top:0!important;margin-left:0!important}
-  .d-dai,.d-label,.d-en,.d-dai2{color:#000!important;max-width:none!important}
+  .d-dai,.d-label,.d-en,.d-dai2,.d-soe{color:#000!important;max-width:none!important}
   .d-dai{font-size:23pt!important;font-weight:400}
   .d-lead{margin-top:6mm!important}
   .s2{break-inside:auto;padding:7mm 0 2mm;border-top:.4pt solid #8aa}

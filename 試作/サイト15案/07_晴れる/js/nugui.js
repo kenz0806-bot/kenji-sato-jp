@@ -1,4 +1,4 @@
-/* 晴れる。 ぬぐうと替わる窓：くもりに指で書いた「いま」を手がぬぐうと、向こうに「目指す状態」が見える。
+/* ぬぐうと替わる窓：くもりに指で書いた「いま」を手がぬぐうと、向こうに「目指す状態」が見える。
    <div class="nugui"><p class="nugui-ima">…</p><p class="nugui-saki">…</p></div>
    画面の中ほどへ来ると、ひと息おいてぬぐわれる。上へ戻すと、またくもる。手でもぬぐえる。js/kihon.js が、近づいたときに読みこむ */
 
@@ -50,7 +50,7 @@ export default function (host, K) {
     hareru() { s.iki = s.usu = 0; s.nerai = 1; ugoku.add(w); okosu(); },
     kumoru() { if (!s.nerai) return; s.nerai = 0; s.iki = 1; s.toki = -1; ugoku.add(w); okosu(); }
   };
-  // 手でぬぐう：窓の3分の1を通ったら、残りも晴れる
+  // 手でぬぐう：窓の3分の1を通ったら、残りも澄む
   host.addEventListener('pointermove', e => {
     if (s.nerai || s.iki) return; const r = host.getBoundingClientRect(), k = bai(), X = (e.clientX - r.left) * k, Y = (e.clientY - r.top) * k;
     te.push([X, Y, H * .13]); masu.add((X / W * 12 | 0) + ',' + (Y / H * 5 | 0)); sawatta = true; ugoku.add(w); okosu(); if (masu.size > 19) w.hareru();

@@ -102,6 +102,7 @@ void main(){
 }`;
 
 const WALL = COMMON + `
+uniform float uAke;      // まわりの黒の明るさ（下りるごとに1段ずつ明るい）
 uniform float uTrace;    // 道筋の数字（406・196・8）の影を、どの x まで見せるか
 uniform sampler2D uMask; uniform vec4 uRect; uniform vec3 uHigh; uniform vec3 uPool; uniform float uTex;
 vec3 tap(vec2 p,float lod){ vec2 uv=(p-uRect.xy)/uRect.zw; return texture2DLodEXT(uMask,uv,lod).rgb; }
@@ -138,7 +139,7 @@ void main(){
 #else
   float s=shadow(p); vec2 q=p-uPool.xy; float pool=exp(-dot(q,q)/(uPool.z*uPool.z));
   #if TONE==0
-    c=vec3(.008,.0085,.0105)+pool*vec3(.128,.135,.154)*(1.-s*.93);
+    c=vec3(.008,.0085,.0105)+(pool*vec3(.128,.135,.154)+uAke*vec3(.96,1.,1.12))*(1.-s*.93);
     float d=(p.x-uReveal.x)/6.; c=mix(vec3(.004),c,fall(uReveal.x+1.,uReveal.x-9.,p.x)) + exp(-d*d)*uReveal.y*vec3(.028,.03,.036)*(1.-s*.8);
   #elif TONE==1
     vec3 w=mix(vec3(.835,.85,.878),vec3(.948,.955,.968),pool);
@@ -180,7 +181,7 @@ export const LIGHT = shared();   // 光は全階で共通
 
 export function levelUniforms() {
   return { ...LIGHT, uOrg: { value: new THREE.Vector3() }, uScl: { value: 1 }, uGlow: { value: 1 }, uReveal: { value: new THREE.Vector2(1e4, 0) }, uNext: { value: new THREE.Color(0, 0, 0) }, uDeep: { value: 1.6 },
-    uMask: { value: null }, uRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uTex: { value: 20 }, uHigh: { value: new THREE.Vector3() }, uTrace: { value: 1e4 }, uPool: { value: new THREE.Vector3(0, 0, 20) }, uWave: { value: 0 }, uBoxH: { value: .9 }, uHalf: { value: .4 } };
+    uMask: { value: null }, uRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uTex: { value: 20 }, uHigh: { value: new THREE.Vector3() }, uTrace: { value: 1e4 }, uAke: { value: 0 }, uPool: { value: new THREE.Vector3(0, 0, 20) }, uWave: { value: 0 }, uBoxH: { value: .9 }, uHalf: { value: .4 } };
 }
 export function material(type, tone, u, defines = {}) {
   const frag = { solid: SOLID, wall: WALL, tube: TUBE, shade: SHADE }[type].replace(/texture2DLodEXT/g, 'textureLod');

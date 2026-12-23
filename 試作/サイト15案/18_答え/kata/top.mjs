@@ -50,7 +50,11 @@ ${K.dougu.gyou.map((g, i) => `<div class="kt-gyo"><label for="kt${i}">${g}</labe
 <h2 class="wk-na">実務支援</h2>
 ${K.mittsu.map((w, i) => `
 <article class="w" id="${w.id}" data-w="${i}">
+<div class="w-atama">
 <h3 class="w-na">${w.na}</h3>
+<p class="w-uri">${n(w.uri[0])}</p>
+<p class="w-bun">${n(w.uri[1])}</p>
+</div>
 <div class="w-naka">
 <p class="w-toi">${owaru(w.toi, '<i class="w-tatsu"></i>')}</p>
 <p class="w-dai">${owaru(w.dai, za('w'))}</p>
@@ -104,12 +108,14 @@ ${w.dl.map(([a, b]) => `<div><dt>${a}</dt><dd>${n(b)}</dd></div>`).join('\n')}
 <h2 class="vh">代表</h2>
 <img class="hi-e" src="profile.jpg" width="480" height="640" alt="佐藤 健司" loading="lazy" decoding="async">
 <div class="hi-moji">
-${K.naze ? `<p class="hi-naze">${n(K.naze)}</p>` : ''}
+<p class="hi-naze">${n(K.naze.dai)}</p>
+<p>${n(K.naze.bun)}</p>
 <p class="hi-koe">${n('困りごとが「助かった」に変わる瞬間が、この仕事でいちばんの喜びです。')}</p>
 <p class="hi-na">佐藤 健司　<small>さとう けんじ</small></p>
 <p class="hi-shi">公認会計士・税理士</p>
 <p class="b-chu"><span class="nb">京都市　公認会計士登録番号 40449</span><span class="nb">　近畿税理士会 所属</span></p>
 <p>PwC Japan有限責任監査法人にて約9年。${n('上場企業の財務諸表監査と内部統制監査（J-SOX）を統括主査として担当。')}</p>
+<p class="b-chu">${K.shoumei}</p>
 <ul class="narabi"><li>${saki('about.html#message', '代表あいさつ')}</li><li>${saki('about.html#profile', 'プロフィール')}</li></ul>
 </div>
 </section>
@@ -137,8 +143,14 @@ ${K.naze ? `<p class="hi-naze">${n(K.naze)}</p>` : ''}
 
 <!-- どう始まるか -->
 <section class="fl" id="flow">
+<div class="ba fl-atama">
 <h2 class="s-midashi">進め方</h2>
-${K.hajimaru ? `<p class="fl-hito">${n(K.hajimaru)}</p>` : ''}
+<div class="ba-naka">
+<p class="fl-hito">${n(K.hajimaru.dai)}</p>
+<p>${n(K.hajimaru.bun)}</p>
+<p class="t-okuru">${saki('contact.html#form', K.hajimaru.osu, 'b-urushi')}</p>
+</div>
+</div>
 <ol class="fl-dan">
 <li>${za('fl', '', 'toi')}<h3>初回のご相談</h3><p class="fl-toki">オンラインで30〜60分</p><p>${n('いまの状況を、正確な言葉にしてお返しします。')}${n('初回のご相談に、費用はいただいておりません。')}</p></li>
 <li>${za('fl')}<h3>ご提案</h3><p>${n('お引き受けする範囲と成果物、期間、進め方、報酬をお伝えします。')}</p></li>
@@ -152,16 +164,18 @@ ${K.hajimaru ? `<p class="fl-hito">${n(K.hajimaru)}</p>` : ''}
 <div class="ow-ue">
 <h2 class="ow-dai">${n('まずは、お話を聞かせてください。')}</h2>
 <p>${n('資料がそろう前でもご相談いただけます。')}${n('一文でも構いません。')}</p>
-${K.sasoi ? `<p class="ow-sasoi">${n(K.sasoi)}</p>` : ''}
 <div class="ow-oku"><p class="t-okuru">${saki('contact.html#form', K.osu, 'b-urushi')}</p>
 <p class="b-chu">初回 30〜60分・オンライン<br>${n('メールでご返信し、初回のご相談の日程を調整します。')}</p></div>
 </div>
 <form class="ow-kaku" id="tsuzuki">
+<p class="ow-chuui b-chu" id="owChuui">${n(K.chuui)}</p>
 <label for="q">${n(K.dare)}</label>
-<span class="ow-ran"><textarea id="q" rows="1" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="続きを書く"></textarea>${fuchi}${za('ow')}</span>
+<span class="ow-ran"><textarea id="q" aria-describedby="owChuui" rows="1" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="続きを書く"></textarea>${fuchi}${za('ow')}</span>
 <p class="ow-soko"><button type="submit">写す</button><span id="owShirase" aria-live="polite">${K.dougu.mamoru}</span></p>
 </form>
 </section>
+
+<p class="yoin">${n(K.yoin)}</p>
 `;
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

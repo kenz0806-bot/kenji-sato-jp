@@ -1,7 +1,7 @@
 // 全ページに共通の部分：上下の帯・全体の一覧・足。文は正本（H.K・H.KUMI・H.P）から取る。
 // 下層の型から使える補助も、ここに置く：ou（欧文を包む）、sakai（頭の境目の位置）
 
-import { dai } from './kotoba.mjs';
+import { dai, uri, oru as kotoba } from './kotoba.mjs';
 
 export const an = {
   no: '15', na: '裏づけ', dai,
@@ -66,7 +66,8 @@ ${masume.join('\n')}
 export const ashi = (p, H) => {
   const f = H.K.footer, a = (h, t) => `<li><a href="${h}">${t}</a></li>`;
   const omo = f.cols.map(c => a(c.href, c.t)).join('') + a('contact.html', f.contact) + f.legal.links.map(l => a(l.href, l.t)).join('');
-  return `<footer class="ashi">
+  return `<footer class="ashi">${p.name === 'index' ? `
+<p class="yoin ka">${kotoba(uri.owari)}</p>` : ''}
 <div class="ka">
 <p class="na">${f.logo.ja}<span lang="en">Kenji Sato CPA Office</span></p>
 <div class="to"><p>${f.legal.by.pre}<a class="ln" href="${f.legal.by.href}">${f.legal.by.t}</a></p>

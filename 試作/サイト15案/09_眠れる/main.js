@@ -24,21 +24,22 @@ const YOKOJI = haru(73, 25, [[yoko('よく、眠れる。', 2, { 'よく': 1, '�
 const TATEJI = haru(25, 73, [[tate('よく、', 9, 2, { 'く、': 1 }), 15, 5], [tate('眠れる。', 12, 2, { 'る。': 1 }), 1, 5]]);
 const MA = [0, 0, 33, 39, 46, 48, 49, 56, 56, 63, 63, 74, 77, 83, 84, 91, 94, 95, 97, 111, 118]; // 明かりの束が消えていく間（コマ）
 const top = (() => {
-  const sec = $('#top'), ko = $('#koushi'); let s, k, tate, t, maku = null, mae = -1; const modori = new Map();
+  const sec = $('#top'), ko = $('#koushi'), SHIZUKA = ['kara', 'hikidashi'].map(n => TOOI_NAMAE.indexOf(n)); let s, k, nk = 0, tate, t, maku = null, mae = -1; const modori = new Map();
   const kyouNoMado = () => { const n = Math.round((Date.UTC(kyou.y, kyou.m - 1, kyou.d) - Date.UTC(kyou.y - (kyou.m < 4 ? 1 : 0), 3, 1)) / 864e5) % 365, a = n % 73, b = n / 73 | 0; return tate ? a * 25 + b : b * 73 + a; };
   const naraberu = () => { t.ji(tate ? TATEJI : YOKOJI, 0, 0); if (maku) return; for (let i = 0; i < t.n; i++) t.sugu(i, !!t.M[i]); temoto(); };
   const temoto = () => { const i = kyouNoMado(); if (!t.M[i]) t.temoto(i, 1); };
   const o = {
     waku: () => [0, s.y, W, s.h], hikari: [1.06, 1.15, .9, .84], sudare: .16,
     masu: () => { const [c, r] = tate ? [25, 73] : [73, 25]; return { x: k.x, y: k.y - s.y, w: k.w / c, h: k.h / r, retsu: c, dan: r }; },
-    sora: () => tate ? [k.y - s.y - 6, 70, s.h - 170, 7] : [k.y - s.y - 14, 58, k.y - s.y - 14], haji: () => tate ? [k.x - 3, k.x + k.w + 3] : null,
+    sora: () => tate ? [k.y - s.y - 6, 70, s.h - nk, 7] : [k.y - s.y - 14, 58, k.y - s.y - 14], haji: () => tate ? [k.x - 3, k.x + k.w + 3] : null,
+    wariate: (i, c, r, rnd) => (tate ? TATEJI : YOKOJI)[r]?.[c] === '#' ? { heya: SHIZUKA[rnd() * SHIZUKA.length | 0] } : {},   // 字に残る窓は、机と椅子だけの部屋
     heya: w => TOOI_NAMAE.map(n => tooi(n, w)), narabeta: x => { t = x; naraberu(); }
   };
   // 幕開け：近くから引きながら、端から順に束で消えていく
   const Z = () => tate ? 3.4 : 4.4;
   const kamera = e => { const z = Math.exp(Math.log(Z()) * (1 - e)), [w, h] = [t.ku[2], t.ku[3]], ty = o.sora()[0], x0 = tate ? k.x + k.w : w * .30, x1 = tate ? x0 : w * .5; const ax = tate ? x0 : x0 + (x1 - x0) * e; t.cam = { x: tate ? ax + (w / 2 - ax) / z : ax, y: ty + (h / 2 - ty) / z, w: w / z }; t.kawari = true; };
   const hajimeru = () => {
-    maku = { t: 0 }; const L = []; for (let i = 0; i < t.n; i++) { t.sugu(i, true); if (!t.M[i]) { const c = i % t.m.retsu, r = i / t.m.retsu | 0; L.push([tate ? r + (t.rnd() - .5) * 17 + c * .25 : c + (t.rnd() - .5) * 17 + r * .25, i]); } }
+    maku = { t: 0, t0: performance.now() }; const L = []; for (let i = 0; i < t.n; i++) { t.sugu(i, true); if (!t.M[i]) { const c = i % t.m.retsu, r = i / t.m.retsu | 0; L.push([tate ? r + (t.rnd() - .5) * 17 + c * .25 : c + (t.rnd() - .5) * 17 + r * .25, i]); } }
     L.sort((a, b) => a[0] - b[0]); const n = MA.length + 1; L.forEach(([, i], j) => { const g = j * n / L.length | 0; if (!g) { if (t.rnd() < .5) t.sugu(i, false); else t.tomosu(i, false, .03 + t.rnd() * .5); } else t.tomosu(i, false, MA[g - 1] / 60 + .02 + t.rnd() * .16); });
     temoto(); kamera(0);
   };
@@ -49,9 +50,9 @@ const top = (() => {
   };
   if (!seishi) for (const n of ['pointerdown', 'pointermove']) sec.addEventListener(n, e => { if (!t || (e.pointerType !== 'mouse' && n === 'pointermove' && !e.isPrimary)) return; const p = machi.getBoundingClientRect(); sawaru(t.sasu(e.clientX - p.left, e.clientY - p.top - s.y)); okiru(); }, { passive: true });
   return { o, sec, hajimeru, get t() { return t; }, owaru() { maku = null; t.cam = t.hikiCam(); naraberu(); },
-    hakaru() { s = hako(sec); k = hako(ko); tate = k.h > k.w; if (tate) s.h -= 1; },
+    hakaru() { s = hako(sec); k = hako(ko); nk = $('.noki', sec).offsetHeight; tate = k.h > k.w; if (tate) s.h -= 1; },
     susumu(dt) {
-      if (maku) { maku.t += dt * 60; const u = kagiri(maku.t / MA.at(-1)); kamera(1 - (1 - u) ** 3.4); if (u >= 1) { maku = null; t.cam = t.hikiCam(); t.kawari = true; } }
+      if (maku) { maku.t += dt * 60; const u = kagiri(maku.t / MA.at(-1)); kamera(1 - (1 - u) ** 3.4); if (u >= 1 || performance.now() - maku.t0 > 2600) { const osoi = u < 1; maku = null; t.cam = t.hikiCam(); t.kawari = true; if (osoi) naraberu(); } }   // 描くのが遅い機械でも、2.6秒で字の形にそろえる
       for (const [i, n] of modori) { if (n <= dt) { modori.delete(i); t.tomosu(i, !!t.M[i]); if (i === mae) mae = -1; } else modori.set(i, n - dt); }
       const h = t.ku[3]; t.o.me = [0, (VH * .94 + sy * 1.0 - h / 2) / h]; return !!maku || modori.size > 0;
     } };
@@ -123,7 +124,7 @@ const kaiba = (art, C) => {
     waku: () => [0, Math.max(a.y, Math.min(sy + hisashi, a.y + a.h - H)), W, H], masu: () => C.masu(k, H),
     wariate: i => ({ heya: i, ura: false, sudare: 0, maku: 1, akarusa: 1, iro: C.iro[i] }), heya: w => C.heya(w), narabeta: x => { t = x; for (let i = 0; i < t.n; i++) t.sugu(i, true); if (!C.tate) t.kukaku = [...l]; mae = ''; } };
   return { o, sec: art,
-    hakaru() { a = hako(art); const b = ba.getBoundingClientRect(), r = mado.getBoundingClientRect(); H = b.height; k = { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height }; },
+    hakaru() { a = hako(art); if (getComputedStyle(art).display !== 'grid') { const d = $('.na', art).offsetHeight; a.y += d; a.h -= d; } const b = ba.getBoundingClientRect(), r = mado.getBoundingClientRect(); H = b.height; k = { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height }; },
     susumu(dt) {
       const p = seishi ? +(a.y - sy < VH * .34) : susumi(), saki = kagiri((p - .03) / .79); if (q < 0 || seishi) q = saki; const d = saki - q; // 動きを減らす設定では、入ってくる間は明るい部屋、収まったら暗いガラスと文 q += d * (1 - Math.exp(-dt / .11)); if (Math.abs(saki - q) < 2e-4) q = saki;
       const to = C.akari(q, t, KYO()); let u = q !== saki; for (let i = 0; i < 4; i++) { if (C.tate) { if (l[i] !== to[i]) { l[i] = to[i]; seishi ? t.sugu(i, !!to[i]) : t.tomosu(i, !!to[i]); } } else if (l[i] !== to[i]) { l[i] += (to[i] - l[i]) * (1 - Math.exp(-dt / (to[i] ? .10 : .055))); if (seishi || Math.abs(l[i] - to[i]) < .004) l[i] = to[i]; t.kukaku[i] = l[i]; u = true; } }

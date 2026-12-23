@@ -37,19 +37,20 @@ export function sen(P, { x, y, k, r = 0, sx = 1, sy = 1, gx = 0, gy = 0 }) {
 }
 
 const bane = (t, la, om) => t < 0 ? 0 : Math.exp(-la * t) * Math.cos(om * t), yure = (t, la, om) => t <= 0 ? 0 : Math.exp(-la * t) * Math.sin(om * t);
-/* 幕開け。W＝場面の幅、Z＝字の大きさ、cx・cy＝字の左上、G＝地面、ten＝天井（頭が出てよい高さ）、semai＝狭い画面。M(t) が t 秒の姿を返す（同じ t なら、いつも同じ姿） */
-export function maku({ W, Z, cx, cy, G, ten = 0, semai = false }) {
-  const k = Z / 1000, DX = 91, DY = ASHI - 49, R1 = -13, R2 = 11, HABA = .84 * Z, X3 = cx + .489 * Z, YO = cy + .019 * Z, Y3 = YO - .114 * Z, FUKA = .115 * Z;
+/* 幕開け。人は、はじめから字の左の脇に立っていて、ひと息おいて席へ走る。W＝場面の幅、Z＝字の大きさ、cx・cy＝字の左上、G＝地面、ten＝天井（頭が出てよい高さ）。M(t) が t 秒の姿を返す（同じ t なら、いつも同じ姿） */
+export function maku({ W, Z, cx, cy, G, ten = 0 }) {
+  const k = Z / 1000, DX = 91, DY = ASHI - 49, R1 = -13, R2 = 11, X3 = cx + .489 * Z, YO = cy + .019 * Z, Y3 = YO - .114 * Z, FUKA = .115 * Z;
+  const WAKI = cx - .07 * Z, HASHI = cx + .015 * Z, TATSU = .4;                                 // はじめに立つ所（頭）、はじめの黒い壁の端、立っている秒。style.css の .mae .yami と、index.html の .waki と同じ所
   const atama = (r, sy) => { const q = r * Math.PI / 180, c = Math.cos(q), s = Math.sin(q); return [(DX * c + DY * sy * s) * k, (DX * s - DY * sy * c) * k]; };      // 足から見た、頭の位置
-  const F = [semai ? cx - .1 * Z : cx - .4 * Z]; while (!semai && F[0] > HABA) F.unshift(F[0] - HABA);                                                               // 足をつく所。いちばん右が、踏みきる所
-  const D = []; let t0 = 0, x0 = Math.min(-.5 * Z, F[0] - HABA * .8), r0 = 9;
+  const F = [cx - .07 * Z];                                                                     // 足をつく所。いちばん右が、踏みきる所
+  const D = []; let t0 = 0, x0 = WAKI, r0 = 0;
   F.forEach((f, i) => {
     const n = i === F.length - 1, [ax] = atama(R1, 1), [bx, by] = atama(R2, n ? 1.05 : 1.02), tobi = i ? .22 : Math.max(.17, (f + ax - x0) / (2.9 * Z)), tsuki = n ? .16 : .1;
     D.push({ s: 'tobu', a: t0, b: t0 += tobi, x0, x1: f + ax, y: G + atama(R1, 1)[1], r0 }, { s: 'fumu', a: t0, b: t0 += tsuki, f, n }); x0 = f + bx; r0 = R2; D.X = x0; D.Y = G + by;
   });
   const c = t0, d = c + .46, e = d + .075, f = d + .11, X2 = D.X, Y2 = D.Y, taka = Math.min(.2 * Z, Math.max(.07 * Z, Math.min(Y2, Y3) - ten));
   const hito = t => {
-    const g = t < c && D.find(q => t >= q.a && t < q.b); if (g && g.s === 'tobu') { const u = (t - g.a) / (g.b - g.a); return { x: lerp(g.x0, g.x1, u), y: g.y - .3 * Z * u * (1 - u), o: .82 * (1 - yuru(han((u - .32) / .68))) * han(.35 + u * 4), r: lerp(g.r0, R1, yuru(u)), sx: 1, sy: 1 }; }
+    const g = t < c && D.find(q => t >= q.a && t < q.b); if (g && g.s === 'tobu') { const u = (t - g.a) / (g.b - g.a); return { x: lerp(g.x0, g.x1, u), y: g.y - .3 * Z * u * (1 - u), o: .82 * (1 - yuru(han((u - .32) / .68))) * han((g.a ? .35 : 0) + u * 4), r: lerp(g.r0, R1, yuru(u)), sx: 1, sy: 1 }; }
     if (g) { const u = (t - g.a) / (g.b - g.a), fuka = g.n ? .17 : .1, sy = u < .42 ? lerp(1, 1 - fuka, Math.sin(u / .42 * Math.PI / 2)) : lerp(1 - fuka, g.n ? 1.05 : 1.02, yuru((u - .42) / .58)), r = lerp(R1, R2, yuru(u)), [x, y] = atama(r, sy); return { x: g.f + x, y: G + y, o: .12 * Math.sin(Math.PI * u), r, sx: 1 + (1 - sy) * .45, sy }; }
     if (t < c) return null;
     if (t < d) { const u = (t - c) / (d - c), o = u < .42 ? yuru(u / .42) : 1 + yuru(han((u - .5) / .42)); return { x: lerp(X2, X3, u), y: lerp(Y2, Y3, u) - 4 * taka * u * (1 - u), o, r: lerp(R2, 0, yuru(han(u * 1.5))) - 5 * Math.sin(Math.PI * u) * (1 - u), sx: 1, sy: lerp(1.05, 1, han(u * 2)) }; }
@@ -58,14 +59,14 @@ export function maku({ W, Z, cx, cy, G, ten = 0, semai = false }) {
   const noru = (q, tsuyo = 1) => { const v = (han(q) + han(q, -1, 0) * .5) * tsuyo; return { x: X3, y: YO + FUKA * q * tsuyo, o: 2, r: 0, sx: 1 + .05 * v, sy: 1 - .17 * v }; };
   const mae = b => { let m = -1e9; for (const p of sugata(b.o)) for (let i = 0; i < p.length; i += 2) { const q = b.r * Math.PI / 180; m = Math.max(m, p[i] * b.sx * Math.cos(q) - p[i + 1] * b.sy * Math.sin(q)); } return b.x + m * k; };
   // 黒い壁の端：人のすぐ前を押されて行き、人が跳ぶと、先に走り抜ける（表にしておく）
-  const KOMA = 120, H = []; let m = -1, deru = 0; for (let i = 0; i / KOMA <= c; i++) { m = Math.max(m, mae(hito(i / KOMA)) + .06 * Z); if (m <= 0) deru = i / KOMA; H.push(Math.max(0, m)); }
+  const KOMA = 120, H = []; let m = -1; for (let i = 0; i / KOMA <= c; i++) { m = Math.max(m, lerp(HASHI, mae(hito(i / KOMA)) + .06 * Z, han(i / KOMA / .15))); H.push(m); }
   const d1 = d - .04, Xc = m, kabe = t => t >= d1 ? W : t >= c ? Math.max(lerp(Xc, W * 1.01, ((t - c) / (d1 - c)) ** .85), mae(hito(t)) + .06 * Z) : H[Math.max(0, Math.min(H.length - 1, Math.floor(t * KOMA)))];
   const owari = d + .95;
   const shita = (j, s, tsuyo = 1) => SHITA.map(([a, b], i) => { const w = s < 0 ? j : bane(s, 8 + i, 21 + i * 1.7), z = yure(s, 9, 24) * (i - 1.5) * 5 * tsuyo, q = b.map((v, n) => lerp(a[n], v, j)), y = v => 949 - (949 - v) * (1 - .1 * w * tsuyo); return [q[0] + z, y(q[1]), q[2] + z, y(q[3])]; });
   const nami = (x, n, s, tsuyo) => { const b = Math.max(0, cx - x, x - cx - Z); return tsuyo * Math.exp(-b / (.9 * Z)) * yure(s - b / (3 * Z) - n * .035, 7.5, 21) * .8 ** n; };      // 降りた所から、波が伝わる
   const M = t => {
-    t += deru - .2; const h = t > deru - .02 ? hito(Math.max(0, t)) : null, j = t < d ? 0 : t < e ? 1 - (1 - (t - d) / (e - d)) ** 2 : 1;
-    return { iru: t >= owari, d: h ? sen(sugata(h.o), { ...h, k }) : '', kabe: t < deru ? 0 : kabe(t), shita: shita(j, t - f), moji: (x, n = 0) => { let y = 0; for (const q of D) if (q.s === 'fumu') { const a = Math.abs(x - q.f); y += (q.n ? .18 : .12) * Math.exp(-a / (.26 * Z)) * yure(t - q.a - a / (3.6 * Z) - n * .035, 11, 24) * .8 ** n; } return y + nami(x, n, t - d, .4); } };
+    t -= TATSU; const h = hito(Math.max(0, t)), j = t < d ? 0 : t < e ? 1 - (1 - (t - d) / (e - d)) ** 2 : 1;
+    return { iru: t >= owari, d: h ? sen(sugata(h.o), { ...h, k }) : '', kabe: kabe(Math.max(0, t)), shita: shita(j, t - f), moji: (x, n = 0) => { let y = 0; for (const q of D) if (q.s === 'fumu') { const a = Math.abs(x - q.f); y += (q.n ? .18 : .12) * Math.exp(-a / (.26 * Z)) * yure(t - q.a - a / (3.6 * Z) - n * .035, 11, 24) * .8 ** n; } return y + nami(x, n, t - d, .4); } };
   };
   // 触れたとき：その場で小さく跳ねて、また乗る
   M.haneru = t => {
@@ -74,5 +75,5 @@ export function maku({ W, Z, cx, cy, G, ten = 0, semai = false }) {
     const u = han((t - a) / (b - a)), nobi = t > a && t < b ? .16 * Math.sin(Math.PI * u) : 0;
     return { iru: t > b + .8, d: sen(sugata(h.o), { ...h, k }), kabe: W, shita: shita(1 - nobi, t < a ? -1 : s, .6).map((q, i) => t < a ? [SHITA[i][1][0], 949 - (949 - SHITA[i][1][1]) * (1 - .04 * yuru(t / a)), SHITA[i][1][2], 949 - (949 - SHITA[i][1][3]) * (1 - .04 * yuru(t / a))] : q), moji: (x, n = 0) => nami(x, n, t - b, .17) };
   };
-  M.owari = owari - deru + .2; M.noru = d - deru + .2; return M;
+  M.owari = owari + TATSU; M.noru = d + TATSU; return M;
 }

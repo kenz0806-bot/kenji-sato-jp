@@ -63,8 +63,8 @@ export const kire = H => {
 // 折らない語を包む：数と単位、J-SOX、N-2期、小さいかなの入ったカタカナ語。（文は変わらない）
 const ORAZU = /[（「『]?(?:J-SOX|3点セット|N-\d期|連結精算表|連結財務諸表|財務諸表|(?:有価証券|半期|監査|内部統制|事業)報告書|決算短信|計算書類|監査法人|取締役会|監査役会|株主総会|会計監査人|公認会計士|守秘義務|統括主査|\d{4}年\d{1,2}月(?:\d{1,2}日)?|\d{1,2}月\d{1,2}日|(?:約|第)?\d[\d,.]*(?:[〜～]\d[\d,.]*)?(?:か月|カ月|年度|年|月|日|分|時間|時|万円|円|社|件|名|人|回|つ|点|項目|％|%|期|四半期|文字|ページ|週間|週|段階|か所|種類)(?:以内|以上|以下|未満|目)?|[ァ-ヴー]{2,6}・[ァ-ヴー]{2,5}|(?=[ァ-ヴー]{0,9}[ァィゥェォッャュョ])[ァ-ヴー]{3,9})[）」』、。]*/g;
 export const orazu = html => {
-  let svg = 0, nb = 0;
-  return String(html).split(/(<[^>]+>)/).map(t => {
+  let svg = 0, nb = 0;                                       // 属性の中の「>」（data-hito=".b-dan>li" など）では切らない
+  return String(html).split(/(<(?:"[^"]*"|[^">])+>)/).map(t => {
     if (t[0] === '<') { if (/^<(svg|script|style|textarea|option)\b/i.test(t) && !/\/>$/.test(t)) svg++; else if (/^<\/(svg|script|style|textarea|option)>/i.test(t)) svg--; else if (/^<span class="nb"/.test(t)) nb = 1; else if (t === '</span>') nb = 0; return t; }
     return svg || nb || !t ? t : t.replace(ORAZU, m => `<span class="ow">${m}</span>`);
   }).join('');

@@ -16,9 +16,9 @@ const KIRE = {
 // ── 幕。x 上の端の左右、b すその左右、t 束ねる所［高さ, 左, 右］、n ひだの数、l すその上がり、k 斜めの上がり、c たくし上げ［数, 深さ］、r ひだの乱れ（0で、そろう）
 const MAKU = {
   'closing-improvement': p => { const n = dankai(p).length; return { pc: [{ x: [-.02, .40], b: [-.02, .115], t: [.62, -.02, .085], n, s: 1.3 }, { x: [.66, 1.02], b: [.895, 1.02], t: [.62, .925, 1.02], n: 3, s: 2.1 }], sp: [{ x: [-.02, .62], b: [-.02, .24], t: [.68, -.02, .17], n, s: 1.3 }, { x: [.62, 1.02], b: [.8, 1.02], t: [.68, .86, 1.02], n: 3, s: 2.1 }] }; },
-  'jsox-ipo': p => { const d = dankai(p), l = [.86, .8, .47, .02, .02, .02], a = d.map((i, k) => ({ x: [k / d.length, (k + 1) / d.length], n: Math.ceil(jisuu(i.title) / 2), l: l[k], s: k + 1.7 })); return { pc: a, sp: a.map(m => ({ ...m, l: m.l * .8 })) }; },
-  'ipo-preparation': () => { const l = [.03, .34, .62, .86], a = l.map((v, k) => ({ x: [k / 4, (k + 1) / 4], n: 5 - k, l: v, s: k * 2 + 1.2 })); return { pc: a, sp: a.map(m => ({ ...m, l: m.l * .82 })) }; },
-  services: p => { const n = hen(setsuNo(p, 'core'), 'compare').items.length, m = hen(setsuNo(p, 'other'), 'links').items.length; return { pc: [{ x: [-.004, 1.004], n: 2 * (n + m), l: .5, c: [n, .17], s: 1.7 }], sp: [{ x: [-.01, 1.01], n: 2 * (n + m), l: .16, c: [n, .22], s: 1.7 }] }; },
+  'jsox-ipo': p => { const d = dankai(p), l = [.88, .86, .47, .02, .02, .02], a = d.map((i, k) => ({ x: [k / d.length, (k + 1) / d.length], n: Math.ceil(jisuu(i.title) / 2), l: l[k], s: k + 1.7 })); return { pc: a, sp: a.map(m => ({ ...m, l: m.l * .8 })) }; },
+  'ipo-preparation': () => { const l = [.03, .34, .71, .87], a = l.map((v, k) => ({ x: [k / 4, (k + 1) / 4], n: 5 - k, l: v, s: k * 2 + 1.2 })); return { pc: a, sp: a.map(m => ({ ...m, l: m.l * .82 })) }; },
+  services: p => { const n = hen(setsuNo(p, 'core'), 'compare').items.length, m = hen(setsuNo(p, 'other'), 'links').items.length; return { pc: [{ x: [-.004, 1.004], n: 2 * (n + m), l: .66, c: [n, .115], s: 1.7 }], sp: [{ x: [-.01, 1.01], n: 2 * (n + m), l: .16, c: [n, .22], s: 1.7 }] }; },
   'consolidated-closing': p => { const n = dankai(p).length * 3; return { pc: [{ x: [.45, 1.02], b: [.615, .845], t: [.6, .665, .765], n, s: 3.1 }], sp: [{ x: [.06, 1.02], b: [.34, .8], t: [.64, .44, .66], n, s: 3.1 }] }; },
   'internal-audit': () => ({ pc: [{ x: [.5, 1.02], n: 9, k: .7, s: 2.3 }], sp: [{ x: [-.02, 1.02], n: 9, k: .66, s: 2.3 }] }),
   'lease-accounting': p => { const n = dankai(p).length, m = hen(p.sections.find(s => hen(s, 'faq', 'qa')), 'faq', 'qa').items.length; return { pc: [{ x: [.52, .73], n, s: 1.9 }, { x: [.795, 1.02], n: m, s: 4.2 }], sp: [{ x: [-.02, .41], n, s: 1.9 }, { x: [.59, 1.02], n: m, s: 4.2 }] }; },
@@ -176,7 +176,7 @@ export const setsu = (p, s, H) => {
 // ── ページごとの版面
 const KATA = {
   services: (p, H) => { const [core, ...ato] = p.sections, i = hen(core, 'compare').items, hoka = core.blocks.filter(b => b !== hen(core, 'compare'));
-    const yon = `<section id="core" class="s s2 g-yon" data-setsu aria-label="${H.attr(core.title || core.label || '主な業務')}">${H.midashi(core, 2)}<ul>${i.map((x, k) => `<li><a href="${x.href}"><strong>${H.dai(x.title, x.kire)}</strong>${x.cols.map((c, j) => `<span class="c${j}"><small>${c.k}</small> ${H.nb(c.v)}</span>`).join('')}</a></li>`).join('')}</ul>${H.blocks(hoka)}</section>`;
+    const yon = `<section id="core" class="s s2 g-yon" data-setsu aria-label="${H.attr(core.title || core.label || '主な業務')}"><span class="b-id" id="contents"></span>${H.midashi(core, 2)}<ul>${i.map((x, k) => `<li><a href="${x.href}"><strong>${H.dai(x.title, x.kire)}</strong>${x.cols.map((c, j) => `<span class="c${j}"><small>${c.k}</small> ${H.nb(c.v)}</span>`).join('')}</a></li>`).join('')}</ul>${H.blocks(hoka)}</section>`;
     return atama(p, H) + '\n' + nokori(p, H, { mae: `<div class="g-tsuzuki" data-yomu>${yon}</div>\n`, hon: ato.map(s => H.setsu(p, s)).join('\n') }); },
   about: (p, H) => { const s = p.sections[0], st = hen(s, 'p', 'state'), hito = hen(s, 'person'), nk = { ...s, blocks: s.blocks.filter(b => b !== st && b !== hito) };
     return atama(p, H, { ue: `<p class="g-kotoba">${H.dai(st.html, st.kire)}</p>`, mono: `<div class="g-hito">${H.block(hito)}</div>` }) + '\n' + nokori(p, H, { hon: [nk, ...p.sections.slice(1)].map(x => H.setsu(p, x)).join('\n') }); },

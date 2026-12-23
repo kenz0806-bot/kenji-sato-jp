@@ -57,7 +57,7 @@ const kb = { machi: -1, tatta: 9, osu: false, kura: 0.18 };                     
 const HIKARI = () => ({ kaku: 45, dan: tateKabe.matches ? [-0.3, -0.05, 0.6, 0.7] : [0.06, 0.2, 0.68, 0.77], kura: kb.kura });
 const KABE = { ita: 'kuro', hikari: HIKARI, iro: { ji4: ['#4d5159', '#2f3137', '#212328', '#383a41'], ao4: ['#1a6fd6', '#0d59b4', '#0a4a99', '#0d57b0'] } };       // 光を受ける所が明るく見えるように、地を1段上げる
 const kabeBan = tateru(kabe, KABE);
-const jun = (j, i) => MAI - 1 - (j * 9 + i);                                              // 最後の札が0番。ここから手前へ進む
+const jun = (j, i) => (tateKabe.matches ? j * 9 + 8 - i : (8 - i) * dan.length + j);            // 右の端が0番。左の端の、題の1文字目が最後
 const EN = '"Inter Tight","Helvetica Neue",Arial,sans-serif', JP = 'Murecho,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif';
 
 // 暦の札。日付と曜日。見本の日程がある日は、青い札に仕事の名前を添える
@@ -82,7 +82,7 @@ function koyomiKumu() {                       // 選んだ決算月の暦を、�
 }
 const akarusa = v => { kb.kura = v; kabeBan.hikaru(); };                                   // 動いた札から順に、新しい光になる
 const hirogeru = sugu => { akarusa(0.62); dan.forEach((e, j) => kabeBan.kaeru(e, koyomiF[j], { sugu, michi: [], okure: i => 0.5 * jun(j, i) / MAI })); kb.tatta = 0; };
-const katazuke = () => { akarusa(0.18); dan.forEach((e, j) => kabeBan.kaeru(e, HYOJI[j], { michi: [], okure: i => 1.5 * Math.pow(jun(j, i) / MAI, 1.45) })); };     // 始まりは速く、終わりはゆっくり
+const katazuke = () => { akarusa(0.18); dan.forEach((e, j) => kabeBan.kaeru(e, HYOJI[j], { michi: [], okure: i => 0.8 * Math.pow(jun(j, i) / MAI, 1.3) })); };     // 始まりは速く、終わりはゆっくり
 hataraki.push(dt => {
   kb.tatta += dt; if (kb.machi < 0 || kb.osu) return kb.osu && kb.tatta < 1.2;
   kb.machi -= dt; if (kb.machi < 0) katazuke(); return true;
@@ -380,7 +380,7 @@ function kakareta() {                         // 変換が確定した字から�
 q.addEventListener('input', e => { if (!e.isComposing) kakareta(); });
 q.addEventListener('compositionend', kakareta);
 $('#hitokoto').addEventListener('submit', e => { e.preventDefault(); kakareta(); keijiSuru({ kanarazu: true }); });
-utsusuQ.addEventListener('click', () => utsusu(`佐藤健司公認会計士事務所がいれば、${state.hitokoto.trim()}`, $('#utsushita-q')));
+utsusuQ.addEventListener('click', () => utsusu(`佐藤健司がいれば、${state.hitokoto.trim()}`, $('#utsushita-q')));
 $('#kabe2').addEventListener('click', () => q.focus());
 if (!herasu) miru($('#kabe2'), (m, o) => { if (m) { o.disconnect(); keijiSuru({ kanarazu: false, sugu: true }); if (!state.hitokoto) { dan2.forEach(e => kabeBan2.kaeru(e, '', { sugu: true })); dan2.forEach((e, j) => kabeBan2.kaeru(e, KARA[j], { michi: [], okure: i => 1.5 * Math.pow(jun(j, i) / MAI, 1.45) })); } okosu(); } }, '0px 0px -40% 0px');
 
@@ -407,6 +407,9 @@ if (!herasu && matchMedia('(hover: hover)').matches) {
 miru($('#top .d1'), m => html.classList.toggle('ue', m), '-28px 0px 0px 0px');
 miru($('#deguchi'), m => html.classList.toggle('shita', m));
 
+// ---------- いちばん下の、きょうの日付 ----------
+{ const t = $('#kyou'), { m, d, w } = bun(today), [a, b, c] = $$('[data-n]', t); a.textContent = m + '月'; b.textContent = d; c.textContent = YOBI[w]; t.dateTime = iso(today); t.hidden = false; }
+
 // ---------- 幕開け ----------
 async function maku() {
   gyouwoTsukuru(); hassha({ sugu: true }); teishaHajime(); koyomiKumu(); keiroHajime(); kawaruHajime();
@@ -418,7 +421,7 @@ async function maku() {
   for (const b of bans) b.suriNaosu();
   kabeBan.cv.style.opacity = ''; if (!herasu) kabeBan.cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });      // 灯りがともる
   if (herasu) { dan.forEach((e, j) => kabeBan.kaeru(e, HYOJI[j], { sugu: true })); for (const b of bans) b.tick(0); }
-  else { hirogeru(true); for (const b of bans) b.tick(0); kb.machi = 0.55; okosu(); }          // 暦で埋まった壁が、最後の札から片づいていく
+  else { hirogeru(true); for (const b of bans) b.tick(0); kb.machi = 0.4; okosu(); }          // 暦で埋まった壁が、最後の札から片づいていく
   document.fonts.ready.then(suriNaosu); jiTasu(document.body.textContent).then(m => { if (m) suriNaosu(); });
 }
 

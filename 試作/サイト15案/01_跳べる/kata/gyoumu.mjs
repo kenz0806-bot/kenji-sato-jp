@@ -1,6 +1,7 @@
 // 業務の側：services・業務12枚・about・office・profile・candidate・auditor・outside-auditor・contact
 // 頭の絵は、ページの中身（件数・題・残る資料の数）から位置を決める。道具は gyoumu-dougu.mjs、事務所と人は gyoumu-hito.mjs
 import { musubi } from './zu.mjs';
+import { soba1 } from './kotoba.mjs';
 import { dougu } from './gyoumu-dougu.mjs';
 import { hito, hitoSetsu, hitoBuhin } from './gyoumu-hito.mjs';
 
@@ -112,7 +113,7 @@ function atama(p, H) {
     const [a, z] = b.html.split(s); return `${a ? `<p>${a}</p>` : ''}<p class="g-shu">${s}</p>${z ? `<p>${z}</p>` : ''}`;
   });
   const migi = lead.map((b, i) => b.type === 'dl' || b.type === 'faq' ? i : -1).filter(i => i >= 0);
-  return `<header class="d-atama g-atama g-gyo${g.yoko ? ' g-yoko' : ''}" data-jibun>${H.michi(p)}${H.dai1(p)}<div class="d-lead g-lead"><div class="g-l1">${shu}${soe}${hon.filter((x, i) => !migi.includes(i)).join('\n')}</div>${migi.length ? `<div class="g-l2">${hon.filter((x, i) => migi.includes(i)).join('\n')}</div>` : ''}</div>${EE[p.name](p, H)}${H.chosha(p)}${H.atamazu(p)}</header>`;
+  return `<header class="d-atama g-atama g-gyo${g.yoko ? ' g-yoko' : ''}" data-jibun>${H.michi(p)}${H.dai1(p)}${soba1(p)}<div class="d-lead g-lead"><div class="g-l1">${shu}${soe}${hon.filter((x, i) => !migi.includes(i)).join('\n')}</div>${migi.length ? `<div class="g-l2">${hon.filter((x, i) => migi.includes(i)).join('\n')}</div>` : ''}</div>${EE[p.name](p, H)}${H.chosha(p)}${H.atamazu(p)}</header>`;
 }
 
 // 節：役割を読んで、組み方の名を付ける

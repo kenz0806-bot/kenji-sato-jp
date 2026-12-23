@@ -1344,3 +1344,8 @@ html:not(.js) .saigo{display:none}
 main a::after,.soto::after{content:none!important}
 #main :is(.g-mokuji,.g-michi,.g-cta,.d-tsugi,.dougu,.ba-migi,.ba-iku,.modosu,.masu,.aup-oshi,.mukai-ji,.fuda-oshi .vh,.ba-saki,.f,.f-todoita,.saigo,.erabu,.michi7,.iku,.fuda-ura .ln,.en-chi,.sp-dake3,.a-shuunin .fuda-ura small,.a-iaudit .fuda-ura small,.e .men:is(.tate-fuda,.sp-dake,.yubi,.meisai-men,.koyomi,.kamoku,.ki-chu,.shorui,.ketsu,.naka-hako,[aria-hidden=true])),.tomeru{display:none!important}
 }
+
+/* 題のすぐ下に添える1行 */
+.uri-soe{font:700 clamp(16px,1.35vw,20px)/1.4 var(--m);margin-top:.3em}
+.e.atama .men:has(>.uri-soe){padding-bottom:12px}
+@media (max-width:760px){.e.atama .men:has(>.uri-soe){padding-bottom:8px} .a-kessan .dai-men .m2{font-size:min(13vw,7.3svh)}}

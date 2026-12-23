@@ -3,7 +3,7 @@
   'use strict';
   var d = document, root = d.documentElement, S = window.Shima, K = window.SHIMA20, KS = window.KS;
   var ue = d.querySelector('.t-ue'), men = d.querySelector('.t-men'), host = d.querySelector('.t-shima'), li = [].slice.call(d.querySelectorAll('.t-mine li'));
-  var SP = matchMedia('(max-width:760px)'), S1 = null, HAJIME = 14.6, OWARI = 2.6;                // はじめ＝「高」の4つだけが出る水位。終わり＝8つ全部が、1つの島になる水位
+  var SP = matchMedia('(max-width:760px)'), S1 = null, HAJIME = 14.6, OWARI = 2.6, SHIZUMI = 10, shizu = [0, 0, 0, 0];   // はじめ＝「高」の4つだけが出る水位。終わり＝8つ全部が、1つの島になる水位。shizu＝4つの峰が、いま沈んでいる深さ
   if (!host || !S || !K) return;
 
   // 島の土台。峰の並びから、その内がわに低い台地を敷く
@@ -13,15 +13,19 @@
     z.fuchi = z.fuchi.filter(function (f) { return f.y > 100; }); z.fuchi.push({ x: -90, y: -90, w: z.w + 180, h: SP.matches ? 122 : 146, d: -1, s: SP.matches ? 9 : 13 });
     return z;
   }
-  // 水が、その峰の高さより下がったら、名が出る
-  function namae(me) { var w = me.ima(); li.forEach(function (e, i) { var o = me.oka[i]; if (o) e.classList.toggle('deta', o.t > w - .35); }); }
+  // 峰が水の上に出たら、名が濃くなる。水の下にある間も、名は薄く見えている
+  function namae(me) { var w = me.ima(); li.forEach(function (e, i) { var o = me.oka[i], f; if (!o) return; f = w + (shizu[i] || 0) - Math.max(o.t, me.takasa(o.x + o.w / 2, o.y + o.h / 2)); e.classList.toggle('deta', f < .35); e.classList.toggle('asai', f >= .35 && f < 6); }); }
+  // はじめの3秒。水の高さは変えずに、4つの峰だけが、水の下から順に持ち上がる
+  function mochiagaru() {
+    var t = 0, t0 = 0; function oku() { shizu = shizu.map(function (_, i) { var u = Math.max(0, Math.min(1, (t - .15 - i * .2) / 2.2)), o = S1.oka[i], s = SHIZUMI * Math.pow(1 - u, 2.2); if (o) S1.fureru('mine' + i, o.x + o.w / 2, o.y + o.h / 2, -s, o.w / 2 + (SP.matches ? 34 : 68), true); return s; }); namae(S1); }
+    oku(); S1.egaku(); S.kakari(function (dt) { if (t > 3.1) return false; t0 = t0 || performance.now(); t = !KS.ugoki() ? 3.2 : window.__manual ? t + dt : (performance.now() - t0) / 1000; oku(); return true; }); S.okosu();   // 実時間で進める。重い端末でも、3秒で上がりきる
+  }
   function susumi() { return Math.max(0, Math.min(1, scrollY / Math.max(1, ue.offsetHeight - men.offsetHeight))); }
   function okuru() { if (S1 && (scrollY > 2 || S1.hiita)) { S1.hiita = true; S1.hiku(Math.min(1, susumi() * 1.12)); } }
   function hajime() {
     if (S1) return; var o = { tane: 'index-5', w: HAJIME, soko: OWARI, ms: 2050, naosu: naosu, ugoita: namae, hakatta: function (me) { if (S1) namae(me); } };
-    if (scrollY < 40 && KS.ugoki()) o.w0 = 20.9;
     S1 = K.S1 = S.oku(host, o); root.classList.add('mizu'); if (host.classList.contains('nashi')) host.insertAdjacentHTML('afterbegin', S.e(S1.chikei, HAJIME));
-    namae(S1); okuru(); addEventListener('scroll', okuru, { passive: true });
+    if (scrollY < 40 && KS.ugoki()) mochiagaru(); namae(S1); okuru(); addEventListener('scroll', okuru, { passive: true });
   }
   if (window.__ready) hajime(); else d.addEventListener('shima:dekita', hajime);
 })();

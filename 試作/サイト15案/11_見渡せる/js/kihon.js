@@ -84,7 +84,7 @@
     var ima = K.k[KS.koko] || K.k.index; M = { cx: (ima[0][0] + ima[0][2] / 2) * s, cy: (ima[0][1] + ima[0][3] / 2) * s, bai: clamp(zu.clientWidth * .8 * B / (ima[0][2] * s), 2.4, 7), s: s };
     kaku();
   }
-  function kaku() {                                   // t：0＝いまの紙が目の前いっぱい、1＝全部が見渡せる
+  function kaku() {                                   // t：0＝いまの紙が目の前いっぱい、1＝全体が見える
     if (!men || !M) return; var u = suitsuku(T.t), n = 1 - u, b = 1 + (M.bai - 1) * n * n;
     men.style.transformOrigin = M.cx + 'px ' + M.cy + 'px';
     men.classList.toggle('ugoku', n >= .0005);        // 動いている間は、紙を描き直さない

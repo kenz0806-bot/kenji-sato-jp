@@ -1,5 +1,5 @@
 // この案の言葉。書き出し・続き・売り方の文は、ここだけに置く（設計書の確定版。一字も変えない）。
-//   替えたあと：1) node kata/kotoba.mjs … トップの見出しと、書く欄の前の言葉（index.html の目印 kotoba の間）が入れ替わる
+//   替えたあと：1) node kata/kotoba.mjs … トップの見出し・売り方の文・書く欄の前の言葉（index.html の目印 kotoba の間）が入れ替わる
 //             2) 共有の絵 img/ogp.png を撮り直す（やり方は kata/moushiokuri.md）
 //             3) 下層を書き出す … 頭に添える1行（atama）が入る
 //   404 と印刷には、この言葉を出していない
@@ -40,8 +40,18 @@ export const kakidashi = KOTOBA.kakidashi.join(''), tsuzuki = KOTOBA.tsuzuki.fla
 const w = a => a.map(t => `<span>${t}</span>`).join('');
 export const h1 = `<small class="mei">${KOTOBA.jimusho}</small><span class="lead">${KOTOBA.kakidashi.join('<wbr>')}</span><span class="ans">${KOTOBA.tsuzuki.map(w).join('<br>')}</span>`;
 
+/* トップの目印と、そこに入る中身。見た目は style.css（dai＝足す見出し、bun＝足す文） */
+const futatsu = o => `<p class="dai">${o.dai}</p><p class="bun">${o.bun.replace(/PwC Japan有限責任監査法人|約9年/g, '<span class="nw">$&</span>')}</p>`;   // 法人の名と年数は、途中で折らない
+export const TOP = [
+  ['h1', h1], ['rest', KOTOBA.kakidashi.join('<wbr>')], ['soba', `<p class="soba bun">${KOTOBA.soba}</p>`],
+  ...KOTOBA.omo.map(o => [o.p, futatsu(o)]), ['naze', futatsu(KOTOBA.naze)],
+  ['hajimari', `<p class="q">${KOTOBA.hajimari.dai}</p><p class="bun">${KOTOBA.hajimari.bun}</p><a class="btn" href="contact.html#form" data-p="contact">${KOTOBA.hajimari.botan}</a>`],
+  ['yoin', `<p class="hei">${KOTOBA.tsuzuki.at(-1).join('')}</p><p class="yoin">${KOTOBA.yoin}</p>`],
+  ['shoumei', `<p class="chui">${KOTOBA.chui[0]}</p>`], ['kakanai', `<span class="chui bun">${KOTOBA.chui[1]}</span>`]
+];
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const f = fileURLToPath(new URL('../index.html', import.meta.url)); let t = readFileSync(f, 'utf8'), n = 0;
-  for (const [na, s] of [['h1', h1], ['rest', KOTOBA.kakidashi.join('<wbr>')]]) t = t.replace(new RegExp(`(<!--kotoba:${na}-->)[\\s\\S]*?(<!--/kotoba:${na}-->)`), (m, a, b) => { n++; return a + s + b; });
+  for (const [na, s] of TOP) t = t.replace(new RegExp(`(<!--kotoba:${na}-->)[\\s\\S]*?(<!--/kotoba:${na}-->)`), (m, a, b) => { n++; return a + s + b; });
   writeFileSync(f, t); console.log(`index.html の ${n} か所を「${kakidashi}${tsuzuki}」に入れ替えた`);
 }

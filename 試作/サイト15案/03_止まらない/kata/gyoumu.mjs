@@ -1,6 +1,7 @@
 // 業務の側：services・業務12枚・about・office・profile・candidate・auditor・outside-auditor・contact
 // 1ページに1つ、PG['名前'] を持つ。style＝そのページだけの見た目（頭の中に置く）、atama＝頭の組み替え、setsu＝節ごとの組み替え、js＝そのページの道具
 import { kire, shiage, ji, kaku, JI, akaku, sayuu } from './ji.mjs';
+import { soe } from './kotoba.mjs';
 export const css = ['css/gyoumu.css'], js = ['js/gyoumu.js'];
 const PG = {}, L = x => x || [], moji = x => JSON.stringify(x || '').replace(/<[^>]+>/g, '').replace(/"[a-zA-Z]+":/g, '').replace(/[^ぁ-んァ-ヶ一-龠々ー0-9A-Za-z]/g, '').length;
 const W = '@media screen and (min-width:1025px)', S = '@media screen and (max-width:599px),screen and (max-width:1024px) and (orientation:portrait)';
@@ -100,7 +101,7 @@ ${S}{:root{--ph:min(85.33vw,43svh);--zk1:calc(var(--ph)/.9475)}.ichiji{height:va
 // 住：1枚の書類。小さい字が、紙の左上に立つ
 PG['office'] = { style: `
 @media screen{.m .d-atama{min-height:0!important}}
-${W}{:root{--zz:min(36svh,24vw);--tw:58vw}.ichiji{height:calc(var(--zz) + 34px)}.ichiji svg{left:calc(var(--pad) - var(--zz)*.008);top:34px;bottom:auto}.m .d-atama{display:grid;grid-template-columns:36fr 64fr;align-content:start;padding-top:calc(var(--ue) + 34px);padding-bottom:0;height:calc(var(--ue) + 34px + var(--zz))}.d-atama>*{grid-column:2;max-width:none}.d-michi{grid-row:1;margin:0!important;padding:0;margin-top:-26px!important}.m .d-dai{font-size:var(--s7)}.m .d-dai:not([lang=en])+.d-dai2{margin-top:0}.d-lead{margin-top:auto!important}}
+${W}{:root{--zz:min(36svh,24vw);--tw:58vw}.ichiji{height:calc(var(--zz) + 34px)}.ichiji svg{left:calc(var(--pad) - var(--zz)*.008);top:34px;bottom:auto}.m .d-atama{display:grid;grid-template-columns:36fr 64fr;align-content:start;padding-top:calc(var(--ue) + 34px);padding-bottom:0;height:calc(var(--ue) + 34px + var(--zz))}.d-atama>*{grid-column:2;max-width:none}.d-michi{grid-row:1;margin:0!important;padding:0;margin-top:-26px!important}.m .d-dai{font-size:var(--s7)}.m .d-dai:not([lang=en])+.d-dai2{margin-top:10px}.d-lead{margin-top:var(--m1)!important}}
 ${S}{:root{--zs:34vw}.ichiji svg{left:auto;right:var(--pad);top:8px}.m:not(.m-soudan) .d-atama{padding-top:calc(var(--ue) + 6px);padding-bottom:var(--m1)}.d-michi{max-width:52vw}.m .d-dai{margin-top:calc(34vw - 92px);font-size:var(--s7)}}` };
 
 // 健：人が、2つの言葉のあいだに立つ
@@ -614,4 +615,5 @@ const kata = (p, H) => {
 };
 export const setsu = (p, s, H) => { const g = PG[p.name], f = g && g.setsu && g.setsu[s.id || 'n' + p.sections.indexOf(s)]; return (f && f.call(g, p, s, H)) || H.setsu0(p, s); };
 // 英語が先に来る題は、日本語の題だけを見せる（土台の shiage が見る形にそろえてから渡す）
-export const page = (p, H) => { kire(H); return shiage(kata(p, H).replace('<span class="vh" lang="ja">', '<span class="vh">')); };
+const soeru = (p, html) => soe[p.name] ? html.replace(/<h1 class="d-dai"(?:(?!<\/h1>)[\s\S])*<\/h1>(?:<p class="d-dai2"(?:(?!<\/p>)[\s\S])*<\/p>)?/, m => `${m}<p class="d-uri">${soe[p.name]}</p>`) : html;      // 題のすぐ下の1行
+export const page = (p, H) => { kire(H); return soeru(p, shiage(kata(p, H).replace('<span class="vh" lang="ja">', '<span class="vh">'))); };

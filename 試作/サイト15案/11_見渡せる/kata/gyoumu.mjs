@@ -1,6 +1,7 @@
 // 業務の側の型：業務の一覧・業務12枚・代表と事務所・社外監査役・お問い合わせ
 // どのページも、最初の画面に「そのページの紙の並び」を1つ持つ。紙の幅は、その項目の字の量から決める
 import { kire, kami } from './bubun.mjs';
+import { ATAMA1 } from './kotoba.mjs';
 /* css は2枚ずつ読む。どのページにも＝css/gyoumu.css（head に入る）。続けて、業務の一覧と12枚＝css/gyoumu-zu.css か、代表・事務所・社外監査役・相談＝css/gyoumu-hito.css（main の頭に入る）。
    片方の側だけで使う見た目は、その側の css に書く。両方で使う見た目を、片方の css の指定より後に効かせたいときは、両方の css の同じ場所に書く。
    見出しと、そこから始まる名前（css には大きな見出しだけを置く）
@@ -272,7 +273,9 @@ const TSUNAGU = /（?(?:J-SOX|pre-IPO|PwC Japan|\d+〜\d+分|\d+:\d+〜\d+:\d+|�
 const tsunagu = html => { let soto = 0; return html.split(/(<[^>]+>)/).map((x, i, A) => { const m = x.match(/^<(\/?)(script|svg|textarea|select|style|nav)\b/); if (m) soto += m[1] ? -1 : 1; return x[0] === '<' || soto || (x.length < 14 && !/^<a (?!.*class=)/.test(A[i - 1] || '')) ? x : x.replace(TSUNAGU, '<span class="oz">$&</span>'); }).join(''); };
 
 const HITO = /^(about|office|profile|candidate|auditor|outside-auditor|contact)$/;
-export const page = (p, H) => `<link rel="stylesheet" href="css/gyoumu-${HITO.test(p.name) ? 'hito' : 'zu'}.css">\n${tsunagu(peeji(p, H))}`;
+export const page = (p, H) => `<link rel="stylesheet" href="css/gyoumu-${HITO.test(p.name) ? 'hito' : 'zu'}.css">\n${tsunagu(soeru(p, peeji(p, H), H))}`;
+// 題の近くに添える1行
+const soeru = (p, html, H) => ATAMA1[p.name] ? html.replace(p.name === 'about' ? /<p class="d-dai2">[\s\S]*?<\/p>/ : /<h1 class="d-dai"[\s\S]*?<\/h1>/, m => `${m}<p class="d-hitokoto">${H.nb(ATAMA1[p.name])}</p>`) : html;
 const peeji = (p, H) => {
   P0 = p;
   if (p.name === 'services') return services(p, H);

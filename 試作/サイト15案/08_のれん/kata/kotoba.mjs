@@ -4,4 +4,4 @@ export const KAKIDASHI = '佐藤健司がいれば、';                       //
 export const TSUZUKI = ['本番が、', '待ち遠しい。'];                  // 続きの一文（切る所つき）
 export const COPY = KAKIDASHI + TSUZUKI.join('');
 // 絵を、目の見えない人と検索に伝える文
-export const MIE = '深い翡翠色の大きな幕が下り、そのすそから、向こうの明るい舞台の光がもれている。送ると幕が開き、白い舞台に本文がある。';
+export const MIE = '深い翡翠色の大きな幕が下り、そのすそから、向こうの明るい舞台の光がもれている。送ると幕が上がり、明るい舞台に本文がある。';

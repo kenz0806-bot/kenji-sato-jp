@@ -21,7 +21,8 @@ b{font-weight:inherit}
 .skip:focus{top:12px}
 
 /* 立体の用意ができるまでは、黒い舞台のまま待つ */
-.wait .floor .text,.wait .fallnum,.wait .fallnote,.wait .at{opacity:0}
+.wait .floor:not(#top) .text,.wait .fallnum,.wait .fallnote{opacity:0}   /* 頭と最初の画面の文は、待たせずに出す */
+.wait #top{padding-bottom:clamp(26px,5.6vh,60px)}
 
 /* 舞台 */
 #stage{position:fixed;inset:0;width:100%;height:100%;display:none;background:var(--black)}
@@ -38,12 +39,14 @@ b{font-weight:inherit}
 .lab .n{font:900 21px/1 var(--bo);margin-left:.4em}
 /* 低いスマホでは、倉庫の札は名前だけにする（数は立体で見えている） */
 .low #labels .wh .n{display:none}
+/* 穴のそばの問い */
+#labels .toi,.lab.toi,.lab .toi{display:block;font:700 21px/1.4 var(--mi)}
+#labels .hint,.lab.hint{text-align:center}
 #labels .hint::before{content:"";display:block;width:1px;height:34px;background:currentColor;margin:0 auto 8px;transform-origin:top;animation:drop 2.6s cubic-bezier(.6,0,.2,1) infinite}
 @keyframes drop{0%{transform:scaleY(0)}45%,70%{transform:scaleY(1);transform-origin:top}71%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* 上端（.at）の見た目は css/kihon.css。ここでは、立体の幕開けに合わせて出すだけ */
-.at{transition:opacity .6s}
-.is3d:not(.opened) :is(.at,.gauge){opacity:0}
+/* 上端（.at）の見た目は css/kihon.css。目盛りだけ、立体の幕開けに合わせて出す */
+.is3d:not(.opened) .gauge{opacity:0}
 
 /* 深さの目盛り */
 .gauge{position:fixed;right:clamp(14px,2vw,30px);top:50%;transform:translateY(-50%);z-index:15;display:none;flex-direction:column;color:var(--fg);transition:opacity .6s}
@@ -71,6 +74,16 @@ html:not(.is3d) .at{position:absolute}   /* 静かな配置では、上端は最
 .text{position:relative;width:min(440px,36vw);z-index:2}
 .floor h2{font:700 19px/1.5 var(--go);letter-spacing:.01em}
 .floor .q{font:700 clamp(29px,3vw,46px)/1.42 var(--mi);margin:.35em 0 .85em -.02em}
+/* 足す見出し（.dai。大きさは、これまでの問いと同じ）と、足す文（.bun）。下に続く問いは一段小さく */
+.floor .na{font:700 19px/1.5 var(--go);letter-spacing:.01em}
+.floor .dai{font:700 clamp(26px,min(3vw,4.9vh),44px)/1.4 var(--mi);margin:.3em 0 .4em -.02em}
+.bun{font-size:16px;line-height:1.75;word-break:normal;word-break:auto-phrase;text-wrap:pretty}
+.floor .dai~.q{font-size:clamp(18px,1.45vw,21px);line-height:1.6;margin:1.1em 0 .8em}
+#f2 .q{margin-bottom:0}
+.chui{font-size:14px;line-height:1.6;color:var(--sub)}
+/* 下りるごとに、まわりの黒が明るくなる */
+#f2{background:#1c1f25}#f4{background:#31353d;--sub:#d2d6dd;--line:rgba(255,255,255,.42)}
+.is3d #f2,.is3d #f4{background:none}
 .floor .q span,.floor h1 .ans span,.who span,.goal span,.say span,.nm small span,#surface h2 span,.auditor .q span{display:inline-block}
 .floor .q b,.floor dd b{font:900 1.08em/1 var(--bo);letter-spacing:.005em;padding-right:.04em}
 dl>div{display:grid;grid-template-columns:5.6em 1fr;gap:0 14px;padding:10px 0;border-top:1px solid var(--line)}
@@ -84,16 +97,25 @@ dd{font-size:16px;line-height:1.6}
 
 /* 地上（最初の画面） */
 #top{align-items:flex-end}
-#top .text{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,360px);gap:20px 48px;align-items:end}
+#top .text{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,min(410px,30vw));gap:20px 48px;align-items:end}
+#top .text::before{content:"";position:absolute;inset:-7vh calc(-1*var(--m)) -64px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(5,5,6,.84) 34%);opacity:0;transition:opacity 1s}
+.is3d:not(.opened) #top .text::before{opacity:1}   /* 数字が走り抜ける間も、文が読めるように */
 h1{font:700 1em/1.3 var(--mi)}
 h1 .mei{display:block;font:500 clamp(15px,1.25vw,19px)/2 var(--go)}
 h1 .lead{display:block;font-size:clamp(20px,2.3vw,35px);letter-spacing:.01em}
 h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.08em 0 0 -.05em;letter-spacing:-.03em}
 .who{font-size:16px;line-height:1.85;padding-bottom:.7em;padding-right:44px}
-.who .meta{margin-top:.5em;color:var(--sub);font-size:15px}
+.who .soba{font-size:17px;line-height:1.8;margin-bottom:.8em}
+.who .nani{font-size:15px;line-height:1.75;color:var(--sub)}
+.who .meta{margin-top:.3em;color:var(--sub);font-size:15px}
 
 /* 底：人 */
 .person .text{width:100%;max-width:1320px;display:grid;grid-template-columns:max-content minmax(190px,310px) minmax(0,1fr);gap:0 clamp(28px,4vw,64px);align-items:end}
+.person .text{grid-template-rows:auto 1fr}
+.person .naze{grid-column:1;grid-row:2;align-self:start;width:0;min-width:100%;margin-top:clamp(14px,2.6vh,28px)}
+.person .naze .dai{font-size:clamp(20px,1.8vw,27px);line-height:1.5;margin:0 0 .4em}
+.person img{grid-column:2;grid-row:1/3}.person .bio{grid-column:3;grid-row:1/3}
+.person .chui{margin-top:.3em}
 .person h2 span{display:block;white-space:nowrap}
 .person h2{font:700 clamp(38px,4.7vw,74px)/1.3 var(--mi);letter-spacing:-.02em;align-self:start;margin-top:-.16em}
 .person img{width:auto;max-width:100%;height:auto;max-height:calc(100vh - 380px);max-height:calc(100svh - 380px);display:block;justify-self:end;box-shadow:0 1px 2px rgba(20,28,44,.18),14px 22px 40px rgba(20,28,44,.24)}
@@ -133,8 +155,12 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
 .others li:last-child{border-bottom:1px solid var(--line)}
 .others li:hover{padding-left:.5em}
 .others small{font:500 16px/1.6 var(--go);letter-spacing:0;color:var(--sub)}
-.auditor .q{font:700 clamp(27px,4.1vw,62px)/1.38 var(--mi);letter-spacing:-.015em;margin-bottom:.45em}
-.flow ol{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:0 34px}
+.auditor .q,.flow .q{font:700 clamp(27px,4.1vw,62px)/1.38 var(--mi);letter-spacing:-.015em;margin-bottom:.45em}
+.flow .hajime{margin-bottom:clamp(56px,7vw,104px)}
+.flow .bun{font-size:17px;max-width:36em}
+.paper .btn{background:var(--ink);color:#fff;margin-top:1.6em}
+.paper .btn:hover{background:var(--blue)}
+.flow ol{grid-column:2;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:0 34px}
 .flow li{border-top:3px solid var(--ink);padding-top:16px}
 .flow h3{font:700 22px/1.5 var(--go)}
 .flow li p{margin-top:.6em;font-size:16px;line-height:1.85}
@@ -162,6 +188,12 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:68px;padding:0 34px;background:#fff;color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;transition:background .25s,color .25s}
 .btn:hover{background:var(--blue);color:#fff}
 #askmemo{font-size:15px;color:var(--sub);max-width:46em;margin-top:-41vh}
+#askmemo .chui{display:block;margin-top:.7em}
+/* いちばん下の、白い床 */
+.yuka{position:relative;z-index:16;background:#fff;color:var(--ink);padding:clamp(96px,12vw,180px) var(--m) clamp(104px,13vw,196px)}
+.yuka>div{max-width:1320px;margin-inline:auto}
+.yuka p{font:700 clamp(27px,4.1vw,62px)/1.38 var(--mi);letter-spacing:-.015em}
+.yuka .hei{font-size:clamp(60px,8vw,140px);line-height:1.15;letter-spacing:-.03em;margin:0 0 .22em -.05em}
 .as,.me{z-index:16}
 .js .me{z-index:50}
 .rei .t-rei:last-child{border-bottom:1px solid var(--line)}
@@ -177,29 +209,42 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
   .fallnum{top:26%;font-size:34vw}
   .text,.floor .text{width:min(560px,100%)}
   .floor .q{font-size:clamp(27px,7.2vw,42px);line-height:1.36;margin:.18em 0 .5em}
+  .floor .dai{font-size:clamp(17px,5.4vw,38px);margin:.12em 0 .3em}
+  .bun{font-size:15px;line-height:1.65}
+  .floor .dai~.q{font-size:clamp(16px,4.4vw,24px);line-height:1.5;margin:.5em 0 .4em}
+  #labels .toi,.lab.toi,.lab .toi{font-size:18px}
   dl>div{padding:7px 0;grid-template-columns:5.2em 1fr;gap:0 10px}
   .goal dd{font-size:clamp(19px,5vw,24px)}
   .more{margin-top:4px}
   #top .text,#surface .text{grid-template-columns:1fr;gap:12px}
   h1 .lead{font-size:clamp(17.5px,5.05vw,30px);line-height:1.45}
-  h1 .ans{font-size:clamp(42px,14vw,96px);line-height:1.12}
+  h1 .ans{font-size:clamp(38px,13vw,92px);line-height:1.12}
   .who,#surface p{font-size:16px;line-height:1.7;padding:0}
+  .who .soba{font-size:15px;line-height:1.65;margin-bottom:.5em}
+  .who .nani,.who .meta{font-size:14px;line-height:1.55;margin-top:0}
+  .wait #top{padding-bottom:66px}
   .is3d .floor .text{top:auto;bottom:62px;translate:none;right:var(--m);width:auto;max-width:560px;transform-origin:0 100%}
   .is3d #top .text,.is3d #surface .text{bottom:66px}
   .person .text{grid-template-columns:minmax(112px,34%) minmax(0,1fr);gap:0 18px;width:min(620px,100%)}
   .person .bio{display:contents}
-  .person img{grid-row:2/4;margin-top:10px}
-  .person .say{align-self:start;margin-top:5px}
-  .person .nm{align-self:end}
-  .person .cv,.person .more{grid-column:1/-1}
+  .person .naze{grid-column:1/-1;width:auto;min-width:0;margin-top:2px}
+  .person .naze .dai{font-size:clamp(17px,5.4vw,34px);margin:0 0 .2em}
+  .person img{grid-column:1;grid-row:3/5;margin-top:12px}
+  .person .say{grid-column:2;grid-row:3;align-self:start;margin-top:7px}
+  .person .nm{grid-column:2;grid-row:4;align-self:end}
+  .person .cv,.person .chui,.person .more{grid-column:1/-1}
+  .stills .person{min-height:max(100svh,920px)}
   .is3d .person .text{left:var(--m);margin-inline:0;max-width:620px}
-  .person h2{grid-column:1/-1;font-size:clamp(38px,11.4vw,72px);line-height:1.24}
+  .person h2{grid-column:1/-1;font-size:min(9vw,60px);line-height:1.3;margin-top:0}
+  .person h2 span{display:inline}
   .person img{align-self:start}
   .person .say{font-size:clamp(17px,4.5vw,22px);line-height:1.65}
   .person .nm{font-size:20px;margin-top:.6em}
   .person .cv{font-size:15px;line-height:1.65;margin-top:12px}
   .paper>section{grid-template-columns:1fr;gap:18px 0}
-  .paper h2+*,.paper .more{grid-column:1}
+  .paper h2+*,.paper .more,.flow ol{grid-column:1}
+  .flow .bun{font-size:16px}
+  .flow .hajime{margin-bottom:40px}
   .flow ol{grid-template-columns:1fr;gap:38px}
   .flow .min{font-size:min(24vw,130px)}
   .contact{gap:40vh}
@@ -216,13 +261,20 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
   .floor .text>.more span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .is3d .floor .text{bottom:58px}
   .who .meta{display:none}
-  .person h2{grid-column:2;font-size:min(8.3vw,54px);line-height:1.22;margin-top:0}
-  .person img{grid-row:1/3;margin-top:4px}
-  .person .say{font-size:16px;line-height:1.55;align-self:end}
-  .person .nm{grid-column:1/-1;margin-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;white-space:nowrap}
+  h1 .ans{font-size:12vw;line-height:1.1}
+  #top .text{gap:8px}
+  .person h2{font-size:min(8.4vw,54px);line-height:1.22}
+  .person :is(.naze .bun,.cv){font-size:14px;line-height:1.5}
+  .person .naze .dai{margin:0 0 .1em}
+  .person .chui{font-size:13.5px;line-height:1.5;margin-top:.1em}
+  .person img{grid-row:3;margin-top:8px;max-height:132px;justify-self:start}
+  .person .say{font-size:15.5px;line-height:1.5;align-self:center}
+  .person .more{margin-top:0;min-height:44px}
+  .person .nm{grid-column:1/-1;margin-top:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;white-space:nowrap}
   .person .nm small{margin:0}
-  .person .cv{margin-top:4px;line-height:1.55}
+  .person .cv{margin-top:4px}
 }
+@media(max-aspect-ratio:5/4) and (max-height:600px){.is3d .floor .text{zoom:.84}}
 /* 横置きのタブレット・小さめの窓：経歴の欄に幅を残す */
 @media(min-aspect-ratio:5/4) and (max-width:1240px){
   .person .text{grid-template-columns:max-content auto minmax(0,1fr);gap:0 28px}
@@ -236,6 +288,13 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
   .gauge a{height:44px}
   .gauge i{top:21px}
   .floor .q{font-size:26px;margin:.1em 0 .3em}
+  .floor .dai{font-size:21px;margin:.1em 0 .2em}
+  .bun{font-size:14.5px;line-height:1.5}
+  .floor .dai~.q{font-size:16px;line-height:1.45;margin:.35em 0 .3em}
+  .who .soba{font-size:15px;line-height:1.55;margin-bottom:.4em}
+  .who .nani{font-size:14px;line-height:1.5}
+  .person .naze{margin-top:4px}
+  .person .naze .dai{font-size:17px;margin:0 0 .1em}
   .floor h2{font-size:17px}
   dl>div{padding:3px 0;grid-template-columns:5em 1fr}
   dd{line-height:1.45}
@@ -248,10 +307,14 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
   .who .meta,#labels .hint{display:none}
   #surface h2{font-size:clamp(25px,3.5vw,44px)}
   #surface h2 span{display:block;white-space:nowrap}
-  .is3d .floor .text{top:54%}
-  .person .text{grid-template-columns:max-content auto minmax(0,1fr);gap:0 22px}
-  .person h2{font-size:clamp(25px,3.4vw,42px)}
-  .person img{max-height:47vh}
+  .is3d .floor .text{top:57%}
+  #labels>span:first-child,#top>.lab:first-of-type{margin-top:14px}   /* 数字の名の札を、頭の下へ */
+  .floor .text>.more{position:absolute;right:0;top:-10px;margin:0}
+  .floor .text>.more span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .person .text{grid-template-columns:minmax(0,1fr) auto minmax(0,1.1fr);gap:0 22px}
+  .person h2{font-size:clamp(22px,2.9vw,42px)}
+  .person h2 span{display:inline}
+  .person img{max-height:42vh}
   .person .say{font-size:16px;line-height:1.5}
   .person .nm{font-size:17px;margin-top:.35em;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;white-space:nowrap}
   .person .nm small{margin:0}
@@ -274,3 +337,9 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
   .flow ol{grid-template-columns:1fr;gap:34px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  .floor .dai{font-size:14pt!important;line-height:1.5!important}.floor .na{font-size:12pt!important}
+  .person .naze{width:auto!important}
+  .paper .btn{min-height:0!important;padding:0!important;color:#000!important;background:none!important;text-decoration:underline}
+  .yuka{padding:8mm 0 0!important}.yuka p{font-size:14pt!important}.yuka .hei{font-size:22pt!important}
+}

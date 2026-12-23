@@ -2,7 +2,7 @@
 import { zu, chiisai, zenzu, watasu, takasaNuno } from './orizu.mjs';
 import { ICHIBUN } from './kotoba.mjs';
 export const an = {
-  no: '22', na: '経緯', dai: ICHIBUN, mie: '白くつやのある12本の糸が画面の上から下まで通り、濃い灰の糸と交わって布になっている。すみれ色の1本が抜けていっても、布はほどけない。',
+  no: '22', na: '経緯', dai: ICHIBUN, mie: '白くつやのある12本の糸が画面の上から下まで通り、濃い灰の糸と交わって布になっている。濃い灰の1本が抜けても、布はほどけない。すみれ色の1本は、そこに残る。',
   themeColor: '#FCFDFE', bg: '#FCFDFE', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;600&family=Noto+Serif+JP:wght@200;300;400&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/ito.js', 'js/kihon.js'],

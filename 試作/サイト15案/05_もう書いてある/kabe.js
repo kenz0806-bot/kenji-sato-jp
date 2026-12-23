@@ -26,7 +26,7 @@ const TE = {                 // 手触りを決める数
   tooku: 0.42,               // 遠くの境目では、その強さがどれだけになるか
   tsutawari: 13,             // 何本離れると、その遅れが効いてくるか
   nokori: 0.2,               // 止まり際に、ゆっくり詰める分の割合
-  shizumu: 0.17,             // その、ゆっくりの長さ（秒）
+  shizumu: 0.06,             // その、ゆっくりの長さ（秒）
   chikai: 0.6,              // となりほど太い、その減り方
   osu: 0.07,                 // 押しているあいだ、どれだけ縮むか
 };
@@ -85,7 +85,7 @@ export class Kabe {
     shotaiWo(`${this.futosa} 100px ${this.shotai}`);
     const uchi = this.uchi = W - this.fuchi * 2;
     this.Hh = Math.round((V + this.soto) / 2);                    // 開いた文の高さ。残り全部の合計と、同じにする
-    this.pitch = px(V * (semai ? 0.0042 : 0.0046)); this.kei = px(V * 0.0012);          // ふだんの線の間隔と、罫線の太さ。どれも同じ
+    this.pitch = px(V * (semai ? 0.0026 : 0.0034)); this.kei = px(V * 0.0012);          // ふだんの線の間隔と、罫線の太さ。どれも同じ
     this.ma = semai ? 7 : hasami(W * 0.0085, 9, 16);              // 行と行のあいだ
     this.yohaku = semai ? 20 : hasami(V * 0.045, 24, 48);         // 開いた文の、上下の余白
     this.obi.forEach((o, k) => {
@@ -314,15 +314,14 @@ export class Kabe {
     if (nokori > 0.01 && (tsukaikiru || !this.obi[0].kata)) { for (let q = 0, i = i0; q < c; q++, i += d) t[sen[i]] += nokori / c; return 0; }
     return Math.max(0, nokori);
   }
-  namiWo() {                                                      // 幕開けの波。上の線から下へ伝わり、だんだん小さくなって消える。高さは、見出しの上の白から借りる
+  namiWo() {                                                      // 幕開けの波。上の線から下へ伝わり、だんだん小さくなって消える。高さは、ほかの線から少しずつ借りるので、見出しと3本の帯は動かない
     const { t, sen } = this, p = (this.nami.t - 0.42) / 1.35;
     if (p >= 1) { this.nami = null; return; }
     if (p <= 0) return;
-    const A = Math.sin(Math.min(1, p / 0.14) * Math.PI / 2) * (1 - p) ** 1.5 * this.V * 0.2, g = 1 + (sen.length - 1) * 0.62 * (1 - (1 - p) ** 1.8);
+    const n = sen.length - 1, A = Math.sin(Math.min(1, p / 0.14) * Math.PI / 2) * (1 - p) ** 1.5 * Math.min(this.V * 0.2, (this.pitch - 1.3) * n), g = 1 + (sen.length - 1) * 0.62 * (1 - (1 - p) ** 1.8);
     let w = 0;
     for (let i = 1; i < sen.length; i++) w += 0.64 ** Math.abs(i - g);
-    for (let i = 1; i < sen.length; i++) t[sen[i]] += A * 0.64 ** Math.abs(i - g) / w;
-    t[sen[0]] -= A;
+    for (let i = 1; i < sen.length; i++) t[sen[i]] += A * 0.64 ** Math.abs(i - g) / w - A / n;
   }
 
   // ── 1コマ ───────────────────────────────────────────────

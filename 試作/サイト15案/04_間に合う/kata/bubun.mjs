@@ -1,5 +1,6 @@
 // 間に合う：この案の設定と、全ページで同じ頭・メニュー・足。
 // 見た目は css/kihon.css、動きは js/kihon.js、決まりは kata/kimari.md。
+import { KAKIDASHI, TSUZUKI } from './kotoba.mjs';
 // 切り替わりのしたく。head に入れる（an.bg の後ろ）。
 // ・本文を読み終える（次の #menyu が出てくる）まで、最初の1枚を描かせない。切り替わりの途中に、白い紙だけが見えるのを防ぐ
 // ・前のページの標と段の数が同じなら、data-onaji を付ける。標は動かさず、紙だけが入れ替わる（css/kihon.css の12、js/kihon.js の3）
@@ -81,8 +82,8 @@ export const menyu = (p, H) => `<nav class="mn" id="menyu" aria-label="メニュ
 </nav>`;
 
 // ── 足 ────────────────────────────────────
-// 書き出しの言葉。トップ（index.html）・足・img/ogp.png で同じにする。替えるときは、ここと index.html を直して書き出し、img/ogp.png も描き直す
-export const KAKIDASHI = ['佐藤健司公認会計士事務所が', 'いれば、'], TSUZUKI = '間に合う。';
+// 書き出しの言葉は kata/kotoba.mjs。トップ（index.html）・足・img/ogp.png で同じにする
+export { KAKIDASHI, TSUZUKI };
 const ASHI = [
   ['業務内容', [['closing-improvement'], ['jsox-ipo'], ['ipo-preparation'], ['services', '業務内容の一覧']]],
   ['代表ノート', [['journal', '代表ノートの一覧'], ['close-faster'], ['sample-closing', '決算スケジュール表の見本']]],

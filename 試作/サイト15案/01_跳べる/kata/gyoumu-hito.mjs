@@ -1,5 +1,6 @@
 // 人と事務所：about・office・profile・candidate・auditor・outside-auditor・contact
 import { e } from './gyoumu.mjs';
+import { soba1 } from './kotoba.mjs';
 import { shuunin } from './gyoumu-dougu.mjs';
 const L = x => x || [];
 const shashin = '<img src="img/profile.jpg" alt="佐藤 健司（さとう けんじ）公認会計士・税理士" width="480" height="640" decoding="async">';
@@ -12,7 +13,7 @@ const PP = {
   // 頭の網の形を決めるマス（見えない。言葉と写真の位置に合わせる）
   about(p, H) {
     const m = p.sections.find(s => s.id === 'message'), st = m.blocks.find(b => b.role === 'state'), k = m.blocks.find(b => b.role === 'card'), [a, z] = st.html.split(/<br[^>]*>/);
-    return atama(p, H, 'g-about', `${H.michi(p)}${H.dai1(p)}${ba('about', 21, 9.5, omosa('g-kotoba', 1, 25, 11, 10, -1.5, `<p class="r-state"><span>${a}</span><span>${z}</span></p>`) + omosa('g-shashin', 28, 13, 4, 17, 1.5, H.block(k)))}`);
+    return atama(p, H, 'g-about', `${H.michi(p)}${H.dai1(p)}${soba1(p)}${ba('about', 21, 9.5, omosa('g-kotoba', 1, 25, 11, 10, -1.5, `<p class="r-state"><span>${a}</span><span>${z}</span></p>`) + omosa('g-shashin', 28, 13, 4, 17, 1.5, H.block(k)))}`);
   },
   profile(p, H) {
     return atama(p, H, 'g-profile', `${H.michi(p)}${ba('profile', 14, 0, omosa('g-shashin', 1, 9, 1, 12, 1, `<div class="b-hito"><span class="h-e">${shashin}</span></div>`) + omosa('g-namae', 12, 29, 4, 9, -1, `${H.dai1(p)}<div class="d-lead">${H.lead(p)}</div>`))}`);
@@ -36,7 +37,7 @@ const PP = {
     const l = ['ご相談', '就任前に確認する事項を確かめる', 'お引き受けできるかをお答えします', '選任議案への同意', '株主総会の決議', '就任の承諾', '変更の登記'], s = [1, 2, 3, 0, -1, -2, -3], c = [1, 6, 11, 20, 25, 30, 35], w = [5, 5, 6, 5, 5, 5, 6];
     return atama(p, H, 'g-shuunin', `${H.michi(p)}${H.dai1(p)}${e(H, 'michi', { gy: 10, up: 4, sakai: 18, shiro: 1, dai: 'ご相談から、就任と登記まで' }, l.map((d, i) => ({ c: c[i], w: w[i], r: 5, h: 3, s: s[i], d, n: String(i + 1), k: i === 0 ? '貴社と当事務所' : i === 3 ? '貴社' : '', href: '#appointment', cl: i === 6 ? 'g-ima' : '' })))}<div class="d-lead g-lead"><div class="g-l1">${H.lead(p).replace(/<p>(就任の可否は)/, '<p class="g-shu">$1')}</div></div>`);
   },
-  contact: (p, H) => `<div class="g-contact"><header class="d-atama g-atama" data-jibun>${H.michi(p)}${H.dai1(p)}<div class="d-lead">${H.lead(p)}</div></header>\n${nokori(p, H)}</div>`,
+  contact: (p, H) => `<div class="g-contact"><header class="d-atama g-atama" data-jibun>${H.michi(p)}${H.dai1(p)}${soba1(p)}<div class="d-lead">${H.lead(p)}</div></header>\n${nokori(p, H)}</div>`,
 };
 export const hito = (p, H) => PP[p.name] ? PP[p.name](p, H) : H.main(p);
 export const hitoSetsu = (p, s, H) => {

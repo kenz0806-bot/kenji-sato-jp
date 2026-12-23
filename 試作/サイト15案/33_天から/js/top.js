@@ -30,7 +30,7 @@
   }
   function awaseru() {
     var r = hako.getBoundingClientRect(); L = Math.round(r.width); cv.style.width = (L + 60) + 'px'; KU = Q('li', hako).map(function (l) { var b = l.getBoundingClientRect(); return [b.left - r.left, Math.min(L, b.right - r.left)]; });
-    if (s) s.atai(function (z, T) { if (z.hito) { KY = Math.min(L, (W.innerWidth < 720 ? .36 : .41) * T); z.hito.kyori = KY / T; } }); var i = s ? s.ichi() : null; kaku(i ? -i.nokori : 0, i ? i.t : undefined);
+    if (s) s.atai(function (z, T) { if (z.hito) { KY = Math.min(L, (W.innerWidth < 720 ? .2 : .41) * T); z.hito.kyori = KY / T; } }); var i = s ? s.ichi() : null; kaku(i ? -i.nokori : 0, i ? i.t : undefined);
   }
   if (wa && cv && hako) { awaseru(); if (s) s.koma = function (i) { kaku(-i.nokori, i.t); }; if (D.fonts && D.fonts.ready) D.fonts.ready.then(awaseru); W.addEventListener('resize', awaseru); }
   if (s) { s.deki.then(function () { W.__ready = true; }, function () { W.__ready = true; }); W.addEventListener('scroll', function () { if (W.scrollY < W.innerHeight * 2) s.okuru(W.scrollY); }, { passive: true }); } else W.__ready = true;

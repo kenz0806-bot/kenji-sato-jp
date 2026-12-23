@@ -82,6 +82,7 @@ function narabe() {                                     // 札91枚の要素を�
   ['担当者に', '聞かないと、', '分からない。'].forEach((b, i) => [...b].forEach((c, k) => { ji[okite(dan + i, retsu + k)] = c; ai[okite(dan + i, retsu + k)] = true; }));
   if (sp) { for (let k = 1; k < 8; k++) { ai[n(1, k)] = true; sei[n(1, k)] = 1; } for (let k = 1; k < 4; k++) { ai[n(7, k)] = true; sei[n(7, k)] = 1; } }
   else { for (let c = 1; c < 7; c++) { ai[okite(1, c)] = true; sei[okite(1, c)] = 1; } ai[okite(3, 7)] = true; }
+  for (const r of sp ? [3, 4] : [4, 5]) for (let c = 1; c < (sp ? 8 : 7); c++) { ai[okite(r, c)] = true; sei[okite(r, c)] = 1; }      // 見出しと文が乗る段は、はじめからそろえておく
   for (let i = 0; i < 91; i++) {
     const j = 90 - i, m = Math.min(i, j), t = { i, l: i/7 | 0, k: i % 7, ji: ji[i] || '' };
     if (i <= 45) { t.ai = ai[i] !== undefined ? ai[i] : ai[j] !== undefined ? !ai[j] : ra() < .5; t.dx = (ra() - .5)*.11; t.dy = (ra() - .5)*.11; t.rz = (ra() - .5)*.095; if (Math.abs(t.rz) < .012) t.rz *= 3; if (sei[i] || sei[j]) t.dx = t.dy = t.rz = 0; }
@@ -175,7 +176,7 @@ function osu(e) {
 /* ── 1コマ ────────────────────────────────── */
 let mieru = false, mawatte = false, hayasa = [];
 function utsusu() {
-  const h = hen;
+  const h = hen; if (!kao && (h ? h.hito : sha(ima))) return; if (h && h.hito) h.hito.tex = kao;      // 写真が読めるまでは紙に刷らず、HTML のまま見せる
   if (h) { katachi(h, h.x); const m = Math.min(h.x, 1 - h.x), oshi = name(m*7); G.draw({ mai: h.mai, o: h.o, u: h.u, dai: h.dai, utsu: h.x, oshi, yubi: [yubi.x, yubi.y, yubi.a], hito: h.hito }); }
   else { const p = sha(ima), t = ima === w && tatteiru() ? Object.assign(tatsu(), { p: .5 }) : null; G.draw({ mai: t ? [t] : [], o: hanwo(ima), oshi: 0, yubi: [yubi.x, yubi.y, yubi.a], hito: p ? { tex: kao, r: p, omote: true, ura: true } : null }); }
   if (!mieru) { mieru = true; cv.classList.remove('kie'); cv.classList.add('on'); clearTimeout(cv._t); }
@@ -219,7 +220,7 @@ function hakaru() {
   if (x === W && h === H && b === B && Math.abs(s - D) < .001) { ichi(); return false; } if (hen) tsuku(true);
   W = x; H = h; B = b; D = s; ichi(); narabe(); dai2.canvas.width = Math.round(W*D); dai2.canvas.height = Math.round(H*D); hansute(); G.obi = B; G.resize(W, H, D); cv.style.width = W + 'px'; cv.style.height = H + 'px'; return true;
 }
-const yoi = () => innerHeight >= (innerWidth < 761 ? 620 : 560) && innerWidth >= 300 && !matchMedia('(forced-colors:active)').matches && URA.ugoki() && !/[?&]sei\b/.test(location.search);
+const yoi = () => innerHeight >= (innerWidth < 380 ? 700 : innerWidth < 761 ? 620 : 560) && innerWidth >= 300 && !matchMedia('(forced-colors:active)').matches && URA.ugoki() && !/[?&]sei\b/.test(location.search);
 function iku(i, sugu) {                                 // その場面へ。途中を飛ばして、1回だけ返す
   if (!ugoku) return; if (hen) tsuku(true); scrollTo({ top: Y[i] + (i ? 1 : 0), behavior: 'instant' }); furi = null; yasumi = 1; maeY = scrollY; kashira = i; if (i === ima) { mawase(); return; } if (sugu) { ima = i; miseru(i); } else toki(i);
 }
@@ -261,7 +262,7 @@ const dogu = { saki: '' };
   wm.addEventListener('pointerdown', e => { if (!e.target.closest('select,label')) katazukeru(); }); wm.addEventListener('focusin', e => { if (e.target !== s) katazukeru(); }); s.addEventListener('keydown', katazukeru);
 }
 { // 内部統制の6つの部屋：対角の部屋が、同時に返る
-  const M = ba[ban.tosei].men, H6 = $$('.s-heya li', M), ue6 = $$('.s-na,.s-ima summary,.s-yuku,.s-iku', M);
+  const M = ba[ban.tosei].men, H6 = $$('.s-heya li', M), ue6 = $$('.s-na,.s-uri,.s-ima summary,.s-yuku,.s-iku', M);
   const nuru = () => ue6.forEach(e => { const r = e.getBoundingClientRect(), x = r.left + 9, y = r.top + 9, h = H6.find(l => { const q = l.getBoundingClientRect(); return x > q.left && x < q.right && y > q.top && y < q.bottom; }); if (h) e.style.color = aika(getComputedStyle(h)) ? 'var(--ka)' : 'var(--ai)'; });
   H6.forEach((l, i) => $('button', l).addEventListener('click', () => { const t = [l, H6[5 - i]], on = !l.classList.contains('ura'); kaeru(ban.tosei, t, () => { t.forEach(x => { if (x.classList.contains('ura') === on) return; x.classList.toggle('ura', on); x.classList.toggle('ai'); x.classList.toggle('ka'); $('button', x).setAttribute('aria-expanded', String(on)); }); nuru(); }, { j: 'x' }); }));
 }

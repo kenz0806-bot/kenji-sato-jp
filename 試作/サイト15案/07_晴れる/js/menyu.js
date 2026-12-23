@@ -1,6 +1,6 @@
-/* 晴れる。 メニューの中身：36枚の窓と「探す」。はじめてメニューを開くときに、js/kihon.js が読みこむ */
+/* メニューの中身：36枚の窓と「探す」。はじめてメニューを開くときに、js/kihon.js が読みこむ */
 export default function ({ $, $$, E, koshi, KS, mn, tojiru }) {
-  /* 36枚の窓：1枚が1ページ。読んだページは晴れたまま。題にふれると、その窓がぬぐわれる */
+  /* 36枚の窓：1枚が1ページ。読んだページは澄んだまま。題にふれると、その窓がぬぐわれる */
   const waku = $('[data-mn-koshi]', mn), A = $$('[data-ichiran] a', mn);
   const mado = koshi(waku, [6, 6], { sukima: 8, e: 'yama', zenbu: true, kumi: () => innerWidth < 768 ? [12, 3] : [6, 6] });
   const yonda = () => { const Y = KS.yonda(); A.forEach((a, i) => { if (Y.includes(a.dataset.p)) mado.hareru(i, true); }); };

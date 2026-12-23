@@ -3,16 +3,19 @@
 html:not(.js) .t-ue{height:auto}
 .t-men{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:var(--m18);color:#fff}
 .t-shima{position:absolute;inset:0}
-.t-h1{position:absolute;z-index:2;left:var(--yo);bottom:calc(132px + 13svh);font-weight:300;line-height:1.24}
-.t-h1a{display:block;font-size:clamp(18px,1.95vw,29px);font-weight:400;margin-bottom:.7em}
+.t-dai{position:absolute;z-index:2;left:var(--yo);bottom:calc(132px + 12svh)}
+.t-h1{font-weight:300;line-height:1.24}
+.t-h1a{display:block;font-size:clamp(24px,2.7vw,42px);margin-bottom:.4em}
 .t-h1b{display:block;font-size:clamp(44px,5.62vw,88px);max-width:8.4em}
 .t-h1b .nb{display:block}
-/* 峰の名。置いた所が、そのまま島の高い所になる */
-.t-mine{color:var(--ji)}
-.t-mine li{position:absolute;z-index:2;left:calc(var(--x)*1%);top:calc(var(--y)*1svh);transform:translate(-50%,-50%);text-align:center;white-space:nowrap;font-size:17px;line-height:1.35;transition:opacity var(--t12)}
-.t-mine b{display:block;font-weight:500}
-.t-mine small{display:block;font:400 14px/1.4 var(--su);color:var(--ji2)}
-.js .t-mine li:not(.deta){opacity:0}
+.t-sub{max-width:34em;margin-top:26px;font-size:clamp(16px,1.2vw,18px);line-height:1.95;text-wrap:balance;word-break:auto-phrase}
+/* 峰の名。置いた所が、そのまま島の高い所になる。水の下にある間は、水の色に沈む（deta＝水の上、asai＝浅い水の下） */
+.t-mine{color:var(--m0);text-shadow:0 0 9px var(--m14),0 0 3px var(--m14)}
+.t-mine .asai{color:var(--ji);text-shadow:0 0 10px var(--m3),0 0 4px var(--m3)}
+.t-mine .deta,.t-kaku{color:var(--ji);text-shadow:none}
+.t-mine li{position:absolute;z-index:2;left:calc(var(--x)*1%);top:calc(var(--y)*1svh);transform:translate(-50%,-50%);text-align:center;white-space:nowrap;font-size:17px;line-height:1.35;transition:color var(--t12)}
+.t-mine b{display:block;font-weight:400}.t-mine .deta b{font-weight:500}
+.t-mine small{display:block;font:400 14px/1.4 var(--su)}.t-mine .deta small{color:var(--ji2)}
 html:not(.js) .t-mine li,html:not(.js) .t-mine small{color:#fff}
 .t-kaku{position:absolute;z-index:3;right:var(--yo);bottom:74px;color:var(--ji2);font-size:14px;line-height:1.6}
 /* 下の陸。何を頼めるか・だれか */
@@ -26,13 +29,19 @@ html:not(.mizu) .t-riku{background:var(--kami);padding-top:22px}
 .t-e a::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:9px;margin-top:-4px;border:solid var(--m9);border-width:0 0 1px;border-radius:0 0 50% 50%/0 0 100% 100%;transition:transform var(--t12) var(--hiku)}
 .t-e a:hover::after{transform:translateY(5px)}
 
-/* 3つの業務。目指す状態が、いちばん高い（大きい） */
+/* 場面の頭の言葉。どの場面でも、同じ大きさ */
+.t-uri{font-size:clamp(28px,3.35vw,50px);font-weight:300;line-height:1.42}
+.t-uri+.t-uribun{max-width:var(--hon);margin-top:16px;word-break:auto-phrase}
+.t-naze{max-width:var(--hiro);margin-bottom:calc(var(--dan)*11)}
+.t-yoin{padding:calc(var(--dan)*14) 0 calc(var(--dan)*8);font-size:clamp(28px,3.35vw,50px);font-weight:300;line-height:1.42}
+
+/* 3つの業務 */
 .t-g{display:grid;grid-template-columns:minmax(0,1fr);max-width:var(--hiro);padding:calc(var(--dan)*8) 0 calc(var(--dan)*9);border-top:1px solid var(--m1)}
 .t-g h3{font-size:18px;font-weight:500;line-height:1.6}
 .t-g h3 a{display:inline-flex;align-items:center;min-height:44px}
-.t-g dl{display:grid;gap:18px;margin-top:10px}
+.t-g dl{display:grid;gap:18px;margin-top:34px}
 .t-g dt{font-size:14px;line-height:1.7;color:var(--ji3)}
-.t-g3 dd{font-size:clamp(28px,3.35vw,50px);font-weight:300;line-height:1.42}
+.t-g3 dd{font-size:clamp(20px,1.8vw,26px);line-height:1.6}
 .t-g2 dd{font-size:18px}.t-g1 dd{font-size:16px;color:var(--ji2)}
 .t-g2,.t-g1{padding-left:calc(var(--dan)*5)}
 .t-rei{margin:26px 0 0;border-top:1px solid var(--m1);border-bottom:1px solid var(--m1);max-width:var(--hon)}
@@ -60,20 +69,22 @@ html:not(.mizu) .t-riku{background:var(--kami);padding-top:22px}
 .t-koe{font-size:clamp(23px,2.2vw,32px);font-weight:300;line-height:1.75}
 .t-hito .t-koe{margin-bottom:34px}
 .t-reki{margin-top:14px;font-size:16px;color:var(--ji2)}
-.t-contact .s-midashi{font-size:clamp(32px,4.4vw,66px);line-height:1.4;max-width:none}
+.t-kisha+.b-chu{margin-top:12px}
+.t-about .s-midashi,.t-contact .s-midashi{font-size:clamp(20px,1.8vw,26px);font-weight:400;margin-bottom:calc(var(--dan)*3)}
 .t-hitokoto{margin-top:34px!important}
 .t-hitokoto label{font-size:17px}
 .t-okuru{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:26px}
 .t-okuru span{font-size:15px;color:var(--ji2)}
 
-@media (max-width:1180px){.t-mine li{font-size:15px}}
+@media (max-width:1180px){.t-mine li{font-size:15px}.t-sub{max-width:22em}.t-mine li:nth-child(3){--x:74!important}}
 @media (max-width:760px){
   .t-ue{height:185svh}
   .t-men{min-height:560px}
-  .t-h1{bottom:calc(224px + 5.4svh);right:var(--yo)}
-  .t-h1a{font-size:clamp(15px,4.4vw,18px);margin-bottom:.5em}
+  .t-dai{bottom:calc(208px + 5svh);right:var(--yo)}
+  .t-h1a{font-size:clamp(20px,5.9vw,25px);margin-bottom:.3em}
   .t-h1b{font-size:clamp(38px,11.3vw,50px)}
-  .t-mine li{left:calc(var(--sx)*1%);top:calc(var(--sy)*1svh);font-size:14px}
+  .t-sub{max-width:none;margin-top:13px;font-size:15px;line-height:1.8}
+  .t-mine li{left:calc(var(--sx)*1%);top:calc((var(--sy)*.69 + 1.6)*1svh);font-size:14px}
   .t-mine small{display:none}
   .t-kaku{bottom:22px;font-size:13px}
   .t-riku{grid-template-columns:1fr;padding-top:22px;padding-bottom:12px}
@@ -87,7 +98,9 @@ html:not(.mizu) .t-riku{background:var(--kami);padding-top:22px}
   .t-rei>summary{flex-wrap:wrap;gap:0 14px}
 }
 @media (max-width:760px) and (max-height:700px){
+  .t-men{min-height:720px;top:min(0px,100svh - 720px)}
   .t-mine li:nth-child(n+5){display:none}
-  .t-h1{bottom:calc(218px + 1.6svh)}
+  .t-dai{bottom:244px}
+  .t-sub{font-size:14px;line-height:1.75}
 }
-@media print{.t-ue{height:auto}.t-men{position:static;height:auto;min-height:0;background:none;color:#000}.t-h1,.t-riku,.t-mine li,.t-kaku{position:static;transform:none;color:#000;opacity:1!important}.t-shima canvas{display:none}}
+@media print{.t-ue{height:auto}.t-men{position:static;height:auto;min-height:0;background:none;color:#000}.t-dai,.t-sub,.t-riku,.t-mine li,.t-kaku{position:static;max-width:none;text-shadow:none!important;transform:none;color:#000;opacity:1!important}.t-shima canvas{display:none}}

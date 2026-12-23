@@ -49,6 +49,8 @@ const yuki = (p, H) => {
   const A = L(YUKI[p.name]).map(i => i === 'dougu' ? DOUGU[p.name] && { href: '#dougu', t: DOUGU[p.name].dai } : H.mokuji(p).find(m => m.href === '#' + i)).filter(Boolean);
   return A.length ? `<nav class="g-yuki" aria-label="このページの行き先"><ul>${A.map(m => `<li><a href="${m.href}">${m.t}</a></li>`).join('')}</ul></nav>` : '';
 };
+// 題のすぐ下に置く1行
+const SOE = { 'closing-improvement': '見上げる前に、元帳を見る。', 'jsox-ipo': '偶然には、たよりません。', 'ipo-preparation': '上場は、願うより、逆算する。', contact: 'ここが、地上です。', about: 'ふだんは、京都の地上にいます。' };
 const TASU = {
   services: (p, H) => `<ul class="g-tsutsumi" aria-label="主な支援">${['closing-improvement', 'jsox-ipo', 'ipo-preparation'].map((n, i) => `<li style="--i:${i}">${H.link(n, `<span class="k-no">0${i + 1}</span> ${H.P[n].mijikai}`, { at: { 'data-tsutsumi': i } })}</li>`).join('')}</ul>`,
   'ipo-preparation': () => `<ol class="g-hashigo" aria-hidden="true">${['N', 'N-1', 'N-2', 'N-3'].map((t, i) => `<li style="--i:${i}"><span lang="en">${t}</span>期</li>`).join('')}</ol>`,
@@ -59,6 +61,7 @@ export const page = (p, H) => {
   let s = H.main(p);
   s = s.replace('<header class="d-atama">', `<header class="d-atama h-${k}" style="--dai:${R(dai * 10) / 10}vw">`);
   s = s.replace(/<\/header>/, `${p.shurui === 'soudan' ? '' : yuki(p, H)}${TASU[p.name] ? TASU[p.name](p, H) : ''}</header>`);
+  if (SOE[p.name]) s = s.replace(/<h1 class="d-dai"[^>]*>.*?<\/h1>(?:<p class="d-dai2">.*?<\/p>)?/s, m => `${m}<p class="d-soe">${SOE[p.name]}</p>`);
   if (ZU[p.name]) s = ZU[p.name](s, H, p, suji);
   if (DOUGU[p.name]) s += '\n<script src="js/gyoumu-dougu.js" defer></script>';
   return s;

@@ -313,6 +313,7 @@ details:not([open]) > :not(summary) { opacity: 0 }      /* 閉じている答え
 .b-kubari { padding: 30px 60px 32px 30px; background: #fff; border: 1px solid var(--sen); --kado: 24px }
 .b-kubari > * + * { margin-top: 10px }
 .b-hito { display: flex; gap: 30px; align-items: flex-end }
+.b-hito > svg { display: none }
 .b-hito > a { display: flex; gap: 24px; align-items: center; text-decoration: none; min-height: 44px }
 .h-e { flex: none }
 .h-e img { display: block; width: calc(2 * var(--w)); min-width: 132px; height: auto }
@@ -505,6 +506,7 @@ html:not(.js) :is(.menyu-toji, .sagasu) { display: none }
   .atama-naka { gap: 14px } .chijimu .atama { height: 50px } .inshi { display: none }
   .atama-ji > span:first-child { font-size: 13px; letter-spacing: 0 } .atama-ji > [lang=en] { display: none }
   .atama-menyu { font-size: 13px } .atama-menyu i { display: none } .tobira { font-size: 13px; padding: 0 18px 0 10px; --kado: 9px }
+  @media (max-width: 389px) { .atama-naka { gap: 8px } .tobira { padding: 0 13px 0 7px } }
   main.m { grid-template-columns: minmax(0, 1fr) repeat(4, var(--w)) minmax(0, 1fr) }
   main.m::before { left: calc(50% - 2 * var(--w)); width: calc(4 * var(--w) + 1px) }
   main.m > .d-atama { min-height: 0; padding: 68px 0 calc(var(--nana) * var(--w) + 44px); margin-bottom: 30px }

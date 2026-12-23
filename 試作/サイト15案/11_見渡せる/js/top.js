@@ -9,7 +9,7 @@
   var ou = function (now, to, dt, h) { return Math.abs(to - now) < 1e-4 ? to : to + (now - to) * Math.exp(-dt * h); };
   var ikisaki = function (a) { return a.getAttribute('href'); };
 
-  // ── 道具：気がかりから、見渡す ───────────────────────────
+  // ── 道具：言いかけのひと言から ───────────────────────────
   var KIGAKARI = [
     ['決算・開示支援', '在庫の評価額の根拠', '在庫の評価額は/分かるが、/その根拠が/残っていない。', ['close-faster', 'closing-policy', '期末前に検討すること', '代表ノート　決算早期化の進め方'], ['sample-closing', 'inventory', '在庫の評価額の根拠（架空のB社）', '見本　決算スケジュール表'], ['closing-improvement', 'position-paper', '会計処理の根拠を文書に残す', '業務内容　決算・開示支援'], 'ask-close-stock', '在庫の評価額について、見積りの根拠や承認の際に確かめたことを、どこまで記録に残せばよいでしょうか。'],
     ['決算・開示支援', '親会社への報告日程', '親会社に提出する/連結決算の資料が、/期限に間に合いません。', ['close-faster', 's1', '遅れの原因を4つに分ける', '代表ノート　決算早期化の進め方'], ['sample-closing', 's3', '決算日程表（架空のB社）', '見本　決算スケジュール表'], ['closing-improvement', 's3', 'ご用意いただくものと、お手元に残るもの', '業務内容　決算・開示支援'], 'ask-close-4', '親会社に提出する連結決算の資料が、期限に間に合いません。どこで時間がかかっているか、一緒に整理していただけますか。'],
@@ -21,10 +21,10 @@
     ['IPO準備支援', 'ショートレビューの指摘への対応', '上場準備で、/ショートレビューの/指摘のうち、/どれから手をつけるか/迷っています。', ['ipo-audit-prep', 's1', 'ショートレビューは課題の洗い出し、会計監査は意見の表明', '代表ノート　上場準備で、監査を受ける前に'], ['sample-jsox', 's3', '課題の一覧（架空のA社）', '見本　現状診断の成果物（J-SOX）'], ['ipo-preparation', 's1', '会計処理と開示の論点を早めに整理する', '業務内容　IPO準備支援'], 'ask-ipo-1', '上場準備で、ショートレビューの指摘のうち、どれから手をつけるか迷っています。期限と今の体制を踏まえて、進める順番を相談できますか。'],
     ['IPO準備支援', '上場準備の内部統制', '上場準備で/内部統制を整えるとき、/どの取引から/見直すか。', ['ipo-internal-control', 's1', '取引の流れと承認の記録を確かめる', '代表ノート　上場準備の内部統制は、どこから始めるか'], ['jsox-guide', 's4', '評価範囲は財務報告への影響で決める', '代表ノート　J-SOX対応の進め方'], ['ipo-preparation', 's4', 'ご用意いただくものと、お手元に残るもの', '業務内容　IPO準備支援'], 'ask-ipo-controls', '上場準備で内部統制を整えるとき、どの取引から見直し、どんな記録を残しておく必要がありますか。'],
   ];
-  var JUN = ['最初に読む', '次に確かめる', '手元に残す'], eranda = 0;
+  var KIRE = [2, 2, 1, 2, 2, 2, 1, 2, 2], JUN = ['最初に読む', '次に確かめる', '手元に残す'], eranda = 0;
   function dougu() {
     var ba = $('[data-erabu]'); if (!ba) return; var mae = '';
-    ba.innerHTML = KIGAKARI.map(function (k, i) { var h = (k[0] !== mae ? (mae ? '</div>' : '') + '<div><p class="dg-kumi">' + k[0] + '</p>' : '') + '<label><input type="radio" name="kigakari" value="' + i + '"' + (i ? '' : ' checked') + '><span>' + k[1] + '</span></label>'; mae = k[0]; return h; }).join('') + '</div>';
+    ba.innerHTML = KIGAKARI.map(function (k, i) { var h = (k[0] !== mae ? (mae ? '</div>' : '') + '<div><p class="dg-kumi">' + k[0] + '</p>' : '') + '<label><input type="radio" name="kigakari" value="' + i + '"' + (i ? '' : ' checked') + '><span>' + k[2].split('/').slice(0, KIRE[i]).join('') + '</span></label>'; mae = k[0]; return h; }).join('') + '</div>';
     // 指やマウスで選んで、答えが画面の下に隠れているときは、答えまで送る（矢印キーで選んでいる間は、送らない）
     var yubi = false; ba.addEventListener('pointerdown', function () { yubi = true; }); ba.addEventListener('keydown', function () { yubi = false; });
     ba.addEventListener('change', function (e) {
@@ -40,7 +40,7 @@
   }
   function erabu(i, shizuka, okure) {
     var k = KIGAKARI[i]; if (!k) return; eranda = i;
-    $('[data-ima]').innerHTML = k[2].split('/').map(function (x) { return '<span class="nb">' + x + '</span>'; }).join('');
+    $('[data-nani]').textContent = k[1]; $('[data-ima]').innerHTML = k[2].split('/').map(function (x) { return '<span class="nb">' + x + '</span>'; }).join('');
     $$('[data-kotae]>li').forEach(function (li, j) { var x = k[3 + j]; li.dataset.waku = x[0]; $('a', li).setAttribute('href', x[0] + '.html#' + x[1]); $('a', li).setAttribute('data-p', x[0]); $('.dg-na', li).textContent = x[2]; $('.dg-doko', li).textContent = x[3]; });
     $('[data-bun]').textContent = k[7]; $('[data-soudan]').setAttribute('href', 'contact.html#' + k[6]); $('[data-shirase]').textContent = '';
     var r = $('[data-erabu] input[value="' + i + '"]'); if (r) r.checked = true; if (shizuka || !G) return;
@@ -81,7 +81,7 @@
 
   // 奥で待つ紙の置き場所。空間に直に置いた文の裏には、置かない
   function oku() {
-    var T = $$('.ba-dai,.hoka-dai,.hoka-saki,.hoka-retsu,.kimeru,.dg-erabu,.dg-ima,.dg-soudan,.mi-kotowari,.a-kotoba,.a-e,.a-hito,.a-saki,.n-dan>li>*,.n-saki,.o-atama,.b-contact', $('#main')).map(function (e) { var g = d.createRange(); g.selectNodeContents(e); var b = g.getBoundingClientRect(); return [b.left - 20, b.top + scrollY - 20, b.right + 20, b.bottom + scrollY + 20]; }).filter(function (b) { return b[2] - b[0] > 50; });
+    var T = $$('.ba-dai,.hoka-dai,.hoka-saki,.hoka-retsu,.kimeru,.kansa,.dg-erabu,.dg-ima,.dg-soudan,.mi-kotowari,.a-naze,.a-kotoba,.a-e,.a-hito,.a-saki,.n-dan>li>*,.n-saki,.o-atama,.b-contact', $('#main')).map(function (e) { var g = d.createRange(); g.selectNodeContents(e); var b = g.getBoundingClientRect(); return [b.left - 20, b.top + scrollY - 20, b.right + 20, b.bottom + scrollY + 20]; }).filter(function (b) { return b[2] - b[0] > 50; });
     var mi = tate ? 1 : 0, jiyu = [];
     L.forEach(function (s) {
       var q = s.k[mi], r = rnd('oku' + s.n + s.F.length); s.V = [];
@@ -110,7 +110,7 @@
     }
   }
   // 字が、ほんの端だけの紙。離れて浮くときは白いまま
-  var HASHI = { yoko: 'journal profile lease-accounting consolidation-package jsox-ipo ipo-preparation', tate: 'jsox-guide about' };
+  var HASHI = { yoko: 'ipo-preparation lease-accounting consolidation-package intercompany-balances jsox-ipo', tate: 'lease-accounting consolidation-package intercompany-balances closing-improvement' };
   function katamuki(r, m) { var v = r() * 2 - 1; return (v < 0 ? -1 : 1) * (m * .35 + Math.abs(v) * m * .65); }
   // 画面の (X,Y) に、遠さ D・見かけの大きさ w×h で浮く、傾いた紙。Y は、画面の中央に来たときの文書の高さ
   function uku(X, Y, D, w, h, yoko, tt, kiri) {
@@ -174,7 +174,7 @@
     if (tsuzuki && !window.__manual) { jikan.push(aida); if (jikan.length >= 9) { jikan.sort(function (a, b) { return a - b; }); var na = jikan[4]; if (na > 30 && bai > .4) bai *= na > 60 ? .62 : .8; jikan = []; } } else jikan = [];
     komakasa(window.__manual ? 1 : bai);
     sy = scrollY; var me = { x: W / 2, y: sy + H / 2, f: f, yoko: 0, tate: 0, cx: A.x + A.w / 2, cy: A.y + A.h / 2, cz: -f * .32 }, z = 0;
-    // 幕開け：そろった面から始まり、目が横へ出て、弧を描いて、見渡せる場所へ戻る
+    // 幕開け：そろった面から始まり、目が横へ出て、弧を描いて、そろう場所へ戻る
     if (!maku.owari) { maku.t = Math.min(1, maku.t + (window.__manual || !tsuzuki ? dt : Math.min(.25, aida / 1000)) / maku.naga); var p = maku.t, u = p < .1 ? 0 : p < .32 ? yawa((p - .1) / .22) : 1 - KH.suitsuku((p - .32) / .68), fu = tate ? -44 : -56; KM.yoko = fu * u; KM.tate = p < .32 ? 14.76 * u * u : 17.1 * Math.sin(u * 2.1); z = u; if (maku.t >= 1) { maku.owari = true; maku.tomaru = .2; KM.yoko = KM.tate = 0; } }
     else if (maku.tomaru > 0) { maku.tomaru -= dt; KM.my = KM.mt = 0; }
     else kaeru(dt);

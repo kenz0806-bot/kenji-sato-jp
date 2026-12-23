@@ -1,4 +1,4 @@
-/* 案03 記事10本の道具。1ページに1つ。ここでは数えるだけで、見た目は css が受け持つ */
+/* 記事10本の道具。1ページに1つ。ここでは数えるだけで、見た目は css が受け持つ */
 window.Y && Y(function (d, K, $, $$, ow, kae, ten, soe, iku, b, fuda, ima, kiku, jin, hi, ka, nen, kyou) {
   'use strict';
   return {

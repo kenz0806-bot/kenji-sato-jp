@@ -1,5 +1,6 @@
 // 業務の側：その場で使える道具。どれも見本が入った状態で始まり、JS が無いときは、そのままの見本として読める
 import { GM, st, S, miru, nuki, n2 } from './gyoumu-bamen.mjs';
+import { soeru } from './kotoba.mjs';
 
 // 結果を相談の一文にして渡す所。どの道具も同じ形
 export const okuri = (H, id, bun, o = {}) => `<div class="okuri" data-soudan><p class="ok-bun" id="${id}" aria-live="polite">${bun}</p><p class="ok-osu"><a class="tobira" href="contact.html" data-okuru-kara="#${id}">この文で相談する</a><button class="shizuka" type="button" data-utsusu="#${id}" hidden>文を写す</button></p></div>`;
@@ -85,6 +86,6 @@ export const soudanGamen = (p, H, T) => {
   const f = p.sections[0], s1 = p.sections[1], s2 = p.sections[2], b = miru(f.blocks, 'form'), [l, n] = p.hero.lead, pe = miru(s1.blocks, 'person');
   const futatsu = `<div class="ft" data-ft><div class="ft-e"><i class="hk g"></i><i class="hk m"></i><label for="ft-ima"><span>いま、困っていること</span><textarea id="ft-ima" rows="3" placeholder=""></textarea></label><label for="ft-kore"><span>こうしたい、ということ</span><textarea id="ft-kore" rows="3"></textarea></label></div><p class="f-soe">書くほど重なり、下の欄に1つの文で入ります。下の欄に、じかに書いても構いません。</p></div>`;
   const html = H.block(b).replace('id="askForm"', 'id="askForm" data-tsunaida').replace('<div class="f-ran" data-ran="message">', futatsu + '<div class="f-ran" data-ran="message">');
-  return T.ga(p, H, `<div class="ct-hi"><h1 class="d-dai">${H.dai(p.hero.h1)}</h1><p class="ga-shu">${H.nb(l.html)}</p><p class="ct-hiyou">${H.nb(n.html)}</p></div><section class="ct-form men" id="form" data-setsu aria-label="${H.attr(f.label)}">${H.mado((f.ids || []).filter(i => i !== 'form'))}${html}</section>`)
+  return T.ga(p, H, `<div class="ct-hi">${soeru(p, `<h1 class="d-dai">${H.dai(p.hero.h1)}</h1>`)}<p class="ga-shu">${H.nb(l.html)}</p><p class="ct-hiyou">${H.nb(n.html)}</p></div><section class="ct-form men" id="form" data-setsu aria-label="${H.attr(f.label)}">${H.mado((f.ids || []).filter(i => i !== 'form'))}${html}</section>`)
     + `<div class="hon" data-yomu>${T.shiro(H, s1, H.blocks(nuki(s1.blocks, pe)), { waki: T.hito(H, pe), cls: 'ct-hajime' })}${T.shitsumon(p, H, s2)}</div>` + T.owari(p, H);
 };

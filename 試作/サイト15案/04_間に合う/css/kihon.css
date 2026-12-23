@@ -185,6 +185,11 @@ html.shibaru { overflow: hidden; }
 .d-michi li { display: flex; align-items: center; } .d-michi li:not(:last-child)::after { content: "／"; margin: 0 -.1em; color: #7d838a; }
 .m .d-michi a, .d-michi span[aria-current] { display: flex; align-items: center; min-height: 44px; padding-right: 2px; color: inherit; } .m .d-michi a { text-decoration: none; }
 .d-label { display: none; }
+.d-soe { grid-area: en; align-self: center; padding: 8px 0 4px; font: 700 16px/30px var(--jp); color: var(--shiro); background-color: var(--hyou, var(--ita)); }      /* 題に添える1行 */
+.m-jimusho .d-soe { grid-area: lead; padding-top: calc(var(--tan) * 2); }
+@media print { .d-soe { color: #000; background: none; } }
+/* 行のまま押す所は、上下の余白で44pxに */
+.m-shirase dd strong > a, .m-chizu .s-naka li > a, .m-gyoumu-ichiran .s-naka :is(li, dd) > a:only-child, .m-gyoumu :is(th, .b-ol.r-flow li) > a { display: inline-block; padding-block: 10px; }
 .d-dai, .d-dai2 { grid-area: dai; --p: calc(100cqi / var(--n)); --h: calc(var(--p) * 10 / 9); min-block-size: calc(var(--h) * var(--dan, 1)); font: 800 calc(var(--p) * .84)/var(--h) var(--jp); letter-spacing: calc(var(--p) * .16); color: var(--shiro); word-break: auto-phrase; text-wrap: wrap; }
 .d-dai2 { grid-area: dai; }
 .d-dai:not([lang]) + .d-dai2 { grid-area: dai2; } .m:not(.m-jimusho, .m-hito, .m-kansayaku) .d-dai:not([lang]) + .d-dai2 { min-block-size: 0; font: 700 18px/30px var(--jp); letter-spacing: 0; color: var(--shiro); background: none; animation: none; }      /* 題のあとに、もう1行あるとき */

@@ -1,4 +1,4 @@
-/* 案03 止まらない。 全ページの土台。数と型の決まりは kata/kimari.md
+/* 全ページの土台。数と型の決まりは kata/kimari.md
    並び：1 変数  2 地の文  3 字  4 頭  5 メニューと探す  6 足  7 頭の1字と走り込み  8 ページの骨  9 節と文  10 リンクと押す所
          11 表  12 手順  13 くらべる  14 質問  15 図  16 人・配布・引用  17 終わり  18 入力欄  19 種類ごと  20 動きの切り替え  21 印刷 */
 @view-transition{navigation:auto}
@@ -251,6 +251,7 @@ html:not(.js) .o-menyu{padding:var(--m3) var(--pad)}
 .m .d-dai[lang=en]{font-size:var(--s3);line-height:1.6;letter-spacing:0;margin:0 0 var(--m0)}
 .m .d-dai2{font-weight:900;font-size:min(var(--s8),calc(var(--tw)/var(--dn)));line-height:1.2;letter-spacing:-.02em;font-feature-settings:"palt"}
 .m .d-dai:not([lang=en])+.d-dai2{font-size:var(--s4);margin-top:var(--m0)}
+.d-uri{margin-top:var(--m0);font-weight:700;font-size:var(--s3);line-height:1.6}
 .d-lead{margin-top:var(--m1)!important;width:100%}
 .d-lead>*+*{margin-top:var(--m0)}
 .d-lead>p{line-height:1.9}

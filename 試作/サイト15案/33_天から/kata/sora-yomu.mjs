@@ -40,5 +40,5 @@ export default {
   news: { ten: [.60, -.34], hikari: [shiroi(-1.2, .452), [.632, .652, .012, .9]], kumo: [migiue, { ...migishita, x: .74, y: .74, W: .62 }], mono: SHIRASE },
   sitemap: null,
   // だれも乗っていない、小さな台が1つ
-  404: { ten: [.735, -.30], hikari: [shiroi(-1.2, .47), [.665, .695, .018, 1], [.772, .800, .018, 1]], mono: [m('dai', .735, .10, .64, { ay: .03, jikan: 3.6, kyori: 1.0, okure: .5, yure: .03, xs: .56, ys: .03, ws: .72 })] },
+  404: { ten: [.735, -.30], hikari: [shiroi(-1.2, .47), [.665, .695, .018, 1], [.772, .800, .018, 1]], mono: [m('lantan', .735, .16, .42, { ay: .06, jikan: 2.0, yure: .02, xs: .60, ys: .19, ws: .56 })] },
 };

@@ -1,4 +1,4 @@
-/* 案03 読む側の道具の、共通の所。道具は yomu-kiji.js（記事10本）と yomu-ichiran.js（一覧・見本・お知らせ・地図・404）。入力は、どこにも送らず、残さない */
+/* 読む側の道具の、共通の所。道具は yomu-kiji.js（記事10本）と yomu-ichiran.js（一覧・見本・お知らせ・地図・404）。入力は、どこにも送らず、残さない */
 (function () {
   'use strict';
   var d = document, root = d.documentElement, na = root.getAttribute('data-p'), K = d.getElementById('y-do');

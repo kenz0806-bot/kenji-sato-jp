@@ -1,7 +1,7 @@
 // 全ページに共通の、頭（鴨居）・模型・メニュー（家）・足（敷居）。書き出しの道具が、全部の HTML に入れる
 import fs from 'node:fs';
 import { madori, ie, zu, gyou } from './madori.mjs';
-import { DAI } from './kotoba.mjs';
+import { DAI, tsunagi } from './kotoba.mjs';
 export { madori, ie, zu };
 const KOKO = new URL('../', import.meta.url);
 
@@ -64,7 +64,7 @@ export const menyu = (p, H) => {
 <div class="ie-kekka" data-kekka aria-live="polite"></div>
 <nav class="ie-ichiran" aria-label="全ページの一覧">
 <div><h3>はじめ</h3><ul><li><a href="index.html" data-p="index"${p.name === 'index' ? ' aria-current="page"' : ''}>トップページ</a></li></ul></div>
-${H.KUMI.map(g => `<div class="mune-${g.oya}"><h3>${g.na}</h3><ul>${g.p.map(([n, , t]) => `<li><a href="${n}.html" data-p="${n}"${n === p.name ? ' aria-current="page"' : ''}>${H.nb(t)}</a></li>`).join('')}</ul></div>`).join('\n')}
+${H.KUMI.map(g => `<div class="mune-${g.oya}"><h3>${g.na}</h3><ul>${g.p.map(([n, , t]) => `<li><a href="${n}.html" data-p="${n}"${n === p.name ? ' aria-current="page"' : ''}>${tsunagi(H.nb(t))}</a></li>`).join('')}</ul></div>`).join('\n')}
 </nav>
 </div>
 </div>`;

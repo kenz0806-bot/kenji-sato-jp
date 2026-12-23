@@ -29,11 +29,11 @@ function okuriWo(dt) {
 function mitsu(el) {
   const ko = $$('article', el).map(e => {
     const men = $('.men', e), nuri = tsukuruE('i', { className: 'nuri' });
-    const tate = zokusei(tsukuruE('div', { className: 'tate' }, tsukuruE('b', { textContent: $('h3', e).textContent }), tsukuruE('span', {}, ...$$('.nb', $('dd', e)).flatMap((x, i, a) => x.textContent.endsWith('。') && i < a.length - 1 ? [x.cloneNode(true), document.createElement('br')] : [x.cloneNode(true)]))), { 'aria-hidden': 'true' });
+    const tate = zokusei(tsukuruE('div', { className: 'tate' }, tsukuruE('b', { textContent: $('h3', e).textContent }), ...$$('.uri,.uri2', e).map(x => x.cloneNode(true))), { 'aria-hidden': 'true' });
     e.prepend(nuri, tate);
     return { e, men, nuri, tate, ooki: $('.ooki', e), n: -1 };
   });
-  const C = [bane(0.5, 17), bane(0.75, 17)], osu = bane(0, 40, 0.05);
+  const C = [bane(0.5, 26), bane(0.75, 26)], osu = bane(0, 40, 0.05);
   let hi = 0, L = 0;
   const erabu = k => { if (k >= 0 && k !== hi) { hi = k; okiru(); } };
   const doko = e => { const r = el.getBoundingClientRect(), p = semai ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width; return p < C[0].x ? 0 : p < C[1].x ? 1 : 2; };
@@ -48,7 +48,7 @@ function mitsu(el) {
     let u = osu.tick(dt); for (const c of C) if (c.tick(dt)) u = true;
     ko.forEach((k, i) => {
       const to = i === hi ? 1 : 0, d = to - k.n;
-      if (d) {                                                   // 縦書きが消え、青が塗られ、それから大きな文が出る
+      if (d) {                                                   // 閉じた帯の字が消え、青が塗られ、それから大きな文が出る
         k.n = sugu || Math.abs(d) < 0.01 ? to : k.n + d * (1 - Math.exp(-dt / 0.055)); if (k.n !== to) u = true;
         k.tate.style.opacity = hasami(1 - k.n * 4); k.nuri.style.opacity = hasami(k.n * 4 - 0.6); k.men.style.opacity = hasami(k.n * 2 - 0.7); k.e.classList.toggle('aki', !!to);
       }

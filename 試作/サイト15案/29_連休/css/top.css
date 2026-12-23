@@ -1,0 +1,25 @@
+/* 最初の画面の絵と動き */
+/* --k タイル1枚 ／ --c 1マス＝1日 ／ --ox 左の余り ／ --y1 1行目の上端 */
+:root[data-p=index]{--k:calc(100vw/120);--c:calc(var(--k)*12);--ox:0px;--y1:calc(var(--a) + clamp(20px,100svh - var(--a) - var(--c)*2 - var(--k)*5 - 366px,var(--k)*7))}
+@supports(width:round(down,1px,1px)){:root[data-p=index]{--k:round(down,100vw/120,1px);--ox:round(down,(100vw - var(--c)*10)/2,1px)}}
+[data-p=index] .a{padding-inline:calc(var(--ox) + 20px) calc(var(--ox) + 24px)}
+
+.t-hero{padding:0;gap:0;align-content:stretch;grid-template-columns:var(--ox) calc(var(--c)*4) calc(var(--c)*5) minmax(0,1fr);grid-template-rows:var(--y1) var(--c) calc(var(--k)*5) var(--c) minmax(max-content,1fr)}
+.t-e{display:contents}
+.t-yuka{position:absolute;inset:0;z-index:-4;background:linear-gradient(#EAE3DE 1px,transparent 0) var(--ox) var(--y1)/var(--k) var(--k),linear-gradient(90deg,#EAE3DE 1px,transparent 0) var(--ox) var(--y1)/var(--k) var(--k)}
+.t-kage{grid-column:4;grid-row:1/-1;z-index:-3;margin-left:var(--k);background:#F0D8CE;mix-blend-mode:multiply}
+.t-ike{grid-column:3;grid-row:4/6;z-index:-2;background:#9DE2F0 url(../img/mizu.jpg) top/100% auto no-repeat}
+.t-ga{position:absolute;inset:0;width:100%;height:100%;z-index:-1;visibility:hidden}.t-on .t-ga{visibility:visible}
+
+.t-dai{grid-column:2/-1;grid-row:2/5;position:relative;font-size:calc(var(--c)*.78);line-height:var(--c);letter-spacing:calc(var(--c)*.22);font-feature-settings:normal;font-kerning:none;white-space:nowrap;text-wrap:nowrap;word-break:normal}
+.t-kaki,.t-copy{font-size:inherit;line-height:inherit;margin:0;padding-left:calc(var(--c)*.11)}.t-copy{margin-top:calc(var(--k)*5)}.t-dai .nb{display:inline}
+.t-mei{position:absolute;left:20px;top:100%;margin-top:calc(var(--k)*1.4);font-size:.9375rem;white-space:nowrap}
+
+.t-obi{grid-column:2/-1;grid-row:3;position:relative;display:grid;grid-template-columns:repeat(9,var(--c)) minmax(0,1fr);align-items:end;font:400 .8125rem/1 var(--f);padding-bottom:calc(var(--k)*.75);white-space:nowrap}
+.t-obi p{position:relative;padding-left:20px}.t-obi p:nth-child(n+5){padding-left:12px}.t-obi b{font:600 1.5rem/1 var(--su);margin-right:6px}.t-obi i{font-style:normal;margin-left:7px}.t-obi small{position:absolute;bottom:calc(100% + 7px)}.t-tsuki{display:none}
+.t-pc{grid-column:4;grid-row:5;width:calc(var(--c)*.62);height:calc(var(--c)*.43);margin:calc(var(--k)*3) 0 0 calc(var(--c)*.24);border-radius:calc(var(--c)*.035);background:linear-gradient(#8F8886,#8F8886) 50% calc(var(--c)*.035)/74% 1px no-repeat,linear-gradient(#CBC5C3,#BDB6B4);box-shadow:inset 0 0 0 1px #A9A2A0,inset 1px 1px 0 1px #DAD5D3,0 1px 1px #6B402E66,-2px 4px 9px #6B402E40}
+
+.t-shita{grid-column:2;grid-row:5;display:block;padding:calc(var(--k)*1.4 + 2rem) 12px 26px 20px}
+.t-soba{font-size:1rem;line-height:1.85;max-width:none}
+.t-nani{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 28px;margin-top:14px;font-size:.875rem;line-height:1.75}
+.t-nani>ul{grid-column:1;grid-row:1/3;display:block;font-size:1.375rem;font-weight:700;line-height:1.4}.t-nani>p{grid-column:2;align-self:center}.t-nani>.t-osu{grid-column:1/-1;margin-top:18px}

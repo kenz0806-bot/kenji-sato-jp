@@ -21,7 +21,7 @@ const okuruKa = () => semaiKa() || matchMedia('(hover: none)').matches;
 function kabeWo() {
   semai = semaiKa(); okuru = okuruKa(); hajime = semai ? 2 : 1;
   document.documentElement.classList.toggle('okuri', okuru);
-  if (semai) heki.insertBefore(keireki, $('.bunrei')); else midashi.append(keireki);
+  if (semai) heki.insertBefore(keireki, $('.bunrei')); else $('.sanbon').before(keireki);
   kotoba.placeholder = semai ? '在庫、子会社' : '在庫、監査法人、子会社';
   kabe = window.__kabe = new Kabe(heki, {
     obi: [
@@ -42,18 +42,15 @@ function hakariWo() {                                             // 大きさ�
   if (joutai.i >= 0 && kaku.value !== moto[joutai.i]) kakikae(kaku.value, -1);
 }
 function midashiWo(uchi, takasa, { semai }) {                     // 見出しを、残った白の中に組む
-  const gyo = (e, o) => { const g = hakaru(bunsetsu(e)); e.replaceChildren(...gyoWo(g, kumu(g, uchi, { mato: 1, saidai: Infinity, ma: 0, ...o }))); };
-  const tsu = saidai => gyo($('.tsu'), { gyosu: semai ? 2 : 1, ma: semai ? 10 : 0, saidai });
+  const dai = semai ? uchi : uchi * 2 / 3, gyo = (e, o, W = uchi) => { const g = hakaru(bunsetsu(e)); e.replaceChildren(...gyoWo(g, kumu(g, W, { mato: 1, saidai: Infinity, ma: 0, ...o }))); };
+  const tsu = saidai => gyo($('.tsu'), { gyosu: 1, saidai }, dai);
   tsu(Infinity);
-  if (semai) gyo($('.kaki'), { gyosu: 1 }); else gyo(keireki, { gyosu: 1 });
-  const g = $$('.tsu .gyo'), a = g[0].getBoundingClientRect().left, tarinai = midashi.offsetHeight + 24 - takasa;
-  if (semai && tarinai > 0) tsu(parseFloat(g[0].style.fontSize) - tarinai / 0.93);                // 背の低い画面では、いちばん大きな行を、上端に触れない大きさにする
-  if (!semai) midashi.style.setProperty('--soe', `${hidari(g[0], 3) - a}px`);                     // 添え書きの左端を、見出しの字の左端にそろえる
+  if (semai) gyo($('.kaki'), { gyosu: 1 }); else gyo(keireki, { gyosu: 1, saidai: Math.max(15, uchi * 0.0125) });
+  if (!semai) midashi.style.setProperty('--soe', `${dai + 48}px`);                                 // 添え書きは、題の右の空きに置く
+  midashi.classList.remove('mijikai'); const tarinai = midashi.offsetHeight + 12 - takasa;
+  if (semai) midashi.classList.toggle('mijikai', tarinai > 0);                                      // 背の低い画面では、帯は業務名だけにする
+  else if (tarinai > 0) tsu(Math.max(64, parseFloat($('.tsu .gyo').style.fontSize) - tarinai / 0.93));
   kabe.obi[0].tate = midashi.offsetHeight;
-}
-function hidari(gyo, i) {                                         // 行の i 番目の字の、墨の左端
-  const w = document.createTreeWalker(gyo, NodeFilter.SHOW_TEXT), r = document.createRange();
-  for (let n; n = w.nextNode(); i -= n.length) if (i < n.length) { r.setStart(n, i); r.setEnd(n, i + 1); return r.getBoundingClientRect().left + parseFloat(getComputedStyle(gyo).fontSize) * 0.045; }
 }
 
 // 焦点が替わった

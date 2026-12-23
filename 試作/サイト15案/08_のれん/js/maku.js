@@ -2,8 +2,9 @@
 //
 //   import { maku } from './js/maku.js';
 //   const m = maku(canvas, { N: 37, wari: 18, hako: (w, h) => ({ x0, x1, y0, y1, aki, ex, ey, D }), kaku: (ctx, w, h) => { …字を白で描く… }, yuka: 'kuro' });
+//   hako の tsuyosa 布の明るさ　hiki すそからもれる光の量（G.hiro で、床だけ広げる）　yugami 字のゆがみ　kurasa 床の暗さ
 //   if (!m) …　WebGL2 が使えない。呼ぶ側で、css の幕を見せたままにする
-//   m.hiraku(0〜1) 幕を開く　m.te(x, y) 触る（canvas の中の座標。m.te(null) で離す）　m.kehai() 幕の向こうを、だれかが通る
+//   m.hiraku(0〜1) 幕を横へ寄せる　m.ageru(px) 幕を上げる　o.kaze 舞台のゆるい風（0 なら無風）　m.te(x, y) 触る（canvas の中の座標。m.te(null) で離す）　m.kehai() 幕の向こうを、だれかが通る
 //   m.tick(dt, n) 手で進める　m.resize()　m.kakinaosu() 字を描き直す　m.dispose()
 //
 // しくみ：ひだとひだのあいだの谷を、N＋1本のくさり（重さ・空気・隣との張り）で動かす。
@@ -60,13 +61,13 @@ void main(){
   gl_Position=vec4(g.x/uW.x*2.-1.,1.-g.y/uW.y*2.,-w.y/6000.,1.);
 }`;
 const FS = ATAMA + `in vec4 vT;in vec3 vP;in vec4 vA;in vec2 vJ;flat in float vI;out vec4 o;
-uniform sampler2D uQ,uJ,uG,uN;uniform vec2 uW;uniform vec4 uL;uniform vec3 uI;uniform float uA,uT;
+uniform sampler2D uQ,uJ,uG,uN;uniform vec2 uW;uniform vec4 uL;uniform vec3 uI;uniform float uA,uT,uX,uHi;
 void main(){
   float t=vT.x,z=vT.y,th=vT.z*sin(6.2831853*t);
   vec3 n=texture(uN,vec2(vI*.1137+t*.034,vP.y*.00016+vI*.071)).rgb-.5,m=texture(uN,vec2(vI*.317+t*.62,vP.y*.0009)).rgb-.5;
   th+=(n.r*.62+m.r*.10)*(1.-z*.5);float c=cos(th),s=sin(th);vec2 g=vec2(c*vA.x-s*vA.y,c*vA.y+s*vA.x);
   vec3 N=normalize(vec3(-g.y,g.y*vA.z-g.x*vA.w+n.g*.16,g.x)),L=normalize(vec3(-.52,-.50,.70)),E=normalize(vec3(.74,-.16,.60));
-  vec4 q=texture(uQ,vec2((t*${LT - 1}.+.5)/${LT}.,((z-.1)/.9*${LS - 1}.+.5)/${LS}.)),G=texture(uG,vec2(vJ.x/uW.x,.5));
+  vec4 q=texture(uQ,vec2((t*${LT - 1}.+.5)/${LT}.,((z-.1)/.9*${LS - 1}.+.5)/${LS}.)),G=texture(uG,vec2(vJ.x/uW.x,.5))*uHi;
   vec2 r=(vJ-uL.xy)/uL.zw;float I=mix(uI.y,1.,exp(-dot(r,r)))*uI.x;
   vec3 A=vec3(.0034,.0800,.0705);float a=max(dot(N,L),0.)*q.y,b=max(dot(N,E),0.)*q.w,f=1.+m.g*.34;
   vec3 K=A*(a*2.35*f+b*.30+q.x*.26)*I+A*vec3(.35,1.25,1.05)*q.z*1.15*I;
@@ -75,14 +76,14 @@ void main(){
   float u=G.y/(G.y+7.)*exp(-vT.w/(13.+G.y*.85))+G.z/(G.z+70.)*.55*exp(-vT.w/(70.+G.z*1.1));
   K+=(A*7.+vec3(.030,.060,.054))*u*(.34+.66*clamp(N.y*.6+.62,0.,1.))*(.35+.65*q.x)*1.5*uI.z;
   K=1.-exp(-K*1.12);
-  float j=texture(uJ,(vJ+vec2(vP.z*.085+N.x*1.1,-vP.z*.05))/uW).r*uA;
+  float j=texture(uJ,(vJ+vec2(vP.z*.085+N.x*1.1,-vP.z*.05)*uX)/uW).r*uA;
   K=mix(K,vec3(.90,.985,.955)*(.50+.30*clamp(a*1.5+b*.3,0.,1.)+.20*q.x),j);
   K=pow(K,vec3(.4545));K+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;o=vec4(K,1.);
 }`;
 const VY = ATAMA + `layout(location=0) in vec2 a;uniform vec2 uW;uniform float uY;out vec2 p;void main(){p=vec2(a.x*uW.x,mix(uY-2.,uW.y,a.y));gl_Position=vec4(p.x/uW.x*2.-1.,1.-p.y/uW.y*2.,.5,1.);}`;
-const FY = ATAMA + `in vec2 p;out vec4 o;uniform sampler2D uF,uG;uniform vec2 uW;uniform float uY,uZ,uU;uniform vec3 uI;
+const FY = ATAMA + `in vec2 p;out vec4 o;uniform sampler2D uF,uG;uniform vec2 uW;uniform float uY,uZ,uU,uHi,uKu;uniform vec3 uI;
 void main(){
-  float d=max(p.y-uY,0.),x=p.x/uW.x;vec4 G=texture(uG,vec2(x,.5));vec2 v=vec2(x,1.-p.y/uW.y);
+  float d=max(p.y-uY,0.),x=p.x/uW.x;vec4 G=texture(uG,vec2(x,.5))*uHi;vec2 v=vec2(x,1.-p.y/uW.y);
   float l=clamp(log2(1.+d*.055),0.,4.2),w=(2.+d*.10)/uW.y;vec4 R=vec4(0);
   for(int i=-3;i<=3;i++){float k=float(i);R+=textureLod(uF,v+vec2(sin(k*2.1)*w*.25,k*w*.5),l)*(1.-abs(k)*.19);}R/=4.72;
   float h=fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);
@@ -91,7 +92,7 @@ void main(){
   float J=1.-(1.-a)*(1.-b)*(1.-c)*(1.-e*smoothstep(0.,1.,G.z/(G.z+d*.6)));J=clamp(J*uI.z,0.,1.);
   if(uZ<.5){                                                       // 磨いた黒い床
     vec3 S=pow(R.rgb/max(R.a,.001),vec3(2.2))*R.a*mix(.62,.20,clamp(d/(uW.y-uY+1.),0.,1.));
-    vec3 K=vec3(.0021,.0032,.0031)+S*uI.x;float t=1.-pow(1.-J,1.9);K=mix(K,vec3(.905,.930,.921),t);
+    vec3 K=vec3(.0021,.0032,.0031)+S*uI.x;float t=pow(1.-pow(1.-J,1.9),uKu);K=mix(K,vec3(.905,.930,.921)*mix(vec3(1.),mix(vec3(.55,1.,.9),vec3(1.),t),min(uKu-1.,1.)),t);
     K=pow(K,vec3(.4545))+(h-.5)/200.;o=vec4(K,1.)*smoothstep(0.,1.,p.y-uY+1.);
   }else{                                                           // 明るい床に、幕がうすく映る
     float k=R.a*(.40*exp(-d/uU)+.10*exp(-d/(uU*2.6)))*(1.-smoothstep(uW.y-uY-26.,uW.y-uY,d)),g=(1.-smoothstep(G.x*.7,G.x*1.3+3.,d))*step(.01,R.a+.02);
@@ -120,12 +121,13 @@ export function maku(cv, o) {
   const omomi = Array.from({ length: N }, () => 1 + (R0() - .5) * .30), nagasa = Array.from({ length: N }, () => 1 + (R0() - .5) * .22), suso = Array.from({ length: C }, () => (R0() - .5) * 2.2), RX = new Float32Array(C), UX = new Float32Array(C), LL = new Float32Array(N);
   const kumi = B ? [[0, B, -1], [B + 1, N + 1, 1]] : [[0, N, o.muki || 1]];           // 幕の1枚ずつ：始めの谷、終わりの谷、開く向き
   const hidaC = k => k + (B && k >= B ? 1 : 0);
-  const G = { w: 0, h: 0, bai: 1, aki: 0, akiV: 0, aki_: 0, hajime: true, yasumi: 0, shizuka: 0, te: null, kehai: -1, kehaiT: 0, hakaru: 0, mukou: 1, jikoku: 0, koma: 0, akarusa: 1, sukima: 0, jiA: 1 };
+  const G = { w: 0, h: 0, bai: 1, aki: 0, akiV: 0, aki_: 0, hajime: true, yasumi: 0, shizuka: 0, te: null, kehai: -1, kehaiT: 0, hakaru: 0, mukou: 1, jikoku: 0, koma: 0, akarusa: 1, sukima: 0, jiA: 1, age: 0, age_: 0, ageV: 0 };
   let S = null, ell = 1, g = 1000;
   function okihaba() {      // 休んでいるときの形
-    S = o.hako(G.w, G.h); const H = S.y1 - S.aki - S.y0; ell = H / (M - 1); g = 1.96 * H * (o.omosa || 1);
+    S = o.hako(G.w, G.h); const H = S.y1 - S.aki - S.y0; ell = H / (M - 1); g = 1.96 * H * (o.omosa || 1); S.ue0 = S.y0; S.aki0 = S.aki; tsuru();
     for (const [a, b] of kumi) { const k0 = a - (B && a > B ? 1 : 0), n = b - a, haji = B ? S.x0 + (S.x1 - S.x0) * k0 / N : S.x0, haba = (S.x1 - S.x0) * n / N, w = omomi.slice(k0, k0 + n), s = w.reduce((p, q) => p + q, 0); let x = haji; const f = haba / n; for (let i = 0; i <= n; i++) { RX[a + i] = x; if (i < n) x += w[i] / s * haba; } for (let i = 0; i < n; i++) LL[k0 + i] = f * (S.yori || 2.08) * nagasa[k0 + i]; if (B && a === 0) RX[b] += f * .55; }
   }
+  const tsuru = () => { S.y0 = S.ue0 - G.age; S.aki = S.aki0 + G.age; };      // 上の端とすそのすき間を、上げた分だけずらす
   const nameraka = (a, b, k) => { const h = clamp(.5 + .5 * (b - a) / k, 0, 1); return b + (a - b) * h - k * h * (1 - h); };      // なめらかな小さいほう
   function ue() {           // 上の端：引かれた端から順に、寄せられて重なる
     for (const [a, b, m] of kumi) {
@@ -137,6 +139,8 @@ export function maku(cv, o) {
 
   function susumu(h) {
     G.jikoku += h; const w = o.hayasa || 4.4, d = G.aki_ - G.aki; G.akiV += (w * w * d - 2 * w * G.akiV) * h; G.aki += G.akiV * h; if (Math.abs(d) < 1e-4 && Math.abs(G.akiV) < 1e-4) { G.aki = G.aki_; G.akiV = 0; } ue();
+    if (G.age !== G.age_) { const a = G.age_ - G.age; G.ageV += (144 * a - 24 * G.ageV) * h; G.age += G.ageV * h; if (Math.abs(a) < .05 && Math.abs(G.ageV) < .5) { G.age = G.age_; G.ageV = 0; } tsuru(); }
+    const fu = o.kaze ? o.kaze * g * (.62 + .38 * Math.sin(G.jikoku * .41)) : 0;
     const te = G.te, nemu = G.shizuka > .1 ? 1.6 : 0, H = S.y1 - S.y0; let kx = 0, kz = 0;
     if (te) { te.vx *= Math.exp(-7 * h); te.vy *= Math.exp(-7 * h); te.maku += ((te.on && te.y > S.y1 - H * .20 && te.y < S.y1 + 90 ? 1 : 0) - te.maku) * (1 - Math.exp(-6 * h)); if (!te.on && te.maku < .004 && Math.abs(te.vx) < 2) G.te = null; }
     if (G.kehai >= 0) { G.kehai += h; kx = S.x0 + (S.x1 - S.x0) * (-.06 + 1.12 * G.kehai / G.kehaiT) ; kz = Math.min(1, G.kehai * 3); if (G.kehai > G.kehaiT) G.kehai = -1; }
@@ -149,6 +153,7 @@ export function maku(cv, o) {
       let n = c * M; const x0 = X[n]; X[n] = UX[c]; Y[n] = S.y0; Z[n] = 0; VX[n] = (X[n] - x0) / h; let px = X[n], pyy = Y[n], pz = 0, mx = 0, my = 0, mz = 0;
       for (let j = 1; j < M; j++) {
         n++; const v = j / (M - 1); let ax = AX[n] - (.62 + nemu) * VX[n], ay = AY[n] - .5 * VY_[n], az = AZ[n] - (1.9 + nemu) * VZ[n];
+        if (fu) { const q = Math.sin(X[n] * .0043 - G.jikoku * 1.15 + v) + .55 * Math.sin(X[n] * .0097 - G.jikoku * 1.9 + 1.3); az += fu * v * q; ax += fu * .16 * v * q; }
         if (kz) { const q = (X[n] - kx) / (f0() * 2.6), e = Math.exp(-q * q) * kz * Math.sin(PI * clamp((v - .18) / .98, 0, 1)); az += e * g * .052; ax += e * 40; }
         if (te) {
           const qx = (X[n] - te.x) / te.r, qy = (Y[n] - te.y) / (te.r * 1.5), e = Math.exp(-qx * qx - qy * qy), sp = Math.hypot(te.vx, te.vy); if (e > .004) { ax += e * 7.5 * (te.vx - VX[n]) * Math.min(1, sp / 90); az -= e * (te.on * g * .022 + Math.min(sp, 1500) * .62); }
@@ -159,7 +164,7 @@ export function maku(cv, o) {
         VX[n] = (nx - qx) / h; VY_[n] = (ny - qy) / h; VZ[n] = (nz - qz) / h; if (j > 1) { const m = n - 1; VX[m] -= .92 * cx / h; VY_[m] -= .92 * cy / h; VZ[m] -= .92 * cz / h; } X[n] = px = nx; Y[n] = pyy = ny; Z[n] = pz = nz; const s = VX[n] * VX[n] + VY_[n] * VY_[n] + VZ[n] * VZ[n]; if (s > sa) sa = s;
       }
     }
-    G.sa = Math.sqrt(sa); if (G.sa < 26 && !(te && te.on && te.maku > .02) && G.kehai < 0 && G.aki === G.aki_) G.shizuka += h; else G.shizuka = 0;
+    G.sa = Math.sqrt(sa); if (G.sa < 26 && !(te && te.on && te.maku > .02) && G.kehai < 0 && G.aki === G.aki_ && G.age === G.age_ && !fu) G.shizuka += h; else G.shizuka = 0;
   }
   const f0 = () => (S.x1 - S.x0) / N;
 
@@ -179,10 +184,10 @@ export function maku(cv, o) {
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tS); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, M, C, gl.RGBA, gl.FLOAT, J); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tK); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tQ); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tJ); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tG); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, HB, 1, gl.RGBA, gl.FLOAT, sukima); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, tN);
     const m = pm.u, y = py.u, hi = S.hi || [S.x0 + (S.x1 - S.x0) * .42, S.y0 + (S.y1 - S.y0) * .62, (S.x1 - S.x0) * .62, (S.y1 - S.y0) * .95], I = [G.akarusa * (S.tsuyosa || 1), S.soto_ ?? .42, G.mukou];
-    const nuno = r => { gl.useProgram(pm.p); gl.bindVertexArray(va); gl.uniform1i(m.uS, 0); gl.uniform1i(m.uK, 1); gl.uniform1i(m.uQ, 2); gl.uniform1i(m.uJ, 3); gl.uniform1i(m.uG, 4); gl.uniform1i(m.uN, 5); gl.uniform4f(m.uC, S.ex, S.ey, S.D, 0); gl.uniform2f(m.uW, G.w, G.h); gl.uniform1f(m.uM, M - 1); gl.uniform1f(m.uY, S.y1); gl.uniform1f(m.uH, S.y1 - S.aki - S.y0); gl.uniform1i(m.uB, B); gl.uniform1i(m.uR, r); gl.uniform4f(m.uL, ...hi); gl.uniform3f(m.uI, ...I); gl.uniform1f(m.uA, G.jiA); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.drawElementsInstanced(gl.TRIANGLES, KX * KY * 6, gl.UNSIGNED_SHORT, 0, N); };
+    const nuno = r => { gl.useProgram(pm.p); gl.bindVertexArray(va); gl.uniform1i(m.uS, 0); gl.uniform1i(m.uK, 1); gl.uniform1i(m.uQ, 2); gl.uniform1i(m.uJ, 3); gl.uniform1i(m.uG, 4); gl.uniform1i(m.uN, 5); gl.uniform4f(m.uC, S.ex, S.ey, S.D, 0); gl.uniform2f(m.uW, G.w, G.h); gl.uniform1f(m.uM, M - 1); gl.uniform1f(m.uY, S.y1); gl.uniform1f(m.uH, S.y1 - S.aki - S.y0); gl.uniform1i(m.uB, B); gl.uniform1i(m.uR, r); gl.uniform4f(m.uL, ...hi); gl.uniform3f(m.uI, ...I); gl.uniform1f(m.uA, G.jiA); gl.uniform1f(m.uX, S.yugami ?? 1); gl.uniform1f(m.uHi, S.hiki ? S.hiki * S.aki0 / S.aki : 1); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.drawElementsInstanced(gl.TRIANGLES, KX * KY * 6, gl.UNSIGNED_SHORT, 0, N); };
     if (o.yuka) { gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, G.fw, G.fh); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); nuno(1); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, tF); gl.generateMipmap(gl.TEXTURE_2D); }
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (o.yuka) { gl.useProgram(py.p); gl.bindVertexArray(vy); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(y.uF, 6); gl.uniform1i(y.uG, 4); gl.uniform2f(y.uW, G.w, G.h); gl.uniform1f(y.uY, S.y1); gl.uniform1f(y.uZ, o.yuka === 'kuro' ? 0 : 1); gl.uniform1f(y.uU, S.utsuri || 30); gl.uniform3f(y.uI, ...I); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    if (o.yuka) { gl.useProgram(py.p); gl.bindVertexArray(vy); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(y.uF, 6); gl.uniform1i(y.uG, 4); gl.uniform2f(y.uW, G.w, G.h); gl.uniform1f(y.uY, S.y1); gl.uniform1f(y.uZ, o.yuka === 'kuro' ? 0 : 1); gl.uniform1f(y.uU, S.utsuri || 30); gl.uniform1f(y.uHi, G.hiro ?? S.hiki ?? 1); gl.uniform1f(y.uKu, S.kurasa || 1); gl.uniform3f(y.uI, ...I); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
     nuno(0); gl.bindVertexArray(null);
   }
   function kakinaosu() {
@@ -196,9 +201,9 @@ export function maku(cv, o) {
   }
 
   // ── 時間。動くものが無くなったら、描くのをやめる
-  let raf = 0, mae = 0, yameta = false, mienai = false;
+  let raf = 0, mae = 0, oso = 0, yameta = false, mienai = false;
   const tick = (dt = 1 / 60, n = 1) => { if (yameta || !S) return; for (let i = 0; i < n; i++) { const k = Math.max(1, Math.round(dt * 120)); for (let j = 0; j < k; j++) susumu(dt / k); } kaku(); };
-  const loop = t => { raf = 0; if (yameta || mienai || window.__manual) return; const dt = clamp((t - mae) / 1000 || 1 / 60, 1 / 240, 1 / 24); mae = t; tick(dt); if (o.mai) o.mai(G); if (G.shizuka > .5) { G.yasumi = 1; return; } raf = requestAnimationFrame(loop); };
+  const loop = t => { raf = 0; if (yameta || mienai || window.__manual) return; const ma = t - mae, dt = clamp(ma / 1000 || 1 / 60, 1 / 240, 1 / 24); mae = t; if (o.kaze) { oso = ma > 48 && ma < 900 ? oso + 1 : Math.max(0, oso - 1); if (oso > 20) o.kaze = 0; } tick(dt);      /* 描くのが追いつかない機械では、風を止める */ if (o.mai) o.mai(G); if (G.shizuka > .5) { G.yasumi = 1; return; } raf = requestAnimationFrame(loop); };
   function okiru() { if (yameta) return; G.shizuka = 0; G.yasumi = 0; if (window.__manual || raf || mienai) return; mae = performance.now(); raf = requestAnimationFrame(loop); }
   const mi = window.IntersectionObserver ? new IntersectionObserver(L => { mienai = !L[L.length - 1].isIntersecting; if (!mienai) okiru(); }) : null; if (mi) mi.observe(cv);
   const kieta = e => { e.preventDefault(); yameta = true; if (o.kieta) o.kieta(); }; cv.addEventListener('webglcontextlost', kieta);
@@ -208,6 +213,7 @@ export function maku(cv, o) {
     get S() { return S; },
     hiraku(p, ima) { p = clamp(p, 0, 1); if (Math.abs(p - G.aki_) < 1e-5 && !ima) return; G.aki_ = p; if (ima) { G.aki = p; G.akiV = 0; } okiru(); },
     te(x, y, osu) { const t = G.te; if (x === null || x === undefined) { if (t) { t.on = 0; okiru(); } return; } const im = performance.now(); if (!t) G.te = { x, y, vx: 0, vy: 0, on: 1, maku: 0, r: o.te || 96, t: im }; else { const dt = clamp((im - t.t) / 1000, 1 / 120, .1); t.vx += ((x - t.x) / dt - t.vx) * .5; t.vy += ((y - t.y) / dt - t.vy) * .5; t.x = x; t.y = y; t.on = 1; t.t = im; } if (osu !== undefined) G.te.osu = osu; okiru(); },
+    ageru(z, ima) { if (Math.abs(z - G.age_) < .3 && !ima) return; G.age_ = z; if (ima) { G.age = z; G.ageV = 0; if (S) tsuru(); } okiru(); },
     kehai(t = 2.6) { G.kehai = 0; G.kehaiT = t; okiru(); },
     yurasu(k = 1) { for (let c = 0; c < C; c++) for (let j = 1; j < M; j++) { const n = c * M + j; VX[n] += k * 90 * Math.sin(c * .21 + 1) * j / M; VZ[n] += k * 150 * Math.sin(c * .33) * j / M; } okiru(); },
     dispose() { yameta = true; cancelAnimationFrame(raf); if (mi) mi.disconnect(); cv.removeEventListener('webglcontextlost', kieta); const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); },

@@ -102,11 +102,12 @@
   }
 
   /* ---------- 時計は1つ ---------- */
-  const shigoto = new Set(); let mae = 0, raf = 0;
+  const shigoto = new Set(); let mae = 0, raf = 0, tomari = 0;
   const tokei = {
     ireru(f) { shigoto.add(f); if (!raf && !g.__manual) { mae = 0; raf = requestAnimationFrame(koma); } },
     nuku(f) { shigoto.delete(f); },
-    susumu(ms) { for (const f of [...shigoto]) if (f(ms) === false) shigoto.delete(f); },
+    tomeru(ms) { tomari = ms; },                                   // その時間だけ、全部の動きを止める
+    susumu(ms) { if (tomari > 0) { const z = min(tomari, ms); tomari -= z; ms -= z; if (ms <= 0) return; } for (const f of [...shigoto]) if (f(ms) === false) shigoto.delete(f); },
     ugoiteiru: () => shigoto.size
   };
   function koma(t) { raf = 0; const dt = mae ? min(34, t - mae) : 16; mae = t; if (!document.hidden) tokei.susumu(dt); if (shigoto.size && !g.__manual) raf = requestAnimationFrame(koma); }
@@ -137,7 +138,7 @@
     }
     const chikasa = () => { let d = 1e9; for (const k of K) d = min(d, abs(u - c[k])); return d; };
     function egaku() {
-      const T = tate(), d0 = chikasa(), q = hasami(1 - d0 / (fs * .235), 0, 1), m = 1 - pow(1 - q, 2.2), J = o.jiku(), uki = (1 - m) * fs * (T ? .1 + .22 * min(1, d0 / (fs * .9)) : .06 + .12 * min(1, d0 / (fs * .9))),   // すべっている間は、点から離れる側へ浮く（横は上へ、縦は左へ）
+      const T = tate(), d0 = chikasa(), q = hasami(1 - d0 / (fs * .235), 0, 1), m = 1 - pow(1 - q, 2.2), J = o.jiku(), uki = (1 - m) * fs * (o.uki ?? 1) * (T ? .1 + .22 * min(1, d0 / (fs * .9)) : .06 + .12 * min(1, d0 / (fs * .9))),   // すべっている間は、点から離れる側へ浮く（横は上へ、縦は左へ）
         t = ataru, shizuka = jotai === 'tomaru' && t < 0, F = x => shizuka ? String(round(x * dp) / dp) : x.toFixed(2), sukima = (T ? .15 : o.mae ?? .06) * fs;
       ji.forEach((x, k) => {
         const mig = (c[k] + c[k + 1]) / 2 > u; let p = J + c[k] - u + (mig ? ana * m : -sukima * m);
@@ -176,6 +177,8 @@
       if (b === ban && jotai === 'tomaru') { ataru = 0; saki = 1; o.tomatta && o.tomatta(b, .5); tokei.ireru(koma); return; }
       if (jotai !== 'suberu') tame = 0; hashiru(b);
     }
+    /* 切れ目の手前（z em）に置いておく。iku で、そこからすべって点で止まる */
+    function zurasu(z) { u = c[K[ban]] - z * fs; w = 0; jotai = 'matsu'; ataru = -1; egaku(); }
     /* 文ごと入れ替える：いまの文は左へ出て、次の文が右から来て、点で止まる。naka は <i>1字</i> の並び */
     function kaeru(naka, z, sokuza) {
       const ireru = () => { el.innerHTML = naka; ji = [...el.querySelectorAll('i')]; K = z.kugiri.slice(); ban = moku = z.hajime || 0; hakaru(); if (sokuza) { o.tomatta && o.tomatta(ban, 0); return; } u = c[K[ban]] - (tate() ? innerHeight * .62 : innerWidth * .64); w = 0; tame = .25; egaku(); hashiru(ban); };
@@ -198,7 +201,7 @@
       if (b) { e.preventDefault(); iku(hasami(moku + b, 0, K.length - 1), o.sokuza && o.sokuza()); } else if (m !== null) { e.preventDefault(); iku(m, o.sokuza && o.sokuza()); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); iku(moku < K.length - 1 ? moku + 1 : 0, o.sokuza && o.sokuza()); }
     });
     hakaru();
-    return { iku, kaeru, hakaru, el, get ban() { return ban; }, get moku() { return moku; }, get u() { return u; }, get ji() { return ji; }, get c() { return c; }, get fs() { return fs; }, get jotai() { return jotai; }, get kazu() { return K.length; } };
+    return { iku, kaeru, zurasu, hakaru, el, get ban() { return ban; }, get moku() { return moku; }, get u() { return u; }, get ji() { return ji; }, get c() { return c; }, get fs() { return fs; }, get jotai() { return jotai; }, get kazu() { return K.length; } };
   }
 
   /* 1行が替わる：いまの文が左へ短く抜け、次の文が右から来て点で止まる（要素は点より右の文だけ） */

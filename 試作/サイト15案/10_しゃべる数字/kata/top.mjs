@@ -69,7 +69,7 @@ const E = {
 };
 // 言葉。<!--kotoba:名前--> のあいだに入れる
 const K = { h1: `<small class="u-na">${JIMUSHO}</small> <span class="u-kaki">${KAKI}</span><span class="u-tsu">${TSUZUKI.map(oru).join('')}</span>`, kaki: KAKI };
-for (const [k, v] of Object.entries(URI)) K[k] = v ? oru(v) : '';
+for (const [k, v] of Object.entries(URI)) K[k] = v.includes('|') ? oru(v) : v;
 const f = path.join(D, 'index.html'); let s = fs.readFileSync(f, 'utf8');
 for (const [mei, M] of [['den', E], ['kotoba', K]]) for (const [k, v] of Object.entries(M)) { const a = `<!--${mei}:${k}-->`, b = `<!--/${mei}:${k}-->`, i = s.indexOf(a), j = s.indexOf(b); if (i < 0 || j < 0) { if (v) console.log(`目印がない：${mei}:${k}`); continue; } s = s.slice(0, i + a.length) + v + s.slice(j); }
 fs.writeFileSync(f, s); console.log('index.html', Math.round(s.length / 1024) + 'KB', Object.entries(E).map(([k, v]) => k + ' ' + Math.round(v.length / 1024)).join(' / '));

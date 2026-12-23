@@ -5,10 +5,12 @@
 main.m > .g-atama { padding: calc(var(--atama) + 26px) 0 0; margin-bottom: calc(var(--w) * .5); min-height: calc(var(--gh, 520) * var(--w) / 100 + 24px) }
 .g-atama > .d-michi, .g-atama > .d-label, .g-atama > .d-dai, .g-atama > .d-dai2, .g-atama > .d-en, .g-atama > .d-lead { position: relative; z-index: 2 }
 .g-atama .d-label { margin-top: 30px }
+.g-atama .g-hitokoto { font-size: clamp(20px, 1.6vw, 25px); line-height: 1.6; font-feature-settings: "palt"; color: var(--aji) }
 .g-atama .d-lead { margin-top: 30px; max-width: calc(4.5 * var(--w)); font-size: 17px; line-height: 1.95 }
 .g-atama .d-lead .b-dl { font-size: 15px; margin-top: 22px } .g-atama .d-lead .b-dl > div { display: block; padding: 12px 0; border: 0; border-top: 1px solid var(--asen) }
 .g-atama .d-lead .b-dl dt { font-size: 14px; font-weight: 400 }
 .g-ba { position: absolute; z-index: 3; top: 0; left: calc(50% - 6 * var(--w)); width: calc(12 * var(--w)); height: 100%; pointer-events: none }
+.g-atama > .g-ba { grid-area: auto }      /* 基準は、題の列ではなく、頭の全幅 */
 .g-ba.aite { z-index: 8 }
 .g-dai { position: relative; width: 1200px; height: calc(var(--gh) * 1px); transform-origin: 0 0; scale: tan(atan2(calc(12 * var(--w)), 1200px)); --fb: 20px; --fs: 14px; --fa: 15px }
 .g-kage { position: absolute; left: -400px; top: -300px; width: 2100px; height: 1700px; filter: blur(17px); opacity: .4 } .g-kage i { position: absolute; inset: 0; background: #1a0208; clip-path: var(--k1) }
@@ -34,15 +36,17 @@ main.m > .g-atama { padding: calc(var(--atama) + 26px) 0 0; margin-bottom: calc(
 .g-atama::after { content: ""; position: absolute; z-index: 5; inset: 0 0 calc(var(--nana) * var(--w)); background: var(--enji-fuka); opacity: 0; pointer-events: none; transition: opacity var(--chu) } .g-atama:has(.g-ba.aite)::after { opacity: .72 }
 
 @media (min-width: 1100px) {
-  .g-a-ue > * { grid-column: 2 / span 7 } .g-a-ue { grid-template-rows: auto auto auto 1fr }
-  .g-a-ue > .d-lead { grid-column: 9 / span 5; grid-row: 1 / span 5; align-self: start; margin-top: 4px; max-width: none }
+  .g-a-ue > * { grid-column: 2 / span 7 } .g-a-ue { grid-template-rows: repeat(4, auto) 1fr }
+  .g-a-ue > .d-lead { grid-column: 9 / span 5; grid-row: 1 / span 6; align-self: start; margin-top: 4px; max-width: none }
   .g-a-hidari > * { grid-column: 9 / span 5 } .g-a-hidari > .d-lead { max-width: none }
-  .g-a-migi > .d-dai { white-space: nowrap }
+  .g-a-migi > .d-dai { white-space: nowrap } .g-a-migi > .d-lead { max-width: calc(4 * var(--w)) }
+  /* 題の長いページは、紙の手前で折り返す */
+  :is([data-p=osaka], [data-p=lease-accounting], [data-p=fraud-investigation]) .g-a-migi > .d-dai { white-space: normal; max-width: calc(var(--dh, 5.1) * var(--w)) } [data-p=lease-accounting] { --dh: 6.4 } [data-p=fraud-investigation] { --dh: 4.6 }
 }
 
 /* 面ごとの字 */
 [data-p=services] .g-dai { --fb: 18px } [data-p=services] .omo { --fb: 22px }
-[data-p=closing-improvement] .g-dai { --fs: 23px; --fb: 18px } [data-p=closing-improvement] .g-ji { padding-top: 26px } [data-p=closing-improvement] .g-ji small { opacity: 1; font-weight: 300; margin-bottom: 12px } [data-p=closing-improvement] .fuda { --fs: 14px; --fb: 23px }
+[data-p=closing-improvement] .g-dai { --fs: 23px; --fb: 17px } [data-p=closing-improvement] .g-ji .nb { display: inline; white-space: normal; word-break: auto-phrase } [data-p=closing-improvement] .g-ji { padding-top: 26px } [data-p=closing-improvement] .g-ji small { opacity: 1; font-weight: 300; margin-bottom: 12px } [data-p=closing-improvement] .fuda { --fs: 14px; --fb: 23px }
 [data-p=jsox-ipo] .g-dai { --fb: 16px } [data-p=jsox-ipo] .omo { --fb: 20px; --fs: 19px } [data-p=jsox-ipo] .g-ji { padding-right: 10px } [data-p=jsox-ipo] .nokoru { --fb: 15px }
 [data-p=ipo-preparation] .g-dai { --fb: 18px } [data-p=ipo-preparation] .ki { --fb: 40px; --fs: 14px } [data-p=ipo-preparation] .ki b { font-weight: 200; order: -1 } [data-p=ipo-preparation] .nokoru { --fb: 16px }
 [data-p=ipo-preparation] .g-m.g-i1 { color: var(--enji) } [data-p=consolidated-closing] .omo { --fb: 21px; --fs: 18px } [data-p=consolidated-closing] .nokoru { --fb: 16px }
@@ -137,6 +141,7 @@ main.m > .d-hon.g-y { grid-column: 2 / -2 }
 @media (min-width: 1100px) {
   .g-s-hito > .s-naka { display: grid; grid-template-columns: calc(2.6 * var(--w)) minmax(0, 1fr); column-gap: calc(.4 * var(--w)) } .g-s-hito > .s-naka > * { grid-column: 2 } .g-s-hito > .s-naka > .b-hito { grid-column: 1; grid-row: 1 / span 30; margin: 0; align-self: start }
   .g-y > .g-s-hito > .s-naka { grid-column: 1 / -1; grid-template-columns: calc(4 * var(--w)) minmax(0, 1fr); column-gap: 0 } .g-y > .g-s-hito .b-hito .h-e img { width: calc(3.4 * var(--w)) }
+  .g-s-hito > .s-naka > .b-hito { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px }
   .g-s-hito > .s-naka > .b-hito + p { font-size: clamp(20px, 1.7vw, 26px); font-weight: 300; line-height: 1.8 }
 }
 

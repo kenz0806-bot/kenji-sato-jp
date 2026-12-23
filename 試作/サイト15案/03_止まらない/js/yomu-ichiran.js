@@ -1,4 +1,4 @@
-/* 案03 一覧・見本・お知らせ・地図・404 の仕掛け */
+/* 一覧・見本・お知らせ・地図・404 の仕掛け */
 window.Y && Y(function (d, K, $, $$, ow, kae, ten, soe, iku, b, fuda, ima, kiku, jin, hi, ka, nen, kyou) {
   'use strict';
   return {

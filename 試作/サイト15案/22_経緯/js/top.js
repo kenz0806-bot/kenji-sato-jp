@@ -10,14 +10,14 @@
     var at = KI.q('.t-atama'), kami = KI.q('.t-kami'); if (!at) return; var ue = 0, shita = 0, ugoku = KS.ugoki();
     function hi(n) { return n.W < 700 ? .62 : .56; }                                                 // 1段の高さ（糸の間隔に対する比）
     function kuchi(n) { return n.W < 860 ? kami.offsetHeight + (n.H - kami.offsetHeight) * .17 : n.H * .44; }   // 布の始まる高さ。広い画面では、紙の右で始まる
-    var D = [dan(0)], sumire = null;
+    var D = [dan(0)], sumire = null, hai = null;
     KI.nuno(at, { D: D, dan: function (n) { return n.ma * hi(n); }, maki: true, kami: KI.kami, soko: function (n) {
       var k = n.W + n.H / 1e4; if (n.sokoW !== k) { n.sokoW = k; while (kuchi(n) + n.zen() < n.H + n.dan) { n.D.unshift(dan(--shita)); n.kawatta = true; } n.sokoY = kuchi(n) + n.zen() - n.okuri; } return n.sokoY;
     } }).then(function (n) {
-      // すみれの1本：紙の下から見えている布の、上から2段目
-      var y = Math.max(n.kuchi(), kami.offsetHeight) + n.dan * (n.W < 700 ? 2.5 : 1.7), i = Math.max(0, n.danNo(Math.min(y, n.H - n.dan))); sumire = n.D[i]; sumire.iro = 'sashi'; n.kawatta = true; n.egaku();
-      KI.topNuno = n; function tsugi() { return dan(++ue); } var made = n.tomaru(sumire, .40);
-      if (ugoku) setTimeout(function () { n.nuku(sumire, { made: made, byou: 2, muki: 1 }).okiru(); }, window.__manual ? 0 : 450); else { n.hipparu(sumire, made, 1); n.egaku(); }
+      // すみれの1本は、紙の下から見えている布の、上から2段目。はじめに抜けるのは、その上の濃い灰の1本で、次の1本が同じ道を通って入る。広い画面では、最初の画面の中に入る段を選ぶ
+      var y = Math.max(n.kuchi(), kami.offsetHeight) + n.dan * (n.W < 700 ? 2.5 : 1.7), i; if (n.W >= 860) y = Math.min(y, innerHeight - n.dan * .8); i = Math.max(0, n.danNo(Math.min(y, n.H - n.dan))); sumire = n.D[i]; sumire.iro = 'sashi'; hai = n.D[i + 1] || n.D[i - 1]; n.kawatta = true; n.egaku();
+      KI.topNuno = n; function tsugi() { return dan(++ue); } 
+      if (ugoku) setTimeout(function () { n.nukikiru(hai, 1, 2); }, window.__manual ? 0 : 450); else { n.hipparu(hai, n.tomaru(hai, .40), 1); n.egaku(); }
       KI.hikeru(n, function (D) { var N = D.nk; if (N && N.p === 1) n.ireru(D).okiru(); else n.nukikiru(D, N ? N.muki : 1, 1.15); }); harau(n, tsugi); window.__ready = true;
     });
   }

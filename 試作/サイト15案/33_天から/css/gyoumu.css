@@ -14,6 +14,7 @@ html[data-p=profile],html[data-p=profile] .sora,html[data-p=osaka],html[data-p=o
 /* ── 頭 ── */
 .m:not(.m-soudan) .d-dai{font-size:clamp(34px,var(--dai,4.1vw),124px);line-height:1.22;letter-spacing:-.02em}
 .d-atama>.d-dai{max-width:min(720px,46vw)}
+.d-soe{margin-top:10px;font-size:21px;font-weight:800;line-height:1.6;text-wrap:balance}
 .d-atama .d-lead{max-width:min(560px,42vw)}.d-atama .d-lead>p:not([class]):first-child,.d-atama .d-lead>.r-lead{font-size:19px;line-height:1.9}
 .d-lead .r-audience{border:0;margin-top:14px}.d-lead .r-audience>div{border:0;padding:0;grid-template-columns:3.4em 1fr;gap:0 12px}.d-lead .r-audience dt,.d-lead .r-audience dd{font:500 15px/1.85 var(--go)}.d-lead .r-audience dt{font-weight:700}
 .d-lead .b-toi{border:0;margin-top:10px}.d-lead .t{border-top:1px solid var(--sumi);border-bottom:1px solid var(--sumi)}.d-lead .t summary{padding:8px 56px 8px 0}.d-lead .t summary::after{top:14px}.d-lead .t-toi,.d-lead .t-toi .k-dai{font:700 15px/1.7 var(--go)}.d-lead .t-toi .k-soe{font-weight:500}
@@ -225,6 +226,6 @@ html[data-p=candidate] #s3 .b-ul{border-top:4px solid var(--sumi)}html[data-p=ca
 .f [aria-invalid=true]{border-bottom:0!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='10'%3E%3Cpath d='M0 5C6-1 12-1 18 5S30 11 36 5' fill='none' stroke='%2312223E' stroke-width='2.4'/%3E%3C/svg%3E")!important;background-repeat:repeat-x!important;background-position:0 100%!important;background-size:36px 10px!important;background-attachment:scroll!important}
 .f-todoita{position:relative;border:0!important}.f-todoita::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--sumi);animation:nobiru .96s var(--omo) both}@keyframes nobiru{from{width:34%}}
 @media(min-width:1000px){.m-soudan .d-atama{padding-top:100px;padding-bottom:0}.m-soudan .d-michi{margin-bottom:0;padding-bottom:10px}.m-soudan .d-label{display:none}.m-soudan .d-dai{font-size:60px;line-height:1.3}.m-soudan .d-lead{margin-top:10px;max-width:600px}.m-soudan .d-lead .r-lead{font-size:18px;line-height:1.8}.m-soudan .d-lead .b-chu{margin-top:2px}.m-soudan .d-mokuji{position:absolute!important;left:calc(var(--x) + 392px);top:96px;padding:0;width:auto}.m-soudan .d-hon>.s2:first-child{padding-top:18px}.f-dai{font-size:0;margin:0;line-height:0}.f-dai .s-en{display:none}.f-ran[data-ran=message]{padding-top:20px}.f-ran[data-ran=message] textarea{min-height:180px}}
-@media(max-width:999px){.m-soudan .d-atama{padding-top:84px;padding-bottom:12px}}
+@media(min-width:720px) and (max-width:999px){.m-soudan .d-atama{padding-top:84px;padding-bottom:12px}}
 @media print{html[data-p=office] .d-hon{border:0;outline:0;padding:0!important}}
 @media(max-width:719px){.r-three .k-dai{font-size:22px}.r-sheets .b-kurabe>li>a{padding:0}.g-tsurushi>li>a::after{width:104px!important;left:calc(50% - 52px)!important}.r-state{font-size:25px}}

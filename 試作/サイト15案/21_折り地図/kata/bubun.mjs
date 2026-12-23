@@ -3,9 +3,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 await import(new URL('../js/ori.js', import.meta.url).href);
 const ORI = globalThis.ORI;
+import { KAKI, COPY } from './kotoba.mjs';
 
 export const an = {
-  no: '21', na: '折り地図', dai: '先まで、見通せる。',
+  no: '21', na: '折り地図', dai: KAKI + COPY,
   mie: '深い臙脂の面に、同じ色の紙が小さく折りたたまれて置いてあり、角が1つだけ浮いている。引くと、縦も横も一度にひらいて、大きな1枚になる。',
   themeColor: '#641d35', colorScheme: 'light',
   // 地の色。後ろの link は、本文（#main）を読み終えるまで最初の1枚を描かせない印（ページの切り替わりで、白い紙だけが先に見えるのを防ぐ）
@@ -45,7 +46,7 @@ const tsutsumi = (p, H) => {
   return `<div class="tsutsumi-waku"><div class="tsutsumi"><div class="tsutsumi-ba">${e}</div>
 <button class="tsumami" type="button" style="${(([x, y]) => `--tx:${(x / 100).toFixed(3)};--ty:${(y / 100).toFixed(3)}`)(u ? [u.x, u.y] : kado(k, 300, 300))}" aria-expanded="false" aria-controls="hirogari" aria-label="${H.attr(p.mijikai)}を、1枚で見る"><span aria-hidden="true">1枚で見る</span></button></div></div>
 <div class="hirogari" id="hirogari" role="dialog" aria-modal="true" aria-label="${H.attr(p.mijikai)}" hidden><div class="hirogari-naka">${kami}
-<button class="tsumami tsumami-ura" type="button" aria-expanded="true" aria-controls="hirogari" aria-label="たたむ"></button><button class="tojiru" type="button">たたむ</button></div></div>`;
+<button class="tsumami tsumami-ura" type="button" aria-expanded="true" aria-controls="hirogari" aria-label="とじる"></button><button class="tojiru" type="button">とじる</button></div></div>`;
 };
 
 // ── 頭 ───────────────────────────────────────────

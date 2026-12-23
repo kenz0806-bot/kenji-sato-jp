@@ -1,8 +1,9 @@
 // 島：この案の設定と、全ページで同じ頭・メニュー・足。
 // 見た目は css/kihon.css、動きは js/kihon.js、島と水は js/shima.js、決まりは kata/kimari.md。
+import { dai } from './kotoba.mjs';
 export const an = {
-  no: '20', na: '島', dai: '先にやることが、浮かぶ。',
-  mie: '深い水から白い島の高い所だけが出ていて、水が引くと、低い所まで順に現れる。',
+  no: '20', na: '島', dai,
+  mie: '深い水の中から白い島が4つだけ持ち上がり、下へ送ると水が引いて、残りの島も順に現れる。',
   themeColor: '#052b50', colorScheme: 'light',
   bg: '#fcfcfd}</style>\n<link rel="expect" href="#menyu" blocking="render">\n<style>:root{',     // 本文がそろうまで最初の1枚を描かせない（切り替わりの途中に、空の紙が見えないように）
   fonts: ['https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500&family=IBM+Plex+Sans+JP:wght@300;400;500&display=swap'],

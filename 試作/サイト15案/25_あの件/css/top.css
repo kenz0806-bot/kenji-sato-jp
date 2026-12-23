@@ -1,0 +1,60 @@
+/* 最初の画面の絵と動き。題は --u（画面の幅と高さから決まる1目もり）で組む */
+.t-hero{gap:0;align-content:center;background:linear-gradient(#D9D3D3,#E5C6C1 40%,#F0B8B0 76%);background:linear-gradient(180deg in oklab,#D9D3D3,#E5C6C1 40%,#F0B8B0 76%)}
+.t-dai{position:relative;font-feature-settings:normal;letter-spacing:0;line-height:1}
+.t-copy{margin:0}.t-gyo{display:block}
+.t-mei,.t-kaki,.t-ken,.t-ga,.t-karu{position:absolute;left:0;white-space:nowrap}
+.t-mei{font-size:.875rem}
+.t-kaki{font-weight:900;font-feature-settings:"palt";letter-spacing:.012em;line-height:1}
+.t-ga,.t-karu{font-weight:500}
+.t-ga span{margin-left:-.03em}
+.t-karu{transform-origin:0 1.0306em;transform:scaleY(min(1,calc(var(--k0) - var(--k1)*var(--d,0))))}
+.t-karu span:nth-child(1){margin-left:-.04em}.t-karu span:nth-child(2){margin-left:-.0925em}.t-karu span:nth-child(3){margin-left:-.1875em}.t-karu span:nth-child(4){margin-left:-.1062em}.t-karu span:nth-child(5){margin-left:-.105em}
+
+/* 立体の3字。字そのものは透明にして、同じ場所に残す */
+.t-ken{width:calc(var(--w)*8);height:calc(var(--w)*2.62);font-size:calc(var(--w)*2.83);line-height:calc(var(--w)*2.21);font-weight:900;letter-spacing:-.055em;color:transparent;cursor:pointer;transform:translateY(calc(var(--d,0)*var(--w)*2.62));z-index:1}
+.t-ken::selection{color:transparent;background:color-mix(in srgb,var(--sashi) 35%,transparent)}
+.t-ken::before,.t-ken canvas{position:absolute;left:calc(var(--w)*-.28);top:calc(var(--w)*-.28);width:calc(var(--w)*8.56);height:calc(var(--w)*3.18);max-width:none}
+.t-ken::before{content:"";background:url(../img/k8.webp) 0 0/100% 100% no-repeat}
+.js:not([data-owari],[data-ugoki=tomeru],[data-ks-tomeru]) .t-ken::before{background-image:url(../img/k0.webp)}
+@media(prefers-reduced-motion:reduce){.js .t-hero .t-ken::before{background-image:url(../img/k8.webp)}}
+.t-ken.ugoku::before{visibility:hidden}.ugokichuu :is(.t-ken,.t-karu){will-change:transform}
+
+/* そば */
+.t-soba1{font-weight:700}
+.t-nani{display:flex;flex-direction:column}
+.t-nani ul{display:block;font-size:inherit}
+.t-nani li a{border-top:1px solid color-mix(in srgb,currentColor 42%,transparent);text-decoration:none;font-family:var(--h);font-weight:800;line-height:1.3}
+.t-nani li a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em}
+.t-osu .bo{flex:1 0 auto}
+
+@media(min-width:1081px){
+.t-hero{--u:min(100vw/1440,(100svh - 72px)/828);--w:calc(var(--u)*100);--k0:1.952;--k1:1.3936;grid-template-columns:calc(var(--u)*938) minmax(0,calc(var(--u)*480));padding:72px var(--x) calc(var(--u)*64)}
+.t-dai{height:calc(var(--u)*764)}
+.t-mei{top:calc(var(--u)*21 - 12px)}
+.t-kaki{top:calc(var(--u)*36.2);font-size:calc(var(--u)*72)}
+.t-ken{top:calc(var(--u)*135)}
+.t-ga{top:calc(var(--u)*324.1);left:calc(var(--u)*812);font-size:calc(var(--u)*72)}
+.t-karu{top:calc(var(--u)*550.7);font-size:calc(var(--u)*207)}
+.t-shita{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.t-soba{margin-top:calc(var(--u)*28);min-height:calc(var(--u)*107);font-size:1rem;line-height:1.8}
+.t-nani{flex:1}
+.t-nani>p:first-child{min-height:calc(var(--u)*65.5);padding-bottom:10px;line-height:1.65}
+.t-nani li a{min-height:max(44px,calc(var(--u)*65.5));font-size:max(1.125rem,calc(var(--u)*26))}
+.t-nani ul+p{margin-top:calc(var(--u)*30)}
+.t-osu{margin-top:auto}.t-osu .bo{min-height:64px}
+}
+@media(max-width:1080px){
+.t-hero{--u:min((100vw - 2*var(--x))/350,max(1px,(100svh - 60px)/560));--w:calc(var(--u)*37.125);--k0:1.74;--k1:1.177;padding:60px var(--x) 28px;align-content:start}
+.t-dai{height:calc(var(--u)*336)}
+.t-mei{top:8px;font-size:.8125rem}
+.t-kaki{top:calc(var(--u)*36.1);font-size:calc(var(--u)*37)}
+.t-ken{top:calc(var(--u)*96)}
+.t-ga{top:calc(var(--u)*155.6);left:calc(var(--u)*303);font-size:calc(var(--u)*37)}
+.t-karu{top:calc(var(--u)*242.6);font-size:calc(var(--u)*90.6)}
+.t-shita{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:20px}
+.t-soba{font-size:.9375rem;line-height:1.8}
+.t-osu{order:-1;margin:0 0 14px}
+.t-nani>p:first-child{padding-bottom:10px;line-height:1.7}
+.t-nani li a{min-height:48px;font-size:1.125rem}
+.t-nani ul+p{margin-top:6px}
+}

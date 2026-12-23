@@ -2,11 +2,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TSUZUKI } from './kotoba.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const KAMI = JSON.parse(fs.readFileSync(HERE + '/kami.json', 'utf8'));
 
 export const an = {
-  no: '11', na: '見渡せる', dai: '全部が、見渡せる。',
+  no: '11', na: '見渡せる', dai: TSUZUKI,
   mie: '白い空間に全ページが白い紙として浮かび、1枚だけ黒い紙がお問い合わせ。見る場所が合うと、ばらばらの紙が1枚にそろう。',
   themeColor: '#eef0f6', bg: '#eef0f6', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+Antique:wght@400;500&display=swap'],

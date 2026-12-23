@@ -83,6 +83,7 @@ html.tatsu .message{scroll-margin-top:calc(-1*(var(--bar) + var(--g)))}#kessan{s
 .noru dt{font-size:var(--j-1);line-height:24px;font-weight:700;color:var(--sumi2)}
 .ato,.contact h2,.owari p{font-weight:900;font-size:calc(var(--haba)*.0703);line-height:1.1;letter-spacing:-.035em;font-feature-settings:"palt";font-kerning:none;white-space:nowrap}
 .ato{margin-left:-.03em!important;transition:color var(--t6) var(--shizuka)}.ato wbr{display:none}.work .ato{grid-area:1/2/2/4}
+@media (min-width:901px){.work .ato{font-size:calc(var(--haba)*.066)}}
 .mada .ato{color:var(--sumi2);transition:none}
 .ato i,.contact h2 i{font-style:normal;display:inline-block}
 .wake{font-size:var(--j1);line-height:36px;font-weight:500;max-width:43em}.work .wake{grid-area:3/2/4/4;margin-top:var(--g)}
@@ -238,7 +239,7 @@ html[data-p="index"] .o-naka{padding-top:var(--m3)}html[data-p="index"] .o-na{fo
   .m2{font-size:min(45px,11.6vw)}
   html[data-p="index"]{--gyo:24}.work{padding-bottom:calc(var(--g)*4)}#contact{scroll-margin-top:-40px}#others,#samples,#flow,#notes,#about{scroll-margin-top:-32px}
   .ato,.contact h2,.owari p{font-size:min(45px,11.6vw);line-height:1.16}
-  .ato{white-space:normal;word-break:keep-all}.ato wbr{display:inline}.contact h2 .nb,.owari .nb{display:block}.tx .ato{font-size:min(38px,9.8vw);line-height:1.24}
+  .ato{white-space:normal;word-break:keep-all}.ato wbr{display:inline}.contact h2 .nb,.owari .nb{display:block}.tx .ato{font-size:min(38px,9.8vw);line-height:1.24}:is(.work,.tx) .wake{margin-top:16px!important}
   .wake{line-height:30px}.work h3 a,.hidari h2 a{padding-block:4px}
   .work .ima{margin-left:-13px;padding:9px 12px 10px 10px}.ima dd{font-size:var(--j1);line-height:27px}
   .ninau,.saki{padding:14px 0 0}

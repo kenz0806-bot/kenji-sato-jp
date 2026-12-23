@@ -1,5 +1,5 @@
-/* 晴れる。 全ページの土台。
-   面は3つだけ：くもった窓（頭）・日の当たる白い壁（読む所）・晴れきった空（終わり）。決まりと使い方は kata/kimari.md */
+/* 全ページの土台。
+   面は3つだけ：くもった窓（頭）・日の当たる白い壁（読む所）・澄みきった空（終わり）。決まりと使い方は kata/kimari.md */
 :root{
   /* 色 */
   --ao:#0A4EA0; /* 事務所の藍。リンク・押す所 */
@@ -8,7 +8,7 @@
   --kami:#fff; --sen:#c3ccd4; /* 壁に止めた紙・壁に引いた線 */
   --kumori:#cfd9e1; --kumori-koi:#a9b8c5; --usui:#d9e2e9; /* くもったガラス。--usui は、字を載せるうすいくもり */
   --waku-sen:#b9c4cc; --shiro:#f4f7f9; /* 窓の枠の、細い線と白 */
-  --sora-ue:#08499b; --sora:#1a62b6; --sora-shita:#3b83cc; --yama:#0f202d; /* 晴れた空の、上・中・下と、山並み */
+  --sora-ue:#08499b; --sora:#1a62b6; --sora-shita:#3b83cc; --yama:#0f202d; /* 澄んだ空の、上・中・下と、山並み */
   --fuki-iro:#d0e1f3; --sen-ao:#8fb0d6; /* ひと拭きした所・リンクの下の線 */
   --fuchi:#6a7c8b; /* 押す所・書く所の縁（壁との差 3.6） */
   --ayamari:#96283a; /* 入力のまちがい（文と線だけ） */
@@ -83,7 +83,7 @@ html:not(.js) .kamoi{position:absolute}
 @media (max-width:1239px){.km-en{display:none}}
 @media (max-width:1079px){.km-nav{display:none}.km-mado{margin-left:auto}}
 
-/* お問い合わせの窓口：いつも晴れている、縦長の窓 */
+/* お問い合わせの窓口：いつも澄んでいる、縦長の窓 */
 .madoguchi{position:fixed;right:0;top:50%;z-index:19;display:grid;place-items:center;width:min(52px,var(--yo) - 10px);height:184px;margin-top:-92px;writing-mode:vertical-rl;color:#fff;font-weight:500;letter-spacing:.08em;background:var(--sora);box-shadow:0 0 0 1px var(--waku-sen),0 0 0 4px var(--shiro),0 0 0 5px var(--waku-sen),0 12px 24px -10px rgba(12,32,56,.5);transition:width .5s var(--tome),opacity .3s,visibility .3s}
 .madoguchi::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--sora-ue),var(--sora) 78%,var(--sora-shita))}
 .madoguchi{isolation:isolate}
@@ -95,7 +95,7 @@ html:not(.js) .kamoi{position:absolute}
 /* 大きな窓。中に mado.js の絵が入る。絵が出るまで・出ないときは、くもった日の光だけが見える */
 .omado,.d-atama::before{background:var(--tsubu),linear-gradient(174deg,#b4c3d0,var(--usui) 52%,#c3d0da)}
 .omado{position:relative;border-bottom:18px solid var(--shiro);box-shadow:0 1px 0 var(--waku-sen),0 28px 34px -24px rgba(24,44,64,.5);overflow:clip}
-/* 小さな窓。js/kihon.js が中に絵を描く。--hare 0〜1（晴れ具合） */
+/* 小さな窓。js/kihon.js が中に絵を描く。--hare 0〜1（澄み具合） */
 .komado{display:block;position:relative;flex:none;width:64px;aspect-ratio:4/3;background:var(--tsubu),var(--kasa);box-shadow:var(--waku);margin:6px}
 :is(.omado,.komado,.koshimado,.d-mokuji ol,.mn-koshi)>canvas{position:absolute;inset:0;width:100%;height:100%;transform:rotate(.001deg)}
 .komado.hareta:not(:has(canvas)){background:url(../img/keshiki.webp) 0 0/400% 100%}
@@ -124,7 +124,7 @@ html:not(.js) .kamoi{position:absolute}
 [data-ugoki="tomeru"] .nugui>canvas{display:none}
 .js .nugui.narabu>p{grid-area:auto!important}
 .nugui>canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
-/* 道具の部品：押すと晴れる窓、つまみ（桟を動く窓）、返る文（日なた） */
+/* 道具の部品：押すと澄む窓、つまみ（桟を動く窓）、返る文（日なた） */
 .oshi{display:inline-flex;align-items:center;min-height:48px;padding:9px 18px;font-size:16px;line-height:26px;font-weight:500;background:linear-gradient(90deg,var(--sora-ue),var(--sora)) 0 0/0 100% no-repeat,var(--tsubu),var(--kasa);box-shadow:0 0 0 1px var(--fuchi),0 0 0 4px var(--shiro),0 0 0 5px var(--waku-sen);margin:5px 9px 12px 5px;transition:background-size var(--nuguu) var(--tome),color .25s}
 .oshi:is([aria-pressed=true],[aria-checked=true],:has(:checked)){background-size:100% 100%,126px,100%;color:#fff}
 .oshi:has(:focus-visible){outline:3px solid var(--ao);outline-offset:6px}
@@ -177,6 +177,8 @@ html:is([data-p=about],[data-shurui=hito]) :is(.kamoi,.d-michi,.d-label,.d-dai2,
 .d-en{grid-row:5;font-size:15px;line-height:24px}
 .d-atama>.d-en{margin-bottom:48px}
 .d-dai2{margin-bottom:48px}
+.d-dai2+.d-uri{grid-row:5;margin-top:-36px;font-size:18px;line-height:30px}
+.d-atama:has(>.d-dai2+.d-uri){--r2:126px}
 /* 窓に絵が出たら、題は窓の側（指でぬぐった線）が見せる。字そのものは残り、選べて、読み上げられる */
 .d-dai .nb{white-space:normal;max-width:100%;word-break:keep-all}
 .madoari .d-atama>.d-dai{color:transparent;-webkit-text-stroke:0}
@@ -203,7 +205,7 @@ html:is([data-p=about],[data-shurui=hito]):not(.kabe-ni) .kamoi{color:#fff}
 .d-atama>.b-hito,.d-atama>.d-hi{grid-column:11/span 3;grid-row:6;align-self:start;margin-top:66px}
 .d-atama>.b-zu{grid-row:7}
 
-/* 目次：窓が、節の数だけある格子窓。読んだ節から晴れる */
+/* 目次：窓が、節の数だけある格子窓。読んだ節から澄む */
 .d-mokuji{margin:60px var(--yo) 0}
 .d-mokuji ol{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .d-mokuji li{position:relative;z-index:1}
@@ -241,7 +243,7 @@ html:is([data-p=about],[data-shurui=hito]):not(.kabe-ni) .kamoi{color:#fff}
 :where(.m) :where(p,li,dd,td,span)>a:where(:only-child:not([class])){padding-block:calc(22.6px - .74em);background-origin:content-box;background-clip:content-box}
 :where(.b-hito a,.k a),.b-kurabe>li>a:not(:has(.k-ashi)){background:none}
 @media (hover:hover){:where(.m) :where(p,li,dd,td,th,figcaption,blockquote) a:where(:not([class])):hover{background-size:100% 1px,100% 100%}}
-/* 行き先の印：外のサイト＝2枚の窓、PDF＝札、読んだページ＝晴れた小さな窓 */
+/* 行き先の印：外のサイト＝2枚の窓、PDF＝札、読んだページ＝澄んだ小さな窓 */
 a[data-soto]::after{content:"\a0";padding-left:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='11' viewBox='-4.5 0 17.5 12' fill='none' stroke='%230a4ea0' stroke-width='1.3'%3E%3Cpath d='M4.5.8h6.7v6.7H4.5zM7.4 9.6v1.6H.8V4.5h1.7'/%3E%3C/svg%3E") 100% 60%/16px 11px no-repeat} /* 字の仲間にして、印だけが行の頭に落ちないように */
 :is(.d-cta,.d-tsugi,.ashi) a[data-soto]::after{filter:brightness(0) invert(1)}
 a[data-pdf]::after{content:"\2060PDF";margin-left:.5em;padding:1px 5px;font-size:13px;line-height:1;font-weight:500;letter-spacing:.02em;border:1px solid currentColor;white-space:nowrap}
@@ -290,7 +292,7 @@ a[data-pdf]::after{content:"\2060PDF";margin-left:.5em;padding:1px 5px;font-size
 @media (min-width:1080px){.b-hyou:not(.hiroi){overflow:visible}.kabe-ni:not(.sagaru) .b-hyou thead th{top:78px}}
 @media (min-width:768px) and (max-width:1079px){.b-hyou tbody th:first-child{position:sticky;left:0;z-index:1;background:var(--kami);box-shadow:1px 0 0 var(--usui)}}
 
-/* ── 手順：小さな窓が、順に晴れる ── */
+/* ── 手順：小さな窓が、順に澄む ── */
 :where(.b-dantai,.b-zu){margin:0}
 .b-dan+:is(p,.b-chu):not(.b-kumi),.b-zu>:is(ul,ol,dl,div)+p{margin-top:15px}
 .b-kumi{font-size:15px;line-height:24px;font-weight:700;color:var(--usuzumi);padding:0 0 12px}
@@ -378,7 +380,7 @@ details[open]>:not(summary){opacity:1}
 .b-kurabe>li>:not(.k)+*,.b-kurabe>li>.b-ul{margin-top:9px}
 .b-kurabe .k-fuda{border-color:var(--fuchi);color:var(--sumi)}
 .b-ran{display:block}
-/* いま → 佐藤 → 目指す状態：1件が1行。右はしの窓だけ、晴れている */
+/* いま → 佐藤 → 目指す状態：1件が1行。右はしの窓だけ、澄んでいる */
 .r-join .b-kurabe>li:last-child{background:var(--usui)}
 .r-join .k-no{display:none}
 @media (max-width:767px){.r-join .b-kurabe>li>a{padding:0}.r-join .b-ran:last-child{margin:12px -18px -22px;padding:12px 18px 18px;background:var(--kami)}}
@@ -451,7 +453,7 @@ details[open]>:not(summary){opacity:1}
 .b-saki .s-no{font-size:14px;color:var(--usuzumi);font-variant-numeric:tabular-nums}
 @media (hover:hover){.b-saki a:hover,.b-saki button:hover{background-size:100% 100%;padding-left:12px}}
 
-/* ── 終わり：関連 → 晴れきった空 ── */
+/* ── 終わり：関連 → 澄みきった空 ── */
 .d-kanren{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--ai);padding:60px var(--yo) 105px}
 .d-kanren>*{grid-column:5/-1}
 .d-kanren>.s-midashi{grid-column:1/span 4;grid-row:1/span 6}
@@ -573,7 +575,7 @@ html:not(.js) .mn-migi{grid-column:1/-1}
 /* 人・事務所・監査役・お知らせ：題の下は、同じ12列 */
 .m-nashi .d-lead,.m-chizu .d-lead{grid-column:2/span 12!important}
 
-/* ── ページの切り替わり：息で白くくもり、晴れて出る（0.5秒） ── */
+/* ── ページの切り替わり：息で白くくもり、澄んで出る（0.5秒） ── */
 @view-transition{navigation:auto}
 ::view-transition{background:var(--usui)}
 ::view-transition-old(root){animation:kumoru-ki .2s ease-in both}

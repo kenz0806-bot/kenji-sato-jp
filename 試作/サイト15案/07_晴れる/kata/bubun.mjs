@@ -1,7 +1,8 @@
 // 全ページ共通の部分：頭（鴨居）・お問い合わせの窓口・メニュー（36枚の窓）・足。意匠の決まりは kimari.md
+import { COPY } from './kotoba.mjs';
 export const an = {
-  no: '07', na: '晴れる', dai: '晴れる。',
-  mie: '上半分はくもった窓ガラスで、題は指で書いた跡になり、線の中だけ青空が見える。手でぬぐうと晴れ、本文は日の当たる白い壁で読む。',
+  no: '07', na: '見通しが、立つ', dai: COPY,
+  mie: '上半分はくもった窓ガラスで、題は指で書いた跡になり、線の中だけ、街と山並みが見える。手でぬぐうと澄み、本文は日の当たる白い壁で読む。',
   themeColor: '#cfd8df', bg: '#e7ebee', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Kurenaido&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],
@@ -37,7 +38,7 @@ export const menyu = (p, H) => {
   const li = ([n, , t]) => `<li>${H.link(n, H.esc(t), { ima: p.name })}</li>`;
   return `<section class="mn" id="menyu" aria-label="メニュー"><div class="mn-in">
 <div class="mn-ue"><p class="mn-dai">このサイトのすべてのページ</p><button type="button" class="mn-toji" data-menyu-toji hidden>閉じる</button></div>
-<div class="mn-hidari"><div class="mn-koshi" data-mn-koshi aria-hidden="true"></div><p class="mn-soe">読んだページは、窓が晴れています。</p></div>
+<div class="mn-hidari"><div class="mn-koshi" data-mn-koshi aria-hidden="true"></div><p class="mn-soe">読んだページは、窓が澄んでいます。</p></div>
 <div class="mn-migi">
 <form class="mn-sagasu" role="search" data-sagasu><label for="sagasu-q">探す</label><input id="sagasu-q" type="search" placeholder=" " autocomplete="off" enterkeyhint="search"></form>
 <div class="mn-kekka" data-kekka aria-live="polite"></div>
@@ -49,7 +50,7 @@ ${H.KUMI.map(k => `<div class="mn-kumi mn-${k.oya}"><h2>${k.na}</h2><ul>${k.p.ma
 </div></section>`;
 };
 
-// ── 足：晴れた空の下の、山並みの上 ────────────────────────
+// ── 足：澄んだ空の下の、山並みの上 ────────────────────────
 // 守秘義務の文は、正本の中の1文をそのまま使う
 const mamoru = H => { for (const n of Object.keys(H.P)) { const m = /公認会計士法（第27条）と税理士法（第38条）による守秘義務を負っています。/.exec(JSON.stringify(H.P[n].sections)); if (m) return m[0]; } return ''; };
 export const ashi = (p, H) => {

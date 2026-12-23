@@ -288,7 +288,7 @@
       yogore = true; if (o.hakatta) o.hakatta(me);
     }
     function egaku() {
-      if (!gl || !T || gl.isContextLost()) return; var q = [], n = 0, k; for (k in P) if (n < 12 && P[k].d > .004) { q.push(P[k].x * D, P[k].y * D, P[k].r * D, P[k].d); n++; }
+      if (!gl || !T || gl.isContextLost()) return; var q = [], n = 0, k; for (k in P) if (n < 12 && Math.abs(P[k].d) > .004) { q.push(P[k].x * D, P[k].y * D, P[k].r * D, P[k].d); n++; }
       yaku2(null, p3, function (u) { tsunagu(0, tx.a); tsunagu(1, tx.b); gl.uniform1i(u.A, 0); gl.uniform1i(u.B, 1); gl.uniform1f(u.w0, w); gl.uniform1f(u.L, me.L * D); gl.uniform1f(u.D, D); gl.uniform2f(u.R, cv.width, cv.height); gl.uniform2f(u.K, ka, ka * -.35); gl.uniform1i(u.np, n); if (n) gl.uniform4fv(u.P, new Float32Array(q)); });
       yogore = false;
     }
@@ -308,7 +308,7 @@
     me.mizu = function (x, q) { q = q || {}; x = Math.max(0, Math.min(20.95, x)); if (x === mokuhyo && !q.ms) return; mokuhyo = x; toki = q.ms && T ? { t: 0, ms: q.ms, v0: v, v1: taiseki(x) } : null; okosu(); };
     me.hiku = function (t) { me.mizu(suii(taiseki(o.w) * (1 - t) + taiseki(o.soko === undefined ? .6 : o.soko) * t)); };
     me.ima = function () { return w; }; me.takasa = function (x, y) { return T ? takasaDe(T, x, y) : 0; };
-    me.fureru = function (na, x, y, fuka, hiro) { var q = P[na] || (P[na] = { d: 0 }); q.x = x; q.y = y; q.m = fuka === undefined ? 2 : fuka; q.r = hiro || 90; okosu(); };
+    me.fureru = function (na, x, y, fuka, hiro, sugu) { var q = P[na] || (P[na] = { d: 0 }); q.x = x; q.y = y; q.m = fuka === undefined ? 2 : fuka; q.r = hiro || 90; if (sugu) { q.d = q.m; yogore = true; } okosu(); };   // fuka が負なら、そこだけ深く沈む。sugu なら、待たずにその深さ
     me.hanasu = function (na) { if (na === undefined) for (var k in P) P[k].m = 0; else if (P[na]) P[na].m = 0; okosu(); };
     me.hakarinaosu = function () { hakarinaosu(); kizami(0); okosu(); };
     me.egaku = egaku;

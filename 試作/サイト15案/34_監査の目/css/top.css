@@ -1,0 +1,55 @@
+/* 最初の画面：黒い舞台。--u は、1440×900 の画面での 1px、--me は「目」の高さ */
+[data-p=index] .a{--e-ji:#F3F2EF}
+html:not([data-okutta],[data-menyu]) .a-soudan{--bo:#F3F2EF;--bo-ji:#0B0B0C}
+html:not([data-okutta],[data-menyu]) .a :focus-visible,.t-hero :focus-visible{outline-color:#F3F2EF}
+.t-hero{--e-men:#0B0B0C;--e-ji:#F3F2EF;--usu:#B8B6B2;--bo:#F3F2EF;--bo-ji:#0B0B0C;--u:clamp(.8px,min(100vw/1440,100svh/900),1.25px);--me:calc(var(--u)*620);
+  grid-template:". ." 1fr "dai e" auto "shita e" auto ". ." 1fr "chu chu" auto/minmax(0,1fr) auto;align-content:stretch;gap:0 calc(var(--u)*48);padding:calc(var(--a) + 8px) var(--x) 24px}
+.t-dai{grid-area:dai;line-height:1.12}
+.t-kaki{font-size:calc(var(--u)*46);line-height:1.36}
+.t-copy{font-size:calc(var(--u)*112);margin-left:-.035em}
+.t-copy .nb{display:block;position:relative;white-space:nowrap}.t-copy .nb:last-child{width:max-content}
+.t-copy .nb:last-child::after{content:"1";content:"1"/"";position:absolute;left:calc(100% - 1.7em);top:.5em;font:400 .25em/1 var(--su);letter-spacing:0;color:#9ADBCB}
+.t-shita{grid-area:shita;display:block;margin-top:calc(var(--u)*20)}
+.t-nani{line-height:1.75;color:var(--usu)}.t-nani .nb{display:inline-block}
+.t-nani ul{gap:0 calc(var(--u)*28);font-size:max(17px,var(--u)*20);color:var(--e-ji)}
+.t-soba{max-width:40em;margin:calc(var(--u)*16) 0 calc(var(--u)*12);font-size:1rem;line-height:1.85;color:var(--e-ji)}
+.t-osu{margin-top:calc(var(--u)*20);color:var(--e-ji)}
+.t-chuki{grid-area:chu;font-size:.8125rem;line-height:1.7;color:#A3A19D}
+.t-chuki>span:first-child{margin-right:.8em;font-family:var(--su);color:#9ADBCB}
+
+/* 「目」。横は 107・536・107、縦は 90・152・88・152・88・152・88・50 */
+.t-e{position:static;z-index:auto;grid-area:e;align-self:center;pointer-events:none}
+.e-gl{position:absolute;inset:0;z-index:1;width:100%;height:100%}
+.e-me{position:relative;z-index:2;height:var(--me);aspect-ratio:750/860;display:grid;grid-template:minmax(0,90fr) repeat(3,minmax(0,152fr) minmax(0,88fr)) minmax(0,50fr)/107fr 536fr 107fr;align-items:center;font-feature-settings:"palt"}
+.e-svg{position:absolute;inset:0;width:100%;height:100%}
+.e-k,.e-m{grid-column:2;position:relative;white-space:nowrap}
+.e-k{font-size:calc(var(--me)*.0242);line-height:1;color:#4E4D4A}
+.e-m{padding-left:calc(var(--me)*.029);font-size:calc(var(--me)*.0387);line-height:1.42;color:#F3F2EF}
+.e-m .nb{display:block}
+.t-hero[data-gl] .e-svg{visibility:hidden}
+
+/* 動きが終わるまで、絵の中の字を伏せる。台本が来ないときは、5秒で自分から出る */
+@media(prefers-reduced-motion:no-preference){
+.js:not([data-ugoki=tomeru],[data-ks-tomeru]) .t-hero:not([data-owari]) :is(.e-svg,.e-k,.e-m):not(.deta){opacity:0;animation:e-deru .1s 5s forwards}
+.e-k,.e-m{transition:opacity .4s}
+}
+@keyframes e-deru{to{opacity:1}}
+
+/* 縦の画面：文、「目」、頼めること、の順 */
+@media(max-width:1152px){
+.t-hero{--me:min(76.8vw,54svh);grid-template:"dai" auto "e" auto "shita" auto "chu" auto/minmax(0,1fr);align-content:start;padding:calc(var(--a) + 12px) var(--x) 28px}
+.t-mei{font-size:.8125rem}.t-kaki{font-size:clamp(1.375rem,6vw,2.75rem);line-height:1.4}.t-copy{font-size:min(16vw,7rem)}
+.e-me{margin:20px auto 10px}.e-k{font-size:max(12px,var(--me)*.0242)}.e-m{font-size:calc(var(--me)*.0467)}
+.t-shita{margin-top:0}.t-nani{font-size:.875rem}.t-nani ul{gap:0 min(3vw,28px);font-size:clamp(.8438rem,3.85vw,1.25rem)}.t-soba{font-size:.9375rem}
+.t-chuki{margin-top:24px}
+}
+
+/* 業務3つ：仕様表。大きな業務名と、細い罫 */
+#works>h2{margin-bottom:22px}
+.t-waza{border-top:1px solid var(--sumi);grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 48px;padding:26px 0 clamp(60px,7.4vw,112px)}
+.t-waza h3{font:var(--omo) clamp(2rem,3.9vw,3.5rem)/1.2 var(--h);letter-spacing:var(--tsume)}
+.t-waza .t-ue{display:grid;align-items:center;min-height:clamp(112px,11.4vw,176px);padding:20px clamp(20px,2.6vw,40px);background:#0B0B0C;color:#F3F2EF;font-size:clamp(1.25rem,2.15vw,1.9375rem);line-height:1.5}
+.t-waza dl{display:block;margin:26px 0 14px;font-size:1rem}
+.t-waza dl>div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:0 20px;padding:13px 0;border-top:1px solid var(--sen)}.t-waza dl>div:last-child{border-bottom:1px solid var(--sen)}
+.t-waza dt{font-size:.875rem;line-height:inherit}
+@media(max-width:820px){.t-waza{grid-template-columns:minmax(0,1fr)}.t-waza dl>div{grid-template-columns:6em minmax(0,1fr)}}

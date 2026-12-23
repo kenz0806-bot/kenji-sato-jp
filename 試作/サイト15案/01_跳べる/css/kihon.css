@@ -69,7 +69,7 @@ html:not([data-p="index"]) body{margin:0;background:#fff;color:var(--sumi);font:
 .a-shiki:focus-within .a-ima{visibility:hidden}
 .a-oshi{flex:none;width:84px;margin-left:auto;padding:0;border:0;background:none;color:var(--ai);font:700 15px/1 var(--wa);cursor:pointer;position:relative}
 .a-oshi::before{content:"";position:absolute;left:50%;bottom:calc(50% - 15px);width:30px;height:1.5px;margin-left:-15px;background:currentColor;transition:transform var(--t3) var(--shizuka)}
-.a-toi{display:grid;place-items:center;padding:0 28px;background:var(--shu);color:#fff!important;font-weight:700;font-size:15px;white-space:nowrap;transition:background var(--t3),transform var(--t6) var(--shizuka),opacity var(--t3)}
+.a-toi{display:grid;place-items:center;padding:0 28px;background:var(--ai);color:#fff!important;font-weight:700;font-size:15px;white-space:nowrap;transition:background var(--t3),transform var(--t6) var(--shizuka),opacity var(--t3)}
 .a-yomi{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ai);transform-origin:0 0;transform:scaleX(var(--yomi,0))}
 html:not([data-shurui="note"]):not([data-shurui="gyoumu"]) .a-yomi{display:none}
 /* 探した結果は、欄から下へ */
@@ -105,7 +105,7 @@ html[data-shurui="soudan"] .a-toi{display:none}
   html.okutta:not([data-p="index"]):not(.toi-aru):not([data-shurui="soudan"]) .a-ran{right:180px}
   html.okutta:not([data-p="index"]):not(.toi-aru):not([data-shurui="soudan"]) .a-kouho{right:0}
 }
-@media (hover:hover){.a-toi:hover{background:var(--shu2)}.a-oshi:hover::before{transform:translateY(3px)}}
+@media (hover:hover){.a-toi:hover{background:var(--ai2)}.a-oshi:hover::before{transform:translateY(3px)}}
 
 /* トップの頭は2段のまま（上に事務所の名、下に式） */
 html[data-p="index"] .atama{grid-template:44px minmax(0,1fr)/minmax(0,1fr) auto;box-shadow:0 1px 0 var(--sen2),0 -40px 0 var(--ai);transition:none}
@@ -670,7 +670,7 @@ html[data-shurui="mihon"]{--j12:81px}
 .m-nashi .d-hon{display:none}
 
 /* ─────────── 18 動きを止める・印刷 ─────────── */
-html[data-ugoki="tomeru"] :is(*,::before,::after){animation:none!important;transition:none!important}
+html[data-ugoki="tomeru"] *,html[data-ugoki="tomeru"] *::before,html[data-ugoki="tomeru"] *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media (forced-colors:active){.waku,.h-waku,.n-waku{border-color:Highlight}}
 @media print{

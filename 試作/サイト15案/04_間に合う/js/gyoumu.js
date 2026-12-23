@@ -1,10 +1,8 @@
-/* 業務の側の入口。そのページで使う分だけを読む。道具は、見本が入った形で、はじめから紙の上にある（読めなくても字は読める） */
+/* 業務の側で動くもの */
 (function () {
   'use strict';
-  var d = document, koko = d.documentElement.getAttribute('data-p'), NE = new URL('./', d.currentScript.src).href;
-  var TSUKAU = { services: 'services', contact: 'contact', 'closing-improvement': 'd-close', 'jsox-ipo': 'd-jsox', 'ipo-preparation': 'd-ipo', 'consolidated-closing': 'd-group', 'lease-accounting': 'd-lease', 'outside-cfo': 'd-cfo' }[koko];
+  var d = document;
   function hajime() {
-    if (TSUKAU) import(NE + 'gyoumu-' + TSUKAU + '.js').then(function (m) { m.default(window.KH, window.KS); }).catch(function (e) { setTimeout(function () { throw e; }); });
     // 社外CFO：12枚の月の札は、決算月の翌月から始まる。決算月を替えると、右の札から返る
     var T = [].slice.call(d.querySelectorAll('.tk li')); if (!T.length) return;
     function kaku(ugoku) {

@@ -1,7 +1,8 @@
 // 全ページに共通の、頭（事務所名・数式の形の案内と探す欄・お問い合わせ）・下のシート見出し・全ページの表・足。
 // 書き出しの道具が、全部の HTML に入れる。見た目は css/kihon.css、動きは js/kihon.js。使い方は kimari.md
+import { moshi, tsuzuki } from './kotoba.mjs';
 export const an = {
-  no: '01', na: '跳べる', dai: '思いきり、跳べる。',
+  no: '01', na: '跳べる', dai: tsuzuki,
   mie: '見慣れた表計算の白いシートが、会社を受けとめる藍の網になる。上に数式の形の案内と探す欄、下にシートの見出しが並ぶ。',
   themeColor: '#0A4EA0', bg: '#ffffff', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap'],
@@ -42,7 +43,7 @@ export const atama = (p, H) => {
 <a class="a-na" href="index.html"${top ? ' aria-current="page"' : ''}>${shirushi()}<b>佐藤健司公認会計士事務所</b><span lang="en">Kenji Sato CPA Office</span></a>
 <form class="a-shiki" role="search" action="sitemap.html" data-sagasu>
 <span class="a-ref" id="ref" aria-hidden="true">B4</span><span class="a-fx" aria-hidden="true">fx</span>
-<span class="a-ima" aria-hidden="true">${top ? '<span class="exp"><span class="f1" id="f1">=IF(佐藤健司公認会計士事務所,</span><span class="f2"><span id="f2">"思いきり、跳べる。")</span><i class="caret"></i></span></span>' : `=<b>${p.mijikai}</b><span data-ima></span>`}</span>
+<span class="a-ima" aria-hidden="true">${top ? '<span class="exp"><span class="f1" id="f1">${moshi}</span><span class="f2"><span id="f2">"${tsuzuki}")</span><i class="caret"></i></span></span>' : `=<b>${p.mijikai}</b><span data-ima></span>`}</span>
 <label class="vh" for="sagasu">このサイトの中を探す</label>
 <input class="a-ran" id="sagasu" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="kouho" aria-autocomplete="list">
 <button class="a-oshi" type="submit">探す</button>

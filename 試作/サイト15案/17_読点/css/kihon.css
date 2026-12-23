@@ -1,4 +1,4 @@
-/* 点ひとつで、決まる。── 全ページの土台
+/* ひと区切り、つく。── 全ページの土台
    軸は1本（--jiku）。どのページでも画面の同じ座標。左に「それを決めるもの」、右に「読む文」。
    余白の段は 8・13・21・34・55・89・144、時間の段はその10倍（ミリ秒）。色は2つと、その濃淡だけ。 */
 
@@ -197,6 +197,8 @@ html.yomichuu .susumi{visibility:visible}
 .d-dai:not([lang]):has(+.d-dai2) .nashi::before{content:none}
 .d-dai:not([lang])+.d-dai2 .ato{left:auto;right:calc(100% - var(--jiku) + .1em);color:var(--j1)}
 .d-soba{position:absolute;left:var(--haji);width:var(--hidari);top:calc(var(--y0) + 34px + var(--fs) * .5);font-size:var(--d1);line-height:1.8;text-align:right;color:var(--h3)}
+/* 題のそばの1行 */
+.d-hitokoto{position:absolute;left:var(--haji);width:var(--hidari);top:calc(var(--y0) + 34px + var(--fs) * .5);font-size:var(--d2);line-height:1.8;text-align:right;color:var(--j3)}
 .d-lead{margin:calc(var(--th) * (1 - var(--soko)) + var(--m5)) var(--haji) 0 var(--migi);max-width:calc(var(--hon) * 1.06);font-size:var(--d3);line-height:1.95}
 .d-lead p+p,.d-lead .l2,.d-lead .l2>*+*{margin-top:.7em}
 /* 導入は、文節の切れ目で折り、行の長さをそろえる */
@@ -224,6 +226,7 @@ html.yomichuu .susumi{visibility:visible}
   .d-dai[lang="en"]{left:calc(var(--jiku) - .5em);right:auto;top:auto;bottom:calc(100% - var(--y0) + .3em);height:auto;font-size:min(var(--fs),24px);width:1em}
   /* だれが・いつ：点の右上。導入は、その場合は点の下へ */
   .d-soba{left:calc(var(--migi) + 24px);width:auto;top:104px;text-align:left}
+  .d-hitokoto{left:calc(var(--migi) + 24px);right:var(--haji);width:auto;top:auto;bottom:calc(100% - var(--y0) + 10px);font-size:1rem;line-height:1.6;text-align:left;color:var(--j1)}
   .d-lead{margin:var(--m4) var(--haji) 0 var(--migi);font-size:var(--d2)}
   .d-lead .l1{position:absolute;left:calc(var(--migi) + 24px);right:var(--haji);top:104px;max-height:calc(var(--y0) - 116px);font-size:var(--d2);line-height:1.8;color:var(--j1);background-color:var(--c1)}
   .d-atama:has(.d-soba>*) .d-lead .l1{position:static;max-height:none;color:inherit;background:none}

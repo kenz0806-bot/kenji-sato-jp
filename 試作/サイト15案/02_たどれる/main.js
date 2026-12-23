@@ -20,6 +20,7 @@ window.claude?.hot?.snapshot?.(() => ({ q: rest.value }));
 window.claude?.hot?.ready?.(d => { if (d?.q) { rest.value = d.q; rest.dispatchEvent(new Event('input')); } });
 
 /* ───────── 階の設計図 ─────────
+   ake: まわりの黒の明るさ（下りるごとに1段ずつ明るく、底は白い床）
    nums: 壁の数字（hero が通り抜ける数字）  hole: くり抜く穴 [どの数字, 何番目の字, 何番目の輪郭] */
 const TONE = { dark: 0, light: 1, blue: 2 };
 const COLOR = { dark: [.02, .021, .025], light: [.965, .97, .98], blue: [.045, .32, .64] };
@@ -30,9 +31,9 @@ const W0 = setNumber('1,284'), W1 = setNumber('406'), S2 = 28.6 / setNumber('196
 const levels = [
   { tone: 'dark', nums: { hero: W0, t1: setNumber('406', 0, -6.3, .38), t2: setNumber('196', 14.2, -6.3, .38), t3: setNumber('8', 27.6, -6.3, .38) }, hole: ['hero', 3, 1] },
   { tone: 'light', nums: { hero: W1, a: right('768', W1.w, 12.6, .42), b: right('110', W1.w, -6.8, .42), sum: right('1,284', W1.w, -13.6, .42) }, hole: ['hero', 1, 1] },
-  { tone: 'dark', nums: { hero: setNumber('196', 0, 0, S2), a: setNumber('210', 0, 10 * S2 + 1.5, .5) }, hole: ['hero', 1, 1] },
+  { tone: 'dark', ake: .075, nums: { hero: setNumber('196', 0, 0, S2), a: setNumber('210', 0, 10 * S2 + 1.5, .5) }, hole: ['hero', 1, 1] },
   { tone: 'blue', nums: { hero: setNumber('8', 15.8, 0, 1.8) }, hole: ['hero', 0, 1] },
-  { tone: 'dark', nums: { hero: setNumber('60', 0, 0, 1.45) }, hole: ['hero', 1, 1] },
+  { tone: 'dark', ake: .165, nums: { hero: setNumber('60', 0, 0, 1.45) }, hole: ['hero', 1, 1] },
   { tone: 'light', nums: { n1: setNumber('1,284'), n2: setNumber('406'), n3: setNumber('196'), n4: setNumber('8'), n5: setNumber('60') }, hole: null },
 ];
 const SHRINK = .052;    // 奥の階は、手前の階の約1/20の大きさで穴の中に入っている
@@ -83,7 +84,7 @@ const hash = (a, b) => { const s = sin(a * 127.1 + b * 311.7) * 43758.5453; retu
 
 function build() {
   levels.forEach((L, i) => {
-    L.u = levelUniforms(); L.group = new THREE.Group(); L.group.visible = false; scene.add(L.group); L.u.uDeep.value = WALLT;
+    L.u = levelUniforms(); L.group = new THREE.Group(); L.group.visible = false; scene.add(L.group); L.u.uDeep.value = WALLT; L.u.uAke.value = L.ake || 0;
     let H = null; const cut = { stencilWrite: true, stencilRef: i + 1 }, order = i * 10, tone = TONE[L.tone];
     if (L.hole) { const [id, k, c] = L.hole, it = L.nums[id].items[k]; H = outline(it.ch, 1.5)[c].map(p => [it.x + p[0] * it.scale, it.y + p[1] * it.scale]); const b = bounds(H); L.hc = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]; }
     const add = (g, m, o) => { const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = order + o; L.group.add(mesh); return mesh; };
@@ -173,13 +174,13 @@ function layout() {
     frames[0] = fit([-.2, -2.1, W0.w + .2, 10.2], m, vw - 130, low ? 102 : 134, B[0].t - vh * .03); trace = fit([-.2, -6.8, W0.w + .2, 10.2], m, vw - 130, low ? 74 : 96, B[6].t - max(38, vh * .05));
     for (let i = 1; i < 5; i++) frames[i] = fit(R[i], B[i].r + vw * .055, vw - 118, vh * .115, vh * .915);
     const h5 = (vw - 130 - m) * (r5[3] - r5[1]) / (r5[2] - r5[0]), y5 = min(126, vh * .14); frames[5] = fit(r5, m, vw - 130, y5, y5 + h5);
-    texts[5].style.top = still ? '' : `${(y5 + h5 + vh) / 2 + 4}px`;
+    texts[5].style.top = still || low ? '' : `${(y5 + h5 + vh) / 2 + 4}px`;
   } else {
-    const y1 = i => max(150, B[i].t - [18, 14, 16, 42, 42, 14, 18][i]); texts[5].style.top = '';
+    const y1 = i => max(150, B[i].t - [low ? 18 : 46, 24, 16, 42, 42, 14, 18][i]); texts[5].style.top = '';
     frames[0] = fit([x8 - 6.9, -.3, x8 + 6.9, 10.2], 0, vw, 112, y1(0)); trace = fit([-.2, -8.5, W0.w + .2, 10.2], 20, vw - 20, 76, y1(6));
     const air = vw > 620 ? 26 : 0; // 縦置きのタブレットは、上端の事務所名と下の文から数字を離す
-    for (let i = 1; i < 5; i++) frames[i] = fit(R[i], m + 4, vw - m - 2, 60 + air, y1(i) - air * .6);
-    frames[5] = fit(r5, m + 2, vw - m - 2, 64, y1(5));
+    for (let i = 1; i < 5; i++) frames[i] = fit(R[i], m + 4, vw - m - 2, 74 + air, y1(i) - air * .6);
+    frames[5] = fit(r5, m + 2, vw - m - 2, 76, y1(5));
   }
   levels.forEach((L, i) => { // 奥の階は、手前から穴をのぞいた時に真ん中へ見える位置に置く
     if (!L.hole) return; const q = frames[i], h = levels[i + 1].nums.hero, r = levels[i + 1].rect; L.gap = SHRINK * AIR * frames[i + 1].R;
@@ -244,7 +245,12 @@ function buildLabels() {
   const near = i => { const x = V.u - i; return V.back && i ? 0 : clamp(1 - (x < 0 ? -x : max(0, x - REST)) / .07); }, first = () => S.w < 1 ? near(0) * still0() : 0, last = () => smooth(5.94, 6, S.w), p = (i, a, b) => near(i) * smooth(a, b, prog[i]);
   label(0, () => [0, 10.2], '棚卸資産（百万円）<small>数字は架空の例です</small>', () => wide ? first() : 0, { dy: -20 });
   label(0, null, '棚卸資産 1,284 百万円<small>数字は架空の例です</small>', () => wide ? 0 : first());
-  label(0, () => [x8, -.2], '8 の穴の奥へ', () => wide ? first() : 0, { cls: 'hint', ax: .5, ay: 0, dy: 8 });
+  // 穴をくぐる前の問い。3回とも同じ。3つ目だけは遅く出す
+  label(0, () => [x8, -.2], '<b class="toi">その根拠は？</b>8 の穴の奥へ', () => wide ? first() : 0, { cls: 'hint', ax: .5, ay: 0, dy: 8 });
+  label(0, () => [x8, -.2], 'その根拠は？', () => wide || low ? 0 : first(), { cls: 'toi', ax: .5, ay: 0, dy: 8 });
+  label(1, () => [levels[1].hc[0], 10], 'その根拠は？', () => wide ? p(1, .5, .7) : 0, { cls: 'toi', ax: .5, dy: -8 });
+  label(1, () => [levels[1].hc[0] + 1.6, 0], 'その根拠は？', () => wide || low ? 0 : p(1, .5, .7), { cls: 'toi', ax: 1, ay: 0, dy: 1 });
+  label(2, () => [n(2).a.x + n(2).a.w + 1.2, top2 + 1.3], 'その根拠は？', () => low && !wide ? 0 : p(2, .88, 1), { cls: 'toi' });
   [[n1.a, '親会社', .12], [n1.b, '子会社B', .4], [n1.sum, '合計', .7]].forEach(([m, t, k]) => label(1, () => [m.x, m.y + 2.1], t, () => p(1, k, k + .15), { ax: 1, ay: .5, dx: -14 }));
   label(1, () => low && !wide ? [-1.6, 5] : [0, 10], '子会社A', () => p(1, .25, .4), { dy: -8, side: () => low && !wide });
   label(2, () => [0, -2.6], '第一倉庫<b class="n">210</b>', () => p(2, 0, .1), { ay: 1, dy: 2, cls: 'wh', count: () => 210 * clamp((prog[2] * 1.4 - .16) / .56) });
@@ -252,8 +258,8 @@ function buildLabels() {
   label(3, () => [0, 16], '帳簿<b class="n">196</b>', () => p(3, 0, .12), { dy: -10 });
   label(3, () => [14, 2], '現物<b class="n">188</b>', () => p(3, .05, .2), { ax: 1, ay: 0, dy: 10, count: () => 188 * clamp(prog[3] * 1.5 / 1.28) });
   label(3, () => wide && !low ? [16, 17.4] : [15.05, 9.6], '差', () => p(3, .75, .9), { ay: .5, side: () => 0 });
-  label(4, () => [.1, -6.9], '今日', () => p(4, .75, .95), { ay: 0, dy: 10 }); label(4, () => [13.2, -6.9], '逆算', () => p(4, .4, .6), { ay: 0, dy: 10, ax: .5 }); label(4, () => [25.9, -6.9], '上場審査', () => p(4, 0, .15), { ay: 0, dy: 10, ax: 1 });
-  Object.values(n(5)).forEach((m, i) => label(5, () => [m.x + .2, m.y], ['地上', '内訳', '倉庫', '現物', '期限'][i], () => wide ? p(5, .1 + i * .13, .3 + i * .13) : 0, { ay: 0, dy: 7, cls: 'cap' }));
+  label(4, () => [.1, -6.9], '今日', () => p(4, .75, .95), { ay: 0, dy: 10 }); label(4, () => [13.2, -6.9], '逆算', () => low && !wide ? 0 : p(4, .4, .6), { ay: 0, dy: 10, ax: .5 }); label(4, () => [25.9, -6.9], '上場審査', () => p(4, 0, .15), { ay: 0, dy: 10, ax: 1 });
+  Object.values(n(5)).forEach((m, i) => label(5, () => [m.x + .2, m.y], ['地上', '内訳', '倉庫', '現物', '期限'][i], () => wide && !low ? p(5, .1 + i * .13, .3 + i * .13) : 0, { ay: 0, dy: 7, cls: 'cap' }));
   label(0, () => [0, 10.2], '棚卸資産（百万円）', last, { dy: -16 });
   [[n0.t1, '内訳', .15], [n0.t2, '倉庫', .4], [n0.t3, '現物', .65]].forEach(([m, t, k]) => label(0, () => [m.x, m.y], t, () => last() * smooth(k, k + .2, prog[6]), { ay: 0, dy: 10 }));
 }
@@ -293,7 +299,7 @@ function pose() { // 数字のせり上がりなど、階の中の動き
   p = prog[2]; levels[2].u.uWave.value = p; up(n(2).hero, 1); up(n(2).a, 1); H(2, 1.9 * S2, .95, 0);
   p = prog[3]; levels[3].u.uWave.value = p; const e8 = .34 + .66 * spring((p - .72) / .28); up(n(3).hero, e8); H(3, 3.4 * e8, 0, 0);
   levels[4].u.uWave.value = prog[4]; up(n(4).hero, 1); H(4, 2.7, 0, 0);
-  const x5 = levels[5].rect[2], front = prog[5] >= 1 ? 1e4 : mix(-4, x5 + 16, prog[5]); // 底：数字が端から順に立ち上がる
+  const x5 = levels[5].rect[2], front = !low ? prog[5] >= 1 ? 1e4 : mix(-4, x5 + 16, prog[5]) : -4; // 底：数字が端から順に立ち上がる（低い画面では数字を出さず、白い床と人だけにする）
   Object.values(n(5)).forEach(m => m.mesh.forEach((q, k) => { const v = spring((front - m.items[k].x) / 16); q.position.z = -1.92 * (1 - v); q.visible = v > .01; })); levels[5].u.uReveal.value.set(front, 0); H(5, 1.9, 0, 0);
 }
 function place() { // 階を、カメラを原点にして並べる
@@ -315,8 +321,9 @@ function render() {
   cam.fov = baseFov + V.kick * (wide ? 1 : .7); cam.updateProjectionMatrix(); cam.rotation.set(-Math.atan2(S.oy, look), Math.atan2(S.ox, look), V.roll + sin(S.t * .23) * .004, 'YXZ'); place(); light();
   const run = V.back ? smooth(5 + REST, 5 + REST + .16, S.w) * (1 - smooth(.88, 1, clamp((S.w - 5 - REST) / (1 - REST)))) : 0; // 逆走の間は白い階を落とし、明滅をやわらげる
   levels.forEach((L, i) => {
-    const lit = k => (k ? glow : 1) * (levels[k].tone === 'light' ? 1 - run * .5 : 1); L.u.uGlow.value = lit(i); if (i < 5) L.u.uNext.value.setRGB(...COLOR[levels[i + 1].tone]).multiplyScalar(lit(i + 1));
-    const f = i === V.ref ? F : null; L.u.uPool.value.set((f ? mix(f.cx, V.x, .15) : 14) + S.mx * V.z * .3, (f ? f.cy : 5) + S.my * V.z * .22 + 1, L.tone === 'light' ? 34 : max(17, min(30, V.z * .62)));
+    const lit = k => (k ? glow : 1) * (levels[k].tone === 'light' ? 1 - run * .5 : 1); L.u.uGlow.value = lit(i) * (i === 5 ? 1.045 : 1);   // 人のいる部屋を、いちばん明るく
+    if (i < 5) L.u.uNext.value.setRGB(...COLOR[levels[i + 1].tone].map(v => v + (levels[i + 1].ake || 0) * 1.4)).multiplyScalar(lit(i + 1));
+    const f = i === V.ref ? F : null; L.u.uPool.value.set((f ? mix(f.cx, V.x, .15) : 14) + S.mx * V.z * .3, (f ? f.cy : 5) + S.my * V.z * .22 + 1, i === 5 ? 110 : L.tone === 'light' ? 34 : max(17, min(30, V.z * .62)));
   });
   levels[0].u.uReveal.value.set(sweep, flare); carve.L.group.visible = false; gl.render(scene, cam);
 }
@@ -333,11 +340,11 @@ function dress(paperTop, contactTop, away) { // 文・札・目盛りの出し�
   texts.forEach((el, i) => {
     let a, s = 1; const x = (i === 6 ? S.w : V.back ? -9 : V.u) - i, o = x - REST;
     if (i === 6) { a = smooth(-.05, 0, x); s = 1 - clamp(-x, 0, .1) * .8; } else { a = x < 0 ? smooth(-.075, -.008, x) : 1 - smooth(.012, .085, o); s = x < 0 ? 1 + max(-.1, x) * .8 : 1 + max(0, min(.2, o)) * 2.4; }
-    if (i === 0) { const q = smooth(1.95, 2.5, S.o); a *= S.w < 1 ? q : 0; s *= mix(.965, 1, q); } if (away) a = 0;
+    if (away || (i === 0 && S.w >= 1)) a = 0;   // 最初の画面の文は、幕開けを待たずに出ている
     const key = a.toFixed(3) + s.toFixed(3); if (el._k !== key) { el._k = key; el.style.opacity = a; el.style.transform = `scale(${s.toFixed(4)})`; el.classList.toggle('on', a > .5); }
   });
   for (const l of labels) { const a = levels[l.lv].group.visible ? l.show() : 0; if (a > .01) { l.a = a; put(l, a); } else if (l.a) { l.el.style.opacity = l.a = 0; } }
-  const over = paperTop < 40 && contactTop > 40, tone = over ? 'light' : contactTop <= 40 ? 'dark' : V.tone; const mode = tone + over + (contactTop <= 40); if (mode !== lastTone) { lastTone = mode; body.dataset.tone = tone; body.classList.toggle('onpaper', over); body.classList.toggle('onwall', contactTop <= 40); }
+  const kage = q => $(q).getBoundingClientRect().top <= 40, over = paperTop < 40 && contactTop > 40 || kage('#yuka') && !kage('#as'), tone = over ? 'light' : contactTop <= 40 ? 'dark' : V.tone; const mode = tone + over + (contactTop <= 40); if (mode !== lastTone) { lastTone = mode; body.dataset.tone = tone; body.classList.toggle('onpaper', over); body.classList.toggle('onwall', contactTop <= 40 && !over); }
   const g = V.back ? V.u : S.w, step = gaugeStep; mark.style.transform = wide ? `translateY(${(g * step).toFixed(1)}px)` : `translateX(${(g * step).toFixed(1)}px)`;
   const cur = round(clamp(g, 0, 5)); if (cur !== lastG) { lastG = cur; gaugeA.forEach((a, i) => i === cur ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')); }
   gauge.classList.toggle('off', paperTop < vh * .55); root.classList.toggle('opened', S.o > 1.9);

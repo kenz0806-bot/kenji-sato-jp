@@ -1,4 +1,4 @@
-/* 案03 止まらない。 全ページの動き。使い方は kata/kimari.md。外に出すのは window.A3 だけ */
+/* 全ページの動き。使い方は kata/kimari.md。外に出すのは window.A3 だけ */
 (function () {
   'use strict';
   var d = document, h = d.documentElement, KS = window.KS, NS = 'http://www.w3.org/2000/svg';

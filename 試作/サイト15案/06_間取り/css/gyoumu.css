@@ -15,7 +15,12 @@
 
 .g-moji { margin-block: auto; max-width: min(calc(var(--ken) * 6.5), 47vw); } .g-moji > .d-lead { margin-top: calc(var(--shaku) * 2); max-width: calc(var(--ken) * 5.5); } .d-michi { margin-bottom: 0; padding-bottom: 0; }
 .g-soe { margin-top: calc(var(--shaku) * 1.25); font-size: calc(var(--shaku) * 1.375); font-weight: 700; line-height: 1.6; font-feature-settings: "palt"; }
-.m .d-atama .d-dai { max-width: 100%; }
+.m .d-atama .d-dai { max-width: 100%; } .m .d-atama.g-k-h .d-dai { white-space: nowrap; }
+@media (min-width: 900px) { html .m .d-atama.g-k-a .d-dai { font-size: min(calc(var(--shaku) * 4.5), 5vw); } html[data-p="candidate"] .m .d-atama.g-k-a .d-dai { font-size: min(calc(var(--shaku) * 3.5), 3.8889vw); }
+  /* 模型を縮めて、文から離す */
+  .g-e .g-pc:is([data-e="services"], [data-e="candidate"], [data-e="ai"], [data-e="ipo-preparation"], [data-e="internal-audit"], [data-e="online"], [data-e="osaka"]) { overflow: visible; }
+  .g-pc[data-e="services"] { scale: .68; transform-origin: 100% 60%; } .g-pc[data-e="candidate"] { scale: .8; transform-origin: 100% 50%; } .g-pc[data-e="ai"] { scale: .78; transform-origin: 100% 50%; } .g-pc[data-e="ipo-preparation"] { scale: .86; transform-origin: 100% 100%; } .g-pc[data-e="internal-audit"] { scale: .9; transform-origin: 0 50%; } .g-pc[data-e="online"] { scale: 0.58; transform-origin: 100% 90%; } .g-pc[data-e="osaka"] { scale: 0.78; transform-origin: 0 50%; } }
+html[data-p="candidate"] .m .d-dai .nb:first-child { display: block; }
 .d-atama.g-k-b .g-moji { margin-block: calc(var(--shaku) * 1.5) auto; } .d-atama.g-k-c .g-moji { margin-block: auto calc(var(--ken) * .9); } .d-atama.g-k-u .g-moji { margin-block: auto calc(var(--han) * .75); max-width: calc(var(--ken) * 9); }
 .d-atama.g-k-f .g-moji { margin-left: auto; width: min(calc(var(--ken) * 5.5), 40vw); max-width: none; } .d-atama.g-k-u .d-lead { max-width: calc(var(--ken) * 7); }
 .d-atama.g-k-g .g-moji { max-width: min(calc(var(--ken) * 7), 56vw); }
