@@ -13,6 +13,7 @@ uniform float uGlow;    // 階の明るさ
 uniform vec3 uNext;     // 奥の階の色
 uniform float uDeep;    // 壁の厚み
 varying vec3 vN, vV, vP; varying float vK; varying vec2 vC;
+float fall(float hi,float lo,float x){ return 1.-smoothstep(lo,hi,x); }   // lo で1、hi で0
 float grain(){ return fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715)))); }
 vec3 put(vec3 c){ return c*uGlow + (grain()-.5)/200.; }
 `;
@@ -61,8 +62,8 @@ void main(){
   float cap=smoothstep(.965,.998,N.z);
   float hi=vP.z;
   // 稜線の反射：光の帯の方位と高さが合った所だけが光る
-  float key=smoothstep(.0,.92,dot(rd,uKey))*smoothstep(-.12,.25,R.z)*smoothstep(.985,.66,R.z)*(1.-cap);
-  float rim=smoothstep(.35,.96,dot(rd,uRim))*smoothstep(-.3,.05,R.z)*smoothstep(.9,.45,R.z)*(1.-cap);
+  float key=smoothstep(.0,.92,dot(rd,uKey))*smoothstep(-.12,.25,R.z)*fall(.985,.66,R.z)*(1.-cap);
+  float rim=smoothstep(.35,.96,dot(rd,uRim))*smoothstep(-.3,.05,R.z)*fall(.9,.45,R.z)*(1.-cap);
   vec2 q=R.xy-uSheen; float sheen=exp(-dot(q,q)*2.6);
   float face=dot(N.xy,uKey);
 #if TONE==0
@@ -92,7 +93,7 @@ void main(){
 #endif
 #if TONE==0
   // 最初の演出：光が左から右へなめて、輪郭が順に浮かぶ
-  float on=smoothstep(uReveal.x+.2,uReveal.x-4.5,vP.x), d=(vP.x-uReveal.x)/2.6;
+  float on=fall(uReveal.x+.2,uReveal.x-4.5,vP.x), d=(vP.x-uReveal.x)/2.6;
   c = mix(vec3(.004), c, on) + key*exp(-d*d)*uReveal.y + (1.-cap)*max(face,-.2)*exp(-d*d)*uReveal.y*.25;
 #endif
   // 通り抜ける穴の内側は、奥の階の光に染まる
@@ -101,6 +102,7 @@ void main(){
 }`;
 
 const WALL = COMMON + `
+uniform float uTrace;    // 道筋の数字（406・196・8）の影を、どの x まで見せるか
 uniform sampler2D uMask; uniform vec4 uRect; uniform vec3 uHigh; uniform vec3 uPool; uniform float uTex;
 vec3 tap(vec2 p,float lod){ vec2 uv=(p-uRect.xy)/uRect.zw; return texture2DLodEXT(uMask,uv,lod).rgb; }
 float shadow(vec2 p){                                    // 数字の高さぶん光をさかのぼって、影をさがす
@@ -113,6 +115,9 @@ float shadow(vec2 p){                                    // 数字の高さぶ�
       vec2 L=uKey*.8;
     #endif
     float a=tap(p+L*h.r, log2(1.+h.r*uTex*.34)).r*step(.02,uHigh.r), b=tap(p+L*h.g, log2(1.+h.g*uTex*.34)).g*step(.02,uHigh.g), c=tap(p+L*h.b, log2(1.+h.b*uTex*.34)).b*step(.02,uHigh.b);
+    #if TONE==0
+      b*=step(p.x,uTrace);
+    #endif
     s=max(s, max(a,max(b,c))*(1.-t*.34));
   }
   return s;
@@ -121,8 +126,9 @@ void main(){
   vec3 V=normalize(vV), c; vec2 p=vP.xy;
 #ifdef CARVE
   // お問い合わせ：書いた言葉を壁に刻む
-  float e=1.6/uTex; vec2 g=vec2(tap(p+vec2(e,0.),1.2).r-tap(p-vec2(e,0.),1.2).r, tap(p+vec2(0.,e),1.2).r-tap(p-vec2(0.,e),1.2).r);
-  float m=tap(p,.4).r, inS=tap(p+uKey*.16,2.).r;
+  float px=max(1.,length(fwidth(p))*.72*uTex), lod=log2(px);      // 画面の1画素が、絵の何画素ぶんか（小さい画面でもざらつかせない）
+  float e=max(1.6,px)/uTex; vec2 g=vec2(tap(p+vec2(e,0.),max(1.2,lod)).r-tap(p-vec2(e,0.),max(1.2,lod)).r, tap(p+vec2(0.,e),max(1.2,lod)).r-tap(p-vec2(0.,e),max(1.2,lod)).r);
+  float m=tap(p,max(.4,lod)).r, inS=tap(p+uKey*.16,max(2.,lod+.6)).r;
   vec3 N=normalize(vec3(g*2.6,1.)); vec3 R=reflect(-V,N); vec2 rd=N.xy/max(length(N.xy),1e-4);
   float slope=smoothstep(.12,.75,length(g));
   vec2 q=p-uPool.xy; float pool=exp(-dot(q,q)/(uPool.z*uPool.z));
@@ -133,10 +139,10 @@ void main(){
   float s=shadow(p); vec2 q=p-uPool.xy; float pool=exp(-dot(q,q)/(uPool.z*uPool.z));
   #if TONE==0
     c=vec3(.008,.0085,.0105)+pool*vec3(.128,.135,.154)*(1.-s*.93);
-    float d=(p.x-uReveal.x)/6.; c=mix(vec3(.004),c,smoothstep(uReveal.x+1.,uReveal.x-9.,p.x)) + exp(-d*d)*uReveal.y*vec3(.028,.03,.036)*(1.-s*.8);
+    float d=(p.x-uReveal.x)/6.; c=mix(vec3(.004),c,fall(uReveal.x+1.,uReveal.x-9.,p.x)) + exp(-d*d)*uReveal.y*vec3(.028,.03,.036)*(1.-s*.8);
   #elif TONE==1
     vec3 w=mix(vec3(.835,.85,.878),vec3(.948,.955,.968),pool);
-    s*=smoothstep(uReveal.x+1.,uReveal.x-5.,p.x);
+    s*=fall(uReveal.x+1.,uReveal.x-5.,p.x);
     c=mix(w,w*vec3(.50,.545,.635),s*.86);
   #else
     vec3 w=mix(vec3(.020,.215,.475),vec3(.039,.306,.627),pool);
@@ -174,7 +180,7 @@ export const LIGHT = shared();   // 光は全階で共通
 
 export function levelUniforms() {
   return { ...LIGHT, uOrg: { value: new THREE.Vector3() }, uScl: { value: 1 }, uGlow: { value: 1 }, uReveal: { value: new THREE.Vector2(1e4, 0) }, uNext: { value: new THREE.Color(0, 0, 0) }, uDeep: { value: 1.6 },
-    uMask: { value: null }, uRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uTex: { value: 20 }, uHigh: { value: new THREE.Vector3() }, uPool: { value: new THREE.Vector3(0, 0, 20) }, uWave: { value: 0 }, uBoxH: { value: .9 }, uHalf: { value: .4 } };
+    uMask: { value: null }, uRect: { value: new THREE.Vector4(0, 0, 1, 1) }, uTex: { value: 20 }, uHigh: { value: new THREE.Vector3() }, uTrace: { value: 1e4 }, uPool: { value: new THREE.Vector3(0, 0, 20) }, uWave: { value: 0 }, uBoxH: { value: .9 }, uHalf: { value: .4 } };
 }
 export function material(type, tone, u, defines = {}) {
   const frag = { solid: SOLID, wall: WALL, tube: TUBE, shade: SHADE }[type].replace(/texture2DLodEXT/g, 'textureLod');

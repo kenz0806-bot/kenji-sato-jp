@@ -139,11 +139,20 @@ function buildCarve() {
   const t = carve.t = new THREE.CanvasTexture(carve.c); t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; L.u.uMask.value = t;
   const m = new THREE.Mesh(wall(), material('wall', 0, L.u, { CARVE: 1 })); m.frustumCulled = false; L.group.add(m); writeWall();
 }
+const END = /[、。，．！？!?」』）]/, KANA = /[ぁ-んー]/, NOHEAD = /[、。，．」』）ーぁぃぅぇぉっゃゅょァィゥェォッャュョ！？]/;
+function phrases(s) { // 文節らしい所で分ける：句読点の後と、ひらがなから漢字などへ変わる所
+  const out = [];
+  for (const ch of s) { const w = out[out.length - 1], p = w ? w[w.length - 1] : ''; if (w && (END.test(ch) || !(END.test(p) || (KANA.test(p) && !KANA.test(ch))))) out[out.length - 1] += ch; else out.push(ch); }
+  return out;
+}
 function writeWall() {
   if (!carve.g) return;
-  const narrow = innerWidth < 760, g = carve.g, W = 2048, H = 1024, own = rest.value.trim(), lines = []; let s = own || '底まで、たどれる。';
-  const per = narrow ? 7 : 14; // 行に分ける（句読点や小さい字を行頭に置かない）
-  while (s) { let n = min(per, s.length); while (n > 1 && n < s.length && /[、。，．」』）ーぁぃぅぇぉっゃゅょァィゥェォッャュョ！？]/.test(s[n])) n--; if (!own && narrow && s[0] === '底') n = 4; lines.push(s.slice(0, n)); s = s.slice(n); }
+  const g = carve.g, W = 2048, H = 1024, lines = [], words = phrases(rest.value.trim() || '底まで、たどれる。'), per = innerWidth < 760 ? max(7, min(10, max(...words.map(w => w.length)))) : 14;
+  for (let w of words) { // 行に詰める。長い文節だけ途中で割る（句読点や小さい字は行頭に置かない）
+    const k = lines.length - 1; if (k >= 0 && lines[k].length + w.length <= per) { lines[k] += w; continue; }
+    while (w.length > per) { let n = Math.ceil(w.length / Math.ceil(w.length / per)); while (n > 1 && NOHEAD.test(w[n])) n--; lines.push(w.slice(0, n)); w = w.slice(n); }
+    lines.push(w);
+  }
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.fillStyle = '#f00'; g.textBaseline = 'middle';
   let size = min(H / (lines.length * 1.2 + .35), 460); const font = () => { g.font = `700 ${size}px "Kaisei Tokumin",serif`; }; font();
   const w = max(...lines.map(l => g.measureText(l).width)); if (w > W * .94) { size *= W * .94 / w; font(); }
@@ -166,14 +175,15 @@ function layout() {
   wide = vw > 1000 || vw / vh > 1.25; low = vh < (wide ? 620 : 760); baseFov = vw / vh > 1 ? 38 : 50; tanV = tan(baseFov * PI / 360); arrangeAll(); lowerTrace();
   const m = max(20, min(84, vw * .05)), r5 = levels[5].rect, R = [0, [-.2, -13.8, W1.w + .2, 17], [-.2, -16, 28.8, 10 * S2 + 6.6], [-.2, -.6, 31.6, 18.6], [-.1, -7.2, 26.3, 14.8]], b8 = bounds(outline('8')[0]), x8 = W0.items[3].x + (b8[0] + b8[2]) / 2, B = texts.map((_, i) => textBox(i));
   if (wide) {
-    frames[0] = fit([-.2, -2.1, W0.w + .2, 10.2], m, vw - 130, 134, B[0].t - vh * .03); trace = fit([-.2, -6.8, W0.w + .2, 10.2], m, vw - 130, 96, B[6].t - vh * .05);
+    frames[0] = fit([-.2, -2.1, W0.w + .2, 10.2], m, vw - 130, low ? 102 : 134, B[0].t - vh * .03); trace = fit([-.2, -6.8, W0.w + .2, 10.2], m, vw - 130, low ? 74 : 96, B[6].t - max(38, vh * .05));
     for (let i = 1; i < 5; i++) frames[i] = fit(R[i], B[i].r + vw * .055, vw - 118, vh * .115, vh * .915);
     const h5 = (vw - 130 - m) * (r5[3] - r5[1]) / (r5[2] - r5[0]), y5 = min(126, vh * .14); frames[5] = fit(r5, m, vw - 130, y5, y5 + h5);
     texts[5].style.top = still ? '' : `${(y5 + h5 + vh) / 2 + 4}px`;
   } else {
     const y1 = i => max(150, B[i].t - [18, 14, 16, 42, 42, 14, 18][i]); texts[5].style.top = '';
     frames[0] = fit([x8 - 6.9, -.3, x8 + 6.9, 10.2], 0, vw, 112, y1(0)); trace = fit([-.2, -8.5, W0.w + .2, 10.2], 20, vw - 20, 76, y1(6));
-    for (let i = 1; i < 5; i++) frames[i] = fit(R[i], m + 4, vw - m - 2, 60, y1(i));
+    const air = vw > 620 ? 26 : 0; // 縦置きのタブレットは、上端の事務所名と下の文から数字を離す
+    for (let i = 1; i < 5; i++) frames[i] = fit(R[i], m + 4, vw - m - 2, 60 + air, y1(i) - air * .6);
     frames[5] = fit(r5, m + 2, vw - m - 2, 64, y1(5));
   }
   levels.forEach((L, i) => { // 奥の階は、手前から穴をのぞいた時に真ん中へ見える位置に置く
@@ -218,7 +228,7 @@ function route(w) { // 旅の位置 → カメラ（ref の階の座標で返す
     const a = pow(clamp((d - enter) / (d0 - enter)), 1.75); V.ref = i; V.x = L.hc[0] + (sx - L.hc[0]) * a; V.y = L.hc[1] + (sy - L.hc[1]) * a; V.z = d - WALLT - gap;
   } else { const a = smooth(0, 1, (gap - d) / (gap - d1)); V.ref = i + 1; V.x = mix(L.ax[0], N.x, a); V.y = mix(L.ax[1], N.y, a); V.z = d / SHRINK; }
   const b = exp(-pow((d - (gap + WALLT)) / (d > gap + WALLT ? 8 : 2.1), 2)); // 穴のそばだけ
-  V.roll = (i % 2 ? -1 : 1) * .15 * b; V.kick = 24 * b; V.orbit = clamp(1 - b * 1.6); V.tone = levels[d > gap + WALLT * .55 ? i : i + 1].tone; return V;
+  V.roll = (i % 2 ? -1 : 1) * .15 * b; V.kick = 24 * b; V.orbit = clamp(1 - b * 1.6); V.tone = levels[d > gap + WALLT * (L.tone === 'light' ? 1.5 : .55) ? i : i + 1].tone; return V;
 }
 const OPEN = 2.7, O = {};
 function opening(t) { // 最初の2.7秒：数字の上を横に走り抜け、8の穴の奥が光って吸い込まれかけ、引いて全景へ
@@ -246,7 +256,7 @@ function buildLabels() {
   label(2, () => [15.3, -2.6], '第二倉庫<b class="n">196</b>', () => p(2, 0, .1), { ay: 1, dy: 2, cls: 'wh', count: () => 196 * clamp((prog[2] * 1.4 - .62) / .58) });
   label(3, () => [0, 16], '帳簿<b class="n">196</b>', () => p(3, 0, .12), { dy: -10 });
   label(3, () => [14, 2], '現物<b class="n">188</b>', () => p(3, .05, .2), { ax: 1, ay: 0, dy: 10, count: () => 188 * clamp(prog[3] * 1.5 / 1.28) });
-  label(3, () => wide ? [16, 17.4] : [15.9, 9.3], '差', () => p(3, .75, .9), { ay: .5, side: () => 0 });
+  label(3, () => wide && !low ? [16, 17.4] : [15.05, 9.6], '差', () => p(3, .75, .9), { ay: .5, side: () => 0 });
   label(4, () => [.1, -6.9], '今日', () => p(4, .75, .95), { ay: 0, dy: 10 }); label(4, () => [13.2, -6.9], '逆算', () => p(4, .4, .6), { ay: 0, dy: 10, ax: .5 }); label(4, () => [25.9, -6.9], '上場審査', () => p(4, 0, .15), { ay: 0, dy: 10, ax: 1 });
   Object.values(n(5)).forEach((m, i) => label(5, () => [m.x + .2, m.y], ['地上', '内訳', '倉庫', '現物', '期限'][i], () => wide ? p(5, .1 + i * .13, .3 + i * .13) : 0, { ay: 0, dy: 7, cls: 'cap' }));
   label(0, () => [0, 10.2], '棚卸資産（百万円）', last, { dy: -16 });
@@ -282,9 +292,9 @@ function advance(dt) {
 function pose() { // 数字のせり上がりなど、階の中の動き
   const up = (n, r) => n.mesh.forEach((m, k) => { const v = typeof r === 'function' ? r(k) : r; m.position.z = -1.92 * n.scale * (1 - v); m.visible = v > .01; }), H = (i, a, b, c) => levels[i].u.uHigh.value.set(a, b, c), n = i => levels[i].nums;
   let p = prog[6]; const tr = V.back || S.w >= 6, r = [0, .28, .56].map(k => tr ? spring((p - k) / .4) : 0);
-  up(n(0).t1, r[0]); up(n(0).t2, r[1]); up(n(0).t3, r[2]); levels[0].arrows.forEach((m, k) => { const v = tr ? spring((p - .2 - k * .28) / .3) : 0; m.position.z = -.62 * (1 - v); m.visible = v > .01; }); H(0, 1.9, tr ? .7 * p : 0, 0);
+  up(n(0).t1, r[0]); up(n(0).t2, r[1]); up(n(0).t3, r[2]); levels[0].arrows.forEach((m, k) => { const v = tr ? spring((p - .2 - k * .28) / .3) : 0; m.position.z = -.62 * (1 - v); m.visible = v > .01; }); H(0, 1.9, tr ? .7 * p : 0, 0); levels[0].u.uTrace.value = p < .29 ? 12.9 : p < .57 ? 26 : 1e4;
   p = prog[1]; const h1 = .45 + .55 * spring((p - .12) / .4), h2 = spring(p / .4), h3 = spring((p - .3) / .36), h4 = spring((p - .62) / .32);
-  up(n(1).hero, h1); up(n(1).a, h2); up(n(1).b, h3); up(n(1).sum, h4); levels[1].bar.position.z = -.6 * (1 - spring((p - .5) / .25)); H(1, 1.9 * h1, .8 * max(0, h2), .8 * max(0, p < .62 ? h3 : 1));
+  up(n(1).hero, h1); up(n(1).a, h2); up(n(1).b, h3); up(n(1).sum, h4); levels[1].bar.position.z = -.6 * (1 - spring((p - .5) / .25)); levels[1].bar.visible = p > .5; H(1, 1.9 * h1, .8 * max(0, h2), .8 * max(0, p < .62 ? h3 : 1));
   p = prog[2]; levels[2].u.uWave.value = p; up(n(2).hero, 1); up(n(2).a, 1); H(2, 1.9 * S2, .95, 0);
   p = prog[3]; levels[3].u.uWave.value = p; const e8 = .34 + .66 * spring((p - .72) / .28); up(n(3).hero, e8); H(3, 3.4 * e8, 0, 0);
   levels[4].u.uWave.value = prog[4]; up(n(4).hero, 1); H(4, 2.7, 0, 0);
@@ -323,8 +333,8 @@ function renderCarve(top) { // お問い合わせの壁は、ページと一緒�
   light(); gl.render(scene, cam);
 }
 let lastTone = '', lastG = -1;
-function dress(paperTop, contactTop) { // 文・札・目盛りの出し入れ
-  const away = paperTop <= 0; if (away !== S.gone) { S.gone = away; root.classList.toggle('away', away); }
+function dress(paperTop, contactTop, away) { // 文・札・目盛りの出し入れ
+  if (away !== S.gone) { S.gone = away; root.classList.toggle('away', away); }
   texts.forEach((el, i) => {
     let a, s = 1; const x = (i === 6 ? S.w : V.back ? -9 : V.u) - i, o = x - REST;
     if (i === 6) { a = smooth(-.05, 0, x); s = 1 - clamp(-x, 0, .1) * .8; } else { a = x < 0 ? smooth(-.075, -.008, x) : 1 - smooth(.012, .085, o); s = x < 0 ? 1 + max(-.1, x) * .8 : 1 + max(0, min(.2, o)) * 2.4; }
@@ -338,9 +348,9 @@ function dress(paperTop, contactTop) { // 文・札・目盛りの出し入れ
   gauge.classList.toggle('off', paperTop < vh * .55); root.classList.toggle('opened', S.o > 1.9);
 }
 function draw() { // 紙に隠れている間は描かない
-  const pt = paper.getBoundingClientRect().top, ct = contact.getBoundingClientRect().top, wallIn = ct < vh, hid = pt <= 0 && !wallIn; S.away = pt <= 0; $('#labels').style.visibility = pt <= 0 ? 'hidden' : '';
+  const pt = paper.getBoundingClientRect().top, ct = contact.getBoundingClientRect().top, wallIn = ct < vh, hid = pt < 2 && !wallIn; S.away = pt < 2; if (S.away) S.o = OPEN; $('#labels').style.visibility = S.away ? 'hidden' : '';
   if (wallIn) renderCarve(ct); else if (!hid) { pose(); render(); }
-  dress(pt, ct); return !hid;
+  dress(pt, ct, S.away); return !hid;
 }
 let prev = 0, slow = 0, raf = 0; const cost = window.__cost = [];
 function loop(now) {

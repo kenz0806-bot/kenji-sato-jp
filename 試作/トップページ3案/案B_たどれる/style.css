@@ -49,11 +49,14 @@ b{font-weight:inherit}
 .top nav a{font-size:15px;text-decoration:none;min-height:44px;display:flex;align-items:center;background:linear-gradient(currentColor,currentColor) 0 calc(50% + 15px)/0 1px no-repeat;transition:background-size .35s}
 .top nav a:hover,.top nav a:focus-visible{background-size:100% 1px}
 .top .ask{font-weight:700}
+.top .name,.soku,.menu{white-space:nowrap}
+.soku{display:none;font-weight:700;font-size:15px;text-decoration:none;min-height:44px;align-items:center;margin-left:auto;padding:0 6px;position:relative;z-index:2}   /* 狭い画面で、いつでも押せるお問い合わせ */
 .menu{display:none;font:700 15px/1 var(--go);color:inherit;background:none;border:0;min-width:44px;min-height:44px;padding:0 0 0 12px;cursor:pointer}
 
 /* 読み物の上では、上端に地を敷く */
-.onpaper .top{background:#fff;box-shadow:0 1px 0 rgba(11,12,15,.14)}
-.onwall .top{background:var(--black)}
+.onpaper .top{background:rgba(255,255,255,.985);box-shadow:0 1px 0 rgba(11,12,15,.14)}
+.onwall .top{background:rgba(5,5,6,.94)}
+/* 立体に重なる面は、ごくわずかに透かす（完全な不透明だと、背後の立体の端が欠けて描かれることがある） */
 
 /* 深さの目盛り */
 .gauge{position:fixed;right:clamp(14px,2vw,30px);top:50%;transform:translateY(-50%);z-index:15;display:none;flex-direction:column;color:var(--fg);transition:opacity .6s}
@@ -70,7 +73,11 @@ b{font-weight:inherit}
 .floor[data-tone=dark]{background:var(--black);color:#f3f5f8;--sub:#aeb4be;--line:rgba(255,255,255,.3)}
 .floor[data-tone=light]{background:#eef0f3;color:var(--ink);--sub:#4a4f59;--line:rgba(11,12,15,.32)}
 .floor[data-tone=blue]{background:var(--blue);color:#fff;--sub:#c9dbf3;--line:rgba(255,255,255,.42)}
-.floor>.still{position:absolute;inset:0;width:100%;height:100%}
+.still{position:absolute;inset:0;width:100%;height:100%}
+.contact>:not(.still){position:relative}
+html:not(.is3d) .top{position:absolute}   /* 静かな配置では、上端は最初の画面にだけ置く */
+@media(min-aspect-ratio:5/4){.stills .person{align-items:flex-start;padding-top:calc(172px + 8.4vw)}}
+@media(max-aspect-ratio:5/4){.stills .floor{min-height:max(100svh,780px)}}   /* 背の低い画面でも、数字と札が重ならない高さを取る */
 .fallnum{position:absolute;right:var(--m);top:50%;transform:translateY(-50%);font:900 clamp(110px,27vw,440px)/.8 var(--bo);letter-spacing:-.02em;opacity:.16}
 .fallnote{position:absolute;left:var(--m);top:84px;font-size:14px;color:var(--sub)}
 .is3d .fallnote,.stills .fallnote,.stills .fallnum{display:none}
@@ -124,11 +131,12 @@ h1 .ans{display:block;font-size:clamp(50px,6.5vw,118px);line-height:1.12;margin:
 .is3d .floor .text{position:fixed;left:var(--m);top:50%;translate:0 -50%;opacity:0;pointer-events:none;will-change:transform,opacity}
 .is3d .floor .text.on{pointer-events:auto}
 .is3d.away .floor .text{visibility:hidden;pointer-events:none}   /* 読み物やお問い合わせに入ったら、階の文は消す */
+.is3d.away .gauge{opacity:0;visibility:hidden;transition:none}
 .is3d #top .text,.is3d #surface .text{top:auto;bottom:clamp(26px,5.6vh,60px);width:auto;right:var(--m);translate:none;transform-origin:0 100%}
 .is3d .person .text{right:clamp(110px,9vw,150px);width:auto}
 
 /* 地上から先：白い紙の読み物 */
-.paper{position:relative;z-index:16;background:#fff;color:var(--ink);--sub:#4a4f59;--line:rgba(11,12,15,.2);padding:0 var(--m)}
+.paper{position:relative;z-index:16;background:rgba(255,255,255,.996);color:var(--ink);--sub:#4a4f59;--line:rgba(11,12,15,.2);padding:0 var(--m)}
 .paper>section{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,8.8fr);gap:0 40px;padding:clamp(72px,10vw,150px) 0 0;max-width:1320px;margin-inline:auto}
 .paper h2{font:700 18px/1.6 var(--go)}
 .paper h2+*{grid-column:2}
@@ -166,13 +174,17 @@ h1 .ans{display:block;font-size:clamp(50px,6.5vw,118px);line-height:1.12;margin:
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:68px;padding:0 34px;background:#fff;color:#0b0c0f;font-weight:700;font-size:17px;text-decoration:none;transition:background .25s,color .25s}
 .btn:hover{background:var(--blue);color:#fff}
 #askmemo{font-size:15px;color:var(--sub);max-width:46em;margin-top:-41vh}
-footer{position:relative;z-index:16;background:var(--black);color:#c3c8d0;border-top:1px solid rgba(255,255,255,.22);padding:30px var(--m) 40px;display:flex;flex-wrap:wrap;gap:4px 34px;align-items:center;font-size:15px}
+footer{position:relative;z-index:16;background:rgba(5,5,6,.98);color:#c3c8d0;border-top:1px solid rgba(255,255,255,.22);padding:30px var(--m) 40px;display:flex;flex-wrap:wrap;gap:4px 34px;align-items:center;font-size:15px}
 footer .fn{font-weight:700;color:#fff}
 footer .up{margin-left:auto;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:.4em}
 
 /* タブレット・スマホ：立体は上、文は下 */
 @media(max-width:1000px) and (max-aspect-ratio:5/4){
   body{font-size:16px}
+  .soku{display:flex}
+  .top .name{font-size:clamp(13px,3.6vw,17px)}
+  .soku,.menu{font-size:clamp(13px,3.6vw,15px)}
+  .menu{padding-left:6px}
   .menu{display:block}
   .top{padding:8px var(--m)}
   .top nav{position:fixed;inset:0;background:rgba(5,5,6,.96);color:#fff;flex-direction:column;justify-content:center;gap:4px;padding:0 var(--m);visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
@@ -215,8 +227,10 @@ footer .up{margin-left:auto;min-height:44px;display:inline-flex;align-items:cent
   .flow .min{font-size:min(24vw,130px)}
   .contact{gap:40vh}
   .contact form{grid-template-columns:1fr}
+  .contact label{font-size:clamp(17.5px,5.05vw,32px)}
   #askmemo{margin-top:-37vh}
   footer .up{margin-left:0}
+  footer .sl{display:none}
 }
 /* 背の低いスマホ（ブラウザの帯が出ている時など）：文を詰めて、立体の場所を空ける */
 @media(max-width:1000px) and (max-aspect-ratio:5/4) and (max-height:760px){
@@ -224,7 +238,7 @@ footer .up{margin-left:auto;min-height:44px;display:inline-flex;align-items:cent
   dl>div{padding:4px 0}
   dd{line-height:1.5}
   .floor .text>.more{position:absolute;right:0;top:-10px;margin:0}
-  .floor .text>.more span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .floor .text>.more span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .is3d .floor .text{bottom:58px}
   .who .meta{display:none}
   .person h2{grid-column:2;font-size:min(8.3vw,54px);line-height:1.22;margin-top:0}
@@ -233,6 +247,13 @@ footer .up{margin-left:auto;min-height:44px;display:inline-flex;align-items:cent
   .person .nm{grid-column:1/-1;margin-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;white-space:nowrap}
   .person .nm small{margin:0}
   .person .cv{margin-top:4px;line-height:1.55}
+}
+/* 横置きのタブレット・小さめの窓：経歴の欄に幅を残す */
+@media(min-aspect-ratio:5/4) and (max-width:1240px){
+  .person .text{grid-template-columns:max-content auto minmax(0,1fr);gap:0 28px}
+  .person h2{font-size:clamp(34px,3.7vw,46px)}
+  .person img{max-height:41vh}
+  .person .say{font-size:18px}
 }
 /* 横向きのスマホ・低い窓：左に文、右に立体 */
 @media(min-aspect-ratio:5/4) and (max-height:620px){
@@ -246,15 +267,38 @@ footer .up{margin-left:auto;min-height:44px;display:inline-flex;align-items:cent
   dd{line-height:1.45}
   .goal dd{font-size:18px}
   .more{margin-top:0;min-height:44px}
-  h1 .ans{font-size:clamp(38px,5.6vw,60px)}
-  .who .meta{display:none}
-  .person .say{font-size:17px;line-height:1.5}
-  .person .nm{font-size:18px;margin-top:.3em}
-  .person .cv{font-size:15px;line-height:1.5;margin-top:.3em}
-  .person h2{font-size:clamp(28px,4vw,44px)}
-  .person img{max-height:calc(100vh - 210px)}
+  #top .text,#surface .text{grid-template-columns:max-content minmax(0,1fr);gap:0 34px}
+  h1 .lead{font-size:clamp(17px,2.05vw,24px)}
+  h1 .ans{font-size:clamp(34px,4.6vw,56px);white-space:nowrap}
+  .who,#surface p{line-height:1.6;padding-bottom:.2em}
+  .who .meta,#labels .hint{display:none}
+  #surface h2{font-size:clamp(25px,3.5vw,44px)}
+  #surface h2 span{display:block;white-space:nowrap}
+  .is3d .floor .text{top:54%}
+  .person .text{grid-template-columns:max-content auto minmax(0,1fr);gap:0 22px}
+  .person h2{font-size:clamp(25px,3.4vw,42px)}
+  .person img{max-height:47vh}
+  .person .say{font-size:16px;line-height:1.5}
+  .person .nm{font-size:17px;margin-top:.35em;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;white-space:nowrap}
+  .person .nm small{margin:0}
+  .person .cv{font-size:15px;line-height:1.45;margin-top:.2em}
+}
+@media(min-aspect-ratio:5/4) and (max-height:380px){
+  .floor .q{font-size:23px}
+  .person .text{gap:0 16px}
+  .person h2{font-size:22px}
+  .person img{max-height:42vh}
+}
+@media(min-aspect-ratio:5/4) and (max-width:760px){
+  .is3d .gauge{display:none}
+  .is3d .person .text{right:var(--m)}
+  #labels .wh{font-size:13px}
+  #labels .wh .n{font-size:15px}
 }
 @media(min-aspect-ratio:5/4) and (max-width:1000px){
+  .floor .text{width:min(440px,44vw)}
+  .flow ol{grid-template-columns:1fr;gap:34px}
+  .soku{display:flex}
   .menu{display:block}
   .top nav{position:fixed;inset:0;background:rgba(5,5,6,.96);color:#fff;flex-flow:row wrap;align-content:center;justify-content:center;gap:4px 34px;padding:60px var(--m) 20px;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
   .top nav a{font:700 22px/1.3 var(--mi);min-height:54px;background:none}
@@ -262,4 +306,5 @@ footer .up{margin-left:auto;min-height:44px;display:inline-flex;align-items:cent
   .menuopen .top nav{visibility:visible;opacity:1;transition:opacity .25s}
   .top .name,.menu{position:relative;z-index:2}
 }
+@media print{.soku{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

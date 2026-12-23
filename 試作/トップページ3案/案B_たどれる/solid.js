@@ -91,8 +91,8 @@ export function solid(contours, { depth = DEPTH, bevel = BEVEL, base = -.6, seg 
 
 // 壁は大きな三角形1枚（継ぎ目が出ない）。穴の所だけ型抜きして奥を見せる
 export const wall = (size = 420) => pack([-3 * size, -size, 0, 3 * size, -size, 0, 0, 3 * size, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1], [0, 0, 0], [0, 1, 2]);
-export function plug(hole) { // 型抜きの形
-  const H = [...hole].reverse().map(p => new THREE.Vector2(...p));
+export function plug(hole) { // 型抜きの形。穴の縁よりわずかに広く抜き、縁に壁の色の点線が出ないようにする（はみ出した分は数字の足元に隠れる）
+  const V = edges(hole), H = hole.map((p, i) => new THREE.Vector2(p[0] - V[i].m[0] * .03, p[1] - V[i].m[1] * .03)).reverse();
   return pack(H.flatMap(p => [p.x, p.y, 0]), H.flatMap(() => [0, 0, 1]), H.map(() => 0), THREE.ShapeUtils.triangulateShape(H, []).flat());
 }
 
