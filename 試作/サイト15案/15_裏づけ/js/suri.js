@@ -40,6 +40,7 @@ export function suri(x, ne, { W, H, D }) {
         mae = e; st = null; if (e.closest('.vh,option,select,[data-nuki]') || toji(e)) continue; const s = getComputedStyle(e), fs = parseFloat(s.fontSize); if (s.visibility === 'hidden' || s.display === 'none' || s.color.endsWith(', 0)')) continue;
         x.font = `${s.fontWeight} ${fs}px ${s.fontFamily}`; const m = x.measureText('永');
         st = { f: x.font, fs, tate: s.writingMode.startsWith('vertical'), as: m.fontBoundingBoxAscent, ds: m.fontBoundingBoxDescent, c: NURI[1][aika(s) ? 0 : 1], sakasa: !!e.closest('[data-sakasa]') };
+        const f = e.closest('[data-futae]'); if (f) { const q = f.getBoundingClientRect(); st.sakai = maru((q.top + q.bottom)/2); st.shita = NURI[1][aika(s) ? 1 : 0]; }      // 境目に立つ字：上と下で、色が入れかわる
       }
       if (!st) continue; x.font = st.f; x.fillStyle = st.c;
       let i = 0;
@@ -47,6 +48,7 @@ export function suri(x, ne, { W, H, D }) {
         const a = i; i += c.length; if (/\s/.test(c)) continue;
         g.setStart(n, a); g.setEnd(n, i); const r = g.getClientRects()[0]; if (!r || !r.width || !r.height) continue;
         const cx = (r.left + r.right)/2, cy = (r.top + r.bottom)/2, fs = st.fs;
+        if (st.sakai) { const y = r.top + (r.height - st.as - st.ds)/2 + st.as; for (const [a, b, q] of [[0, st.sakai, st.c], [st.sakai, H, st.shita]]) { x.save(); x.beginPath(); x.rect(0, a, W, b - a); x.clip(); x.fillStyle = q; x.fillText(c, r.left, y); x.restore(); } continue; }
         if (!st.tate) { if (st.sakasa) { x.save(); x.translate(cx, cy); x.rotate(Math.PI); x.fillText(c, -r.width/2, (st.as - st.ds)/2); x.restore(); } else x.fillText(c, r.left, r.top + (r.height - st.as - st.ds)/2 + st.as); continue; }
         const m = x.measureText(c), sita = fs*.38;                                  // 字の枠のまん中から、並び線まで
         if (MAWASU.test(c)) { x.save(); x.translate(cx, cy); x.rotate(Math.PI/2); x.fillText(c, -m.width/2, c.charCodeAt(0) < 128 ? (st.as - st.ds)/2 : sita); x.restore(); }

@@ -1,5 +1,7 @@
 /* 記事10本に共通の、スマホと紙の組み方。ページごとの css のあとで読む */
 @media (max-width:900px){
+  .b-dl dt{word-break:auto-phrase}
+  .d-kanren>.s-midashi{margin-bottom:20px!important}
   .y-yoko,.y-mitsumata,.y-futatsume,.y-mittsu .b-dl,.y-futa,.y-sandan,.u-gyou,.y-futari .b-kurabe,.y-waki{grid-template-columns:1fr}
   .y-futa{gap:28px}.y-sandan{gap:22px 0}.y-sandan>div{padding-right:0}
   .t-ran{grid-template-columns:1fr}

@@ -1,14 +1,16 @@
 // 全ページに共通の、頭（鴨居）・模型・メニュー（家）・足（敷居）。書き出しの道具が、全部の HTML に入れる
 import fs from 'node:fs';
 import { madori, ie, zu, gyou } from './madori.mjs';
+import { DAI } from './kotoba.mjs';
 export { madori, ie, zu };
 const KOKO = new URL('../', import.meta.url);
 
 export const an = {
-  no: '06', na: '間取り', dai: '仕事に、間取りができる。',
-  mie: '生成りの地に、白い建築模型と、墨の平面図。どのページの頭にも、そのページの節を部屋にした間取り図があり、部屋を押すと、その節へ行けます。',
+  no: '06', na: '間取り', dai: DAI,
+  mie: '澄んだ白の地に、朝の日が入る白い建築模型と、墨の平面図。どのページの頭にも、そのページの節を部屋にした間取り図があり、部屋を押すと、その節へ行けます。',
+  // 地の色は、kihon.css の --ji が正（ここの値は、css が届かないときの控え。themeColor だけは、値を直に書く）
   // bg には、頭に置く1行も入れる：本文を読み終えてから描き始める（ページの切り替わりで、次の部屋が空のまま見えないように）
-  themeColor: '#e7e4dc', bg: '#e7e4dc}</style>\n<link rel="expect" href="#ie" blocking="render">\n<style>:root{', colorScheme: 'light',
+  themeColor: '#f4f5f3', bg: 'var(--ji, #f4f5f3)}</style>\n<link rel="expect" href="#ie" blocking="render">\n<style>:root{', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@100;400;700;800&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],
 };

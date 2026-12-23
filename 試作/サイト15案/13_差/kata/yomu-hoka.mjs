@@ -22,12 +22,12 @@ ${G.map(s => `<section class="jn-gun sumi" id="${s.id}" data-setsu><div class="j
     const s3 = S(p, 's3'), D = s3.blocks.find(b => b.type === 'steps').items, zen = 44, kon = D.find(d => d.main).day, saigo = D[D.length - 1].day, c = 18 / saigo, faq = s3.blocks.find(b => b.type === 'faq').items, shu = bun(faq[1].a.find(b => b.type === 'p').html)[0];
     const yasumi = new Set(['4-29', '5-3', '5-4', '5-5']), hi = n => new Date(Date.UTC(2027, 2, 31 + n)), kyu = n => { const d = hi(n); return d.getUTCDay() % 6 === 0 || yasumi.has(`${d.getUTCMonth() + 1}-${d.getUTCDate()}`); };
     const g = Array.from({ length: zen }, (_, i) => L('g', [i * c, 4, c * .64, 52], [i / zen * 100, 16, 1.45, 56])), m = Array.from({ length: kon }, (_, i) => { const w = kyu(i + 1) ? .26 : .64; return L('m', [(i + (.64 - w) / 2) * c, 12, c * w, 52], [(i + (.64 - w) / 2) / zen * 100, 27, w / .64 * 1.45, 56]); });
-    const dan = [0, 0, 1, 0, 1, 0, 1];
+    const dan = [0, 1, 0, 0, 1, 0, 1];
     return atama(p, H, `<div class="ya-zu sk" role="group" aria-label="${H.esc('期末から決算短信の発表まで、前期は44日、今期は41日。1本の光が1日です。')}">${g.join('')}${m.join('')}
 ${T('sk-zen shita', `前期<b class="n2">${zen}<small>日</small></b>`, [zen * c + .25, 22, 3], [4, 0, 50])}${T('sk-kon', `今期<b class="n2">${kon}<small>日</small></b>`, [zen * c + .25, 26, 3], [4, 87, 50])}
-${T('sk-shu j1', H.nb(shu), [zen * c + 2.4, 3, 18 - zen * c - 2.4], 'ato')}${T('j4 sk-chu', p.hero.lead.map(b => b.html).join('<br>'), [zen * c + 2.4, 40, 18 - zen * c - 2.4], 'ato')}
+${T('sk-shu j1', H.nb(shu), [zen * c + 2.4, 3, 18 - zen * c - 2.4], [5.7, 100, 90, 16])}${T('j4 sk-chu', p.hero.lead.map(b => b.html).join('<br>'), [zen * c + 2.4, 40, 18 - zen * c - 2.4], 'ato')}
 <ol class="sk-jiku" aria-label="主な日と担当">${D.map((d, i) => `<li style="--cx:${n2(d.day * c)};--dan:${dan[i]};--sy:${n2(d.day / saigo * 100)}"${i > 4 ? ' class="migi"' : ''}${d.main ? ' data-shu' : ''}><b class="su">${H.nb(d.time)}</b><span>${H.nb(d.title)}</span><small>${H.nb(d.sub)}</small>${d.tag ? `<small class="sk-tag">${H.nb(d.tag)}</small>` : ''}</li>`).join('')}</ol></div>`
-      + iku(['#s3', '22の作業の日程表を見る'], soudan(p)), { n: 1, st: '--sH:376px' }).replace(/<h1[\s\S]*?<\/h1>/, dai2(p, H))
+      + iku(['#s3', '22の作業の日程表を見る'], soudan(p)), { n: 1, sl: 1.65 }).replace(/<h1[\s\S]*?<\/h1>/, dai2(p, H))
       + sampleClosing(p, H) + owari(p, H);
   },
 
@@ -36,8 +36,8 @@ ${T('sk-shu j1', H.nb(shu), [zen * c + 2.4, 3, 18 - zen * c - 2.4], 'ato')}${T('
     const s3 = S(p, 's3'), K = s3.blocks.find(b => b.role === 'issue').items, z = { high: 2.3, mid: 1.25, low: .45 }, zs = { high: 17, mid: 10, low: 4 }, h = 100 / K.length;
     return atama(p, H, `<div class="ya-zu jk">${K.map((k, i) => { const q = z[k.level], w = zs[k.level]; return L('g', [6.6 - q, i * h, 20, h - 1.5], [0, i * h, 100 - w, h - 1.5]) + L('m', [6.6, i * h + .6, 20, h - 1.5], [w, i * h + .6, 100, h - 1.5]).replace('</i>', '</i>'); }).join('')}
 <ol class="jk-l">${K.map((k, i) => `<li class="sumi" style="--cy:${n2(i * h)};--q:${z[k.level]};--sq:${zs[k.level]}"><a href="#${k.id}"><b class="jk-yu"><span class="vh">優先度</span>${k.io[0].v}</b><span class="jk-q"><i class="su">${k.no}</i>${H.dai(k.q)}</span><span class="jk-s">${H.nb(k.sub)}</span></a></li>`).join('')}</ol>
-${T('j2 jk-shu', H.nb(p.hero.lead[0].html), [0, 2, 3.9], 'ato')}${T('j4', H.nb(p.hero.lead[1].html), [0, 58, 3.7], 'ato')}</div>`
-      + iku(['#s4', '3か月の工程表を見る'], soudan(p)), { n: 1, st: '--sH:474px' }).replace(/<h1[\s\S]*?<\/h1>/, dai2(p, H))
+${T('j2 jk-shu', H.nb(p.hero.lead[0].html), [0, 2, 3.9], [5.7, 100, 90, 14])}${T('j4', H.nb(p.hero.lead[1].html), [0, 58, 3.7], 'ato')}</div>`
+      + iku(['#s4', '3か月の工程表を見る'], soudan(p)), { n: 1, sl: 1.65 }).replace(/<h1[\s\S]*?<\/h1>/, dai2(p, H))
       + sampleJsox(p, H) + owari(p, H);
   },
 
@@ -57,6 +57,6 @@ ${T('j2 jk-shu', H.nb(p.hero.lead[0].html), [0, 2, 3.9], 'ato')}${T('j4', H.nb(p
   404: (p, H, E) => {
     const G = p.hero.h1Lines, [b, l] = p.hero.lead, ori = [4, 4], ji = (g, k, n) => { const c = [...g].map((c, i) => `<b${i % 2 === k ? '' : ' class="n"'}>${c}</b>`); return `<i>${c.slice(0, ori[n]).join('')}</i><i>${c.slice(ori[n]).join('')}</i>`; };
     return atama(p, H, `<div class="ya-zu y4" data-y4><div class="y4-g g"><i class="hk g"></i><p aria-hidden="true">${G.map((g, n) => `<span>${ji(g, 0, n)}</span>`).join('')}</p></div><div class="y4-g m"><i class="hk m"></i><p aria-hidden="true">${G.map((g, n) => `<span>${ji(g, 1, n)}</span>`).join('')}</p></div></div>
-<div class="y4-soko">${H.blocks([b, l])}<p class="y4-chikai" aria-live="polite"></p></div>`, { st: '--sH:0px' }) + js('hoka') + owari(p, H);
+<div class="y4-soko">${H.blocks([b, l]).replace('<a href="/contact.html#form"', '$& data-soudan')}<p class="y4-chikai" aria-live="polite"></p></div>`, { st: '--sH:0px' }) + js('hoka') + owari(p, H);
   },
 };

@@ -284,4 +284,6 @@ Shima.oku(host, { tane:'a', w:12, hakaru: h => ({ w:h.clientWidth, h:h.clientHei
 - 書き出し：`node 試作/サイト15案/共通/kakidashi.mjs 試作/サイト15案/20_島 --gawa=gyoumu`（読む側は `yomu`、トップは `top`）
 - 手で水を進める：開く前に `window.__manual = true`、準備は `window.__ready`、`window.__tick(1/60, 90)`（秒・コマの数）。
 - 重さ：下層は css と js を合わせて180KBまで。全ページが読む分（`kihon.css`・`kihon.js`・`shima.js`・`kyotsu.js`）で約156KB使っているので、業務の側・読む側で足せるのは、それぞれ css と js を合わせて**24KBまで**。
-- 水と陸の上の字の濃淡は、普通の検査の道具では測れない（下に絵があるため）。描いた絵の画素で測る台本が `work/20/hakaru.js` にある。
+- 水と陸の上の字の濃淡は、普通の検査の道具では測れない（下に絵があるため）。描いた絵の画素で測る台本が `/tmp/claude-0/s/952170867617/scratchpad/work/20/hakaru.js` にある（`hakaru.js pc|sp 名前,…`）。
+- 中身の落ち：`zen-naka.mjs` には、番号ではなく**案のフォルダの絶対パス**を渡す（番号だと「まだ無い」と出る）。ブラウザを使わないので、書き出すたびに走らせる。
+- 島の形だけ見たいとき：`/tmp/claude-0/s/952170867617/scratchpad/work/20/kouzu.mjs pc|sp 名前,… 倍率`（ブラウザなし。似た島の差も出る。`kouzu.json` に構図と文の位置を写してから使う）。

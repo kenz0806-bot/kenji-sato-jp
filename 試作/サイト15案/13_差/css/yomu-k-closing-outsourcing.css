@@ -11,8 +11,8 @@
 .tk-san { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 42px; margin: 42px 0 54px; }
 .tk-ran { position: relative; padding: 42px 24px 36px; }
 .tk-ran .hk { left: 0; top: 0; width: 100%; height: calc(100% - 14px); --dx: calc(var(--hanare, 0) * -20px); }
-.tk-ran .hk.m { top: 14px; --x: 10px; left: 0; --dx: calc(var(--hanare, 0) * 20px); clip-path: inset(0 0 0 calc(var(--hanare, 0) * 88%)); }
-.tk-ran .hk.g { clip-path: inset(0 calc(var(--hanare, 0) * 88%) 0 0); }
+.tk-ran .hk.m { top: 14px; --x: 10px; left: 0; --dx: calc(var(--hanare, 0) * 20px); clip-path: inset(0 0 0 calc(var(--hanare, 0) * 92%)); }
+.tk-ran .hk.g { clip-path: inset(0 calc(var(--hanare, 0) * 92%) 0 0); }
 .tk-ran label { font-size: 15px !important; color: var(--ji); }
 .tk-ran textarea { display: block; width: 100%; margin-top: 8px; border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; background: none; color: inherit; font-size: 18px; line-height: 1.7; resize: none; padding: 4px 0; field-sizing: content; min-height: 98px; }
 .tk-ran[data-kara] { --ji: var(--akari); color: var(--akari); }

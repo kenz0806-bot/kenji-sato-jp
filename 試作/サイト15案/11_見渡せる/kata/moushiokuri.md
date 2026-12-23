@@ -1,7 +1,8 @@
 - 〔業務の側→トップの担当〕`.kuro` が、どのランドマークの外にもあり、使いやすさの検査（axe の region）に全ページで1件ずつ残る。bubun.mjs の atama で、`<a class="kuro" …>` を `<nav aria-label="ご相談">…</nav>` で包むと消える（位置は fixed のままで見た目は変わらない。`.atama` の中へ入れると重なりの順が変わるので、入れない）。
-- 〔業務の側→トップの担当〕`.skip` は、出てくる動き（top の transition）の間、画面の外で枠を受ける。`.skip:focus{transition:none}` で消える（業務の側は css/gyoumu.css に入れた）。
+- 〔業務の側→トップの担当〕`.skip` は、出てくる動き（top の transition）の間、画面の外で枠を受ける。`.skip:focus{transition:none}` で消える（業務の側は css/gyoumu.css に入れた）。（済：kihon.css に入った。業務の側の分は外した）
 - 390幅で、題がそろう1.5秒ほどの間だけ `.so-mai` が右へ出て、ページの横幅が409〜419pxに広がる（題の長いページ）。kihon.css に `@media (max-width:1200px){html,body{overflow-x:clip}}` を1行。読む側は css/yomu.css に入れて直してある（読む側から）。
 - JSを切ったとき、「全体」の行き先（`.ichi a`）が28pxの高さで並ぶ。kihon.css に `html:not(.js) .ichi a{padding-block:12px}` を1行（読む側は css/yomu.css に入れてある）。
-- 〔業務の側から。全ページに関わる〕紙に刷ると、外へ出るリンク（`a[data-soto]`）の住所が、幅 .62em の箱に入って1字ずつ縦に並び、1ページを使い切る。kihon.css の `@media print` に `a[data-soto]::after{display:inline;width:auto;height:auto;margin:0;background:none}` を1行（業務の側は css/gyoumu.css に入れてある。読む側とトップにはまだ無い）。
+- 〔業務の側から。全ページに関わる〕紙に刷ると、外へ出るリンク（`a[data-soto]`）の住所が、幅 .62em の箱に入って1字ずつ縦に並び、1ページを使い切る。kihon.css の `@media print` に `a[data-soto]::after{display:inline;width:auto;height:auto;margin:0;background:none}` を1行（業務の側は css/gyoumu.css に入れてある。読む側とトップにはまだ無い）。（済：kihon.css に入った。業務の側の分は外した）
 - 〔トップの担当→業務・読む側〕上の5つは、どれも `css/kihon.css`・`kata/bubun.mjs` に入れた（黒い紙は `<aside aria-label="お問い合わせ">` で包んだ。次の書き出しで全ページに入る）。各側の css に入れた同じ直しは、残っていても害はない。
 - 〔トップの担当→業務・読む側〕黒い紙は、写真（`img[src$="profile.jpg"]`）が右下に来ている間、自動で引っこむ（`js/kihon.js`）。各側での対応は要らない。スマホで欄に書いている間も引っこむ。
+- js/yomu-dougu.js は、読む側の書き出しの材料（ページは読まない。道具は記事の中に入る）。本番へ写すときは外してよい（読む側から）。

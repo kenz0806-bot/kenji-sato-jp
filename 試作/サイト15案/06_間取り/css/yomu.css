@@ -1,0 +1,72 @@
+/* 06 間取り　読む側（代表ノート・見本・お知らせ・地図・404）。色と寸法は、ぜんぶ kihon.css の変数から */
+
+/* ── 頭。中身の数から建てた模型の上に、題・主役の文・表題欄を置く ───────────── */
+.mokei { display: none; }
+.y-gamen { position: relative; width: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--shaku); align-content: start; min-height: calc(100svh - var(--ue) - var(--shaku) * 3.5); pointer-events: none !important; }
+.y-gamen > * { position: relative; z-index: 1; min-width: 0; grid-column: 1 / -1; pointer-events: auto; }
+.y-gamen > .y-mo { position: absolute; z-index: 0; left: calc(var(--fuchi) * -1); top: calc((var(--ue) + var(--shaku) * 1.5) * -1); width: 100vw; height: 100svh; }
+.y-gamen > .d-michi { width: max-content; max-width: 100%; margin: 0; padding-bottom: calc(var(--shaku) * 1.5); }
+.y-gamen > .d-label { display: none; }
+.y-yuka, .y-yuka canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.y-waku { position: absolute; inset: 0; } .y-waku > *, .y-waku svg { width: 100%; height: 100%; max-width: none; overflow: visible; } .y-egaku .y-waku { visibility: hidden; }
+.y-gamen .d-lead { margin: 0; max-width: none; } .y-gamen .d-lead > * + * { margin-top: 10px; }
+.y-shu p { font-size: calc(var(--shaku) * 1.5); font-weight: 700; line-height: 1.75; font-feature-settings: "palt"; text-wrap: balance; word-break: auto-phrase; }
+.y-koto { font-size: 15px; line-height: 1.85; } .y-koto .b-h { font-size: 14px; line-height: 1.6; color: var(--usu); } .y-koto .r-take:not(h2) { font-size: 15px; line-height: 1.85; }
+.y-ato { width: 100%; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--shaku) var(--ken); padding: calc(var(--shaku) * 1.5) 0 0; border-top: 1px solid var(--keisen); margin-top: var(--shaku); }
+.y-ato > .b-hito { flex: none; } .y-ato > .d-lead { flex: 1 1 24em; margin: 0; max-width: calc(var(--ken) * 7); } .y-ato .d-lead > * + * { margin-top: 8px; }
+html .m .y-atama .d-dai { max-width: none; line-height: 1.3; }
+
+/* 壁がすべる札 */
+.y-kae { display: flex; width: max-content; } .y-kae button { min-height: 44px; padding: 0 20px; font-size: 15px; font-weight: 700; background: var(--iro-yuka); box-shadow: inset 0 0 0 2px var(--sumi); transition: background-color var(--t2), color var(--t2); } .y-kae button + button { margin-left: -2px; } .y-kae button[aria-pressed="true"] { background: var(--sumi); color: #fff; } .y-kae button:not([aria-pressed="true"]):hover { background: var(--iro-hikari); box-shadow: inset 0 0 0 2px var(--sumi), inset 0 -5px 0 var(--sumi); } .y-kae button:active { opacity: .7; }
+
+/* 表題欄（図面の右下にある、あの枠）。図の言葉と数は、ここに字で置く */
+.y-hyo { background: var(--iro-kabe); border: 2px solid var(--sumi); font-size: 14px; line-height: 1.6; } .y-hyo .z-dai { font-size: 15px; line-height: 1.6; margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--keisen); }
+.m .y-hyo figcaption { margin: 0; padding: 8px 14px; border-top: 1px solid var(--keisen); font-size: 13px; line-height: 1.65; }
+.y-kagi { display: none; }
+.y-dl > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 0 14px; padding: 7px 14px; } .y-dl > div + div { border-top: 1px solid var(--keisen); } .y-dl dt { font-weight: 700; grid-row: 1 / span 9; } .y-dl dd { grid-column: 2; } .y-dl small, .y-ban small { font-size: 13px; color: var(--usu); } .y-dl dd > small:not(:first-child) { margin-left: .7em; }
+.y-dl.suu > div { grid-template-columns: 1fr auto; padding: 5px 14px; } .y-dl.suu dt { font-weight: 400; } .y-dl.suu dd { font-weight: 700; font-variant-numeric: tabular-nums; } .y-dl .futo { border-top: 2px solid var(--sumi) !important; } .y-dl .futo dt { font-weight: 700; } .y-dl .uchi { padding-left: 30px; } .y-dl .uchi + .uchi { border-top: 0; padding-top: 0; }
+.y-dl .an { border-top: 1.5px dashed var(--sumi) !important; }
+[data-n]::before { content: attr(data-n); display: inline-block; width: 1.5em; font-size: 13px; font-weight: 700; color: var(--usu); }
+.y-ban { counter-reset: b var(--n, 0); } .y-ban li { counter-increment: b; position: relative; padding: 4px 14px 4px 42px; } .y-ban li::before { content: counter(b, decimal-leading-zero); position: absolute; left: 14px; font-size: 13px; font-weight: 700; color: var(--usu); } .y-ban li + li { border-top: 1px solid var(--keisen); } .y-ban small { display: block; }
+.y-soto { padding: 5px 14px; border-block: 1.5px dashed var(--sumi); } .y-soto:first-child { border: 0; font-weight: 700; padding-bottom: 0; } .y-ban.an { border-top: 1.5px dashed var(--sumi); }
+.y-obizu { position: relative; padding: 26px 14px 12px; } .y-obizu > p { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); font-size: 13px; line-height: 1.4; } .y-obizu::before { content: ""; position: absolute; left: 50%; top: 26px; bottom: 12px; width: 2px; margin-left: -1px; background: var(--sumi); }
+.y-obizu li { position: relative; padding-top: 14px; } .y-obizu li::before { content: ""; position: absolute; top: 4px; left: calc(50% - var(--m) * .8%); width: calc((var(--m) + var(--a)) * .8%); height: 8px; background: linear-gradient(90deg, var(--iro-katage), var(--iro-katage)); box-shadow: inset 0 0 0 1.5px var(--sumi); } .y-obizu li:first-child { text-align: right; }
+.y-hikaku { width: 100%; font-variant-numeric: tabular-nums; } .y-hikaku :is(th, td) { padding: 7px 10px; vertical-align: middle; } .y-hikaku thead th { font-weight: 700; border-bottom: 1px solid var(--keisen); } .y-hikaku thead span { display: block; font-size: 13px; font-weight: 400; color: var(--usu); white-space: nowrap; } .y-hikaku tbody th { width: 3.4em; text-align: left; padding-left: 14px; } .y-hikaku tbody tr + tr > * { border-top: 1px solid var(--keisen); } .y-hikaku tbody td { text-align: center; font-size: 17px; font-weight: 700; } .y-hikaku .y-maru { display: inline-block; vertical-align: middle; margin-right: 8px; } .y-riyu { display: block; font-size: 13px; font-weight: 400; }
+.y-maru { overflow: visible; } .y-maru circle { fill: var(--iro-hikage); stroke: var(--sumi); stroke-width: 1.2; } .y-maru .c { fill: var(--sumi); }
+.y-narabi li { display: grid; gap: 4px; padding: 8px 14px; } .y-narabi li + li { border-top: 1px solid var(--keisen); } .y-narabi svg { width: 100%; max-width: 232px; height: auto; } p.y-riyu { padding: 6px 14px 8px; font-size: 14px; font-weight: 700; }
+.y-ki { display: grid; grid-template-columns: repeat(4, 1fr); } .y-ki li { padding: 6px 0; text-align: center; border-left: 1px solid var(--sumi); background: var(--iro-hikage); } .y-ki li:first-child { border-left: 0; } .y-ki .on { background: var(--iro-hikari); font-weight: 700; } .y-kiso { border-top: 1px solid var(--sumi); padding: 7px 14px; display: flex; flex-wrap: wrap; gap: 0 1.4em; }
+
+@media screen and (min-width: 900px) {
+  /* 壁：期末日が、画面を上から下までつらぬく。上の段は後ろへ、下の段は前へ長い */
+  html .m .y-kabe .d-dai { font-size: min(calc(var(--shaku) * 5.5), 6.1vw); } .y-kabe .y-mo .y-waku { inset: calc(var(--ue) + var(--shaku)) -4vw calc(var(--shaku) * 1) -4vw; }
+  .y-kabe .d-dai, .y-kabe .y-shu { grid-column: 1 / 6; } .y-kabe .y-shu { margin-top: var(--shaku) !important; } .y-kabe .y-koto { grid-column: 9 / -1; } .y-kabe .y-hyo { grid-column: 9 / -1; } .y-kabe .y-gamen { grid-template-rows: auto auto 1fr auto auto; } .y-kabe .y-koto { grid-row: 4; } .y-kabe .y-hyo { grid-row: 5; margin-top: var(--shaku); }
+  /* 帯：題は上に横1本、模型は下に横いっぱい */
+  html .m .y-obi .d-dai { font-size: min(calc(var(--shaku) * 4), 4.45vw); } .y-obi.d-atama .y-gamen { grid-template-rows: auto auto auto 1fr auto; } .y-obi .y-mo .y-waku { inset: 44% -3vw calc(var(--shaku) * 2) -3vw; }
+  .y-obi .y-shu { grid-column: 1 / 7; margin-top: var(--shaku) !important; } .y-obi .y-koto { grid-column: 8 / -1; grid-row: 3; margin-top: var(--shaku) !important; } .y-obi .y-hyo { grid-column: 9 / -1; grid-row: 5; }
+  /* 右：模型を左に大きく、題は右 */
+  html .m .y-migi .d-dai { font-size: min(calc(var(--shaku) * 3.25), 3.62vw); } .y-migi .y-mo .y-waku { inset: calc(var(--ue) + var(--han)) 45% calc(var(--shaku) * 5) -3vw; } .y-migi > .y-gamen > :is(.d-dai, .d-lead, .y-kae, .y-hyo) { grid-column: 8 / -1; } .y-migi .y-koto { margin-top: calc(var(--shaku) * 1.25) !important; } .y-migi .y-kae { margin-top: var(--shaku); } .y-migi .y-hyo { margin-top: var(--shaku); }
+  /* 斜め：長い部屋が、画面の外まで */
+  html .m .y-hashi .d-dai { font-size: min(calc(var(--shaku) * 3.5), 3.9vw); } .y-hashi .d-dai { grid-column: 1 / 8; } .y-hashi .y-shu { grid-column: 1 / 6; margin-top: var(--shaku) !important; } .y-hashi .y-gamen { grid-template-rows: auto auto auto 1fr auto; } .y-hashi .y-mo .y-waku { inset: 12% -6vw 4% -6vw; } .y-hashi .y-koto { grid-column: 1 / 5; grid-row: 5; align-self: end; } .y-hashi .y-hyo { grid-column: 9 / -1; grid-row: 5; align-self: end; }
+  /* 下：模型は上に横一列、題は左下 */
+  html .m .y-shita .d-dai { font-size: min(calc(var(--shaku) * 3.5), 3.9vw); } .y-shita .y-gamen { grid-template-rows: auto 1fr auto auto; } .y-shita .y-mo .y-waku { inset: calc(var(--ue) + var(--han)) 1vw 40% 1vw; } .y-shita .d-dai { grid-column: 1 / 8; grid-row: 3; } .y-shita .y-shu { grid-column: 1 / 8; grid-row: 4; margin-top: var(--shaku) !important; } .y-shita .y-koto { display: contents; } .y-shita .y-kae { grid-row: 2; align-self: end; margin-bottom: var(--shaku); } .y-shita .y-hyo { grid-column: 9 / -1; grid-row: 3 / 5; align-self: end; }
+  /* 図面：真上から見た図。左の壁が、その日 */
+  html .m .y-zumen .d-dai { font-size: min(calc(var(--shaku) * 3.25), 3.6vw); } .y-zumen .d-dai, .y-zumen .y-shu, .y-zumen .y-koto { grid-column: 1 / 5; } .y-zumen .y-shu { margin-top: var(--shaku) !important; } .y-zumen .y-shu p { font-size: calc(var(--shaku) * 1.25); } .y-zumen .y-koto { margin-top: var(--shaku) !important; } .y-zumen .y-mo .y-waku { inset: calc(var(--ue) + var(--shaku)) 0 24% 24%; } .y-zumen .y-hyo { grid-column: 6 / -1; grid-row: 5; align-self: end; } .y-zumen .y-gamen { grid-template-rows: auto auto auto auto 1fr; }
+  /* 左：題は左上、模型は右から下へ大きく */
+  html .m .y-hidari .d-dai { font-size: min(calc(var(--shaku) * 5), 5.5vw); } .y-hidari .d-dai { grid-column: 1 / 8; } .y-hidari .y-shu { grid-column: 1 / 6; margin-top: var(--shaku) !important; } .y-hidari .y-koto { grid-column: 1 / 5; margin-top: var(--shaku) !important; } .y-hidari .y-mo .y-waku { inset: 10% -4vw -6% 34%; } .y-hidari .y-hyo { grid-column: 1 / 5; margin-top: var(--shaku); }
+  /* 縦：廊下が、手前から奥まで */
+  html .m .y-tate .d-dai { font-size: min(calc(var(--shaku) * 4), 4.4vw); } .y-tate .y-mo .y-waku { inset: -4% 40% -4% -4vw; } .y-tate > .y-gamen > :is(.d-dai, .d-lead, .y-hyo) { grid-column: 8 / -1; } .y-tate .d-lead { margin-top: var(--shaku) !important; } .y-tate .y-hyo { margin-top: var(--shaku); }
+  /* 雁：部屋を、ななめにずらしてつなぐ。題は右上、分かることは左下 */
+  html .m .y-gan .d-dai { font-size: min(calc(var(--shaku) * 3.75), 4.1vw); } .y-gan .d-dai { grid-column: 6 / -1; } .y-gan .y-shu { grid-column: 7 / -1; margin-top: var(--shaku) !important; } .y-gan .y-shu p { font-size: calc(var(--shaku) * 1.25); } .y-gan .y-gamen { grid-template-rows: auto auto auto 1fr auto; } .y-gan .y-mo .y-waku { inset: calc(var(--ue) + var(--han)) 2vw var(--shaku) 2vw; } .y-gan .y-hyo { grid-column: 1 / 4; grid-row: 5; align-self: end; } .y-gan .y-koto { grid-column: 4 / 7; grid-row: 5; align-self: end; }
+  /* 村：10軒が、画面いっぱい */
+  html .m .y-mura .d-dai { font-size: min(calc(var(--shaku) * 8), 8.9vw); line-height: 1.1; } .y-mura .y-mo .y-waku { inset: 26% -3vw -8% -3vw; } .y-mura .y-shu { grid-column: 8 / -1; grid-row: 2; align-self: center; }
+  /* 家：全体を1枚に */
+  html .m .y-ie .d-dai { font-size: min(calc(var(--shaku) * 4), 4.4vw); } .y-ie .d-dai, .y-ie .d-lead { grid-column: 1 / 6; } .y-ie .y-shu { margin-top: var(--shaku) !important; } .y-ie .y-mo .y-waku { inset: 6% -4vw -4% 30%; }
+}
+@media screen and (max-width: 899px) {
+  .y-gamen { display: block; min-height: 0; } .y-gamen > .y-mo { position: relative; top: 0; height: min(92vw, 52svh); margin-top: var(--shaku); } .y-waku { inset: 4px 4vw 4px; }
+  html .m .y-atama .d-dai { font-size: min(calc(var(--shaku) * 2.25), 9vw); line-height: 1.4; } .y-shu p { font-size: 18px; line-height: 1.8; } .y-gamen > :is(.d-lead, .y-kae, .y-hyo) { margin-top: var(--shaku) !important; }
+  .m > .y-atama { padding-top: calc(var(--ue) + 4px); }
+}
+
+/* 頭の図の控え（JavaScript なし・印刷）では、線の図をそのまま見せる */
+html:not(.y-egaku) .y-mo { pointer-events: none !important; }

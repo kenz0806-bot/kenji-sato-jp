@@ -12,7 +12,7 @@ const F = v => Math.round(v * 100) / 100;
 const senAtsume = (l, i, j) => [...new Set([0, 100, ...l.flatMap(r => [F(r[i]), F(r[i] + r[j])])])].sort((a, b) => a - b).filter((v, k, a) => !k || v - a[k - 1] > .05);
 const ban = (S, v) => { let k = 0; S.forEach((s, i) => { if (Math.abs(s - v) < Math.abs(S[k] - v)) k = i; }); return k + 1; };
 const hachi = (r, [X, Y]) => `${ban(Y, r[1])}/${ban(X, r[0])}/${ban(Y, r[1] + r[3])}/${ban(X, r[0] + r[2])}`;
-const haba = S => S.slice(1).map((v, k) => `minmax(0,${F(v - S[k])}fr)`).join(' '), taka = (S, a) => S.slice(1).map((v, k) => a ? `minmax(auto,calc(var(--H)*${String(Math.round((v - S[k]) * 100) / 1e4).replace(/^0/, '')}))` : `minmax(auto,${F(v - S[k])}fr)`).join(' ');
+const haba = S => S.slice(1).map((v, k) => `minmax(0,${F(v - S[k])}fr)`).join(' '), taka = (S, a) => S.slice(1).map((v, k) => a ? `minmax(min-content,calc(var(--H)*${String(Math.round((v - S[k]) * 100) / 1e4).replace(/^0/, '')}))` : `minmax(auto,${F(v - S[k])}fr)`).join(' ');
 const taishou = (men, k) => {                                                    // 180度回して色を入れかえた形が、もとと同じか
   const N = 64, iro = (x, y) => { let c = ''; for (const m of men) { const r = m[k]; if (r && !m.ue && x >= r[0] && x < r[0] + r[2] && y >= r[1] && y < r[1] + r[3]) c = m.c; } return c; };
   let warui = 0, ai = 0; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const x = (i + .5) * 100 / N, y = (j + .5) * 100 / N, a = iro(x, y), b = iro(100 - x, 100 - y); if (a === 'ai') ai++; if (!a || !b || a === b) warui++; }
@@ -29,8 +29,8 @@ const kumu = (men, o = {}) => {
   men.forEach(m => {
     if (m.li === undefined) tojiru(); else if (ima === undefined) out.push(`<${o.narabi || 'ol'} class="tsutsu"><li class="tsutsu">`); else if (m.li !== ima) out.push('</li><li class="tsutsu">');
     ima = m.li;
-    const s = `--a:${m.pc ? hachi(m.pc, G[0]) : 'auto'};--h:${m.sp ? hachi(m.sp, G[1]) : 'auto'}${at && m.pc ? ';--y:' + m.pc[3] : ''}${at && m.sp ? ';--z:' + m.sp[3] : ''}${m.st ? ';' + m.st : ''}`, t = m.tag || 'div';
-    out.push(`<${t}${H.at({ class: ['men', m.c, m.cls, !m.pc && 'sp-dake', !m.sp && 'pc-dake'].filter(Boolean).join(' '), style: s, 'aria-hidden': m.n ? undefined : 'true', ...m.at })}>${m.n || ''}</${t}>`);
+    const s = `--a:${m.pc ? hachi(m.pc, G[0]) : 'auto'};--h:${m.sp ? hachi(m.sp, G[1]) : 'auto'}${m.st ? ';' + m.st : ''}`, t = m.tag || 'div';
+    out.push(`<${t}${H.at({ class: ['men', m.c, at && m.ue && 'ue', m.cls, !m.pc && 'sp-dake', !m.sp && 'pc-dake'].filter(Boolean).join(' '), style: s, 'aria-hidden': m.n ? undefined : 'true', ...m.at })}>${m.n || ''}</${t}>`);
   });
   tojiru(); const naka = out.join('\n');
   return `<${o.tag || 'div'}${H.at({ class: ['e', o.cls].filter(Boolean).join(' '), id: o.id, style: st + (o.st ? ';' + o.st : ''), ...o.at })}>\n${naka}\n</${o.tag || 'div'}>`;
@@ -151,7 +151,9 @@ const kaidan = (items, naka, o = {}) => {
 const PG = {};                                                                  // ページごとの組み立て
 export const buhin = {};
 // 語の途中で折れると読みにくい言葉を、つなぐ（タグの中は触らない）
-const NW = /J-SOX|N-[123]期?|PwC Japan|有価証券(?:報告書|届出書|上場規程)|有限責任監査法人|[ⅠⅡⅢⅣ] ?\d+\.\(\d+\)(?:の\d+)?|https?:\/\/www\.kenji-sato\.jp\/?|M&amp;A|R601\.6項|東京証券取引所|第\d+条(?:の\d+)?(?:第\d+項)?(?:第\d+号)?|第\d+[項号]|\d+年\d+月(?:\d+日|期)?|\d+月\d+日|約?\d[\d,.]*(?:[〜～]\d+)?(?:年度|年間?|か月|週間|営業日|日間?|時間|分|人|件|枚|社|回|段階|つ|％|円|期)(?:以内|以上|以下|前|後)?/g;
+// 文節のまとまりを、n個目で2行に分ける
+const futaGyou = (h, n) => { let k = 0; return '<span class="gyo">' + h.replace(/<span class="nb">/g, m => (k++ === n ? '</span><span class="gyo">' : '') + m) + '</span>'; };
+const NW = /近畿税理士会 所属|J-SOX|N-[123]期?|PwC Japan|有価証券(?:報告書|届出書|上場規程)|有限責任監査法人|[ⅠⅡⅢⅣ] ?\d+\.\(\d+\)(?:の\d+)?|https?:\/\/www\.kenji-sato\.jp\/?|M&amp;A|R601\.6項|東京証券取引所|第\d+条(?:の\d+)?(?:第\d+項)?(?:第\d+号)?|第\d+[項号]|\d+年\d+月(?:\d+日|期)?|\d+月\d+日|約?\d[\d,.]*(?:[〜～]\d+)?(?:年度|年間?|か月|週間|営業日|日間?|時間|分|人|件|枚|社|回|段階|つ|％|円|期)(?:以内|以上|以下|前|後)?/g;
 const tsunagu = h => h.split(/(<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<select[\s\S]*?<\/select>|<textarea[\s\S]*?<\/textarea>|<[^>]+>)/).map(t => t[0] === '<' ? t : t.replace(NW, m => `<span class="nw">${m}</span>`)).join('');
 // 質問の題は、文節で折る
 const toiOri = h => h.replace(/(<strong class="k-dai">)([\s\S]*?)(<\/strong>)/g, (m, a, t, z) => a + H.nb(t, { nagasa: 12 }) + z);
@@ -236,7 +238,7 @@ PG['ai'] = p => {
     setsu(s1, ryoumen(s1, '定型作業を任せ、', '判断に時間を使う') + futatsu(koumoku(t1, 'm4'), koumoku(t2, 'm4')) + `<div class="ryou-dai"><h3 class="m4" id="${f[0].id}"><span class="ai">${f[0].kire[0]}</span><span class="ka">${f[0].kire[1]}</span></h3></div>` + futatsu(koumoku(m1, ''), koumoku(m2, ''), 'ato')
       + `<div class="nimen hikui it-men" style="--x:38%"${H.at({ id: it.id })}><div class="ka naka-shita"><h3 class="m3">${H.dai(it.q, ['業務に必要な', '機能と、情報の', '扱い方'])}</h3>${H.block(it.a[0])}</div><div class="ai naka-shita">${H.blocks(it.a.slice(1))}</div></div><div class="soe ka">${H.block({ type: 'faq', role: 'detail', items: [f[2]] })}${H.block(dls[1])}</div>`),
     setsu(sc, bamen(sc, { gyaku: true, x: 56 })),
-  ].join('\n')) + owari(p) + '<script src="js/gyoumu-dougu.js" defer></script>';
+  ].join('\n')) + owari(p) + '<script src="js/gyoumu-shiryou.js" defer></script>';
 };
 
 // ── AUP業務：大きな「結果」。返すと「結論」になる ────────────────────
@@ -286,7 +288,7 @@ PG['outside-cfo'] = p => {
     douguShiryou(),
     setsu(s3, nimen(mida(s3), H.blocks(s3.blocks), { x: 38, cls: 'hikui', ca: 'naka-shita' })),
     setsu(s4, taiwa(s4, { x: [40, 60] })),
-  ].join('\n')) + owari(p) + '<script src="js/gyoumu-dougu.js" defer></script>';
+  ].join('\n')) + owari(p) + '<script src="js/gyoumu-shiryou.js" defer></script>';
 };
 // 道具：会議の資料を減らす
 const douguShiryou = () => {
@@ -372,7 +374,7 @@ PG['fraud-investigation'] = p => {
     douguWakeru(),
     setsu(s5, shitsumon2(s5)),
     kr ? setsu(kr, `<div class="nimen hikui" style="--x:38%"><div class="ka naka-shita">${mida(kr, { cls: 'm4' })}</div><div class="ai kanren-gyou">${H.blocks(kr.blocks)}</div></div>`) : '',
-  ].join('\n')) + owari(p) + '<script src="js/gyoumu-dougu.js" defer></script>';
+  ].join('\n')) + owari(p) + '<script src="js/gyoumu-shiryou.js" defer></script>';
 };
 // 道具：分かったことと、まだのことを分ける（自由に書く欄は置かない。何も残さない）
 const douguWakeru = () => dougu({ na: 'wakeru', dai: '分かったことと、まだのことを分ける', kire: ['分かったことと、', 'まだのことを分ける'], x: 50,
@@ -414,7 +416,7 @@ PG['about'] = p => {
 PG['profile'] = p => {
   const [ja, en] = p.sections, ld = p.hero.lead;
   const men = [
-    { c: 'ai', pc: [0, 0, 50, 100], sp: [0, 0, 50, 100], cls: 'na-men', n: `${michi(p)}<h1 class="tategaki" style="--ji:${[...p.hero.h1].length}">${p.hero.h1}</h1>` },
+    { c: 'ai', pc: [0, 0, 50, 100], sp: [0, 0, 50, 100], cls: 'na-men', n: `${michi(p)}<h1 class="tategaki" style="--ji:4.4">${p.hero.h1}</h1>` },
     { c: 'ka', pc: [50, 0, 50, 100], sp: [50, 0, 50, 100], cls: 'na-men migi', n: `<p class="tategaki" lang="en">${ld[0].html}</p>` },
     { c: 'ka', pc: [37.5, 19, 25, 62], sp: [25, 31, 50, 36], ue: true, cls: 'shashin', n: shashin() },
     { c: 'ka', pc: [62.5, 81, 37.5, 19], sp: [50, 86, 50, 14], ue: true, cls: 'naka-shita kuwashii', n: ld.slice(1).map(b => H.block(b)).join('') },
@@ -440,9 +442,9 @@ PG['candidate'] = p => {
   const [s1, s2, s3, s4, s6, s8, s7] = p.sections, pdf = s8.blocks[0].items.find(i => /pdf/.test(i.href || '')), kz = (l, j, s) => `<p class="ko-fuda">${l}</p><p class="ko-ji">${j}</p><p class="ko-soe">${s}</p>`;
   const men = [
     { c: 'ai', pc: [0, 0, 50, 34], sp: [0, 0, 100, 21], cls: 'dai-men', n: `${michi(p)}<h1><span class="m2">佐藤 健司</span> <span class="m4">${H.nb('社外監査役候補者プロフィール')}</span><span class="vh" lang="en"> ${p.hero.en}</span></h1>` },
-    { c: 'ka', pc: [50, 0, 50, 34], sp: [0, 21, 100, 13], cls: 'naka-shita', n: leadP(p) },
-    { c: 'ka', pc: [0, 34, 50, 32], sp: [0, 34, 100, 12], cls: 'ko-men', n: kz('公認会計士 登録番号', '40449', '税理士（近畿税理士会）') },
-    { c: 'ai', pc: [50, 34, 50, 32], sp: [0, 46, 100, 20], cls: 'ko-men', n: kz('PwC Japan<span class="nb">有限責任監査法人</span>', '約9年', '上場企業の財務諸表監査と内部統制監査（J-SOX）に従事') },
+    { c: 'ka', pc: [50, 0, 50, 34], sp: [0, 21, 100, 12], cls: 'naka-shita', n: leadP(p) },
+    { c: 'ka', pc: [0, 34, 50, 32], sp: [0, 33, 100, 12], cls: 'ko-men', n: kz('公認会計士 登録番号', '40449', '税理士（近畿税理士会）') },
+    { c: 'ai', pc: [50, 34, 50, 32], sp: [0, 45, 100, 21], cls: 'ko-men', n: kz('PwC Japan<span class="nb">有限責任監査法人</span>', '約9年', '上場企業の財務諸表監査と内部統制監査（J-SOX）に従事') },
     { c: 'ai', pc: [0, 66, 50, 34], sp: [0, 66, 100, 17], cls: 'ko-men', n: kz('現場責任者', '統括主査', '監査の計画と現場の指揮、監査チームのマネジメント') },
     { c: 'ka', pc: [50, 66, 50, 34], sp: [0, 83, 100, 17], cls: 'naka-shita ko-iku', n: `<p>${H.a ? H.a(pdf, pdf.t, { class: 'tobira' }) : `<a class="tobira" href="${pdf.href}" target="_blank" rel="noopener">${pdf.t}</a>`}</p><p><a class="ln" href="#s8">このページを紹介に使う</a></p>` },
   ];
@@ -481,7 +483,7 @@ PG['outside-auditor'] = p => {
   const [s3, s5, s6] = p.sections, ld = p.hero.lead, I = s3.blocks.find(b => b.type === 'ul').items, fq = s3.blocks.find(b => b.type === 'faq').items[0], A = fq.a, G = [[50, 0], [75, 0], [0, 1], [25, 1], [50, 1], [75, 1], [0, 2]], hito = s6.blocks.find(b => b.type === 'person'), k0 = [30, 40, 30];
   const men = [{ c: 'ai', pc: [0, 0, 50, 33.33], sp: [0, 0, 100, 24], cls: 'dai-men sj-dai', n: `${michi(p)}<h1 class="m2">${H.dai(p.hero.h1, ['社外監査役の', '就任のご相談'])}<span class="vh" lang="en"> ${p.hero.en}</span></h1>` }];
   I.forEach((i, k) => { const [x, y] = G[k], c = iro(x / 25, y, 'ai'), id = 'sj' + k; men.push({ ...futae(c, `<a class="fuda-oshi" href="#auditor-liability" data-kaesu="#${id}"><strong class="m4">${H.dai(i.html)}</strong>${masu}</a>`, `<div class="fuda-ura"><small>${T(i.html)}</small>${H.block(A[k])}<button type="button" data-kaesu="#${id}" class="modosu" aria-label="${T(i.html)}：表に戻す">${masu}</button></div>`, { id }), li: k, pc: [x, F(33.33 * y), 25, 33.34], sp: [50 * (k % 2), F(24 + 13.5 * (k >> 1)), 50, 13.5] }); });
-  men.push({ c: 'ka', pc: [25, 66.67, 25, 33.33], sp: [50, 64.5, 50, 13.5], cls: 'naka-shita sj-iku', n: H.block(ld[2]) }, { c: 'ka', pc: [50, 66.67, 50, 33.33], sp: [0, 78, 100, 22], cls: 'shu-men', n: `<p class="m4">${H.dai(ld[1].html, ['就任の可否は、', '会社との関係や', '期待される役割を', '確認したうえで', '判断します。'])}</p>` });
+  men.push({ c: 'ka', pc: [25, 66.67, 25, 33.33], sp: [50, 64.5, 50, 13.5], cls: 'naka-shita sj-iku', n: H.block(ld[2]) }, { c: 'ka', pc: [50, 66.67, 50, 33.33], sp: [0, 78, 100, 22], cls: 'shu-men', n: `<p class="m4">${futaGyou(H.dai(ld[1].html, ['就任の可否は、', '会社との関係や', '期待される役割を', '確認したうえで', '判断します。']), 2)}</p>` });
   men[men.length - 2].c = 'ka'; if (iro(1, 2, 'ai') !== 'ka') men[men.length - 2].c = iro(1, 2, 'ai');
   // 就任までの道：3つは一緒に、そこから先の4つは貴社で
   const D = [['ご相談', 0], ['就任前の確認', 0], ['お引き受けの可否', 0], ['選任議案への同意', 1], ['株主総会の決議', 1], ['就任の承諾', 1], ['変更の登記', 1]];
@@ -497,12 +499,12 @@ PG['outside-auditor'] = p => {
 PG['internal-audit'] = p => {
   const [na, s0, s1, s2, s3, s4, s5] = p.sections, st = s0.blocks.find(b => b.role === 'dankai'), I = st.items, hyou = s0.blocks.find(b => b.type === 'faq').items[0].a.find(b => b.type === 'table').rows, sum = nuku(na, b => b.role === 'sum'), [m1, m2] = bun2(sum.html);
   const go = [['計画', 1], ['承認', 2], ['資料', 2], ['実施', 1], ['報告', 1], ['改善', 2]], men = [
-    { c: 'ai', pc: [0, 0, 27, 100], sp: [0, 0, 100, 26.5], cls: 'dai-men tate-dai', n: michi(p) + h1(p, 'm2 tategaki', ['内部監査の', '外部委託']) },
-    { c: 'ka', pc: [73, 0, 27, 100], sp: [0, 73.5, 100, 26.5], cls: 'tate-shu', n: `<p class="tategaki">${H.dai(m1, ['目指すのは、', '仕組みで、誰も', '悪者にならない状態。'])}</p>` },
+    { c: 'ai', pc: [0, 0, 27, 100], sp: [0, 0, 100, 28.5], cls: 'dai-men tate-dai', n: michi(p) + h1(p, 'm2 tategaki', ['内部監査の', '外部委託']) },
+    { c: 'ka', pc: [73, 0, 27, 100], sp: [0, 71.5, 100, 28.5], cls: 'tate-shu', n: `<p class="tategaki">${H.dai(m1, ['目指すのは、', '仕組みで、誰も', '悪者にならない状態。'])}</p>` },
   ];
   go.forEach(([t, r], k) => {
     const x = k % 2, y = k >> 1, c = iro(x, y, 'ka'), id = 'na' + k, row = hyou[y], dare = r === 1 ? '当事務所' : '貴社';
-    men.push({ ...futae(c, `<a class="go-oshi" href="#${I[y].id}" data-kaesu="#${id}"><small>${dare}</small><strong class="go">${t}</strong>${masu}</a>`, `<div class="fuda-ura"><small>${dare}</small><p>${row[r].html}</p><a class="ln" href="#${I[y].id}">${T(I[y].title)}を、くわしく見る</a><button type="button" data-kaesu="#${id}" class="modosu" aria-label="${t}：表に戻す">${masu}</button></div>`, { id, tsui: 'na' + (5 - k), jiku: x ? '' : '' }), pc: [27 + 23 * x, y * 33.34, 23, 33.33], sp: [50 * x, F(26.5 + 15.667 * y), 50, 15.67] });
+    men.push({ ...futae(c, `<a class="go-oshi" href="#${I[y].id}" data-kaesu="#${id}"><small>${dare}</small><strong class="go">${t}</strong>${masu}</a>`, `<div class="fuda-ura"><small>${dare}</small><p>${row[r].html}</p><a class="ln" href="#${I[y].id}">${T(I[y].title)}を、くわしく見る</a><button type="button" data-kaesu="#${id}" class="modosu" aria-label="${t}：表に戻す">${masu}</button></div>`, { id, tsui: 'na' + (5 - k), jiku: x ? '' : '' }), pc: [27 + 23 * x, y * 33.34, 23, 33.33], sp: [50 * x, F(28.5 + 14.333 * y), 50, 14.34] });
   });
   const atama = kumu(men, { tag: 'header', cls: 'atama a-iaudit', na: '頭' });
   const ps = s2.blocks.filter(b => b.type === 'p'), hito = s2.blocks.find(b => b.type === 'person'), lk = s2.blocks.find(b => b.type === 'links'), f2 = s2.blocks.find(b => b.type === 'faq'), f0 = s0.blocks.find(b => b.type === 'faq'), p0 = s0.blocks.filter(b => b.type === 'p');
@@ -690,12 +692,12 @@ PG['consolidated-closing'] = p => {
   const [na, s2, s1, s3, s4] = p.sections, st = s2.blocks.find(b => b.role === 'dankai'), I = st.items, sum = nuku(na, b => b.role === 'sum');
   const f = (k, c, pc, sp) => ({ ...futae(c, fudaOmote(I[k], 'rk' + k, '', k === 3 ? ['連結キャッシュ・', 'フロー計算書'] : null), fudaUra(I[k], I[k].io[1], 'rk' + k), { id: 'rk' + k, tsui: 'rt' + k }), pc, sp }), t = (k, c, pc) => ({ ...futae(c, '', fudaUra(I[k], I[k].io[0]), { id: 'rt' + k, tsui: 'rk' + k }), pc, sp: null });
   const A = 34, B = 16, men = [
-    { c: 'ai', pc: [0, 0, 72, A], sp: [0, 0, 86, 30], cls: 'dai-men', n: michi(p) + h1(p, 'm2', ['連結決算の', '支援']) }, { c: 'ka', pc: [72, 0, 28, A], sp: [86, 0, 14, 30] },
+    { c: 'ai', pc: [0, 0, 72, A], sp: [0, 0, 86, 24], cls: 'dai-men', n: michi(p) + h1(p, 'm2', ['連結決算の支援']) }, { c: 'ka', pc: [72, 0, 28, A], sp: [86, 0, 14, 24] },
     f(0, 'ai', [0, A, 28, B], null), f(1, 'ka', [28, A, 24, B], null), f(2, 'ka', [52, A, 24, B], null), f(3, 'ka', [76, A, 24, B], null),
     t(3, 'ai', [0, A + B, 24, B]), t(2, 'ai', [24, A + B, 24, B]), t(1, 'ai', [48, A + B, 24, B]), t(0, 'ka', [72, A + B, 28, B]),
-    { c: 'ai', pc: [0, 66, 28, A], sp: [0, 70, 14, 30], cls: 'naka-shita', n: `<div class="pc-dake2">${leadP(p)}${taishouSha(p)}</div>` }, { c: 'ka', pc: [28, 66, 72, A], sp: [14, 70, 86, 30], cls: 'shu-men', st: '--d3p:min(3.6vw,6.8svh);--d3s:25px', n: `<p class="m3">${H.dai(sum.html, ['子会社の報告から', '連結の仕訳まで、数字の根拠を', 'たどれるようにします。'])}</p>` },
+    { c: 'ai', pc: [0, 66, 28, A], sp: [0, 76, 14, 24], cls: 'naka-shita', n: `<div class="pc-dake2">${leadP(p)}${taishouSha(p)}</div>` }, { c: 'ka', pc: [28, 66, 72, A], sp: [14, 76, 86, 24], cls: 'shu-men', st: '--d3p:min(3.6vw,6.8svh);--d3s:25px', n: `<p class="m3">${H.dai(sum.html, ['子会社の報告から', '連結の仕訳まで、数字の根拠を', 'たどれるようにします。'])}</p>` },
   ];
-  I.forEach((i, k) => { const y = 30 + 10 * k, a = [30, 86, 14, 70][k]; men.push({ c: 'ai', sp: [0, y, a, 10], cls: 'yubi', n: a > 50 ? `<a href="#${i.id}">${H.nb(i.title)}</a>` : '' }, { c: 'ka', sp: [a, y, 100 - a, 10], cls: 'yubi', n: a < 50 ? `<a href="#${i.id}">${H.nb(i.title)}</a>` : '' }); });
+  I.forEach((i, k) => { const y = 24 + 13 * k, a = [30, 86, 14, 70][k]; men.push({ c: 'ai', sp: [0, y, a, 13], cls: 'yubi', n: a > 50 ? `<a href="#${i.id}">${H.nb(i.title)}</a>` : '' }, { c: 'ka', sp: [a, y, 100 - a, 13], cls: 'yubi', n: a < 50 ? `<a href="#${i.id}">${H.nb(i.title)}</a>` : '' }); });
   const atama = kumu(men, { tag: 'header', cls: 'atama a-renketsu', na: '頭' });
   const han = `<div class="han-zu" aria-hidden="true"><div class="kami mae"><span>明細</span><i></i><i></i><i></i><i></i></div><div class="kami ato"><span>明細</span><i></i><i></i><i></i><i></i><b>照合に使った版</b></div></div>`;
   const ps = s2.blocks.filter(b => b.type === 'p'), gai = s2.blocks.filter(b => b.type === 'dl').pop(), hito = s3.blocks.find(b => b.type === 'person'), p3 = s3.blocks.find(b => b.type === 'p'), f3 = s3.blocks.find(b => b.type === 'faq');

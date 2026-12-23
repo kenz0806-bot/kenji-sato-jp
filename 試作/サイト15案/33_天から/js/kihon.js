@@ -21,7 +21,7 @@
   }
   W.addEventListener('scroll', function () { if (!tanomi) tanomi = requestAnimationFrame(okuri); }, { passive: true }); W.addEventListener('resize', function () { hakaru(); okuri(); }); W.addEventListener('load', function () { hakaru(); okuri(); });
   if (W.ResizeObserver) new ResizeObserver(hakaru).observe(D.body); hakaru(); okuri();
-  // 目盛りの上を、いつも同じ速さで降りる（画面の送りには、つられない）
+  // 目盛りの上の小さな物
   var hito = q('.me-hito'), koko = 0, HAYA = (W.Ten ? Ten.HAYA : .045) * Math.min(W.innerHeight, W.innerWidth * .66);
   if (hito) setInterval(function () { if (D.hidden || !ugoki() || W.__manual) return; koko = Math.min(mP, koko + HAYA * .5); hito.style.transform = 'translateY(' + (koko / mP * mM).toFixed(1) + 'px)'; W.__koko = koko; }, 500);
 
@@ -42,7 +42,7 @@
     mt = setTimeout(function () { KS.sagasu(w, 12).then(function (L) { if (b !== ban) return; kk.textContent = ''; L.forEach(function (x) { var li = D.createElement('li'), a = D.createElement('a'), g = D.createElement('strong'), k = D.createElement('span'); a.href = x.href; shirushi(g, x.dai + (x.setsu && x.setsu !== x.dai ? '　' + x.setsu : ''), w); shirushi(k, x.nuki || '', w); a.appendChild(g); a.appendChild(k); li.appendChild(a); kk.appendChild(li); }); kk.hidden = !L.length; hy.hidden = !!L.length; kz.textContent = L.length ? L.length + '件' : '見つかりませんでした。'; }).catch(function () { kk.hidden = true; hy.hidden = false; kz.textContent = '読み込めませんでした。下の一覧から選べます。'; }); }, 140);
   });
 
-  // ── ページの上へ：物は、来た時と同じ速さで昇っていく ──
+  // ── ページの上へ ──
   Q('a[href="#top"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); if (sora && sora.noboru) sora.noboru(); W.scrollTo({ top: 0, behavior: ugoki() ? 'smooth' : 'auto' }); q('.a-na a').focus({ preventScroll: true }); }); });
 
   // ── ページの移り方：高さの差だけ、上か下へ流れる ──

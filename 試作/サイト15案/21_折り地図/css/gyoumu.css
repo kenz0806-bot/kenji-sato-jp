@@ -1,0 +1,176 @@
+/* 業務の側。最初の画面は、そのページの中身を刷った1枚の紙。大きさは、1列の幅 --w ひとつから出す */
+.tsutsumi-waku { display: none }
+
+/* ---- 頭 ---- */
+main.m > .g-atama { padding: calc(var(--atama) + 26px) 0 0; margin-bottom: calc(var(--w) * .5); min-height: calc(var(--gh, 520) * var(--w) / 100 + 24px) }
+.g-atama > .d-michi, .g-atama > .d-label, .g-atama > .d-dai, .g-atama > .d-dai2, .g-atama > .d-en, .g-atama > .d-lead { position: relative; z-index: 2 }
+.g-atama .d-label { margin-top: 30px }
+.g-atama .d-lead { margin-top: 30px; max-width: calc(4.5 * var(--w)); font-size: 17px; line-height: 1.95 }
+.g-atama .d-lead .b-dl { font-size: 15px; margin-top: 22px } .g-atama .d-lead .b-dl > div { display: block; padding: 12px 0; border: 0; border-top: 1px solid var(--asen) }
+.g-atama .d-lead .b-dl dt { font-size: 14px; font-weight: 400 }
+.g-ba { position: absolute; z-index: 3; top: 0; left: calc(50% - 6 * var(--w)); width: calc(12 * var(--w)); height: 100%; pointer-events: none }
+.g-ba.aite { z-index: 8 }
+.g-dai { position: relative; width: 1200px; height: calc(var(--gh) * 1px); transform-origin: 0 0; scale: tan(atan2(calc(12 * var(--w)), 1200px)); --fb: 20px; --fs: 14px; --fa: 15px }
+.g-kage { position: absolute; left: -400px; top: -300px; width: 2100px; height: 1700px; filter: blur(17px); opacity: .4 } .g-kage i { position: absolute; inset: 0; background: #1a0208; clip-path: var(--k1) }
+.g-kami { position: absolute; inset: 0; filter: drop-shadow(0 1px 0 rgba(233, 214, 220, .55)) drop-shadow(0 1.5px 0 rgba(120, 70, 86, .5)) }
+.g-m { position: absolute; left: 0; top: 0; width: var(--mw1); height: var(--mh1); --ue: var(--ue1); --si: var(--si1); transform: var(--a1); transform-origin: 0 0; background-color: var(--i1); clip-path: var(--c1); z-index: var(--z1); color: var(--enji); pointer-events: auto; line-height: 1.5 }
+.g-m.g-i1:where(:not(.shiro)) { color: #fff }
+/* 折り目：山は擦れて白く、谷は沈む。紙の目は、ごく薄く */
+.g-m::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(255, 255, 255, .5) 0, rgba(255, 255, 255, 0) 2.5px, rgba(255, 255, 255, 0) calc(100% - 20px), rgba(60, 8, 26, .07) calc(100% - 3px), rgba(60, 8, 26, .18)), repeating-linear-gradient(178deg, rgba(100, 29, 53, .018) 0 1px, transparent 1px 3px, rgba(255, 255, 255, .03) 3px 4px, transparent 4px 7px) }
+.g-m.g-i1::before { background: linear-gradient(90deg, rgba(255, 233, 240, .34) 0, rgba(255, 255, 255, 0) 2.5px, rgba(255, 255, 255, 0) calc(100% - 20px), rgba(26, 2, 10, .12) calc(100% - 3px), rgba(26, 2, 10, .3)), repeating-linear-gradient(178deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 3px, rgba(20, 2, 10, .04) 3px 4px, transparent 4px 7px) }
+.g-m:last-child::after { content: ""; position: absolute; right: 0; bottom: 0; width: 34px; height: 34px; background: linear-gradient(135deg, #fff, var(--ura) 38%, #b98a99 50%, transparent 50.5%); filter: drop-shadow(-3px -3px 4px rgba(38, 3, 15, .3)) }
+.g-m.ura > * { visibility: hidden }
+.g-ji { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; padding: calc(var(--ue) + 15px) 14px calc(var(--si) + 12px) 17px; color: inherit; text-decoration: none; background-image: none }
+.d-atama a.g-ji { color: inherit; background-image: none } .g-ji:focus-visible { outline: 3px solid currentColor; outline-offset: -8px }
+.g-ji small { font-size: var(--fs); line-height: 1.5; opacity: .86 } .g-ji b { font-size: var(--fb); font-weight: 400; line-height: 1.42; font-feature-settings: "palt" } .g-ji span:not(.nb) { font-size: var(--fa); margin-top: 6px }
+@media (hover: hover) { a.g-ji:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em } }
+/* 読んだページの面は、裏の色が透ける */
+.g-m:has(> a[data-yonda])::before { background: linear-gradient(90deg, rgba(255, 255, 255, .4) 0, transparent 2.5px), linear-gradient(rgba(233, 190, 204, .2), rgba(233, 190, 204, .2)) }
+/* 引く所：右下の角。ここだけ */
+.g-tsumami { position: absolute; left: var(--x1); top: var(--y1); z-index: 60; width: 72px; height: 72px; margin: -52px 0 0 -52px; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; color: #fff }
+.g-tsumami.nigiri { cursor: grabbing } .g-tsumami > span { position: absolute; right: 16px; top: 62px; white-space: nowrap; font-size: 15px; line-height: 1.5; border-bottom: 1px solid currentColor; transition: opacity var(--ko) } .g-tsumami[aria-expanded=true] > span { opacity: 0 }
+.g-tsumami:focus-visible { outline: 2px solid currentColor; outline-offset: -2px } html:not(.js) .g-tsumami { display: none }
+/* 引くと、題の上まで広がる。うしろは、机の色に沈む */
+.g-atama::after { content: ""; position: absolute; z-index: 5; inset: 0 0 calc(var(--nana) * var(--w)); background: var(--enji-fuka); opacity: 0; pointer-events: none; transition: opacity var(--chu) } .g-atama:has(.g-ba.aite)::after { opacity: .72 }
+
+@media (min-width: 1100px) {
+  .g-a-ue > * { grid-column: 2 / span 7 } .g-a-ue { grid-template-rows: auto auto auto 1fr }
+  .g-a-ue > .d-lead { grid-column: 9 / span 5; grid-row: 1 / span 5; align-self: start; margin-top: 4px; max-width: none }
+  .g-a-hidari > * { grid-column: 9 / span 5 } .g-a-hidari > .d-lead { max-width: none }
+  .g-a-migi > .d-dai { white-space: nowrap }
+}
+
+/* 面ごとの字 */
+[data-p=services] .g-dai { --fb: 18px } [data-p=services] .omo { --fb: 22px }
+[data-p=closing-improvement] .g-dai { --fs: 23px; --fb: 18px } [data-p=closing-improvement] .g-ji { padding-top: 26px } [data-p=closing-improvement] .g-ji small { opacity: 1; font-weight: 300; margin-bottom: 12px } [data-p=closing-improvement] .fuda { --fs: 14px; --fb: 23px }
+[data-p=jsox-ipo] .g-dai { --fb: 16px } [data-p=jsox-ipo] .omo { --fb: 20px; --fs: 19px } [data-p=jsox-ipo] .g-ji { padding-right: 10px } [data-p=jsox-ipo] .nokoru { --fb: 15px }
+[data-p=ipo-preparation] .g-dai { --fb: 18px } [data-p=ipo-preparation] .ki { --fb: 40px; --fs: 14px } [data-p=ipo-preparation] .ki b { font-weight: 200; order: -1 } [data-p=ipo-preparation] .nokoru { --fb: 16px }
+[data-p=ipo-preparation] .g-m.g-i1 { color: var(--enji) } [data-p=consolidated-closing] .omo { --fb: 21px; --fs: 18px } [data-p=consolidated-closing] .nokoru { --fb: 16px }
+[data-p=internal-audit] .g-dai { --fb: 18px; --fs: 14px }
+[data-p=lease-accounting] .g-dai { --fb: 25px } [data-p=lease-accounting] .g-ji { justify-content: center; padding: 0 26px } [data-p=lease-accounting] .g-ji b { font-weight: 300 } [data-p=lease-accounting] .fuda { --fb: 20px }
+[data-p=outside-cfo] .g-dai { --fb: 37px } [data-p=outside-cfo] .g-ji { justify-content: flex-end; padding: 30px 26px 34px } [data-p=outside-cfo] .g-ji b { font-weight: 200 }
+.kezuru { background-image: repeating-linear-gradient(transparent 0 25px, rgba(100, 29, 53, .3) 25px 26px), linear-gradient(90deg, transparent 0 12px, rgba(100, 29, 53, .16) 12px calc(100% - 12px), transparent calc(100% - 12px)); background-size: 100% 26px, 100% 26px }
+[data-p=aup] .g-dai { --fb: 50px; --fs: 17px } [data-p=aup] .g-ji { padding: 30px 30px } [data-p=aup] .g-ji b { font-weight: 200; order: -1; margin-bottom: 6px }
+[data-p=ai] .g-dai { --fb: 38px; --fs: 17px } [data-p=ai] .g-ji { justify-content: flex-end; padding: 0 0 40px 60px } [data-p=ai] .g-ji b { font-weight: 200 } [data-p=ai] .tate .g-ji { writing-mode: vertical-rl; padding: 26px 0 0; align-items: center; justify-content: center; flex-direction: column } [data-p=ai] .tate b { --fb: 19px; font-weight: 400; letter-spacing: .12em; white-space: nowrap }
+[data-p=ai] .g-m.g-i1 { color: var(--enji) }
+:is([data-p=online], [data-p=osaka]) .g-dai { --fb: 36px } :is([data-p=online], [data-p=osaka]) .g-ji { justify-content: flex-end; padding: 0 30px 34px } :is([data-p=online], [data-p=osaka]) .g-ji b { font-weight: 200 }
+:is([data-p=online], [data-p=osaka]) :is(.ten, .michi) { background-image: linear-gradient(transparent calc(42% - 1px), var(--enji) calc(42% - 1px) calc(42% + 1px), transparent calc(42% + 1px)) } :is([data-p=online], [data-p=osaka]) .ten:last-child { background-image: linear-gradient(transparent calc(42% - 1px), #fff calc(42% - 1px) calc(42% + 1px), transparent calc(42% + 1px)); background-size: 50% 100%; background-repeat: no-repeat } :is([data-p=online], [data-p=osaka]) .ten:first-child { background-size: 50% 100%; background-position: 100% 0; background-repeat: no-repeat }
+:is([data-p=online], [data-p=osaka]) .ten .g-ji::before { content: ""; position: absolute; left: calc(50% - 11px); top: calc(42% - 11px); width: 22px; height: 22px; background: currentColor; clip-path: polygon(0 21.256%, 100% 0, 100% 78.744%, 0 100%) }
+[data-p=fraud-investigation] .g-dai { --fb: 38px } [data-p=fraud-investigation] .g-ji { justify-content: flex-end; padding: 30px 30px 40px } [data-p=fraud-investigation] .g-ji b { font-weight: 200 } [data-p=fraud-investigation] .g-m.g-i1 { color: var(--enji) } [data-p=fraud-investigation] .g-m.g-i0 { color: #fff }
+[data-p=outside-auditor] .g-dai { --fb: 19px } [data-p=outside-auditor] .g-m { color: var(--enji) } [data-p=outside-auditor] .g-ji { padding-top: 26px } [data-p=outside-auditor] .g-tsumami { color: var(--enji) } [data-p=outside-auditor] .g-kage { opacity: .3 } [data-p=outside-auditor] .g-kage i { background: #5b2a3a }
+:is([data-p=services], [data-p=internal-audit], [data-p=aup]) .g-m.g-i0 { } [data-p=services] .g-m.g-i0 { color: #fff } [data-p=services] .g-m.g-i1 { color: var(--enji) } [data-p=ipo-preparation] .g-m.g-i0 { color: #fff } [data-p=ai] .g-m.g-i0 { color: #fff }
+/* J-SOX：段階の1つに触れると、その段階の3面が、そろって明るくなる */
+[data-p=jsox-ipo] .g-kami:hover .g-m { --teri: 0 }
+
+/* ---- 目次と本文の組み方 ---- */
+main.m > .d-hon.g-y { grid-column: 2 / -2 }
+@media (min-width: 1100px) {
+  main.m:has(> .g-y) > .d-mokuji { grid-column: 2 / -2; position: static; max-height: none; overflow: visible; padding: 0 }
+  main.m:has(> .g-y) > .d-mokuji ol { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr }
+  main.m:has(> .g-y) > .d-mokuji li { --sa: 14px; background: var(--ura-usu); clip-path: polygon(0 var(--sa), 100% 0, 100% calc(100% - var(--sa)), 0 100%) } main.m:has(> .g-y) > .d-mokuji li:nth-child(even) { background: var(--men); clip-path: polygon(0 0, 100% var(--sa), 100% 100%, 0 calc(100% - var(--sa))) }
+  main.m:has(> .g-y) > .d-mokuji a { height: 100%; padding: 26px 16px 26px 18px; font-size: 14px; color: var(--sumi) } main.m:has(> .g-y) > .d-mokuji a::before { content: none }
+  .g-y > .s2 { display: grid; grid-template-columns: repeat(12, var(--w)); align-items: start }
+  .g-y > .s2 > .s-midashi { grid-column: 1 / span 4; padding-right: 20px; position: sticky; top: 92px } .g-y > .s2 > :is(.s-naka, .s3, .g-dougu) { grid-column: 5 / span 8 }
+  .g-y > .s2 > .b-id { position: absolute }
+  .g-y > :is(.g-s-dan, .g-s-nagare, .g-s-bamen, .g-s-hito) > .s-midashi { grid-column: 1 / -1; position: relative; top: 0 }
+  .g-y > :is(.g-s-dan, .g-s-nagare, .g-s-bamen) > :is(.s-naka, .g-dougu) { grid-column: 1 / -1 }
+}
+
+/* ---- 最初に伺うこと：3つの面が続く1枚。3通りの組み方 ---- */
+.g-nagare > .b-dan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 0 }
+.g-nagare > .b-dan > li { --sa: calc(1.2 * var(--w) * var(--nana)); border: 0; padding: calc(var(--sa) + 18px) 22px calc(var(--sa) + 30px) 28px; background: linear-gradient(97deg, #fff, #fbf6f7); clip-path: polygon(0 var(--sa), 100% 0, 100% calc(100% - var(--sa)), 0 100%) }
+.g-nagare > .b-dan > li:nth-child(2) { background: linear-gradient(83deg, #ecdde2, var(--ura-usu) 60%); clip-path: polygon(0 0, 100% var(--sa), 100% 100%, 0 calc(100% - var(--sa))) }
+.g-nagare > .b-dan > li:nth-child(3) { background: radial-gradient(130% 130% at 20% 0, #78283f, var(--enji) 60%); color: #fff }
+.g-nagare .k .k-no { position: static; display: block; max-width: none; font-size: 40px; font-weight: 200; line-height: 1; margin-bottom: 14px } .g-nagare li:nth-child(3) :is(.k-no, dt) { color: var(--ura) }
+.g-nagare .k-dai { font-size: 22px; font-weight: 400 } .g-nagare .b-dl { margin-top: 16px } .g-nagare .b-dl > div { display: block; border: 0; padding: 8px 0 } .g-nagare .b-dl dt { font-size: 14px; font-weight: 400 } .g-nagare .b-dl dd { font-size: 16px; line-height: 1.7 }
+.r-sum { font-size: clamp(20px, 1.75vw, 27px); font-weight: 300; line-height: 1.75; max-width: calc(8 * var(--w)) !important; margin-top: 40px !important; color: var(--enji) }
+@media (min-width: 1100px) {
+  /* 段になって下りる */
+  :is([data-p=lease-accounting], [data-p=internal-audit], [data-p=ipo-preparation]) .g-nagare > .b-dan { grid-template-columns: 1fr; gap: 0 }
+  :is([data-p=lease-accounting], [data-p=internal-audit], [data-p=ipo-preparation]) .g-nagare > .b-dan > li { width: calc(100% - 2 * var(--w)); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 22px 100%); padding: 26px 40px 28px 46px; display: grid; grid-template-columns: calc(3 * var(--w)) 1fr; align-items: center }
+  :is([data-p=lease-accounting], [data-p=internal-audit], [data-p=ipo-preparation]) .g-nagare > .b-dan > li:nth-child(2) { margin-left: var(--w) } :is([data-p=lease-accounting], [data-p=internal-audit], [data-p=ipo-preparation]) .g-nagare > .b-dan > li:nth-child(3) { margin-left: calc(2 * var(--w)) }
+  :is([data-p=lease-accounting], [data-p=internal-audit], [data-p=ipo-preparation]) .g-nagare .b-dl { margin-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px }
+  /* 折り目の線だけで分ける */
+  :is([data-p=outside-cfo], [data-p=ai], [data-p=fraud-investigation]) .g-nagare > .b-dan > li:nth-child(n) { background: none; clip-path: none; color: inherit; padding: 0 28px 10px; border-left: 1px solid var(--enji) } :is([data-p=outside-cfo], [data-p=ai], [data-p=fraud-investigation]) .g-nagare .k .k-no { font-size: 96px; color: var(--enji); margin-bottom: 26px } :is([data-p=outside-cfo], [data-p=ai], [data-p=fraud-investigation]) .g-nagare li:nth-child(3) dt { color: var(--enji) }
+}
+
+/* ---- ご用意いただくものと、お手元に残るもの。右の列に、書類が1枚ずつ残っていく ---- */
+.g-dan > .b-kumi { font-size: 15px; padding: 30px 0 8px }
+.g-dan > .b-dan { border-top-color: var(--enji) }
+.g-dan .k-io { margin: 0; color: var(--sumi) } .g-dan .k-io small { display: block; font-size: 13px; color: var(--sumi2) }
+@media (min-width: 1100px) {
+  .g-dan > .b-kashira { display: grid; grid-template-columns: 38% 28% 1fr; gap: 0; padding-bottom: 6px } .g-dan > .b-kashira > :first-child { grid-column: 2 } .g-dan > .b-kashira > * { font-size: 15px }
+  .g-dan > .b-dan > li > details > summary { display: grid; grid-template-columns: 9% 29% 28% 1fr; gap: 0; align-items: center; padding: 16px 56px 16px 0; min-height: 118px }
+  .g-dan .k .k-no, .g-dan summary > .t-toi { position: static } .g-dan summary > .k-no { position: static; font-size: 30px; grid-column: 1 } .g-dan summary > .k-dai { grid-column: 2; padding-right: 20px } .g-dan summary > .k-soe { grid-column: 2; font-size: 14px; padding-right: 20px }
+  .g-dan summary > .k-io { grid-column: 3; grid-row: 1 / span 3; padding-right: 24px } .g-dan summary > .k-io + .k-io { grid-column: 4 }
+  .g-dan .k-io small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .g-dan summary > .k-io + .k-io { background: #fff; padding: 18px 26px 20px 20px; min-height: 86px; box-shadow: 0 1px 2px rgba(38, 3, 15, .10), 5px 9px 22px rgba(38, 3, 15, .13); color: var(--enji); font-weight: 500; transition: transform var(--chu) var(--haru), box-shadow var(--chu) }
+  .g-dan > .b-dan > li:nth-child(even) .k-io + .k-io { transform: translateX(calc(.35 * var(--w))) }
+  .g-dan details[open] > summary > .k-io + .k-io { box-shadow: 0 1px 2px rgba(38, 3, 15, .10), 8px 16px 34px rgba(38, 3, 15, .2) }
+  .g-dan > .b-dan > li > details > .t-naka { padding-left: 9% }
+  [data-p=jsox-ipo] .g-dan summary > .k-io { grid-column: 4 } [data-p=jsox-ipo] .g-dan summary > .k-io + .k-io { grid-column: 3; background: none; box-shadow: none; padding: 0 20px 0 0; font-weight: 400; color: var(--sumi); transform: none; min-height: 0 }
+  [data-p=jsox-ipo] .g-dan summary > .k-io:not(.k-io + .k-io) { background: #fff; padding: 18px 24px 20px 20px; box-shadow: 0 1px 2px rgba(38, 3, 15, .10), 5px 9px 22px rgba(38, 3, 15, .13); color: var(--enji); font-weight: 500 }
+  .g-dan .r-toi { font-size: 21px; font-weight: 300; color: var(--enji) }
+}
+/* 臙脂の机に、書類を置く。連結・内部監査・J-SOX */
+@media (min-width: 1100px) {
+  :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-s-dan { color: #fff; --sen: rgba(255, 255, 255, .22); --sumi2: var(--ura); padding-block: calc(var(--w) * .9) }
+  :is([data-p=consolidated-closing], [data-p=internal-audit]) .d-hon > .g-s-dan::before { content: ""; position: absolute; z-index: -2; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; background: radial-gradient(120% 130% at 20% 6%, #78283f 0, var(--enji) 48%, var(--enji-fuka) 100%); -webkit-mask: var(--zig-ue) var(--hashi) 0 / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, var(--zig-shita) var(--hashi) 100% / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, linear-gradient(#000, #000) 0 50% / 100% calc(100% - 2 * var(--nana) * var(--w) + 4px) no-repeat; mask: var(--zig-ue) var(--hashi) 0 / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, var(--zig-shita) var(--hashi) 100% / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, linear-gradient(#000, #000) 0 50% / 100% calc(100% - 2 * var(--nana) * var(--w) + 4px) no-repeat }
+  :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-s-dan :is(.k-no, .b-kumi, .k-io, a:not(.osu), .b-kashira, dt, .r-toi, .b-shutten, .s-fuda):where(:not(.g-dougu *, .g-dan .k-io + .k-io, .g-nagare *)) { color: #fff } :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-s-dan .s-fuda { background: rgba(255, 255, 255, .14) }
+  :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-s-dan .g-dan .k-io + .k-io { color: var(--enji) } :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-s-dan summary:hover { color: #fff } :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-s-dan summary::after { background: linear-gradient(135deg, var(--enji) 0, var(--enji) 6%, #f5eaee 12%, var(--ura) 30%, #a87382 49%, transparent 50.5%) }
+  :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-s-dan .g-dan > .b-dan { border-top-color: #fff } :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-s-dan .eranda { color: var(--sumi) } :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-s-dan :is(.b-hyou thead th, .b-hyou tbody tr:hover) { background: var(--enji); color: #fff; border-color: #fff; box-shadow: none } :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-s-dan a { text-decoration-color: rgba(255, 255, 255, .45) }
+  :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-s-dan .b-hyou tbody th { color: #fff }
+}
+
+/* ---- ご相談の場面：1枚の紙の面。右下の角が折れている面は、押せる ---- */
+.g-bamen { border: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: 24px !important; filter: drop-shadow(5px 10px 14px rgba(38, 3, 15, .16)) }
+.g-bamen[style*="--n:4"] { grid-template-columns: 1fr 1fr } .g-bamen:is([style*="--n:5"], [style*="--n:6"]) { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.g-bamen > li { border: 0; display: grid; background: var(--enji-omo) linear-gradient(97deg, rgba(255, 255, 255, .10), transparent 34%) } .g-bamen > li:nth-child(even) { background: var(--enji) linear-gradient(83deg, rgba(38, 3, 15, .34), transparent 40%) }
+.g-bamen[style*="--n:4"] > li:is(:nth-child(4n+2), :nth-child(4n+3)) { background: var(--enji) linear-gradient(83deg, rgba(38, 3, 15, .34), transparent 40%) } .g-bamen[style*="--n:4"] > li:is(:nth-child(4n+1), :nth-child(4n+4)) { background: var(--enji-omo) linear-gradient(97deg, rgba(255, 255, 255, .10), transparent 34%) }
+.g-bamen > li > a { color: #fff; padding: 34px 40px 64px 28px; min-height: calc(1.7 * var(--w)); font-size: 20px; font-weight: 300; line-height: 1.65; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--kado)), calc(100% - var(--kado)) 100%, 0 100%); --kado: 22px; transition: --kado var(--chu) var(--haru); background: linear-gradient(transparent, transparent) } .g-bamen > li > a > .s-dai { font-weight: 300 }
+.g-bamen > li > a::before { --kado: 22px; background: linear-gradient(135deg, #fff, var(--ura) 34%, #b98a99 50%, transparent 50.5%) } .g-bamen > li { background-clip: padding-box }
+@media (hover: hover) { .g-bamen > li > a:hover::before { --kado: 46px } }
+:is([data-p=consolidated-closing], [data-p=internal-audit]) .g-bamen > li:nth-child(n) { background: #fff linear-gradient(97deg, #fff, #fbf6f7) } :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-bamen > li:is(:nth-child(4n+2), :nth-child(4n+3)) { background: #f3e8ec linear-gradient(83deg, #ecdde2, #f7f0f2 60%) } :is([data-p=consolidated-closing], [data-p=internal-audit]) .g-bamen > li > a { color: var(--enji) }
+
+/* ---- 考え方：人が見える所 ---- */
+.g-s-hito .s-naka > .b-hito { border: 0; padding: 0 } .g-s-hito .b-hito > a { display: grid; gap: 16px; background-image: none } .g-s-hito .b-hito .h-e img { width: calc(2.6 * var(--w)) } .g-s-hito .h-mae { display: none }
+@media (min-width: 1100px) {
+  .g-s-hito > .s-naka { display: grid; grid-template-columns: calc(2.6 * var(--w)) minmax(0, 1fr); column-gap: calc(.4 * var(--w)) } .g-s-hito > .s-naka > * { grid-column: 2 } .g-s-hito > .s-naka > .b-hito { grid-column: 1; grid-row: 1 / span 30; margin: 0; align-self: start }
+  .g-y > .g-s-hito > .s-naka { grid-column: 1 / -1; grid-template-columns: calc(4 * var(--w)) minmax(0, 1fr); column-gap: 0 } .g-y > .g-s-hito .b-hito .h-e img { width: calc(3.4 * var(--w)) }
+  .g-s-hito > .s-naka > .b-hito + p { font-size: clamp(20px, 1.7vw, 26px); font-weight: 300; line-height: 1.8 }
+}
+
+/* ---- 道具：折り目の入った白い紙。答えは、臙脂の面に出る ---- */
+.g-dougu { margin-top: calc(var(--w) * .7); background: #fff; color: var(--sumi); --sen: #dccfd3; --sumi2: #5d5458; box-shadow: 0 1px 2px rgba(38, 3, 15, .10), 10px 18px 44px rgba(38, 3, 15, .14); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); position: relative; clip-path: inset(-60px) } html:not(.js) .g-dougu { display: none }
+.g-dougu-dai { grid-column: 1; font-size: clamp(22px, 1.9vw, 28px); font-weight: 300; padding: 40px 20px 0 36px } .g-dougu-ue { grid-column: 1; font-size: 15px; line-height: 1.8; color: var(--sumi2); padding: 10px 30px 0 36px } .g-dougu-naka { grid-column: 1; padding: 24px 30px 36px 36px }
+.g-kotae { grid-column: 2; grid-row: 1 / span 3; padding: 44px 34px 110px 36px; color: #fff; background: radial-gradient(130% 120% at 12% 0, #78283f 0, var(--enji) 55%, #561730 100%); --sen: rgba(255, 255, 255, .26); --sumi2: var(--ura) } .g-kotae::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 26px; background: linear-gradient(90deg, rgba(26, 2, 10, .34), transparent); pointer-events: none }
+.g-dougu .g-tsugi { grid-column: 2; grid-row: 3; align-self: end; padding: 0 34px 34px 36px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center } .g-dougu .g-tsugi a.osu { background-color: #fff; color: var(--enji); min-height: 54px; font-size: 16px; padding: 10px 44px 10px 22px } .g-utsusu { color: #fff; min-height: 44px; font-size: 14px; border-bottom: 1px solid rgba(255, 255, 255, .6) }
+.g-dougu .g-tsugi a.osu::before { background: linear-gradient(135deg, var(--enji), var(--ura) 12%, #cfb3bc 50%, transparent 50.5%) } .g-utsusu:focus-visible, .g-dougu .g-tsugi a:focus-visible { outline-color: #fff }
+.g-dai1 { font-size: clamp(22px, 1.9vw, 29px); font-weight: 300; line-height: 1.6 } .g-dai1 small { display: block; font-size: 14px; color: var(--ura) } .g-toi { font-size: 18px; margin-top: 8px; color: var(--ura) }
+.g-futatsu { margin-top: 22px } .g-futatsu > div { border-top: 1px solid var(--sen); padding: 12px 0 } .g-futatsu dt { font-size: 14px; color: var(--ura) } .g-futatsu dd { font-size: 16px; line-height: 1.75 } .g-jun { font-size: 14px; line-height: 1.8; color: var(--ura); margin-top: 12px }
+.g-dougu :is(input[type=text], select) { min-height: 48px; padding: 8px 12px; width: 100%; border: 0; border-bottom: 1px solid var(--sumi2); border-radius: 0; background: var(--ura-usu); font-size: 17px; appearance: none } .g-dougu select { background: var(--ura-usu) linear-gradient(135deg, transparent 50%, var(--enji) 50%) right 14px center / 9px 9px no-repeat; padding-right: 36px } .g-dougu label > span { display: block; font-size: 14px; color: var(--sumi2) }
+.oreta { display: inline-block; animation: oreta .5s var(--haru) } @keyframes oreta { from { transform: perspective(700px) rotateX(-70deg); transform-origin: 50% 0 } }
+/* 照らす：5枚の紙。選んだ2枚が、紙から持ち上がる */
+.g-kin { display: grid; gap: 6px } .g-kin button { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-height: 58px; padding: 8px 18px; text-align: left; background: var(--ura-usu); transition: transform var(--chu) var(--haru), box-shadow var(--chu), background-color var(--ko); clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%) } .g-kin b { font-size: 27px; font-weight: 200; font-variant-numeric: tabular-nums } .g-kin button:nth-child(1) b { color: var(--enji); font-weight: 400 }
+.g-kin button[aria-pressed=true] { background: var(--enji); color: #fff; transform: translateX(20px) } .g-kin button[aria-pressed=true]:nth-child(1) b { color: #fff } @media (hover: hover) { .g-kin button:hover { background-color: var(--ura) } .g-kin button[aria-pressed=true]:hover { background-color: var(--enji-omo) } }
+/* 印：付けた面が、寝る */
+.g-shirushi li + li { margin-top: 5px } .g-shirushi label { display: flex; align-items: center; gap: 16px; min-height: 54px; padding: 8px 18px; background: var(--ura-usu); cursor: pointer; transition: background-color var(--ko), padding var(--chu) var(--haru) } .g-shirushi label > span { font-size: 17px; color: inherit } .g-shirushi .betsu { margin-top: 20px } .g-shirushi .betsu label { background: none; border-bottom: 1px solid var(--sumi2) }
+.g-shirushi input { appearance: none; flex: none; width: 26px; height: 26px; border: 1px solid var(--sumi2); background: #fff; transition: background-size var(--chu) var(--haru); background: linear-gradient(135deg, transparent 50%, var(--enji) 50%) right bottom / 0 0 no-repeat, #fff } .g-shirushi input:checked { background-size: 200% 200%, auto; border-color: var(--enji) } .g-shirushi label:has(:checked) { background: var(--ura); color: var(--enji); padding-left: 28px }
+/* 暦 */
+.g-eran { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px } .g-ki { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-bottom: 24px } .g-ki li { padding: 14px 14px 16px; background: rgba(38, 3, 15, .22) } .g-ki li:is(:nth-child(2), :nth-child(3)) { background: rgba(255, 255, 255, .09) } .g-ki li.n { background: #fff; color: var(--enji) } .g-ki small { font-size: 14px } .g-ki b { display: block; font-size: 21px; font-weight: 300 } .g-ki li > span { font-size: 14px; opacity: .9 }
+/* 日ならび */
+.g-hi { display: grid; gap: 14px } .g-hi label { display: grid; grid-template-columns: 1fr auto; align-items: baseline } .g-hi output { font-size: 27px; font-weight: 200; color: var(--enji) } .g-hi input { grid-column: 1 / -1; width: 100%; height: 44px; accent-color: var(--enji); cursor: pointer } .g-hinarabi { display: grid; grid-template-columns: repeat(25, 1fr); height: 46px; margin-top: 12px; perspective: 500px } .g-hinarabi i { background: var(--ura-usu); border-left: 1px solid #fff; transition: background-color var(--chu), transform var(--chu) var(--haru); transform-origin: 50% 100% } .g-hinarabi i:nth-child(odd) { background: #efe4e8 } .g-hinarabi .haba { background: var(--ura) } .g-hinarabi .matsu { background: var(--enji-aka) } .g-hinarabi .koko { background: var(--enji); transform: scaleY(1.35) }
+/* 契約 */
+.g-san fieldset { padding: 16px 0 14px; border-bottom: 1px solid var(--sen) } .g-san legend { float: left; width: 100%; font-size: 16px; line-height: 1.7; margin-bottom: 8px } .g-san legend + label { clear: left } .g-san label { display: inline-grid; place-items: center; min-width: 88px; min-height: 44px; position: relative; margin-right: 4px; background: var(--ura-usu); cursor: pointer } .g-san input { position: absolute; inset: 0; appearance: none; cursor: pointer } .g-san label > span { font-size: 15px; color: inherit; padding: 0 12px } .g-san label:has(:checked) { background: var(--enji); color: #fff } .g-san label:has(:focus-visible) { outline: 2px solid var(--enji); outline-offset: 3px }
+.g-kiroku { margin-top: 20px; font-size: 15px; line-height: 1.85 } .g-kiroku p { border-top: 1px solid var(--sen); padding: 10px 0 } .g-itsu { margin-top: 18px !important; font-size: 15px } .g-itsu b { font-weight: 400; color: #fff; font-size: 24px }
+/* 会議 */
+.g-g { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0 14px; border-bottom: 1px solid var(--sen) } .g-g input { flex: 1 0 100% } .g-g button { min-height: 44px; padding: 4px 12px; font-size: 14px; background: var(--ura-usu); color: var(--sumi) } .g-g button[aria-pressed=true] { background: var(--enji); color: #fff } .g-g.hazusu input { color: var(--sumi2); text-decoration: line-through }
+
+/* ---- 終わり：このページの角が、大きく折れている ---- */
+main.m > :is(.d-kanren, .d-tsugi) { grid-column: 5 / span 9 } main.m:has(> .g-y) > :is(.d-kanren, .d-tsugi) { grid-column: 6 / span 8 }
+.d-kanren ul { columns: 2; column-gap: 36px; border: 0 } .d-kanren li { break-inside: avoid; border: 0; border-top: 1px solid var(--sen) } main.m > .d-tsugi { margin: 0 0 calc(var(--w) * .8) } .d-tsugi .s-dai, .d-tsugi strong { font-size: clamp(24px, 2.2vw, 34px) }
+main.m > .d-cta { grid-column: 1 / -1; padding: 0; background: var(--enji) } .d-cta p.g-cta { max-width: none }
+.g-cta a { --kado: clamp(84px, 1.25 * var(--w), 180px); position: relative; display: block; padding: calc(var(--w) * .9) max(var(--yo), calc(50% - 6 * var(--w))) calc(var(--w) * .95); color: var(--enji); text-decoration: none; background: linear-gradient(170deg, var(--men), #f1e7ea); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--kado)), calc(100% - var(--kado)) 100%, 0 100%); transition: --kado var(--chu) var(--haru) }
+.g-cta a::before { content: ""; position: absolute; right: 0; bottom: 0; width: var(--kado); height: var(--kado); background: linear-gradient(135deg, #fff, #f0e2e7 30%, #c9a3b0 49.7%, transparent 50.2%); filter: drop-shadow(-8px -8px 12px rgba(38, 3, 15, .2)) }
+.g-cta-ji { display: block; font-size: clamp(33px, 5.6vw, 96px); font-weight: 200; line-height: 1.32; font-feature-settings: "palt" } .g-cta-ura { display: inline-block; margin-top: 26px; font-size: 20px; border-bottom: 1px solid currentColor; line-height: 1.9 }
+@media (hover: hover) { .g-cta a:hover { --kado: clamp(110px, 1.9 * var(--w), 270px) } } .g-cta a:active { --kado: 60px }

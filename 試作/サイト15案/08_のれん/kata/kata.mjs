@@ -7,4 +7,8 @@ export const css = p => dochira(p).css || [];
 export const js = p => dochira(p).js || [];
 export const buhin = p => dochira(p).buhin || {};
 export const setsu = (p, s, H) => dochira(p).setsu ? dochira(p).setsu(p, s, H) : H.setsu0(p, s);
-export const page = (p, H) => dochira(p).page ? dochira(p).page(p, H) : null;
+// 書き出す前の仕上げ：節の中の写真は、近くまで来てから読む（頭の写真は、すぐ読む）。説明文のある図からは role を外す（図と説明文の組は、それだけで伝わる）
+const ato = h => { if (typeof h !== 'string') return h; const i = h.indexOf('</header>');
+  if (i >= 0) h = h.slice(0, i) + h.slice(i).replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" ');
+  return h.replace(/<figure\b[^>]*>(?:(?!<\/figure>)[\s\S])*?<figcaption/g, m => m.replace(/^<figure\b[^>]*>/, t => t.replace(/ role="group"/, ''))); };
+export const page = (p, H) => dochira(p).page ? ato(dochira(p).page(p, H)) : null;

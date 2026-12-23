@@ -13,7 +13,7 @@
     function kumu() {
       var W = men.clientWidth, H = men.clientHeight, f = Math.max(620, W * .95), r0 = men.getBoundingClientRect(), k = r0.width / W || 1;
       ba.style.perspective = f + 'px'; ba.style.perspectiveOrigin = '50% 50%';
-      kami = $$(o.kami || ':scope > .ek', men).filter(function (e) { return e.getBoundingClientRect().width; }).map(function (e, i) {
+      kami = $$(o.kami || ':scope > .ek, :scope > .e-ol > .ek', men).filter(function (e) { return e.getBoundingClientRect().width; }).map(function (e, i) {
         e.style.transform = '';
         var r = e.getBoundingClientRect(), x = (r.left - r0.left) / k, y = (r.top - r0.top) / k, w = r.width / k, h = r.height / k, c = ' ' + (e.className.baseVal === undefined ? e.className : e.className.baseVal) + ' ';
         var t = +e.getAttribute('data-tosa') || (TOSA.filter(function (q) { return c.indexOf(' ' + q[0] + ' ') >= 0; })[0] || [0, 1.04])[1];

@@ -144,7 +144,9 @@
   };
 
   /* ── 切り替わり：動きを止めているときは、すぐ替える ── */
-  addEventListener('pageswap', function (e) { if (e.viewTransition && !KS.ugoki()) e.viewTransition.skipTransition(); });
+  function ukeru(v) { ['ready', 'finished', 'updateCallbackDone'].forEach(function (k) { if (v[k] && v[k].catch) v[k].catch(function () { /* 切り替わりが途中でやめになっても、ページはそのまま替わる */ }); }); }
+  addEventListener('pageswap', function (e) { if (!e.viewTransition) return; ukeru(e.viewTransition); if (!KS.ugoki()) e.viewTransition.skipTransition(); });
+  addEventListener('pagereveal', function (e) { if (e.viewTransition) ukeru(e.viewTransition); });
 
   function hajime() {
     atama(); shirushi(); menyu(); men(); $$('[data-utsushi]').forEach(function (x) { KASANE.utsushi(x); });

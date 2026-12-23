@@ -1,0 +1,8 @@
+:root{color-scheme:light;--shiro:#EEF1F5;--sumi:#111214;--hikae:#3A3D42;--kage:#7F8896;--wa:"Murecho",sans-serif;--fuchi:56px}
+html,body{margin:0;background:var(--shiro);color:var(--sumi);font:400 17px/1.9 var(--wa)}
+.men{position:relative;--kami:var(--shiro)}
+.ka{background:var(--kami);--ka-bai:1}
+.ka-e{position:absolute;left:0;top:0;width:100%;height:100%;transform:rotate(.001deg)}
+.go{display:block;width:calc(var(--w)*var(--e));height:calc(var(--t)*var(--e));overflow:visible}
+html.js .men .go{visibility:hidden}
+@media (max-aspect-ratio:1/1){.ka{--ka-bai:.625}:root{--fuchi:20px}}

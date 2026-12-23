@@ -166,8 +166,14 @@
   // 返り値 { cv, owari（引き終わり）, usuku()（薄くして残す）, toru()（取り去る） }
   function te(t) { t = t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 1.55); return t * t * (3 - 2 * t); }      // 手の速さ。出足は速く、止まり際は長い
   var bango = 0;
+  // 太い線は、1本では引けない。手が行って、折り返し、下へ離れながら軽く抜ける。通る点と、行きの長さの割合を返す
+  EN.oufuku = function (p, q, f) {
+    var w = q[0] - p[0], g = 1.42, P = [p, [q[0], q[1] - f * .2]], i, t, e = Math.min(.26, .1 + 26 / w); for (i = 1; i < 6; i++) { t = i / 6 * Math.PI; P.push([q[0] + Math.sin(t) * f * .5, q[1] - f * .2 + (1 - Math.cos(t)) * f * g * .25]); }
+    P.push([q[0], q[1] - f * .2 + f * g * .5], [p[0] + w * e, p[1] + f * (.2 + g)]); return { ten: P, iki: w / (w * (2 - e) + f) };
+  };
   EN.hiku = function (oya, ten, o) {
-    o = Object.assign({ futosa: 8, atsu: .95, toki: .5, okure: 0 }, o); var f = o.futosa; o.me = o.me || Math.min(2.6, 1.15 + f * .042); o.tane = (o.tane || 'sen') + ':' + (++bango) + ':' + EN.kai; o.heri = Math.min(.45, EN.shin / 9000);
+    o = Object.assign({ futosa: 8, atsu: .95, toki: .5, okure: 0 }, o); var f = o.futosa, hayasa = o.te || te;
+    if (f >= 11 && ten.length === 2 && !o.hitofude && ten[1][0] - ten[0][0] > f * 4) { var ou = EN.oufuku(ten[0], ten[1], f = o.futosa = f * .6); ten = ou.ten; o.nuke = .3; o.yumi = .25; o.toki *= 1.15; hayasa = function (t) { return t < .52 ? ou.iki * Math.pow(Math.sin(t / .52 * Math.PI / 2), 1.15) : ou.iki + (1 - ou.iki) * te((t - .52) / .48); }; } o.me = o.me || Math.min(2.6, 1.15 + f * .042); o.tane = (o.tane || 'sen') + ':' + (++bango) + ':' + EN.kai; o.heri = Math.min(.45, EN.shin / 9000);
     if (o.kasane > 1) { var a = ten.slice(), t2 = ten.slice(); for (var k = 1; k < o.kasane; k++) { t2 = t2.slice().reverse().map(function (p, i) { return [p[0] + (k % 2 ? -1 : 1) * f * .4 * i, p[1] + f * .12 * (k % 2 ? 1 : -1)]; }); a = a.concat(t2); } ten = a; }
     var X = ten.map(function (p) { return p[0]; }), Y = ten.map(function (p) { return p[1]; }), m = Math.ceil(f * 1.1 + 6), x0 = Math.floor(Math.min.apply(0, X) - m), y0 = Math.floor(Math.min.apply(0, Y) - m), w = Math.ceil(NS.apply(0, X) + m) - x0, h = Math.ceil(NS.apply(0, Y) + m) - y0;
     var b = 2; if (w * h * 4 > 2.4e6) b = NS(1, Math.sqrt(2.4e6 / (w * h)));
@@ -179,7 +185,7 @@
     S.made = function (e) { if (!sen) return; var j = Math.round(A.n * e); if (j > i) { EN.susumu(sen, A, i, j, o, r); i = j; utsusu(); if (j >= A.n) { EN.shin += A.L; sen.D = sen.T = null; sen = null; S.owatta = true; sumi(S); } } };
     S.usuku = function () { cv.classList.add('usui'); }; S.toru = function () { S.yameta = true; cv.remove(); if (!S.owatta) { sen = null; sumi(S); } };
     oya.appendChild(cv);
-    if (!EN.ugoki() || o.toki <= 0) S.made(1); else EN.ugokasu(function (dt) { if (S.yameta) return false; t += dt; if (t < 0) return; S.made(te(t / o.toki)); return !S.owatta; });
+    if (!EN.ugoki() || o.toki <= 0) S.made(1); else EN.ugokasu(function (dt) { if (S.yameta) return false; t += dt; if (t < 0) return; S.made(t >= o.toki ? 1 : hayasa(t / o.toki)); return !S.owatta; });
     return S;
   };
   // 字の下に線。1字の大きさから、線の太さが決まる（実物の活字と青鉛筆の比）
@@ -273,7 +279,7 @@
 
   // ── 大きな活字の墨のムラと、問いの字に掛ける紙の目（どちらも継ぎ目のない1枚） ──
   function ita(f, watasu) { var cv = d.createElement('canvas'), M = EN.kami(), g, im, i, x, y; cv.width = cv.height = 512; g = cv.getContext('2d'); im = g.createImageData(512, 512); for (y = 0; y < 512; y++) for (x = 0; x < 512; x++) { i = (y * 512 + x) * 4; f(im.data, i, M[(y & 255) * 256 + (x & 255)], M[(y >> 1) * 256 + (x >> 1)], M[(y >> 3) * 256 + (x >> 3)]); } g.putImageData(im, 0, 0); EN.jusho(cv, watasu); }
-  EN.sumi = function (watasu) { ita(function (o, i, a, b, c) { var v = 20 + (c - .5) * 20 + (b - .5) * 11, w = a > .987 && b > .5 ? .55 : a > .95 && c > .6 ? .86 : 1; o[i] = v + 1; o[i + 1] = v; o[i + 2] = v + 2; o[i + 3] = 255 * w; }, watasu); };
+  EN.sumi = function (watasu) { ita(function (o, i, a, b) { var v = 21 + (b - .5) * 9 + (a - .5) * 5; o[i] = v + 1; o[i + 1] = v; o[i + 2] = v + 3; o[i + 3] = 255; }, watasu); };
   EN.mekire = function (watasu) { ita(function (o, i, a, b) { var t = a * .7 + b * .3; o[i] = o[i + 1] = o[i + 2] = 0; o[i + 3] = 255 * (t < .12 ? .52 : t < .3 ? .52 + (t - .12) / .18 * .36 : t < .5 ? .88 + (t - .3) * .6 : 1); }, watasu); };
 
   // ── 活字の組み直し ─────────────────────────────
@@ -283,13 +289,37 @@
   var HANBUN = /[、。，．」）』】]/, MAE = /[「（『【]/;
   // 文節の並びを、字がいちばん大きく組める行数に割る。行の長さは、なるべくそろえる
   EN.wari = function (tan, L, T, ok, S) {
-    var h = tan.map(function (t) { return [].reduce.call(t, function (s, c) { return s + (HANBUN.test(c) || MAE.test(c) ? .5 : /[!-~]/.test(c) ? .55 : 1); }, 0); }), yoi = null, N = tan.length;
+    var h = tan.map(EN.nagasa), yoi = null, N = tan.length;
     for (var n = 1; n <= Math.min(7, N); n++) {
       var D = [[0]], P = [], i, j, k; for (j = 1; j <= n; j++) { D[j] = []; P[j] = []; for (i = j; i <= N; i++) { var w = 0, m = 9e9; for (k = i - 1; k >= j - 1; k--) { w += h[k]; if (D[j - 1][k] === undefined) continue; var v = NS(D[j - 1][k], w); if (v < m) { m = v; P[j][i] = k; } } D[j][i] = m; } }
       var s = Math.min(L / D[n][N], T / (1 + (n - 1) * ok), S || 9e9); if (!yoi || s > yoi.s * 1.04) { var g = []; for (i = N, j = n; j > 0; j--) { g.unshift(tan.slice(P[j][i], i).join('')); i = P[j][i]; } yoi = { s: s, g: g }; }
     }
     return yoi;
   };
+  // ── 詰め：字の輪郭どうしのすき間から、1組ずつ計算する（書体に詰めの情報が無くても効く。その場で書いた文にも効く） ──
+  // 字を高さ16段に切り、段ごとに、箱の端から墨までの空きを測っておく
+  var KATA = {}, KUMI = {}, DAN = 16, pen = null, FON = '';
+  EN.fonto = function (cs) { var f = cs.fontWeight + ' 64px ' + cs.fontFamily; if (f !== FON) { FON = f; KATA = {}; KUMI = {}; } };
+  function katachi(c) {
+    if (!FON) EN.fonto({ fontWeight: 500, fontFamily: getComputedStyle(d.documentElement).getPropertyValue('--mincho').trim() || 'serif' }); var k = KATA[c]; if (k) return k; if (!pen) { pen = d.createElement('canvas'); pen.width = 128; pen.height = 96; pen = pen.getContext('2d', { willReadFrequently: true }); }
+    pen.font = FON; var h = HANBUN.test(c), m = MAE.test(c), a = h || m ? .5 : /[!-~]/.test(c) ? pen.measureText(c).width / 64 : 1; k = KATA[c] = { a: a, L: [], R: [], l: 9, r: 9 };
+    pen.clearRect(0, 0, 128, 96); pen.fillText(c, 24, 72); var D = pen.getImageData(0, 0, 128, 96).data, o = 24 + (m ? 32 : 0);
+    for (var b = 0; b < DAN; b++) { var x0 = 999, x1 = -1; for (var y = 16 + b * 4; y < 20 + b * 4; y++) for (var x = 0; x < 128; x++) if (D[(y * 128 + x) * 4 + 3] > 80) { if (x < x0) x0 = x; if (x > x1) x1 = x; } if (x1 >= 0) { k.L[b] = (x0 - o) / 64; k.R[b] = a - (x1 + 1 - o) / 64; k.l = Math.min(k.l, k.L[b]); k.r = Math.min(k.r, k.R[b]); } }
+    if (k.l === 9) k.l = k.r = 0; return k;
+  }
+  // 2字のあいだを、全角の升から何字分つめるか。となりの段の墨も、斜めに近いものとして数える
+  EN.tsume = function (p, q) {
+    var kk = p + q, t = KUMI[kk]; if (t !== undefined) return t; if (/\s/.test(kk) || HANBUN.test(p)) return KUMI[kk] = 0;
+    var a = katachi(p), b = katachi(q), z = 0, mi = 9, CAP = .34; for (var k = 0; k < DAN; k++) { var r = CAP, l = CAP; for (var j = NS(0, k - 1); j <= Math.min(DAN - 1, k + 1); j++) { var s = j === k ? 0 : .03; if (a.R[j] !== undefined) r = Math.min(r, a.R[j] + s); if (b.L[j] !== undefined) l = Math.min(l, b.L[j] + s); } mi = Math.min(mi, r + l); z += Math.min(CAP, r + l); }
+    t = HANBUN.test(q) ? NS(0, Math.min(mi - .07, .2)) : Math.min(z / DAN - .195, mi - .055); if (MAE.test(p) || MAE.test(q)) t = NS(0, Math.min(t, .1)); return KUMI[kk] = t;
+  };
+  // 止まっている題を詰める。字の並びと改行は変えない
+  EN.tsumeru = function (el) {
+    if (el.__tsume) return; el.__tsume = true; EN.fonto(getComputedStyle(el)); var w = d.createTreeWalker(el, 4), T = [], t, i; while ((t = w.nextNode())) if (t.nodeValue.trim() && !t.parentElement.closest('.vh,.nashi,small')) T.push(t);
+    T.forEach(function (t, n) { var s = t.nodeValue, f = d.createDocumentFragment(), e; for (i = 0; i < s.length; i++) { var c = s[i], q = s[i + 1] || (T[n + 1] ? T[n + 1].nodeValue[0] : ''); e = d.createElement('span'); e.textContent = c; var m = (q ? EN.tsume(c, q) : 0) + (HANBUN.test(c) ? .5 : 0); if (MAE.test(c)) e.style.marginLeft = '-.5em'; if (m) e.style.letterSpacing = -m.toFixed(3) + 'em'; f.appendChild(e); } t.replaceWith(f); });
+  };
+  EN.nagasa = function (s) { var w = 0; for (var i = 0; i < s.length; i++) w += katachi(s[i]).a - (i ? EN.tsume(s[i - 1], s[i]) : 0); return w; };
+
   EN.Bun = function (el, o) {
     o = Object.assign({ toki: 1.05, haba: function () { return el.clientWidth; } }, o);
     var B = this, han = [].slice.call(el.querySelectorAll('.bun-han > li')), bun = han.map(function (l) { return l.textContent.trim(); }), oki = d.createElement('div'); B.el = el; B.oki = oki; oki.className = 'bun-oki'; oki.setAttribute('aria-hidden', 'true');
@@ -306,9 +336,9 @@
       }
       while (k < U.length) nx.push(U[k++]); U = nx;
     })(v);
-    var cs = getComputedStyle(el), ag; U.forEach(function (u) { u.e = d.createElement('span'); u.e.className = 'kj'; u.e.textContent = u.c; u.i = u.e.appendChild(d.createElement('i')); oki.appendChild(u.e); u.x = u.y = u.s = u.a = u.w = 0; u.vx = u.vy = u.vs = 0; });
-    el.appendChild(oki); B.dan = 0; B.U = U; var ima = U.map(function (u) { return u.aru[0]; }), dai = U.map(function () { return 0; }), junban = [], tokei = 0, ugoki = false, MX = 100;
-    function hakaru() { ag = agari(cs = getComputedStyle(oki)); U.forEach(function (u) { u.h = HANBUN.test(u.c) || MAE.test(u.c) ? .5 : /[!-~]/.test(u.c) ? EN.haba(u.c, cs) : 1; u.dx = MAE.test(u.c) ? -.5 : 0; u.e.style.setProperty('--hr', (u.dx ? 0 : 1 - u.h) + 'em'); u.e.style.setProperty('--hl', -u.dx + 'em'); }); MX = parseFloat(cs.fontSize); }
+    var cs = getComputedStyle(el), ag; U.forEach(function (u) { u.e = d.createElement('span'); u.e.className = 'kj'; u.e.textContent = u.c; u.i = u.e.appendChild(d.createElement('i')); oki.appendChild(u.e); u.x = u.y = u.s = u.a = u.w = u.d = 0; u.k = 1; u.vx = u.vy = u.vs = 0; u.e.style.paddingBottom = '.2em'; u.i.style.inset = '-.03em var(--hr,0) .055em var(--hl,0)'; });
+    el.appendChild(oki); B.dan = 0; B.U = U; var ima = U.map(function (u) { return u.aru[0]; }), dai = U.map(function () { return 0; }), junban = [], shimeru = [], tokei = 0, ugoki = false, MX = 100;
+    function hakaru() { ag = agari(cs = getComputedStyle(oki)); EN.fonto(cs); U.forEach(function (u) { u.h = katachi(u.c).a; u.dx = MAE.test(u.c) ? -.5 : 0; u.e.style.setProperty('--hr', (u.dx ? 0 : 1 - u.h) + 'em'); u.e.style.setProperty('--hl', -u.dx + 'em'); }); MX = parseFloat(cs.fontSize); }
     // 行の割り。まだ組んでいない字は、前と同じ行の組のまま待ち、1行がいっぱいになった所で、新しい割りの切れ目から次の行へ送られる
     function wakeru(G2) { U.forEach(function (u) { u.g = null; }); G2.forEach(function (g, v) { var L = U.filter(function (u) { return u.aru[v]; }), n = 0; g.forEach(function (t, j) { for (var k = 0; k < t.length; k++, n++) { L[n].g = L[n].g || []; L[n].g[v] = j; } }); }); }
     function saidai(v) { var W = [0]; U.forEach(function (u) { if (u.aru[v] && u.g) W[u.g[v]] = (W[u.g[v]] || 0) + u.h; }); return NS.apply(0, W); }
@@ -324,38 +354,50 @@
       return R;
     }
     // いまの並びから、1字ずつの行き先を出す。いちばん長い行が、行の長さにちょうど合う大きさ（高さにも収める）。下の端は動かさない
+    // 行の頭と終わりは、字の箱でなく、墨の端で紙の線にそろえる
     function warifu() {
-      var L = o.haba(), T = o.takasa ? o.takasa(B.dan) : 0, ok = o.okuri || 1.2, W = [], mw = 0, n = 0, i, j, u, X = [], R = gyome();
-      for (i = 0; i < U.length; i++) if (ima[i]) { j = R[i]; W[j] = (W[j] || 0) + U[i].h; n = NS(n, j + 1); } for (j = 0; j < n; j++) mw = NS(mw, W[j] || 0);
+      var L = o.haba(), T = o.takasa ? o.takasa(B.dan) : 0, ok = o.okuri || 1.2, W = [], mw = 0, n = 0, i, j, u, P = [], R = gyome();
+      for (i = 0; i < U.length; i++) { u = U[i]; j = R[i]; var p = P[j]; u.gx = p ? p.gx + p.h - EN.tsume(p.c, u.c) * u.k : -katachi(u.c).l; if (ima[i]) { P[j] = u; W[j] = u.gx + u.h - katachi(u.c).r; n = NS(n, j + 1); } }
+      for (j = 0; j < n; j++) mw = NS(mw, W[j] || 0);
       var s = Math.min(L / (mw || 1), o.saidai ? o.saidai() : 9e9), y0 = 0; if (T) { s = Math.min(s, T / (1 + (n - 1) * ok)); y0 = T - (1 + (n - 1) * ok) * s; } B.s = s; B.n = n;
-      for (i = 0; i < U.length; i++) { u = U[i]; j = R[i]; X[j] = X[j] || 0; u.tx = X[j] + u.dx * s; u.ts = s; u.ty = y0 + j * s * ok; if (ima[i]) X[j] += u.h * s; }
+      for (i = 0; i < U.length; i++) { u = U[i]; u.tx = (u.gx + u.dx) * s; u.ts = s; u.ty = y0 + R[i] * s * ok; if (ima[i] && u.r !== undefined && u.r !== R[i] && u.a > .2 && Math.abs(u.tx - u.x) > s * 1.6) u.tobu = true; u.r = R[i]; }
     }
+    function sadaika(v) { var P = [], W = 0; U.forEach(function (u) { if (!u.aru[v]) return; var j = u.g ? u.g[v] : 0, p = P[j], x = p ? p[0] + p[1].h - EN.tsume(p[1].c, u.c) : -katachi(u.c).l; P[j] = [x, u]; W = NS(W, x + u.h - katachi(u.c).r); }); return W; }
     if (o.gyo) wakeru(o.gyo);
     function oku(u) {                                         // 変わった所だけを書きかえる
       var t = 'translate3d(' + u.x.toFixed(2) + 'px,' + u.y.toFixed(2) + 'px,0) scale(' + (u.s / MX).toFixed(5) + ')', a = u.a > .995 ? '1' : u.a.toFixed(3), w = u.w < .01 ? '0' : u.w.toFixed(3);
       if (u.T !== t) u.e.style.transform = u.T = t; if (u.A !== a) { u.e.style.opacity = u.A = a; u.e.style.visibility = +a ? '' : 'hidden'; } if (u.W !== w) u.i.style.opacity = u.W = w;
     }
-    B.yotei = function (n) { var L = o.haba(), T = o.takasa ? o.takasa(n) : 0, ok = o.okuri || 1.2, k = o.gyo ? o.gyo[n].length : 1, w = 0; if (U[0].g) w = saidai(n); else U.forEach(function (u) { if (u.aru[n]) w += u.h; }); var s = Math.min(L / (w || 1), o.saidai ? o.saidai() : 9e9); if (T) s = Math.min(s, T / (1 + (k - 1) * ok)); return { s: s, y: T ? T - (1 + (k - 1) * ok) * s : 0, n: k }; };
-    function sugu() { warifu(); U.forEach(function (u, i) { u.x = u.tx; u.y = u.ty; u.s = u.ts; u.a = ima[i]; u.w = 0; u.vx = u.vy = u.vs = 0; oku(u, i); }); if (o.kawatta) o.kawatta(B); }
+    B.yotei = function (n) { var L = o.haba(), T = o.takasa ? o.takasa(n) : 0, ok = o.okuri || 1.2, k = o.gyo ? o.gyo[n].length : 1, w = sadaika(n), s = Math.min(L / (w || 1), o.saidai ? o.saidai() : 9e9); if (T) s = Math.min(s, T / (1 + (k - 1) * ok)); return { s: s, y: T ? T - (1 + (k - 1) * ok) * s : 0, n: k }; };
+    function sugu() { shimeru = []; U.forEach(function (u) { u.k = 1; u.d = 0; }); warifu(); U.forEach(function (u, i) { u.x = u.tx; u.y = u.ty; u.s = u.ts; u.a = ima[i]; u.w = 0; u.vx = u.vy = u.vs = 0; u.tobu = false; oku(u, i); }); if (o.kawatta) o.kawatta(B); }
     function fuda() { el.setAttribute('data-dan', B.dan); han.forEach(function (l, k) { var b = l.firstElementChild; l.classList.toggle('mae', k < B.dan); l.classList.toggle('ima', k === B.dan); if (b && b.tagName === 'BUTTON') b.tabIndex = k < B.dan ? 0 : -1; }); }
     B.sugu = function (n) { if (n !== undefined) { B.mae = B.dan = n; } junban = []; ima = U.map(function (u) { return u.aru[B.dan]; }); dai = U.map(function () { return B.dan; }); fuda(); hakaru(); sugu(); };
     // 段を替える。途中で替えても、いまの所から続きを組む
     B.kumu = function (n, ato) {
       n = NS(0, Math.min(bun.length - 1, n)); if (n === B.dan && !junban.length) return ato && ato(); B.mae = B.dan; B.dan = n; fuda();
       if (!EN.ugoki()) { B.sugu(n); return ato && ato(); }
-      junban = []; var nuku = []; U.forEach(function (u, i) { var t = u.aru[n]; if (ima[i] && !t) nuku.push(i); else if (!ima[i] && t) { junban.push([i, nuku.shift()]); } else if (ima[i] && nuku.length) { while (nuku.length) junban.push([undefined, nuku.shift()]); } }); while (nuku.length) junban.push([undefined, nuku.shift()]);
+      junban = []; shimeru = []; var nuku = []; U.forEach(function (u, i) { var t = u.aru[n]; if (ima[i] && !t) nuku.push(i); else if (!ima[i] && t) { junban.push([i, nuku.shift()]); } else if (ima[i] && nuku.length) { while (nuku.length) junban.push([undefined, nuku.shift()]); } }); while (nuku.length) junban.push([undefined, nuku.shift()]);
       if (B.n > 1 || o.gyo && o.gyo[n].length > 1) junban.sort(function (x, y) { return (x[0] === undefined ? 0 : 1) - (y[0] === undefined ? 0 : 1); });
-      B.K = junban.length; B.k = 0; B.ato = ato; tokei = 0; U.forEach(function (u) { u.e.style.willChange = 'transform,opacity'; }); el.setAttribute('data-kumi', ''); if (!ugoki) { ugoki = true; EN.ugokasu(koma2); }
+      B.K = junban.length; B.k = 0; B.ato = ato; tokei = 0; ma = 0; U.forEach(function (u) { u.e.style.willChange = 'transform,opacity'; }); el.setAttribute('data-kumi', ''); if (!ugoki) { ugoki = true; EN.ugokasu(koma2); }
     };
-    function tsugi() { var j = junban.shift(); if (!j) return; B.k++; if (j[1] !== undefined) { ima[j[1]] = 0; U[j[1]].w = 1; } if (j[0] !== undefined) { var u = U[j[0]], f = j[1] !== undefined && U[j[1]]; ima[j[0]] = 1; dai[j[0]] = B.dan; warifu(); u.x = (f ? f.x : u.tx) + u.h * u.ts * (f ? .2 : .42); u.y = f ? f.y : u.ty; u.s = f ? f.s : u.ts; u.vx = u.vy = u.vs = 0; u.w = 1; u.a = 0; u.m = f ? .035 : .06; if (f) f.a = Math.min(f.a, .4); } if (j[0] !== undefined) U.forEach(function (u, i) { if (i <= j[0]) dai[i] = B.dan; }); if (!junban.length) { dai = U.map(function () { return B.dan; }); U.forEach(function (u, i) { if (ima[i]) u.w = NS(u.w, .9); }); } warifu(); }
+    var ma = 0;
+    function tsugi() { var j = junban.shift(); if (!j) return; B.k++; if (j[1] !== undefined) { ima[j[1]] = 0; U[j[1]].w = 1; } if (j[0] !== undefined) { var u = U[j[0]], f = j[1] !== undefined && U[j[1]]; ima[j[0]] = 1; dai[j[0]] = B.dan; u.k = 0; warifu(); u.x = (f ? f.x : u.tx) + u.h * u.ts * (f ? .2 : .42); u.y = f ? f.y : u.ty; u.s = f ? f.s : u.ts; u.vx = u.vy = u.vs = 0; u.w = 1; u.a = 0; u.m = f ? .035 : .06; if (f) f.a = Math.min(f.a, .4); } if (j[0] !== undefined) U.forEach(function (u, i) { if (i <= j[0]) dai[i] = B.dan; }); if (!junban.length) { dai = U.map(function () { return B.dan; }); shimeru = U.filter(function (u, i) { return ima[i] && u.k < 1; }); ma = shimeru.length ? .09 : 0; } warifu(); oshi(j[0] === undefined ? j[1] : j[0], .011); }
+    // 1字動くと、となりから順に押される
+    function oshi(z, t) { var n = 0, i; for (i = z + 1; i < U.length; i++) if (ima[i]) U[i].d = NS(U[i].d, ++n * t); for (n = 0, i = z - 1; i >= 0; i--) if (ima[i]) U[i].d = NS(U[i].d, ++n * t * .7); }
+    // 全部入ったら、左から順に、字の形のとおりに詰める。詰まった分だけ、行は一段大きく締まる
+    function shime() { var u = shimeru.shift(); u.k = 1; u.w = NS(u.w, .8); warifu(); oshi(U.indexOf(u), .006); }
+    B.oku = oku;
     function koma2(dt) {
+      if (B.yameta) return ugoki = false;
       tokei += dt; while (junban.length && tokei >= B.aida()) { tokei -= B.aida(); tsugi(); }
-      var n = Math.ceil(dt / .008), h = dt / n, q = 0, k, o2 = 26, z = .86;
-      for (k = 0; k < n; k++) U.forEach(function (u) { u.vx += (o2 * o2 * (u.tx - u.x) - 2 * z * o2 * u.vx) * h; u.x += u.vx * h; u.vy += (o2 * o2 * (u.ty - u.y) - 2 * z * o2 * u.vy) * h; u.y += u.vy * h; u.vs += (o2 * o2 * (u.ts - u.s) - 2 * o2 * u.vs) * h; u.s += u.vs * h; });
-      U.forEach(function (u, i) { if (u.m > 0) u.m -= dt; else u.a += (ima[i] - u.a) * Math.min(1, dt * (ima[i] ? 30 : 34)); if (Math.abs(ima[i] - u.a) < .004) u.a = ima[i]; u.w *= Math.exp(-dt * (junban.length ? 3.4 : 5.6)); q = NS(q, Math.abs(u.tx - u.x) + Math.abs(u.vx) * .02 + Math.abs(u.ts - u.s), u.w * .5); oku(u, i); });
+      if (!junban.length && shimeru.length) { ma -= dt; while (shimeru.length && ma <= 0) { ma += B.shimaru; shime(); } }
+      var n = Math.ceil(dt / .008), h = dt / n, q = 0, k, o2 = 30, z = .84;
+      for (k = 0; k < n; k++) U.forEach(function (u) { if (u.d > 0) u.d -= h; if (u.tobu) return; if (!(u.d > 0)) { u.mx = u.tx; u.my = u.ty; u.ms = u.ts; } if (u.ms === undefined) { u.mx = u.tx; u.my = u.ty; u.ms = u.ts; } u.vx += (o2 * o2 * (u.mx - u.x) - 2 * z * o2 * u.vx) * h; u.x += u.vx * h; u.vy += (o2 * o2 * (u.my - u.y) - 2 * z * o2 * u.vy) * h; u.y += u.vy * h; u.vs += (o2 * o2 * (u.ms - u.s) - 2 * o2 * u.vs) * h; u.s += u.vs * h; });
+      U.forEach(function (u, i) { if (u.tobu) { q = 9; if (!(u.d > 0)) u.a -= dt * 15; if (u.a <= 0 || !ima[i]) { u.a = NS(0, u.a); u.tobu = false; u.x = u.mx = u.tx; u.y = u.my = u.ty; u.s = u.ms = u.ts; u.vx = u.vy = u.vs = 0; u.w = 1; } oku(u, i); return; } if (u.m > 0) u.m -= dt; else u.a += (ima[i] - u.a) * Math.min(1, dt * (ima[i] ? 30 : 34)); if (Math.abs(ima[i] - u.a) < .004) u.a = ima[i]; u.w *= Math.exp(-dt * (u.k < 1 ? .5 : 7)); q = NS(q, Math.abs(u.tx - u.x) + Math.abs(u.vx) * .02 + Math.abs(u.ts - u.s), u.w * .5); oku(u, i); });
       if (o.kawatta) o.kawatta(B, dt);
-      if (!junban.length && q < .06) { ugoki = false; U.forEach(function (u) { u.x = u.tx; u.y = u.ty; u.s = u.ts; u.w = 0; oku(u); u.e.style.willChange = ''; }); el.removeAttribute('data-kumi'); if (o.kawatta) o.kawatta(B); if (B.ato) { var f = B.ato; B.ato = null; f(); } return false; }
+      if (!junban.length && !shimeru.length && q < .06) { ugoki = false; U.forEach(function (u) { u.x = u.tx; u.y = u.ty; u.s = u.ts; u.w = 0; oku(u); u.e.style.willChange = ''; }); el.removeAttribute('data-kumi'); if (o.kawatta) o.kawatta(B); if (B.ato) { var f = B.ato; B.ato = null; f(); } return false; }
     }
+    B.shimaru = .026;
     B.aida = function () { var e = B.K > 1 ? B.k / (B.K - 1) : 0; return o.toki / B.K * (.62 + .76 * e); };   // 終わりほど、間をとる
     // 字の位置：版の中で、その言葉が最初に出る所の四角（oki の左上から px）
     B.basho = function (kotoba) { var L = U.filter(function (u, i) { return ima[i]; }), s = L.map(function (u) { return u.c; }).join(''), k = s.indexOf(kotoba); if (k < 0) return null; var a = L[k], z = L[k + kotoba.length - 1]; return { x: a.tx, y: a.ty, w: z.tx + z.h * z.ts - a.tx, s: a.ts }; };

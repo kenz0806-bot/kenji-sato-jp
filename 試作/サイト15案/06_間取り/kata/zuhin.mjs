@@ -1,7 +1,7 @@
 // 図を「図面」で描く道具。書き出しのときに SVG の文字列を返すので、JavaScript なしでも出る。使い方の例は kata/kimari.md
 //   zumen({ heya, to, mado, ana, sunpou, sen })   平面図。部屋を座標で置くと、壁・影・窓・扉・弧・部屋の名を、いつもの描き方で描く
 //   zuPcSp(PC の図, スマホの図)                     2枚を、画面の幅で出し分ける（.z-pc／.z-sp）
-//   kara({ … })                                  何もない部屋。窓から入る光の形は、3月31日10時の京都の太陽で計算する
+//   kara({ … })                                  何もない部屋。窓から入る光の形は、3月31日9時の京都の太陽で計算する
 // 単位は「間」（1間＝96px＝本文6字）。本文の幅は PC 7間、スマホ 3.5間。寸法は 0.25 の倍数。北が上
 import { KAGE } from './madori.mjs';
 const MUKI = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] }, F = n => String(Math.round(n * 10) / 10), esc = s => String(s).replace(/&(?![a-z#])/g, '&amp;').replace(/</g, '&lt;'), L = x => x === undefined || x === null ? [] : Array.isArray(x) ? x : [x];
@@ -33,7 +33,7 @@ export function zumen({ heya = [], to = [], mado = [], ana = [], sunpou = [], se
 export const zuPcSp = (pc, sp) => `<div class="z-pc">${pc}</div><div class="z-sp">${sp}</div>`;
 
 /** 何もない部屋。真正面（北）を向いた一点透視。w,d,h＝部屋の幅・奥行き・天井の高さ（間）、mado＝右（東）の壁の窓 { y0 手前から, w 幅, z0, z1, san 桟の数 }
- *  me＝目の位置 { x, z, d 手前の壁からの離れ }。B,T＝絵の幅と高さ（画素）。光は、窓の形を 10時の太陽の向き（左へ .680・奥へ .591）で、床と奥の壁へ落とす */
+ *  me＝目の位置 { x, z, d 手前の壁からの離れ }。B,T＝絵の幅と高さ（画素）。光は、窓の形を 9時の太陽の向き（左へ 1.162・奥へ .568）で、床と奥の壁へ落とす */
 export function kara({ w = 3.4, d = 3.1, h = 1.5, mado = { y0: .15, w: 2.1, z0: 0, z1: 1.34, san: 1 }, me = { x: 1.25, z: .62, d: 1.55 }, B = 1440, T = 900, id = 'kara', cls = '' } = {}) {
   const k = Math.max(B / w, T / h) * me.d / me.d, P = ([x, y, z]) => { const s = k * me.d / (me.d + y); return [B * (me.x / w) + (x - me.x) * s, T * (1 - me.z / h) - (z - me.z) * s]; }, G = q => 'M' + q.map(p => P(p).map(F).join(' ')).join('L') + 'z', R = (a, b, c, e) => G([a, b, c, e]);
   const men = (z, y) => ({ yuka: [w + KAGE[0] * z, y - KAGE[1] * z, 0] });                      // 窓の1点を通った光が、床に届く所
@@ -47,9 +47,9 @@ export function kara({ w = 3.4, d = 3.1, h = 1.5, mado = { y0: .15, w: 2.1, z0: 
   const f = -me.d * .6, c = q => P(q).map(F).join(' '), sen = `M${c([0, f, 0])}L${c([0, d, 0])}L${c([w, d, 0])}L${c([w, f, 0])}M${c([0, f, h])}L${c([0, d, h])}L${c([w, d, h])}L${c([w, f, h])}M${c([0, d, 0])}L${c([0, d, h])}M${c([w, d, 0])}L${c([w, d, h])}`;
   const g = (na, a, b, y) => `<linearGradient id="${id}-${na}" ${y ? 'x1="0" x2="0" y1="0" y2="1"' : 'x1="0" x2="1"'}><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`, bl = (na, v) => `<filter id="${id}-${na}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${F(v)}"/></filter>`;
   const hi = yuka.map(q => G(kiru(q))).join(''), kb = kabe.map(G).join(''), md = hako.map(([a, e]) => R([w, a, mado.z0], [w, e, mado.z0], [w, e, mado.z1], [w, a, mado.z1])).join('');
-  return `<svg class="kara${cls ? ' ' + cls : ''}" viewBox="0 0 ${B} ${T}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs>${g('y', '#d3cfc4', '#dedacf')}${g('h', '#f3f0e7', '#e3dfd5')}${g('m', '#c9c5ba', '#c2beb3')}${g('o', '#ebe8de', '#d6d2c8')}${g('t', '#dcd8ce', '#e6e2d9', 1)}${bl('b', B / 1100)}${bl('n', B / 22)}${bl('k', B / 60)}</defs>
+  return `<svg class="kara${cls ? ' ' + cls : ''}" viewBox="0 0 ${B} ${T}" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs>${g('y', '#ccd2d6', '#dde1e3')}${g('h', '#f7f9f9', '#e6eaeb')}${g('m', '#c3cad0', '#b9c1c8')}${g('o', '#eff2f2', '#d5dade')}${g('t', '#dbe0e3', '#e9edee', 1)}${bl('b', B / 1100)}${bl('n', B / 22)}${bl('k', B / 60)}</defs>
 <path fill="url(#${id}-t)" d="${R([0, f, h], [w, f, h], [w, d, h], [0, d, h])}"/><path fill="url(#${id}-y)" d="${R([0, f, 0], [w, f, 0], [w, d, 0], [0, d, 0])}"/><path fill="url(#${id}-h)" d="${R([0, f, 0], [0, d, 0], [0, d, h], [0, f, h])}"/><path fill="url(#${id}-m)" d="${R([w, f, 0], [w, d, 0], [w, d, h], [w, f, h])}"/><path fill="url(#${id}-o)" d="${R([0, d, 0], [w, d, 0], [w, d, h], [0, d, h])}"/>
-<path fill="none" stroke="#17181b" stroke-opacity=".13" stroke-width="${F(B / 48)}" filter="url(#${id}-k)" d="${sen}"/>
-<g filter="url(#${id}-n)" fill="#fffdf4"><path opacity=".7" d="${hi}"/><path opacity=".5" d="${md}"/></g><g class="kara-hikari" filter="url(#${id}-b)" fill="#fffdf4"><path d="${hi}"/>${kb ? `<path d="${kb}"/>` : ''}</g>
-<path class="kara-mado" fill="#fffef9" d="${md}"/></svg>`;
+<path fill="none" stroke="#2b3a52" stroke-opacity=".13" stroke-width="${F(B / 48)}" filter="url(#${id}-k)" d="${sen}"/>
+<g filter="url(#${id}-n)" fill="#ffffff"><path opacity=".7" d="${hi}"/><path opacity=".5" d="${md}"/></g><g class="kara-hikari" filter="url(#${id}-b)" fill="#ffffff"><path d="${hi}"/>${kb ? `<path d="${kb}"/>` : ''}</g>
+<path class="kara-mado" fill="#ffffff" d="${md}"/></svg>`;
 }

@@ -181,3 +181,7 @@ input[type="range"]::-moz-range-thumb{width:28px;height:28px;background:var(--ai
 @media (forced-colors:active){main :is(.y-e,.b-zu.y-fm,.y-en,.y-kimatsu,.y-nissu,.y-kikan,.y-nidan,.y-omona,.y-sa .kazu,.ze-e,.jb-e,.x-yu,.y-kamie){forced-color-adjust:none;background-color:#fff;color:#0f1726}}
 @media (forced-colors:active){.y-erabi button[aria-pressed="true"]{outline:3px solid Highlight}.j-e *{stroke:CanvasText}.j-e .m{fill:CanvasText}}
 @media (forced-colors:active){.m [type="checkbox"],.m input[type="range"]{appearance:auto;-webkit-appearance:auto;accent-color:Highlight}.m input[type="range"]::-webkit-slider-thumb{-webkit-appearance:auto}}
+/* 探す欄：触れたときの枠を、強制の配色でも見えるように */
+.a-ran:focus-visible{outline:3px solid var(--ai);outline-offset:-3px}
+.y-nw{white-space:nowrap}
+@media (max-width:900px){.m [role="status"]{word-break:auto-phrase}}

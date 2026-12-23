@@ -7,8 +7,10 @@
 //     yuka  … 電卓のあとに描く床（省ける）
 //   g.resize()       … 大きさが変わったとき
 //   g.tick(dt)       … dt 秒ぶん進めて描く。まだ動くなら true
-//   g.hajime()       … 45 に寄った所から始めて、引いて、12台が順にしゃべる
-//   g.mae(i)         … i 番を前へ出して、しゃべらせる（-1 で全員もどる）
+//   g.hajime()       … 45 に寄った所から始めて、引いて、まわりが笑って、12台が順にしゃべる
+//   g.hikuMade()     … 引きはじめるまでの秒。引きはじめたあとは、負の数
+//   g.mae(i)         … i 番を前へ出して、しゃべらせる（-1 で全員もどる）。言い終わると、まわりが小さく笑う
+//   g.warau(o)       … 笑う。o.nozoku 笑わない1台、o.n 拍の数、o.tsuyo 強さ
 //   g.osu(i, on)     … 押している
 //   g.ataru(x, y)    … その点にいる電卓の番号。輪郭の外なら -1
 //   g.waku(i)        … i 番がいま占めている四角 {x,y,w,h}
@@ -20,12 +22,12 @@ import { MOJI } from './moji.js';
 export const DAI = [
   { suji: '45', kata: 'takujou', iro: 'momo', kotoba: '決算短信は、|期末から|45日以内が|目安。' },
   { suji: '41', kata: 'tape', iro: 'sora', kotoba: '見本のB社は、|期末から41日で|決算短信。|前期は44日。' },
-  { suji: '5%', kata: 'yokonaga', iro: 'mint', kotoba: '増減の理由を|書く基準は、|税引前利益の|5%などを|出発点に。' },
-  { suji: '8', kata: 'ookagi', iro: 'fuji', kotoba: '見本のA社で|見つけた課題は、|8件。' },
-  { suji: '20', kata: 'futaori', iro: 'sumi', kotoba: '期末や監査の前に|確かめる、|20項目。' },
+  { suji: '5%', kata: 'futaori', iro: 'sumi', kotoba: '増減の理由を|書く基準は、|税引前利益の|5%などを|出発点に。' },
+  { suji: '8', kata: 'ookagi', iro: 'fuji', kotoba: '見本のA社で|見つけた|課題は、|8件。' },
+  { suji: '20', kata: 'nefuda', iro: 'mint', kotoba: '期末や監査の前に|確かめる、|20項目。' },
   { suji: '27', kata: 'reji', iro: 'mint', kotoba: '公認会計士法|第27条。|守秘義務を|負っています。' },
-  { suji: '3', kata: 'soroban', iro: 'fuji', kotoba: '上場準備は、|N-3期から。' },
-  { suji: '9', kata: 'temawashi', iro: 'momo', kotoba: 'PwC Japan有限責任|監査法人に、|約9年。' },
+  { suji: '3', kata: 'kaisatsu', iro: 'fuji', kotoba: '上場準備は、|N-3期から。' },
+  { suji: '9', kata: 'sumaho', iro: 'momo', kotoba: 'PwC Japan|有限責任|監査法人に、|約9年。' },
   { suji: '40449', kata: 'meishi', iro: 'kami', kotoba: '公認会計士の|登録番号。' },
   { suji: '10', kata: 'pen', iro: 'sumi', kotoba: '代表ノートは、|10本。' },
   { suji: '60', kata: 'tokei', iro: 'sora', kotoba: '初回の|ご相談は、|30〜60分。' },
@@ -35,36 +37,36 @@ export const DAI = [
 // 並び。x,y は足もとのまん中、s は大きさ、r は傾き（度）、oku は奥行き（1 がいちばん手前）
 export const NARABI = {
   pc: { w: 1300, h: 470, o: [
-    { x: 452, y: 468, s: .80, r: 0, oku: 1 },
-    { x: 136, y: 432, s: .62, r: 0, oku: 1.34 },
-    { x: 866, y: 466, s: .66, r: 0, oku: 1.1 },
-    { x: 886, y: 194, s: .35, r: 0, oku: 2.7 },
-    { x: 738, y: 184, s: .37, r: 0, oku: 2.5 },
-    { x: 1092, y: 430, s: .62, r: 0, oku: 1.36 },
-    { x: 1140, y: 474, s: .5, r: 0, oku: 1.04 },
-    { x: 774, y: 372, s: .5, r: 0, oku: 1.75 },
-    { x: 76, y: 472, s: .54, r: 0, oku: 1.06 },
-    { x: 251, y: 392, s: .46, r: 3, oku: 1.9 },
-    { x: 957, y: 326, s: .42, r: 0, oku: 2.1 },
-    { x: 1286, y: 350, s: .2, r: 0, oku: 4 },
+    { x: 470, y: 468, s: .80, r: 0, oku: 1 },
+    { x: 150, y: 430, s: .62, r: 0, oku: 1.34 },
+    { x: 868, y: 466, s: .62, r: 0, oku: 1.1 },
+    { x: 24, y: 238, s: .34, r: 0, oku: 2.9 },
+    { x: 884, y: 196, s: .42, r: 0, oku: 2.6 },
+    { x: 1110, y: 430, s: .60, r: 0, oku: 1.36 },
+    { x: 1150, y: 474, s: .50, r: 0, oku: 1.04 },
+    { x: 706, y: 420, s: .50, r: 0, oku: 1.6 },
+    { x: 92, y: 474, s: .54, r: 0, oku: 1.06 },
+    { x: 270, y: 384, s: .46, r: 3, oku: 1.9 },
+    { x: 800, y: 330, s: .38, r: 0, oku: 2.1 },
+    { x: 1268, y: 300, s: .2, r: 0, oku: 4 },
   ] },
   sp: { w: 350, h: 404, o: [
     { x: 178, y: 396, s: .47, r: 0, oku: 1 },
-    { x: 57, y: 228, s: .285, r: 0, oku: 2.2 },
-    { x: 62, y: 340, s: .23, r: 0, oku: 1.3 },
-    { x: 34, y: 282, s: .22, r: 0, oku: 1.7 },
-    { x: 300, y: 198, s: .22, r: 0, oku: 2.1 },
-    { x: 306, y: 352, s: .28, r: 0, oku: 1.4 },
-    { x: 294, y: 404, s: .18, r: 0, oku: .97 },
-    { x: 186, y: 236, s: .30, r: 0, oku: 1.8 },
-    { x: 36, y: 403, s: .21, r: 0, oku: 1.04 },
-    { x: 238, y: 172, s: .18, r: 7, oku: 2.6 },
-    { x: 138, y: 156, s: .18, r: 0, oku: 2.7 },
-    { x: 330, y: 70, s: .13, r: 0, oku: 4 },
+    { x: 50, y: 210, s: .28, r: 0, oku: 2.2 },
+    { x: 288, y: 160, s: .255, r: 0, oku: 1.9 },
+    { x: 27, y: 312, s: .205, r: 0, oku: 1.7 },
+    { x: 302, y: 76, s: .175, r: 0, oku: 3.2 },
+    { x: 316, y: 334, s: .27, r: 0, oku: 1.4 },
+    { x: 288, y: 404, s: .21, r: 0, oku: .97 },
+    { x: 176, y: 198, s: .25, r: 0, oku: 2.4 },
+    { x: 43, y: 403, s: .24, r: 0, oku: 1.04 },
+    { x: 124, y: 190, s: .175, r: 4, oku: 2.6 },
+    { x: 230, y: 116, s: .165, r: 0, oku: 2.9 },
+    { x: 8, y: 104, s: .115, r: 0, oku: 4 },
   ] },
 };
 
-const PAD = 14, KABE = '#DDBB1E', MA = [.46, .4, .35, .3, .26, .22, .2, .18, .16, .62];   // MA … 次の1台がしゃべりだすまでの秒
+const PAD = 14, HAKU = .19, KABE = '#DDBB1E', MA = [.46, .4, .35, .3, .26, .22, .2, .18, .16, .62];   // MA … 次の1台がしゃべりだすまでの秒
 
 // ── 窓の言葉：16×16 の点の字を、横につないで1つの形にする
 const hankaku = c => /[ -~]/.test(c);
@@ -97,17 +99,19 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
   const ctx = canvas.getContext('2d'); let B, N, dpr = 1, O = [], V = [0, 0], toki = 0, yotei = [], maeNo = -1, ugoku = true;
   const cam = { d: 0, v: 0, d0: 0, yuku: false }, me = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
 
+  // 桁ごとに、画素を全部つないだ形。横の窓は右の桁から、縦の窓は上の桁から
+  const ketaGoto = (G, tate) => { const M = new Map(); for (const g of G) if (/^[a-g]$/.test(g.na)) M.set(g.keta, (M.get(g.keta) || '') + g.d); return [...M].sort((a, b) => tate ? a[0] - b[0] : b[0] - a[0]).map(q => new Path2D(q[1])); };
   // 1台ぶんの形を用意する（大きさに関係しない）
   const mk = (def, i) => {
     const d = dentaku(def), mai = [];
     for (const s of d.sou) {
-      const L = { soto: s.soto.length ? new Path2D(s.soto.join('')) : null, op: s.op.map(o => ({ ...o, p: new Path2D(o.d) })) }, ug = /^(ikm|mawasu|kami|fuda|nokku)$/.test(s.na) ? s.na : '';
-      const e = mai[mai.length - 1]; if (!ug && e && !e.ug) e.L.push(L); else mai.push({ ug, jiku: s.jiku, a: s.a || 0, L: [L] });
+      const L = { soto: s.soto.length ? new Path2D(s.soto.join('')) : null, op: s.op.map(o => ({ ...o, p: new Path2D(o.d) })) }, ug = /^(ikm|kami|fuda|kado|nokku|tobira[hm])$/.test(s.na) ? s.na : '';
+      const e = mai[mai.length - 1]; if (!ug && e && !e.ug) e.L.push(L); else mai.push({ ug, a: s.a || 0, L: [L] });
     }
     const G = gaso(def.suji, d.mado, { tate: d.mado.tate }), on = G.filter(g => g.on).sort((a, b) => a.keta - b.keta), kie = new Path2D(G.filter(g => !g.on).map(g => g.d).join('')), kage = new Path2D(on.map(g => g.d).join(''));
     const rin = new Path2D(d.sou.map(s => s.soto.join('')).join(''));
-    return { i, def, d, mai, G: { w: G.w, h: G.h, cx: G.x + G.w / 2 - (G.okuri || 0) * (def.suji.length - 1) / 2, on: on.map(g => new Path2D(g.d)), kie, kage }, koto: kotobaKumu(d, def.kotoba), rin, iro: MADO[d.mado.shu],
-      m: 0, mv: 0, mt: 0, n: 0, nv: 0, nt: 0, h: 0, hv: 0, o: 0, ov: 0, ot: 0, b: 0, bv: 0, bt: 0, mode: 'kazu', t: 0 };
+    return { i, def, d, mai, G: { w: G.w, h: G.h, cx: G.x + G.w / 2 - (G.okuri || 0) * (def.suji.length - 1) / 2, on: on.map(g => new Path2D(g.d)), kie, kage }, koto: kotobaKumu(d, def.kotoba), rin, iro: MADO[d.mado.shu], keta: ketaGoto(G, d.mado.tate), bu: (mai.find(m => m.ug && m.ug !== 'ikm') || { ug: '' }).ug,
+      w: -1, wn: 0, wt: 0, m: 0, mv: 0, mt: 0, n: 0, nv: 0, nt: 0, h: 0, hv: 0, o: 0, ov: 0, ot: 0, b: 0, bv: 0, bt: 0, mode: 'kazu', t: 0 };
   };
   O = DAI.map(mk);
 
@@ -121,7 +125,7 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
       const yomeru = Math.max(1.16, (B.W < 700 ? 15 : 16) / (o.koto.f * o.S)), shita = B.y + N.h * B.k + 10, takaMax = (shita - B.ue - 8) / (o.d.h * o.S), habaMax = (B.W - 24) / (o.d.w * o.S);
       o.z = Math.max(1.06, Math.min(yomeru, takaMax, habaMax));
       const w = o.d.w * o.S * o.z / 2, h = o.d.h * o.S * o.z; o.ox = Math.max(12 + w, Math.min(B.W - 12 - w, o.X)) - o.X; o.oy = Math.max(B.ue + 8 + h, Math.min(shita, o.Y + (o.z - 1) * 10)) - o.Y;
-      o.mai.forEach(m => { m.bmp = null; }); o.hami = o.mai.some(m => m.ug === 'mawasu') ? 240 : 90; o.q = null;
+      o.mai.forEach(m => { m.bmp = null; }); o.hami = 90; o.q = null;
     }); kaita = false;
     // はじめに寄る倍率と、消える点
     const a = O[0], g = a.G, m = a.d.mado, T = B.yoru, Z = Math.min(T[2] / g.h, T[3] / (g.w * 2.34)) / a.S, c = a.M.transformPoint(new DOMPoint(g.cx, m.y + m.h / 2));
@@ -132,8 +136,9 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
   function okikata(o) {
     const f = o.p.oku / Math.max(.02, o.p.oku - cam.d), z = 1 + (o.z - 1) * o.m + .1 * o.n, hz = 1 + o.h * .1, S = o.S * z * f * hz;
     const px = me.x * 15 / o.p.oku * (1 - Math.min(1, Math.max(0, o.m))), py = me.y * 7 / o.p.oku * (1 - Math.min(1, Math.max(0, o.m)));
-    const X = V[0] + (o.X + o.ox * o.m + px - V[0]) * f, Y = V[1] + (o.Y + o.oy * o.m - o.d.h * o.S * .045 * o.n + py - V[1]) * f;
-    return new DOMMatrix().translate(X, Y).rotate(o.p.r * (1 - .7 * Math.max(0, Math.min(1, o.m))) + o.h * (o.i % 2 ? 1.6 : -1.6)).scale(S * (1 + .014 * o.o), S * (1 - .028 * o.o)).translate(-o.d.w / 2, -o.d.h);
+    const q = o.w < 0 ? 0 : o.w / HAKU, w = o.w < 0 ? 0 : o.wt * Math.max(0, 1 - q / (o.wn + .8)) ** .7, yure = Math.sin(Math.PI * q) * w, hane = Math.abs(yure);
+    const X = V[0] + (o.X + o.ox * o.m + px - V[0]) * f, Y = V[1] + (o.Y + o.oy * o.m - o.d.h * o.S * (.045 * o.n + .034 * hane) + py - V[1]) * f;
+    return new DOMMatrix().translate(X, Y).rotate(o.p.r * (1 - .7 * Math.max(0, Math.min(1, o.m))) + o.h * (o.i % 2 ? 1.6 : -1.6) + yure * (o.i % 2 ? 1.7 : -1.7)).scale(S * (1 + .014 * o.o - .012 * (hane - w * .5)), S * (1 - .028 * o.o + .03 * (hane - w * .5))).translate(-o.d.w / 2, -o.d.h);
   }
 
   // ── 描く
@@ -152,13 +157,9 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
     const e = document.createElement('canvas'); e.width = x1 - x0; e.height = y1 - y0; const c = e.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, -x0, -y0); const t = o.M; c.transform(t.a, t.b, t.c, t.d, t.e, t.f); souKaku(c, m.L); m.bmp = { e, x: x0 / dpr, y: y0 / dpr, w: e.width / dpr, h: e.height / dpr };
   }
   const oku = t => ctx.setTransform(dpr * t.a, dpr * t.b, dpr * t.c, dpr * t.d, dpr * t.e, dpr * t.f);
-  function buhin(o, m) {                                      // 動く部品が、いまどれだけずれているか
-    if (m.ug === 'ikm') return new DOMMatrix().translate(0, m.a * .72 * o.o);
-    if (m.ug === 'mawasu') return new DOMMatrix().translate(m.jiku[0], m.jiku[1]).rotate(o.def.kata === 'reji' ? 34 * Math.sin(Math.min(1, o.b) * Math.PI) : 360 * o.b).translate(-m.jiku[0], -m.jiku[1]);
-    if (m.ug === 'kami') return new DOMMatrix().translate(0, 34 * (1 - o.b));
-    if (m.ug === 'fuda') return new DOMMatrix().translate(0, 44 * (1 - o.b));
-    return new DOMMatrix().translate(0, 20 * o.b);
-  }
+  // 動く部品が、いまどれだけずれているか。b は 0（だまっている）〜 1（しゃべっている）
+  const ZURE = { kami: b => [0, 34 * (1 - b)], fuda: b => [0, 44 * (1 - b)], kado: b => [0, -40 * (1 - b)], nokku: b => [0, 22 * b], tobirah: b => [-54 * b, 0], tobiram: b => [54 * b, 0] };
+  const buhin = (o, m) => new DOMMatrix().translate(...(m.ug === 'ikm' ? [0, m.a * .72 * o.o] : ZURE[m.ug](o.b)));
   function mado(o, T, tsubu) {
     const m = o.d.mado, c = o.iro, G = o.G, K = o.koto; oku(T);
     let n = G.on.length, koto = 0;
@@ -167,6 +168,7 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
       ctx.fillStyle = c.kie; ctx.fill(G.kie); for (let i = 0; i < G.on.length - n; i++) ctx.fill(G.on[i]);
       if (c.kage && n) { ctx.save(); ctx.translate(G.w * .05, G.w * .06); ctx.fillStyle = c.kage; for (let i = G.on.length - n; i < G.on.length; i++) ctx.fill(G.on[i]); ctx.restore(); }
       ctx.fillStyle = c.ten; for (let i = G.on.length - n; i < G.on.length; i++) ctx.fill(G.on[i]);
+      if (o.w >= 0 && o.w < o.wn * HAKU) for (let i = 0, k = Math.min(o.keta.length, 1 + Math.floor(o.w / HAKU)); i < k; i++) { if (c.kage) { ctx.save(); ctx.translate(G.w * .05, G.w * .06); ctx.fillStyle = c.kage; ctx.fill(o.keta[i]); ctx.restore(); ctx.fillStyle = c.ten; } ctx.fill(o.keta[i]); }
       return;
     }
     const u = K.f / 16; let aru = Math.round(koto * K.zen / 2) * 2;
@@ -224,16 +226,16 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
     const R = [1e9, 1e9, -1e9, -1e9], tasu = A => { R[0] = Math.min(R[0], A[0]); R[1] = Math.min(R[1], A[1]); R[2] = Math.max(R[2], A[2]); R[3] = Math.max(R[3], A[3]); };
     for (const o of O) {
       const T = o.T, q = o.q; if (!q) return null;
-      if (T.a !== q.T.a || T.b !== q.T.b || T.e !== q.T.e || T.f !== q.T.f || o.b !== q.b || o.o !== q.o) { tasu(hiroi(o, q.T)); tasu(hiroi(o, T)); } else if (o.mode !== q.mode || (o.t !== q.t && o.mode !== 'kazu' && o.mode !== 'koto')) tasu(hiroi(o, T, true));
+      if (T.a !== q.T.a || T.b !== q.T.b || T.e !== q.T.e || T.f !== q.T.f || o.b !== q.b || o.o !== q.o) { tasu(hiroi(o, q.T)); tasu(hiroi(o, T)); } else if (o.mode !== q.mode || o.w !== q.w || (o.t !== q.t && o.mode !== 'kazu' && o.mode !== 'koto')) tasu(hiroi(o, T, true));
     }
     return R;
   }
-  let kaita = false, dMae = 0;
+  let kaita = false, dMae = 0, hikuT = 0;
   function kaku() {
     if (!(B.k > 0 && canvas.width && canvas.height)) return;
     O.forEach(o => { o.T = okikata(o); }); const yoru = cam.d > .72;
     let K = kaita && !cam.d && !dMae ? kawatta() : null; if (K && K[2] < K[0]) return; dMae = cam.d;
-    K = K ? [Math.max(0, Math.floor(K[0])), Math.max(0, Math.floor(K[1])), Math.min(B.W, Math.ceil(K[2])), Math.min(B.H, Math.ceil(K[3]))] : [0, 0, B.W, B.H]; O.forEach(o => { o.q = { T: o.T, b: o.b, o: o.o, mode: o.mode, t: o.t }; }); kaita = true; if (K[2] <= K[0] || K[3] <= K[1]) return;
+    K = K ? [Math.max(0, Math.floor(K[0])), Math.max(0, Math.floor(K[1])), Math.min(B.W, Math.ceil(K[2])), Math.min(B.H, Math.ceil(K[3]))] : [0, 0, B.W, B.H]; O.forEach(o => { o.q = { T: o.T, b: o.b, o: o.o, w: o.w, mode: o.mode, t: o.t }; }); kaita = true; if (K[2] <= K[0] || K[3] <= K[1]) return;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.save(); const x = Math.floor(K[0] * dpr), y = Math.floor(K[1] * dpr), w = Math.ceil(K[2] * dpr) - x, h = Math.ceil(K[3] * dpr) - y; ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.clearRect(x, y, w, h);
     if (!yoru) { ctx.fillStyle = KABE; O.forEach(kage); }
     if (yoru) ichidai(O[0], K); else junban().forEach(o => ichidai(o, K));
@@ -243,10 +245,17 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
   // ── 動き
   function bane(o, k, vk, to, tsuyoi, g, dt) { const a = (to - o[k]) * tsuyoi - o[vk] * g; o[vk] += a * dt; o[k] += o[vk] * dt; if (Math.abs(to - o[k]) < .0012 && Math.abs(o[vk]) < .012) { o[k] = to; o[vk] = 0; return false; } return true; }
   function iu(o, { te = .017, ts = .26 } = {}) {              // 数字を言葉に変える
-    o.ot = 1; ato(.1, () => { if (!o.osu) o.ot = 0; }); o.hv += 5.2; if (o.def.kata === 'temawashi' || o.def.kata === 'reji' || o.def.kata === 'pen') { o.b = 0; o.bv = 0; } o.bt = 1; if (o.def.kata === 'pen') ato(.14, () => { o.bt = 0; });
+    o.ot = 1; ato(.1, () => { if (!o.osu) o.ot = 0; }); o.hv += 5.2; o.w = -1;
+    if (/^(fuda|kado|nokku)$/.test(o.bu)) { o.b = 0; o.bv = 0; } o.bt = 1; if (o.bu === 'nokku') ato(.14, () => { o.bt = 0; });
     if (o.mode === 'koto' || o.mode === 'tsuku' || o.mode === 'kieru') return; o.te = te; o.ts = ts; o.mode = 'kieru'; o.t = -.1; ugoku = true;
   }
-  function modosu(o) { if (o.mode === 'koto' || o.mode === 'tsuku') { o.mode = 'modoru'; o.t = 0; ugoku = true; } else if (o.mode === 'kieru') { o.mode = 'ten'; o.t = 9; } if (o.def.kata === 'tape' || o.def.kata === 'reji') o.bt = 0; }
+  function modosu(o) { if (o.mode === 'koto' || o.mode === 'tsuku') { o.mode = 'modoru'; o.t = 0; ugoku = true; } else if (o.mode === 'kieru') { o.mode = 'ten'; o.t = 9; } o.bt = 0; }
+  // 笑う。近い台から遠い台へ、波のように
+  let waratta = -9;
+  function warau({ nozoku = -1, n = 4, tsuyo = 1 } = {}) {
+    const a = O[Math.max(0, nozoku)]; waratta = toki;
+    O.forEach(o => { if (o.i !== nozoku) ato(.02 + Math.hypot(o.X - a.X, o.Y - a.Y) / (N.w * B.k) * .36, () => { if (o.i === maeNo || o.w >= 0) return; o.w = 0; o.wn = n; o.wt = tsuyo; }); });
+  }
   const ato = (s, f) => { yotei.push({ t: toki + s, f }); ugoku = true; };
   function susumu(dt) {
     toki += dt; let on = false;
@@ -256,7 +265,8 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
     if (bane(me, 'x', 'vx', me.tx, 40, 10, dt)) on = true; if (bane(me, 'y', 'vy', me.ty, 40, 10, dt)) on = true;
     for (const o of O) {
       if (bane(o, 'm', 'mv', o.mt, 150, 17, dt)) on = true; if (bane(o, 'n', 'nv', o.nt, 190, 15, dt)) on = true; if (bane(o, 'h', 'hv', 0, 260, 15, dt)) on = true; if (bane(o, 'o', 'ov', o.ot, 900, 38, dt)) on = true;
-      const g = o.def.kata; if (bane(o, 'b', 'bv', o.bt, g === 'temawashi' ? 30 : g === 'pen' ? 420 : 120, g === 'temawashi' ? 8.4 : g === 'pen' ? 26 : 15, dt)) on = true;
+      if (bane(o, 'b', 'bv', o.bt, o.bu === 'nokku' ? 420 : 120, o.bu === 'nokku' ? 26 : 15, dt)) on = true;
+      if (o.w >= 0) { on = true; o.w += dt; if (o.w > (o.wn + .8) * HAKU) o.w = -1; }
       if (o.mode !== 'kazu' && o.mode !== 'koto') {
         on = true; o.t += dt;
         if (o.mode === 'kieru' && o.t > o.G.on.length * o.te + .05) { o.mode = 'tsuku'; o.t = 0; } else if (o.mode === 'tsuku' && o.t > o.ts) o.mode = 'koto';
@@ -270,25 +280,26 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
     if (on || ugoku) { ugoku = false; kaku(); } return on;
   }
 
-  // 寄る → 引く → 12台が順にしゃべる → 静かに数字へもどる
+  // 寄る → 引く → まわりが笑う → 12台が順にしゃべる → 静かに数字へもどる
   function hajime({ yoru = true } = {}) {
-    yotei = []; toki = 0; O.forEach(o => { o.mode = 'kazu'; o.t = o.m = o.mv = o.mt = o.n = o.nv = o.nt = o.h = o.hv = o.b = o.bt = o.bv = 0; }); maeNo = -1;
-    cam.d = yoru ? cam.d0 : 0; cam.v = 0; cam.yuku = false; const a = yoru ? .5 : .3; let t = a + (yoru ? 1.38 : .45);
-    ato(a, () => { iu(O[0], { te: .034, ts: .3 }); if (yoru) O[0].hv = 0; }); if (yoru) ato(B.W < 700 ? .8 : .86, () => { cam.yuku = true; });
+    yotei = []; toki = 0; O.forEach(o => { o.mode = 'kazu'; o.t = o.m = o.mv = o.mt = o.n = o.nv = o.nt = o.h = o.hv = o.b = o.bt = o.bv = 0; o.w = -1; }); maeNo = -1; waratta = -9;
+    cam.d = yoru ? cam.d0 : 0; cam.v = 0; cam.yuku = false; const a = yoru ? .5 : .3; let t = a + (yoru ? 1.42 : .7);
+    ato(a, () => { iu(O[0], { te: .034, ts: .3 }); if (yoru) O[0].hv = 0; }); hikuT = yoru ? B.W < 700 ? .8 : .86 : 0; if (yoru) ato(hikuT, () => { cam.yuku = true; });
+    ato(t, () => { if (maeNo < 0) warau({ nozoku: 0 }); }); t += 1.34;
     for (let i = 1; i < O.length; i++) { const o = O[i]; ato(t, () => { iu(o); if (maeNo < 0) { o.nt = 1; ato(.42, () => { o.nt = 0; }); } }); t += MA[i - 1] || 0; }
     t += 3; O.slice().sort((x, y) => y.p.oku - x.p.oku).forEach((o, i) => ato(t + i * .09, () => { if (maeNo !== o.i) modosu(o); })); ugoku = true;
   }
   function mae(i) {
     if (i === maeNo) return; const m = O[maeNo]; maeNo = i;
     if (m) { m.mt = 0; ato(.9, () => { if (maeNo !== m.i) modosu(m); }); }
-    if (i >= 0) { O[i].mt = 1; iu(O[i]); } ugoku = true;
+    if (i >= 0) { O[i].mt = 1; iu(O[i]); ato(.95, () => { if (maeNo === i && toki - waratta > 2.6) warau({ nozoku: i, n: 2, tsuyo: .6 }); }); } ugoku = true;
   }
   return {
-    resize, tick, hajime, mae, ima: () => maeNo, hikikitta: () => !cam.yuku && cam.d === 0, yoru: () => cam.d / (cam.d0 || 1),
+    resize, tick, hajime, mae, warau, ima: () => maeNo, hikikitta: () => !cam.yuku && cam.d === 0, yoru: () => cam.d / (cam.d0 || 1), hikuMade: () => hikuT - toki,
     osu(i, on) { O.forEach(o => { o.osu = on && o.i === i; if (o.osu) o.ot = 1; else o.ot = 0; }); ugoku = true; },
     miru(x, y) { me.tx = x; me.ty = y; ugoku = true; },
     ataru(x, y) { const L = O.slice().sort((a, b) => (a.i === maeNo) - (b.i === maeNo) || b.p.oku - a.p.oku); for (let k = L.length - 1; k >= 0; k--) { const o = L[k], T = cam.d || o.i === maeNo ? o.T : o.M; if (!T) continue; const q = T.inverse().transformPoint(new DOMPoint(x, y)); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.lineWidth = 12 + (B.W < 700 ? 16 : 0); if (ctx.isPointInPath(o.rin, q.x, q.y) || ctx.isPointInStroke(o.rin, q.x, q.y)) return o.i; } return -1; },
-    waku: i => kakomi(O[i], O[i].T || O[i].M), seishi() { yotei = []; cam.d = 0; cam.yuku = false; O.forEach(o => { o.mode = o.i ? 'kazu' : 'koto'; o.m = o.mt = o.n = o.nt = o.h = o.b = 0; o.b = o.bt = /tape|reji/.test(o.def.kata) ? 1 : 0; }); ugoku = true; },
+    waku: i => kakomi(O[i], O[i].T || O[i].M), seishi() { yotei = []; cam.d = 0; cam.yuku = false; O.forEach(o => { o.mode = o.i ? 'kazu' : 'koto'; o.m = o.mt = o.n = o.nt = o.h = 0; o.w = -1; o.b = o.bt = /^(kami|fuda|kado)$/.test(o.bu) ? 1 : 0; }); ugoku = true; },
     iu: i => iu(O[i]), modosu: i => modosu(O[i]), sugu(i) { O.forEach(o => { const on = o.i === i; o.mode = on ? 'koto' : 'kazu'; o.m = o.mt = on ? 1 : 0; o.mv = 0; }); maeNo = i; ugoku = true; }, dispose() { O = []; canvas.width = canvas.height = 1; },
   };
 }

@@ -183,7 +183,7 @@ ol.addEventListener('click', e => { const b = e.target.closest('button'); if (!b
 - 法則や数の意味を、画面やコードの注釈で説明する。
 
 ## 14. 重さと、ファイルの分け方
-- 土台（kihon.css・kihon.js・kyotsu.js・mado.js・ori.js）で約172KB（1KB＝1024バイト）。**1ページの css＋js は合計180KBまで＝開いてすぐ読む分は、1ページ8KBまで（お問い合わせは form.css があるので4KBまで）。それを超える道具は、近づいたときに `import()` で読む**（`.nugui` を使うページは、`js/nugui.js` の5KBも自分の分に数える）。
+- 土台（kihon.css・kihon.js・kyotsu.js・mado.js・ori.js）で約174KB（1KB＝1024バイト。うち約18KBは注釈で、本番用に縮めれば減る）。**1ページの css＋js は合計180KBまで＝開いてすぐ読む分は、1ページ6KBまで（お問い合わせは form.css があるので2KBまで）。それを超える道具は、近づいたときに `import()` で読む**（`.nugui` を使うページは、`js/nugui.js` の5KBも自分の分に数える）。
 - だから、全部を1つのファイルに入れない。共通は `css/gyoumu.css`・`js/gyoumu.js`（読む側は yomu）に5KBまで。道具や図は組ごとに `css/gyoumu-名.css`・`js/gyoumu-名.js` に分け、要るページだけ、`page()` の返す HTML の頭に `<link rel="stylesheet" href="css/gyoumu-名.css"><script defer src="js/gyoumu-名.js"></script>` と書いて読む。
 - メニューと探すの中身（`js/menyu.js`）は、はじめて開いたときに読む。ぬぐうと替わる窓（`js/nugui.js`）は、近づいたときに読む。行の折り直し（`js/ori.js`）は、字が届いたときと、幅が変わったときにだけ働く。**大きな道具は、同じ手で軽くできる**：`import('./gyoumu-名.js')` を、道具が画面に近づいたときに呼ぶ（読めなかったときのために、中身の文は HTML に置いておく）。重さは `zen-tsukaeru.js` の「css+js」の数で見る（`zen-youso.mjs` の 32 は、あとから読む分も足すので、大きく出る）。
 - 1ページの総重量は300KBまで（字の形は除く）。

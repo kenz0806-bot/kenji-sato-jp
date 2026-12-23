@@ -1,19 +1,19 @@
-/* トップだけの動き：降りた分だけ、もつれがほどけて、業務の下の1本の線になる */
+/* トップだけの動き */
 (function () {
   'use strict';
   var D = document, W = window, q = function (s) { return D.querySelector(s); }, KS = W.KS || {}, el = q('.t1 .sora'), s = el && el.__sora, wa = q('.t1-ito'), pa = q('.ito path');
   var L = 0, N = 640, X = new Float32Array(N + 1), Y = X.slice(), A = X.slice(), M = X.slice(), H = q('.t1-gyoumu');
-  // もつれの玉。玉の中の長さは、できあがる線の長さとぴったり同じ
+  // 線の形
   function katachi() {
     L = Math.round(H.getBoundingClientRect().width); var f = L / 78, k, i, u, r, w; for (k = 0; k < 9; k++) {
       for (i = 0; i <= N; i++) { u = i / N; r = 1 - .34 * u; w = u * 43 + 1.1 * Math.sin(u * 11); X[i] = f * r * (2.3 * Math.sin(u * 7.9 + .5) + 1.75 * Math.cos(w) + .3 * Math.sin(u * 29)); Y[i] = f * r * (1.15 * Math.cos(u * 10.7 + .2) + 1.45 * Math.sin(w + .5)); A[i] = i ? A[i - 1] + Math.hypot(X[i] - X[i - 1], Y[i] - Y[i - 1]) : 0; }
       M[N] = X[N]; for (i = N - 1; i >= 0; i--) M[i] = Math.min(M[i + 1], X[i]); f *= L / uchi(0);
     }
   }
-  function uchi(i) { return Math.hypot(X[i] - M[i] + 9, Y[i] - 7) + A[N] - A[i]; }     // i から先に残っている長さ
-  function kaku(nokori) {                        // nokori：まだほどけていない長さ
-    var n = Math.min(L, Math.max(0, nokori)), d = 'M' + n.toFixed(1) + ' 1L' + L + ' 1', i = 0, m;
-    if (n > 9) { while (i < N && uchi(i) > n) i++; m = L + 9 - M[i]; for (; i <= N; i++) d += 'L' + (m + X[i]).toFixed(1) + ' ' + (Y[i] - 6).toFixed(1); } else if (n > .5) d += 'l' + n.toFixed(1) + ' ' + (-n * .3).toFixed(1);
+  function uchi(i) { return Math.hypot(X[i] - M[i] + 9, Y[i] - 7) + A[N] - A[i]; }
+  function kaku(nokori) {
+    var n = Math.min(L, Math.max(0, nokori)), d = 'M' + n.toFixed(1) + ' 1L' + L + ' 1', i = 0, m, e = uchi(N), a;
+    if (n > e) { while (i < N && uchi(i) > n) i++; m = L + 9 - M[i]; for (; i <= N; i++) d += 'L' + (m + X[i]).toFixed(1) + ' ' + (Y[i] - 6).toFixed(1); } else if (n > .1) { a = Math.atan2(Y[N] - 7, 9) * n / e; d += 'l' + (n * Math.cos(a)).toFixed(2) + ' ' + (n * Math.sin(a)).toFixed(2); }
     pa.setAttribute('d', d); W.__ito = { hodoketa: L - n, nokori: n, nagasa: L };
   }
   function awaseru() { katachi(); if (s) s.atai(function (z, T) {

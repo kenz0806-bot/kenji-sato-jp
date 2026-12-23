@@ -33,7 +33,7 @@
 - 左の余白 `--x`＝6.667vw（1440で96px）。右の端 44px は目盛り。本文は左の余白から288px入った所に、幅680pxまで。目次は左の余白から208px幅で、付いてくる。
 - 時間：0.12（触れた線）・0.24（札が下がる）・0.48（幕・開閉・雲）・0.96秒（色が差す）。緩急は1つだけ `--omo`＝`cubic-bezier(.16,.84,.24,1)`（始まりは速く、止まり際は長い）。
 - 本人の速さは1つ：1秒に、版の高さの0.045（900pxの画面で約40px）。`Ten.HAYA`。どの画面でも、どれだけ速く送っても変えない。物は軽いので速くてよい（1.3〜3.2秒で着く）。
-- 高さ：1字＝0.1m。`kata/sora.mjs` の `takasa()` が字数から出す。読み終えた高さが、次のページの頭の高さ。
+- 高さ：`kata/sora.mjs` の `takasa()` が出す。手で書かない（文を足し引きすると、自動で変わる）。
 
 ## 5. 線と影
 - 線は 1・2・3・4px（二重）の4段。区切り1px、節の頭と表の上3px、計の下は二重の線、押せる線は触ると 1→3px。
@@ -101,7 +101,7 @@
 - 手で呼ぶとき：`Sora.hajime(要素)`（`class="sora" data-sora='…'`）→ `s.noboru()` 昇ってまた降りる、`s.iro(0〜1)`、`s.kaeru({値})`、`s.jikan(秒)`、`s.owari()`
 **新しい物を焼く**：`/tmp/claude-0/s/952170867617/scratchpad/work/33/yaki_mono.py` に形を1つ足し、同じ所で `./hashiru.sh yaki_mono.py 名前`。形は箱・円柱・輪・ろくろの足し引き。いまある物：nittei tokei sagefuri akari hashigo hako3 kagi isu futou jabara juwaki kaban lantan tsutsumi3 hyou fuda kami wappa kusari warifu kassha itomaki himekuri shorui nimotsu hikidashi tsumiki hanko hyousatsu rupe sekifuda
 **JSなし・WebGLなしの絵**：`img/sora/<ページ名>.webp`。空の値を変えたら `narabu.sh timeout 60 node /tmp/claude-0/s/952170867617/scratchpad/work/33/yaku_sora.js ページ名,ページ名`
-**彩紋**：`kata/saimon.mjs` の `saimon(p, H, {class, w})`。節・問い・字数から計算する。`kata/kata.mjs` が、題の上（`div.d-sai`、PCだけ）に自動で1つ置く（お問い合わせと404は無し）。足にも同じ形が1つ。自分の型で題を組み直す時は、`<div class="d-sai">${saimon(p,H)}</div>` を自分で置けば、二重にならない。
+**彩紋**：`kata/saimon.mjs` の `saimon(p, H, {class, w})`。`kata/kata.mjs` が、題の上（`div.d-sai`、PCだけ）に自動で1つ置く（お問い合わせと404は無し）。足にも同じ形が1つ。自分の型で題を組み直す時は、`<div class="d-sai">${saimon(p,H)}</div>` を自分で置けば、二重にならない。
 **共有の絵**：`img/ogp.png`。題や最初の画面の絵を変えたら `narabu.sh timeout 60 node /tmp/claude-0/s/952170867617/scratchpad/work/33/ogp.js` で焼き直す。
 
 ## 11. してはいけないこと
@@ -110,7 +110,7 @@
 - 見下ろす構図で終わらせない。最後は同じ目の高さ。
 - 雲を小さな丸のくり返しで描かない（ぶどうに見える）。雲は `img/kumo.webp` の6つだけを使う。
 - 空の上に本文を重ねない。文字の下は、必ず紙の白（`hikari` の1つめと `shiro`）。
-- 線に意味の説明を付けない。「高さ＝字数」「線は1点から」などの種明かしを、画面にもコードにも書かない。
+- 線に意味の説明を付けない。種明かしを、画面にもコードの注釈にも書かない（作る人の覚えは `work/33/ura.md`）。
 - 不正調査のページの物（灯り）を、ほかより大きく・暗くしない。
 - 実在の紙幣・証券の図柄を写さない。額面・番号・枠を付けない。
 

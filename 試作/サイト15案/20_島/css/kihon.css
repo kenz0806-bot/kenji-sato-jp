@@ -1,4 +1,4 @@
-/* 案20 島：全ページの土台。決まりと理由は kata/kimari.md */
+/* 島：全ページの土台。決まりと理由は kata/kimari.md */
 @view-transition{navigation:auto}
 :root{
   /* 深さの色。0（水際）〜20（いちばん深い）。この21色と、紙・字のほかに色は無い */
@@ -74,10 +74,10 @@ time,.k-no,.k-toki{font-variant-numeric:tabular-nums}
 .shima-s{position:absolute;inset:0;width:100%;height:100%}
 .shuyaku{position:absolute;z-index:2;left:var(--sx,59.5vw);top:max(158px,var(--sy,27svh));width:min(29.5vw,440px,calc(95.5vw - var(--sx,59.5vw)));color:var(--ji);font-size:clamp(20px,1.88vw,29px);line-height:1.72;font-weight:400}
 .shuyaku>[data-oka]{display:block}
-.shima:not(.dekita):not(.nashi) .shuyaku>[data-oka]{background:var(--kami);box-shadow:0 0 0 34px var(--kami),0 0 0 35px var(--m0),0 0 0 46px var(--m1),0 0 0 58px var(--m3),0 0 0 72px var(--m6),0 0 0 90px var(--m10),0 0 0 112px var(--m14)}
+.shima:not(.dekita):not(.nashi) .shuyaku>[data-oka]{background:var(--kami);border-radius:120px 90px 140px 100px/46px 52px 40px 50px;box-shadow:0 0 0 34px var(--kami),0 0 0 35px var(--m0),0 0 0 46px var(--m1),0 0 0 58px var(--m3),0 0 0 72px var(--m6),0 0 0 90px var(--m10),0 0 0 112px var(--m14)}
 /* 事務所と代表のページは、広い白い陸。水は、題のまわりの湖だけ */
 .shima[data-kouzu^=hiroi]{background:var(--kami)}
-.shima[data-kouzu^=hiroi]:not(.dekita):not(.nashi)::before{content:"";position:absolute;left:-40px;top:calc(120px + clamp(190px,33svh,350px));width:44vw;height:300px;background:var(--m18);box-shadow:0 0 0 22px var(--m14),0 0 0 42px var(--m10),0 0 0 60px var(--m6),0 0 0 74px var(--m3),0 0 0 84px var(--m1)}
+.shima[data-kouzu^=hiroi]:not(.dekita):not(.nashi)::before{content:"";position:absolute;left:-40px;top:calc(120px + clamp(190px,33svh,350px));width:44vw;height:300px;border-radius:0 150px 170px 0/0 130px 150px 0;background:var(--m18);box-shadow:0 0 0 22px var(--m14),0 0 0 42px var(--m10),0 0 0 60px var(--m6),0 0 0 74px var(--m3),0 0 0 84px var(--m1)}
 .shima[data-kouzu^=hiroi]:not(.dekita):not(.nashi) .shuyaku>[data-oka]{background:none;box-shadow:none}
 .shima[data-kouzu="hiroi 3"]:not(.dekita):not(.nashi)::before{width:66vw}
 .shima[data-kouzu="hiroi 3"]:not(.dekita):not(.nashi) .shuyaku>[data-oka]{background:var(--kami);box-shadow:0 0 0 14px var(--kami)}
@@ -299,6 +299,7 @@ p.k-ashi{margin-top:14px;color:var(--m11)}
 .m-variance svg{max-width:380px}
 .m-ito{display:none}
 .b-zu figcaption,.b-danzu figcaption,.b-kurabezu figcaption{font-size:14px;line-height:1.8;color:var(--ji2);margin-top:16px}
+figure>.b-chu{margin-top:16px}
 .b-zu ul>li{padding:10px 0;border-top:1px solid var(--m1)}
 .b-zu :is(li,p,figcaption){word-break:auto-phrase}
 .b-zu ul>li+li{margin-top:0}.b-zu .b-ul>li::before{display:none}
@@ -601,6 +602,8 @@ footer.k-ashi a:hover{text-decoration-color:currentColor}
   .s2{break-inside:auto;padding:7mm 0 2mm;border-top:.4pt solid #8aa}
   .s-midashi,.b-h{break-after:avoid}
   .b-dan>li,.b-zu,.b-kurabe>li,.b-hyou tr,.b-dl>div{break-inside:avoid}
+  .b-zu:has(details){break-inside:auto}.b-zu .b-kashira{break-after:avoid}
+  .s-midashi,.b-h{break-inside:avoid}.s-bangou{break-after:avoid}
   .b-hyou thead{display:table-header-group}
   a{text-decoration-color:#8aa}
   details>*{opacity:1!important;transition:none!important}

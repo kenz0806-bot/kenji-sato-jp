@@ -28,6 +28,8 @@
     var s = Math.min((saidai || 2300) / R.width, (saidai || 2300) / R.height, 3), c = D.createElement('canvas'); c.width = Math.round(R.width * s); c.height = Math.round(R.height * s);
     var x = c.getContext('2d'), han = D.createRange(), tate = {}; x.scale(c.width / R.width, c.height / R.height); x.translate(-R.left, -R.top); x.textBaseline = 'alphabetic';
     (function aruku(e) {
+      var mw = !e._m && e.getAttribute && e.getAttribute('data-mawasu');      // 回して組んだ所（たたんだときの表紙）。まっすぐに戻して測り、同じ中心で回して刷る
+      if (mw) { var rb = e.getBoundingClientRect(), mx = rb.left + rb.width / 2, my = rb.top + rb.height / 2; e._m = 1; e.style.transform = 'none'; x.save(); x.translate(mx, my); x.rotate(mw * Math.PI / 180); x.translate(-mx, -my); aruku(e); x.restore(); e.style.transform = ''; e._m = 0; return; }
       var g = getComputedStyle(e); if (g.display === 'none' || e.hasAttribute('data-surazu') || g.opacity === '0' || (g.visibility === 'hidden' && e !== el && e.style.visibility === 'hidden') || (e.classList.contains('vh'))) return;
       if (e !== el && !(e instanceof SVGElement)) {
         var r = e.getBoundingClientRect(), bg = g.backgroundColor, en = parseFloat(g.borderTopLeftRadius) >= r.width / 2 - .5 && r.width > 0 && r.width === r.height || g.borderTopLeftRadius === '50%';
@@ -65,6 +67,8 @@
      e         刷る絵が先にあるとき（無ければ kami を測って刷る）
      mae()     触れる前。mukau(true/false) ひらき始め・たたみ始め。hiraita(true/false) HTML に替わる・戻る。owatta(p) 落ち着いたとき
      kawatta(p, 状態)   ひらき具合が変わるたび
+     itsumo()  true なら、たたんだままでも刷っておく（表紙に字があるとき）
+     S.michi   関数を入れると、その間だけ {p, cx, cy, shaku, katamuki, kyori, koi, kage} のとおりに描く（ひらき具合 S.p と、角の button は動かさない）
      shin      進みを外で決めるとき（トップは、スクロールの位置が決める）{hiita(p), hanashita(先), oshita()} */
   ORI.hiraku = function (z) {
     var B = z.butai, KA = z.kami, TL = [].concat(z.tsumami || []), cv = D.createElement('canvas'); cv.className = 'ori-cv'; cv.setAttribute('aria-hidden', 'true');
@@ -97,9 +101,9 @@
     };
     S.suru = function () { surimachi = true; if (akete) return; ugokidasu(); };
     S.kaku = function (saigo) {
-      if (!k) return; if (surimachi && S.p > .004) { surimachi = false; g.suru(z.e || ORI.suri(KA)); }
-      var p = S.p, q = oki(Math.min(1, p)); q.o = k.oku(p); q.cx += zx.x; q.cy += zy.x; q.tsumami = uki.x; q.saigo = !!saigo; q.koi = akete && !S.hakkiri ? 0 : 1; q.sure = yoko ? lerp(1, .46, nameraka(.7, 1, p)) : 1;       // 横長の面では、字が折り目をまたぐ。平らになるほど、擦れを薄くして字を立てる
-      g.kaku(q);
+      if (!k) return; if (surimachi && (S.p > .004 || z.itsumo && z.itsumo())) { surimachi = false; g.suru(z.e || ORI.suri(KA)); }
+      var m = S.michi && S.michi(), p = m ? m.p : S.p, q = m || oki(Math.min(1, p)); q.o = k.oku(p); q.cx += zx.x; q.cy += zy.x; q.tsumami = m && m.tsumami !== undefined ? m.tsumami : uki.x; q.saigo = !!saigo; if (!m) q.koi = akete && !S.hakkiri ? 0 : 1; q.sure = yoko ? lerp(1, .46, nameraka(.7, 1, p)) : 1;       // 横長の面では、字が折り目をまたぐ。平らになるほど、擦れを薄くして字を立てる
+      g.kaku(q); if (m) return;
       var C = g.gamen(g.saki), E = g.gamen(g.kadoTen); TL.forEach(function (e) { e.style.transform = 'translate(' + ((C[0] + E[0]) / 2 + (e._o ? e._o[0] : 0)).toFixed(1) + 'px,' + ((C[1] + E[1]) / 2 + (e._o ? e._o[1] : 0)).toFixed(1) + 'px)'; });
     };
     function aruHiraki(a) { TL.forEach(function (e) { e.setAttribute('aria-expanded', String(!!a)); }); }

@@ -17,8 +17,9 @@ export const totonoeru = s => s.replace(SAGASU, (m, t) => t || KIRU[m] || `<span
   .replace(/(<figure\b[^>]*?) role="group"/g, '$1');   // figure は、名前（aria-label）だけで図と伝わる
 export const hone = (p, H, o = {}) => {
   const L = (p.hero && p.hero.lead) || [], take = L.filter(b => b.role === 'take'), wakeru = p.shurui === 'note' && take.length, nokori = wakeru ? L.filter(b => b.role !== 'take') : [];
+  const M = H.mokujiNav(p), mokuji = M.split('<li').length > 2 ? M : '';   // 1行だけの目次は、出さない
   return totonoeru(`<header class="d-atama"${o.sora ? ` data-sora="${o.sora}"` : ''}>${H.michi(p)}${dai(p, H)}<div class="d-lead">${wakeru ? H.blocks(take) : H.lead(p)}${o.mado || ''}</div>${H.chosha(p)}</header>
-<div class="d-naka">${H.mokujiNav(p)}
+<div class="d-naka">${mokuji}
 <div class="d-hon" data-yomu>${nokori.length ? `<div class="d-hajime">${H.blocks(nokori)}</div>` : ''}${H.atamazu(p)}${o.hon ?? H.setsuZenbu(p)}</div></div>
 ${o.owari || ''}${H.kanren(p)}
 ${H.cta(p)}

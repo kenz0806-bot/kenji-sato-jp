@@ -25,7 +25,7 @@ img{max-width:100%;display:block}
 
 header{padding:clamp(24px,3.4vw,44px) var(--yoko) 20px;display:flex;flex-wrap:wrap;gap:8px 48px;align-items:end;justify-content:space-between}
 h1{font:400 clamp(32px,4vw,46px)/1.2 var(--h);margin:0;letter-spacing:.01em}
-header p{margin:0;color:var(--sumi2);max-width:34em}
+header p{margin:0;color:var(--sumi2);max-width:25em;word-break:auto-phrase;text-wrap:pretty}
 
 .kiri{position:sticky;top:0;z-index:5;background:var(--kami);border-block:1px solid var(--sen);padding:0 var(--yoko);display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
 .kiri::-webkit-scrollbar{display:none}
@@ -41,10 +41,12 @@ legend{float:left;font-size:13px;color:var(--sumi3)}
 .seg b{font:500 14px var(--s);margin-left:5px}
 
 main{padding:28px var(--yoko) 140px}
-.men{display:grid;gap:34px 22px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.men{display:grid;gap:0 22px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .men.sp{grid-template-columns:repeat(7,minmax(0,1fr))}
 @media(max-width:1180px){.men{grid-template-columns:repeat(3,minmax(0,1fr))}.men.sp{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:760px){.men,.men.sp{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+@media(max-width:760px){.men,.men.sp{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}}
+.a{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start;padding-bottom:32px}
+[hidden]{display:none!important}
 .e{display:block;width:100%;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--aijiro);box-shadow:0 0 0 1px var(--sen);transition:box-shadow .3s}
 .sp .e{aspect-ratio:390/760}
 .e img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .32s}
@@ -57,9 +59,12 @@ main{padding:28px var(--yoko) 140px}
 .na{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:baseline;padding-top:10px}
 .na b{font:500 14px var(--s);color:var(--sumi3)}
 .na h2{font:500 16px/1.5 var(--b);margin:0;word-break:keep-all}
+.na h2 small{display:block;font:400 13px/1.5 var(--b);color:var(--sumi3)}
 .ima .na{grid-template-columns:1fr auto}
 .na h2 span{background:linear-gradient(var(--fuji),var(--fuji)) 0 88%/0 .62em no-repeat;transition:background-size .4s cubic-bezier(.3,.7,.2,1);padding-right:.15em}
 .nk .na h2 span{background-size:100% .62em}
+.dare{margin:0;padding-top:5px;font-size:14px;line-height:1.6;color:var(--sumi2);word-break:auto-phrase;text-wrap:pretty}
+.sp .dare{font-size:0;padding:0}
 .ten{font:500 18px var(--s);font-variant-numeric:tabular-nums}
 .ten small{font:400 12px var(--b);color:var(--sumi3)}
 .te{display:flex;gap:18px;align-items:center}
@@ -119,14 +124,14 @@ dialog::backdrop{background:rgb(16 20 29/.6)}
 @media(max-width:1200px){.wake dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.wake dl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.oku{grid-template-columns:1fr;gap:20px;padding-top:16px}.soba{position:static}.nara{gap:12px}.nara .jiku{grid-template-columns:5.2em 1fr 2.2em;font-size:13px;gap:4px 6px}}
-@media(max-width:760px){.nara:not(:has(.dai.sp)){grid-template-columns:1fr;gap:30px}header{padding-bottom:14px}.kiri{gap:20px}.na h2{font-size:15px}.te{gap:12px;justify-content:space-between}.soko{flex-wrap:wrap}.soko p{flex:1 1 100%}.soko button{flex:1;padding:0 8px}}
+@media(max-width:760px){.dare{display:none}.a{grid-row:span 3;padding-bottom:22px}.nara:not(:has(.dai.sp)){grid-template-columns:1fr;gap:30px}header{padding-bottom:14px}.kiri{gap:20px}.na h2{font-size:15px}.te{gap:12px;justify-content:space-between}.soko{flex-wrap:wrap}.soko p{flex:1 1 100%}.soko button{flex:1;padding:0 8px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header>
   <h1>38案の見くらべ</h1>
-  <p>いまのサイトと38案を、同じ条件で並べました。<br>絵を押すと、考え方と、なぜそうなるかも読めます。</p>
+  <p>いまのサイトと38案を、同じ条件で並べました。絵を押すと、考え方と、なぜそうなるかも読めます。</p>
 </header>
 <form class="kiri" id="kiri" aria-label="見せ方"></form>
 <main><h2 class="vh">案の一覧</h2><div class="men" id="men"></div></main>
@@ -152,7 +157,8 @@ $('#kiri').innerHTML=seg('page','ページ',PAGE)+seg('vp','画面',VP)+(TEN?seg
 const men=$('#men');
 men.innerHTML=AN.map((a,i)=>`<article class="a${a.n==='now'?' ima':''}" data-n="${a.n}">
 <button type="button" class="e" aria-label="${esc(a.na)}を大きく見る"><img src="${e(a.n)}" alt="" width="720" height="450"${i>7?' loading="lazy"':''}><span class="me" aria-hidden="true">${PAGE.map(()=>'<i></i>').join('')}</span></button>
-<div class="na">${a.n==='now'?'':`<b>${a.n}</b>`}<h2><span>${esc(a.na).replace(/、/g,"、<wbr>")}</span></h2><span class="ten">${a.ten?ten(a.ten.g):''}</span>${a.susume?`<span class="osusume">${esc(a.susume)}</span>`:''}</div>
+<div class="na">${a.n==='now'?'':`<b>${a.n}</b>`}<h2>${a.kaki?`<small>${esc(a.kaki)}</small>`:''}<span>${esc(a.na).replace(/、/g,"、<wbr>")}</span></h2><span class="ten">${a.ten?ten(a.ten.g):''}</span>${a.susume?`<span class="osusume">${esc(a.susume)}</span>`:''}</div>
+<p class="dare">${esc(a.dare)}</p>
 <div class="te">${a.n==='now'?'':`<button type="button" class="nokosu" aria-pressed="false" aria-label="${esc(a.na)}を残す">残す</button>`}<a href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(a.na)}を別の画面で開く">開く</a></div></article>`).join('')+'<p class="kara" id="kara" hidden>まだ残していません。「残す」を押すと、ここに集まります。</p>';
 const FUDA=new Map($$('.a',men).map(x=>[x.dataset.n,x]));
 
@@ -192,7 +198,7 @@ const wake=a=>a.san?`<section class="wake" aria-label="コンセプトと理由"
 async function tomeru(){ const l=live; live=null; try{await l?.remove?.()}catch(e){} }
 function hiraku(n){ modoru=modoru||document.activeElement; ima=n; tomeru(); const a=AN.find(x=>x.n===n), nk=st.nk.includes(n), ugoku=!!a.slug;
   if(!ugoku&&miru==='ugoku')miru=st.page;
-  oo.innerHTML=`<div class="atama"><h2 id="ooDai">${a.n==='now'?'':`<b>${a.n}</b>`}${esc(a.na)}</h2>${a.n==='now'?'':`<button type="button" class="bt" data-d="nokosu" aria-pressed="${nk}">${nk?'残した':'残す'}</button>`}<a class="bt" href="${esc(a.url)}" target="_blank" rel="noopener">別の画面で開く</a><button type="button" class="bt" data-d="mae" aria-label="前の案">←</button><button type="button" class="bt" data-d="tsugi" aria-label="次の案">→</button><button type="button" class="bt shu" data-d="tojiru">閉じる</button></div>
+  oo.innerHTML=`<div class="atama"><h2 id="ooDai">${a.n==='now'?'':`<b>${a.n}</b>`}${esc((a.kaki||'')+a.na)}</h2>${a.n==='now'?'':`<button type="button" class="bt" data-d="nokosu" aria-pressed="${nk}">${nk?'残した':'残す'}</button>`}<a class="bt" href="${esc(a.url)}" target="_blank" rel="noopener">別の画面で開く</a><button type="button" class="bt" data-d="mae" aria-label="前の案">←</button><button type="button" class="bt" data-d="tsugi" aria-label="次の案">→</button><button type="button" class="bt shu" data-d="tojiru">閉じる</button></div>
 <form class="eran" aria-label="見るもの"><fieldset><legend class="vh">見るもの</legend><div class="seg">${[...(ugoku?[['ugoku','動かす']]:[]),...PAGE].map(([v,t])=>`<label><input type="radio" name="miru" value="${v}"${miru===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>${seg('vp','画面',VP,'oo')}</form>
 <div class="oku"><div><div class="dai${st.vp==='sp'?' sp':''}" id="dai"></div>${wake(a)}</div><div class="soba">${a.ten?`<h3>採点 ${ten(a.ten.g)}</h3>${bou(a)}<p class="chu">縦の細い線は、いまのサイトの点。</p>`:''}${a.yoi?`<h3>良い所</h3><p>${esc(a.yoi)}</p>`:''}${a.yowai?`<h3>弱い所</h3><p>${esc(a.yowai)}</p>`:''}</div></div>`;
   if(!oo.open)oo.showModal(); oo.scrollTop=0; egaku(a);

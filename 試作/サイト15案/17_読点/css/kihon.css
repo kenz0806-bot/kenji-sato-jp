@@ -33,7 +33,10 @@
 /* ───────── 下地 ───────── */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--at-s) + 34px);background:var(--kami);overflow-x:clip}
-body{margin:0;background:var(--chi);color:var(--ji);font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;font-size:var(--d2);line-height:1.95;font-weight:400;
+/* 書体が届くまでの代わりの明朝。字の上下の寸法を Shippori Mincho に合わせ、入れ替わっても、題も点も動かない */
+@font-face{font-family:"Shippori Kari";font-weight:400;src:local("HiraMinProN-W3"),local("Hiragino Mincho ProN W3"),local("YuMin-Medium"),local("Yu Mincho Regular"),local("Yu Mincho"),local("Noto Serif CJK JP"),local("Noto Serif JP");ascent-override:116%;descent-override:28.8%;line-gap-override:0%}
+@font-face{font-family:"Shippori Kari";font-weight:600;src:local("HiraMinProN-W6"),local("Hiragino Mincho ProN W6"),local("YuMin-Demibold"),local("Yu Mincho Demibold"),local("Noto Serif CJK JP SemiBold"),local("Noto Serif JP SemiBold"),local("Noto Serif JP Bold");ascent-override:116%;descent-override:28.8%;line-gap-override:0%}
+body{margin:0;background:var(--chi);color:var(--ji);font-family:"Shippori Mincho","Shippori Kari","Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;font-size:var(--d2);line-height:1.95;font-weight:400;
   line-break:strict;overflow-wrap:break-word;text-autospace:normal;font-variant-ligatures:none;overflow-x:clip}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
 h1,h2,h3,h4,strong,th,dt{font-weight:400}
@@ -110,11 +113,11 @@ p,li,dd,dt,td,th,figcaption{text-wrap:pretty}
 /* ───────── 頭（どのページにもある帯） ───────── */
 .at{position:fixed;inset:0 0 auto 0;height:var(--at);z-index:50;font-size:.94rem;line-height:1;color:var(--matsu);background-color:transparent;transition:height var(--t4) var(--suberu),background-color var(--t1) linear}
 .at a{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;white-space:nowrap}
-/* 頭の字は、うしろの面に合わせて、鴇にも松葉にもなる（--k1 左上の面、--k2 右上の面） */
-.at .at-na{color:var(--k1,var(--matsu))} .at :is(.at-nav,.at-zen,.at-sou){color:var(--k2,var(--matsu))}
-.at-na,.at-nav,.at-zen,.at-sou{transition:color var(--t3) linear}
-@media screen and (max-width:899px){.at :is(.at-zen,.at-sou){color:var(--k1,var(--matsu))}}
-:is(html.chijimu,html.menyu-hiraku) .at :is(.at-na,.at-nav,.at-zen,.at-sou){color:var(--matsu)}
+/* 頭の字は、うしろの面に合わせて、鴇にも松葉にもなる（--k1 左上、--k2 右上の字。--f1 左上、--f2 右上の面）。面の色は、字の箱も持つ */
+.at .at-na{color:var(--k1,var(--matsu));background-color:var(--f1,transparent)} .at :is(.at-nav,.at-zen,.at-sou){color:var(--k2,var(--matsu));background-color:var(--f2,transparent)}
+.at-na,.at-nav,.at-zen,.at-sou{transition:color var(--t1) linear,background-color var(--t1) linear}
+@media screen and (max-width:899px){.at :is(.at-zen,.at-sou){color:var(--k1,var(--matsu));background-color:var(--f1,transparent)}}
+:is(html.chijimu,html.menyu-hiraku) .at :is(.at-na,.at-nav,.at-zen,.at-sou){color:var(--matsu);background-color:var(--toki)}
 .at-na{position:absolute;left:var(--haji);top:50%;transform:translateY(-50%);font-size:1.0625rem}
 .at-nav{position:absolute;left:var(--migi);top:50%;transform:translateY(-50%)}
 .at-nav ul{display:flex;gap:clamp(18px,2vw,34px)}
@@ -134,7 +137,7 @@ html.menyu-hiraku .az-a{display:none} html.menyu-hiraku .az-b{display:inline}
 .at-ima .at-ato{position:absolute;left:var(--migi);white-space:nowrap}
 .at-ima .at-ato,.at-ima .ten{opacity:0;transition:transform var(--t5) var(--suberu),opacity var(--t3) linear,visibility 0s var(--t5)}
 .at-ima .at-ato{transform:translateX(89px)}
-.at-nav{transition:transform var(--t4) var(--suberu),opacity var(--t2) linear,visibility 0s,color var(--t3) linear}
+.at-nav{transition:transform var(--t4) var(--suberu),opacity var(--t2) linear,visibility 0s,color var(--t1) linear,background-color var(--t1) linear}
 /* 送ると帯が縮み、主なリンクが左へ出て、いまのページの題が右から来て止まる */
 html.chijimu .at{height:var(--at-s);background-color:var(--toki)}
 html.chijimu:not([data-p="index"]):not(.menyu-hiraku) .at-nav{transform:translate(-55px,-50%);opacity:0;visibility:hidden}
@@ -145,7 +148,7 @@ html:not(.js) .at{position:absolute}
 html[data-kaiteiru] .at{position:absolute}
 @media (max-width:1100px){.at-nav{display:none}}
 @media screen and (max-width:899px){
-  .at{font-size:.88rem} .at-na{font-size:.9rem;transition:transform var(--t4) var(--suberu),opacity var(--t2) linear}
+  .at{font-size:.88rem} .at-na{font-size:.9rem;transition:transform var(--t4) var(--suberu),opacity var(--t2) linear,color var(--t1) linear,background-color var(--t1) linear}
   .at-zen{right:calc(var(--haji) + 7.1em)}
   html.chijimu:not([data-p="index"]):not(.menyu-hiraku) .at-na{transform:translate(-55px,-50%);opacity:0;visibility:hidden}
   .at-ima .at-ato{width:calc(100vw - var(--migi) - var(--haji) - 12em);overflow:hidden;text-overflow:clip;mask:linear-gradient(to right,#000 calc(100% - 2em),transparent)}
@@ -182,6 +185,7 @@ html.yomichuu .susumi{visibility:visible}
 /* 題。点の入り（軸、--y0）が基準で、文のほうが合わせる */
 .d-dai,.d-dai2{position:absolute;left:0;width:100%;height:1.116em;top:calc(var(--y0) - 1.116 * var(--fs));font-size:var(--fs);line-height:1;white-space:nowrap;margin:0;pointer-events:none}      /* 幅と高さを持つ箱にしておく。ページの切り替わりで、文だけを1枚の絵としてすべらせるため */
 .d-dai .jk,.d-dai2 .jk{display:block}
+:is(.d-dai,.d-dai2) :is(.mae,.ato){pointer-events:auto}
 .d-dai br,.d-dai2 br{display:none}
 .d-dai .mae,.d-dai .nashi::before{position:absolute;top:0;right:calc(100% - var(--jiku) + .1em);left:auto;text-align:right;color:var(--j1)}
 .d-dai .nashi::before{content:attr(data-oya);content:attr(data-oya) / "";color:var(--h1);letter-spacing:-.02em}
@@ -221,8 +225,8 @@ html.yomichuu .susumi{visibility:visible}
   /* だれが・いつ：点の右上。導入は、その場合は点の下へ */
   .d-soba{left:calc(var(--migi) + 24px);width:auto;top:104px;text-align:left}
   .d-lead{margin:var(--m4) var(--haji) 0 var(--migi);font-size:var(--d2)}
-  .d-lead .l1{position:absolute;left:calc(var(--migi) + 24px);right:var(--haji);top:104px;max-height:calc(var(--y0) - 116px);font-size:var(--d2);line-height:1.8;color:var(--j1)}
-  .d-atama:has(.d-soba>*) .d-lead .l1{position:static;max-height:none;color:inherit}
+  .d-lead .l1{position:absolute;left:calc(var(--migi) + 24px);right:var(--haji);top:104px;max-height:calc(var(--y0) - 116px);font-size:var(--d2);line-height:1.8;color:var(--j1);background-color:var(--c1)}
+  .d-atama:has(.d-soba>*) .d-lead .l1{position:static;max-height:none;color:inherit;background:none}
 }
 
 /* ───────── 目次 ───────── */
@@ -304,10 +308,11 @@ a{color:inherit}
 .b-shutten>a:only-of-type,.b-chu>a:only-of-type{padding-block:12px}
 .s-naka .p-a+.p-a{margin-top:.7em}
 .ow{white-space:nowrap}
+@media print,(min-width:900px){.ob{white-space:nowrap}}
 code{font-family:inherit;font-size:var(--d1);display:inline-block;max-width:100%;overflow-wrap:anywhere;text-wrap:balance;text-decoration:inherit}
 /* 外のサイトへ出るリンクと PDF は、小さな字で書いておく */
-a[data-soto]::after,a[data-pdf="fuda"]::after{content:"外部";font-size:max(13px,.78em);margin-left:.4em;color:var(--hojo);white-space:nowrap}
-a[data-pdf="fuda"]::after{content:"PDF"}
+a[data-soto]::after,a[data-pdf="fuda"]::after{content:"\2060外部";font-size:max(13px,.78em);margin-left:.4em;color:var(--hojo);white-space:nowrap}
+a[data-pdf="fuda"]::after{content:"\2060PDF"}
 /* 読んだページは、軸の上に、薄い点が置かれたままになる */
 .b-saki>li>a[data-yonda]::before{opacity:.36}
 .me-ichi a[data-yonda]:not([aria-current]) .ten{opacity:.36}
@@ -516,6 +521,7 @@ details:not([open])>:not(summary){opacity:0}
 .b-zu svg :is(path,line,polyline):not([fill],[class]),.b-zu svg .tsu{fill:none;stroke:var(--ji);stroke-width:1.5}
 .b-zu svg circle:not([fill]){fill:var(--ji)}
 .m-venn svg{max-width:680px;margin-left:calc(var(--jiku) - var(--haji) - 340px)}
+@media print{.m-venn svg{width:calc(2 * (var(--jiku) - var(--haji)));margin-left:0}}
 .m-venn .c{fill:none;stroke:var(--ji);stroke-width:1}.m-venn .tgv{fill:none}.m-venn .tt{font-size:17px}.m-venn .en{font-size:26px}
 /* 描き起こす前の図（一覧のまま）。名と数は、軸の左と右に分かれて読める */
 .b-zu>:is(ul,ol){margin-left:calc(var(--migi) - var(--haji))}

@@ -167,8 +167,8 @@ function butai(el) {
   const yami = el.hasAttribute('data-yami'), oki = { ...(OKI[el.dataset.oki] || OKI.migi), ...(el.dataset.okikata ? JSON.parse(el.dataset.okikata) : {}) };
   let w = 0, h = 0, dpr = 1, z0 = 0, f = 0, scx = 0, scy = 0, ka = null, zEnd = 0, raf = 0, t = -1, hi = 0, mx = 0, my = 0, tx = 0, ty = 0, akari = 0, a0 = 0, shimatta = false, s0 = 0, s1 = 1, tK = .32, ba = null, kagi = '', chi = 0, chiT = 0, tsubuP = null;
   /* 字の入る所。頭・いる場所の列・題には決して重ねない。場所が足りなければ、字のほうが縮む */
-  const daiE = [...ato.querySelectorAll('.d-dai,.d-dai2')].find(e => e.offsetWidth > 2);
-  function moji() { if (!daiE) return null; const a = document.createRange(); a.selectNodeContents(daiE); const q = a.getBoundingClientRect(), o = ato.getBoundingClientRect(), l = ato.querySelector('.d-lead'); let right = q.right; if (l) { a.selectNodeContents(l); right = Math.max(right, a.getBoundingClientRect().right); } return { top: q.top - o.top, right }; }
+  const daiE = [...ato.querySelectorAll('.d-dai,.d-dai2')].find(e => e.offsetWidth > 2), soeE = ato.querySelector('.d-soe');
+  function moji() { if (!daiE) return null; const a = document.createRange(); a.selectNodeContents(daiE); const q = a.getBoundingClientRect(), o = ato.getBoundingClientRect(), l = ato.querySelector('.d-lead'); let right = q.right, ue = q.top; if (soeE) { a.selectNodeContents(soeE); const s = a.getBoundingClientRect(); ue = Math.min(ue, s.top); right = Math.max(right, s.right); } if (l) { a.selectNodeContents(l); right = Math.max(right, a.getBoundingClientRect().right); } return { top: ue - o.top, right }; }
   function waku(tate) {
     let k = Math.min((tate ? oki.sh : oki.h) * h / F.h, (tate ? oki.sw : oki.w) * w / F.w), x = (tate ? oki.sx : oki.x) * w, y = (tate ? oki.sy : oki.y) * h;
     const q = moji(), tateni = tate || el.dataset.oki === 'yoko', ue = Math.max(y - F.h * k / 2, (innerWidth < 1180 ? 64 : 88) + 46); let so = y + F.h * k / 2; kagi = q ? Math.round(q.top / 3) + ',' + Math.round(q.right / 3) : '';

@@ -78,7 +78,7 @@ export function tsukuru(uwagaki = {}, H0) {
     figure: b => {
       const cap = b.caption || b.source ? `<figcaption>${b.caption || ''}${b.source ? B.source(b.source) : ''}</figcaption>` : '';
       const e = [b.svg && `<div class="z-pc">${b.svg}</div>`, b.svgSp && `<div class="z-sp">${b.svgSp}</div>`, b.img && gazou(b.img, { loading: 'lazy' }), b.html].filter(Boolean).join('\n');
-      return `<figure${at({ class: r('b-zu', b) + (b.moto ? ' m-' + b.moto : ''), id: b.id, role: b.alt && !b.img ? 'group' : undefined, 'aria-label': b.alt && !b.img ? b.alt : undefined })}>${mado(b.ids)}${b.captionTop ? cap : ''}${b.title ? `<p class="z-dai">${dai(b.title, b.kire)}</p>` : ''}${e}${b.captionTop ? '' : cap}</figure>`;
+      return `<figure${at({ class: r('b-zu', b) + (b.moto ? ' m-' + b.moto : ''), id: b.id, role: b.alt && !b.img && !cap ? 'group' : undefined, 'aria-label': b.alt && !b.img ? b.alt : undefined })}>${mado(b.ids)}${b.captionTop ? cap : ''}${b.title ? `<p class="z-dai">${dai(b.title, b.kire)}</p>` : ''}${e}${b.captionTop ? '' : cap}</figure>`;
     },
     steps: b => {
       const tag = b.unordered ? 'ul' : 'ol';

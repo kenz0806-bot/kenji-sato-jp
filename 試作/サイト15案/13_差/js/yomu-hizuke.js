@@ -13,7 +13,7 @@
     var L = Math.max(10, Math.ceil(n * 1.4)); jiku = [Y.tasu(a[0], -Math.floor((L - n) / 2)), L];
     var dan = Math.max(1, Math.ceil(L / (innerWidth < 1000 ? 7 : 12))), h = ''; for (var i = 0; i <= L; i += dan) { var x = Y.tasu(jiku[0], i).split('-'); h += '<span style="--i:' + i / L + '"' + (i + dan > L ? ' class="owari"' : '') + '>' + (i === 0 || +x[2] <= dan ? +x[1] + '/' : '') + +x[2] + '</span>'; } me.innerHTML = h; return true;
   }
-  var N = NA.map(function (t, i) { var b = d.createElement('button'); b.type = 'button'; b.className = 'dz-n n' + i; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); b.setAttribute('data-nigiru', ''); b.setAttribute('data-na', t); T.appendChild(b); return b; });
+  var N = NA.map(function (t, i) { var b = d.createElement('span'); b.className = 'dz-n n' + i; b.setAttribute('aria-hidden', 'true'); b.setAttribute('data-nigiru', ''); b.setAttribute('data-na', t); T.appendChild(b); return b; });
   function kaku() {
     var P = hi.map(pos), n = [Math.max(0, Y.nichi(hi[0], hi[1])), Y.nichi(hi[1], hi[2]), Y.nichi(hi[2], hi[3]), Y.nichi(hi[3], hi[4])];
     oki(g, P[1], P[3]); oki(m, P[2], P[4]); oki(yo, Math.min(P[0], P[1]), P[1]); N.forEach(function (b, i) { b.style.setProperty('--i', P[i].toFixed(4)); });

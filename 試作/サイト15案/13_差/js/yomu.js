@@ -68,8 +68,8 @@
   function erabu(a, sugu) { if (!a) return; if (a !== ima) { if (ima) ima.parentNode.removeAttribute('data-ima'); ima = a; a.parentNode.setAttribute('data-ima', ''); } J.style.setProperty('--jh', a.offsetHeight + 'px'); if (sugu) y.ni(oku(a)); else y.he(oku(a)); }
   A.forEach(function (a) { a.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') erabu(a); }); a.addEventListener('focus', function () { erabu(a); }); });
   function hakaru() { A.forEach(function (a) { var s = a.querySelector('.jn-s'); a.parentNode.style.setProperty('--s', (s.offsetTop + s.offsetHeight) + 'px'); }); erabu(ima, true); }   // 場面の字の下の端で、2つの光を分ける
-  ima = J.querySelector('[data-hajime]') || A[0]; ima.parentNode.setAttribute('data-ima', ''); hakaru();
+  ima = innerWidth >= 1000 && J.querySelector('[data-hajime]') || A[0]; ima.parentNode.setAttribute('data-ima', ''); hakaru();
   addEventListener('resize', hakaru);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(hakaru);
-  KS.yomi(function () { if (innerWidth >= 1000) return; var m = innerHeight * .46, best = null, k = 1e9; A.forEach(function (a) { var r = a.getBoundingClientRect(), q = Math.abs((r.top + r.bottom) / 2 - m); if (q < k) { k = q; best = a; } }); if (scrollY > 40) erabu(best, true); });
+  KS.yomi(function () { if (innerWidth >= 1000) return; var m = innerHeight * .46, best = null, k = 1e9; A.forEach(function (a) { var r = a.getBoundingClientRect(), q = Math.abs((r.top + r.bottom) / 2 - m); if (q < k) { k = q; best = a; } }); erabu(scrollY > 40 ? best : A[0], true); });
 })();

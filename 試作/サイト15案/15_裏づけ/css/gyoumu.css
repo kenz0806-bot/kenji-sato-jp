@@ -2,7 +2,7 @@
 :root{--d2:min(8.9vw,17.5svh);--d3:clamp(32px,4.45vw,64px);--d4:clamp(22px,1.95vw,32px)}
 .tsutsu{display:contents}
 .e{display:grid;position:relative;grid-template-columns:var(--gc);grid-template-rows:var(--gr)}
-.e.atama{--H:max(var(--hmin,560px),calc(100svh - 2*var(--b) + .5px))}
+.e.atama{--H:max(var(--hmin,520px),calc(100svh - 2*var(--b) + .5px))}
 .e .men{grid-area:var(--a);min-width:0;padding:calc(var(--s)*.72) var(--s);display:flex;flex-direction:column;position:relative}
 .e .men[aria-hidden=true]{padding:0}
 .e .men.kaesu{display:grid;padding:0}
@@ -24,6 +24,8 @@ h1.tategaki{min-height:calc(var(--ji,0)*1em)}
 .b-saki button:hover{box-shadow:inset 0 -5px 0 currentColor}
 }
 .b-shutten a{border-block:9px solid transparent;background-clip:padding-box}
+.b-hyou tbody th{min-width:5.4em}
+.b-hyou th,.b-dl dt,.hikitsugi li,.g-mokuji span,.r-ref{text-wrap:balance}
 .e .m2,.shitsumon .m2{font-size:var(--d2p,var(--d2));line-height:1.14}
 .g-s .m3,.e .m3{font-size:var(--d3p,var(--d3));line-height:1.32}
 .g-s .m4,.e .m4{font-size:var(--d4p,var(--d4));line-height:1.7}
@@ -182,15 +184,8 @@ code{font-family:inherit}
 .tate-fuda{padding:0!important}
 .tate-fuda a{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:flex-start;flex:1 0 calc(var(--n)*1.16em + 30px);height:auto;min-height:0;width:100%;min-width:44px;padding:14px 0;font:700 clamp(17px,4.8vw,22px)/1.3 var(--m)}
 }
-@media (min-width:1001px) and (max-height:840px){
-.e.atama{grid-template-rows:none;grid-auto-rows:minmax(min-content,auto);min-height:var(--H)}
-.e.atama .men{min-height:calc(var(--H)*var(--y,0)*.007)}
-.e.atama .kaesu>.ura{contain:size}
-}
-@media (max-width:1000px) and (max-height:780px){
-.e.atama{grid-template-rows:none;grid-auto-rows:minmax(min-content,auto);--mp:14px}
-.e.atama .men,.e.atama .men:first-child{min-height:calc(var(--H)*var(--z,0)*.007)}
-.e.atama:not(.a-fusei,.a-shuunin) .kaesu>.ura{contain:size}
+@media screen{
+.e.atama>.ue,.e.atama:not(.a-fusei,.a-shuunin) .kaesu>.ura{contain:size}
 }
 /* 2面・考え方・道具の札 */
 .nimen{display:grid;grid-template-columns:var(--x) minmax(0,1fr);min-height:min(74svh,620px)}
@@ -476,7 +471,7 @@ code{font-family:inherit}
 @media (max-width:1000px){
 .e.atama .men.dai-men{padding-top:14px;padding-bottom:14px}
 .a-kessan .dai-men{padding-bottom:0}
-.a-kessan .dai-men .m2{font-size:min(14.6vw,9.6svh)}
+.a-kessan .dai-men .m2{font-size:min(14.6vw,8.2svh)}
 .a-kessan .shu-men{padding:0 14px 20px 12px;justify-content:flex-end;font-size:15px}
 .a-kessan .shu-men .m4{font-size:min(4.3vw,2.3svh);line-height:1.6}
 .a-kessan .shu{margin-top:.3em}
@@ -522,8 +517,9 @@ code{font-family:inherit}
 .hi-obi [data-matsu]{height:40px;background:repeating-linear-gradient(90deg,currentColor 0 1.5px,transparent 1.5px 7px)}
 @media (max-width:1000px){
 .sp-dake3{display:block}
-.a-renketsu .dai-men .m2{font-size:min(14.6vw,9.4svh)}
+.a-renketsu .dai-men .m2{font-size:11.2vw}
 .yubi{padding:0!important}
+.yubi a{font-size:min(18px,4.3vw)}
 .a-renketsu .pc-dake2{display:none}
 .ooji{font-size:min(10.4vw,64px)!important}
 .a-renketsu .shu-men{padding:20px 14px 18px!important}
@@ -558,7 +554,7 @@ code{font-family:inherit}
 .saki-retsu p:last-child{border-bottom:1px solid var(--sen)}
 .saki-retsu p>a:only-child{display:inline-flex;min-height:44px;align-items:center;font-weight:700}
 @media (max-width:1000px){
-.a-iaudit .tate-dai .m2.tategaki{writing-mode:horizontal-tb;min-height:0;margin:auto 0 0;font-size:min(14vw,8.2svh)}
+.a-iaudit .tate-dai .m2.tategaki{writing-mode:horizontal-tb;min-height:0;margin:auto 0 0;font-size:min(14vw,6.5svh)}
 .tate-shu .tategaki{writing-mode:horizontal-tb;margin:auto 0;font-size:clamp(24px,6.8vw,40px)}
 .go{font-size:min(16vw,9svh)}
 .go-oshi small{left:14px;top:8px}
@@ -918,7 +914,9 @@ code{font-family:inherit}
 .hikitsugi ul{font-size:18px}
 .role-ato>p:first-child{font:700 var(--d4)/1.7 var(--m)}
 @media (max-width:1000px){
-.a-gyoumu .dai-men .m2{font-size:min(17vw,9.6svh)}
+.e.a-gyoumu .men.dai-men{padding-top:12px;padding-bottom:10px}
+.e.a-gyoumu .men.shu-men{padding-bottom:18px}
+.a-gyoumu .dai-men .m2{font-size:min(17vw,8svh)}
 .a-gyoumu .en-chi{font-size:14px}
 .shigyou>a{grid-template-columns:44% minmax(0,1fr);grid-template-rows:auto auto;border-bottom:1px solid var(--sen)}
 .shigyou>a>span{padding:5px 12px 5px 14px;font-size:14px;line-height:1.5}
@@ -1075,6 +1073,9 @@ code{font-family:inherit}
 .sj-iku p{line-height:2.2}
 .sj-iku a{display:table;border-block:9px solid transparent;background-clip:padding-box}
 .a-shuunin .shu-men .m4{font-size:clamp(22px,2.05vw,31px)}
+@media (min-width:1001px){
+.a-shuunin .gyo{white-space:nowrap}
+}
 .jouken{counter-reset:j;margin-top:1em}
 .jouken>li{border-top:1px solid var(--sen);padding:18px 0 20px 48px;position:relative}
 .jouken>li:last-child{border-bottom:1px solid var(--sen)}
@@ -1191,7 +1192,7 @@ code{font-family:inherit}
 .futago{grid-template-columns:minmax(0,1fr)}
 .futago>section{padding:44px var(--s) 52px}
 .a-annai .tate-dai{padding:14px 8px!important}
-.a-annai .tate-dai .m2{font-size:min(16vw,8.2svh);margin:auto}
+.a-annai .tate-dai .m2{font-size:min(16vw,7.4svh);margin:auto}
 .a-annai .g-michi{display:none}
 .an-na .m3{font-size:min(7vw,34px)}
 .an-na,.an-lead{padding:18px 20px!important}
@@ -1200,6 +1201,7 @@ code{font-family:inherit}
 .an-iku :is(a,button){font-size:16px;line-height:1.6}
 .shorui-hon .s-midashi.m4{position:static}
 .a-kouho h1 .m2{font-size:min(14vw,7.4svh)}
+.e.a-kouho .men.naka-shita{padding-top:14px;padding-bottom:14px}
 .e.a-kouho .men.dai-men{padding-top:10px;padding-bottom:12px}
 .e.a-kouho .men.ko-men{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);column-gap:14px;align-content:center;padding-top:8px!important;padding-bottom:8px!important}
 .ko-ji{grid-area:1/1/3/2;align-self:center;font-size:min(10.6vw,5.6svh);white-space:nowrap}
@@ -1220,7 +1222,7 @@ code{font-family:inherit}
 .senmon-retsu{min-height:0}
 .senmon{min-height:110px}
 .a-kansa .kansa-dai{padding:14px 10px 14px 20px;justify-content:flex-start}
-.kansa-ji{grid-template-columns:minmax(0,1fr);font-size:min(29vw,14.6svh);line-height:1.1}
+.kansa-ji{grid-template-columns:minmax(0,1fr);font-size:min(29vw,calc((100svh - 224px)/5.5));line-height:1.1}
 .kansa-ji span,.kansa-ji span:last-child{text-align:left}
 .a-kansa .en-chi{position:static;display:block;margin:4px 0}
 .a-kansa .g-michi{font-size:14px}
@@ -1235,7 +1237,7 @@ code{font-family:inherit}
 .kansa-gyou dt{padding-bottom:20px}
 .mittsu-retsu{min-height:0}
 .mittsu{gap:.8em;padding:28px var(--s) 32px!important}
-.a-shuunin .dai-men .m2{font-size:min(10.6vw,6.4svh)}
+.a-shuunin .dai-men .m2{font-size:min(10vw,5.4svh)}
 .a-shuunin .fuda-oshi{padding:10px 30px 10px 14px}
 .a-shuunin .fuda-oshi .m4{font-size:18px}
 .a-shuunin .fuda-oshi .masu{right:10px;top:12px;width:14px;height:14px}
@@ -1272,16 +1274,55 @@ html:not(.js) .saigo{display:none}
 .seki-naka{transform:none!important}
 .mukai-ji{display:none}
 }
+@media (min-width:1001px) and (max-height:840px){
+.e.atama .men:is(.taishou,.koyomi,.naka-shita,.kansa-shita,.tate-shu,.dai-men,.shu-men,.na-men){padding-top:14px;padding-bottom:16px}
+.a-gyoumu .dai-men .m2{font-size:min(6.2vw,9.2svh)}
+.shigyou>a>span{padding:6px var(--s) 8px}
+.futa-bun .tategaki{font-size:min(3.05vw,5svh)}
+.ki>a{padding-top:10px;padding-bottom:6px;line-height:1.5}
+.e.atama .soe-men{font-size:15px;line-height:1.75;gap:.5em}
+.a-osaka .ooji3{font-size:min(15.4vw,26svh)}
+.a-osaka .kyoto-men .m4:first-child .nb{display:inline}
+.ko-ji{font-size:min(9vw,13svh)}
+.e .ko-men{padding-top:15px!important;padding-bottom:13px!important}
+.a-shuunin .dai-men .m2{font-size:min(5vw,6.6svh)}
+.naka-hako span{font-size:min(4.6vw,7.2svh)}
+.a-lease .tate-shu .tategaki{font-size:min(2.55vw,4.1svh)}
+.kansa-ji{font-size:min(18.4vw,30svh)}
+.aup-oshi .masu{right:-32px;bottom:6px}
+.ketsu[data-men=ura]~.aup-oshi .masu{color:var(--ai)}
+.e.a-hito .men.hito-dai{padding-top:2px;padding-bottom:8px}
+.a-hito h1{font-size:28px;line-height:1.3}
+}
+@media (max-width:1000px) and (max-height:780px){
+.e.atama{--mp:14px}
+.atama .g-michi{font-size:14px}
+.e:is(.a-ha,.a-ipo,.a-renketsu,.a-fusei){--d2:min(16.4vw,8svh)}
+.tate-fuda a{font-size:16px;padding:10px 0}
+.a-ipo .ipo-lead .m4{font-size:15px;line-height:1.55}
+.a-ipo .koyomi{padding:2px 16px 4px 12px;gap:2px}
+.a-iaudit .tate-shu .tategaki{font-size:6vw}
+.e.a-fusei .men.dai-men{padding-top:12px;padding-bottom:10px}
+.a-fusei .dai-men .m2{font-size:6svh}
+.a-shuunin .g-michi{margin-top:-10px}
+.a-shuunin .shu-men .m4{font-size:2.7svh;line-height:1.6}
+.go{font-size:min(16vw,7svh)}
+.go-oshi{justify-content:flex-end;padding:26px 0 4px}
+}
 /* 紙に刷る */
 @media print{
 .tsutsu,.seki,.seki-naka,.toi-kami{display:block!important}
 .e,.bamen,.shitsumon,.shitsumon2,.taiwa,.dougu,.ryou-hon,.futago,.senmon-retsu,.keiken-kumi{display:block!important;min-height:0!important}
 .e .men,.e .men.kaesu{display:block!important;padding:0 0 5pt!important;min-height:0!important;box-shadow:none!important;position:static!important}
-.g-mokuji,.g-michi,.d-tsugi,.dougu,.ba-migi,.modosu,.masu,.aup-oshi,.meisai-men,.mukai-ji,.yubi,.tate-fuda,.sp-dake,.sp-dake3,.fuda-oshi .vh,.ba-saki,.f,.f-todoita,.saigo,.erabu,.koyomi,.michi7,.iku,.e .men[aria-hidden=true]{display:none!important}
+.g-mokuji,.g-michi,.d-tsugi,.dougu,.ba-migi,.modosu,.masu,.aup-oshi,.meisai-men,.mukai-ji,.yubi,.tate-fuda,.sp-dake,.sp-dake3,.fuda-oshi .vh,.ba-saki,.f,.f-todoita,.saigo,.erabu,.michi7,.iku,.fuda-ura .ln,.a-shuunin .fuda-ura small,.a-iaudit .fuda-ura small,.e .men:is(.tate-fuda,.sp-dake,.yubi,.meisai-men,.koyomi,.kamoku,.ki-chu,.shorui,.ketsu,.naka-hako,[aria-hidden=true]){display:none!important}
+main a::after,.soto::after{content:none!important}
 .tategaki,.tegami-hon,.naka-hako span,.byoubu *{writing-mode:horizontal-tb!important}
 .tategaki .nb,.futa-bun .nb,.tegami-dai .nb{display:inline!important}
-.e .kaesu>.omote,.e .kaesu>.ura{position:static!important;display:inline!important;padding:0!important}
-.fuda-oshi,.fuda-ura,.fuda-ura p,.fuda-ura small{display:inline!important;padding:0!important;font-size:9.5pt!important;min-height:0!important;height:auto!important}
+.e .kaesu>.omote,.e .kaesu>.ura{position:static!important;padding:0!important}
+.fuda-oshi,.fuda-ura,.fuda-ura p,.fuda-ura small{padding:0!important;font-size:9.5pt!important;min-height:0!important;height:auto!important}
+.fuda-oshi,.fuda-ura{display:block!important}
+.fuda-ura p,.fuda-ura small{display:inline!important;margin-right:.8em!important}
+.gyoudan>li,.gyou,.gyou>.t-naka,.t,.nimen{break-inside:auto!important}
 h1,h1.m2,.a-hito h1,.a-kouho h1 .m2,.a-annai .tate-dai .m2{font:700 22pt/1.35 var(--m)!important;margin:0 0 4pt!important}
 .kansa-ji{display:inline!important;font:inherit!important}
 .en-chi{display:none!important}

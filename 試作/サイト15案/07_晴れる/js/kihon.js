@@ -228,8 +228,8 @@
       hareru(x, y) { if (!ugoki()) { m.modosu(0); return; } nami = { x, y, t: 0 }; isogi = 3; okosu(); },
       // はじめのひと拭き：題を避けた広い所を、ひじを軸にした弧で、右へ左へ1〜3度。手の幅は、入りと抜きで細くなる
       hitofuki(sugu) {
-        w.ake(); const S = sp(), W = m.W, H = m.H, T = w.T || [0, H * .3, W * .5, H * .6], migi = !S && W - T[2] > W * .32, q = ran(tane(html.dataset.p) + 3), x0 = W * (S ? .075 : migi ? T[2] / W + .05 : .40), R0 = S ? 40 : 74, x1 = W * (S ? 1.02 : .955) - R0, y0 = migi ? T[1] + (T[3] - T[1]) * .12 : T[3] + (S ? 18 : 6), so = $('.d-dai2,.d-en', host.parentNode), y1 = S && so ? so.getBoundingClientRect().top - host.getBoundingClientRect().top - 9 : H - (S ? 30 : 42), h = y1 - y0;
-        if (h < 48) return; const n = hasamu(Math.round(h / (S ? 82 : 108)), 1, 3), aida = h / n, R = Math.min(aida * .5, S ? 44 : 80), P = [];
+        w.ake(); const S = sp(), W = m.W, H = m.H, T = w.T || [0, H * .3, W * .5, H * .6], migi = !S && W - T[2] > W * .32, q = ran(tane(html.dataset.p) + 3), xa = W * (S ? .075 : migi ? T[2] / W + .05 : .40), R0 = S ? 40 : 74, x1 = W * (S ? 1.02 : .955) - R0, y0 = migi ? T[1] + (T[3] - T[1]) * .12 : T[3] + (S ? 18 : 15), so = $('.d-dai2,.d-en', host.parentNode), y1 = S && so ? so.getBoundingClientRect().top - host.getBoundingClientRect().top - 9 : H - (S ? 30 : 42), h = y1 - y0;
+        if (h < 48) return; const n = hasamu(Math.round(h / (S ? 82 : 108)), 1, 3), aida = h / n, R = Math.min(aida * .5, S ? 44 : 80), x0 = migi ? Math.max(xa, T[2] + R + 22) : xa, P = []; // 題の字に、手が掛からないように離す
         for (let i = 0; i < n; i++) { const a = x0 + (x1 - x0) * (i ? .05 + q() * .14 : 0), b = x1 - (x1 - x0) * (i ? .05 + q() * .22 : 0), y = y0 + aida * (i + .5), L = []; for (let j = 0; j <= 12; j++) { const u = j / 12; L.push([naka(a, b, u), y + aida * .12 * (1 - 2 * u) - Math.min(aida * .2, (b - a) * .035) * 4 * u * (1 - u), .74 + .26 * Math.sin(Math.PI * hasamu(u * 1.15, 0, 1))]); } P.push(...(i % 2 ? L.reverse() : L)); }
         w.nuguu(P.map(([x, y, f]) => [x / W, y / H, f]), R, TOKEI.nuguu, sugu);
         if (!sugu) tare = omoi ? 2.4 : 6; if (!sugu) [.24, .68].forEach((u, i) => m.shizuku(naka(x0, x1, u + q() * .1), y1 - aida * .5 + R * .96, .8, { made: ((S ? 2.6 : 3.4) + i) * (omoi ? .4 : 1), tomari: H * .97 })); // 下の縁に水がたまって、流れ出す
@@ -325,7 +325,7 @@
   /* ── 既定の部品に、窓を付ける ── */
   const hameru = (oya, o) => { const s = E('span', { className: 'komado' }); s.setAttribute('aria-hidden', 'true'); oya.prepend(s); return komado(s, o); };
   function kazaru(oya = d) {
-    $$('.b-hyou :is(td,th)', oya).forEach(c => { if (/^(.{1,7}|\d+月\d+日（.）)$/.test(c.textContent.trim())) c.classList.add('mijikai'); }); // 短い語と日付は、欄の中で折らない
+    $$('.b-hyou :is(td,th)', oya).forEach(c => { const t = c.textContent.trim(); if (/^(.{1,7}|\d+月\d+日（.）)$/.test(t)) c.classList.add('mijikai'); else if (/^[^、]{1,7}(、[^、]{1,7})+$/.test(t)) c.classList.add('narabi'); }); // 短い語と日付は、欄の中で折らない
     // 手順：見えた順に1枚ずつ晴れる。窓の向こうは、1つの景色のつづき
     for (const ol of $$('.b-dan:not([data-mado-nashi])', oya)) { const L = $$(':scope>li', ol); L.forEach((l, i) => { if (!$(':scope>.komado', l)) hameru(l, { kei: `${i}/${L.length}`, jidou: true }); }); }
     // 質問：押すと、すっとぬぐわれて答えが読める。閉じると、またくもる

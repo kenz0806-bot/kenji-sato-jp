@@ -1,7 +1,7 @@
 // この案の部品（書き出すときに使う）。gyoumu.mjs・yomu.mjs・bubun.mjs から  import * as O from './obi.mjs'  で使う。
 //   O.main(p, H)            既定の並び（頭だけ、幅いっぱいの題と相談文の帯に置きかえたもの）
 //   O.atama(p, H)           頭：いまの位置・幅いっぱいの題・導入・書いた人・相談文の帯・頭の図
-//   O.daiji(p, H)           題（h1）だけ
+//   O.daiji(p, H)           題（h1）だけ。O.soeru(p) は、題に添える1行（5ページだけ。無ければ空）
 //   O.ooji(H, 文, 切れ目, o) 好きな文を、置いた場所の幅いっぱいに組む
 //   O.futoi(H, 文, o)       太った帯（藍の面に、白い大きな字）
 //   O.soudan(p, H, o)       そのページに近い相談文の帯（1〜3本）。o.k で文を選ぶ
@@ -10,6 +10,7 @@
 //   O.taba(中身の並び, o)   帯の束。触れた1本が太り、ほかが同じだけ細る
 import fs from 'node:fs';
 import { oru, bunsetsu } from './oru.mjs';
+import { SOERU } from './kotoba.mjs';
 export { oru, bunsetsu };
 const HABA = JSON.parse(fs.readFileSync(new URL('./jihaba.json', import.meta.url), 'utf8'));
 
@@ -58,7 +59,14 @@ export function daiji(p, H, o = {}) {
   if (h.enMain) return `${label}<h1 class="d-dai o-chiisai" lang="en">${h.en}${vh}</h1><p class="d-dai2 o-ooji" style="${g.st}">${g.html}</p>`;
   return `${label}<h1 class="d-dai o-ooji" style="${g.st}">${g.html}${vh}</h1>${h.k2 ? `<p class="d-dai2">${H.dai(h.k2)}</p>` : ''}${h.en ? `<p class="d-en" lang="en">${h.en}</p>` : ''}${x}`;
 }
-export const atama = (p, H, o = {}) => totonoe(H, `<header class="d-atama o-atama">${H.michi(p)}${daiji(p, H, o)}<div class="d-lead">${H.lead(p)}</div>${H.chosha(p)}${soudan(p, H)}${H.atamazu(p)}</header>`);
+// 導入を、答えの帯（「この記事で分かること」）と、残りに分ける。帯が無いページでは kotae が空
+export const michibiki = (p, H) => {
+  const l = H.lead(p), m = l.match(/<h2 class="b-h r-take">[\s\S]*?<\/h2>\s*(?:<p class="r-take">[\s\S]*?<\/p>\s*)+/), n = m ? l.replace(m[0], '').trim() : l;
+  return { kotae: m ? `<div class="o-kotae">${m[0]}</div>` : '', nokori: n ? `<div class="d-lead">${n}</div>` : '' };
+};
+// 題に添える1行（kata/kotoba.mjs の SOERU）。無いページでは空
+export const soeru = p => SOERU[p.name] ? `<p class="o-soe">${SOERU[p.name]}</p>` : '';
+export const atama = (p, H, o = {}) => { const l = michibiki(p, H); return totonoe(H, `<header class="d-atama o-atama">${H.michi(p)}${daiji(p, H, o)}${soeru(p)}${l.kotae}${l.nokori}${H.chosha(p)}${soudan(p, H)}${H.atamazu(p)}</header>`); };
 export const main = (p, H, o) => totonoe(H, H.main(p)).replace(/<header class="d-atama">[\s\S]*?<\/header>\n?(?=<nav class="d-mokuji"|\n|<div class="d-hon")/, () => atama(p, H, o) + '\n');
 
 // 自分で組んだページの最後に通す：O.totonoe(H, html)。折ってよい所を決め（oru.mjs）、読み上げの名前を直す。何度通しても同じ
@@ -68,7 +76,9 @@ const namae = s => s.replace(/<a\b([^>]*?) aria-label="([^"]*)"([^>]*)>([\s\S]*?
   if (!moji(t) || moji(l).includes(moji(t))) return m; const j = nuki(t).trim().replace(/"/g, '&quot;');
   return [...j].length > 40 ? `<a${a}${b}>${t}</a>` : `<a${a} aria-label="${j}：${l}"${b}>${t}</a>`;
 });
-export const totonoe = (H, html) => oru(namae(String(html)).replace(/(<figure\b[^>]*?) role="group"/g, '$1'));
+// 頭（最初の画面）より下の絵は、近づいてから読む
+const atode = s => { const n = s.indexOf('</header>'); return n < 0 ? s : s.slice(0, n) + s.slice(n).replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" '); };
+export const totonoe = (H, html) => atode(oru(namae(String(html)).replace(/(<figure\b[^>]*?) role="group"/g, '$1')));
 
 // ── 太った帯 ─────────────────────────────────
 export const futoi = (H, s, o = {}) => `<${o.tag || 'p'} class="o-futoi${o.class ? ' ' + o.class : ''}"><span class="o-ooji">${ooji(H, s, o.kire, { pc: { mato: .2, saidai: .12, ...o.pc }, sp: { mato: .6, ...o.sp } })}</span></${o.tag || 'p'}>`;
@@ -82,7 +92,7 @@ export const CHIKAI = {
   'jsox-guide': 'jsox jsox-6 jsox-3', 'jsox-outsourcing': 'jsox-1 jsox-2', 'ipo-audit-prep': 'ipo-audit ipo-2', 'ipo-internal-control': 'ipo-controls iaudit-2 ipo-1', 'sample-closing': 'close-schedule close', 'sample-jsox': 'jsox-review jsox-2', auditor: 'auditor', 'outside-auditor': 'auditor', candidate: 'auditor',
 };
 export const chikai = (p, H) => (CHIKAI[p.name] || '').split(' ').filter(Boolean).map(k => H.BUNREI.find(b => b.k === 'ask-' + k)).filter(Boolean);
-export const soudan = (p, H, o = {}) => { const b = o.k ? o.k.map(k => H.BUNREI.find(x => x.k === 'ask-' + k)).filter(Boolean) : chikai(p, H); return b.length ? `<ul class="o-soudan o-taba" aria-label="文例">${b.map(x => `<li><a href="contact.html#${x.k}"><span class="o-fuda">${H.esc(x.l)}</span><span class="o-bun">${H.dai(H.esc(x.b))}</span></a></li>`).join('')}</ul>` : ''; };
+export const soudan = (p, H, o = {}) => { const b = o.k ? o.k.map(k => H.BUNREI.find(x => x.k === 'ask-' + k)).filter(Boolean) : chikai(p, H); return b.length ? `<ul class="o-soudan" aria-label="文例">${b.map(x => `<li><a href="contact.html#${x.k}"><span class="o-fuda">${H.esc(x.l)}</span><span class="o-bun">${H.dai(H.esc(x.b))}</span></a></li>`).join('')}</ul>` : ''; };
 
 // ── 帯の束 ──────────────────────────────────
 export const taba = (naka, o = {}) => `<${o.tag || 'ul'} class="o-taba${o.class ? ' ' + o.class : ''}"${o.label ? ` aria-label="${o.label}"` : ''}>${naka.map(x => `<li>${x}</li>`).join('')}</${o.tag || 'ul'}>`;

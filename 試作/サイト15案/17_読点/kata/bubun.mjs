@@ -1,7 +1,7 @@
 // 頭・全ページの一覧・足。全部のページに同じ形で入る（共通/kakidashi.mjs が呼ぶ）
 import { kigou, chiisaiTen, tsumeru, ookiiTen, oya, menwari } from './ten.mjs';
 // 頭の字の色。左の名は左上の面、右のリンクは右上の面に合わせる
-const jiIro = p => p.name === 'index' ? '' : ` style="${[...menwari(p).slice(0, 2)].map((c, i) => `--k${i + 1}:var(--${c === 'm' ? 'toki' : 'matsu'})`).join(';')}"`;
+const jiIro = p => p.name === 'index' ? '' : ` style="${[...menwari(p).slice(0, 2)].map((c, i) => `--k${i + 1}:var(--${c === 'm' ? 'toki' : 'matsu'});--f${i + 1}:var(--${{ m: 'matsu', t: 'toki', k: 'kami' }[c]})`).join(';')}"`;
 export const an = {
   no: '17', na: '読点', dai: '点ひとつで、決まる。',
   mie: '灰みの鴇色の面に、深い松葉色の巨大な読点が1つ。題は、どのページでも読点の位置で同じ1本の縦の軸にそろっている。',

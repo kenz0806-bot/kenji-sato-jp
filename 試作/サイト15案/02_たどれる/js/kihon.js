@@ -134,7 +134,7 @@ function tadoru(a) {
 /* 段落のすぐ下の出典は、その段落の終わりの穴に */
 function shutten(e0 = d) {
   for (const s of $$('.m .b-shutten', e0)) {
-    if (s.closest('.shita,figcaption,.d-atama') || !s.isConnected) continue; const m = s.previousElementSibling; if (!m) continue; const shu = [s]; let x = s.nextElementSibling; while (x && x.classList.contains('b-shutten')) { shu.push(x); x = x.nextElementSibling; }
+    if (s.closest('.shita,figcaption,.d-atama') || !s.isConnected) continue; const m = s.previousElementSibling; if (!m || m.classList.contains('b-shutten')) continue; const shu = [s]; let x = s.nextElementSibling; while (x && x.classList.contains('b-shutten')) { shu.push(x); x = x.nextElementSibling; }
     const saigo = m.tagName === 'P' ? m : /^(UL|OL)$/.test(m.tagName) && m.lastElementChild && !m.matches('.b-saki') ? m.lastElementChild : m.tagName === 'DL' ? $(':scope>div:last-child>dd', m) : null; if (!saigo) continue;
     const u = saigo.lastElementChild && saigo.lastElementChild.tagName === 'P' ? saigo.lastElementChild : saigo; shita(u, shu, { na: '出典を見る', ato: m });
   }

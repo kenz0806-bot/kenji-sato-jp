@@ -1,4 +1,9 @@
 /* 13　上場準備で、監査を受ける前に。2つの光が重なる2期に、監査証明が必要 */
+/* 白い2期は、続いた1枚。N-1期の左のふちは、N-2期より高い所だけがやわらかい（文の上に、継ぎ目を通さない） */
+@media (min-width: 1000px) {
+  .ya-zu > .hk.g:nth-of-type(2) { --br: 0px; }
+  .ya-zu > .hk.g:nth-of-type(3)::after { mask: linear-gradient(transparent, #000 var(--bt), #000 calc(100% - var(--bb)), transparent), linear-gradient(90deg, #000 calc(100% - var(--br)), transparent), linear-gradient(#000 0 0) 0 100% / 100% calc(100% - 22 * var(--F) / 100) no-repeat, linear-gradient(90deg, transparent, #000 var(--bl)); mask-composite: intersect, intersect, add; }
+}
 .hj-ran { display: flex; gap: 36px; margin-top: 30px; } .hj-ran p { width: 240px; } .y-dg .hj-ran select { font-size: 21px; min-height: 52px; }
 .hj-zu { grid-column: zen-a / zen-z !important; position: relative; display: grid; grid-template-columns: subgrid; margin: 42px 0 54px; } .hj-zu > .hk.g { left: 0; --x: calc(0px - var(--mv)); width: calc(var(--m) + var(--r) * 13.3); top: 0; height: calc(100% - 42px); --bl: 0px; } .hj-zu > .hk.m { --x: calc(var(--r) * 4.2); right: 0; width: auto; top: 42px; height: calc(100% - 42px); --br: 0px; }
 .hj-zu ol { grid-column: han-a / han-z; display: grid; grid-template-columns: repeat(4, 1fr); padding: 66px 0 72px; } .hj-zu li { padding-right: 24px; } .hj-zu b { display: block; font-weight: 400; font-size: clamp(27px, 3vw, 42px); line-height: 1.4; letter-spacing: -.02em; } .hj-hi { display: block; margin-top: 6px; font-size: 17px; line-height: 1.7; min-height: 3.4em; } .hj-me { display: block; margin-top: 16px; font-size: 15px; line-height: 1.85; } .hj-me i { font-style: normal; display: block; } .hj-zu time { white-space: nowrap; }

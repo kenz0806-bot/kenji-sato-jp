@@ -24,7 +24,11 @@
   const ato = window.requestIdleCallback || (f => setTimeout(f, 60));
   const mieru = 'IntersectionObserver' in window ? new IntersectionObserver(L => L.forEach(e => { if (e.isIntersecting) { mieru.unobserve(e.target); ato(() => suru(e.target)); } }), { rootMargin: '30% 0px' }) : null;
   $$('.oten').forEach(e => mieru ? mieru.observe(e) : suru(e));
-  let haba = innerWidth; addEventListener('resize', () => { if (innerWidth === haba && semai.matches) return; haba = innerWidth; clearTimeout(suru.t); suru.t = setTimeout(() => { $$('.oten.sutta').forEach(e => suru(e)); hakaru(); }, 160); });
+  let haba = innerWidth; addEventListener('resize', () => {
+    if (innerWidth === haba && semai.matches) return; haba = innerWidth;
+    R.style.setProperty('--haba', `${haba}x${innerHeight}`);          // 画面の幅から決まる寸法を、その場で全部計算し直させる（窓の幅を変えている間も、軸がずれない）
+    clearTimeout(suru.t); suru.t = setTimeout(() => { $$('.oten.sutta').forEach(e => suru(e)); hakaru(); }, 160);
+  });
 
   /* ---------- 頭の縮み ---------- */
   const at = $('#at'), hajime = $('.d-michi,.t-copy'); let sakai = 60;

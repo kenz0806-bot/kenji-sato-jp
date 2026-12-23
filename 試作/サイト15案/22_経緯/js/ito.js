@@ -95,11 +95,11 @@
   };
   // 帯を、短い区間に切って曲げながら描く。yf(x) 中心の高さ、p どこまで通ったか
   P.magete = function (g, B, ue, u, yf, p, muki) {
-    var q = this.q, W = this.W, w = Math.max(3, this.ma / 14), n = Math.ceil(W / w), hosoku = this.dan * .9;
-    for (var i = 0; i < n; i++) {
-      var x = i * w, xm = x + w / 2, sc = 1 + takasa(ue, this.ma, xm) * .075 * u, ww = Math.min(w, W - x);
-      if (p < 1) { var r = muki < 0 ? xm - W * (1 - p) : W * p - xm; if (r < 0) continue; if (r < hosoku) sc *= .12 + .88 * Math.sqrt(1 - Math.pow(1 - r / hosoku, 2)); }
-      var h = B.th * sc; g.drawImage(B.c, x * q, 0, (ww + .7) * q, B.th * q, x, yf(xm) - h / 2, ww + .7, h);
+    var q = this.q, W = this.W, hosoku = this.dan * .9, komaka = Math.max(1.5, this.ma / 36), arai = Math.max(3, this.ma / 8), x = 0;
+    while (x < W) {
+      var z0 = takasa(ue, this.ma, x), hen = Math.abs(takasa(ue, this.ma, x + arai) - z0) + Math.abs(takasa(ue, this.ma, x + arai * .5) - z0), w = hen > .012 || p < 1 ? komaka : arai, ww = Math.min(w, W - x), xm = x + ww / 2, sc = 1 + takasa(ue, this.ma, xm) * .075 * u, r = p < 1 ? muki < 0 ? xm - W * (1 - p) : W * p - xm : hosoku;
+      if (r >= 0) { if (r < hosoku) sc *= .12 + .88 * Math.sqrt(1 - Math.pow(1 - r / hosoku, 2)); var h = B.th * sc; g.drawImage(B.c, x * q, 0, (ww + .7) * q, B.th * q, x, yf(xm) - h / 2, ww + .7, h); }
+      x += w;
     }
   };
   // たて糸の、上に出ている区間。ueH / shitaH：その端が、よこ糸の下へもぐるなら 1
@@ -169,14 +169,14 @@
       oku_(this.hashiri ? this.ue : 0, z);
       if (this.hikariA > .01 && this.hikari >= 0 && this.hikari < n) { var y = this.danY(this.hikari), th = y[1] - y[0], u = this.hikariA; g.globalAlpha = .30 * u; g.fillStyle = 'rgb(12,15,32)'; g.fillRect(0, y[0] - th * .08, W, th * 1.3); g.globalAlpha = 1; g.drawImage(this.nuno, 0, (y[0] - this.soko() + z) * q, W * q, th * q, 0, y[0] - th * .035 * u, W, th * (1 + .07 * u)); g.globalCompositeOperation = 'soft-light'; g.globalAlpha = .34 * u; g.fillStyle = '#fff'; g.fillRect(0, y[0] - th * .035, W, th * 1.07); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }
     }
-    if (n && !this.hashiri) for (k = 0; k < n; k++) if (this.D[k].nk && this.D[k].nk.p < 1) this.nukeE(g, k, c);
+    for (k = 0; k < n; k++) if (this.D[k].nk && this.D[k].nk.p < 1) this.nukeE(g, k, c);
     if (this.o.ato) this.o.ato(g, this);
   };
 
   // ── 1本を抜く。抜けた所には、たて糸の通り道だけが残り、布はそのまま ─────────────────
   // nuku(段, {made どこまで 0〜1（1＝ぜんぶ・0＝戻す）, muki 1＝右へ・-1＝左へ, byou, owari()})。手で引く時は hipparu(段, p, muki)。
   // ireru(段, {byou, owari()}) は、次の1本が、反対の端から同じ道を通って入る
-  P.nuki = function (D, muki) { if (!D.nk) { D.nk = { p: 0, muki: muki || 1, saki: null }; this.kawatta = true; } else if (muki && (D.nk.p === 0 || D.nk.p === 1)) D.nk.muki = muki; return D.nk; };
+  P.nuki = function (D, muki) { if (this.D[this.hikari] === D) { this.hikariM = 0; this.hikariA *= .3; } if (!D.nk) { D.nk = { p: 0, muki: muki || 1, saki: null }; this.kawatta = true; } else if (muki && (D.nk.p === 0 || D.nk.p === 1)) D.nk.muki = muki; return D.nk; };
   P.nuku = function (D, o) { o = o || {}; var N = this.nuki(D, o.muki); N.kara = N.p; N.saki = o.made === undefined ? 1 : o.made; N.t = 0; N.T = o.byou || 1.1; N.owari = o.owari; return this; };
   // 引きかけで止める時の、きれいな所：端が、たて糸の上に乗って見える所（およそ made の近く）
   P.tomaru = function (D, made) { var b = made, m = 9; for (var k = 1; k < HON - 1; k++) if (!D.ue[k] && !D.ue[k + 1]) { var p = (k + .34) / HON; if (Math.abs(p - made) < m) { m = Math.abs(p - made); b = p; } } return b; };
@@ -201,14 +201,17 @@
   // 抜けていく途中の1本。糸は通ってきた道のとおりに曲がったまま、すべっていく
   P.nukeE = function (g, i, c) {
     var D = this.D[i], N = D.nk, y = this.danY(i), y0 = y[0], y1 = y[1], h = y1 - y0, W = this.W, x = N.p * W, n = this.D.length, su = this.dan * (1 - this.yf) * .5, no = D.n === undefined ? i * 5 + 2 : D.n, me = this, ue = N.muki > 0, z = this.zure, U = function (j, k) { return j !== i && me.D[j].nk ? 1 : me.D[j].ue[k]; };
-    var th = Math.max(h, this.dan * .84) * this.yf, yf = this.nami((y0 + y1) / 2, D.ue, no), xt = ue ? x : W - x, yc = yf(xt), s = ue ? 1 : -1, r = th * .30, k, S = IRO[D.iro] || ['', '', '#c6cdd9', '#e4e9f0', '#fff'];
-    g.save(); g.transform(1, 0, 0, c, 0, this.soko() * (1 - c));
-    if (x > 0) for (k = 0; k < 17; k++) { var t = k / 16 * 2 - 1, na = Math.sqrt(1 - t * t) * r, l = this.ma * (.02 + .085 * tane(k * 3.1 + 5) * (1 - t * t * .6)); g.beginPath(); g.moveTo(xt + s * (r - na + 2), yc + t * th * .45); g.quadraticCurveTo(xt + s * (r - na - l * .4), yc + t * th * .45, xt + s * (r - na - l), yc + t * th * .48 + (tane(k * 7.7) - .5) * l * .5); g.lineWidth = Math.max(.6, this.ma * .008); g.strokeStyle = S[2 + k % 3]; g.stroke(); }   // 切り口の、細い糸の先
+    var th = Math.max(h, this.dan * .84) * this.yf, yf = this.nami((y0 + y1) / 2, D.ue, no), xt = ue ? x : W - x, yc = yf(xt), s = ue ? 1 : -1, r = th * .13, k, S = IRO[D.iro] || ['#5a6478', '#8d95a5', '#aeb6c5', '#d3d9e3', '#fff'];
+    g.save(); g.transform(1, 0, 0, c, 0, this.soko() * (1 - c)); g.save();
     g.beginPath(); g.moveTo(ue ? W : 0, y0 - h); g.lineTo(xt + s * r, y0 - h); g.lineTo(xt + s * r, yc - th / 2); g.ellipse(xt + s * r, yc, r, th / 2, 0, -Math.PI / 2, Math.PI / 2, ue); g.lineTo(xt + s * r, y1 + h); g.lineTo(ue ? W : 0, y1 + h); g.closePath(); g.clip();
     var a = ue ? xt : 0, b = ue ? W : xt; g.fillStyle = 'rgba(14,17,36,.70)'; g.fillRect(ue ? xt + r : 0, y0 + su, ue ? W : xt - r, h - su * 2);
     this.magete(g, this.obi(th, D.iro, D.ue, 1, no, ue ? x : -x), D.ue, 1, yf, 1, 1);
-    if (x > 0) { var G = g.createLinearGradient(xt, 0, xt + s * r * 2.2, 0); G.addColorStop(0, 'rgba(6,8,30,.55)'); G.addColorStop(.35, 'rgba(6,8,30,.16)'); G.addColorStop(1, 'rgba(6,8,30,0)'); g.fillStyle = G; g.fillRect(ue ? xt : xt - r * 2.2, yc - th / 2, r * 2.2, th); }
-    g.beginPath(); g.rect(0, y0, W, h); g.clip(); this.zure = -this.okuri - this.kasane;
+    if (x > 0) {
+      g.fillStyle = S[1]; g.beginPath(); g.ellipse(xt + s * r, yc, r, th / 2, 0, 0, 7); g.fill();
+      for (k = 0; k < 150; k++) { var u = Math.sqrt((k + .5) / 150), a0 = k * 2.39996, px = xt + s * r + Math.cos(a0) * u * r * .9, py = yc + Math.sin(a0) * u * th * .47; g.globalAlpha = .35 + .5 * tane(k * 1.7) * (1 - .55 * (py - yc + th / 2) / th); g.fillStyle = S[k % 4 === 0 ? 4 : 3]; g.fillRect(px - th * .008, py - th * .010, th * .016, th * .020); } g.globalAlpha = 1;
+      g.strokeStyle = S[4]; g.globalAlpha = .5; g.lineWidth = Math.max(.7, th * .014); g.beginPath(); g.ellipse(xt + s * r, yc, r, th / 2, 0, -Math.PI / 2, Math.PI / 2, ue === false); g.stroke(); g.globalAlpha = 1;
+    }
+    g.restore(); g.beginPath(); g.rect(ue ? xt - 2 : 0, y0, ue ? W : xt + 2, h); g.clip(); this.zure = -this.okuri - this.kasane;                       // 上に出ているたて糸を、切り口ごと覆う
     for (k = 0; k < HON; k++) { if (!D.ue[k] || this.x(k) + this.ma * .6 < a || this.x(k) - this.ma * .6 > b) continue; var p = i, q = i; while (q + 1 < n && U(q + 1, k)) q++; while (p > 0 && U(p - 1, k)) p--; this.uki(g, k, this.danY(q)[0] - (q === n - 1 ? this.dan * .32 : su), this.danY(p)[1] + (p ? su : 0), q < n - 1 ? 1 : 0, p || this.o.mogura ? 1 : 0); }
     this.zure = z; g.restore();
   };

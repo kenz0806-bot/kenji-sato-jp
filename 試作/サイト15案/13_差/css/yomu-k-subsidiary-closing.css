@@ -58,11 +58,11 @@
   .j8-h label { min-height: 44px; }
   .y-ma .ma { --w: calc(var(--sw) * 1vw); --y: calc(var(--sy) * var(--F) / 100); }
   .ma-nai { left: calc((var(--sx) - var(--sw) / 2) * 1vw); top: calc(var(--sy) * var(--F) / 100); width: calc(var(--sw) * 1vw); }
-  .ma-na { left: 12px; right: 12px; top: 0; }
+  .ma-na { left: 12px; right: 12px; top: 0; padding-left: 20px; } .ma-na::before { content: ""; position: absolute; left: 0; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--midori); } .ma-1 .ma-na::before { background: var(--beni); }
   .ma-na strong { font-size: 17px; display: block; }
-  .ma-1 .ma-na { bottom: auto; top: calc(var(--F) + 6px); }
+  .ma-1 .ma-na { bottom: auto; top: 57px; }
   .ma-su { display: none; }
-  .ma-le { position: static; margin: 48px 12px 0; flex-wrap: wrap; gap: 4px 18px; }
+  .ma-le { position: static; margin: 0 12px 0; flex-wrap: wrap; gap: 4px 18px; }
   .y-ma figcaption { position: static; margin: 12px 12px 0; }
   .y-ma { padding-top: var(--F); }
   .yk2 > div { padding: 26px 34px 40px 14px; } .yk2 > div + div { padding: 40px 14px 30px 34px; }

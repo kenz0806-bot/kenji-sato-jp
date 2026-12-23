@@ -45,7 +45,8 @@ p,li,dd,dt,td,th,figcaption{line-break:strict;text-wrap:pretty;word-break:auto-p
 .ka{background:var(--ka) var(--kami-ka) 0 0/210px;color:var(--ai)}
 
 /* ── 字 ────────────────────────────────── */
-.nb{display:inline-block;white-space:nowrap}
+.nb{display:inline-block;white-space:nowrap} .kg{margin-left:-.5em}
+[aria-hidden=true]{-webkit-user-select:none;user-select:none}      /* 写した文に、飾りの字が混ざらないように */
 .m1,.m2,.m3,.m4,.m5{font-family:var(--m);font-weight:700;line-break:strict;word-break:auto-phrase;text-wrap:balance}
 .m1{font-size:var(--j1);line-height:1} .m2{font-size:var(--j2);line-height:1.12} .m3{font-size:var(--j3);line-height:1.32}
 .m4{font-size:var(--j4);line-height:1.55} .m5{font-size:var(--j5);line-height:1.9}
@@ -101,10 +102,10 @@ a[data-soto]::after{content:"";width:.62em;height:.62em;border:1.5px solid curre
 .obi .zentai svg{width:21px;height:14px}
 .obi-shita p{display:flex;align-items:center;gap:1.4em;padding-left:var(--s);line-height:1.5}
 .toi{margin-left:auto;width:var(--f);flex:none;justify-content:center;font:700 clamp(16px,1.25vw,18px)/1 var(--g);background:var(--ka) var(--kami-ka) 0 0/210px;color:var(--ai);
-  transform-origin:50% 100%;transition:transform var(--t2) var(--okiru),box-shadow var(--t2) var(--okiru)}
-.obi .na{transform-origin:50% 0;transition:transform var(--t2) var(--okiru),box-shadow var(--t2) var(--okiru)}
-@media (hover:hover){.toi:hover{transform:perspective(900px) rotateX(-14deg) translateZ(14px);box-shadow:0 -16px 22px -6px rgb(2 12 34/.5)}
-  .obi .na:hover{transform:perspective(900px) rotateX(14deg) translateZ(14px);box-shadow:0 16px 22px -6px rgb(2 12 34/.4)}}
+  transform-origin:100% 100%;transition:transform var(--t2) var(--okiru),box-shadow var(--t2) var(--okiru)}      /* 画面の角を軸に起きる。だから、字が画面の外へ出ない */
+.obi .na{transform-origin:0 0;transition:transform var(--t2) var(--okiru),box-shadow var(--t2) var(--okiru)}
+@media (hover:hover){.toi:hover{transform:perspective(900px) rotateX(-12deg);box-shadow:0 -16px 22px -6px rgb(2 12 34/.5)}
+  .obi .na:hover{transform:perspective(900px) rotateX(12deg);box-shadow:0 16px 22px -6px rgb(2 12 34/.4)}}
 .toi:active,.obi .na:active{transform:none;box-shadow:inset 0 2px 6px rgb(4 20 48/.4);transition-duration:.06s}
 .obi-ue::after,.obi-shita::after{content:none;position:absolute;height:3px;background:currentColor;width:100%;transform:scaleX(var(--yomi,0));pointer-events:none}   /* 読み進み。上は左から、下は右から同じだけ */
 .obi-ue::after{left:0;bottom:-3px;transform-origin:0 50%} .obi-shita::after{right:0;top:-3px;transform-origin:100% 50%}
@@ -121,7 +122,7 @@ a[data-soto]::after{content:"";width:.62em;height:.62em;border:1.5px solid curre
 .ichimatsu a{display:flex;flex-direction:column;justify-content:flex-end;padding:14px;font:700 clamp(14px,1.12vw,17px)/1.5 var(--g);position:relative;color:var(--ka);background:var(--ai) var(--kami-ai) 0 0/210px;transition:transform var(--t2) var(--okiru),box-shadow var(--t2) var(--okiru)}
 .ichimatsu li:nth-child(even) a,.ichimatsu li:nth-child(odd) a[data-yonda]{color:var(--ai);background:var(--ka) var(--kami-ka) 0 0/210px}
 .ichimatsu li:nth-child(even) a[data-yonda]{color:var(--ka);background:var(--ai) var(--kami-ai) 0 0/210px}
-.ichimatsu .oya a{writing-mode:vertical-rl;justify-content:flex-start;align-items:flex-start;font:700 min(32px,2.22vw,4vh)/1.3 var(--m)}
+.ichimatsu .oya a{justify-content:flex-start;font:700 clamp(17px,1.76vw,38px)/1.3 var(--m)}
 .ichimatsu a[aria-current=page]{z-index:3;box-shadow:inset 0 0 0 9px var(--jibun,var(--ai)),inset 0 0 0 11px currentColor,0 2px 3px rgb(2 12 34/.35),0 18px 26px -4px rgb(2 12 34/.5);transform:rotate(-1.2deg);padding:22px}
 @media (hover:hover){.ichimatsu a:hover{z-index:4;transform:rotateX(14deg) translateZ(20px);box-shadow:0 2px 3px rgb(2 12 34/.3),0 26px 26px -8px rgb(2 12 34/.5)}}
 .ichimatsu a:focus-visible{z-index:5;outline-offset:-7px}
@@ -344,7 +345,7 @@ html:not(.js) .kaesu{display:block} html:not(.js) :is(.obi .kigen,.obi .zentai,.
 @media (max-width:1000px){
   :root{--j1:200px;--j2:92px;--j3:46px}
   .ichimatsu{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:max(100px,(100svh - 2*var(--b))/9)}
-  .ichimatsu a{font-size:16px} .ichimatsu .oya a{writing-mode:horizontal-tb;font-size:24px;justify-content:flex-end;align-items:stretch}
+  .ichimatsu a{font-size:16px} .ichimatsu .oya a{font-size:24px}
   .ichimatsu li:nth-child(8n+1) a,.ichimatsu li:nth-child(8n+3) a,.ichimatsu li:nth-child(8n+6) a,.ichimatsu li:nth-child(8n+8) a,
   .ichimatsu li:nth-child(8n+2) a[data-yonda],.ichimatsu li:nth-child(8n+4) a[data-yonda],.ichimatsu li:nth-child(8n+5) a[data-yonda],.ichimatsu li:nth-child(8n+7) a[data-yonda]{color:var(--ka);background:var(--ai) var(--kami-ai) 0 0/210px}
   .ichimatsu li:nth-child(8n+2) a,.ichimatsu li:nth-child(8n+4) a,.ichimatsu li:nth-child(8n+5) a,.ichimatsu li:nth-child(8n+7) a,

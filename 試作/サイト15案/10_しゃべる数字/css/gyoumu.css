@@ -114,11 +114,15 @@ details:not([open]) > :not(summary) { opacity: 0; }
 
 
 /* ── 13. 字だけを大きくする設定（25％から）：絵に重ねた字を、ふつうの縦の並びに戻す ── */
-.moji-ooki .m :is(.nb, .nw, .owari) { display: inline; white-space: normal; } .moji-ooki .m { overflow-wrap: anywhere; } .moji-ooki .nana { zoom: calc(1 / var(--mj, 1)); }
+.moji-ooki .m .nb { display: inline; white-space: normal; } .moji-ooki .m .nw-n { white-space: normal; } .moji-ooki .m .den-k :is(.nb, .nw) { white-space: nowrap; } .moji-ooki .m :is(h1, h2, h3) { text-wrap: balance; } .moji-ooki .m a::after { flex: none; } .moji-ooki .m { overflow-wrap: anywhere; } .moji-ooki .nana { zoom: calc(1 / var(--mj, 1)); }
 .moji-ooki .m .gk { display: block; min-height: 0; padding: 0 var(--fuchi) 36px; } .moji-ooki .m .gk .gk-moji { display: block; position: static; width: auto; min-height: 0; margin: 0; padding: 0; } .moji-ooki .m .gk .d-michi { position: static; margin: 0; padding: 0; } .moji-ooki .m .d-michi ol { flex-wrap: wrap; overflow: visible; white-space: normal; } .moji-ooki .m .gk .d-lead { max-width: none; margin-top: 18px; } .moji-ooki .m .gk .r-audience > div { flex-wrap: wrap; }
 .moji-ooki .m .den-k { transform: scale(calc(1 / var(--mj, 1))); } .moji-ooki .m .den-tate .den-k { transform-origin: 50% 0; }
 .moji-ooki .m :is(.kagi, .soudan, .f-okuru) { height: auto; white-space: normal; }
 .moji-ooki .m :is(.b-dl > div, .s-hito > .s-naka, .dk-kumi, .dk ol, .dk summary, .fl > ol, .fl > ol > li, .fl-wa, .hw ol, .ba ul, .buntan) { display: block; }
+.moji-ooki .m .gk .r-audience > div { display: flex; }
+.moji-ooki .m a[data-tan] { display: inline; } .moji-ooki .m .b-hyou td[data-k], .moji-ooki .m .b-hyou td[data-k]::before { display: block; }
 .moji-ooki .m .fl > ol > li { min-height: 0; margin-left: 0; } .moji-ooki .m .fl > ol > li::before, .moji-ooki .m .fl > ol > li::after, .moji-ooki .m .hw li::before { display: none; } .moji-ooki .m .fl-yoko > ol > li, .moji-ooki .m .hw li, .moji-ooki .m .bt { margin-bottom: 26px; } .moji-ooki .m .fl-tate > ol > li { padding-right: 26px; } .moji-ooki .m .fl-dai { flex-wrap: wrap; } .moji-ooki .m .bt-tasu { margin: 0 auto 26px; }
 .moji-ooki .m .dk summary { padding: 20px 62px 20px 0; } .moji-ooki .m .dk-io { margin: 14px 0 0; } .moji-ooki .m .dk-io > span { display: block; margin-top: 10px; } .moji-ooki .m :is(.dk-ue, .dk-a) { min-height: 0; padding-left: 0; } .moji-ooki .m .dk-g { display: block; writing-mode: horizontal-tb; margin: 0; padding: 14px; } .moji-ooki .m .dk-g span { position: static; } .moji-ooki .m .dk-i .t-naka { padding: 0 0 24px; }
 .moji-ooki .m .ba li { margin-bottom: 14px; } .moji-ooki .m .ba .kagi { height: auto; } .moji-ooki .m .s-hito .b-hito { margin-bottom: 22px; } .moji-ooki .m .d-mokuji ol { grid-template-columns: minmax(0, 1fr); }
+/* PDFの印は割らない。群青の地でも、2本の棒の鍵の棒は紙の色 */
+.m a[data-pdf]::after { flex: none; white-space: nowrap; } html[data-shurui][data-p] :is(.atama, .m) .ik { color: var(--kami); }

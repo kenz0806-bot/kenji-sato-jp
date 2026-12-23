@@ -13,7 +13,7 @@ export const SUMI = '#14142B', KAMI = '#FFFDF7', KAMIK = '#D9D1BE', AI = '#0A4EA
 export const IRO = {
   momo: { men: '#FF6FAE', kage: '#CF3F86', tsuya: '#FFC9E0' },
   sora: { men: '#39C2FF', kage: '#148CCB', tsuya: '#BFECFF' },
-  fuji: { men: '#B59CFF', kage: '#8367D8', tsuya: '#E4DBFF' },
+  fuji: { men: '#2F55E8', kage: '#1B38A8', tsuya: '#A6C8FF' },   // 群青
   mint: { men: '#3ED9A4', kage: '#15A277', tsuya: '#C2F7E3' },
   lemon: { men: '#FFE04A', kage: '#DDBB1E', tsuya: '#FFF8D2' },
   kami: { men: '#FFFDF7', kage: '#D9D1BE', tsuya: '#FFFFFF' },
@@ -52,12 +52,22 @@ export const maru = (cx, cy, rx, ry = rx) => `M${n(cx - rx)} ${n(cy)}A${n(rx)} $
 const sen = (...p) => p.map((q, i) => `${i ? 'L' : 'M'}${n(q[0])} ${n(q[1])}`).join('');
 // 下へ dy だけ押し出した、厚みの形
 function oshidashi(p, dy, r) {
-  let l = 0, m = 0; const L = p.length;
+  let l = 0, m = 0; const L = p.length, R = i => p[i][2] ?? (Array.isArray(r) ? r[i] : r);
   p.forEach((q, i) => { if (q[0] < p[l][0] || q[0] === p[l][0] && q[1] > p[l][1]) l = i; if (q[0] > p[m][0] || q[0] === p[m][0] && q[1] > p[m][1]) m = i; });
-  const R = i => p[i][2] ?? (Array.isArray(r) ? r[i] : r), o = [];
+  if (Math.max(R(l), R(m)) > dy * 1.3) {                     // 角の丸みが厚みより大きいときは、下の角もその丸みのまま
+    const [a, b] = [hashi(p, l, R(l), -1), hashi(p, m, R(m), 1)];
+    return katachi(p.map((q, i) => [q[0], q[1] + dy, R(i)])) + sen(a, b, [b[0], b[1] + dy], [a[0], a[1] + dy]) + 'Z';
+  }
+  const o = [];
   for (let i = l; ; i = (i + 1) % L) { if (i !== l && i !== m) o.push([p[i][0], p[i][1], R(i)]); else o.push([p[i][0], p[i][1], 0]); if (i === m) break; }
   for (let i = m; ; i = (i + 1) % L) { o.push([p[i][0], p[i][1] + dy, R(i)]); if (i === l) break; }
   return katachi(o, 0);
+}
+// 丸めた角の、いちばん外の点（muki -1 左、1 右）
+function hashi(p, i, r, muki) {
+  const L = p.length, a = p[(i + L - 1) % L], b = p[i], c = p[(i + 1) % L], la = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, lc = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1, q = Math.min(r, la / 2, lc / 2);
+  const s = [b[0] + (a[0] - b[0]) / la * q, b[1] + (a[1] - b[1]) / la * q], e = [b[0] + (c[0] - b[0]) / lc * q, b[1] + (c[1] - b[1]) / lc * q], x = [s, [s[0] + (b[0] - s[0]) * .56, s[1] + (b[1] - s[1]) * .56], [e[0] + (b[0] - e[0]) * .56, e[1] + (b[1] - e[1]) * .56], e];
+  let y = s; for (let t = 0; t <= 1.0001; t += .05) { const u = 1 - t, z = [0, 1].map(k => u * u * u * x[0][k] + 3 * u * u * t * x[1][k] + 3 * u * t * t * x[2][k] + t * t * t * x[3][k]); if (z[0] * muki > y[0] * muki) y = z; } return y;
 }
 
 // ── 鍵に刷る字（丸い端の線で描く。10×14 の箱）
@@ -207,7 +217,7 @@ function naraberu(b, dan, Y, { a = 7, r = 8, ms = .5, maru = false } = {}) {
   const o = []; dan.forEach((g, gy) => { let x = 0; for (const q of g) { const [m, cs = 1, rs = 1, iro] = Array.isArray(q) ? q : [q]; if (m === null) { x += cs; continue; } const z = iro || (m === '=' ? 'ik' : /^\d$|^\.$|^z$/.test(m) ? 'kazu' : m === 'C' ? 'lemon' : 'kigou'); o.push({ ...b(x, gy, cs, rs), a, r, ms, maru, m: m === '=' || m === '_' ? '' : m, ...Y[z] }); x += cs; } }); return o;
 }
 
-// ── 12の型
+// ── 型。どれも、いまの仕事場で数字を出している窓
 export const KATA = {
   // 窓の大きい卓上
   takujou(c) {
@@ -246,144 +256,146 @@ export const KATA = {
     e.kagi(naraberu(ban(50, 434, 404, 38, 446, 502, 8, 3, 8, 6), [[['>', 1, 1, 'sumi'], ['_', 1, 1, 'momo'], '7', '8', '9', '/', 'C', ['+', 1, 2]], [['_', 1, 1, 'sumi'], ['%', 1, 1, 'momo'], '4', '5', '6', 'x', '-'], [['_', 1, 1, 'sumi'], ['0'], '1', '2', '3', '.', ['=', 2]]], Y, { a: 7, r: 7 }));
     return e;
   },
-  // 横に長い机上型
-  yokonaga(c) {
-    const e = new E(640, 268), Y = KY(c);
-    e.katamari(kaku(70, 232, 60, 24, 6), SUMI, 0).katamari(kaku(510, 232, 60, 24, 6), SUMI, 0);
-    e.kasane('do').hako([[32, 14], [608, 14], [628, 206], [12, 206]], 18, 30, c);
-    for (const s of [0, 1]) { const f = x => s ? 640 - x : x, p = [[f(32), 14], [f(62), 14], [f(50), 206], [f(12), 206]]; if (s) p.reverse(); const q = katachi(p, 10); e.nuri(q, '#2D2D52').sen(q); }
-    e.sen(sen([40, 34], [27, 168]), '#6F6FA3', 5);
-    e.mado(94, 42, 262, 78, 'eki', { waku: 13, r: 13 });
-    e.tsuya(84, 24, 120, c.tsuya, 4);
-    [[84, 40], [188, 14]].forEach(([x, t]) => { e.nuri(kaku(x, 163, 82, 13, 6.5), SUMI).nuri(kaku(x + t, 153, 26, 34, 6), KAMI).sen(kaku(x + t, 153, 26, 34, 6)).sen(sen([x + t + 13, 160], [x + t + 13, 178])); e.sen(sen([x + 6, 146], [x + 6, 150]) + sen([x + 41, 146], [x + 41, 150]) + sen([x + 76, 146], [x + 76, 150]), SUMI, 2.6); });
-    e.kagi(naraberu(ban(394, 566, 34, 386, 584, 194, 5, 4, 8, 7), [['7', '8', '9', '/', 'C'], ['4', '5', '6', 'x', '-'], ['1', '2', '3', ['+', 2]], ['0', 'z', '.', ['=', 2]]], Y, { a: 7, r: 7 }));
-    e.kagi([{ x: 294, y: 146, w: 70, h: 48, a: 9, r: 9, m: '%', ms: .62, ...Y.momo }]);
+  // 決済の端末。上から差したカードの点は、数字と同じ数
+  ookagi(c, suji) {
+    const e = new E(352, 470), Y = KY(c), K = c === IRO.sora ? IRO.momo : IRO.sora, kazu = Math.max(1, Math.min(16, parseInt(suji, 10) || 8));
+    e.kasane('kado').katamari(kaku(84, 8, 184, 150, 13), K.men).nuri(kaku(84, 30, 184, 20, 0), SUMI).nuri(kaku(104, 66, 32, 24, 5), KAMI).sen(kaku(104, 66, 32, 24, 5), SUMI, 2.6).sen(sen([104, 78], [114, 78]) + sen([126, 78], [136, 78]) + sen([114, 66], [114, 90]) + sen([126, 66], [126, 90]), SUMI, 2);
+    { let d = ''; for (let i = 0; i < kazu; i++) d += maru(152 + (i % 8) * 12 + (i % 8 > 3 ? 7 : 0), 74 + Math.floor(i / 8) * 11, 3.2); e.nuri(d, SUMI); }
+    e.kasane('do').hako([[34, 104], [318, 104], [340, 418], [12, 418]], [34, 34, 48, 48], 34, c);
+    e.nuri(kaku(74, 112, 204, 11, 5.5), SUMI); e.mado(62, 146, 228, 74, 'eki', { waku: 13, r: 13 }); e.sen('M44 196L51 138', c.tsuya, 5); e.tsuya(52, 435, 110, c.tsuya, 5);
+    e.kagi(naraberu(ban(48, 304, 244, 38, 314, 408, 3, 4, 13, 7), [['7', '8', '9'], ['4', '5', '6'], ['1', '2', '3'], ['0', 'C', '=']], Y, { a: 9, r: 14, ms: .62 }));
     return e;
   },
-  // 大きな鍵。窓は、うしろから立ち上がる
-  ookagi(c) {
-    const e = new E(352, 470), Y = KY(c);
-    e.katamari(kaku(88, 110, 26, 66, 5), '#2D2D52').katamari(kaku(238, 110, 26, 66, 5), '#2D2D52');
-    e.kasane('atama').hako([[34, 14], [318, 14], [328, 122], [24, 122]], 26, 16, c);
-    e.mado(64, 38, 224, 62, 'eki', { waku: 13, r: 13 }); e.tsuya(60, 22, 100, c.tsuya, 3.6);
-    e.kasane('do').hako([[32, 160], [320, 160], [340, 414], [12, 414]], [26, 26, 48, 48], 36, c);
-    e.taiyou(196, 174, 108, 26); e.sen('M50 180H112M50 192H88', c.kage, 4); e.tsuya(52, 431, 110, c.tsuya, 5);
-    e.kagi(naraberu(ban(46, 306, 212, 36, 316, 404, 3, 4, 13, 8), [['7', '8', '9'], ['4', '5', '6'], ['1', '2', '3'], ['0', 'C', '=']], Y, { a: 10, r: 15, ms: .62 }));
-    return e;
-  },
-  // 手帳のように開く
+  // 開いたノートパソコン。右の表は 10×10 のます。数字のぶんだけ塗る
   futaori(c, suji, { muji = false } = {}) {
-    const e = new E(588, 392), Y = KY(c);
-    e.sen('M284 336C276 356 292 362 282 384M296 336C304 354 292 366 302 380', SUMI, 11).sen('M284 336C276 356 292 362 282 384M296 336C304 354 292 366 302 380', '#FF6FAE', 4.5);
-    e.kasane('oku').katamari(kaku(548, 158, 34, 56, 10), c.men).sen(maru(566, 186, 7), SUMI, 3);
-    e.kasane('do').hako([[14, 22], [270, 42], [312, 42], [562, 22], [562, 318], [312, 340], [270, 340], [14, 318]], [26, 8, 8, 26, 26, 8, 8, 26], 16, c);
-    e.sen(katachi([[23, 33], [262, 51], [262, 330], [23, 309]], 18) + katachi([[320, 51], [553, 33], [553, 309], [320, 330]], 18), c.tsuya, 2.4, [9, 6]);
-    e.nuri(katachi([[33, 45], [256, 61], [256, 318], [33, 298]], 13), KAMI).sen(katachi([[33, 45], [256, 61], [256, 318], [33, 298]], 13)).nuri(katachi([[326, 61], [543, 45], [543, 298], [326, 318]], 13), '#2D2D52').sen(katachi([[326, 61], [543, 45], [543, 298], [326, 318]], 13));
-    [92, 176, 260].forEach(y => { e.nuri(kaku(278, y, 26, 38, 13), KAMI).sen(kaku(278, y, 26, 38, 13)).sen(sen([286, y + 11], [286, y + 26]), KAMIK, 4); });
-    if (muji) e.mado(62, 98, 166, 70, 'eki', { waku: 12, r: 12 }); else e.mado(62, 86, 166, 78, 'eki', { waku: 12, r: 12 });
-    if (!muji) [[204, 1], [236, 1], [268, 0]].forEach(([y, v]) => { e.sen(kaku(52, y - 9, 18, 18, 3), SUMI, 2.8).sen(sen([84, y], [v ? 232 : 190, y]), '#BDB4A2', 3); if (v) e.sen(sen([55, y], [60, y + 6], [70, y - 9]), '#CF3F86', 3.6); });
-    e.kagi(naraberu(ban(344, 526, 74, 344, 526, 288, 4, 5, 9, 8), [['C', '%', '_', '/'], ['7', '8', '9', 'x'], ['4', '5', '6', '-'], ['1', '2', '3', ['+', 1, 1]], ['0', '.', ['=', 2]]], Y, { a: 6, r: 7 }));
+    const e = new E(588, 392), Y = KY(c), men = c === IRO.sumi ? IRO.sora : c;
+    e.kasane('oku').katamari(kaku(58, 8, 472, 262, 22), c.men).sen(sen([76, 24], [76, 120]), c.tsuya, 5).nuri(kaku(74, 22, 440, 236, 10), SUMI).sen(kaku(79, 27, 430, 226, 7), '#3C3C66', 2);
+    e.mado(92, 42, muji ? 404 : 278, 198, 'eki', { waku: 4, r: 10 });
+    if (!muji) { const v = Math.max(0, Math.min(100, parseInt(String(suji).replace(/[^0-9]/g, ''), 10) || 0)), P = 11.4, X = 386, Y0 = 44; e.nuri(kaku(X, Y0, 114, 194, 5), KAMI); let q = '', w = ''; for (let i = 0; i < 100; i++) { const x = X + i % 10 * P, y = Y0 + Math.floor(i / 10) * 19.4; if (i < v) q += kaku(x, y, P, 19.4, 0); } for (let i = 1; i < 10; i++) { w += sen([X + i * P, Y0 + 2], [X + i * P, Y0 + 192]) + sen([X + 2, Y0 + i * 19.4], [X + 112, Y0 + i * 19.4]); } if (q) e.nuri(q, '#FF6FAE'); e.sen(w, '#BDB4A2', 1.8).sen(kaku(X, Y0, 114, 194, 5), SUMI, 3); }
+    e.kasane('do').katamari(kaku(116, 262, 356, 22, 5), SUMI, 0).hako([[56, 280], [532, 280], [574, 362], [14, 362]], [10, 10, 16, 16], 16, c);
+    const H = (k, m, w = 1) => [m, w, 1, k], dan = [[...'7894'].map(m => m), []]; void dan; void H;
+    e.kagi(naraberu(ban(76, 512, 288, 54, 534, 354, 14, 3, 5, 5), [[['_', 1, 1, 'sumi'], '_', '_', '_', '_', '_', '_', '_', '_', '7', '8', '9', '/', 'C'], [['_', 2, 1, 'sumi'], '_', '_', '_', '_', '_', '_', '_', '4', '5', '6', 'x', '-'], [['_', 1, 1, 'sumi'], '_', ['_', 5], '_', ['_', 1, 1, 'sumi'], '1', '2', '3', ['=', 2]]], Y, { a: 4, r: 5, ms: .6 }).map(k => k.c === c.tsuya && !k.m ? { ...k, c: KAMI, k: KAMIK } : k)); void men;
     return e;
   },
-  // 札の立つレジ
+  // いまのレジ。上はお客さんの側の表示、まん中は触る画面（品の鍵は27）、右からレシート
   reji(c, suji) {
     const e = new E(446, 624), Y = KY(c);
-    e.katamari(kaku(318, 400, 70, 24, 5), '#2D2D52').sen(sen([336, 407], [366, 407]), '#6F6FA3', 3.4);
-    e.kasane('mawasu', { jiku: [384, 412] }).katamari(katachi([[375, 412], [393, 412], [409, 316], [393, 312]], 6), '#2D2D52').katamari(katachi([[378, 246], [416, 252], [408, 322], [372, 316]], 15), KAMI).sen(sen([384, 268], [408, 272]) + sen([381, 292], [404, 296]), KAMIK, 3.4);
-    e.kasane('fuda').katamari(kaku(112, 10, 58, 70, 7), KAMI).katamari(kaku(222, 4, 58, 70, 7), KAMI); { const f = String(suji || '27').replace(/[^0-9]/g, '').padStart(2, '0').slice(-2); e.sen(ji(f[0], 141, 32, 22) + ji(f[1], 251, 26, 22), SUMI, 4); }
-    e.kasane('do'); const D = 'M44 486C26 420 84 372 94 282H298C308 372 366 420 348 486Z';
-    e.katamari(D, c.men).sen('M66 470C58 418 104 382 114 300M326 470C334 418 288 382 278 300', c.tsuya, 5); e.nuri(maru(384, 412, 21), SUMI).nuri(maru(384, 412, 9), KAMI).soto(maru(384, 412, 21));
-    e.kasane('atama').hako((() => { const p = []; for (let i = 0; i <= 14; i++) { const t = Math.PI * (1 - i / 14); p.push([196 + Math.cos(t) * 130, 144 - Math.sin(t) * 88]); } return [...p, [326, 276], [66, 276]]; })(), [...Array(15).fill(12), 14, 14], 16, c);
-    e.sen('M84 262V146C84 104 132 72 196 72C260 72 308 104 308 146V262', c.kage, 3.4); e.nuri(maru(196, 92, 30, 13), KAMI).sen(maru(196, 92, 30, 13)).sen(sen([180, 92], [212, 92]), SUMI, 3);
-    e.mado(100, 134, 192, 92, 'kei', { waku: 14, r: 14 }); e.sen('M88 116C98 100 112 88 130 80', c.tsuya, 5);
-    e.kasane('ue');
-    const K = [], dan = [[4, 314, 34], [5, 354, 34], [6, 396, 35], [6, 440, 37]]; let i = 0; const M = ['7', '8', '9', 'C', '4', '5', '6', '-', '+', '1', '2', '3', 'x', '/', '%', '0', '.', '_', '_', '_', '='];
-    let ashi = ''; dan.forEach(([k, y, r], g) => { for (let q = 0; q < k; q++) { const x = 196 + (q - (k - 1) / 2) * (r + 8); ashi += sen([x, y + 8], [x, y + 28]); const m = M[i++]; K.push({ x: x - r / 2, y: y - r / 2 + 2, w: r, h: r + 3, a: 5, maru: true, r: 0, ms: .5, m: m === '_' || m === '=' ? '' : m, ...(m === '=' ? Y.ik : /\d|\./.test(m) ? Y.kazu : m === 'C' ? Y.lemon : Y.kigou) }); } });
-    e.sen(ashi, SUMI, 7).sen(ashi, '#6F6FA3', 2); e.sen('M94 338H298M80 380H312M62 424H330', c.kage, 3.4); e.kagi(K);
-    e.kasane('hiki').hako([[18, 486], [374, 486], [388, 574], [4, 574]].map(q => [q[0] + 2, q[1]]), 13, 26, c); e.sen(kaku(40, 502, 316, 56, 8), c.kage, 3.4);
-    e.nuri(kaku(128, 516, 120, 25, 12), SUMI).sen(sen([144, 524], [206, 524]), '#6F6FA3', 4); e.nuri(maru(306, 524, 8), SUMI).nuri(katachi([[302, 526], [310, 526], [314, 545], [298, 545]], 2), SUMI); e.tsuya(34, 590, 130, c.tsuya, 5);
+    // レシート
+    let d = 'M344 420V246'; for (let i = 0; i < 6; i++) d += `L${344 + i * 14 + 7} ${234}L${344 + (i + 1) * 14} 246`; d += 'V420Z';
+    e.kasane('fuda').katamari(d, KAMI).nuri('M418 248L421 239L428 246V420H418Z', KAMIK).sen(d); { const f = String(suji || '27').replace(/[^0-9]/g, '').slice(-3) || '27'; let q = ''; [...f].forEach((m, k) => { q += ji(m, 381 + (k - (f.length - 1) / 2) * 17, 274, 20); }); e.sen(q, SUMI, 4.4).sen(sen([357, 298], [405, 298]) + sen([357, 311], [396, 311]) + sen([357, 324], [405, 324]) + sen([357, 337], [388, 337]), '#BDB4A2', 3); }
+    e.kasane('insatsu').hako([[330, 372], [436, 372], [440, 476], [326, 476]], 13, 14, IRO.sumi); e.nuri(kaku(340, 381, 88, 11, 5.5), SUMI).sen(sen([346, 412], [346, 446]), '#6F6FA3', 4).nuri(maru(420, 424, 5), '#5DF3D7');
+    // 首と、お客さんの側の表示
+    e.kasane('do').katamari(katachi([[166, 214], [212, 214], [220, 322], [158, 322]], 4), '#2D2D52').sen(sen([178, 236], [175, 300]), '#6F6FA3', 4);
+    e.kasane('atama').hako([[36, 22], [342, 22], [342, 206], [36, 206]], [34, 34, 28, 28], 18, c);
+    e.mado(70, 58, 238, 112, 'kei', { waku: 15, r: 15 }); e.sen('M48 150V66C48 46 60 34 82 34H150M168 34H186', c.tsuya, 5); e.sen('M92 196H150M160 196H170', c.kage, 4);
+    // 触る画面
+    e.kasane('men').hako([[34, 306], [318, 306], [338, 468], [14, 468]], [18, 18, 22, 22], 15, IRO.sumi);
+    e.nuri(katachi([[50, 319], [302, 319], [318, 456], [34, 456]], 8), '#0F1728');
+    const b = ban(58, 294, 327, 44, 308, 449, 9, 4, 5, 6), I = [KAMI, c.tsuya, '#FFE04A'], P = [[], [], []]; for (let r = 0; r < 3; r++) for (let q = 0; q < 9; q++) { const k = b(q, r); P[(q < 3 ? 0 : q < 6 ? 1 : 2)].push(kaku(k.x, k.y, k.w, k.h, 4)); } P.forEach((x, i) => e.nuri(x.join(''), I[i]));
+    { const k = b(5, 3, 4), z = b(0, 3, 5); e.nuri(kaku(z.x, z.y + 3, z.w, z.h - 6, 5), '#22354A').sen(sen([z.x + 14, z.y + z.h / 2], [z.x + z.w * .6, z.y + z.h / 2]), '#5DF3D7', 4); e.kagi([{ ...k, a: 5, r: 7, ...Y.ik }]); }
+    // 引き出し
+    e.kasane('hiki').hako([[20, 494], [376, 494], [390, 578], [6, 578]], 13, 24, c); e.sen(kaku(42, 508, 314, 54, 8), c.kage, 3.4);
+    e.nuri(kaku(128, 522, 126, 24, 12), SUMI).sen(sen([144, 530], [206, 530]), '#6F6FA3', 4); e.nuri(maru(312, 535, 10), SUMI).sen(sen([312, 531], [312, 539]), KAMIK, 3); e.tsuya(36, 591, 130, c.tsuya, 5);
     return e;
   },
-  // そろばんと一体
-  soroban(c, suji) {
-    const e = new E(660, 260), Y = KY(c);
-    e.kasane('do').hako([[20, 14], [640, 14], [650, 204], [10, 204]], 24, 32, c);
-    e.mado(54, 46, 194, 66, 'eki', { waku: 12, r: 12 }); e.tsuya(46, 24, 110, c.tsuya, 3.6);
-    e.kagi(naraberu(ban(42, 260, 134, 38, 264, 192, 7, 2, 7, 6), [['7', '8', '9', '4', '5', '6', 'C'], ['1', '2', '3', '0', '.', ['=', 2]]], Y, { a: 6, r: 6 }));
-    // そろばん。9本の桁
-    e.nuri(kaku(286, 32, 340, 160, 13), SUMI).sen(kaku(290.5, 36.5, 331, 151, 10), '#3C3C66', 2);
-    let bo = ''; const X = i => 308 + i * 37; for (let i = 0; i < 9; i++) bo += sen([X(i), 40], [X(i), 184]); e.sen(bo, '#8E86A8', 4);
-    e.nuri(kaku(291, 81, 330, 10, 0), KAMI).nuri(maru(X(2), 86, 2.4) + maru(X(5), 86, 2.4) + maru(X(8), 86, 2.4), SUMI);
-    const tama = (x, y) => katachi([[x - 9, y], [x + 9, y], [x + 16, y + 9], [x + 9, y + 18], [x - 9, y + 18], [x - 16, y + 9]], 2.5); let fu = '', ag = '', su = '';
-    const kz = String(suji ?? '3').replace(/[^0-9]/g, '').padStart(9, '0').slice(-9);
-    for (let i = 0; i < 9; i++) { const g = +kz[i] >= 5, v = +kz[i] % 5, gy = g ? 62 : 41; if (g) ag += tama(X(i), gy); else fu += tama(X(i), gy); su += sen([X(i) - 15, gy + 9], [X(i) + 15, gy + 9]); for (let k = 0; k < 4; k++) { const y = k < v ? 93 + k * 18.5 : 185 - (4 - k) * 18.5; if (k < v) ag += tama(X(i), y); else fu += tama(X(i), y); su += sen([X(i) - 15, y + 9], [X(i) + 15, y + 9]); } }
-    e.nuri(fu, KAMI).nuri(ag, '#FF6FAE').sen(su, KAMIK, 2.4).sen(fu + ag, SUMI, 2.4); e.tsuya(40, 219, 130, c.tsuya, 5);
+  // 改札。言うあいだ、扉が左右へ開く。光る矢印は、数字と同じ数（多くて5つ）
+  kaisatsu(c, suji) {
+    const e = new E(616, 350), Y = KY(c), T = c === IRO.momo ? IRO.lemon : IRO.momo, kz = String(suji ?? '3').replace(/[^0-9]/g, ''), kazu = +kz >= 1 && +kz <= 5 ? +kz : 3;
+    e.katamari(kaku(10, 312, 596, 26, 7), SUMI, 0);
+    e.kasane('tobirah').katamari(katachi([[84, 128], [153, 142], [161, 152], [161, 244], [153, 254], [84, 268]], 9), T.men).sen(sen([112, 151], [138, 157]), T.tsuya, 5).sen(sen([147, 168], [147, 228]), T.kage, 4);
+    e.kasane('tobiram').katamari(katachi([[248, 128], [179, 142], [171, 152], [171, 244], [179, 254], [248, 268]], 9), T.men).sen(sen([194, 158], [220, 152]), T.tsuya, 5).sen(sen([185, 168], [185, 228]), T.kage, 4);
+    // 左の細い1本
+    e.kasane('hidari').hako([[18, 60], [100, 60], [104, 290], [14, 290]], [30, 30, 12, 12], 28, c); e.nuri(kaku(32, 78, 54, 54, 17), SUMI).sen(maru(59, 105, 15), '#5DF3D7', 6.5); e.sen(sen([31, 158], [29, 262]), c.tsuya, 5);
+    // 右の太い1本。上の斜めの面の、光る輪が、かざす所
+    e.kasane('do').katamari(katachi([[262, 14], [578, 14], [600, 104], [238, 104]], [26, 26, 8, 8]), '#2D2D52');
+    e.nuri(katachi([[280, 27], [430, 27], [434, 92], [264, 92]], 12), T.men).sen(katachi([[280, 27], [430, 27], [434, 92], [264, 92]], 12)).nuri(maru(350, 60, 58, 25), SUMI).sen(maru(350, 60, 46, 17), '#5DF3D7', 6);
+    e.nuri(kaku(458, 38, 104, 14, 7), SUMI).sen(kaku(458, 38, 104, 14, 7), '#6F6FA3', 2.4).sen(sen([462, 74], [534, 74]), '#6F6FA3', 4);
+    e.hako([[234, 104], [604, 104], [608, 290], [230, 290]], [6, 6, 14, 14], 28, c);
+    e.mado(262, 130, 256, 102, 'eki', { waku: 12, r: 12 }); e.tsuya(256, 304, 130, c.tsuya, 5);
+    e.nuri(kaku(250, 252, 280, 28, 8), '#0F1728'); { let q = ''; for (let i = 0; i < kazu; i++) q += sen([268 + i * 26, 259], [276 + i * 26, 266], [268 + i * 26, 273]); e.sen(q, '#5DF3D7', 5.5).sen(sen([276 + kazu * 26, 266], [514, 266]), '#22354A', 5); }
+    e.kagi([{ x: 541, y: 128, w: 53, h: 60, a: 8, r: 12, m: '', ...Y.ik }]); e.sen(sen([546, 214], [592, 214]) + sen([546, 230], [592, 230]) + sen([546, 246], [576, 246]), c.kage, 4);
     return e;
   },
-  // 腕時計
+  // 腕につける画面。ふちの目盛りは60本
   tokei(c) {
     const e = new E(236, 640), Y = KY(c);
-    e.katamari(katachi([[74, 40], [162, 40], [174, 214], [62, 214]], 8), c.men).sen(sen([86, 72], [76, 200]) + sen([150, 72], [160, 200]), c.tsuya, 2.6, [9, 6]);
-    e.kasane('bijou').katamari(kaku(56, 12, 124, 58, 14), '#2D2D52').nuri(kaku(76, 28, 84, 28, 5), c.kage).sen(kaku(76, 28, 84, 28, 5)).nuri(kaku(113, 20, 10, 46, 4), KAMI).sen(kaku(113, 20, 10, 46, 4), SUMI, 2.6);
-    e.kasane('shita').katamari(katachi([[62, 420], [174, 420], [158, 588], [118, 626], [78, 588]], [4, 4, 22, 34, 22]), c.men).sen(sen([76, 438], [90, 582]) + sen([160, 438], [146, 582]), c.tsuya, 2.6, [9, 6]); let a = ''; for (let i = 0; i < 4; i++) a += maru(118, 480 + i * 30, 6.5); e.nuri(a, SUMI);
-    e.kasane('botan').katamari(kaku(212, 254, 18, 36, 6), '#2D2D52').katamari(kaku(212, 366, 18, 36, 6), '#2D2D52').katamari(kaku(6, 254, 18, 36, 6), '#2D2D52').katamari(kaku(6, 366, 18, 36, 6), '#2D2D52');
-    e.kasane('do').hako([[48, 196], [188, 196], [220, 228], [220, 414], [188, 446], [48, 446], [16, 414], [16, 228]], 12, 16, c);
-    e.sen(katachi([[52, 206], [184, 206], [210, 232], [210, 410], [184, 436], [52, 436], [26, 410], [26, 232]], 10), c.kage, 3);
-    e.mado(48, 234, 140, 76, 'eki', { waku: 12, r: 12 });
-    e.kagi(naraberu(ban(40, 196, 334, 40, 196, 428, 4, 3, 8, 7), [['7', '8', '9', 'C'], ['4', '5', '6', '-'], ['1', '2', '3', '=']], Y, { a: 5, r: 6 }));
+    e.katamari(katachi([[76, 14], [160, 14], [184, 216], [52, 216]], [30, 30, 6, 6]), c.men).sen(sen([88, 40], [76, 176]), c.tsuya, 5).sen(sen([102, 34], [134, 34]), c.kage, 5);
+    e.kasane('shita').katamari(katachi([[52, 418], [184, 418], [164, 580], [118, 626], [72, 580]], [6, 6, 26, 40, 26]), c.men).sen(sen([76, 452], [90, 566]), c.tsuya, 5); let a = ''; for (let i = 0; i < 4; i++) a += maru(118, 484 + i * 28, 7); e.nuri(a, SUMI);
+    e.kasane('botan').katamari(kaku(210, 262, 20, 48, 9), '#2D2D52').sen(sen([223, 272], [223, 300]), '#6F6FA3', 3).katamari(kaku(208, 344, 13, 54, 6), c.kage);
+    e.kasane('do').hako([[14, 188], [214, 188], [214, 434], [14, 434]], 58, 14, c); e.nuri(kaku(25, 199, 178, 224, 48), '#0F1728').sen(kaku(25, 199, 178, 224, 48));
+    { // 角の丸い四角の上に、60本を等しい間で並べる
+      const X = 32, Y0 = 206, W = 164, H = 210, R = 42, A = W - 2 * R, B = H - 2 * R, Q = Math.PI * R / 2, L = 2 * (A + B) + 4 * Q; let t = '', o = '';
+      for (let i = 0; i < 60; i++) { let s = (i / 60 * L + A / 2) % L, x, y, n; const U = [[A, k => [X + R + k, Y0, 0, 1]], [Q, k => { const r = k / R; return [X + W - R + Math.sin(r) * R, Y0 + R - Math.cos(r) * R, -Math.sin(r), Math.cos(r)]; }], [B, k => [X + W, Y0 + R + k, -1, 0]], [Q, k => { const r = k / R; return [X + W - R + Math.cos(r) * R, Y0 + H - R + Math.sin(r) * R, -Math.cos(r), -Math.sin(r)]; }], [A, k => [X + W - R - k, Y0 + H, 0, -1]], [Q, k => { const r = k / R; return [X + R - Math.sin(r) * R, Y0 + H - R + Math.cos(r) * R, Math.sin(r), -Math.cos(r)]; }], [B, k => [X, Y0 + H - R - k, 1, 0]], [Q, k => { const r = k / R; return [X + R - Math.cos(r) * R, Y0 + R - Math.sin(r) * R, Math.cos(r), Math.sin(r)]; }]]; for (const [l, f] of U) { if (s <= l) { [x, y, n] = [f(s)[0], f(s)[1], [f(s)[2], f(s)[3]]]; break; } s -= l; } if (!n) continue; const z = i % 5 ? 5 : 9, q = sen([x, y], [x + n[0] * z, y + n[1] * z]); if (i % 5) t += q; else o += q; }
+      e.sen(t, '#4A5A72', 2).sen(o, '#5DF3D7', 3); }
+    e.mado(48, 226, 132, 94, 'kei', { waku: 0, r: 8 });
+    e.kagi(naraberu(ban(52, 176, 330, 52, 176, 404, 3, 3, 8, 6), [['7', '8', '9'], ['4', '5', '6'], ['1', '2', '=']], Y, { a: 0, r: 9, ms: .66 }).map(k => k.ik ? { ...k, a: 4 } : k));
     return e;
   },
-  // 名刺の大きさ
+  // カードの形の小型。本人を確かめる番号が出る
   meishi(c) {
     const e = new E(384, 262), Y = KY(c);
     e.hako([[12, 14], [372, 14], [372, 228], [12, 228]], 22, 14, c); e.sen(kaku(21, 23, 342, 196, 15), c.kage, 2.6);
-    e.mado(48, 48, 208, 52, 'eki', { waku: 11, r: 10 }); e.taiyou(276, 37, 74, 36); e.sen('M278 90H318M278 102H302', c.kage, 3.6);
-    const K = naraberu(ban(36, 350, 126, 36, 350, 210, 7, 3, 9, 8), [['7', '8', '9', '4', '5', '6', 'C'], ['1', '2', '3', '0', '.', '%', '/'], ['_', '_', '-', '+', 'x', ['=', 2]]], Y, { a: 0, r: 9, ms: .58 }); K.forEach(k => { if (k.ik) k.a = 4; }); e.kagi(K);
+    e.mado(48, 48, 208, 52, 'eki', { waku: 11, r: 10 });
+    { const q = kaku(286, 38, 62, 48, 9); e.nuri(q, '#FFE04A').sen(q).sen(sen([286, 54], [304, 54]) + sen([286, 70], [304, 70]) + sen([330, 54], [348, 54]) + sen([330, 70], [348, 70]) + kaku(304, 38, 26, 48, 7), SUMI, 2.6); } e.sen('M288 102H346', c.kage, 3.6);
+    e.kagi(naraberu(ban(36, 350, 126, 36, 350, 211, 6, 2, 10, 9), [['1', '2', '3', '4', '5', 'C'], ['6', '7', '8', '9', '0', '=']], Y, { a: 5, r: 11, ms: .52 }));
     return e;
   },
-  // 手で回す
-  temawashi(c, suji) {
-    const e = new E(588, 466), Y = KY(c);
-    e.kasane('mawasu', { jiku: [494, 286] }).katamari(katachi([[482, 286], [506, 286], [538, 168], [514, 160]], 7), '#2D2D52').katamari(katachi([[512, 74], [554, 84], [534, 174], [496, 164]], 17), KAMI).sen(sen([522, 102], [544, 107]) + sen([515, 132], [538, 138]), KAMIK, 3.6);
-    e.kasane('dai').hako([[36, 392], [470, 392], [490, 428], [16, 428]], 12, 22, IRO.sumi);
-    e.kasane('jikuuke').katamari(kaku(440, 252, 66, 68, 22), '#2D2D52').nuri(maru(494, 286, 25), SUMI).soto(maru(494, 286, 25)).nuri(maru(494, 286, 11), KAMI).sen(maru(494, 286, 11));
-    e.kasane('do').katamari(katachi([[48, 158], [460, 158], [460, 402], [48, 402]], [40, 40, 62, 62]), c.men); e.sen('M84 168V388M424 168V388', c.kage, 3.6); e.sen('M66 200V330', c.tsuya, 6);
-    e.nuri(kaku(102, 214, 304, 150, 18), SUMI).sen(kaku(107, 219, 294, 140, 14), '#3C3C66', 2);
-    let mz = '', me = ''; const X = i => 128 + i * 31.5; for (let i = 0; i < 9; i++) { mz += sen([X(i), 236], [X(i), 344]); for (let k = 0; k < 10; k++) me += sen([X(i) - 11, 237 + k * 11.8], [X(i) - 8, 237 + k * 11.8]); } e.sen(mz, '#4A4A78', 5).sen(me, '#8E86A8', 2);
-    const kz = String(suji ?? '9').replace(/[^0-9]/g, '').padStart(9, '0').slice(-9);
-    for (let i = 0; i < 9; i++) { const v = +kz[i], y = 237 + v * 11.8, q = kaku(X(i) - 11, y - 9, 22, 18, 5); e.nuri(q, v ? '#FFE04A' : KAMI).sen(q, SUMI, 2.6).sen(sen([X(i) - 5, y], [X(i) + 5, y]), SUMI, 2.2); }
-    e.kasane('okuri').katamari(kaku(4, 84, 40, 40, 11), '#2D2D52'); e.hako([[30, 40], [452, 40], [452, 160], [30, 160]], 20, 16, c); e.mado(62, 66, 304, 68, 'eki', { waku: 12, r: 13 }); e.tsuya(52, 48, 110, c.tsuya, 3.6);
-    { const q = kaku(394, 91, 44, 18, 9) + kaku(407, 78, 18, 44, 9); e.nuri(maru(416, 100, 28), c.kage).nuri(maru(416, 100, 24), KAMI).sen(maru(416, 100, 24)).sen(sen([416, 84], [416, 116]) + sen([400, 100], [432, 100]), SUMI, 6.4).sen(sen([416, 84], [416, 116]) + sen([400, 100], [432, 100]), KAMIK, 2.2); void q; }
-    e.kagi([{ x: 214, y: 374, w: 80, h: 42, a: 8, r: 9, ...Y.ik }]);
+  // 台に立てたスマホ。まるい鍵は9つ
+  sumaho(c) {
+    const e = new E(300, 620), Y = KY(c);
+    e.hako([[70, 556], [230, 556], [256, 596], [44, 596]], [8, 8, 12, 12], 14, IRO.sumi);
+    e.kasane('botan').katamari(kaku(272, 168, 14, 66, 6), c.kage).katamari(kaku(14, 138, 14, 40, 6), c.kage).katamari(kaku(14, 190, 14, 40, 6), c.kage);
+    e.kasane('do').hako([[22, 10], [278, 10], [278, 566], [22, 566]], 46, 9, c); e.nuri(kaku(34, 22, 232, 532, 36), '#0F1728').sen(kaku(34, 22, 232, 532, 36)); e.sen('M29 300V56C29 34 42 19 62 17', c.tsuya, 4);
+    e.nuri(kaku(116, 32, 68, 17, 8.5), SUMI).sen(sen([56, 44], [84, 44]), '#5DF3D7', 4).sen(kaku(222, 38, 24, 12, 3), '#4A5A72', 2.6).nuri(kaku(225, 41, 13, 6, 1), '#5DF3D7');
+    e.mado(50, 72, 200, 156, 'kei', { waku: 0, r: 10 });
+    e.sen(sen([56, 246], [244, 246]), '#22354A', 3);
+    const K = []; [['7', '8', '9'], ['4', '5', '6'], ['1', '2', '3']].forEach((g, r) => g.forEach((m, q) => K.push({ x: 56 + q * 66, y: 264 + r * 66, w: 56, h: 58, a: 5, maru: true, r: 0, ms: .5, m, ...Y.kazu })));
+    K.push({ x: 56, y: 470, w: 188, h: 58, a: 8, r: 17, m: '', ...Y.ik }); e.kagi(K); e.nuri(kaku(112, 538, 76, 6, 3), '#4A5A72');
     return e;
   },
-  // 丸い小型
+  // 値札の液晶。黒い縦じまは20本
+  nefuda(c, suji) {
+    const e = new E(500, 430), Y = KY(c), kazu = parseInt(suji, 10) >= 6 && parseInt(suji, 10) <= 24 ? +suji : 20;
+    e.katamari(katachi([[120, 392], [380, 392], [404, 418], [96, 418]], 8), SUMI, 0).kasane('ashi').katamari(kaku(236, 236, 28, 166, 5), '#2D2D52').sen(sen([244, 250], [244, 384]), '#6F6FA3', 4);
+    e.kasane('do').hako([[12, 12], [488, 12], [488, 238], [12, 238]], 24, 16, c); e.nuri(kaku(28, 28, 444, 194, 14), KAMI).sen(kaku(28, 28, 444, 194, 14));
+    e.mado(52, 50, 288, 122, 'eki', { waku: 10, r: 10 }); e.sen(sen([54, 204], [186, 204]) + sen([204, 204], [250, 204]), '#BDB4A2', 6);
+    { let q = ''; for (let i = 0; i < kazu; i++) { const w = [2.4, 4.4, 2.4, 6][(i * 7 + (i >> 2)) % 4]; q += kaku(366 + i * 88 / kazu, 44, Math.min(w, 88 / kazu * .72), 88, 0); } e.nuri(q, SUMI); }
+    e.kagi([{ x: 366, y: 150, w: 88, h: 56, a: 8, r: 11, m: '', ...Y.ik }]); e.sen('M20 200V44C20 30 28 22 42 20', c.tsuya, 5);
+    return e;
+  },
+  // 話しかける、丸いスピーカー。光の輪も、電気のひもも、1本
   maru(c) {
-    const e = new E(330, 404), Y = KY(c);
-    const H = 'M164 58C150 14 206 2 236 24C270 50 240 82 270 104C288 118 306 110 312 96'; e.sen(H, SUMI, 20).sen(H, c.tsuya, 8).sen(H, c.kage, 2, [6, 9]);
-    e.kasane('wa').katamari(kaku(146, 50, 38, 44, 12), '#2D2D52');
-    e.kasane('do'); const D = `M20 226A145 145 0 0 1 310 226V254A145 145 0 0 1 20 254Z`; e.soto(D).nuri(D, c.kage).nuri(maru(165, 226, 145), c.men).sen(maru(165, 226, 145)).sen(maru(165, 226, 131), c.kage, 3);
-    e.mado(88, 132, 154, 66, 'eki', { waku: 13, r: 18 }); e.sen('M40 236C39 210 45 190 55 172M62 160C64 157 66 154 68 152', c.tsuya, 6);
-    const K = []; [[['7', '8', '9', 'C'], 242], [['4', '5', '6', '+'], 284], [['1', '=', '0'], 326]].forEach(([g, y]) => g.forEach((m, i) => { const r = 36; K.push({ x: 165 + (i - (g.length - 1) / 2) * 47 - r / 2, y: y - r / 2, w: r, h: r + 5, a: 6, maru: true, r: 0, ms: .5, m: m === '=' ? '' : m, ...(m === '=' ? Y.ik : /\d/.test(m) ? Y.kazu : m === 'C' ? Y.lemon : Y.kigou) }); })); e.kagi(K);
+    const e = new E(330, 338), Y = KY(c), cx = 154, cy = 164, R = 150;
+    const H = `M${cx + 40} 315H270C300 315 314 299 305 280C298 264 304 254 322 252`; e.sen(H, SUMI, 19).sen(H, '#2D2D52', 8);
+    e.kasane('do').katamari(katachi([[cx - 74, 296], [cx + 74, 296], [cx + 64, 326], [cx - 64, 326]], [4, 4, 10, 10]), SUMI, 0);
+    const D = `M${n(cx - 72)} ${n(cy + 131.6)}A${R} ${R} 0 1 1 ${n(cx + 72)} ${n(cy + 131.6)}Q${cx} ${n(cy + 146)} ${n(cx - 72)} ${n(cy + 131.6)}Z`;
+    e.soto(D).nuri(D, c.kage).nuri(maru(cx - 5, cy - 7, R - 9), c.men);
+    { let q = ''; for (let r = 0; r < 27; r++) for (let k = -13; k <= 13; k++) { const x = cx - 5 + (k + (r % 2) * .5) * 12, y = 30 + r * 10.4, a = Math.hypot(x - cx + 5, y - cy + 7); if (a > R - 20 || Math.hypot((x - cx) / 80, (y - 60) / 28) < 1 || y > 104 && y < 212 && Math.abs(x - cx) < 104 || Math.hypot(x - cx, y - 250) < 42) continue; q += maru(x, y, 1.9); } e.nuri(q, c.kage); }
+    e.sen(D, SUMI, HOSO);
+    e.nuri(maru(cx, 60, 70, 20), SUMI).sen(maru(cx, 60, 58, 13), '#5DF3D7', 5);
+    e.mado(cx - 84, 124, 168, 70, 'eki', { waku: 13, r: 20 }); e.sen(`M${cx - 133} 158C${cx - 132} 124 ${cx - 118} 94 ${cx - 96} 70M${cx - 86} 60L${cx - 82} 57`, c.tsuya === '#FFFFFF' ? c.kage : c.tsuya, 5);
+    e.kagi([{ x: cx - 32, y: 216, w: 64, h: 68, a: 9, maru: true, r: 0, m: '', ...Y.ik }]);
     return e;
   },
-  // 筆記具の形
-  pen(c) {
-    const e = new E(212, 780), Y = KY(c);
-    e.kasane('nokku').katamari(kaku(56, 10, 82, 92, 20), '#2D2D52').sen(sen([74, 28], [74, 54]), '#6F6FA3', 6);
-    e.kasane('oku').katamari(katachi([[34, 622], [160, 622], [122, 706], [72, 706]], 6), KAMI).sen(sen([46, 648], [148, 648]) + sen([58, 676], [136, 676]), KAMIK, 3.4).katamari(katachi([[82, 706], [112, 706], [101, 764], [93, 764]], 4), SUMI, 0);
-    e.kasane('do').katamari(kaku(28, 82, 138, 544, 18), c.men).nuri(kaku(150, 88, 13, 532, 6), c.kage); e.nuri(kaku(28, 82, 138, 24, 7), KAMI).sen(kaku(28, 82, 138, 24, 7));
-    e.mado(47, 128, 94, 256, 'eki', { waku: 9, r: 13, tate: true });
-    e.kasane('kurippu').katamari(katachi([[160, 112], [196, 112], [196, 344], [179, 364], [162, 340]], 9), KAMI).sen(sen([175, 132], [175, 310]), KAMIK, 5);
-    e.kasane('ue').kagi(naraberu(ban(42, 142, 408, 42, 142, 606, 3, 5, 8, 8), [['7', '8', '9'], ['4', '5', '6'], ['1', '2', '3'], ['0', '.', 'C'], [['+'], ['=', 2]]], Y, { a: 6, r: 7, ms: .56 }));
+  // 画面に書くペン。にぎる所のみぞは、数字と同じ数（多くて12本）
+  pen(c, suji) {
+    const e = new E(212, 780), Y = KY(c), mizo = Math.max(4, Math.min(12, parseInt(suji, 10) || 10));
+    e.kasane('nokku').katamari(kaku(58, 12, 78, 92, 26), c.tsuya === '#FFFFFF' ? '#FF6FAE' : '#FF6FAE').sen(sen([76, 32], [76, 58]), '#FFC9E0', 6);
+    e.kasane('oku').katamari(katachi([[36, 640], [158, 640], [110, 758, 10], [84, 758, 10]], 8), KAMI).sen(sen([54, 668], [140, 668]), KAMIK, 3.4).nuri(katachi([[82, 734], [112, 734], [104, 762, 7], [90, 762, 7]], 3), SUMI);
+    e.kasane('do').katamari(katachi([[28, 82], [166, 82], [166, 648], [28, 648]], [20, 20, 12, 12]), c.men).nuri(kaku(149, 94, 13, 542, 6), c.kage); e.nuri(kaku(28, 84, 138, 24, 10), KAMI).sen(kaku(28, 84, 138, 24, 10));
+    e.mado(46, 130, 98, 292, 'eki', { waku: 9, r: 13, tate: true });
+    e.kasane('kurippu').katamari(katachi([[160, 114], [196, 114], [196, 372], [179, 392], [162, 368]], 9), KAMI).sen(sen([175, 134], [175, 338]), KAMIK, 5);
+    { let q = ''; for (let i = 0; i < mizo; i++) { const y = 536 + i * 92 / (mizo - 1 || 1); q += sen([46, y], [138, y]); } e.kasane('ue').sen(q, c === IRO.sumi ? '#6F6FA3' : c.kage, 4); }
+    e.kagi([{ x: 50, y: 448, w: 90, h: 62, a: 8, r: 16, m: '', ...Y.ik }]);
     return e;
   },
 };
 export const KATA_NA = Object.keys(KATA);
+const BETSUMEI = { soroban: 'kaisatsu', temawashi: 'sumaho', yokonaga: 'nefuda' };          // 前の名で呼ばれても、いまの絵を返す
 
 // 1台を組む。kata 型、iro 色
 export function dentaku({ kata = 'takujou', iro = 'momo', suji, betsu } = {}) {
-  const e = KATA[kata](IRO[iro] || iro, suji, betsu);
+  kata = BETSUMEI[kata] || kata; const e = KATA[kata](IRO[iro] || iro, suji, betsu);
   return { kata, iro, w: e.w, h: e.h, sou: e.sou.filter(s => s.soto.length || s.op.length), mado: e.madoBasho, ikoru: e.ikoru };
 }
 
@@ -405,7 +417,7 @@ export function madoSVG(m, suji) {
   return `<g class="den-kazu"><path class="den-kie" d="${G.filter(g => !g.on).map(g => g.d).join('')}" fill="${c.kie}"/>${c.kage ? `<path class="den-kage" d="${on.map(g => g.d).join('')}" fill="${c.kage}" transform="translate(${n(G.w * .05)} ${n(G.w * .06)})"/>` : ''}${on.map((g, i) => `<path class="den-g" style="--i:${i}" d="${g.d}" fill="${c.ten}"/>`).join('')}</g>`;
 }
 export function svg(d, { suji = '', cls = '', sen: k = 1, title = '' } = {}) {
-  const S = d.sou.map(s => s.na === 'ikm' ? `<g class="den-ikm">${souSVG(s, k)}</g>` : s.na === 'mawasu' ? `<g class="den-mawasu" style="transform-origin:${s.jiku[0]}px ${s.jiku[1]}px">${souSVG(s, k)}</g>` : /^(den-|fuda$|nokku$)/.test(s.na) ? `<g class="${s.na.replace(/^(?!den-)/, 'den-')}">${souSVG(s, k)}</g>` : souSVG(s, k)).join('');
+  const S = d.sou.map(s => s.na === 'ikm' ? `<g class="den-ikm">${souSVG(s, k)}</g>` : /^(den-|fuda$|kado$|nokku$|tobira[hm]$)/.test(s.na) ? `<g class="${s.na.replace(/^(?!den-)/, 'den-')}">${souSVG(s, k)}</g>` : souSVG(s, k)).join('');
   return `<svg class="den-e${cls ? ' ' + cls : ''}" viewBox="0 0 ${d.w} ${d.h}" width="${d.w}" height="${d.h}"${title ? ` role="img" aria-label="${title}"` : ' aria-hidden="true"'} focusable="false" stroke-linejoin="round" stroke-linecap="round">${S}${suji !== '' ? madoSVG(d.mado, suji) : ''}</svg>`;
 }
 

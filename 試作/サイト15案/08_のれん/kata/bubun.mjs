@@ -1,12 +1,13 @@
-// 全ページに共通の部分：頭（竿の上の帯）・メニュー（布見本帳）・足。文は正本（H.K・H.KUMI・H.P）から取る
+// 全ページに共通の部分：頭（画面の上の帯。幕は、この下から下がる）・メニュー（全ページの小さな幕）・足（磨いた黒い床）。文は正本（H.K・H.KUMI・H.P）から取る
 import * as N from './noren.mjs';
+import { COPY, KAKIDASHI, TSUZUKI, MIE } from './kotoba.mjs';
 
+const JI = '#f4f7f6';      // 地の色。kihon.css の --shiro と同じ値
 export const an = {
-  no: '08', na: 'のれん', dai: 'のれんを、守れる。',
-  mie: '画面の上の竿から、藍染めの麻ののれんが下がり、題が染め抜かれている。送ると布が左右に割れ、その奥に本文がある。',
-  themeColor: '#f1ece2', colorScheme: 'light',
-  bg: '#f1ece2}</style>\n<link rel="expect" href="#menyu" blocking="render">\n<style>html{background:#f1ece2',      // ページが替わるとき、本文がそろってから1枚目を描く
-  fonts: ['https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;900&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap'],
+  no: '08', na: '幕', dai: COPY, mie: MIE,
+  themeColor: JI, colorScheme: 'light',
+  bg: `${JI}}</style>\n<link rel="expect" href="#menyu" blocking="render">\n<style>html{background:${JI}`,      // ページが替わるとき、本文がそろってから1枚目を描く
+  fonts: ['https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],
 };
 
@@ -27,7 +28,7 @@ ${top ? '' : `<nav class="omo" aria-label="サイトの案内">${omo}</nav>\n`}<
 </header>`;
 };
 
-// 布見本帳：全ページが、行き先の濃さの布切れで並ぶ
+// メニュー：全ページが、行き先のひだの数の、小さな幕で並ぶ。読んだページは、幕が上がっている
 export const menyu = (p, H) => {
   const li = (n, t) => `<li><a href="${n}.html"${n === p.name ? ' aria-current="page"' : ''}>${N.gire(n, H)}<span class="kire-na">${t}</span></a></li>`;
   const kumi = H.KUMI.map(k => `<section class="m-kumi" aria-labelledby="m-${k.oya}"><h3 id="m-${k.oya}">${k.na}</h3><ul>${k.p.map(([n, , t]) => li(n, t)).join('')}${k.oya === 'contact' ? li('index', 'トップページ') : ''}</ul></section>`);
@@ -50,6 +51,7 @@ export const ashi = (p, H) => {
 <p class="a-so">${jijitsu(H, 'office', '登録').replace(' ／ ', '<br>')}</p>
 <p class="a-shuhi">${jijitsu(H, 'terms', '守秘義務')}</p></div>
 <nav class="a-saki" aria-label="主なページ"><ul>${f.cols.map(c => a(c.href, c.t)).join('')}${a('contact.html', f.contact)}</ul><ul>${f.legal.links.map(l => a(l.href, l.t)).join('')}<li><button type="button" class="a-tome" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul></nav>
+<p class="a-copy">${KAKIDASHI}<span class="nb">${TSUZUKI[0]}</span><span class="nb">${TSUZUKI[1]}</span></p>
 <p class="a-c">${f.legal.copy}</p>
 </footer>`;
 };

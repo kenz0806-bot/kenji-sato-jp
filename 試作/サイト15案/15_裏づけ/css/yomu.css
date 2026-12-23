@@ -14,7 +14,7 @@
 .y-shu{font:700 clamp(20px,min(2vw,3.7svh),32px)/1.7 var(--m);font-feature-settings:"palt";text-wrap:balance;line-break:strict}
 .y-atama figcaption{font-size:15px;line-height:1.75}
 .y-masu{display:inline-block;flex:none;width:18px;height:18px;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transition:transform var(--t2) var(--okiru),background-size var(--t1)}
-main :is(a[data-pdf],a[data-soto])::after{display:inline;vertical-align:0} main a[data-pdf]::after{content:"\2060PDF"} .kz{white-space:nowrap} .doko>span:first-child{overflow:hidden;text-overflow:ellipsis} .d-tsugi .s-dai{font-size:min(var(--j3),5vw)} main a[data-soto]::after{content:"\2060\a0\a0\a0\a0";font-size:14px;border:0;box-shadow:none;background:currentColor;-webkit-mask:var(--soto) 0 55%/11px no-repeat;mask:var(--soto) 0 55%/11px no-repeat}
+main :is(a[data-pdf],a[data-soto])::after{display:inline;vertical-align:0} main a[data-pdf]::after{content:"\2060PDF"} .kz{white-space:nowrap} main .vh{opacity:0} @media (max-width:760px){.b-hyou thead{opacity:0}} .y-hitori a{border-block:10px solid transparent;background-clip:padding-box} .y-hitori,.y-hajime>p,.d-mokuji a{text-wrap:balance} .y-atama .d-label{white-space:nowrap} @media screen{main details:not([open])>:not(summary){opacity:0}} .doko>span:first-child{overflow:hidden;text-overflow:ellipsis} .d-tsugi .s-dai{font-size:min(var(--j3),5vw)} main a[data-soto]::after{content:"\2060\a0\a0\a0\a0";font-size:14px;border:0;box-shadow:none;background:currentColor;-webkit-mask:var(--soto) 0 55%/11px no-repeat;mask:var(--soto) 0 55%/11px no-repeat}
 .y-in{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1} label:has(>.y-in){position:relative}
 html:not(.js) .js-dake,.js-dake[hidden]{display:none!important}
 .y-toki,.y-iu2{font-family:var(--m);font-weight:700;font-feature-settings:"palt";line-break:strict;text-wrap:pretty} .y-iu2{font-size:clamp(20px,1.55vw,24px);line-height:1.7} .z-sp2{display:none} .y-atama select,.y-ude select{min-height:48px;padding:0 1.7em 0 .5em;font-weight:700;border-bottom:1.5px solid currentColor;background:linear-gradient(currentColor,currentColor) calc(100% - 4px) 50%/11px 1.5px no-repeat,linear-gradient(currentColor,currentColor) calc(100% - 6.5px) calc(50% + 4px)/6px 1.5px no-repeat} option{color:var(--ai);background:var(--ka)}
@@ -36,7 +36,7 @@ input[type=date]{color-scheme:light} .ai input[type=date],.y-ude input[type=date
 .d-cta .r-quote p,.d-cta .r-quote{font:700 clamp(18px,1.5vw,22px)/1.9 var(--m)} :is(.y-jijou,.y-kimeta,.y-shichi,.y-atehamaru,.y-kiroku) .y-masu{background:none} :is(.y-jijou,.y-kimeta,.y-shichi,.y-atehamaru,.y-kiroku) :checked+.y-masu{background:currentColor} label:has(:focus-visible){outline:3px solid currentColor;outline-offset:3px} .y-oo.s-midashi{font:700 clamp(32px,4.2vw,64px)/1.35 var(--m)} html:not(.js) .y-sagyou{pointer-events:none}
 .onaji{color:color-mix(in srgb,currentColor 78%,transparent)} @keyframes y-kaeru{0%{transform:perspective(900px) rotateX(180deg)}100%{transform:perspective(900px) rotateX(0)}}
 /* 低い画面・細い画面：題と余白を、ひとまわり詰める */
-@media (min-width:1001px) and (max-height:800px),(min-width:1001px) and (max-width:1240px){.y-atama .d-label{padding-top:calc(var(--s)*.35)} :is(.y-shindan,.y-niki,.y-variance) .d-michi li:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (min-width:1001px) and (max-height:800px),(min-width:1001px) and (max-width:1240px){.y-atama .d-label{padding-top:calc(var(--s)*.35)} :is(.y-shindan,.y-niki,.y-variance) .d-michi li:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}}
 @media (min-width:1001px) and (max-height:690px){.y-atama .d-label{padding-top:0;margin-bottom:0}}
 @media (min-width:1001px) and (max-height:800px){.y-atama .d-michi{padding-top:0} .y-atama .y-shu{font-size:clamp(18px,1.6vw,22px);line-height:1.65} .y-ue{padding-bottom:12px} .y-shita{padding-block:16px}}
 /* せまい画面：1列に組み直す */
@@ -46,8 +46,11 @@ input[type=date]{color-scheme:light} .ai input[type=date],.y-ude input[type=date
 .y-atama{--d:clamp(33px,8.7vw,60px)!important;min-height:0} .y-atama .d-michi{margin-bottom:18px!important} .y-atama>.y-ue.ai{background:var(--bai)} .y-atama>.y-shita.ka{background:var(--bka)} .y-shu{font-size:clamp(20px,4.6vw,30px)} .y-ue{padding-bottom:28px} .y-shita{padding-block:28px 34px}
 .y-futa .y-mihiraki,.y-mihiraki.y-futa,.y-san .y-mihiraki{grid-template-columns:minmax(0,1fr)} .y-mihiraki>*{padding:30px var(--s) 34px}
 }
+@media (min-width:761px) and (max-width:1000px){
+.y-atama{--d:clamp(40px,6.2vw,54px)!important}
+}
 @media (max-width:760px){
-.y-atama .d-michi li:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .y-atama .d-michi{margin-bottom:10px!important}
+.y-atama .d-michi li:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0} .y-atama .d-michi{margin-bottom:10px!important}
 .y-oo.s-midashi{font-size:min(32px,8vw)}
 .t-naka .b-dl>div,.b-dl>div{grid-template-columns:minmax(0,1fr)} .t-naka{margin-inline:calc(-1*var(--s));padding:26px var(--s) 30px}
 }

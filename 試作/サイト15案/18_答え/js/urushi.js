@@ -1,4 +1,4 @@
-/* 漆の「？」と「。」。描きためた連続の絵を、進み（0＝「？」、1＝「。」）で見せる。window.URUSHI
+/* 黒い「？」と「。」。描きためた連続の絵を、進み（0＝「？」、1＝「。」）で見せる。window.URUSHI
    使い方は kata/kimari.md の「絵の核」。毎コマの仕事は、このファイルの rAF 1本に乗せる。 */
 (function () {
   'use strict';
@@ -75,16 +75,16 @@
   function yubi(x, a, w) {
     var R = Math.min(w * .2, 19 * a.h), z = Math.min(1, a.k * 9), n = Math.max(0, 1 - Math.pow(a.k, 1.5)), r = R * (.42 + .58 * n);
     x.save(); x.globalCompositeOperation = 'source-atop'; x.translate(a.x, a.y); x.rotate(a.a);
-    var g = x.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(226,214,196,' + .30 * n * z + ')'); g.addColorStop(.7, 'rgba(226,214,196,' + .16 * n * z + ')'); g.addColorStop(1, 'rgba(226,214,196,0)');
+    var g = x.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(204,213,220,' + .30 * n * z + ')'); g.addColorStop(.7, 'rgba(204,213,220,' + .16 * n * z + ')'); g.addColorStop(1, 'rgba(204,213,220,0)');
     x.scale(.8, 1.12); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill();
-    x.strokeStyle = 'rgba(30,14,10,' + .34 * n * z + ')'; x.lineWidth = Math.max(.6, R * .045);
+    x.strokeStyle = 'rgba(8,10,12,' + .34 * n * z + ')'; x.lineWidth = Math.max(.6, R * .045);
     for (var i = 1; i < 7; i++) { var q = R * i / 7.4; if (q > r * .96) break; x.beginPath(); x.ellipse(0, R * .13 * (1 - i / 7), q * (.74 + i * .03), q, 0, Math.PI * (1.04 - i * .05), Math.PI * (1.96 + i * .11)); x.stroke(); }
     x.restore();
   }
   Mono.prototype.suteru = function () { this.hazusu(); this.r = null; this.c.width = this.c.height = 0; };
 
   // ── 頭の問い：[data-toi]。「？」が閉じて「。」になり、答えの文の終わりの席 [data-seki] へ収まる ───────
-  // 中に .u（漆の置き場所。img.u-e が「？」）と、[data-seki]（中に「。」の絵）が要る
+  // 中に .u（置き場所。img.u-e が「？」）と、[data-seki]（中に「。」の絵）が要る
   function Toi(el) {
     var s = this; s.el = el; s.u = el.querySelector('.u'); s.e = el.querySelector('.u-e'); s.seki = el.querySelector('[data-seki]'); s.te = el.querySelector('.u-te'); s.owatta = false; s.dankai = 0; s.k = 0; s.osite = false; s.matsu = +(el.getAttribute('data-matsu') || 1.3); s.jikan = 0;
     if (!s.u || !s.seki) return;

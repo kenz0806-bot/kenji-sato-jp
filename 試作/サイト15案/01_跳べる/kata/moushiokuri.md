@@ -2,3 +2,5 @@
 - 【読む側→意匠】`css/kihon.css` の `@media print`：A4の幅ではスマホの組み方が効くのに、`.b-hyou tbody` だけ `display:block` のまま戻らず、**表が1文字ずつの縦長になる**。例：`.b-hyou tbody{display:table-row-group!important}.b-hyou caption{display:table-caption!important}`。読む側は `css/yomu.css` で直した。表のある業務のページは、まだ。
 - 【読む側→意匠】同じく `@media print`：スマホの `.b-hyou tr>:is(td,th){padding-left:7.6em}`（札の分の余白）が紙でも残り、表の列が細くなる。例：`.b-hyou tr>:is(td,th){padding:1.6mm 3mm 1.6mm 0!important}`。読む側は `css/yomu.css` で直した。
 - 【読む側→意匠】`css/kihon.css` の `@media print` の `--haba:100%` は、`--haba` から高さや字の大きさを計算している図（全ページの頭の絵）を、紙でつぶす。例：`--haba:182mm;--m1:4.55mm`（A4の幅から、左右の余白14mmずつを引いた長さ）。読む側は `css/yomu.css` の `main` で直した。
+- 【読む側→意匠】`css/kihon.css` の `.a-ran:focus-visible{outline:0}`：探す欄に入った時の枠が border だけで、使いやすさの検査が「枠が見えない」と数える。`outline:3px solid var(--ai);outline-offset:-3px` にすると、見た目は同じで、強制の配色でも残る。読む側は `css/yomu.css` で直した。
+- 【読む側→意匠】`kata/bubun.mjs` の足のリンク（業務内容・事務所について・代表ノート・社外監査役・サイトマップ）に、いまのページの `aria-current="page"` が無い（全要素の点検の18番）。読む側で当てはまるのは、代表ノートとサイトマップの2ページ。

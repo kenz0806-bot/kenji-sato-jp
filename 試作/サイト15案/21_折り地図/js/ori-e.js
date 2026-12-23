@@ -7,6 +7,7 @@
      g.kaku({o:k.oku(p), cx, cy, shaku, katamuki, kyori, tsumami, koi, saigo});
         cx〜kyori は ORI.kamera と同じ
         tsumami 角の折り返しの浮き（0〜1）／koi 刷りの濃さ／saigo 止まった絵（影を細かく）
+        はじめの色の並びに suke を足すと、紙が光を通す（裏から照らされた面が、暗く沈まずに内側から明るむ）。無ければ0
      g.gamen(o, x)                      机の上の点 [X,Y,Z] が、画面のどこか */
 (function () {
   'use strict';
@@ -42,7 +43,7 @@ void main(){ v_p = a_p; v_n = a_n; v_uv = a_uv; v_men = a_men; v_shu = a_shu; gl
   // v_uv = 紙の上の位置（xy：刷りの座標 0〜1、z：折りの i の向きの長さ、w：j の向きの長さ）  v_men = i, j, sv, sh
   var KAMI = KYOTSU + `
 in vec3 v_p; in vec4 v_uv; flat in vec4 v_men; flat in float v_shu; in vec3 v_n; out vec4 o_iro;
-uniform vec4 u_n, u_k; uniform vec2 u_kazu; uniform mat3 u_M; uniform vec3 u_cam, u_omote, u_ura, u_ji; uniform float u_koi, u_fukai, u_px, u_sure, u_tsubu;
+uniform vec4 u_n, u_k; uniform vec2 u_kazu; uniform mat3 u_M; uniform vec3 u_cam, u_omote, u_ura, u_ji; uniform float u_koi, u_fukai, u_px, u_sure, u_tsubu, u_suke;
 uniform sampler2D u_suri, u_hada;
 vec3 muki(float sv, float sh){ return normalize(u_M * vec3(sv * sh * u_n.y * u_n.w, -sh * u_n.x * u_n.w, u_n.x * u_n.z)); }
 // 折り目からの距離 d の所で、となりの面（幅 w、開き ang）が、空をどれだけふさぐか
@@ -100,10 +101,10 @@ void main(){
   if (v_shu > .5 && v_shu < 1.5) al = mix(u_ji, u_omote, .42);                 // 小口：紙の芯の色
   al = mix(al, u_ji * (1. + (sen.b - .5) * .3), sure * u_sure); al *= 1. - suji;
   // 光：左の奥の窓と、部屋ぜんたいの明かり。平らな面を正面から見ると、ちょうど紙の色になる
-  float nl = max(dot(N, u_hi), 0.) / u_hi.z, sha = v_shu > .5 && v_shu < 1.5 ? 1. : hikari(v_p, NN);
+  float nl = max(dot(N, u_hi), 0.) / u_hi.z, nt = u_suke * max(-dot(NN, u_hi), 0.) / u_hi.z, sha = v_shu > .5 && v_shu < 1.5 ? 1. : hikari(v_p, nt > 0. ? -NN : NN);
   const float KD = .60, KA = .40; vec3 hiE = vec3(1.018, 1., .974), soE = (vec3(1.) - KD * hiE) / KA;
-  float ue = .5 + .5 * N.z; vec3 kan = mix(u_omote * 1.25 + .05, soE, ue) * sora;
-  vec3 E = KD * nl * sha * hiE + KA * kan + teri; if (v_shu > 1.5) E = mix(E, vec3(1.), .55);       // 折り返した角は薄く、裏からも光を通す
+  float ue = .5 + .5 * N.z; vec3 kan = mix(u_omote * 1.25 + .05 + .16 * u_suke, soE, ue) * mix(sora, 1., .22 * u_suke);
+  vec3 E = KD * (nl + nt * vec3(1., .60, .64)) * sha * hiE + KA * kan + teri; if (v_shu > 1.5) E = mix(E, vec3(1.), .55);       // 折り返した角は薄く、裏からも光を通す
   vec3 h = normalize(u_hi + V); float nh = max(dot(N, h), 0.), F = .035 + .5 * pow(1. - max(dot(N, V), 0.), 5.);
   float tsuya = F * pow(nh, 22.) * .85 * sha * step(0., nl) + F * .022 * ue * sora;
   vec3 c = al * E + tsuya;
@@ -146,7 +147,7 @@ precision highp float; layout(location=0) in vec3 a_p; uniform mat4 u_P; void ma
   }
 
   ORI.gaka = function (canvas, o) {
-    o = o || {}; var gl = null; try { gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+    o = o || {}; var o0 = o, gl = null; try { gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' }); } catch (e) { gl = null; }
     if (!gl) return null;
     var G = {}, W = 1, H = 1, dpr = 1, K = null, prog = {}, buf = {}, tex = {}, fb = {}, vao = {}, kazu = 0, shizuka, ugoku, kowareta = false, KN = o.kageE || 1024, UN = 256;
     var omote = iro(o.omote || '#6b2038'), ura = iro(o.ura || '#e9d6dc'), ji = iro(o.ji || '#ead5db'), kageiro = iro(o.kage || '#14020a').map(function (x) { return Math.pow(x, 1 / 2.2); });
@@ -263,7 +264,7 @@ precision highp float; layout(location=0) in vec3 a_p; uniform mat4 u_P; void ma
       // 紙。明るさは、いちばん平らでも、折った跡がかすかに残る角度で計算する
       u = kyo(prog.kami); var th = Math.max(o.theta, (z.ato === undefined ? 9 : z.ato) * RAD), n = K.nagasa(th);
       gl.uniform4f(u.u_n, n.S, n.V, n.L, n.H); gl.uniform4f(u.u_k, K.bf, K.a, K.v0, K.b); gl.uniform2f(u.u_kazu, K.ni, K.nj); gl.uniformMatrix3fv(u.u_M, false, new Float32Array([].concat(o.M[0], o.M[1], o.M[2]))); gl.uniform3fv(u.u_cam, k.cam);
-      gl.uniform3fv(u.u_omote, omote); gl.uniform3fv(u.u_ura, ura); gl.uniform3fv(u.u_ji, ji); gl.uniform1f(u.u_koi, z.koi === undefined ? 1 : z.koi); gl.uniform1f(u.u_fukai, Math.sin(o.theta)); gl.uniform1f(u.u_px, 1 / (z.shaku * dpr)); gl.uniform1f(u.u_sure, z.sure === undefined ? 1 : z.sure); gl.uniform1f(u.u_tsubu, 1.2 * Math.sqrt(dpr));
+      gl.uniform3fv(u.u_omote, omote); gl.uniform3fv(u.u_ura, ura); gl.uniform3fv(u.u_ji, ji); gl.uniform1f(u.u_koi, z.koi === undefined ? 1 : z.koi); gl.uniform1f(u.u_fukai, Math.sin(o.theta)); gl.uniform1f(u.u_px, 1 / (z.shaku * dpr)); gl.uniform1f(u.u_sure, z.sure === undefined ? 1 : z.sure); gl.uniform1f(u.u_tsubu, 1.2 * Math.sqrt(dpr)); gl.uniform1f(u.u_suke, o0.suke || 0);
       gl.bindVertexArray(vao.kami); gl.drawArrays(gl.TRIANGLES, 0, kazu); gl.bindVertexArray(null); for (i = 0; i < 5; i++) gl.bindSampler(i, null);
       return G;
     };

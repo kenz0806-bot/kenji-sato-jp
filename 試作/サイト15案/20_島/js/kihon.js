@@ -1,4 +1,4 @@
-/* 案20 島：全ページで同じ動き。島と水の絵は js/shima.js、共通の部品は js/kyotsu.js。使い方は kata/kimari.md の8と9 */
+/* 島：全ページで同じ動き。島と水の絵は js/shima.js、共通の部品は js/kyotsu.js。使い方は kata/kimari.md の8と9 */
 (function () {
   'use strict';
   var d = document, root = d.documentElement, S = window.Shima, KS = window.KS;

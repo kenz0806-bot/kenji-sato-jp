@@ -7,6 +7,7 @@
 //   --hi  サイトマップの更新日を、この日にそろえる（書かなければ、いまのまま）
 //   --e   記事の共有用の絵（16:9・4:3・1:1）も、新しい記事ページの画面から作り直す
 //   --uwanose  検索とAIのための情報（構造化データ・サイトマップ・llms.txt）の、誤り・抜け・食い違いも直す。文と見た目は変わらない（uwanose.mjs）
+//   --profile=nokosu  プロフィール（profile.html）へのリンクを残す。書かなければ、いまのサイトと同じく、どこからもつながず、行き先を about.html#profile に替える
 // 確かめるのは honban-kensa.mjs。手順は 差し替えの手順.md
 import fs from 'node:fs';
 import path from 'node:path';
@@ -79,7 +80,7 @@ const mochikomi = f => {
   return { tags: o, jld: h.match(JLD) || [], dai: (/<title>([\s\S]*?)<\/title>/.exec(h) || [])[1], setsumei: tags.find(x => NA(x) === 'description'), pdf: [...t.matchAll(/<a\b[^>]*href="([a-z0-9-]+\.pdf)(#[^"]*)?"[^>]*>/g)].map(m => ({ f: m[1], ank: m[2] || '', dl: /\sdownload[=\s>]/.test(m[0]), tab: /target="_blank"/.test(m[0]) })) };
 };
 const endpoint = (/<form\b[^>]*\sdata-endpoint="([^"]+)"/.exec(yomu(path.join(moto, 'contact.html'))) || [])[1];
-const mihon = [];
+const mihon = []; let pro = 0;
 for (const f of html) {
   if (!motoHtml.includes(f)) { chuui.push(`${f} は、いまのサイトに無いページ`); continue; }
   const M = mochikomi(f), full = yomu(path.join(dir, f)), k = full.indexOf('</head>'); let head = full.slice(0, k), body = full.slice(k);
@@ -102,6 +103,8 @@ for (const f of html) {
     const s = M.pdf.filter(x => x.f === g && x.ank === (ank || '')), s2 = s.length ? s : M.pdf.filter(x => x.f === g), dl = s2.length > 0 && s2.every(x => x.dl);
     m = m.replace(SITE + g, g); return dl ? m.replace(/\s(target|rel|type|download)="[^"]*"/g, '').replace(/>$/, ` type="application/pdf" download="${g}">`) : m;
   });
+  // プロフィールのページは、いまのサイトではどこからもつないでいない（検索にも出さない）。本番も同じにする
+  if (arg('profile') !== 'nokosu') body = body.replace(/(<a\b[^>]*\shref=")profile\.html(?:#[^"]*)?"/g, (m, x) => { pro++; return `${x}about.html#profile"`; });
   // 自分のサイトのページへの、頭からの住所は、ほかのリンクと同じ短い形に（公開前に見くらべるとき、いまのサイトへ飛ばないように）
   body = body.replace(/(<a\b[^>]*\shref=")https:\/\/www\.kenji-sato\.jp\/(?:index\.html)?((?:[a-z0-9-]+\.html)?(?:#[^"]*)?)"/g, (m, x, y) => `${x}${/^(#|$)/.test(y) ? './' : ''}${y}"`);
   // 見本からは送らない、という断りを外す
@@ -118,6 +121,11 @@ for (const f of html) {
   kaku(path.join(out, f), t);
 }
 if (html.includes('contact.html') && !mihon.includes('contact.html')) chuui.push('contact.html に「見本からは送信されません」の段落（p.f-mihon）が見つからなかった。文が別の形で残っていないか確かめる');
+
+if (pro) {   // 「探す」の結果にも出さない
+  const g = path.join(out, 'data/sagasu.json'); if (an.includes('data/sagasu.json')) { const d = JSON.parse(yomu(g)); if (Array.isArray(d)) kaku(g, JSON.stringify(d.filter(x => x.n !== 'profile'))); }
+  shirase.push(`プロフィールへのリンク ${pro}本の行き先を、about.html#profile に替えた（いまのサイトと同じ。残すときは --profile=nokosu）`);
+}
 
 // ── 5. 記事の共有用の絵を、新しい画面から作る（--e のとき） ──
 if (opt.includes('--e')) {

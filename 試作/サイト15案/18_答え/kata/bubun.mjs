@@ -2,22 +2,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as KOTOBA from './kotoba.mjs';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const aru = f => fs.existsSync(path.join(DIR, 'img', f)) && fs.statSync(path.join(DIR, 'img', f)).size > 0;
 const L = x => x || [];
 
 export const an = {
-  no: '18', na: '答え', dai: '佐藤健司公認会計士事務所がいれば、その場で、答えられる。',
-  mie: '藁色の地に、漆の「？」が立ち、ほどけて丸まり、「。」になる。どのページも1つの問いで始まる。',
-  themeColor: '#E8DDC0', bg: '#E8DDC0', colorScheme: 'light',
-  fonts: ['https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap'],
+  no: '18', na: '答え', dai: KOTOBA.dai,
+  mie: '澄んだ灰色の明るい部屋に、黒く艶のある大きな「？」が1つ。どのページも、1つの問いで始まる。',
+  themeColor: '#E9ECEE', bg: '#E9ECEE', colorScheme: 'light',
+  fonts: ['https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/urushi.js', 'js/kihon.js'],
 };
 
 // ── 文の道具 ──────────────────────────────
 const moji = s => String(s ?? '').replace(/<[^>]+>/g, '');
-// 終わりの「。」「？」を、読み上げだけに残す（目には、漆の「？」「。」が見える）
+// 終わりの「。」「？」を、読み上げだけに残す（目には、黒い「？」「。」が見える）
 export const shimeru = s => String(s ?? '').replace(/([。？?])\s*$/, '<span class="vh">$1</span>');
 // 問いかけの文だけ、句点をわずかに大きく。タグの中と、図・欄の中には触らない
 export const toikake = html => { let tobasu = 0; return String(html).split(/(<[^>]+>)/).map(t => { if (t[0] === '<') { if (/^<(svg|textarea|button|h[1-6]|summary|title)\b/i.test(t)) tobasu++; else if (/^<\/(svg|textarea|button|h[1-6]|summary|title)>/i.test(t)) tobasu = Math.max(0, tobasu - 1); return t; } return tobasu ? t : t.replace(/([^。]*か)。/g, (m, b) => { const k = b.length <= 9 ? b : owariGo(b); return kk(b, k, '<span class="k-maru">。</span>'); }); }).join(''); };
@@ -47,14 +48,14 @@ export const wa = (w = 74) => `<svg class="wa" viewBox="0 0 20 20" width="18" he
 export const tsubu = '<i class="tsubu" aria-hidden="true"></i>';               // 「？」から
 export const tsubuHira = '<i class="tsubu tsubu-hira" aria-hidden="true"></i>';  // 少し開いた輪から
 
-// ── そのページで使う、漆の絵の名前 ──────────────────────
-export const URUSHI_NASHI = new Set(['about', 'profile', 'candidate']);      // 代表のページには、漆を置かない
+// ── そのページで使う、黒い物の絵の名前 ──────────────────────
+export const URUSHI_NASHI = new Set(['about', 'profile', 'candidate']);      // 代表のページには、黒い物を置かない
 const DAIHYO = { 'gyoumu-ichiran': 'services', gyoumu: 'closing-improvement', note: 'close-faster', 'note-ichiran': 'close-faster', mihon: 'close-faster', soudan: 'services', jimusho: 'services', kansayaku: 'services', shirase: 'close-faster', chizu: 'services', nashi: 'closing-improvement' };
 const sorotta = n => aru(`ren-${n}.avif`) && aru(`toi-${n}.avif`);
 export const e = p => [p.name, DAIHYO[p.shurui], 'index'].find(n => n && sorotta(n)) || 'index';
 export const maruE = p => aru(`wa-${p.shurui}.avif`) ? p.shurui : 'top';
 
-// 漆の「？」の置き場所
+// 「？」の置き場所
 export const urushi = p => `<div class="u" aria-hidden="true"><picture><source srcset="img/toi-${e(p)}.avif" type="image/avif"><img class="u-e" src="img/toi.webp" alt="" width="720" height="1000" fetchpriority="high" decoding="async"></picture><span class="u-te"></span></div>`;
 // 答えの文の終わりの席。ここに「。」が収まる
 export const seki = (p, ookii) => `<span class="a-seki" data-seki aria-hidden="true"><picture><source srcset="img/wa-${maruE(p)}${ookii ? '' : '-s'}.avif" type="image/avif"><img src="img/wa.webp" alt="" width="${ookii ? 560 : 120}" height="${ookii ? 560 : 120}" decoding="async"></picture></span>`;
@@ -93,7 +94,7 @@ export const setsu = (p, s, H, o = {}) => {
   const k = h.lastIndexOf('</section>'); return h.slice(0, k).replace(/^<section/, `<section ${st}`) + (owari || o.maruNashi || URUSHI_NASHI.has(p.name) ? '' : '<i class="maru" aria-hidden="true"></i>') + '</section>';
 };
 
-// 部品の上書き：質問は終わりの「？」が漆の粒、手順は段ごとに閉じていく輪
+// 部品の上書き：質問は終わりの「？」が黒い粒、手順は段ごとに閉じていく輪
 export const buhinKyotsu = {
   faq: (b, H, moto) => { let k = 0; return moto({ ...b, items: b.items.map(i => ({ ...i, q: shimeru(i.q) })) }).replace(/<details class="t"/g, m => /(か|？|\?)。?$/.test(moji(b.items[k++].q)) ? m : m + ' data-hira'); },
   steps: (b, H, moto) => { const n = b.items.length; return moto({ ...b, items: b.items.map((i, k) => ({ ...i, deco: wa(n < 2 ? 100 : Math.round(42 + 58 * k / (n - 1))) })) }); },

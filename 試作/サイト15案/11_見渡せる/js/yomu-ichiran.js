@@ -42,10 +42,10 @@
 
   // お知らせ：横に動かすと、手前の紙ほど大きくずれる
   function shirase() {
-    var ol = $('[data-ns]'), K = window.KIHON, KS = window.KS; if (!ol) return; var L = $$('li', ol), S = { x: 0, v: 0 }, BAI = [15, 11, 8, 5.5, 2.5, 1.5];
+    var dl = $('[data-ns]'), K = window.KIHON, KS = window.KS; if (!dl) return; var L = $$(':scope > div', dl), S = { x: 0, v: 0 }, BAI = [15, 11, 8, 5.5, 2.5, 1.5];
     var koma = function (dt) { S.x += (S.v - S.x) * (1 - Math.exp(-dt * 6)); var owari = Math.abs(S.v - S.x) < .004; if (owari) S.x = S.v; L.forEach(function (l, i) { l.style.transform = S.x ? 'translateX(' + (-S.x * BAI[i]).toFixed(2) + 'px)' : ''; }); return !owari; };
-    ol.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' || !KS.ugoki()) return; S.v = (e.clientX / innerWidth - .5) * 2; K.ugokasu(koma); });
-    ol.addEventListener('pointerleave', function () { S.v = 0; K.ugokasu(koma); });
+    dl.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch' || !KS.ugoki()) return; S.v = (e.clientX / innerWidth - .5) * 2; K.ugokasu(koma); });
+    dl.addEventListener('pointerleave', function () { S.v = 0; K.ugokasu(koma); });
   }
 
   // 見つからないとき：3枚の紙が、そろわない。横に動かすと、1か所だけそろう

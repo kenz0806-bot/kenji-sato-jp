@@ -4,7 +4,7 @@
 //   import { hekimen } from './hekimen.js';
 //   import JI from './hekimen-ji.js';                          // 字の輪郭 [{ bun, haba, ten }]
 //   const h = hekimen(canvas, { ji: JI, iro: { sumi, ki } });
-//   h.resize(幅, 高さ)            大きさが変わったとき。高さは壁の全部の高さで、開け閉めしても変わらない
+//   h.resize(幅, 高さ, 太さ)      大きさが変わったとき。高さは壁の全部の高さで、開け閉めしても変わらない。太さは、開いている所の上の行の高さ
 //   h.hiraku(j, 高さ, x)          j 行目の下を、x の所から左右へ開く（x は左からの px）。前に開いていた所は閉じる
 //   h.nozoku(j, 広さ, x)          j 行目の下を、x のまわりだけ少し開く（触れたとき）。広さ 0 で戻る
 //   h.hipparu(j, 広さ, x)         引っぱっているとき
@@ -28,16 +28,16 @@ function yomu(ten) {
 export function hekimen(canvas, o) {
   const ctx = canvas.getContext('2d'), n = o.ji.length, K = 49, iro = { sumi: '#141413', ki: '#fef263', ...o.iro };
   const R = o.ji.map(j => yomu(j.ten)), F = Float64Array;
-  let W = 0, T = 0, dpr = 1, h0 = 0, hm = 0, ochita = true, kaki = true;
+  let W = 0, T = 0, dpr = 1, h0 = 0, hm = 0, hf = 0, ochita = true, kaki = true;
   const c = new F(n * K), v = new F(n * K), g = new F(n * K), P = new F(n + 1);
-  const a = new F(n), av = new F(n), at = new F(n), X = new F(n), Xt = new F(n), s = new F(n).fill(5), sv = new F(n), st = new F(n).fill(5);   // 行間ごとの、開き・中心・広がり（対数）
+  const a = new F(n), av = new F(n), at = new F(n), X = new F(n), Xt = new F(n), s = new F(n).fill(5), sv = new F(n), st = new F(n).fill(5), G = new F(n).fill(200);   // 行間ごとの、開き・中心・広がり（対数）・開ききった高さ
   const U = Array.from({ length: n }, () => new F(K + 3)), D = Array.from({ length: n }, () => new F(K + 3));      // 行ごとの上の線と高さ（両端に1つずつ余分）
   const KR = 2600, KF = 9, KX = 5200;                          // 行の硬さ、もとの場所へ戻る力、となりの列との張り
   let aki = -1, akiT = 0;
 
 
-  function resize(w, t) {
-    const mae = T; W = w; T = t; dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(W * dpr); canvas.height = Math.round(T * dpr); canvas.style.width = W + 'px'; canvas.style.height = T + 'px';
+  function resize(w, t, f) {
+    const mae = T; W = w; T = t; hf = f || 0; dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(W * dpr); canvas.height = Math.round(T * dpr); canvas.style.width = W + 'px'; canvas.style.height = T + 'px';
     h0 = T / n; hm = Math.min(h0 * .4, W < 821 ? 17 : 15);
     for (const r of R) { r.i = new Uint8Array(r.n); r.w = new Float32Array(r.n * 4); r.px = new Float32Array(r.n); for (let k = 0; k < r.n; k++) { const q = Math.min(K - 1.0001, r.x[k] * (K - 1)), i = Math.floor(q), u = q - i, u2 = u * u, u3 = u2 * u; r.i[k] = i; r.px[k] = r.x[k] * W; r.w.set([(-u3 + 2 * u2 - u) / 2, (3 * u3 - 5 * u2 + 2) / 2, (-3 * u3 + 4 * u2 + u) / 2, (u3 - u2) / 2], k * 4); } }
     for (let j = 0; j < n; j++) for (let k = 0; k < K; k++) c[j * K + k] = mae ? c[j * K + k] * T / mae : (j + 1) * h0;
@@ -54,7 +54,10 @@ export function hekimen(canvas, o) {
       }
       haba();
       for (let k = 0; k < K; k++) {
-        let ue = 0; for (let j = 0; j < n; j++) { const i = j * K + k, sita = j < n - 1 ? c[i] - g[i] / 2 : T - g[i]; P[j] = (h0 - hm) / Math.max(.6, sita - ue - hm) - 1; ue = j < n - 1 ? c[i] + g[i] / 2 : T; }
+        let ue = 0; for (let j = 0; j < n; j++) {                 // 下が開いた行は、開くほど太くなる（読める高さにもどる）
+          const i = j * K + k, sita = j < n - 1 ? c[i] - g[i] / 2 : T - g[i], r = hf && g[i] > 24 ? Math.min(1, (g[i] - 24) / Math.max(20, G[j] * .8 - 24)) : 0, m = hm + (hf * .94 - hm) * r;
+          P[j] = (h0 + (hf * 1.25 - h0) * r - m) / Math.max(.6, sita - ue - m) - 1; ue = j < n - 1 ? c[i] + g[i] / 2 : T;
+        }
         const l = k ? -1 : 0, r = k < K - 1 ? 1 : 0;
         for (let j = 0; j < n - 1; j++) { const i = j * K + k; v[i] += (KR * (P[j] - P[j + 1]) + KF * ((j + 1) * h0 - c[i]) + KX * (c[i + l] + c[i + r] - 2 * c[i]) - 34 * v[i]) * q; }
       }
@@ -109,7 +112,7 @@ export function hekimen(canvas, o) {
     resize,
     hiraku(j, takasa, x, hayai) {
       for (let i = 0; i < n; i++) if (i !== j && at[i] > 0) { at[i] = 0; st[i] = Math.log(W * .3); }
-      aki = j; if (j < 0) { ochita = false; return; } hirogeru(j, x); at[j] = akiT = takasa; st[j] = Math.log(W * 9); ochita = false;
+      aki = j; if (j < 0) { ochita = false; return; } hirogeru(j, x); at[j] = akiT = G[j] = takasa; st[j] = Math.log(W * 9); ochita = false;
       if (hayai) { a[j] = takasa; s[j] = st[j]; for (let i = 0; i < n; i++) if (i !== j) a[i] = 0; av.fill(0); }
     },
     nozoku(j, hiro, x) { for (let i = 0; i < n; i++) { if (i === aki) continue; if (i === j && hiro > 0) { hirogeru(i, x); at[i] = hiro; st[i] = Math.log(Math.max(80, W * .055 + hiro * 4.5)); } else if (at[i]) at[i] = 0; } ochita = false; },

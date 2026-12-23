@@ -8,12 +8,12 @@
   function hasami(x, a, b) { return x < a ? a : x > b ? b : x; }
 
   // ── 頭の問い ───────────────────────────────
-  var toiEl = $('[data-toi]'), e = toiEl ? toiEl.getAttribute('data-toi') : null;       // このページの漆の絵の名前
+  var toiEl = $('[data-toi]'), e = toiEl ? toiEl.getAttribute('data-toi') : null;       // このページの絵の名前
   KIHON.e = e; KIHON.toi = toiEl ? new U.Toi(toiEl) : null;
   d.addEventListener('ks:ugoki', function (x) { if (!x.detail && KIHON.toi) KIHON.toi.osameru(); });
   // 題の横の小さな印も、答えが出るまでは「？」
   var shirushi = $('link[rel="icon"]'); if (shirushi && KIHON.toi && !KIHON.toi.owatta) {
-    var moto = shirushi.href; shirushi.href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#E8DDC0"/><g fill="none" stroke="#1C110E" stroke-linecap="round" stroke-width="9.5"><path d="M21 24.5C21 17 26 13 32 13s11.500 4 11.500 10.500c0 8-11 8.500-11 18"/><path d="M32.300 53v.1"/></g></svg>');
+    var moto = shirushi.href; shirushi.href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#E9ECEE"/><g fill="none" stroke="#0E1113" stroke-linecap="round" stroke-width="9.5"><path d="M21 24.5C21 17 26 13 32 13s11.500 4 11.500 10.500c0 8-11 8.500-11 18"/><path d="M32.300 53v.1"/></g></svg>');
     toiEl.addEventListener('toi:owari', function () { shirushi.href = moto; }, { once: true });
   }
 
@@ -51,7 +51,7 @@
 
   // ── 探す ────────────────────────────────
   var ran = $('#sg-ran'), kekka = $('#sg-kekka'), form = $('#sagasu'), tokei = 0, ima = '';
-  function irodoru(el, s, go) { // 探した言葉だけ、溜色にする
+  function irodoru(el, s, go) { // 探した言葉だけ、太くする
     var n = KS.narasu(s), g = go.map(KS.narasu).filter(Boolean), i = 0; while (i < s.length) { var hit = null; g.forEach(function (k) { if (n.substr(i, k.length) === k && (!hit || k.length > hit.length)) hit = k; }); if (hit) { el.appendChild(tsukuru('mark', '', s.substr(i, hit.length))); i += hit.length; } else { var j = i; do j++; while (j < s.length && !g.some(function (k) { return n.substr(j, k.length) === k; })); el.append(s.slice(i, j)); i = j; } }
   }
   function sagasu(v) {

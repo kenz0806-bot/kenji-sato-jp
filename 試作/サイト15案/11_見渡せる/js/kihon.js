@@ -36,8 +36,8 @@
   // 1本の時計。動くものがあるときだけ回る
   var ugoku = [], mae = 0, mawasu = 0;
   function koma(t) {
-    var dt = Math.min(.05, (t - mae) / 1000 || .016); mae = t;
-    ugoku = ugoku.filter(function (f) { return f(dt) !== false; });
+    var j = Math.min(.2, (t - mae) / 1000 || .016), dt = Math.min(.05, j); mae = t;   // j：実際に過ぎた時間。決まった秒数で終わる動きに使う
+    ugoku = ugoku.filter(function (f) { return f(dt, j) !== false; });
     mawasu = ugoku.length ? requestAnimationFrame(koma) : 0;
   }
   KIHON.ugokasu = function (f) { if (ugoku.indexOf(f) < 0) ugoku.push(f); if (!mawasu && !window.__manual) { mae = performance.now(); mawasu = requestAnimationFrame(koma); } };
@@ -77,18 +77,21 @@
     b.style.cssText = 'left:' + ox + 'px;top:' + oy + 'px;width:' + w0 + 'px;height:' + h0 + 'px;transform:scale(' + 1 / B + ');perspective:' + f + 'px;perspective-origin:50% 50%';
     Object.keys(K.k).forEach(function (n) {
       var k = K.k[n], q = k[0], e = F[n], x = q[0] * s, y = q[1] * s, w = q[2] * s, h = q[3] * s;
-      e.style.cssText = 'width:' + w + 'px;height:' + h + 'px;transform:' + m3(okiba(x, y, w, h, .82 + k[2] * .2, q[4] * .8, q[5] * .8, w0 / 2, h0 / 2, f)) + (n === 'contact' ? '' : ';background-image:url(img/moji-yoko.svg);background-size:' + Q.mw * s + 'px ' + Q.mh * s + 'px;background-position:' + (Q.mx * s - x) + 'px ' + (Q.my * s - y) + 'px');
+      var kuro = n === 'contact'; e.__oki = [kuro ? .76 : .82 + k[2] * .2, .8, .7].map(function (t, i) { var m = i || kuro ? 0 : .8; return m3(okiba(x, y, w, h, t, q[4] * m, q[5] * m, w0 / 2, h0 / 2, f)); });   // いつもの所、いまのページ、触れている紙。目からは同じ大きさのまま、手前へ出る。黒い紙は、いつも手前
+      e.style.cssText = 'transition:none;width:' + w + 'px;height:' + h + 'px;transform:' + e.__oki[n === KS.koko ? 1 : 0] + (n === 'contact' ? '' : ';background-image:url(img/moji-yoko.svg);background-size:' + Q.mw * s + 'px ' + Q.mh * s + 'px;background-position:' + (Q.mx * s - x) + 'px ' + (Q.my * s - y) + 'px');
     });
+    void men.offsetWidth; Object.keys(F).forEach(function (n) { F[n].style.transition = ''; });
     var ima = K.k[KS.koko] || K.k.index; M = { cx: (ima[0][0] + ima[0][2] / 2) * s, cy: (ima[0][1] + ima[0][3] / 2) * s, bai: clamp(zu.clientWidth * .8 * B / (ima[0][2] * s), 2.4, 7), s: s };
     kaku();
   }
   function kaku() {                                   // t：0＝いまの紙が目の前いっぱい、1＝全部が見渡せる
     if (!men || !M) return; var u = suitsuku(T.t), n = 1 - u, b = 1 + (M.bai - 1) * n * n;
     men.style.transformOrigin = M.cx + 'px ' + M.cy + 'px';
+    men.classList.toggle('ugoku', n >= .0005);        // 動いている間は、紙を描き直さない
     men.style.transform = n < .0005 ? 'none' : 'scale(' + b.toFixed(4) + ') rotateX(' + (15 * n).toFixed(3) + 'deg) rotateY(' + (-46 * n).toFixed(3) + 'deg)';
   }
-  function susumu(dt) {
-    if (T.t === T.saki) { if (!T.saki) owari(); return false; }
+  function susumu(dt, j) {
+    dt = j || dt; if (T.t === T.saki) { if (!T.saki) owari(); return false; }
     T.t = T.saki ? Math.min(1, T.t + dt / .85) : Math.max(0, T.t - dt / .3); kaku(); return true;
   }
   function owari() { root.classList.remove('ake'); }
@@ -107,7 +110,7 @@
   // 触れている紙と、行き来の多い紙。線がすっと走る
   var ima = null, KAN = null;
   function hikaru(n) {
-    if (n === ima && n) return; ima = n; Object.keys(F).forEach(function (m) { F[m].classList.toggle('atari', m === n); F[m].classList.remove('naka'); });
+    if (n === ima && n) return; ima = n; Object.keys(F).forEach(function (m) { F[m].classList.toggle('atari', m === n); F[m].classList.remove('naka'); if (F[m].__oki) F[m].style.transform = F[m].__oki[m === n ? 2 : m === KS.koko ? 1 : 0]; });
     $$('.ichi a', zen).forEach(function (a) { a.classList.toggle('atari', !!n && a.getAttribute('data-p') === n); });
     if (!men || !dai) return; sen.innerHTML = '';
     var m = n || KS.koko, a = aite[m]; dai.textContent = ''; if (a) { dai.appendChild(d.createTextNode(a.textContent)); }

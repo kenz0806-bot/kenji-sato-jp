@@ -43,7 +43,7 @@ void main(){
       if(al<L+1.&&abs(yo)<hw+1.){float m=sat((hw-abs(yo))*uS+.5),k=max(sat((abs(yo)-hw+1.15)*uS),step(fract((al+yo*1.5)/(Q.x*1.45)),.36));I=mix(I,1.,m);K=mix(K,k,m);V*=1.-m;E*=1.-m;A=max(A,m);HS*=1.-m;}
     }
     vec2 q=p-P.xy;q=vec2(B.z*q.x-B.w*q.y,B.w*q.x+B.z*q.y);vec2 u=q/P.zw+B.xy;
-    if(u.x<=0.||u.y<=0.||u.x>=1.||u.y>=1.)continue;
+    if(u.x<=.0016||u.y<=.0016||u.x>=.9984||u.y>=.9984)continue;
     if(O.y<0.)u.x=1.-u.x;
     vec2 g=uA[i].xy+u*uA[i].zw;vec3 z;vec2 w;float a,bai=P.z/uA[i].z;
     if(O.x<.5){z=ika(tK,uAk,g);a=smoothstep(.35,.65,z.z);if(a<=0.)continue;w=(de(tK,uAk,g)-.5)*2.*O.w;}
@@ -77,7 +77,7 @@ void main(){
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function omoi(x) { x = clamp(x, 0, 1); var a = x * x, b = (1 - x); return a / (a + b * b * b * .55); }        // 重いものの動き出しと、長い止まり際
   function hayai(x) { x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); }
-  var ima = [], HAYA = .045;                                       // 本人の速さ（1秒に、版の高さの何割）。どの画面でも、いつも同じ
+  var ima = [], HAYA = .045;                                       // 降りる速さ（1秒に、版の高さの何割）
   function manual() { return window.__manual; }
 
   function Sora(el, v) {
@@ -102,8 +102,8 @@ void main(){
     }
     var am = [2, 2];
     function yomikomu() {
-      var m = z.mono && z.mono.length ? z.mono[0].e : null, L = [e('kumo').then(function (i) { hame('tK', 0, i); })];
-      if (z.hito) L.push(e('hito').then(function (i) { hame('tH', 1, i); })); if (z.hito && z.hito.iro !== undefined) L.push(e('hito-iro').then(function (i) { hame('tI', 3, i); }));
+      var m = z.mono && z.mono.length ? z.mono[0].e : null, L = []; if (z.kumo && z.kumo.length) L.push(e('kumo').then(function (i) { hame('tK', 0, i); }));
+      if (z.hito) L.push(e(z.hito.e || 'hito').then(function (i) { hame('tH', 1, i); })); if (z.hito && z.hito.iro !== undefined) L.push(e('hito-iro').then(function (i) { hame('tI', 3, i); }));
       if (m) L.push(e('mono/' + m).then(function (i) { hame('tM', 2, i); am = [i.naturalWidth / 2, i.naturalHeight / 2]; }));
       return Promise.all(L);
     }
@@ -123,7 +123,7 @@ void main(){
       A[i] = a[0]; A[i + 1] = a[1]; A[i + 2] = a[2]; A[i + 3] = a[3]; O[i] = kind; O[i + 1] = ura ? -1 : 1; O[i + 2] = usu || 0; O[i + 3] = zure; Q[i] = tsuna || 0; Q[i + 1] = hs; Q[i + 2] = M; n++;
     }
     function orite(h) { return (h.kyori === undefined ? .32 : h.kyori) / HAYA; }
-    function nokori() {                       // 本人が、あとどれだけ上にいるか。いつも同じ速さ
+    function nokori() {                       // 着くまでの残り（px）
       var h = z.hito || z.noru; if (!h) return 0; var k = (h.kyori === undefined ? .32 : h.kyori) * T, j = orite(h), haya = HAYA * T;
       if (nob >= 0) { var u = nob * haya, zen = (h.y + h.h) * T + k; if (u < zen) return -u; return -Math.max(0, zen - (u - zen)); }
       if (t < j) return -k * (1 - t / j); var q = t - j; return T * .011 * Math.exp(-2.6 * q) * Math.sin(5.6 * q);
@@ -131,13 +131,13 @@ void main(){
     function kumitate() {
       n = 0; nh = 0; var C = [z.ten[0] * W, z.ten[1] * T], ware = omoi((t - JI.wareru[0]) / (JI.wareru[1] - JI.wareru[0])), no = nokori(), ma = S < 1.5 ? 1.5 : 2, hs = S < 1.5 ? 0 : 1;
       function kumo(k) {
-        var r = KUMO.e[k.e]; if (!r) return; var w = Math.max((k.w || 0) * T, (k.W || 0) * W), h = w * r[3] / r[2], y = k.b !== undefined ? k.b - h : k.s !== undefined ? H - k.s * T : k.y * T;
-        y += okuri * (1 - (k.oku === undefined ? 1 : k.oku)); if (k.noru) y += no; else if (k.ukeru && no > 0) y += no * 1.7;
+        var r = KUMO.e[k.e]; if (!r) return; var w = Math.max((k.w || 0) * T, (k.W || 0) * W) * (1 + (k.hiro || 0) * (1 - ware)), h = w * r[3] / r[2], y = k.b !== undefined ? k.b - h : k.s !== undefined ? H - k.s * T : k.y * T;
+        y += okuri * (1 - (k.oku === undefined ? 1 : k.oku)) + (k.wareY || 0) * T * (1 - ware); if (k.noru) y += no; else if (k.ukeru && no > 0) y += no * 1.7;
         var x = k.x * W + (k.ware || 0) * T * (1 - ware); if (y > H || y + h < 0 || x + w / 2 < 0 || x - w / 2 > W) return;
-        sou(0, x, y, w, h, .5, 0, 0, r, k.ura, k.usu, (k.zure || 16) * T / 900, 0, hs, 1);
+        sou(0, x, y, w, h, .5, 0, (k.kaku || 0) * (1 - ware), r, k.ura, k.usu, (k.zure || 16) * T / 900, 0, hs, 1);
       }
       (z.kumo || []).forEach(function (k) { if (!k.mae && !k.noru) kumo(k); });
-      var h = z.hito; if (h) { var hh = h.h * T, hw = hh * HITO.W / HITO.H; sou(1, h.x * W, h.y * T + no, hw, hh, .5, 0, 0, [0, 0, HITO.W, HITO.H], 0, 0, 0, 0, hs, ma); }
+      var h = z.hito; if (h) { var hh = h.h * T, hw = hh * HITO.W / HITO.H; sou(1, h.x * W, h.y * T + no, hw, hh, .5, 0, 0, [0, 0, HITO.W, HITO.H], 0, 0, 0, 0, h.hs === undefined ? hs : h.hs, ma); }
       (z.kumo || []).forEach(function (k) { if (k.noru && !k.mae) kumo(k); });
       var noH = no;
       (z.mono || []).forEach(function (m, i) {
@@ -151,7 +151,7 @@ void main(){
       var yk = .75 * T; (z.hikari || []).forEach(function (h) { if (nh >= NH) return; var o = h[4] ? 1 : ware, na = (h[0] + h[1]) / 2 * W, hb = (h[1] - h[0]) / 2 * W * o; Hk.set([na - hb, na + hb, h[2] * T, (h[3] === undefined ? .86 : h[3]) * Math.min(1, o * 1.6)], nh * 4); nh++; });
       var rm = Math.hypot(Math.max(C[0], W - C[0]), H - C[1]) + C[1] + .18 * T, su = hayai((t - JI.suru[0]) / (JI.suru[1] - JI.suru[0])), fw = rm * .16;
       gl.uniform2f(U.uR, W, H); gl.uniform2f(U.uC, C[0], C[1]); gl.uniform2f(U.uAk, KUMO.W, KUMO.H); gl.uniform2f(U.uAh, HITO.W, HITO.H); gl.uniform2f(U.uAm, am[0], am[1]);
-      gl.uniform1f(U.uS, S); gl.uniform1f(U.uT, T); gl.uniform1f(U.uMa, (z.ma || (sp ? 4.4 : 5)) * Math.max(1, T / 1000)); gl.uniform1f(U.uUe, z.ue === undefined ? 0 : z.ue); gl.uniform1f(U.uYk, yk); gl.uniform1f(U.uFr, su >= 1 ? 1e6 : (rm * 1.9 + fw) * su); gl.uniform1f(U.uFw, fw); gl.uniform1f(U.uIro, iro);
+      gl.uniform1f(U.uS, S); gl.uniform1f(U.uT, T); gl.uniform1f(U.uMa, (z.ma || (sp ? 4.4 : 5)) * Math.max(1, T / 1000)); gl.uniform1f(U.uUe, (z.ue || 0) - (z.kugi ? clamp(okuri, 0, 16) : 0)); gl.uniform1f(U.uYk, yk); gl.uniform1f(U.uFr, su >= 1 ? 1e6 : (rm * 1.9 + fw) * su); gl.uniform1f(U.uFw, fw); gl.uniform1f(U.uIro, iro);
       var ku = z.kurasa || [.24, .80, .333], uk = 1; gl.uniform4f(U.uKa, ku[0] * uk, ku[1] * uk, ku[2], z.tane === undefined ? 3 : z.tane); gl.uniform4f(U.uPt, pt.x, pt.y, pt.z, .13 * T + 24);
       var s = z.shiro; gl.uniform4f(U.uShiro, s ? s[0] * H : 1e6, s ? s[1] * H : 1e6 + 1, s && s[2] !== undefined ? s[2] * W : -99, s && s[3] !== undefined ? s[3] * W : 1e6);
       gl.uniform1i(U.uNh, nh); gl.uniform1i(U.uNl, n); if (nh) gl.uniform4fv(U.uH, Hk); if (n) { gl.uniform4fv(U.uP, P); gl.uniform4fv(U.uB, B); gl.uniform4fv(U.uA, A); gl.uniform4fv(U.uO, O); gl.uniform4fv(U.uQ, Q); }

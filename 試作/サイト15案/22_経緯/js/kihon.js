@@ -51,15 +51,37 @@
   KI.kami = function (n) { var c = getComputedStyle(root), kw = +c.getPropertyValue('--kw') || 9, nh = parseFloat(c.getPropertyValue('--nh')) || 0, k = q(':scope > .kami', n.oya); return k ? { w: k.offsetWidth, h: k.offsetTop + k.offsetHeight } : { w: n.ma * kw, h: n.H - n.ma * (nh + .62) }; };
 
   // ── 下層の最初の面。段は、上から順に、このページの節 ─────────────────
-  // 触れると段が手前へ出て、節の題が札で出る。押すと、その節へ行く
+  // 触れると段が手前へ出て、節の題が札で出る。押すと、その節へ行く。横に引くと、その1本が抜ける
   KI.atama = function (oya) {
     var S = Z.d, L = S.length, D = []; for (var i = L - 1; i >= 0; i--) D.push({ ue: KI.ue(L - 1 - i), iro: IRO[S[i][1]], ht: S[i][0], setsu: i });
     var hajime = D.pop(), ugoku = KS.ugoki(); if (hajime && !ugoku) D.push(hajime);
     return KI.nuno(oya, { D: D, dan: function (n) { return n.ma * (L ? S.reduce(function (a, s) { return a + s[0]; }, 0) / L : .5); }, soko: function (n) { return n.H + n.ma * .10; }, kami: KI.kami }).then(function (n) {
       n.muki = 1; if (hajime && ugoku) setTimeout(function () { n.oru(hajime, { tsuyosa: .8, hayasa: 1.25 }).okiru(); }, window.__manual ? 0 : 240);
-      if (L) KI.fuda(n, function (D) { var s = Z.s[D.setsu]; return s && { t: s[1], id: s[0] }; });
+      if (L) { KI.hikeru(n); KI.fuda(n, function (D) { var s = Z.s[D.setsu]; return s && { t: s[1], id: s[0] }; }); }
       KI.atamaNuno = n; return n;
     });
+  };
+  // どの布の糸も、横に引ける。途中で放すと戻る。引ききると抜けて、ひと呼吸おいて、次の1本が同じ道を通って入る。
+  // osu(段) があれば、押しただけの時に呼ぶ（触れた時の色も、ここで受け持つ）
+  KI.hikeru = function (n, osu) {
+    var c = n.cv, m = null, v = 0;
+    function kawari(D) { setTimeout(function () { if (D.nk && D.nk.p === 1 && n.D.indexOf(D) >= 0) n.ireru(D, { byou: KS.ugoki() ? 1.3 : .01 }).okiru(); }, 1000); }                   // 抜けた道へ、次の1本
+    n.nukikiru = function (D, muki, byou) { n.nuku(D, { made: 1, muki: muki, byou: KS.ugoki() ? byou : .01, owari: kawari }).okiru(); };
+    function basho(e) { return n.danNo(e.clientY - c.getBoundingClientRect().top); }
+    c.addEventListener('pointerdown', function (e) { var i = basho(e); n.hiita = false; if (i < 0 || e.button) return; v = 0; m = { x: e.clientX, tx: e.clientX, tt: performance.now(), id: e.pointerId, D: n.D[i] }; });
+    c.addEventListener('pointermove', function (e) {
+      if (!m) { if (osu && e.pointerType === 'mouse') { var i = basho(e); n.fureru(i >= 0 && !n.D[i].nk ? i : -1); n.okiru(); c.style.cursor = i >= 0 ? 'grab' : ''; } return; }
+      if (e.pointerId !== m.id) return; var dx = e.clientX - m.x, N = m.D.nk, t = performance.now();
+      if (!n.te) { if (Math.abs(dx) < 8) return; n.hiita = true; if (N && N.p === 1) return; m.muki = N && N.p > 0 ? N.muki : dx > 0 ? 1 : -1; m.p = N ? N.p : 0; n.te = true; n.fureru(-1); c.style.cursor = 'grabbing'; if (c.setPointerCapture) c.setPointerCapture(m.id); }
+      if (t > m.tt) { v = .6 * v + .4 * Math.max(0, (e.clientX - m.tx) * m.muki / n.W / (t - m.tt) * 1000); m.tx = e.clientX; m.tt = t; }
+      n.hipparu(m.D, m.p + dx * m.muki / n.W, m.muki); n.okiru();
+    });
+    function hanasu(e) {
+      if (!m || e.pointerId !== m.id) return; var D = m.D, N = D.nk; c.style.cursor = '';
+      if (n.te) { if (N.p > .45 || v > .8) n.nukikiru(D, m.muki, kagiru((1 - N.p) / Math.max(v, 1), .35, 1)); else n.nuku(D, { made: 0, byou: KS.ugoki() ? .7 : .01 }).okiru(); } else if (osu && e.type === 'pointerup') osu(D);
+      n.te = false; m = null;
+    }
+    c.addEventListener('pointerup', hanasu); c.addEventListener('pointercancel', hanasu); if (osu) c.addEventListener('pointerleave', function () { if (!m) { n.fureru(-1); n.okiru(); } });
   };
   // 段に触れた時の札。dare(段) → {t: 文, id: 行き先}
   KI.fuda = function (n, dare) {
@@ -68,8 +90,8 @@
     function au(e) { var r = c.getBoundingClientRect(), i = n.danNo(e.clientY - r.top), z = i >= 0 && dare(n.D[i]); xM = e.clientX - r.left + 14; if (i !== ima) { n.fureru(z ? i : -1); n.okiru(); if (z) { if (ima < 0) x = xM; f.textContent = z.t; f.setAttribute('data-deta', ''); } else f.removeAttribute('data-deta'); ima = z ? i : -1; c.style.cursor = z ? 'pointer' : ''; } if (z) KI.mawasu(ou); return z; }
     function ou(dt) { if (ima < 0) return false; x += (xM - x) * Math.min(1, dt * 14); oku(); return Math.abs(xM - x) > .4 ? undefined : false; }
     function hanareru() { ima = -1; n.fureru(-1); n.okiru(); f.removeAttribute('data-deta'); }
-    c.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') au(e); }); c.addEventListener('pointerleave', hanareru);
-    c.addEventListener('click', function (e) { var z = au(e); if (z) { oku(); KI.iku(z.id); if (e.pointerType !== 'mouse') setTimeout(hanareru, 1400); } });
+    c.addEventListener('pointermove', function (e) { if (n.te) { if (ima >= 0) hanareru(); } else if (e.pointerType === 'mouse') au(e); }); c.addEventListener('pointerleave', hanareru);
+    c.addEventListener('click', function (e) { if (n.hiita) return; var z = au(e); if (z) { oku(); KI.iku(z.id); if (e.pointerType !== 'mouse') setTimeout(hanareru, 1400); } });
   };
   KI.iku = function (id) { var e = id && d.getElementById(id); if (!e) return; KS.hiraku(e); e.scrollIntoView({ behavior: KS.ugoki() ? 'smooth' : 'auto', block: 'start' }); try { history.replaceState(null, '', '#' + encodeURIComponent(id)); } catch (x) { /* 置き場所によっては使えない */ } };
 
@@ -140,7 +162,7 @@
     var M = new Set(), I = window.IntersectionObserver && new IntersectionObserver(function (L) { L.forEach(function (e) { if (e.isIntersecting) M.add(e.target); else M.delete(e.target); }); root.toggleAttribute('data-soudan', M.size > 0); }, { rootMargin: '-60px 0px 0px' });
     if (I) qq('.d-cta a[href*="contact.html"], .z-soudan a, [data-soudan-iriguchi]').forEach(function (a) { I.observe(a); });
   }
-  // 題のアイコン：このページの織り図。読み進んだ分だけ、紫になる
+  // 題のアイコン：このページの織り図。読み進んだ分だけ、すみれになる
   function favicon(w) { if (!Z.n) return; var c = ITO.cvs(48, 48), g = c.getContext('2d'), l = q('link[rel="icon"]'); g.fillStyle = '#fcfdfe'; g.fillRect(0, 0, 48, 48); for (var j = 0; j < 12; j++) { g.fillStyle = j < Math.round(w * 12) ? '#5B3DF5' : '#1B1D24'; KI.ue(j).forEach(function (u, k) { if (u) g.fillRect(k * 4, j * 4, 4, 4); }); } try { if (l) { l.type = 'image/png'; l.href = c.toDataURL(); } } catch (e) { /* そのままの印で */ } }
 
   // ── 全ページの一覧と、探す ─────────────────────────────

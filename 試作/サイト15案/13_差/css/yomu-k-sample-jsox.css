@@ -6,10 +6,9 @@
   .jk-l li { left: calc(var(--m) + var(--r) * (6.6 - var(--q))); right: 0; top: calc(var(--cy) * 1%); height: 11%; } .jk-l a { display: grid; grid-template-columns: calc(var(--r) * var(--q)) calc(var(--r) * 4) minmax(0, 1fr); align-items: center; height: 100%; }
   .jk-yu { font-size: 17px; padding-left: .5em; } .jk-q { font-size: clamp(18px, 1.7vw, 24px); line-height: 1.4; padding-left: 18px; } .jk-s { font-size: clamp(15px, 1.25vw, 18px); line-height: 1.5; padding-right: var(--m); }
 }
-@media (max-width: 999px) {
-  .ya .d-dai, .ya-iku { grid-row: auto; } .ya .ya-zu { grid-row: auto; }
-  /* 主役の文を、絵の上に置く */
-  .ya .ya-zu.jk { display: grid; grid-template: auto var(--F) auto / minmax(0, 1fr); padding: 0; margin-top: 10px; } .jk > .hk { grid-area: 2 / 1; } .jk-l { grid-area: 2 / 1; position: relative; } .jk > .pt.ato { grid-area: 3 / 1; } .jk > .pt.jk-shu { grid-area: 1 / 1; margin: 0 22px 18px; font-size: 18px; line-height: 1.6; }
+@media screen and (max-width: 999px) {
+  .ya-sample-jsox { --F: calc(var(--F0) - 80px); }
+  .jk-l { position: absolute; inset: 0 0 auto; height: var(--F); } .jk-shu { font-size: 17px; line-height: 1.65; }
   .jk-l li { left: 0; right: 0; top: calc(var(--cy) / 100 * var(--F)); height: calc(var(--F) * .11); } .jk-l a { display: grid; grid-template-columns: calc(var(--sq) * 1vw) minmax(0, 1fr); align-content: center; height: 100%; padding-right: 12px; } .jk-yu { grid-row: 1 / span 2; align-self: center; text-align: center; font-size: 15px; min-width: 24px; } .jk-q { font-size: 18px; line-height: 1.45; padding-left: 14px; } .jk-s { font-size: 14px; line-height: 1.5; padding-left: 14px; grid-column: 2; }
 }
 /* 見本の目次は、表の上に横に並べる */
@@ -26,13 +25,15 @@ html:not(.js) .js-dake { display: none !important; } [hidden] { display: none !i
 .kd dl { margin: 0; } .kd dt { font-size: 14px; } .kd dd { font-size: 16px; line-height: 1.85; margin-top: 2px; }
 @media (min-width: 1000px) { .kd summary { grid-template-columns: calc(var(--r) * 1) calc(var(--r) * 9.4) calc(var(--r) * 2) minmax(0, 1fr); margin-inline: var(--m); padding: 14px 0 12px; } .kd-in { right: calc(var(--m) + 66px); top: 26px; } .kd dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px calc(var(--r) * .8); margin: 0 calc(var(--m) + 66px) 0 calc(var(--m) + var(--r)); padding: 14px 0 42px; } }
 /* 工程表 */
-.kt { grid-column: han-a / han-z !important; display: grid; margin-top: 30px; } .kt h3 { font-weight: 400; font-size: clamp(22px, 2.4vw, 34px); line-height: 1.4; } .kt-i { position: relative; } .kt-i > .hk { left: 0; right: 0; width: auto; top: 0; height: 100%; transition: transform .5s var(--kasanaru), clip-path .5s var(--kasanaru); clip-path: inset(0); } .kt-i > .hk.g { top: 0; } .kt-i:not(.in) > .hk.g { clip-path: inset(0 100% 0 0); } .kt-i p { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; font-size: 17px; line-height: 1.65; } .kt-no { font-size: 15px; } .kt-no a { display: inline-block; padding: 9px 0; margin: -9px 0; }
+.kt { grid-column: han-a / han-z !important; display: grid; margin-top: 30px; } .kt h3 { font-weight: 400; font-size: clamp(22px, 2.4vw, 34px); line-height: 1.4; } .kt-i { position: relative; } .kt-i > .hk { left: 0; right: 0; width: auto; top: 0; height: 100%; transition: transform .5s var(--kasanaru), clip-path .5s var(--kasanaru); clip-path: inset(0); } .kt-i > .hk.g { top: 0; } .kt-i:not(.in) > .hk.g { clip-path: inset(0 100% 0 0); } .kt-i p { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; font-size: 17px; line-height: 1.65; } .kt-no { font-size: 15px; } .kt-no a { display: inline-block; padding: 10px 6px; margin: -10px -6px; }
 @media (min-width: 1000px) { .kt { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto repeat(4, auto); gap: 12px; } .kt > li, .kt ul { display: grid; grid-template-rows: subgrid; grid-row: span 5; } .kt ul { grid-row: 2 / span 4; } .kt h3 { padding-bottom: 6px; border-bottom: 1.5px solid var(--ji); margin-bottom: 6px; } .kt-i { padding: 20px 22px 24px; min-height: 132px; } .kt-i.to-next > .hk { right: -13px; } .kt-i.from-prev > .hk { left: 0; } }
 #jisha { margin-top: 48px; } #jisha-bun ol { margin-top: 10px; font-size: 16px; } #jisha-bun li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); padding: 7px 0; border-top: 1px solid var(--sen); }
-@media (max-width: 999px) {
+@media screen and (max-width: 999px) {
   .nt-te { margin: 18px 0 20px; gap: 12px 24px; } .nt-te label { font-size: 16px; } .nt-te fieldset span { padding-inline: 11px; } .nt-kazu { margin: 0; padding: 0; width: 100%; }
   .so { display: block; margin-inline: 0 !important; } .so li { padding: 26px 20px; } .so li:first-child { margin-right: 26px; } .so li + li { margin: -8px 0 0 26px; } .so-dai { margin-top: 48px; }
-  .kd { margin-inline: 0 !important; } .kd summary { grid-template-columns: 30px minmax(0, 1fr) auto; padding: 16px 54px 6px 18px; min-height: 0; } .kd summary::before, .kd summary::after { right: 18px; top: 34px; } .kd-yu { grid-column: 2; grid-row: 2; } .kd-g { padding-bottom: 8px; } .kd-g > .hk.m { left: 10px; --x: 0px; } .kd-g > .hk.g { width: calc(100% - 10px); } .kd-in { position: relative; margin-left: 48px; } .kd dl > div { padding: 10px 24px 6px 48px; } .kd-q > span:last-child { font-size: 15px; }
+  .kd { margin-inline: 0 !important; } .kd-no { align-self: start; line-height: 30px; } .kd summary { grid-template-columns: 30px minmax(0, 1fr) auto; padding: 16px 54px 6px 18px; min-height: 0; } .kd summary::before, .kd summary::after { right: 18px; top: 34px; } .kd-yu { grid-column: 2; grid-row: 2; } .kd-g { padding-bottom: 8px; } .kd-g > .hk.m { left: 10px; --x: 0px; } .kd-g > .hk.g { width: calc(100% - 10px); } .kd-in { position: relative; margin-left: 48px; } .kd dl > div { padding: 10px 24px 6px 48px; } .kd-q > span:last-child { font-size: 15px; }
   .kt { margin-inline: 0 !important; } .kt > li + li { margin-top: 28px; } .kt h3 { margin: 0 14px 10px; } .kt-i { padding: 16px 22px 18px; margin-top: 6px; } .kt-i > .hk.m { left: 8px; } .kt-i > .hk.g { right: 8px; } .kt-i.to-next > .hk { height: calc(100% + 0px); }
 }
-@media print { .nt-te, .kd-in, #jisha, #jisha + .dg-chu { display: none !important; } }
+@media print { .nt-te, .kd-in { display: none !important; } #jisha, #jisha + .dg-chu { display: block !important; } #jisha-bun li { font-size: 8.5pt; padding: 1mm 0; break-inside: avoid; } }
+/* 結果の工程表は、欄の幅いっぱいに。1つの作業を1行で読む */
+@media (min-width: 1000px) { #jisha { grid-template-columns: minmax(0, 1fr); } #jisha .dg-te { display: flex; gap: 30px; } }

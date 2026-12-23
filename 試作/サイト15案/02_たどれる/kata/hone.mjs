@@ -4,11 +4,37 @@
 //   tsukue 机の上（お問い合わせ）。広い白に、書く欄が1つ
 //   yami  穴の底に何もない（404）
 import { PAGE } from './ji.mjs';
+import { KOTOBA } from './kotoba.mjs';
+/* 題のすぐ上に小さく添える1行（文は kotoba.mjs の atama。無いページには出さない） */
+const soe = p => KOTOBA.atama[p.name] ? `<p class="d-soe">${KOTOBA.atama[p.name]}</p>` : '';
 const aru = x => x && x.length;
 /* 数字と単位を、行の終わりで離さない（「約／9年」「18／万円」を防ぐ）。段落の終わりの4字も離さない（最後の行に1〜2字だけ残さない）。文は変えず、包むだけ */
-const TANI = /(?:約|第|[A-Z]-)?\d[\d,.]*(?:〜\d[\d,.]*)?(?:万円|億円|円|年度|年|か月|月|日|時間|分|件|社|本|枚|つ|段階|号|%|％|割|人|名|ページ|文字|回|期|点|行)/g;
-export const tani = h => String(h).replace(/<(p|dd)\b[^>]*>[\s\S]*?<\/\1>/g, d => d.replace(/<[^>]+>|[^<]+/g, x => x[0] === '<' ? x : x.replace(TANI, '<span class="kz">$&</span>'))
-  .replace(/(<span class="kz">[^<]*)<\/span>([^<>&;\s]{1,4})(<\/(?:p|dd)>)$/, '$1$2</span>$3').replace(/([^<>&;\s]{2,4})(<\/(?:p|dd)>)$/, (m, t, z) => d.length > 22 ? `<span class="kz">${t}</span>${z}` : m));   // 段落と説明の中だけ（横に並べる作りの中で包むと、字が離れる）
+const TANI = /\d{4}年\d{1,2}月(?:\d{1,2}日)?(?:（[月火水木金土日]）)?|\d{1,2}月\d{1,2}日(?:（[月火水木金土日]）)?|(?:約|第|[A-Z]-)?\d[\d,.]*(?:〜\d[\d,.]*)?(?:万円|億円|円|年度|年|か月|月|日|時間|分|件|社|本|枚|つ|段階|号|%|％|割|人|名|ページ|文字|回|期|点|行|条|項)/g;
+/* 折れて、最後の行に1〜2字だけ残らないように、終わりのことば（3〜10字）を離さない。切る所は、文節の切れ目（かなや読点のあと） */
+const SEG = new Intl.Segmenter('ja', { granularity: 'word' }), jisu = t => t.replace(/[、。）」』？・]/g, '').length, KZ = '<span class="kz">';
+const shippo = t => {
+  const s = []; for (const { segment: x } of SEG.segment(t)) { const b = s[s.length - 1]; if (b && /[おご]$/.test(b) && /^[一-龠々]/.test(x)) { s[s.length - 1] = b.slice(0, -1); s.push(b.slice(-1) + x); } else s.push(x); }
+  let k = '', saki = ''; for (let i = s.length - 1; i >= 0; i--) {
+    if (!s[i]) continue; if ((jisu(k) >= 3 && /^(?!ません|ました|でしょう|として|について|によって|による|という|ための)(?:[^ぁ-んー、。）」』？]|[おご][一-龠々]|[ぁ-ん][^、。]{2})/.test(saki) && /[ぁ-ん、。（「『）」』・]$/.test(s[i])) || (s[i] + k).length > 10) break; k = s[i] + k; saki = s[i];
+  } return jisu(k) >= 3 ? k : t.slice(-4);
+};
+const tojiru = (h, saki) => h.replace(new RegExp('(?<=[>\\s;])(?<!<span class="(?:kz|kz mk|nb)">)([^<>&;\\s]+)(' + saki + ')', 'g'), (m, t, z) => { if (jisu(t) < 3) return m; const u = shippo(t); return t.slice(0, t.length - u.length) + KZ + u + '</span>' + z; });
+const NAKA = '(?:</(?:span|strong|b|small|em|time)>)*';
+/* 外のサイトと PDF へのリンク。印は最後の言葉に付け（mk）、うしろの「）」や「。」まで離さない（ko） */
+const soto = d => d.replace(/(<a\b[^>]*\bhref="(?:https?:[^"]*|[^"]*\.pdf(?:#[^"]*)?)"[^>]*>)([^<]+)(<\/a>)([）」』、。，]{1,3})?/g, (m, a, t, z, k) => {
+  const r = /[^\s]+$/.exec(t)?.[0] || '', u = jisu(t) <= 8 ? t : jisu(r) >= 3 ? shippo(r) : t.slice(-Math.min(t.length, r.length + 5)); if (!u || /[&;]/.test(u)) return m;
+  const x = a + t.slice(0, t.length - u.length) + '<span class="kz mk">' + u + '</span>' + z; return k ? '<span class="ko">' + x + k + '</span>' : x;
+});
+const kazu = d => { let naka = false; return d.replace(/<[^>]+>|[^<]+/g, x => { if (x[0] === '<') { naka = /^<span class="kz/.test(x) || (naka && x !== '</span>'); return x; } return naka ? x : x.replace(TANI, KZ + '$&</span>'); }); };
+/* 段落・説明・図の添え書き・並びの中だけ。横に並べる作り（案内、リンクの列、書く欄）の中で包むと、字が離れるので触らない */
+const bun = d => tojiru(tojiru(kazu(soto(d)).replace(/(<span class="kz">[^<]*)<\/span>([^<>&;\s]{1,4})(<\/(?:p|dd|li|figcaption)>)$/, '$1$2</span>$3'), '</a>'), NAKA + '</(?:p|dd|li|figcaption)>$');
+/* 表の欄。長い文だけ、終わりの言葉を離さない（短い欄まで包むと、列が太くなる） */
+const ran = d => { const k = d.replace(/([^<>&;\s、。（）]{1,4})<span class="kz">([^<]{1,4})<\/span><\/div>$/, KZ + '$1$2</span></div>'); return jisu(k.replace(/<[^>]+>/g, '')) >= 14 ? tojiru(k, NAKA + '</div>$') : k; };
+export const tani = h => String(h)
+  .replace(/<form\b[\s\S]*?<\/form>|<(p|dd|figcaption)\b[^>]*>[\s\S]*?<\/\1>|<ul class="b-ul[^"]*"[^>]*>[\s\S]*?<\/ul>/g, (d, na) => na ? bun(d) : d.startsWith('<ul') ? d.replace(/<li\b[^>]*>(?:(?!<li\b)[\s\S])*?<\/li>/g, l => /<(?:p|ul|ol|dl)\b/.test(l) ? l : bun(l)) : d)
+  .replace(/(<td\b[^>]*\bdata-k="[^"]+"[^>]*>)([\s\S]*?)(<\/td>)/g, (m, a, t, z) => a + ran('<div class="tn">' + kazu(t) + '</div>') + z)
+  .replace(/(<th scope="row"[^>]*>)([^<>&;\s]{4,9})(<\/th>)/g, '$1' + KZ + '$2</span>$3')
+  .replace(/(<(span|strong|h3|h4)\b[^>]*\bclass="k-dai"[^>]*>)([^<>&;\s]{9,})(<\/\2>)/g, (m, a, e, t, z) => { const u = shippo(t); return a + t.slice(0, t.length - u.length) + KZ + u + '</span>' + z; });   // スマホの札では、欄の中身を1つの箱にする（リンクの前と後で、列が割れないように）
 /* 前に400字より多くある写真は、近づいてから読む */
 export const atomawashi = h => h.replace(/<img\b(?![^>]*\bloading=)[^>]*>/g, (x, i) => h.slice(0, i).replace(/<[^>]+>|\s/g, '').length > 400 ? x.replace('<img', '<img loading="lazy"') : x);
 /* 題の行を決める。切れ目（h1Kire）を、いちばん長い切れ目の長さで行に詰める。あと2字まで広げて行が減るなら、広げる
@@ -31,17 +57,17 @@ export function jo(p, H, nokori) {
 export const owari = (p, H) => `${H.kanren(p)}\n${H.tsugi(p)}\n${H.cta(p)}`;
 export function hone(p, H) {
   const [ichi, nokori] = wakeru(p);
-  return `<header class="d-atama"${mj(p, H)}>${H.michi(p)}${H.dai1(p)}${aru(ichi) ? `<div class="d-lead">${H.blocks(ichi)}</div>` : ''}${shitae()}</header>\n${jo(p, H, nokori)}\n${H.mokujiNav(p)}\n<div class="d-hon" data-yomu>${H.setsuZenbu(p)}</div>\n${owari(p, H)}`;
+  return `<header class="d-atama"${mj(p, H)}>${H.michi(p)}${soe(p)}${H.dai1(p)}${aru(ichi) ? `<div class="d-lead">${H.blocks(ichi)}</div>` : ''}${shitae()}</header>\n${jo(p, H, nokori)}\n${H.mokujiNav(p)}\n<div class="d-hon" data-yomu>${H.setsuZenbu(p)}</div>\n${owari(p, H)}`;
 }
 export function soko(p, H) {
   const hito = JSON.stringify(p.sections).includes('img/profile.jpg') || p.shurui === 'hito', [ichi, nokori] = wakeru(p);
-  return `<header class="d-atama is-heya"${mj(p, H)}>${H.michi(p)}<div class="heya"><div class="heya-n">${H.dai1(p)}${aru(ichi) ? `<div class="d-lead">${H.blocks(ichi)}</div>` : ''}</div>${hito ? `<img class="heya-e" src="img/profile.jpg" width="480" height="640" alt="${H.K.author.img.alt}">` : ''}</div></header>\n${jo(p, H, nokori)}\n${H.mokujiNav(p)}\n<div class="d-hon" data-yomu>${H.setsuZenbu(p)}</div>\n${owari(p, H)}`;
+  return `<header class="d-atama is-heya"${mj(p, H)}>${H.michi(p)}<div class="heya"><div class="heya-n">${soe(p)}${H.dai1(p)}${aru(ichi) ? `<div class="d-lead">${H.blocks(ichi)}</div>` : ''}</div>${hito ? `<img class="heya-e" src="img/profile.jpg" width="480" height="640" alt="${H.K.author.img.alt}">` : ''}</div></header>\n${jo(p, H, nokori)}\n${H.mokujiNav(p)}\n<div class="d-hon" data-yomu>${H.setsuZenbu(p)}</div>\n${owari(p, H)}`;
 }
 export function tsukue(p, H) {
-  return `<header class="d-atama is-tsukue"${mj(p, H)}>${H.michi(p)}${H.dai1(p)}<div class="d-lead">${H.lead(p)}</div></header>\n<span id="hon" class="b-id"></span>\n<div class="d-hon" data-yomu>${H.setsuZenbu(p)}</div>\n${owari(p, H)}`;
+  return `<header class="d-atama is-tsukue"${mj(p, H)}>${H.michi(p)}${soe(p)}${H.dai1(p)}<div class="d-lead">${H.lead(p)}</div></header>\n<span id="hon" class="b-id"></span>\n<div class="d-hon" data-yomu>${H.setsuZenbu(p)}</div>\n${owari(p, H)}`;
 }
 export function yami(p, H) {
-  return `<header class="d-atama is-yami"${mj(p, H)}>${H.michi(p)}${H.dai1(p)}<div class="d-lead">${H.lead(p)}</div></header>\n${p.sections.length ? `<div class="d-hon" data-yomu>${H.setsuZenbu(p)}</div>` : ''}\n${owari(p, H)}`;
+  return `<header class="d-atama is-yami"${mj(p, H)}>${H.michi(p)}${soe(p)}${H.dai1(p)}<div class="d-lead">${H.lead(p)}</div></header>\n${p.sections.length ? `<div class="d-hon" data-yomu>${H.setsuZenbu(p)}</div>` : ''}\n${owari(p, H)}`;
 }
 /* 種類で選ぶ。字の決まっていないページは底の部屋 */
 export const erabu = (p, H) => p.name === '404' ? yami(p, H) : p.shurui === 'soudan' ? tsukue(p, H) : PAGE[p.name] ? hone(p, H) : soko(p, H);

@@ -3,11 +3,11 @@
  * 使い方
  *   import { tatemono } from './tatemono.js';
  *   const t = tatemono(canvas, {
- *     hako: [{ x:0, y:0, w:4, d:.6, h:1.1, iro:'#7e2b22' }],   // 箱。x,y=中心、w,d=幅と奥行き、h=高さ、z=底の高さ、r=向き（ラジアン）
+ *     hako: [{ x:0, y:0, w:4, d:.6, h:1.1, iro:'#ffffff' }],   // 箱。x,y=中心、w,d=幅と奥行き、h=高さ、z=底の高さ、r=向き（ラジアン）
  *     sen:  [{ p:[[-5,5.6],[5,5.6]], futo:1.2, iro:'#17181b' }], // 床に引く線。p は折れ線。t=0〜1 で描きかけにできる
  *     hito: [{ x:0, y:3, ookisa:1 }],                          // 木の人形
  *     kamera: { a:-24, e:52, s:80, px:400, py:400, ox:0, oy:0 }, // a=向き e=見下ろす角度（90で平面図） s=1目盛りの画素 px,py に床の ox,oy が来る
- *     iro: { yuka:'#e7e4dc', sumi:'#17181b' } });
+ *     iro: { yuka:'#f4f5f3', sumi:'#17181b' } });
  *   t.hako[0].h = 2; t.katachi();   // 形を変えたら katachi() を呼ぶ（床の陰を計算し直す）
  *   t.tick(dt);                     // 1コマ描く（毎コマ呼ぶ。何も変わっていなければ描かない）
  *   t.resize(); t.dispose();
@@ -240,8 +240,8 @@ export function tatemono(canvas, opt = {}) {
   const o2 = canvas.getContext('2d', { alpha: false });
   let k = null; try { k = hirakuGL(); } catch (e) { console.warn('tatemono', e.message); }
   const cam = Object.assign({ a: 0, e: 90, s: 60, px: 0, py: 0, ox: 0, oy: 0 }, opt.kamera);
-  const col = Object.assign({ yuka: '#e7e4dc', sumi: '#17181b', kabe: '#842e28', tobira: '#0a4ea0', hito: '#d8c4a2' }, opt.iro);
-  const hi = Object.assign({ hougaku: 25.97, takasa: 37.91, tsuyosa: 1.06, sora: .40, yawaraka: .013, teri: 1 }, opt.hi);
+  const col = Object.assign({ yuka: '#f4f5f3', sumi: '#17181b', kabe: '#ffffff', tobira: '#0a4ea0', hito: '#d8c4a2' }, opt.iro);
+  const hi = Object.assign({ hougaku: 26.06, takasa: 37.72, tsuyosa: 1.06, sora: .40, yawaraka: .013, teri: 1 }, opt.hi);
   const T = {
     canvas, kamera: cam, iro: col, hi, hako: opt.hako || [], sen: opt.sen || [], hito: opt.hito || [], tsubu: opt.tsubu ?? 1, yane: null,
     bai: opt.bai || 0, W: 0, H: 0, ng: !k, version: 1, kaita: 0,

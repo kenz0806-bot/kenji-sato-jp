@@ -1,8 +1,10 @@
 // 全ページに共通の部分：上下の帯・全体の一覧・足。文は正本（H.K・H.KUMI・H.P）から取る。
 // 下層の型から使える補助も、ここに置く：ou（欧文を包む）、sakai（頭の境目の位置）
 
+import { dai } from './kotoba.mjs';
+
 export const an = {
-  no: '15', na: '裏づけ', dai: '裏づけが、ある。',
+  no: '15', na: '裏づけ', dai,
   mie: '藍と紙の2色の面が、画面の対角で一対になって並ぶ。押すと、その面が裏返って、根拠や答えが読める。',
   themeColor: '#f1f0ec', bg: '#f1f0ec', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Old+Mincho:wght@500;700&display=swap'],

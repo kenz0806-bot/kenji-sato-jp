@@ -51,7 +51,7 @@ export const ashi = (p, H) => {
 <div class="ashi-kumi">
 <div><p class="ashi-na"><a href="index.html" aria-label="${H.attr(f.logo.label)}">${f.logo.ja}</a><span lang="en">Kenji Sato CPA Office</span></p>
 <p>${l.by.pre}<a href="${H.attr(l.by.href)}"><span class="nb">${l.by.t}</span></a></p>
-<address><span class="nb">京都市</span>　<span class="nb">公認会計士登録番号 40449</span>　<span class="nb">近畿税理士会 所属</span></address>
+<address><span class="nb">京都市</span>　${hirou(H, '登録').split('／').map(s => `<span class="nb">${s.trim()}</span>`).join('　')}</address>
 <p class="ashi-mamoru">${mamoru}</p>
 ${p.name === 'contact' ? '' : `<p><a class="shizuka" href="contact.html">${f.contact}</a></p>`}</div>
 ${f.cols.map(c => `<nav aria-label="${H.attr(c.t)}"><h2><a href="${H.attr(c.href)}"${ima(c.href)}>${c.t}</a></h2><ul>${c.items.map(li).join('')}</ul></nav>`).join('\n')}

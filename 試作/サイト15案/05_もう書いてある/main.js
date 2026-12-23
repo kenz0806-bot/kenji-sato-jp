@@ -48,7 +48,7 @@ function midashiWo(uchi, takasa, { semai }) {                     // 見出し�
   if (semai) gyo($('.kaki'), { gyosu: 1 }); else gyo(keireki, { gyosu: 1 });
   const g = $$('.tsu .gyo'), a = g[0].getBoundingClientRect().left, tarinai = midashi.offsetHeight + 24 - takasa;
   if (semai && tarinai > 0) tsu(parseFloat(g[0].style.fontSize) - tarinai / 0.93);                // 背の低い画面では、いちばん大きな行を、上端に触れない大きさにする
-  if (!semai) midashi.style.setProperty('--soe', `${hidari(g[0], 6) - a}px`);                     // 添え書きの左端を、見出しの字の左端にそろえる
+  if (!semai) midashi.style.setProperty('--soe', `${hidari(g[0], 3) - a}px`);                     // 添え書きの左端を、見出しの字の左端にそろえる
   kabe.obi[0].tate = midashi.offsetHeight;
 }
 function hidari(gyo, i) {                                         // 行の i 番目の字の、墨の左端

@@ -46,7 +46,7 @@ export const kumiNo = (H, n) => (H.KUMI.find(k => k.oya === n || k.p.some(x => x
 // リンクだけの行には、指で押せる高さを足す（字の並びは変えない）
 const iku = html => html.replace(/<(p|dd)((?: id="[^"]*")?)>((?:<strong>)?<a [^>]*>(?:(?!<\/?(?:p|dd|a)\b)[\s\S])*<\/a>(?:<\/strong>)?)(。?)<\/\1>/g, '<$1$2 class="b-iku">$3$4</$1>');
 export const honbun = (html, p) => {
-  html = iku(html).replace(/(<figure [^>]*?) role="group"/g, '$1');
+  html = iku(html).replace(/(<figure [^>]*?) role="group"/g, '$1').replace(/<span class="k-soe">[^<]*<\/span>/g, x => x.replace(/[ァ-ヶー・]*[ァィゥェォッャュョヮ][ァ-ヶー・]*/g, '<span class="nb">$&</span>').replace(/([、（])/g, m => m === '、' ? '、<wbr>' : '<wbr>（'));   // ひとことは、読点とかっこの所で折り返せる。小さいカナのある語は、途中で割らない
   const s = p.hensyu && p.shurui !== 'nashi' ? p.hensyu.shuyaku : '', i = html.indexOf('class="d-lead"'), j = html.indexOf('</header>'); if (!s || i < 0 || j < i) return html;
   const q = [...s].map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:</?(?:span|wbr|br)[^>]*>|\\s)*');
   const L = html.slice(i, j).replace(new RegExp(`<p([^>]*)>(\\s*${q}\\s*)</p>`), (m, a, b) => `<p${/class="/.test(a) ? a.replace('class="', 'class="onaji ') : a + ' class="onaji"'}>${b}</p>`)

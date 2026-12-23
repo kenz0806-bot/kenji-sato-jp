@@ -12,17 +12,16 @@
 
   /* 壁と、2つの光。画面の色 =（壁＋緑の光＋紅紫の光）× 壁の絵（明るさの平均 .94）。3つ足すと、ちょうど白になる組
      壁：澄んだ深い墨。青にも茶にも寄せない。字の墨と同じ色（光の当たらない所＝字） */
-  --kabe-ji: rgb(24 27 31);         /* 壁の地（この上に img/kabe.webp を掛ける） */
-  --hi-g: rgb(91 153 128);          /* 緑の光（足し算で使う） */
-  --hi-m: rgb(156 93 112);          /* 紅紫の光（足し算で使う） */
-  --hi-g-dai: rgb(89 150 125);      /* 大きな面で使う、ほんの少し落とした光。まわりの明かりが足されても、白が飛ばない */
-  --hi-m-dai: rgb(153 91 110);
+  --kabe-ji: var(--kabe);           /* 壁の地（この上に img/kabe.webp を掛ける） */
+  --hi-g: rgb(90 152 127);          /* 緑の光（足し算で使う） */
+  --hi-m: rgb(155 92 111);          /* 紅紫の光（足し算で使う） */
+  --hi-g-dai: var(--hi-g); --hi-m-dai: var(--hi-m);   /* 前の名前。いまは同じ値 */
 
   /* 塗りとして使うときの、見た目の色（絵を掛けたあとの色） */
   --kabe: #17191d;                  /* 壁 */
   --midori: #6da895;                /* 緑の光だけの面 */
   --beni: #aa7087;                  /* 紅紫の光だけの面 */
-  --shiro: #fdfdfd;                 /* 2つの光が重なった面 */
+  --shiro: #fff;                    /* 2つの光が重なった面 */
   --midori-e: rgb(116 179 159);     /* 壁の絵を掛けて使うときの、緑の面と紅紫の面の地 */
   --beni-e: rgb(181 119 144);
   --midori-sen: #2f7f66;            /* 白い面の上の、緑の細い線 */
@@ -444,7 +443,7 @@ details[open] > summary::before { transform: rotate(0deg); } summary:hover::afte
 
 /* 光の足し算が使えない古いブラウザ：別の掛け合わせ（screen）で、同じくらいの明るさにする */
 @supports not (mix-blend-mode: plus-lighter) {
-  :root, .hikari, .w { --hi-g: rgb(160 218 197) !important; --hi-m: rgb(239 176 202) !important; --hi-g-dai: var(--hi-g) !important; --hi-m-dai: var(--hi-m) !important; }
+  :root, .hikari, .w { --hi-g: rgb(160 232 205) !important; --hi-m: rgb(239 180 214) !important; --hi-g-dai: var(--hi-g) !important; --hi-m-dai: var(--hi-m) !important; }
   .hk, .teri, .w-hi, .u-hi, .te-ran::before, .gyo::before, .gyo::after, .d-tsugi a::before, .d-tsugi a::after, .ye svg, .jn-gun li::before, .jn-gun li::after, .sm li::before, .tn-k, .hl::before { mix-blend-mode: screen !important; }
 }
 
@@ -486,6 +485,7 @@ details[open] > summary::before { transform: rotate(0deg); } summary:hover::afte
 /* ───────── 印刷 ───────── */
 @media print {
   @page { size: A4; margin: 16mm 15mm; }
+  :root { --midori: #a9d3c4; --beni: #dfb6c5; --midori-e: #a9d3c4; --beni-e: #dfb6c5; }   /* 紙では、2色を淡くする。上の黒い字が読め、白黒で刷っても濃さの違いが残る */
   html, html body { background: #fff !important; } html body::before, .atama, .menyu, .skip, .d-mokuji, .d-cta .b-saki, .tomeru, .f-rei, .f-okuru, .maku { display: none !important; }
   html body { --ji: #000; --ji2: #333; --sen: #999; --r: 0px; color: #000; font-size: 10.5pt; line-height: 1.75; }
   main.m, .han, .d-atama, .d-hon, .d-lead { display: block; padding: 0; margin: 0; max-width: none; } .men, .d-hon > .s2, .d-kanren, .ashi, .d-atama > .b-zu { --ji: #000; --ji2: #333; --sen: #999; background: none !important; box-shadow: none; padding: 0 0 7mm; color: #000; } .men::before, .men::after, .s2::before, .s2::after, .d-kanren::before, .d-kanren::after { display: none !important; }

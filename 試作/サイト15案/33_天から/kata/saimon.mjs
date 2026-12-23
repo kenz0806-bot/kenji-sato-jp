@@ -1,4 +1,4 @@
-// 彩紋。ページの節・問い・字数から計算する、1本の線の模様（同じものは無い）
+// 彩紋：1本の線の模様
 export function saimon(p, H, o = {}) {
   const k = p.kazu || {}, setsu = Math.max(3, k.setsu || (p.sections || []).length || 3), toi = k.toi || 0, ji = p.jisuu || 0, r = H.tane('saimon-' + p.name), R = 46;
   const n = 6 + (setsu * 2 + Math.floor(r() * 5)) % 13, m = n * (2 + toi % 3) + 1 + (ji % 3), a = .16 + (ji % 97) / 97 * .13, b = .07 + (toi % 7) / 7 * .06, c = 3 + (setsu + toi) % 4, N = 26 * m > 900 ? 900 : Math.max(420, 26 * m), W = 5 + ji % 4, L = [];

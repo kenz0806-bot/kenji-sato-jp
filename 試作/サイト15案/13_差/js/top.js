@@ -18,15 +18,16 @@
   var agaru = K.bane(oku, function (x) { oku = Math.max(0, x); sue(); }, { kata: 260, buru: 30 });
   function okuru() {                                              // 指が送った分だけ昇り、合う手前か、指が止まったら、吸い付く。題まで戻ると、また離れる
     clearTimeout(yasumi); if (!sp.matches || !KS.ugoki()) { if (oku || hazumi) { hazumi = 0; agaru.ni(0); } return; }
-    var y0 = hikari.getBoundingClientRect().top + scrollY - 64, p = Math.min(1, Math.max(0, (scrollY - 12) / (Math.max(160, y0 * .82) - 12)));
+    // 題の「合う。」が、まだ画面にあるうちに合う（合った瞬間に、字のほうも白くなるのを見せる）
+    var ue = hikari.getBoundingClientRect().top + scrollY, aru = $('.t-au').getBoundingClientRect().bottom + scrollY - 130, s = Math.min((ue - 64) * .82, Math.max(150, aru, ue - innerHeight * .62)), p = Math.min(1, Math.max(0, (scrollY - 12) / (s - 12)));
     if (tojita) { if (p < .03) { tojita = false; agaru.he(1); } return; }
     if (p > .8) { tojita = true; agaru.he(0); return; }
     agaru.he(1 - p); if (p > .1) yasumi = setTimeout(function () { tojita = true; agaru.he(0); }, 170);
   }
   addEventListener('scroll', okuru, { passive: true }); addEventListener('resize', okuru); d.addEventListener('ks:ugoki', okuru);
   /* 題をはなれると、足りなかったほうの光が届いて、残った色も消える。戻ると、また残る */
-  var asa = -1; function akeru() {
-    var H = innerHeight, r = sp.matches ? hikari.getBoundingClientRect() : 0, p = !KS.ugoki() || !hikari.hasAttribute('data-atta') ? 0 : sp.matches ? (H * .60 - r.bottom) / (H * .30) : (scrollY - 36) / (H * .36);
+  var asa = -1, fuda = $('.goukei.g', hikari); function akeru() {
+    var H = innerHeight, r = sp.matches ? hikari.getBoundingClientRect() : 0; if (r) hikari.toggleAttribute('data-moguru', fuda.getBoundingClientRect().top < 58); var p = !KS.ugoki() || !hikari.hasAttribute('data-atta') ? 0 : sp.matches ? (H * .60 - r.bottom) / (H * .30) : (scrollY - 36) / (H * .36);
     p = Math.min(1, Math.max(0, p)); p = p * p * (3 - 2 * p); if (Math.abs(p - asa) < .002) return; asa = p; hikari.style.setProperty('--asa', p.toFixed(3)); hikari.toggleAttribute('data-asa', p > 0);
   }
   addEventListener('scroll', akeru, { passive: true }); addEventListener('resize', akeru); d.addEventListener('ks:ugoki', akeru);
@@ -42,8 +43,9 @@
   }
   /* 紅紫の光が、1行ずつ寄る。最後の1行が重なったら、合った */
   function narabe() {
-    narabi = true; hikari.setAttribute('data-narabu', ''); U.ni(0); void hikari.offsetWidth; hikari.setAttribute('data-yoru', ''); var t = 0;
-    K.koma(function (dt, hon) { t += Math.min(hon, .4); if (t < 1.66) return; narabi = false; hikari.removeAttribute('data-narabu'); hikari.removeAttribute('data-yoru'); kimeru(); return false; });
+    narabi = true; hikari.setAttribute('data-narabu', ''); U.ni(0); void hikari.offsetWidth; hikari.setAttribute('data-yoru', ''); var t = 0, osoi = 0;
+    K.koma(function (dt, hon) { t += Math.min(hon, .8); osoi += hon > .3 ? 1 : 0; if (t < 1.66 && osoi < 3) return; narabi = false; if (osoi > 2) { hikari.setAttribute('data-sugu', ''); hajimete = false; }   // コマが飛ぶ機械では、途中でやめて、合った姿を出す
+      hikari.removeAttribute('data-narabu'); hikari.removeAttribute('data-yoru'); kimeru(); return false; });
   }
   function hajimari() {
     if (d.hidden) { d.addEventListener('visibilitychange', hajimari, { once: true }); return; }      // 裏のタブで開かれたら、見られるまで待つ

@@ -10,4 +10,5 @@ export const buhin = {
   steps: (b, H, moto) => b.role === 'schedule' ? Z.koutei(b) : moto(b),
   person: (b, H, moto) => moto({ ...b, deco: undefined }),        // いまのサイトの飾りの絵は使わない
 };
-export const page = (p, H) => hone(p, H);
+const SORA = { jimusho: 'yoake', hito: 'yoake', soudan: 'shirami' };   // 事務所と人は明け方、相談は白みはじめ。ほかは夜
+export const page = (p, H) => hone(p, H, { sora: SORA[p.shurui] });

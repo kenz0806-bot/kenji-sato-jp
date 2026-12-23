@@ -1,14 +1,14 @@
 /* 06 間取り　全ページの土台。
    寸法の法則：1尺＝本文の1字＝16px。半間＝3尺（48px）、1間＝6尺（96px＝本文3行）。余白・列・行間は、すべてこの倍数。
    時間も同じ比：1尺 .15秒／2尺 .3秒／半間 .45秒／1間 .9秒。
-   光はいつも、3月31日・京都・午前10時。北が上の図面では、影は左上へ、高さの .680・.591 倍だけ落ちる。
+   光はいつも、3月31日・京都・午前9時。北が上の図面では、影は左上へ、高さの 1.162・.568 倍だけ落ちる。
    藍は、扉と、その動く線（開き勝手の弧）だけ。 */
 :root {
   --shaku: 16px; --han: calc(var(--shaku) * 3); --ken: calc(var(--shaku) * 6);
-  --ji: #e7e4dc; --iro-hikage: #dedacf; --iro-katage: #cfcabd; --iro-yuka: #efece4; --iro-kabe: #f7f4ec; --akari: var(--iro-kabe); --iro-hikari: #fffdf4; --sumi: #17181b; --iro-sumi2: #2c2e34; --usu: #53524d; --ao: #0a4ea0; --iro-ao2: #0d5cba; --benigara: #842e28; --keisen: rgba(23, 24, 27, .24);
+  --ji: #f4f5f3; --iro-hikage: #e3e6e7; --iro-katage: #cdd3d6; --iro-yuka: #fbfcfb; --iro-kabe: #ffffff; --akari: var(--iro-kabe); --iro-hikari: #ffffff; --iro-kage: #46566e; --sumi: #17181b; --iro-sumi2: #2c2e34; --usu: #50545a; --ao: #0a4ea0; --iro-ao2: #0d5cba; --benigara: #842e28; --keisen: rgba(23, 24, 27, .24);
   --fuchi: clamp(20px, 3.3333vw, 96px); --ue: calc(var(--shaku) * 4); --atsumi: 8px;
   --shizuka: cubic-bezier(.16, 1, .3, 1); --t1: .15s; --t2: .3s; --t3: .45s; --t6: .9s;
-  --kage: -3px -3px 0 rgba(23, 24, 27, .12), -7px -6px 9px -2px rgba(23, 24, 27, .2), -27px -24px 44px -14px rgba(23, 24, 27, .2);
+  --kage: -4px -2px 0 rgba(70, 86, 110, .2), -12px -6px 9px -2px rgba(70, 86, 110, .26), -41px -20px 44px -14px rgba(70, 86, 110, .26);
   interpolate-size: allow-keywords;
 }
 @media (min-width: 1680px) { :root { --shaku: 17px; } }
@@ -59,7 +59,7 @@ html[data-p="index"] .kamoi::after { display: none; }
 @media (min-width: 900px) { html[data-chijimu]:not([data-p="index"]) .kamoi { height: var(--han); } html[data-chijimu] .ka-na span { opacity: 0; } html[data-chijimu]:not([data-p="index"]) .ka-toi > span { min-height: var(--han); } }
 
 /* ── 模型と平面図 ────────────────────────────────── */
-.mz-kage, .z-kage { fill: var(--sumi); fill-opacity: .15; } .z-heya rect { fill: var(--iro-yuka); transition: fill var(--t6) var(--shizuka); } .z-kabe6 { fill: var(--sumi); } .z-mado { fill: none; stroke: var(--sumi); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mz-kage, .z-kage { fill: var(--iro-kage); fill-opacity: .25; } .z-heya rect { fill: var(--iro-yuka); transition: fill var(--t6) var(--shizuka); } .z-kabe6 { fill: var(--sumi); } .z-mado { fill: none; stroke: var(--sumi); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .z-ko6 { fill: none; stroke: var(--ao); stroke-width: 1; vector-effect: non-scaling-stroke; transition: opacity var(--t3); } .z-ha6 { fill: none; stroke: var(--ao); stroke-width: 7; transform-box: fill-box; transition: transform var(--t6) var(--shizuka); }
 .z-heya text { font-weight: 700; text-anchor: middle; fill: var(--sumi); }
 .z-heya[data-ima] rect { fill: var(--iro-hikari); }
@@ -89,16 +89,16 @@ html[data-p="index"] .kamoi::after { display: none; }
 .m > .d-hon { grid-row: 2; }
 .d-mokuji a { position: relative; display: flex; align-items: center; min-height: 44px; padding: 6px 0 6px 30px; text-decoration: none; color: var(--usu); transition: color var(--t2); } .d-mokuji a:hover, .d-mokuji a[aria-current] { color: var(--sumi); } .d-mokuji a[aria-current] { font-weight: 700; } .d-mokuji a:active { opacity: .6; }
 .d-mokuji a::before { content: ""; position: absolute; left: 4px; top: 50%; width: 16px; height: 3px; margin-top: -1.5px; background: currentColor; transform-origin: 1.5px 50%; transition: transform var(--t6) var(--shizuka), background-color var(--t2); } .d-mokuji a:hover::before { transform: rotate(24deg); } .d-mokuji a[aria-current]::before { background: var(--ao); transform: translateY(-7px) rotate(90deg); }
-.mz-chiisai { display: block; width: 100%; height: auto; margin-bottom: var(--shaku); opacity: 0; } .mokuji-hatsu .mz-chiisai, html:not(.egaku) .mz-chiisai { opacity: 1; } .mz-chiisai .z-heya { cursor: pointer; } .mz-chiisai .z-heya:hover rect { fill: var(--akari); } .mz-chiisai .z-heya[data-ima] rect { fill: var(--iro-hikari); }
+.mz-chiisai { display: block; width: 100%; height: auto; margin-bottom: var(--shaku); opacity: 0; } .mokuji-hatsu .mz-chiisai, html:not(.egaku) .mz-chiisai { opacity: 1; } .mz-chiisai .z-heya { cursor: pointer; } .mz-chiisai .z-heya rect { fill: var(--iro-hikage); } .mz-chiisai .z-heya:hover rect { fill: var(--akari); } .mz-chiisai .z-heya[data-ima] rect { fill: var(--iro-hikari); }
 .mz-chiisai .z-ha6 { stroke-width: 10; } .ie-zu .z-ha6 { stroke-width: 6; }
 
 /* ── 節＝部屋。境目は、墨の壁と、藍の扉 ─────────────────────────
    壁の影は左上へ。戸口は1間。入るときに、扉が90度ひらく（蝶番は左） */
 .d-hon { counter-reset: s; }
 .s2 { position: relative; padding: calc(var(--ken) * 1.75) 0 calc(var(--ken) * 1.5); }
-.d-hon > .s2::before, .d-hon > .s2::after, .kabe::before, .kabe::after { --k: 13px; content: ""; position: absolute; top: calc(var(--k) * -1); height: calc(var(--k) + var(--atsumi)); background: linear-gradient(rgba(23, 24, 27, .15) var(--k), var(--sumi) 0); pointer-events: none; }
-.d-hon > .s2::before, .kabe::before { right: 100%; width: 100vw; clip-path: polygon(0 0, calc(100% - 15px) 0, 100% var(--k), 100% 100%, 0 100%); }
-.d-hon > .s2::after, .kabe::after { left: calc(var(--ken) - 15px); right: 0; clip-path: polygon(0 0, calc(100% - 15px) 0, 100% var(--k), 100% 100%, 15px 100%, 15px var(--k)); }
+.d-hon > .s2::before, .d-hon > .s2::after, .kabe::before, .kabe::after { --k: 16px; content: ""; position: absolute; top: calc(var(--k) * -1); height: calc(var(--k) + var(--atsumi)); background: linear-gradient(rgba(70, 86, 110, .25) var(--k), var(--sumi) 0); pointer-events: none; }
+.d-hon > .s2::before, .kabe::before { right: 100%; width: 100vw; clip-path: polygon(0 0, calc(100% - 33px) 0, 100% var(--k), 100% 100%, 0 100%); }
+.d-hon > .s2::after, .kabe::after { left: calc(var(--ken) - 33px); right: 0; clip-path: polygon(0 0, calc(100% - 33px) 0, 100% var(--k), 100% 100%, 33px 100%, 33px var(--k)); }
 .s-to { position: absolute; left: 0; top: 0; width: var(--ken); height: var(--ken); background: radial-gradient(circle at 0 0, transparent calc(var(--ken) - 1.4px), var(--ao) calc(var(--ken) - 1px), var(--ao) calc(var(--ken) - .4px), transparent var(--ken)); pointer-events: none; }
 .s-to::before { content: ""; position: absolute; left: 0; top: 1px; width: var(--ken); height: calc(var(--atsumi) - 2px); background: var(--ao); transform-origin: 3px 50%; transform: rotate(90deg); }
 .js .s-to::before { transform: none; transition: transform var(--t6) var(--shizuka); } .js .s-to { background-size: 100% 0; background-repeat: no-repeat; transition: background-size var(--t6) var(--shizuka); } .js .s-to[data-aita] { background-size: 100% 100%; } .js .s-to[data-aita]::before { transform: rotate(90deg); }
@@ -185,7 +185,7 @@ a[data-yonda] .s-dai, .ie-ichiran a[data-yonda] { color: var(--usu); }
 
 /* 図面（kata/zuhin.mjs の zumen が出す。手で描くときも、この名前を使う）
    .zy 床　.za 明るい床　.zk 壁の切り口　.zg 影　.zt 扉　.zo 弧　.ze 通る道　.zd 寸法線　.zc 寸法の端　.z-mado 窓　.zn 部屋の名　.zs そえる字 */
-.zy { fill: var(--iro-yuka); } .za { fill: var(--iro-hikari); } .zk { fill: var(--sumi); } .zg { fill: var(--sumi); fill-opacity: .15; } .zt { fill: none; stroke: var(--ao); stroke-width: 5; } .zo { fill: none; stroke: var(--ao); stroke-width: 1; vector-effect: non-scaling-stroke; } .ze { fill: none; stroke: var(--sumi); stroke-width: 1.5; stroke-dasharray: 9 6; } .zd path { fill: none; stroke: var(--sumi); stroke-width: 1; stroke-opacity: .5; } .zd .zc { stroke-width: 1.5; stroke-opacity: 1; } .zn, .zs { text-anchor: middle; fill: var(--sumi); font-weight: 700; } .zs { font-weight: 400; fill: var(--usu); }
+.zy { fill: var(--iro-yuka); } .za { fill: var(--iro-hikari); } .zk { fill: var(--sumi); } .zg { fill: var(--iro-kage); fill-opacity: .25; } .zt { fill: none; stroke: var(--ao); stroke-width: 5; } .zo { fill: none; stroke: var(--ao); stroke-width: 1; vector-effect: non-scaling-stroke; } .ze { fill: none; stroke: var(--sumi); stroke-width: 1.5; stroke-dasharray: 9 6; } .zd path { fill: none; stroke: var(--sumi); stroke-width: 1; stroke-opacity: .5; } .zd .zc { stroke-width: 1.5; stroke-opacity: 1; } .zn, .zs { text-anchor: middle; fill: var(--sumi); font-weight: 700; } .zs { font-weight: 400; fill: var(--usu); }
 .z-tobira .zt { transform-origin: var(--c, 0 0); transition: transform var(--t6) var(--shizuka); } .z-tobira .zo { transition: opacity var(--t6) var(--shizuka); } .js [data-tobira]:not([data-aita]) > .zt { transform: rotate(var(--m, 0deg)); } .js [data-tobira]:not([data-aita]) > .zo { opacity: 0; }
 svg.zumen { display: block; width: 100%; height: auto; overflow: visible; } .kara { display: block; width: 100%; height: 100%; }
 
@@ -195,7 +195,7 @@ svg.zumen { display: block; width: 100%; height: auto; overflow: visible; } .kar
 .r-card > svg:not([class]), .b-dan summary > svg[preserveAspectRatio], .m-ito:has(mask) { display: none; }
 /* 描き起こす前の図：字だけの並びは、壁でつながった部屋の列にする（描き起こすときは buhin.zu で差し替える） */
 :where(.b-zu:not(.b-danzu, .b-kurabezu)) > :where(ol, ul):where(:not([class])) { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); overflow: hidden; border: 2px solid var(--sumi); background: var(--iro-yuka); font-size: 15px; } :where(.b-zu:not(.b-danzu, .b-kurabezu) > :is(ol, ul):not([class])) > :where(li) { padding: 12px 14px; outline: 1px solid var(--sumi); } :where(.b-zu:not(.b-danzu, .b-kurabezu) > :is(ol, ul):not([class]) + :is(ol, ul):not([class])) { border-top: 0; } :where(.b-zu:not(.b-danzu, .b-kurabezu) > p:not([class], :last-child)) { margin-bottom: 10px; } :where(.b-zu > ol:not([class])) + :where(p:not([class])) { margin-top: 10px; } :where(.b-zu > dl:not([class])) { margin-bottom: 10px; font-size: 15px; } :where(.b-zu > dl:not([class]) > div) { display: flex; gap: 1em; } :where(.b-zu small) { font-size: 13px; }
-.b-zu svg { --acc: var(--sumi); --gold: var(--sumi); } .m-variance .z-pc > svg:not([class]) { max-width: calc(var(--ken) * 4.5); }
+.b-zu svg { --fg1: var(--usu); --line: var(--sumi); --acc: var(--sumi); --gold: var(--sumi); } .m-variance .z-pc > svg:not([class]) { max-width: calc(var(--ken) * 4.5); }
 :is(.m-venn .c, .m-junban svg:not([class]) circle) { fill: var(--iro-hikari); fill-opacity: .6; stroke: var(--sumi); stroke-width: 2; vector-effect: non-scaling-stroke; } .m-junban svg:not([class]) circle.s { fill: var(--sumi); fill-opacity: 1; } .m-junban svg:not([class]) path { fill: none; stroke: var(--sumi); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .m-venn .tgv { fill: none; } .m-venn .k { fill: var(--sumi); } .m-venn .tt { font-size: 20px; font-weight: 700; } .m-venn .en { font-size: 32px; font-weight: 700; }
 .b-kubari { background: var(--iro-yuka); border: 2px solid var(--sumi); padding: calc(var(--shaku) * 1.75) calc(var(--shaku) * 2); line-height: 1.8; } .b-kubari p + p { margin-top: 6px; } .b-kubari p:has(> a) { margin-block: 14px; } .b-kubari a { padding-block: 13px; background-position: 0 calc(13px + 1.23em); font-weight: 700; word-break: auto-phrase; }

@@ -55,21 +55,22 @@ const VT = `#version 300 es
 layout(location=1) in vec4 r; uniform vec4 cam; uniform float ji; out vec2 wp;
 void main(){ vec2 c = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1)); wp = ji > .5 ? c*cam.xy*2. : r.xy + c*r.zw; vec2 g = wp/cam.xy - 1.; gl_Position = vec4(g.x, -g.y, ji > .5 ? .9999 : .9997, 1.); }`;
 const FT = `#version 300 es
-precision highp float; in vec2 wp; out vec4 o; ${IRO} uniform sampler2D tI; uniform vec4 mI; uniform float ji, utsu, yr, obi; uniform vec3 yubi;
+precision highp float; in vec2 wp; out vec4 o; ${IRO} uniform sampler2D tI; uniform vec4 mI; uniform float ji, utsu, yr, obi, obk; uniform vec3 yubi;
 void main(){
   vec3 L = normalize(hi), n = vec3(0., 0., 1.); vec2 p = wp;
   if (yubi.z != 0.) { vec2 a = wp - yubi.xy, b = wp - (cam.xy*2. - yubi.xy); float s2 = yr*yr, ga = exp(-dot(a, a)/(2.*s2)), gb = exp(-dot(b, b)/(2.*s2)), h = yubi.z*(gb - ga); vec2 dh = yubi.z*(a*ga - b*gb)/s2; p = cam.xy + (wp - cam.xy)*(1. - h/cam.z*2.2); n = normalize(vec3(-dh*2.4, 1.)); }
   vec2 q = (p - mI.xy)/max(mI.zw, vec2(1.)), u = p/oo; float r; vec2 g = vec2(0.);
-  if (ji > .5) { vec3 a = texture(tO, u).rgb, b = texture(tU, u).rgb; r = utsu <= 0. ? a.r : utsu >= 1. ? b.r : wp.y < obi || wp.y > cam.y*2. - obi ? (utsu < .5 ? a.r : b.r) : kawari(a, b, utsu); if (oshi > 0.) g = (kobo(tO, p)*(1. - smoothstep(0., .42, utsu)) + kobo(tU, p)*smoothstep(.5, 1., utsu))*mix(.39, .57, r)*oshi; } else r = texture(tD, u).b;
+  if (ji > .5) { vec3 a = texture(tO, u).rgb, b = texture(tU, u).rgb; r = utsu <= 0. ? a.r : utsu >= 1. ? b.r : wp.y < obi || wp.y > cam.y*2. - obi ? (utsu < .5 ? a.r : b.r) : kawari(a, b, utsu); if (oshi > 0.) g = (kobo(tO, p)*(1. - smoothstep(0., .42, utsu)) + kobo(tU, p)*smoothstep(.5, 1., utsu))*mix(.39, .57, r)*oshi; } else { r = texture(tD, u).b; if (wp.y < obi && wp.x < cam.x) { vec3 w = texture(tO, u).rgb; r = mix(r, 1. - r, abs(w.r - w.b)); } }
   float sh = akarusa(n, L, r, 1. - n.z); vec3 c = mix(ai, ka, r)*sh*seni(p, g, n, vec3(1., 0., 0.), vec3(0., 1., 0.), L, r, sh, 1. - n.z);
   if (mI.z > 0. && q.x > 0. && q.y > 0. && q.x < 1. && q.y < 1.) c = texture(tI, q).rgb;
-  o = vec4(c*kage(wp, 0.), 1.);
+  o = vec4(c*(obk < .5 && (wp.y < obi || wp.y > cam.y*2. - obi) ? 1. : kage(wp, 0.)), 1.);
 }`;
 const FS = `#version 300 es
 precision highp float; in vec3 vp, vn, vx, vy; in vec2 vF, vB; flat in float men; in float vh; flat in vec4 vr; flat in vec2 jf; out vec4 o; ${IRO}
-uniform vec4 mO, mU;
+uniform vec4 mO, mU; uniform float obi;
 bool mado(vec4 m, vec2 p){ return m.z > 0. && p.x > m.x && p.y > m.y && p.x < m.x + m.z && p.y < m.y + m.w; }
 void main(){
+  float sy = oo.y - gl_FragCoord.y/d; if ((sy < obi || sy > oo.y - obi) && vr.y > obi - 1. && vr.y + vr.w < oo.y - obi + 1.) discard;      // 返る紙は、上下の帯の下をくぐる
   vec3 L = normalize(hi); vec2 e = vec2(.75/d), F = clamp(vF, vr.xy + e, vr.xy + vr.zw - e), B = clamp(vB, vr.xy + e, vr.xy + vr.zw - e);
   bool kaeri = normalize(vn).z < 0.; vec3 n = normalize(vn);
   if (men > 1.5) {                                  // 断面：藍と紙の合紙
@@ -81,8 +82,9 @@ void main(){
   if (mado(kaeri ? mU : mO, kaeri ? B : F)) discard;
   vec3 t = u ? texture(tU, p/oo, -.4).rgb : texture(tO, p/oo, -.4).rgb; float r = t.r;
   if (!u && jf.y > 0.) r = kawari(t, texture(tU, p/oo, -.4).rgb, jf.y);
+  bool fuda = vr.x < 1. && vr.y + vr.w < obi + 1.; if (fuda) { vec2 q = vec2(gl_FragCoord.x/d, sy); vec3 w = texture(tO, q/oo).rgb; r = mix(t.b, 1. - t.b, all(lessThan(q, vr.xy + vr.zw)) ? abs(w.r - w.b) : 0.); }
   float kt = 1. - abs(n.z), sh = akarusa(n, L, r, kt);
-  vec2 g = oshi > 0. ? (u ? kobo(tU, p) : kobo(tO, p)*(1. - smoothstep(0., .42, jf.y)))*mix(.39, .57, r)*oshi : vec2(0.);
+  vec2 g = oshi > 0. && !fuda ? (u ? kobo(tU, p) : kobo(tO, p)*(1. - smoothstep(0., .42, jf.y)))*mix(.39, .57, r)*oshi : vec2(0.);
   vec3 c = mix(ai, ka, r)*sh*seni(p, g, n, tx, ty, L, r, sh, kt);
   vec3 v = normalize(vec3(cam.xy - vp.xy, cam.z - vp.z)), hv = normalize(L + v); float sp = pow(max(dot(n, hv), 0.), 22.)*kt*mix(.30, .10, r);
   o = vec4((c + sp)*kage(vp.xy, vp.z), 1.);
@@ -179,9 +181,9 @@ export function kami(canvas, opt = {}) {
     [[1, o], [2, u || o], [3, kg[0].t], [4, tS], [6, td || u || o]].forEach(([i, t]) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); }); if (hito) { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, hito.tex); }
     const iro = Q => { gl.uniform3f(Q.u.ai, ...me.ai); gl.uniform3f(Q.u.ka, ...me.ka); gl.uniform1i(Q.u.tK, 3); gl.uniform1i(Q.u.tS, 4); gl.uniform1i(Q.u.tO, 1); gl.uniform1i(Q.u.tU, 2); if (Q.u.tD) gl.uniform1i(Q.u.tD, 6); gl.uniform4f(Q.u.cam, ...cam); gl.uniform3f(Q.u.hi, ...hi); gl.uniform2f(Q.u.oo, W, H); gl.uniform1f(Q.u.d, D); gl.uniform1f(Q.u.oshi, oshi); };
     const nashi = [0, 0, 0, 0];
-    gl.useProgram(T.p); iro(T); gl.uniform1i(T.u.tI, 5); gl.uniform4f(T.u.mI, ...(hito ? hito.r : nashi)); gl.uniform1f(T.u.utsu, utsu); gl.uniform1f(T.u.obi, me.obi); gl.uniform3f(T.u.yubi, ...yubi); gl.uniform1f(T.u.yr, Math.min(W, H)*.16);
+    gl.useProgram(T.p); iro(T); gl.uniform1i(T.u.tI, 5); gl.uniform4f(T.u.mI, ...(hito ? hito.r : nashi)); gl.uniform1f(T.u.utsu, utsu); gl.uniform1f(T.u.obi, me.obi); gl.uniform1f(T.u.obk, mai.some(m => m.y < me.obi - 1 || m.y + m.h > H - me.obi + 1) ? 1 : 0); gl.uniform3f(T.u.yubi, ...yubi); gl.uniform1f(T.u.yr, Math.min(W, H)*.16);
     gl.bindVertexArray(vs); gl.uniform1f(T.u.ji, 1); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 1); if (ns2) { gl.uniform1f(T.u.ji, 0); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, ns2); }
-    if (n) { kata(P); iro(P); gl.uniform4f(P.u.mO, ...(hito?.omote ? hito.r : nashi)); gl.uniform4f(P.u.mU, ...(hito?.ura ? hito.r : nashi)); gl.bindVertexArray(A.va); gl.drawElementsInstanced(gl.TRIANGLES, A.n, gl.UNSIGNED_SHORT, 0, n); }
+    if (n) { kata(P); iro(P); gl.uniform1f(P.u.obi, me.obi); gl.uniform4f(P.u.mO, ...(hito?.omote ? hito.r : nashi)); gl.uniform4f(P.u.mU, ...(hito?.ura ? hito.r : nashi)); gl.bindVertexArray(A.va); gl.drawElementsInstanced(gl.TRIANGLES, A.n, gl.UNSIGNED_SHORT, 0, n); }
     gl.bindVertexArray(null);
   }
   return me;

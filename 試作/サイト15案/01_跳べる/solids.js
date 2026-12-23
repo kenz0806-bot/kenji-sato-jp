@@ -60,7 +60,7 @@ void main(){
   vec2 q = vec2(vW.x - uB.x - (b + uK.w) * uK.x, vW.z - uB.z - (b + uK.w) * uK.y), t = vec2(q.x / 40. + .5, q.y / 20. + .5);
   vec3 s = mix(texture(uNe, t).rgb, texture(uKage, t).rgb, uTat); float ks = mix(mix(s.r, s.g, k1), s.b, k2) * uK.z;
   float ti = texture(uKage, vec2((vW.x - uB.x) / 40. + .5, (vW.z - uB.z) / 20. + .5)).a * exp(-b * 1.6) * uTat;   // 触れている所
-  vec4 c = vec4(AI * .55, 1.) * (1. - (1. - ks) * (1. - ti * .62));   // 影も藍
+  vec4 c = vec4(AI * .7, 1.) * (1. - (1. - ks) * (1. - ti * .62));   // 影も藍
   c = c + vec4(AI, 1.) * men * (1. - c.a);
   // 数字
   if (uKoi.w > .003) { float m = texture(uMoji, vec2(vW.x / (uHan.x * 2.) + .5, vW.z / (uHan.y * 2.) + .5)).r * uKoi.w; c = mix(c, vec4(.42, .5, .62, 1.), m); }
@@ -79,20 +79,22 @@ void main(){ vec3 c = vec3(uJ.x, uJ.y, 0.), p = aP - c; p *= vec3(uJ.z, uR.w, uJ
   vec3 q = vec3(uJ.x, 0., 0.) + m * p; mat3 g = ry(uR.y) * rx(-uR.x); vW = g * q + uO; vN = g * (m * aN); vL = aP; vA = aA; gl_Position = uP * vec4(vW, 1.); }`;
 const KAI_F = `#version 300 es
 precision highp float; in vec3 vN, vW, vL; in float vA; out vec4 o; uniform vec3 uE, uB; uniform vec2 uHan; uniform float uQ, uD, uTat, uUtsu; ${SEN}
-const vec3 AI = vec3(.0030, .0762, .3515);
+const vec3 KAGE = vec3(.0012, .040, .215), HIKARI = vec3(.0080, .160, .640);
 float hako(vec3 r, vec3 c, vec2 h, float b){ vec3 d = normalize(c), x = normalize(cross(vec3(0.,1.,0.), d)), y = cross(d, x); float z = dot(r, d); if (z <= 0.) return 0.; vec2 p = abs(vec2(dot(r, x), dot(r, y)) / z) - h; return (1. - smoothstep(-b, b, p.x)) * (1. - smoothstep(-b, b, p.y)); }
 void main(){
   vec3 N = normalize(vN), V = normalize(uE - vW), R = reflect(-V, N); float nv = max(dot(N, V), 0.), h = clamp((vW.y - uB.y) / 8.5, 0., 1.);
   // 白い部屋の光：上の大きな面、左奥の強い光、手前のやわらかい光、下の白いシートの照り返し
-  float ue = N.y * .5 + .5, oku = max(dot(N, normalize(vec3(-.42, .8, -.44))), 0.), mae = max(dot(N, normalize(vec3(-.55, .25, .8))), 0.), shita = (1. - ue) * (1. - h) * (1. - h);
-  float d = .26 + .30 * ue + .62 * oku + .56 * mae + .34 * shita;
+  float ue = N.y * .5 + .5, oku = max(dot(N, normalize(vec3(-.42, .8, -.44))), 0.), shita = (1. - ue) * (1. - h) * (1. - h);
+  vec3 l = vec3(uB.x - 13., 13., 15.) - vW; float mae = mix(max(dot(N, normalize(vec3(-.55, .25, .8))), 0.), max(dot(N, normalize(l)), 0.) * 420. / dot(l, l), .7);   // 左の手前にある、大きな窓
+  float d = .22 + .26 * ue + .60 * oku + .48 * mae + .30 * shita;
   d *= mix(.62, 1., smoothstep(-.02, .10, h));                                          // 足もと
-  float A = vA * vA * .5 + vA * .5; vec3 c = AI * d * mix(.14, 1., A);
+  float A = vA * vA * .5 + vA * .5; A = mix(A, 1., smoothstep(.12, .75, N.z) * .8); vec3 c = mix(KAGE, HIKARI, smoothstep(.16, 1.35, d)) * mix(.42, 1., A);
   // 映り込み：正面には遠くの床の光と網、角と上の面には部屋の光
   float F = .07 + .5 * pow(1. - nv, 5.), sora = hako(R, vec3(-.5, .9, .35), vec2(.75, .42), .35) * .9 + hako(R, vec3(-1., .35, .3), vec2(.3, .8), .3) * .5 + .16;
   float obi = exp(-pow((R.y + .10) / .075, 2.)) * (.75 + .5 * smoothstep(.2, -.5, R.x));   // 床の果ての、明るい帯
-  if (R.y < -.01 && uUtsu > 0.) { float t = (uB.y - vW.y) / R.y; vec2 p = vW.xz + R.xz * t, g = vec2((p.x + uHan.x) / ${masume[0].toFixed(1)}, p.y + uHan.y), a = ito2(g, vec2(1.4) * uQ); float usu = exp(-t * .07); sora = mix(.2, 1. - max(a.x, a.y) * .9, usu * uUtsu * .8); }
-  c += mix(vec3(.06, .40, 1.), vec3(.55, .82, 1.), smoothstep(.08, .4, F)) * (sora + obi * 1.5) * F * mix(.25, 1., A);
+  if (R.y < -.01 && uUtsu > 0.) { float t = (uB.y - vW.y) / R.y; vec2 p = vW.xz + R.xz * t, g = vec2((p.x + uHan.x) / ${masume[0].toFixed(1)}, p.y + uHan.y), a = ito2(g, vec2(1.4) * uQ); float usu = exp(-t * .07); sora = mix(.2, 1. - max(a.x, a.y) * .4, usu * uUtsu * .8); }
+  c += mix(vec3(.06, .40, 1.), vec3(.30, .66, 1.), smoothstep(.08, .4, F)) * (sora + obi * 1.5) * F * mix(.25, 1., A);
+  c += vec3(.32, .60, 1.) * pow(max(dot(N, normalize(normalize(l) + V)), 0.), 50.) * mix(.05, .46, smoothstep(.004, .05, length(fwidth(N)))) * mix(.4, 1., A);   // 角だけを走る、細い光
   o = vec4(pow(clamp(c, 0., 1.), vec3(1. / 2.2)), 1.); }`;
 
 /* 影の元。形を床に倒して、3段にぼかす */
@@ -158,7 +160,7 @@ export function butai(canvas, han) {
         g.enable(g.BLEND); g.stencilFunc(g.EQUAL, 1, 255); g.stencilOp(g.KEEP, g.KEEP, g.KEEP); g.depthMask(false); g.bindVertexArray(va); men([s.koi[0], s.koi[1], s.koi[2] * .4], 0); g.uniform1f(A.u.uFuchi, s.fuchi); g.uniform1f(A.u.uZen, s.zen); g.uniform4f(A.u.uS, w, d, 0, 0); g.drawElements(g.TRIANGLES, ix.length, g.UNSIGNED_INT, 0); g.depthMask(true); g.disable(g.STENCIL_TEST); g.disable(g.DEPTH_TEST);
       }
       // 右下の、つまむ所。いつも正面を向いた四角
-      if (s.waku > .02 && s.waku !== undefined) { const p = [w / 2, 0, d / 2], v = [0, 1, 2, 3].map(k => P[k] * p[0] + P[k + 4] * p[1] + P[k + 8] * p[2] + P[k + 12]), X0 = (v[0] / v[3] * .5 + .5) * canvas.width, Y0 = (v[1] / v[3] * .5 + .5) * canvas.height; g.enable(g.SCISSOR_TEST); for (const [k, c1] of [[17, [1, 1, 1]], [13, [.0392, .3059, .6275]]]) { const e = Math.round(k * q * s.waku); g.scissor(Math.round(X0 - e / 2), Math.round(Y0 - e / 2), e, e); g.clearColor(...c1, 1); g.clear(g.COLOR_BUFFER_BIT); } g.disable(g.SCISSOR_TEST); }
+      if (s.tumami > .02) { const p = [w / 2, 0, d / 2], v = [0, 1, 2, 3].map(k => P[k] * p[0] + P[k + 4] * p[1] + P[k + 8] * p[2] + P[k + 12]), X0 = (v[0] / v[3] * .5 + .5) * canvas.width, Y0 = (v[1] / v[3] * .5 + .5) * canvas.height; g.enable(g.SCISSOR_TEST); for (const [k, c1] of [[17, [1, 1, 1]], [13, [.0392, .3059, .6275]]]) { const e = Math.round(k * q * s.tumami); g.scissor(Math.round(X0 - e / 2), Math.round(Y0 - e / 2), e, e); g.clearColor(...c1, 1); g.clear(g.COLOR_BUFFER_BIT); } g.disable(g.SCISSOR_TEST); }
       g.bindVertexArray(null);
     },
   };

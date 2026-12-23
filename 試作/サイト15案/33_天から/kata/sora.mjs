@@ -1,4 +1,4 @@
-// ページの高さと、頭の空。高さは字数から出す（1字＝0.1m）。だから、読み終えた高さが、次のページの頭の高さになる
+// ページの高さと、頭の空の値
 import gyoumu from './sora-gyoumu.mjs';
 import yomu from './sora-yomu.mjs';
 let memo = null;
@@ -20,7 +20,7 @@ export function sora(p, H) {
   // お問い合わせ：地上。何も刷らない紙の上に、本人だけ。着くと色が差す
   if (p.shurui === 'soudan') return { ue: 0, ten: [.5, -2.4], tane: 1, kurasa: [0, 0, 1], hikari: [], kumo: [], sawaru: 0, tate: 1, hito: { x: .62, y: .135, h: 1.12, kyori: .30, iro: 1 }, sp: { ue: 0, ten: [.5, -2.4], hikari: [], kumo: [], hito: { x: .66, y: .13, h: 1.22, kyori: .30, iro: 1 } } };
   const v = j || {}, m = takasa(H, p.name).ue, a = Math.min(1, m / 8421), r = H.tane(p.name), fu = (x, y) => +(x + (y - x) * r()).toFixed(4), x = v.x || .735, hashi = (KATA[p.shurui] || KATA.gyoumu)[1];
-  // 天の1点は動かない。低いページほど遠い。空の濃さも、高いほど濃い
+  // 空の値（高さから）
   const ten = v.ten || [+(x - .02 + .04 * r()).toFixed(3), +(-.18 - .9 * (1 - a)).toFixed(3)], ku = v.kurasa || [+(.12 + .12 * a).toFixed(3), +(.40 + .40 * a).toFixed(3), +(.24 + .20 * r()).toFixed(3)];
   const hikari = v.hikari || [[-1.2, hashi, .045, 1, 1], [x - .062 - fu(0, .02), x - .012, .02, .8], [x + .034, x + .062 + fu(0, .02), .016, .85], [x + .13 + fu(0, .03), x + .155 + fu(.0, .03), .014, .6]];
   // 雲：右上に厚い雲、左上に割れた端（道しるべの上まで。b は下の端のpx）、右下に受ける雲

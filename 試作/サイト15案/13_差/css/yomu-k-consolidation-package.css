@@ -25,9 +25,9 @@
 .sk-l p span { font-size: 15px; }
 .sk-ko { position: absolute; right: calc(var(--m) + 12px); top: 50%; transform: translateY(-50%); font-size: 17px; color: var(--sumi); }
 .sk-zu .sk-tsumami { position: absolute; left: calc(var(--m) - 22px); width: calc(var(--r) * 18 + 44px); top: 22px; height: calc(100% - 22px); margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: ew-resize; touch-action: pan-y; pointer-events: none; }
-.sk-tsumami::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 100%; pointer-events: auto; cursor: ew-resize; background: conic-gradient(from -45deg at 50% 100%, #fff 90deg, transparent 0) 50% 0 / 20px 10px no-repeat, linear-gradient(90deg, transparent 20.5px, var(--sumi) 20.5px 23.5px, transparent 23.5px) 0 14px no-repeat; }
+.sk-tsumami::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 100%; pointer-events: auto; cursor: ew-resize; background: conic-gradient(from -45deg at 50% 100%, var(--shiro) 90deg, transparent 0) 50% 0 / 20px 10px no-repeat, linear-gradient(90deg, transparent 20.5px, var(--sumi) 20.5px 23.5px, transparent 23.5px) 0 14px no-repeat; }
 .sk-tsumami::-webkit-slider-runnable-track { height: 100%; }
-.sk-tsumami::-moz-range-thumb { width: 44px; height: 100%; border: 0; border-radius: 0; pointer-events: auto; background: conic-gradient(from -45deg at 50% 100%, #fff 90deg, transparent 0) 50% 0 / 20px 10px no-repeat, linear-gradient(90deg, transparent 20.5px, var(--sumi) 20.5px 23.5px, transparent 23.5px) 0 14px no-repeat; }
+.sk-tsumami::-moz-range-thumb { width: 44px; height: 100%; border: 0; border-radius: 0; pointer-events: auto; background: conic-gradient(from -45deg at 50% 100%, var(--shiro) 90deg, transparent 0) 50% 0 / 20px 10px no-repeat, linear-gradient(90deg, transparent 20.5px, var(--sumi) 20.5px 23.5px, transparent 23.5px) 0 14px no-repeat; }
 .sk-ima { display: flex; align-items: baseline; gap: 18px; margin: 24px 0 36px; }
 .sk-ima output { font-size: clamp(32px, 4vw, 56px); line-height: 1.2; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .rk-bun .nb { text-indent: 0; }

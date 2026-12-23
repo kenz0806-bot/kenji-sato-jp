@@ -322,13 +322,15 @@ const HOKA = {
   },
   sitemap: (p, H) => {
     const dan = p.sections.map(s => { const b = s.blocks[0]; return `<section class="s s2 g-dan" data-setsu>${H.midashi(s)}<ul class="g-gyou" style="--n:${b.items.length}">${b.items.map(i => `<li>${H.a(i, null, { at: /^[a-z0-9-]+\.html/.test(i.href) ? { 'data-p': i.href.split('.')[0] } : {} })}</li>`).join('')}</ul><p class="g-kazu" aria-hidden="true">${b.items.length}</p></section>`; }).join('\n');
-    return `<header class="d-atama y-a y-sitemap" data-jibun>${H.michi(p)}<div class="y-dai">${H.dai1(p)}</div><div class="d-lead">${H.lead(p)}</div><form class="g-sagasu y-sousa" role="search" data-g><label for="g-q">言葉でしぼる</label><input id="g-q" type="search" autocomplete="off" enterkeyhint="search"><p role="status" class="g-status">42の行き先</p></form></header>\n<div class="d-hon g-hon">${dan}</div>\n${H.kanren(p)}\n${H.cta(p)}\n${H.tsugi(p)}`;
+    return `<header class="d-atama y-a y-sitemap" data-jibun>${H.michi(p)}<div class="y-dai">${H.dai1(p)}</div><div class="d-lead">${H.lead(p)}</div><form class="g-sagasu y-sousa" role="search" aria-label="言葉でしぼる" data-g><label for="g-q">言葉でしぼる</label><input id="g-q" type="search" autocomplete="off" enterkeyhint="search"><p role="status" class="g-status">42の行き先</p></form></header>\n<div class="d-hon g-hon">${dan}</div>\n${H.kanren(p)}\n${H.cta(p)}\n${H.tsugi(p)}`;
   },
   '404': (p, H) => `<header class="d-atama y-a y-404">${H.michi(p)}<div class="y-dai">${H.dai1(p)}</div><div class="d-lead">${H.lead(p)}<p class="n-chikai" hidden>近いページ <a href="sitemap.html">サイトマップ</a></p></div></header>\n${H.cta(p)}\n${H.tsugi(p)}`,
 };
 
 export const page = (p, H) => {
-  if (KIJI[p.name]) return musubi(yobi('yomu-kiji.css', `yomu-${p.name}.css`, 'yomu-kiji-sp.css') + KIJI[p.name](p, H).replace('<img src="img/profile.jpg"', '<img loading="lazy" src="img/profile.jpg"') + '\n' + yobi('yomu-kiji.js'), H, p);
+  if (KIJI[p.name]) return musubi(yobi('yomu-kiji.css', `yomu-${p.name}.css`, 'yomu-kiji-sp.css') + KIJI[p.name](p, H).replace('<img src="img/profile.jpg"', '<img loading="lazy" src="img/profile.jpg"')
+    .replace('>自主点検表をダウンロード（PDF）</a>', '><span class="y-nw">自主点検表を</span><wbr><span class="y-nw">ダウンロード（PDF）</span></a>')
+    .replace(/<dt>([^<]*　)(\d[\d,]*万円)<\/dt>/g, '<dt>$1<span class="y-nw">$2</span></dt>') + '\n' + yobi('yomu-kiji.js'), H, p);
   if (MIHON[p.name]) return musubi(yobi('yomu-mihon.css') + MIHON[p.name](p, H) + '\n' + yobi('yomu-mihon.js'), H, p);
   return musubi(HOKA[p.name] ? HOKA[p.name](p, H) : H.main(p), H, p);
 };

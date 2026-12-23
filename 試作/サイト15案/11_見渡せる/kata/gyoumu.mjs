@@ -1,7 +1,9 @@
 // 業務の側の型：業務の一覧・業務12枚・代表と事務所・社外監査役・お問い合わせ
 // どのページも、最初の画面に「そのページの紙の並び」を1つ持つ。紙の幅は、その項目の字の量から決める
 import { kire, kami } from './bubun.mjs';
-/* css/gyoumu.css の並び。見出しと、そこから始まる名前（重さのため、css には大きな見出しだけを置く）
+/* css は2枚ずつ読む。どのページにも＝css/gyoumu.css（head に入る）。続けて、業務の一覧と12枚＝css/gyoumu-zu.css か、代表・事務所・社外監査役・相談＝css/gyoumu-hito.css（main の頭に入る）。
+   片方の側だけで使う見た目は、その側の css に書く。両方で使う見た目を、片方の css の指定より後に効かせたいときは、両方の css の同じ場所に書く。
+   見出しと、そこから始まる名前（css には大きな見出しだけを置く）
    道具＝dg-saki　決算＝a-closing-improvement　一覧＝sn　J-SOX＝dn　IPO＝ki　連結＝at-bu　内部監査＝a-internal-audit　リース＝it-kami　社外CFO＝he　不正調査＝shizuka　AUP＝a-aup　AI＝sk-chu　全国・大阪＝ft-bu　進め方＝oku　残るもの＝tn-kashira　ご相談の場面＝ba　人と考え方＝k-hito　渡す＝wt　くわしく＝b-toi　相談の場所＝d-cta　関連＝kn　一覧の本文＝k-sanmai　3枚＝k-san　道具：直す順＝ns　道具：提出日＝ts-ba　3つの姿勢＝sn3　人のページ＝a-about　事務所について＝a-about　2枚の重なり＝ks　何もない部屋＝po-ba　経歴＝k-keireki　プロフィール＝pf-na　事務所案内＝a-office　候補者＝a-candidate　社外監査役＝a-auditor　就任のご相談＝a-outside-auditor　お問い合わせ＝a-contact　明朝＝sn-moji */
 export const css = ['css/gyoumu.css'];
 export const js = ['js/gyoumu.js'];
@@ -137,7 +139,7 @@ const ATAMA = {
   // 社外CFO：試算表の行のうち、何かを決められる数字だけが、手前に残る
   'outside-cfo'(p, H) {
     const G = [['売上高', '128,400', '121,900', '131,000', 1], ['売上原価', '79,600', '74,100', '78,600', 0], ['売上総利益率', '38.0%', '39.2%', '40.0%', 1], ['人件費', '24,300', '23,800', '24,000', 1], ['旅費交通費', '1,140', '1,020', '1,100', 0], ['広告宣伝費', '3,200', '1,800', '2,000', 0], ['地代家賃', '2,600', '2,600', '2,600', 0], ['そのほかの経費', '7,690', '7,340', '7,500', 0], ['営業利益', '9,870', '11,240', '15,200', 1], ['売掛金の回収日数', '52日', '47日', '45日', 1], ['月末の預金残高', '61,300', '66,800', '65,000', 1]];
-    return `<div class="he-moji">${dai1(p, H)}${lead(p, H)}<p class="he-kotae" aria-live="polite"><b data-kazu aria-hidden="true">6</b><span><i class="ten" data-kazu>6</i>行を、次の会議の資料に載せる</span></p><p class="dg-saki"><a href="contact.html#form" data-okuru-kara="#heBun">この一覧を添えて相談する</a></p><p id="heBun" hidden></p></div><section class="bu-hako he" data-dougu="herasu" aria-label="会議の資料に残す数字を選ぶ"><p class="he-chu"><b>見た人が何かを決められる数字を、押して残す</b><span>試算表の例。会社も金額も架空です（千円）。</span></p><p class="he-retsu" aria-hidden="true"><span></span><span>当月</span><span>前月</span><span>予算</span></p><ol>${G.map(([n, a, z, y, on], k) => `<li><button type="button" aria-pressed="${on ? 'true' : 'false'}" data-na="${n}"><span class="he-na">${n}</span><span>${a}</span><span>${z}</span><span>${y}</span></button></li>`).join('')}</ol></section>${bunrei(H, 'cfo-2')}`;
+    return `<div class="he-moji">${dai1(p, H)}${lead(p, H)}<div class="he-soba"><p class="he-kotae" aria-live="polite"><b data-kazu aria-hidden="true">6</b><span><i class="ten" data-kazu>6</i>行を、次の会議の資料に載せる</span></p><p class="dg-saki"><a href="contact.html#form" data-okuru-kara="#heBun">この一覧を添えて相談する</a></p></div><p id="heBun" hidden></p></div><section class="bu-hako he" data-dougu="herasu" aria-label="会議の資料に残す数字を選ぶ"><p class="he-chu"><b>見た人が何かを決められる数字を、押して残す</b><span>試算表の例。会社も金額も架空です（千円）。</span></p><p class="he-retsu" aria-hidden="true"><span></span><span>当月</span><span>前月</span><span>予算</span></p><ol>${G.map(([n, a, z, y, on], k) => `<li><button type="button" aria-pressed="${on ? 'true' : 'false'}" data-na="${n}"><span class="he-na">${n}</span><span>${a}</span><span>${z}</span><span>${y}</span></button></li>`).join('')}</ol></section>${bunrei(H, 'cfo-2')}`;
   },
   // 不正調査：静かな3行。することと、避けること
   'fraud-investigation'(p, H) {
@@ -269,7 +271,8 @@ const soudan = (p, H) => H.main(p).replace('<header class="d-atama">', '<header 
 const TSUNAGU = /（?(?:J-SOX|pre-IPO|PwC Japan|\d+〜\d+分|\d+:\d+〜\d+:\d+|第\d+条|約\d+年間?|\d{4}年\d{1,2}月(?:\d{1,2}日)?)[、。）・]*/g;
 const tsunagu = html => { let soto = 0; return html.split(/(<[^>]+>)/).map((x, i, A) => { const m = x.match(/^<(\/?)(script|svg|textarea|select|style|nav)\b/); if (m) soto += m[1] ? -1 : 1; return x[0] === '<' || soto || (x.length < 14 && !/^<a (?!.*class=)/.test(A[i - 1] || '')) ? x : x.replace(TSUNAGU, '<span class="oz">$&</span>'); }).join(''); };
 
-export const page = (p, H) => tsunagu(peeji(p, H));
+const HITO = /^(about|office|profile|candidate|auditor|outside-auditor|contact)$/;
+export const page = (p, H) => `<link rel="stylesheet" href="css/gyoumu-${HITO.test(p.name) ? 'hito' : 'zu'}.css">\n${tsunagu(peeji(p, H))}`;
 const peeji = (p, H) => {
   P0 = p;
   if (p.name === 'services') return services(p, H);

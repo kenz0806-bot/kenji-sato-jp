@@ -43,7 +43,8 @@
 /* ── ここから下の場面は土台だけ（次の担当が作る） ── */
 .t-setsumei{margin:0 var(--haji) var(--m5) var(--migi);max-width:var(--hon)}
 .t-gyo{padding:var(--m5) 0;position:relative}
-.t-na{margin:0 var(--haji) var(--m3) var(--migi);font-size:var(--d3)}
+.t-na{margin:0 var(--haji) var(--m2) var(--migi);font-size:var(--d3)}
+.t-na a{display:inline-block;padding-block:8px}
 .t-jo{position:relative}
 .t-k{font-size:var(--d1);color:var(--hojo)}
 .t-kimeru{padding-top:var(--m6)!important}
@@ -59,6 +60,7 @@
   .t-hajime.d-men{--k:.72px;--th:58mm;--fh:calc(var(--haba0) / 7.77);height:calc(var(--y0) + var(--th) + 8mm);overflow:visible}
   .t-bun,.t-usui,.t-imi,.t-hoka,.t-dai .ten,#dougu{display:none!important}
   .t-copy{top:calc(var(--y0) - 1.116 * var(--fh))}
+  .t-jo .t-k{position:static;display:block;margin-left:var(--migi)}
 }
 
 @media screen and (max-width:899px){

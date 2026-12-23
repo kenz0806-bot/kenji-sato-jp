@@ -23,9 +23,11 @@ const g = gassyou(cv, {
     return { W: a.width, H: a.height, x: b.left - a.left, y: b.top - a.top, k: b.width / N.w, ue, yoru: tate() ? [a.width * .5, (m + ue) / 2, (m - ue) * .8, a.width * .9] : [a.width * .56, (98 + a.height - 130) / 2, a.height - 228, a.width * .74] };
   },
 });
-function yukaAwase() { if (!u.classList.contains('is-yoru')) return; const y = Math.max(0, Math.min(1, g.yoru())); u.classList.remove('is-mae'); u.classList.toggle('is-chikai', y < .1); u.style.setProperty('--k', tate() ? 1 : (K0 + (1 - K0) * (1 - y)).toFixed(4)); if (g.hikikitta()) { u.classList.remove('is-yoru', 'is-chikai'); u.style.removeProperty('--k'); } }
+// 引きはじめる前に、頭の字の下へ地の色を下ろしておく（枠や輪郭が、字の下を通らない）
+function obiAwase() { if (u.classList.contains('is-yoru')) u.style.setProperty('--obi', Math.max(0, Math.min(1, 1.1 - g.hikuMade() / .16)).toFixed(3)); }
+function yukaAwase() { if (!u.classList.contains('is-yoru')) return; const y = Math.max(0, Math.min(1, g.yoru())); u.classList.remove('is-mae'); u.classList.toggle('is-chikai', y < .1); u.style.setProperty('--k', tate() ? 1 : (K0 + (1 - K0) * (1 - y)).toFixed(4)); if (g.hikikitta()) { u.classList.remove('is-yoru', 'is-chikai'); u.style.removeProperty('--k'); u.style.removeProperty('--obi'); } }
 let hiita = false, tame = 0;                                  // 引き終えて、順にしゃべっているあいだは、1秒30コマで足りる
-kakari.push(dt => { if (!mieru || !hajimatta) return false; tame += dt; if (tame < .031 && g.hikikitta() && g.ima() < 0) return true; const on = g.tick(tame); tame = 0; if (!hiita && g.yoru() < 1) hiita = true; if (hiita) yukaAwase(); ueAwase(); return on; });
+kakari.push(dt => { if (!mieru || !hajimatta) return false; tame += dt; if (tame < .031 && g.hikikitta() && g.ima() < 0) return true; const on = g.tick(tame); tame = 0; obiAwase(); if (!hiita && g.yoru() < 1) hiita = true; if (hiita) yukaAwase(); ueAwase(); return on; });
 
 // 前へ出た1台に、リンクと行き先の札をそろえる
 let ue = -1;
@@ -60,17 +62,17 @@ if ('ResizeObserver' in window) new ResizeObserver(() => { const m = moji.offset
 let rt = 0, W0 = innerWidth, H0 = innerHeight;
 addEventListener('resize', () => { if (innerWidth === W0 && Math.abs(innerHeight - H0) < 120 && semai()) return; W0 = innerWidth; H0 = innerHeight; clearTimeout(rt); rt = setTimeout(() => { g.resize(); g.tick(1e-6); ue = -1; okosu(); }, 80); });
 new IntersectionObserver(E => { mieru = E[0].isIntersecting; if (mieru) okosu(); }).observe(u);
-d.addEventListener('ks:ugoki', e => { if (!e.detail) { u.classList.remove('is-yoru', 'is-mae'); u.style.removeProperty('--k'); g.seishi(); g.tick(1e-6); } });
+d.addEventListener('ks:ugoki', e => { if (!e.detail) { u.classList.remove('is-yoru', 'is-mae'); u.style.removeProperty('--k'); u.style.removeProperty('--obi'); g.seishi(); g.tick(1e-6); } });
 
 // ── 頭の地の色を、いまの場面にそろえる
 const atama = $('[data-atama]'), IRO = { lemon: ['--lemon'], fuji: ['--fuji'], momo: ['--momo'], mint: ['--mint'], sora: ['--sora'], kami: ['--kami'], sumi: ['--sumi2'] }, bamen = $$('[data-ji]', $('#main'));
 let iro = '';
-function atamaIro() { const y = 58; let n = 'lemon'; for (const b of bamen) { const r = b.getBoundingClientRect(); if (r.top <= y && r.bottom > y) n = b.dataset.ji; } if (n === iro) return; iro = n; atama.style.setProperty('--ji', `var(${IRO[n][0]})`); atama.classList.toggle('is-yoru-ji', n === 'sumi'); }
+function atamaIro() { const y = 58; let n = 'lemon'; for (const b of bamen) { const r = b.getBoundingClientRect(); if (r.top <= y && r.bottom > y) n = b.dataset.ji; } if (n === iro) return; iro = n; atama.style.setProperty('--ji', `var(${IRO[n][0]})`); atama.classList.toggle('is-yoru-ji', n === 'sumi' || n === 'fuji'); }
 addEventListener('scroll', atamaIro, { passive: true }); atamaIro();
 
 // ── 代表のまわりへ、声が集まる
 {
-  const A = $$('.a-koe li'); const o = new IntersectionObserver(E => { let n = 0; E.forEach(x => { if (!x.isIntersecting) return; o.unobserve(x.target); if (!ugoki()) return; const li = x.target, i = A.indexOf(li), r = li.getBoundingClientRect(), hidari = r.left + r.width / 2 < innerWidth / 2; li.style.setProperty('--n', n++); li.style.setProperty('--dx', (hidari ? -1 : 1) * (hidari ? r.right + 20 : innerWidth - r.left + 20) + 'px'); li.style.setProperty('--dr', (hidari ? -1 : 1) * (5 + i % 3 * 3) + 'deg'); li.classList.add('is-kuru'); li.addEventListener('animationend', () => li.classList.remove('is-kuru'), { once: true }); }); }, { threshold: 0 });
+  const A = $$('.a-koe li'); const o = new IntersectionObserver(E => { let n = 0; E.forEach(x => { if (!x.isIntersecting) return; o.unobserve(x.target); if (!ugoki()) return; const li = x.target, i = A.indexOf(li), r = li.getBoundingClientRect(), hidari = r.left + r.width / 2 < innerWidth / 2; li.style.setProperty('--n', n++); li.style.setProperty('--dx', (hidari ? -1 : 1) * Math.max(0, Math.min(84, (hidari ? r.left : innerWidth - r.right) - 14)) + 'px'); li.style.setProperty('--dr', (hidari ? -1 : 1) * (3 + i % 3 * 2) + 'deg'); li.classList.add('is-kuru'); li.addEventListener('animationend', () => li.classList.remove('is-kuru'), { once: true }); }); }, { threshold: 0 });
   A.forEach(li => { if (li.getBoundingClientRect().top > innerHeight) o.observe(li); });
 }
 

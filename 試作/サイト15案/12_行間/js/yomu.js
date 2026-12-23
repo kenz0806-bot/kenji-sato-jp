@@ -109,6 +109,27 @@
   // ── 写す・相談へ渡す ──
   $$('[data-utsu]').forEach(function (b) { b.addEventListener('click', function () { var t = $(b.getAttribute('data-utsu')), s = b.parentNode.querySelector('.dg-shi'); KS.utsusu(t.value, t).then(function () { s.textContent = '写しました。'; }, function () { s.textContent = '選んだ文を写してください。'; t.select(); }); setTimeout(function () { s.textContent = ''; }, 3200); }); });
 
+  // 何段かで立っている見出しは、1段目の右の端に、次の段の最初の字がのぞかないようにする。つぶれて1本になるときは、続きとして現れる
+  if (MA && MA.Gyo) { var gyoE = MA.Gyo.prototype.egaku; MA.Gyo.prototype.egaku = function () {
+    var ug = gyoE.apply(this, arguments), n = this.el.length, s = n > 1 && this.k === 0 && !this.v;
+    if (this._shimau !== s) { this._shimau = s; for (var c = this.el[0].children, i = 1; i < c.length; i++) c[i].style.visibility = s ? 'hidden' : ''; }
+    return ug;
+  }; }
+
+  // 「戻る」で来たら、読んでいた文を、読んでいた高さに置く。畳んだ中の文なら、開けてから。さわったらやめる
+  (function () {
+    var K = 'y' + location.pathname, nv = performance.getEntriesByType('navigation')[0], s = '', te = false, aketa = false, t0 = performance.now(), L = function () { return $$('.s-naka :is(p,li,dt,dd,h3,summary):not([data-dg] *)'); };
+    try { s = nv && nv.type === 'back_forward' && sessionStorage.getItem(K) || ''; } catch (e) { /* しまえないだけ */ }
+    addEventListener('pagehide', function () { var a = L(), i = a.findIndex(function (x) { var r = x.getBoundingClientRect(); return r.height && r.top > innerHeight * .3; }); try { sessionStorage.setItem(K, i < 0 || scrollY < 200 ? '' : i + ' ' + a[i].getBoundingClientRect().top); } catch (e) { /* しまえないだけ */ } });
+    s = s.split(' '); var x = s[1] && L()[s[0]]; if (!x) return;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (k) { addEventListener(k, function () { te = true; }, { passive: true, once: true }); });
+    (function f() {
+      if (te || performance.now() - t0 > 2200) return; var r = x.getBoundingClientRect(), z = r.top - s[1], t = r.height ? null : x.closest('details:not([open])');
+      if (t && !aketa) { aketa = true; KABE.forEach(function (k) { k.t.forEach(function (y, i) { if (y.t === t) k.hiraku(i); }); }); if (!t.open) t.open = true; }
+      if (r.height && Math.abs(z) > 2) scrollBy({ top: z, behavior: 'instant' }); requestAnimationFrame(f);
+    })();
+  })();
+
   var machi = 0; function naosu() { KABE.forEach(function (K) { if (K.W !== K.el.clientWidth || K.sp !== hosoi()) K.hakaru(); }); }
   addEventListener('resize', function () { cancelAnimationFrame(machi); machi = requestAnimationFrame(naosu); }); d.addEventListener('ma:ji', function () { KABE.forEach(function (K) { K.hakaru(); }); });
   // 紙に出すときは、壁を全部開く。戻ったら、開いていた所だけに戻す

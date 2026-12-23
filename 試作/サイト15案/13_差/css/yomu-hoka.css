@@ -48,7 +48,7 @@
 @media (max-width: 999px) {
   /* 一覧：1本ずつ、場面の光と記事の光が重なる。読んでいる所の1組が、そろって白くなる */
   .jn-lead { margin-top: 10px; } .ya .jn { padding-top: 0; } .jn > .hk { display: none; }
-  .jn-gun { margin-top: 30px; } .jn-na { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 14px; padding: 0 22px 4px; --ji: var(--akari); --ji2: var(--akari); --sen: var(--sen-kabe); --waku: #fff; color: var(--ji); }
+  .jn-gun { margin-top: 30px; } .jn-gun:first-of-type { margin-top: 2px; } .jn-na { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 14px; padding: 0 22px 4px; --ji: var(--akari); --ji2: var(--akari); --sen: var(--sen-kabe); --waku: var(--shiro); color: var(--ji); }
   .jn-gun li { position: relative; margin-top: 8px; } .jn-gun li::before, .jn-gun li::after { content: ""; position: absolute; inset: 0; z-index: -1; mix-blend-mode: plus-lighter; background: url(../img/hidari.webp) 0 0 / 640px, var(--hi-g); background-blend-mode: multiply; clip-path: inset(0 9% calc(100% - var(--s, 38%) - 13px) 0); transition: clip-path .6s var(--kasanaru); } .jn-gun li::after { background-image: url(../img/migi.webp); background-color: var(--hi-m); clip-path: inset(calc(var(--s, 38%) + 1px) 0 0 9%); }
   .jn-gun li[data-ima]::before, .jn-gun li[data-ima]::after { clip-path: inset(0); }
   .jn-a { display: grid; grid-template-columns: minmax(0, 1fr) 78px; gap: 14px; padding: 13px 14px 14px 22px; } .jn-s { grid-column: 1 / -1; font-size: 15px; padding-right: 8%; } .jn-t { font-size: 19px; line-height: 1.5; padding-left: 20px; align-self: end; } .jn-a .ye { align-self: end; }

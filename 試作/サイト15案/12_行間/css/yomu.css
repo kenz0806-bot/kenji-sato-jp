@@ -3,7 +3,7 @@
 @supports (transition-timing-function:linear(0,1)){:root{--bane:linear(0,.0442,.1499,.2851,.4275,.5628,.6826,.7829,.863,.9239,.9679,.9979,1.0166,1.0269,1.0311,1.0312,1.0286,1.0247,1.0203,1.0159,1.0118,1.0083,1.0055,1.0033,1.0016,1.0005,1)}}
 
 /* ── 平たい字の行 ── */
-.g{display:block;width:100%;height:100%;overflow:hidden;font:900 100px var(--kabe);fill:var(--sumi);font-kerning:none;pointer-events:none} .g.sp{display:none}
+.g{display:block;width:100%;height:100%;overflow:hidden;font:900 100px var(--kabe);fill:var(--sumi);font-kerning:none;pointer-events:none} .g.sp{display:none} .g{-webkit-user-select:none;user-select:none} @media screen{.js .gyo-moto .nb{display:inline}}
 .gy{position:relative;display:block;flex:var(--h) 1 0;min-height:1px;overflow:hidden;color:var(--sumi);text-decoration:none;transition:flex-grow .62s var(--bane)} .gy .g{position:absolute;inset:0}
 .gy:focus-visible{outline-offset:-3px} .gy.sen1{background:var(--sumi)} .gy.sen1 .g{display:none}
 /* まだ決まっていない字・まだ確かめていない字は、中にも行間がある */
@@ -48,7 +48,7 @@
 /* 2027年：決まった字は黒、まだ案の字は白 */
 .e-ac{grid-template-rows:auto minmax(0,1fr)} .e-ac .e-f{grid-template-rows:minmax(0,1.3fr) minmax(0,2.3fr) minmax(0,1.1fr) minmax(0,1.3fr) minmax(78px,1fr) auto} .ac-hi{display:flex;flex-direction:column;min-height:0} .ac-n{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(8px,1.4vw,22px);min-height:0} .ac-an{grid-column:2} .ac-an .fu{padding-left:0}
 .e-tsuki{position:absolute;right:var(--fuchi);top:clamp(10px,2.6svh,26px);display:flex;align-items:center;gap:14px;font-size:14px}
-select{min-width:5.2rem;font:inherit;color:inherit;border:solid var(--sumi);border-width:6px 0;border-radius:0;background:var(--shiro);min-height:48px;padding:0 6px;-webkit-appearance:none;appearance:none;cursor:pointer} select:focus-visible{background:var(--ki)}
+select{min-width:5.2rem;font:inherit;color:inherit;border:solid var(--sumi);border-width:6px 0;border-radius:0;background:var(--shiro);min-height:48px;padding:0 6px;-webkit-appearance:none;appearance:none;cursor:pointer} select:focus-visible{background:var(--ki)} input[type=date]:focus-within{outline:3px solid var(--sumi);outline-offset:3px}
 html:not(.js) [data-js]{display:none!important}
 /* J-SOX：1本目で範囲が決まり、そのあとの行の幅になる */
 .jg-n{flex:var(--h) 1 0;display:grid;grid-template-columns:66fr 34fr;min-height:0} .jg-soto{display:flex;flex-direction:column;justify-content:space-between;padding:12px var(--fuchi) 0 26px;font-size:14px;color:var(--soe)}
@@ -189,12 +189,13 @@ fieldset{border:0;margin:0;padding:0;min-width:0} legend{padding:0;font-size:14p
 /* 動かさない設定・印刷 */
 .jn-t .jn-a,.kabe2 .sm-a{color:var(--sumi)}
 @media print{
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .g:not(:is(.b-zu,.sg,.ik,.zs,.kr,.ko) .g),.dg-ashi,.nt-ue,.nt .dg-kekka,.ik-in,.jn-b,.sm-s,.ch-b,.yo-shiori,.e .tn,.sk-d,.sk-a,.ns-d,.n4-g,.n4-g2,[data-js]{display:none!important}
-  .vh:not(:is(.b-zu,.sg,.ik,.zs,.kr,.ko) .vh,caption){position:static;width:auto;height:auto;opacity:1;clip-path:none;white-space:normal}
+  *,*::before,*::after{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+  h2,h3,h4,.b-shutten,.ik,.sg,.zs,.kr,.kk,.km,.f3,.gy,.jn8 li,.b-chu,.mt{break-inside:avoid} .m-note .chu{break-inside:auto!important} .chu>summary{break-after:avoid} .b-shutten{padding-top:5px} .mt-g{height:15mm} .ashi{padding-top:6mm!important;break-inside:avoid} .as-naka{padding:0!important} .as-kaki{margin-top:0!important} .hj .r-take{margin-top:7mm!important;transform:none!important}
+  .g:not(:is(.b-zu,.sg,.ik,.zs,.kr,.ko,.mt) .g),.dg-ashi,.nt-ue,.nt .dg-kekka,.ik-in,.jn-b,.sm-s,.ch-b,.yo-shiori,.e .tn,.sk-d,.sk-a,.ns-d,.n4-g,.n4-g2,[data-js]{display:none!important}
+  .vh:not(:is(.b-zu,.sg,.ik,.zs,.kr,.ko,.mt) .vh,caption){position:static;width:auto;height:auto;opacity:1;clip-path:none;white-space:normal}
   .y-atama,.jn-ue,.ns-ue,.sm-ue,.hj,.jn,.n4{display:block!important;height:auto!important;min-height:0!important;padding:0!important}
-  .d-michi,.y-dai,.jn-lead,.sm-lead,.sk-lead,.sj-lead,.hj,.hj>*,.w-oku,.w-chu,.dg-fu,.dg-kekka,.z-dai,figcaption,.nt,.sh,.lw-a,.jn-h,.jn-n,.ns-n,.n4-n,.sm-k h2,.sm-a,.ko-t ul,.ch .chu>summary{padding-left:0!important;padding-right:0!important}
-  .e,.e :is(figure,figcaption,div,p,a){display:block!important;position:static!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:none!important;transform:none!important;color:inherit!important} .e{margin:4mm 0 8mm!important} .e [data-js],.kk-w .w-s,.sk-g .sk-a{display:none!important} .e .ki-n{opacity:1!important} .e .gy .vh,.e-jiku b{font:700 11pt/1.8 var(--hon)!important;transform:none!important;position:static!important} .e-jiku::before{display:none} .e p.fu{font-size:9pt;margin-top:2mm!important} .e .gy.uro .vh{font-weight:400!important}
+  .d-michi,.y-dai,.jn-lead,.sm-lead,.sk-lead,.sj-lead,.hj,.hj>*,.w-oku,.w-chu,.dg-fu,.dg-kekka,.z-dai,figcaption,.nt,.sh,.lw-a,.jn-h,.jn-n,.ns-n,.n4-n,.sm-k h2,.sm-a,.ko-t ul,.w-ko,.ch .chu>summary{padding-left:0!important;padding-right:0!important}
+  .e,.e :is(figure,figcaption,div,p,a){display:block!important;position:static!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:none!important;transform:none!important;color:inherit!important} .e{margin:4mm 0 8mm!important} .e [data-js],.kk-w .w-s,.sk-g .sk-a{display:none!important} .e .ki-n{opacity:1!important} .e .gy .vh,.e-jiku b{font:700 11pt/1.8 var(--hon)!important;transform:none!important;position:static!important} .e-jiku::before{display:none} .e .sk-n,.e .sk-g{display:block!important;margin:0!important;padding:0!important} .e .sk-g{margin:0 0 2.4mm!important;break-inside:avoid} .sk-hi>*{margin-right:1em} .as-na a{position:static!important;display:block} .as-na{margin-top:4mm!important} .e p.fu{font-size:9pt;margin-top:2mm!important} .e .gy.uro .vh{font-weight:400!important}
   .w-s,.w-a,.jn-a,.lw li,.lw a,.lw-a,.kabe2 li,.kabe2 li>a,.kabe2 .sm-a,.kabe2 .sm-r,.kabe2 .sm-a span,.kabe2 .sm-k h2,.jn-g,.sm-k li>a,.n4-a,.n4-s a,.ns-t dt,.nr-g{position:static!important;height:auto!important;min-height:0!important;transform:none!important;background:none!important;visibility:visible!important;overflow:visible!important}
   .jn-n,.jn-n *{visibility:visible!important} .w-s,.nr-g strong{position:static;font-weight:700;font-size:13pt} .w-s{display:block!important;padding:5mm 0 1mm} .jn-g .vh,.sm-k .vh,.lw .vh,.n4-s .vh,.ns-t .vh{font-weight:700} .ns-t{display:block;margin:0 0 5mm!important} .ns-ima dd,.nt tr.eranda,.sm-n{background:none!important} .sm-n{display:block} .sm-k h2{margin-top:6mm}
   details::details-content{content-visibility:visible!important;display:block!important;height:auto!important;opacity:1!important}

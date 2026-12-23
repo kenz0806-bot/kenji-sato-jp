@@ -61,18 +61,23 @@
 <!-- 1　校正紙。大きな1文と、青い問い -->
 <section id="top" class="hero" aria-labelledby="dai">
   <div class="okuduke">
-    <h1 id="dai"><small>佐藤健司公認会計士事務所</small> <span class="dai-o"><span class="nb">佐藤健司がいれば、</span><span class="nb">説明が、通る。</span></span></h1>
-    <p class="od-lead"><span class="nb">上場企業・上場準備企業の</span><span class="nb">決算・開示、</span><span class="nb">内部統制・J-SOX、</span><span class="nb">IPO準備の</span><span class="nb">実務支援。</span></p>
-    <ul class="od-san">
-      <li><a href="closing-improvement.html" data-p="closing-improvement"><span>決算・開示支援</span></a></li>
-      <li><a href="jsox-ipo.html" data-p="jsox-ipo"><span>内部統制・J-SOX</span></a></li>
-      <li><a href="ipo-preparation.html" data-p="ipo-preparation"><span>IPO準備支援</span></a></li>
-    </ul>
-    <div class="od-hito">
-      <p>京都　公認会計士・税理士</p>
-      <p><span class="og"><span class="nb">PwC Japan有限責任監査法人にて</span><span class="nb">約9年。</span></span><span class="og"><span class="nb">上場企業の</span><span class="nb">財務諸表監査と</span><span class="nb">内部統制監査（J-SOX）を</span></span><span class="og"><span class="nb">統括主査として担当。</span></span></p>
+    <div class="od-hidari">
+      <h1 id="dai"><small>佐藤健司公認会計士事務所</small> <span class="dai-o"><span class="nb">佐藤健司がいれば、</span><span class="nb">言われる前に、直せる。</span></span></h1>
+      <p class="od-uri"><span class="nb">監査する側の目で、</span><span class="nb">期末より先に、</span><span class="nb">見つける。</span></p>
+      <p class="od-lead"><span class="nb">上場企業・上場準備企業の</span><span class="nb">決算・開示、</span><span class="nb">内部統制・J-SOX、</span><span class="nb">IPO準備の</span><span class="nb">実務支援。</span></p>
+      <p class="od-saki"><a class="b-botan" href="contact.html#form">お問い合わせ</a><a class="od-gyoumu" href="#works"><span>業務内容</span></a></p>
     </div>
-    <p class="od-saki"><a class="b-botan" href="contact.html#form">お問い合わせ</a><a class="od-gyoumu" href="#works"><span>業務内容</span></a></p>
+    <div class="od-migi">
+      <ul class="od-san">
+        <li><a href="closing-improvement.html" data-p="closing-improvement"><span class="s-dai">決算・開示支援</span><i class="mo-ten"></i></a></li>
+        <li><a href="jsox-ipo.html" data-p="jsox-ipo"><span class="s-dai">内部統制・J-SOX</span><i class="mo-ten"></i></a></li>
+        <li><a href="ipo-preparation.html" data-p="ipo-preparation"><span class="s-dai">IPO準備支援</span><i class="mo-ten"></i></a></li>
+      </ul>
+      <div class="od-hito">
+        <p>京都　公認会計士・税理士</p>
+        <p><span class="nb">PwC Japan有限責任監査法人にて</span><span class="nb">約9年。</span><span class="nb">上場企業の</span><span class="nb">財務諸表監査と</span><span class="nb">内部統制監査（J-SOX）を</span><span class="nb">統括主査として担当。</span></p>
+      </div>
+    </div>
   </div>
   <div class="bun" id="bun">
     <ol class="bun-han" aria-label="文が、確かになるまで">
@@ -81,21 +86,59 @@
       <li>3月にA社へ大口の出荷があり、2,800万円<b>増えた</b>。</li>
     </ol>
     <button class="toi" type="button" id="toi"><span class="mekire">どの取引で、</span><span class="mekire">いくら。</span></button>
+    <p class="h-ato"><button type="button" id="mouichido">もう一度</button><a href="#reibun">ほかの文で</a></p>
   </div>
 </section>
 
-<!-- 2　業務 -->
+<!-- 2　道具。よくある文を選ぶか、自分の文を置くと、聞かれることが青で入る -->
+<section id="reibun" class="ba ba-rei" data-setsu>
+  <h2 class="s-midashi" data-nashi><span class="nb">この文に、</span><span class="nb">何を</span><span class="nb">聞かれるか。</span></h2>
+  <div class="r-kami" id="rkami">
+    <div class="r-oki" id="roki"></div>
+    <div class="r-gyo"><div class="r-toi" id="rtoi"></div>
+    <p class="r-saki"><button type="button" id="rutsusu">文と問いを写す</button><a href="contact.html#form" data-okuru-kara="#rima">この文で相談する</a><output id="rima" class="vh"></output></p></div>
+    <p class="vh" id="rshirase" role="status" aria-live="polite"></p>
+  </div>
+  <div class="r-san">
+    <section class="r-retsu"><h3>決算・開示</h3><ul>
+      <li class="rei"><button type="button" class="rei-b" data-nashi aria-pressed="false">資料が、遅れた。</button><ol class="rei-naka"><li>資料が、<wbr><b>遅れた</b>。</li><li class="rei-q">どこの資料が、何日。</li><li>海外子会社の<wbr>資料が、<wbr>4営業日<wbr><b>遅れた</b>。</li><li class="rei-q">それで、何が止まったか。</li><li>海外子会社の<wbr>資料が<wbr>4営業日遅れ、<wbr>連結精算表が<wbr>止まった。</li></ol></li>
+      <li class="rei"><button type="button" class="rei-b" data-nashi aria-pressed="false">残高が、合わない。</button><ol class="rei-naka"><li>残高が、<wbr><b>合わない</b>。</li><li class="rei-q">どこと、いくら。</li><li>子会社と、<wbr>18万円<wbr><b>合わない</b>。</li><li class="rei-q">内訳は、何と何。</li><li>子会社との差<wbr>18万円は、<wbr>集計漏れ<wbr>12万円と、<wbr>計上時期の違い<wbr>6万円。</li></ol></li>
+      <li class="rei"><button type="button" class="rei-b" data-nashi aria-pressed="false">在庫の評価は、妥当です。</button><ol class="rei-naka"><li>在庫の評価は、<wbr><b>妥当です</b>。</li><li class="rei-q">何を、確かめたか。</li><li>最後の出荷日と、<wbr>売れる見込みを見て、<wbr><b>妥当です</b>。</li><li class="rei-q">承認した人も、見たか。</li><li>最後の出荷日と、<wbr>売れる見込みを、<wbr>承認者も確かめ、<wbr>記録に残した。</li></ol></li>
+    </ul></section>
+    <section class="r-retsu"><h3>内部統制・J-SOX</h3><ul>
+      <li class="rei"><button type="button" class="rei-b" data-nashi aria-pressed="false">確かめています。</button><ol class="rei-naka"><li><b>確かめて</b>います。</li><li class="rei-q">誰が、いつ。</li><li>経理課長が、<wbr>毎月、<wbr><b>確かめて</b>います。</li><li class="rei-q">記録は、どこに。</li><li>経理課長が<wbr>毎月確かめ、<wbr>日付と内容を<wbr>仕訳一覧に<wbr>残しています。</li></ol></li>
+      <li class="rei"><button type="button" class="rei-b" data-nashi aria-pressed="false">評価範囲は、前期と同じ。</button><ol class="rei-naka"><li>評価範囲は、<wbr><b>前期と同じ</b>。</li><li class="rei-q">今期の変化は、見たか。</li><li>売上の見込みを比べ、<wbr>評価範囲は、<wbr><b>前期と同じ</b>。</li><li class="rei-q">外した拠点の、理由は。</li><li>売上の見込みと<wbr>手順の変化を比べて<wbr>範囲を決め、<wbr>外した理由も<wbr>残した。</li></ol></li>
+      <li class="rei"><button type="button" class="rei-b" data-nashi aria-pressed="false">退職者のIDは、止めました。</button><ol class="rei-naka"><li>退職者のIDは、<wbr><b>止めました</b>。</li><li class="rei-q">何人分を。</li><li>退職者2人の<wbr>IDを、<wbr><b>止めました</b>。</li><li class="rei-q">止めるまでに、使われていないか。</li><li>退職者2人の<wbr>IDを止め、<wbr>使われていないことも、<wbr>利用記録で<wbr>確かめました。</li></ol></li>
+    </ul></section>
+    <section class="r-retsu"><h3>IPO準備</h3><ul>
+      <li class="rei"><button type="button" class="rei-b" data-nashi aria-pressed="false">3月の売上に、入れました。</button><ol class="rei-naka"><li><b>3月の売上</b>に、<wbr>入れました。</li><li class="rei-q">検収は、いつ。</li><li>出荷は3月、<wbr>検収は4月。<wbr><b>3月の売上</b>に、<wbr>入れました。</li><li class="rei-q">契約では、どちら。</li><li>契約の条項と<wbr>検収の記録を<wbr>確かめ、<wbr>4月の売上に、<wbr>直しました。</li></ol></li>
+      <li class="rei"><button type="button" class="rei-b" data-nashi aria-pressed="false">承認は、もらっています。</button><ol class="rei-naka"><li>承認は、<wbr><b>もらって</b>います。</li><li class="rei-q">誰の承認を、いつ。</li><li>発注の前に、<wbr>部長の承認を、<wbr><b>もらって</b>います。</li><li class="rei-q">検収は、別の人か。</li><li>発注は<wbr>部長が承認し、<wbr>検収は、<wbr>別の人が<wbr>しています。</li></ol></li>
+      <li class="rei"><button type="button" class="rei-b" data-nashi aria-pressed="false">役員の会社から、買っています。</button><ol class="rei-naka"><li>役員の会社から、<wbr><b>買って</b>います。</li><li class="rei-q">なぜ、そこから。</li><li>急ぎの分だけ、<wbr>役員の会社から、<wbr><b>買って</b>います。</li><li class="rei-q">値段は、比べたか。</li><li>急ぎの分だけ。<wbr>値段は、<wbr>ほかの仕入先と<wbr>比べて、<wbr>残しています。</li></ol></li>
+    </ul></section>
+    <section class="r-retsu r-jibun"><h3><label for="rkaku">自分の文</label></h3>
+      <textarea id="rkaku" rows="3" maxlength="60" spellcheck="false" autocomplete="off" aria-describedby="rkaku-soe"></textarea>
+      <p class="r-soe" id="rkaku-soe">書いた文は、送られません。</p>
+    </section>
+  </div>
+</section>
+
+<!-- 3　業務。3つとも、版面を変える -->
 <section id="works" class="ba ba-works" data-setsu>
-  <h2 class="s-midashi">実務支援</h2>
-  <article>
-    <h3>決算・開示支援</h3>
-    <dl class="b-dl">
-      <div><dt>いま</dt><dd>担当者に聞かないと、分からない。</dd></div>
-      <div><dt>担うこと</dt><dd>判断の根拠を残す。</dd></div>
-      <div><dt>目指す状態</dt><dd>担当が替わっても、説明できる。</dd></div>
-    </dl>
-    <p class="ba-saki"><a href="closing-improvement.html" data-p="closing-improvement">決算・開示支援</a></p>
-    <!--kata:rei-stock-->
+  <h2 class="s-midashi" data-nashi>実務支援</h2>
+
+  <article class="w w1">
+    <h3><a href="closing-improvement.html" data-p="closing-improvement"><span class="s-dai">決算・開示支援</span></a></h3>
+    <div class="bun" data-bun>
+      <ol class="bun-han" aria-label="いまと、目指す状態"><li><span class="nb">担当者に</span><span class="nb">聞かないと、</span><span class="nb"><b>分からない</b>。</span></li><li><span class="nb">担当が</span><span class="nb">替わっても、</span><span class="nb">説明できる。</span></li></ol>
+    </div>
+    <p class="w-toi toi"><span class="mekire">根拠は、どこに。</span></p>
+    <div class="w-naka">
+      <dl class="b-dl">
+        <div class="w-kaku"><dt>いま</dt><dd>担当者に聞かないと、分からない。</dd></div>
+        <div><dt>担うこと</dt><dd>判断の根拠を残す。</dd></div>
+        <div class="w-kaku"><dt>目指す状態</dt><dd>担当が替わっても、説明できる。</dd></div>
+      </dl>
+      <!--kata:rei-stock-->
 <details class="t-rei" id="example-stock">
 <summary><span class="t-rei-fuda">ご相談の例</span><span class="t-rei-dai"><span class="nb">在庫の</span><span class="nb">評価額は</span><span class="nb">分かるが、</span><span class="nb">その</span><span class="nb">根拠が</span><span class="nb">残っていない。</span></span></summary>
 <div class="t-rei-naka">
@@ -107,15 +150,18 @@
 </div>
 </details>
 <!--/kata:rei-stock-->
+    </div>
   </article>
-  <article>
-    <h3>内部統制・J-SOX</h3>
-    <dl class="b-dl">
-      <div><dt>いま</dt><dd>監査で不備を指摘された。<span class="nb">手順を変える必要があるか。</span></dd></div>
-      <div><dt>目指す状態</dt><dd>記録と手順が、翌期も社内で使える。</dd></div>
+
+  <article class="w w2">
+    <h3><a href="jsox-ipo.html" data-p="jsox-ipo"><span class="s-dai">内部統制・J-SOX</span></a></h3>
+    <dl class="w-tate" id="wtate">
+      <div class="wt-ima"><dt>いま</dt><dd><span class="nb">監査で不備を指摘された。</span><span class="nb"><b>手順を変える必要</b>があるか。</span></dd></div>
+      <div class="wt-toi"><dt class="vh">問い</dt><dd class="toi"><span class="nb">手順の弱さか、</span><span class="nb">確認の抜けか。</span></dd></div>
+      <div class="wt-ato"><dt>目指す状態</dt><dd><span class="nb">記録と手順が、</span><span class="nb">翌期も社内で使える。</span></dd></div>
     </dl>
-    <p class="ba-saki"><a href="jsox-ipo.html" data-p="jsox-ipo">内部統制・J-SOX</a></p>
-    <!--kata:rei-control-->
+    <div class="w-naka">
+      <!--kata:rei-control-->
 <details class="t-rei" id="example-control">
 <summary><span class="t-rei-fuda">ご相談の例</span><span class="t-rei-dai"><span class="nb">監査で</span><span class="nb">不備を</span><span class="nb">指摘された。</span><span class="nb">手順を</span><span class="nb">変える</span><span class="nb">必要が</span><span class="nb">あるか。</span></span></summary>
 <div class="t-rei-naka">
@@ -127,16 +173,25 @@
 </div>
 </details>
 <!--/kata:rei-control-->
+    </div>
   </article>
-  <article>
-    <h3>IPO準備支援</h3>
-    <dl class="b-dl">
-      <div><dt>いま</dt><dd>何から始めるか、決めかねている。</dd></div>
-      <div><dt>担うこと</dt><dd>上場審査から逆算し、課題を整理する。</dd></div>
-      <div><dt>目指す状態</dt><dd>正確な情報を、適時に開示できる。</dd></div>
+
+  <article class="w w3">
+    <h3><a href="ipo-preparation.html" data-p="ipo-preparation"><span class="s-dai">IPO準備支援</span></a></h3>
+    <dl class="w-gyaku" id="wgyaku">
+      <div class="wg-ima"><dt>いま</dt><dd><span class="nb"><b>何から</b>始めるか、</span><span class="nb">決めかねている。</span></dd></div>
+      <div class="wg-ninau"><dt>担うこと</dt><dd><span class="nb">上場審査から逆算し、</span><span class="nb">課題を整理する。</span></dd></div>
+      <div class="wg-ato"><dt>目指す状態</dt><dd><span class="nb">正確な情報を、</span><span class="nb">適時に開示できる。</span></dd></div>
     </dl>
-    <p class="ba-saki"><a href="ipo-preparation.html" data-p="ipo-preparation">IPO準備支援</a></p>
-    <!--kata:rei-ipo-->
+    <ol class="wg-ki" id="wgki" reversed>
+      <li><b>申請の3期前</b><span>会計上の論点を一覧にし、<span class="nb">方針を固める。</span></span></li>
+      <li><b>直前々期<span>（N-2期）</span></b><span>決算と内部管理の<span class="nb">体制を整える。</span></span></li>
+      <li><b>直前期<span>（N-1期）</span></b><span>上場会社と同様の体制で<span class="nb">運用する。</span></span></li>
+      <li><b>申請期</b><span>上場を申請する。</span><span class="toi wg-toi">ここから数えると、<span class="nb">いまは。</span></span></li>
+    </ol>
+    <div class="w-naka">
+      <p class="ba-soe">時期は目安です。会社の状況によって変わります。</p>
+      <!--kata:rei-ipo-->
 <details class="t-rei" id="example-ipo">
 <summary><span class="t-rei-fuda">ご相談の例</span><span class="t-rei-dai"><span class="nb">上場を</span><span class="nb">決める</span><span class="nb">前に、</span><span class="nb">今の</span><span class="nb">体制で</span><span class="nb">足りるか</span><span class="nb">知りたい。</span></span></summary>
 <div class="t-rei-naka">
@@ -149,6 +204,7 @@
 </div>
 </details>
 <!--/kata:rei-ipo-->
+    </div>
   </article>
 
   <div class="ba-hoka">
@@ -168,36 +224,59 @@
   <p class="ba-kimeru"><span class="nb">会計処理を</span><span class="nb">決めるのは、</span><span class="nb">貴社です。</span></p>
 </section>
 
-<!-- 3　成果物の例 -->
+<!-- 4　成果物の例。本物の表組み -->
 <section id="samples" class="ba ba-samples" data-setsu>
-  <h2 class="s-midashi">成果物の例</h2>
+  <h2 class="s-midashi" data-nashi>成果物の例</h2>
   <p class="ba-soe">架空の会社の資料です。</p>
-  <div class="ba-mihon">
-    <div><p class="bm-dai"><a href="sample-closing.html" data-p="sample-closing">決算スケジュール表</a></p><p>誰が、いつまでに、<span class="nb">誰に何を渡すか。</span></p></div>
-    <div><p class="bm-dai"><a href="sample-jsox.html" data-p="sample-jsox">現状診断の成果物（J-SOX）</a></p><p>どの課題を、<span class="nb">どの順に進めるか。</span></p></div>
+  <div class="mi mi-nittei">
+    <div class="mi-atama"><p class="bm-dai"><a href="sample-closing.html" data-p="sample-closing">決算スケジュール表</a></p><p>誰が、いつまでに、<span class="nb">誰に何を渡すか。</span></p></div>
+    <div class="mi-waku"><table class="mi-hyou" id="nittei"><caption class="vh">3月決算の上場会社（架空のB社）の、決算から開示までの22の作業</caption><thead class="vh"><tr><th scope="col">番号</th><th scope="col">予定日</th><th scope="col">作業</th><th scope="col">担当</th></tr></thead><tbody>
+<tr data-tsugi="2"><td class="no">1</td><td class="hi">年間</td><th scope="row">方針と、資料の置き場所をそろえる<span class="vh">（次は2番）</span></th><td class="ta">連結担当ほか</td></tr>
+<tr data-tsugi="5"><td class="no">2</td><td class="hi">5月〜2月</td><th scope="row">会計処理の論点を、監査法人と協議<span class="vh">（次は5番）</span></th><td class="ta">経理部長</td></tr>
+<tr data-tsugi="14,15"><td class="no">3</td><td class="hi">2月26日</td><th scope="row">監査報告の日程を決める<span class="vh">（次は14番と15番）</span></th><td class="ta">経理部長</td></tr>
+<tr data-tsugi="5"><td class="no">4</td><td class="hi">3月31日</td><th scope="row">実地棚卸<span class="vh">（次は5番）</span></th><td class="ta">製造部、経理</td></tr>
+<tr data-tsugi="8"><td class="no">5</td><td class="hi">4月6日</td><th scope="row">売上、仕入、在庫を締める<span class="vh">（次は8番）</span></th><td class="ta">単体担当</td></tr>
+<tr data-tsugi="7,9"><td class="no">6</td><td class="hi">4月13日</td><th scope="row">連結パッケージの提出<span class="vh">（次は7番と9番）</span></th><td class="ta">子会社</td></tr>
+<tr data-tsugi="9"><td class="no">7</td><td class="hi">4月15日</td><th scope="row">グループ内取引の照合<span class="vh">（次は9番）</span></th><td class="ta">連結担当</td></tr>
+<tr data-tsugi="9,10"><td class="no">8</td><td class="hi">4月16日</td><th scope="row">単体の数値を確定<span class="vh">（次は9番と10番）</span></th><td class="ta">経理課長</td></tr>
+<tr data-tsugi="11,12"><td class="no">9</td><td class="hi">4月23日</td><th scope="row">連結精算表の数値を確定<span class="vh">（次は11番と12番）</span></th><td class="ta">連結担当</td></tr>
+<tr data-tsugi="14,15"><td class="no">10</td><td class="hi">4月23日</td><th scope="row">計算書類を提出<span class="vh">（次は14番と15番）</span></th><td class="ta">経理課長</td></tr>
+<tr data-tsugi="14,15"><td class="no">11</td><td class="hi">4月30日</td><th scope="row">連結計算書類を提出<span class="vh">（次は14番と15番）</span></th><td class="ta">連結担当</td></tr>
+<tr data-tsugi="13"><td class="no">12</td><td class="hi">4月30日</td><th scope="row">決算短信の原稿と照合<span class="vh">（次は13番）</span></th><td class="ta">経理課長</td></tr>
+<tr data-tsugi=""><td class="no">13</td><td class="hi">5月11日</td><th scope="row">決算短信を承認、発表</th><td class="ta">経理部長</td></tr>
+<tr data-tsugi="15"><td class="no">14</td><td class="hi">5月14日</td><th scope="row">会計監査報告の通知<span class="vh">（次は15番）</span></th><td class="ta">監査法人</td></tr>
+<tr data-tsugi="16"><td class="no">15</td><td class="hi">5月20日</td><th scope="row">監査役会の監査報告の通知<span class="vh">（次は16番）</span></th><td class="ta">監査役会</td></tr>
+<tr data-tsugi="19"><td class="no">16</td><td class="hi">5月21日</td><th scope="row">計算書類を承認<span class="vh">（次は19番）</span></th><td class="ta">取締役会</td></tr>
+<tr data-tsugi="21"><td class="no">17</td><td class="hi">5月28日</td><th scope="row">有価証券報告書の原稿<span class="vh">（次は21番）</span></th><td class="ta">経理課長</td></tr>
+<tr data-tsugi="21"><td class="no">18</td><td class="hi">5月31日</td><th scope="row">内部統制の評価を完了<span class="vh">（次は21番）</span></th><td class="ta">内部監査室</td></tr>
+<tr data-tsugi=""><td class="no">19</td><td class="hi">6月1日</td><th scope="row">総会の資料を掲載</th><td class="ta">総務部</td></tr>
+<tr data-tsugi=""><td class="no">20</td><td class="hi">6月3日</td><th scope="row">招集の通知を発送</th><td class="ta">総務部</td></tr>
+<tr data-tsugi=""><td class="no">21</td><td class="hi">6月17日</td><th scope="row">有価証券報告書を提出</th><td class="ta">経理部長</td></tr>
+<tr data-tsugi=""><td class="no">22</td><td class="hi">6月24日</td><th scope="row">定時株主総会</th><td class="ta">総務部</td></tr>
+</tbody></table></div>
   </div>
-</section>
-
-<!-- 4　進め方 -->
-<section id="flow" class="ba ba-flow" data-setsu>
-  <h2 class="s-midashi">進め方</h2>
-  <ol class="ba-dan">
-    <li><h3>初回のご相談</h3><p class="bd-toki">オンラインで30〜60分</p><p><span class="nb">いまの状況を、</span><span class="nb">正確な言葉にして</span><span class="nb">お返しします。</span><span class="nb">初回のご相談に、</span><span class="nb">費用は</span><span class="nb">いただいておりません。</span></p></li>
-    <li><h3>ご提案</h3><p>お引き受けする範囲と成果物、期間、進め方、報酬をお伝えします。</p></li>
-    <li><h3>ご了承の後に着手</h3><p>代表と貴社の分担、期限、確認の手順を決めます。</p></li>
-  </ol>
-  <ul class="b-saki r-end">
-    <li><a href="services.html#fees" data-p="services"><span class="s-dai">ご依頼の流れ</span></a></li>
-    <li><a href="online.html#s1" data-p="online"><span class="s-dai">全国対応について</span></a></li>
-  </ul>
+  <div class="mi mi-kadai">
+    <div class="mi-atama"><p class="bm-dai"><a href="sample-jsox.html" data-p="sample-jsox">現状診断の成果物（J-SOX）</a></p><p>どの課題を、<span class="nb">どの順に進めるか。</span></p></div>
+    <table class="mi-hyou" id="kadai"><caption class="vh">架空のA社の8つの課題と、3か月の工程</caption><thead><tr><th scope="col"><span class="vh">番号</span></th><th scope="col">課題</th><th scope="col">優先度</th><th scope="col">1か月目</th><th scope="col">2か月目</th><th scope="col">3か月目</th></tr></thead><tbody>
+<tr><td class="no">1</td><th scope="row">承認者が、前提を確かめた記録がない</th><td class="yu">高</td><td class="tk on"><span class="vh">1か月目</span></td><td class="tk on"><span class="vh">2か月目</span></td><td class="tk"></td></tr>
+<tr><td class="no">2</td><th scope="row">評価範囲で、今期の変化を検討した記録がない</th><td class="yu">高</td><td class="tk on"><span class="vh">1か月目</span></td><td class="tk"></td><td class="tk"></td></tr>
+<tr><td class="no">3</td><th scope="row">管理者一覧に、退職者のIDが2件ある</th><td class="yu">高</td><td class="tk on"><span class="vh">1か月目</span></td><td class="tk"></td><td class="tk"></td></tr>
+<tr><td class="no">4</td><th scope="row">決算整理仕訳を、確認した記録がない</th><td class="yu">高</td><td class="tk"></td><td class="tk on"><span class="vh">2か月目</span></td><td class="tk"></td></tr>
+<tr><td class="no">5</td><th scope="row">単価マスタの変更の承認を、確かめていない</th><td class="yu">中</td><td class="tk"></td><td class="tk on"><span class="vh">2か月目</span></td><td class="tk"></td></tr>
+<tr><td class="no">6</td><th scope="row">サンプル件数の決め方が、調書に残っていない</th><td class="yu">中</td><td class="tk"></td><td class="tk"></td><td class="tk on"><span class="vh">3か月目</span></td></tr>
+<tr><td class="no">7</td><th scope="row">回答を裏付ける資料が、添えられていない</th><td class="yu">中</td><td class="tk"></td><td class="tk on"><span class="vh">2か月目</span></td><td class="tk"></td></tr>
+<tr><td class="no">8</td><th scope="row">3点セットの最新版が、分かりにくい</th><td class="yu">低</td><td class="tk"></td><td class="tk"></td><td class="tk on"><span class="vh">3か月目</span></td></tr>
+</tbody></table>
+  </div>
 </section>
 
 <!-- 5　代表。青の入らない、刷り上がった1枚 -->
 <section id="about" class="ba ba-about" data-setsu>
   <h2 class="s-midashi" data-nashi>代表</h2>
+  <p class="ab-uri"><span class="nb">監査する側に</span><span class="nb">いた人が、</span><span class="nb">貴社の側に。</span></p>
   <p class="h-e"><img src="profile.jpg" width="480" height="640" alt="佐藤 健司" loading="lazy" decoding="async"></p>
+  <p class="bh-koto"><span class="nb">困りごとが</span><span class="nb">「助かった」に</span><span class="nb">変わる瞬間が、</span><span class="nb">この仕事で</span><span class="nb">いちばんの</span><span class="nb">喜びです。</span></p>
   <div class="ba-hito">
-    <p class="bh-koto"><span class="nb">困りごとが</span><span class="nb">「助かった」に</span><span class="nb">変わる瞬間が、</span><span class="nb">この仕事で</span><span class="nb">いちばんの</span><span class="nb">喜びです。</span></p>
     <p class="bh-na">佐藤 健司　<span>さとう けんじ</span></p>
     <p>公認会計士・税理士</p>
     <p class="bh-reki">PwC Japan有限責任監査法人にて約9年。上場企業の財務諸表監査と内部統制監査（J-SOX）を統括主査として担当。</p>
@@ -208,39 +287,59 @@
   </div>
 </section>
 
-<!-- 6　社外監査役 -->
+<!-- 6　社外監査役。実務支援とは、別の立場 -->
 <section id="auditor" class="ba ba-auditor" data-setsu>
   <h2 class="s-midashi">社外監査役</h2>
-  <p class="ba-oo"><span class="nb">会計と内部統制の</span><span class="nb">経験を、</span><span class="nb">取締役会・監査役会で。</span></p>
-  <p>上場企業・上場準備企業の社外監査役について、就任のご相談を承ります。</p>
-  <ul class="b-saki r-end">
-    <li><a href="auditor.html" data-p="auditor"><span class="s-dai">社外監査役について</span></a></li>
-    <li><a href="contact.html#ask-auditor" data-p="contact"><span class="s-dai">就任を相談する</span></a></li>
-  </ul>
+  <div class="au-naka">
+    <p class="ba-oo"><span class="nb">会計と内部統制の</span><span class="nb">経験を、</span><span class="nb">取締役会・監査役会で。</span></p>
+    <p>上場企業・上場準備企業の社外監査役について、就任のご相談を承ります。</p>
+    <ul class="b-saki r-end">
+      <li><a href="auditor.html" data-p="auditor"><span class="s-dai">社外監査役について</span></a></li>
+      <li><a href="contact.html#ask-auditor" data-p="contact"><span class="s-dai">就任を相談する</span></a></li>
+    </ul>
+  </div>
 </section>
 
-<!-- 7　代表ノート -->
+<!-- 7　代表ノート。縦組みの題が3本 -->
 <section id="notes" class="ba ba-notes" data-setsu>
   <h2 class="s-midashi">代表ノート</h2>
-  <ul class="ba-note">
-    <li><a href="close-faster.html" data-p="close-faster"><span class="s-dai">決算早期化の進め方</span></a><p>資料が届いた日と、<span class="nb">作業を始めた日を比べる。</span></p></li>
-    <li><a href="jsox-guide.html" data-p="jsox-guide"><span class="s-dai">J-SOX対応の進め方</span></a><p>売上の計上日を、<span class="nb">何と照らし合わせるか。</span></p></li>
-    <li><a href="ipo-internal-control.html" data-p="ipo-internal-control"><span class="s-dai"><span class="nb">上場準備の内部統制は、</span><span class="nb">どこから始めるか</span></span></a><p>契約から入金まで、<span class="nb">承認の記録をたどる。</span></p></li>
+  <ul class="no-san">
+    <li><a href="close-faster.html" data-p="close-faster" data-nashi><span class="s-dai">決算早期化の進め方</span></a><p>資料が届いた日と、<span class="nb">作業を始めた日を比べる。</span></p></li>
+    <li><a href="jsox-guide.html" data-p="jsox-guide" data-nashi><span class="s-dai">J-SOX対応の進め方</span></a><p>売上の計上日を、<span class="nb">何と照らし合わせるか。</span></p></li>
+    <li><a href="ipo-internal-control.html" data-p="ipo-internal-control" data-nashi><span class="s-dai"><span class="nb">上場準備の内部統制は、</span><span class="nb">どこから始めるか</span></span></a><p>契約から入金まで、<span class="nb">承認の記録をたどる。</span></p></li>
   </ul>
   <p class="ba-saki"><a href="journal.html" data-p="journal">代表ノートの一覧</a></p>
 </section>
 
-<!-- 8　一文の続き -->
+<!-- 8　どう始まるか -->
+<section id="flow" class="ba ba-flow" data-setsu>
+  <h2 class="s-midashi">進め方</h2>
+  <p class="fl-uri"><span class="nb">整理できて</span><span class="nb">いなくても、</span><span class="nb">始められます。</span></p>
+  <ol class="fl-dan">
+    <li><h3>初回のご相談</h3><p class="bd-toki">オンラインで30〜60分</p><p class="fl-oo"><span class="nb">いまの状況を、</span><span class="nb">正確な言葉にして</span><span class="nb">お返しします。</span></p><p><span class="nb">初回のご相談に、</span><span class="nb">費用は</span><span class="nb">いただいておりません。</span></p></li>
+    <li><h3>ご提案</h3><p>お引き受けする範囲と成果物、期間、進め方、報酬をお伝えします。</p></li>
+    <li><h3>ご了承の後に着手</h3><p>代表と貴社の分担、期限、確認の手順を決めます。</p></li>
+  </ol>
+  <ul class="b-saki r-end">
+    <li><a href="services.html#fees" data-p="services"><span class="s-dai">ご依頼の流れ</span></a></li>
+    <li><a href="online.html#s1" data-p="online"><span class="s-dai">全国対応について</span></a></li>
+  </ul>
+</section>
+
+<!-- 9　一文の続き。書いた字が、そのまま大きな活字で組まれる -->
 <section id="contact" class="ba ba-contact" data-setsu>
-  <h2 class="s-midashi"><span class="nb">まずは、</span><span class="nb">お話を</span><span class="nb">聞かせてください。</span></h2>
-  <p><span class="nb">資料がそろう前でも</span><span class="nb">ご相談いただけます。</span><span class="nb">一文でも構いません。</span></p>
+  <h2 class="s-midashi" data-nashi><span class="nb">まずは、</span><span class="nb">お話を</span><span class="nb">聞かせてください。</span></h2>
+  <p class="co-lead"><span class="nb">資料がそろう前でも</span><span class="nb">ご相談いただけます。</span><span class="nb">一文でも構いません。</span></p>
+  <div class="co-oki" id="cooki" aria-hidden="true"></div>
   <form class="ba-kaku" action="contact.html">
     <label for="q">佐藤健司がいれば、</label>
     <input id="q" type="text" maxlength="60" autocomplete="off">
   </form>
-  <p class="ba-tobira"><a class="b-botan" href="contact.html#form" data-okuru-kara="#q">お問い合わせ</a></p>
-  <p class="ba-soe"><span class="nb">初回 30〜60分・オンライン</span></p>
-  <p class="ba-soe"><span class="nb">メールでご返信し、</span><span class="nb">初回のご相談の</span><span class="nb">日程を</span><span class="nb">調整します。</span></p>
+  <div class="co-sue">
+    <p class="ba-tobira"><a class="b-botan" href="contact.html#form" data-okuru-kara="#q">お問い合わせ</a></p>
+    <div><p class="ba-soe"><span class="nb">初回 30〜60分・オンライン</span></p>
+    <p class="ba-soe"><span class="nb">メールでご返信し、</span><span class="nb">初回のご相談の</span><span class="nb">日程を</span><span class="nb">調整します。</span></p></div>
+  </div>
 </section>
 
 </main>

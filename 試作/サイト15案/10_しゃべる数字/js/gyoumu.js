@@ -13,7 +13,7 @@
   GY.ki = function (m, y) { return [3, 2, 1, 0].map(function (n) { var s = m % 12 + 1; return { y: (m === 12 ? y : y - 1) - n, m: s, d: 1 }; }); };
   GY.kiBun = function (m, y, kyou) {
     var n2 = GY.ki(m, y)[1], a = kyou ? GY.sa(kyou, n2) : 1;
-    if (a > 0) return 'N-2期は、' + hi(n2) + 'に始まります。' + (kyou ? 'あと' + a.toLocaleString() + '日です。' : '') + 'その前に、監査法人への依頼時期を検討します。';
+    if (a > 0) return 'N-2期は、' + hi(n2) + 'に始まります。' + (kyou ? 'あと\u2060' + a.toLocaleString() + '\u2060日です。' : '') + 'その前に、監査法人への依頼時期を検討します。';
     return 'N-2期は、' + hi(n2) + 'に始まっています。途中の期からでも、一部だけでも承ります。';
   };
   GY.kiSoudan = function (m, y) { return y + '年' + m + '月期の上場申請を検討しています。N-2期が始まるのは、' + hi(GY.ki(m, y)[1]) + 'です。監査法人への依頼時期と、課題に取り組む順番を相談したいです。'; };
@@ -138,16 +138,16 @@
     K.forEach(function (b) { on(b, 'click', function () { osu(b, b.getAttribute('aria-pressed') !== 'true'); miru(); }); }); on(c, 'change', miru); miru();
   });
 
-  // 上場準備：取っ手と2つの欄で、4つの窓が回る
+  // 上場準備：改札の読み取り面と2つの欄で、4つの窓が変わる
   $$('[data-ip]').forEach(function (e) {
-    var t = $('[data-tsuki]', e), y = $('[data-nen]', e), k = $$('.ip-k', e), q = $('[data-mawasu]', e), kaiten = 0;
+    var t = $('[data-tsuki]', e), y = $('[data-nen]', e), k = $$('.ip-k', e), q = $('[data-tooru]', e), toki;
     function miru() {
       var m = +t.value, n = +y.value, K = GY.ki(m, n), kyou = GY.kyou();
       K.forEach(function (x, i) { var a = GY.sa(kyou, x); utsu($('[data-v=nen]', k[i]), String(x.y)); utsu($('[data-v=gp]', k[i]), x.m + '月' + x.d + '日'); $('[data-v=ato]', k[i]).textContent = a > 0 ? 'あと' + a.toLocaleString() + '日' : '始まっています'; k[i].toggleAttribute('data-sumi', a <= 0); });
       $('[data-v=ki]', e).textContent = m + '月期'; utsu($('[data-v=kotae]', e), GY.kiBun(m, n, kyou)); oku(e, GY.kiSoudan(m, n));
     }
     on(t, 'change', miru); on(y, 'change', miru);
-    on(q, 'click', function () { var n = y.selectedIndex + 1; y.selectedIndex = n >= y.options.length ? 0 : n; kaiten++; e.style.setProperty('--kai', kaiten); miru(); });
+    on(q, 'click', function () { var n = y.selectedIndex + 1; y.selectedIndex = n >= y.options.length ? 0 : n; miru(); if (!ugoku()) return; q.classList.add('is-tooru'); clearTimeout(toki); toki = setTimeout(function () { q.classList.remove('is-tooru'); }, 900); });
     miru();
   });
 
@@ -158,10 +158,10 @@
     K.forEach(function (b) { on(b, 'click', function () { miru(+b.dataset.tsuki); }); }); miru(3);
   });
 
-  // AUP：結論の側の玉
-  $$('[data-sr] .sr-s').forEach(function (s) {
-    var v = 0, B = $$('button', s); function miru() { B.forEach(function (b, q) { var ue = q ? q <= v % 5 : v >= 5; b.toggleAttribute('data-ue', ue); osu(b, ue); }); }
-    B.forEach(function (b, q) { on(b, 'click', function () { if (!q) v = v >= 5 ? v - 5 : v + 5; else { var g = v >= 5 ? 5 : 0, k = v % 5; v = g + (k >= q ? q - 1 : q); } miru(); }); }); miru();
+  // AUP：＝の鍵を押すと、窓が答える
+  $$('[data-sr]').forEach(function (e) {
+    var b = $('.sr-ik', e), A = $('.sr-m0', e), K = $('.sr-m1', e);
+    on(b, 'click', function () { var v = b.getAttribute('aria-pressed') !== 'true', x = v ? K : A; osu(b, v); A.hidden = v; K.hidden = !v; if (!ugoku()) return; x.classList.remove('is-utsu2'); void x.offsetWidth; x.classList.add('is-utsu2'); });
   });
 
   // 対応地域：文字盤・つまみが動く

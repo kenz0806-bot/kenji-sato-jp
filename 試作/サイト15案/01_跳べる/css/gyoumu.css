@@ -92,9 +92,12 @@ html[data-shurui] .g-atama>.d-lead{margin:var(--g) 0 0}
   .g-b>*{grid-column:-2}
   .g-b>.g-no{grid-column:1;grid-row:1/9;display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--ai);font-size:14px;line-height:1}
   .g-tsubu,.g-sakai{display:none}
+  .g-e-ipo .g-b:has(>.g-no){grid-template-columns:60px minmax(0,1fr)}.g-e-ipo .g-b>.g-no{width:60px;white-space:nowrap}
   .g-m>.waku{display:none}
   .g-e-kansa .g-b:has(>.g-no){grid-template-columns:40px minmax(0,1fr)}
 }
+
+@media (min-width:601px) and (max-width:900px){html[data-shurui] .g-atama .d-dai{margin-top:28px}}
 
 /* ─────────── 2 進め方 ─────────── */
 .g-ito{display:none}

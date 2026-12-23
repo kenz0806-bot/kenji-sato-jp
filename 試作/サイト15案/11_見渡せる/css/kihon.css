@@ -59,8 +59,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .b-id{position:relative;display:block;height:0}
 [id]{scroll-margin-top:104px}
-.skip{position:fixed;left:16px;top:-80px;z-index:100;padding:12px 20px;background:var(--kami);box-shadow:var(--taka24);transition:top var(--m1)}
-.skip:focus{top:16px;transition:none}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;padding:12px 20px;background:var(--kami);transition:top var(--m1)}
+.skip:focus{top:16px;transition:none;box-shadow:var(--taka24)}
 a{color:inherit;text-decoration:underline 1px rgb(var(--sumi-0)/.36);text-underline-offset:.3em;transition:text-decoration-color var(--m2),text-underline-offset var(--m2) var(--tomari)}
 a:hover{text-decoration-color:currentColor;text-underline-offset:.42em}
 a:active{text-underline-offset:.2em;transition-duration:.05s}
@@ -131,13 +131,16 @@ form[data-okurichuu]{cursor:progress}form[data-okurenai] button[type=submit]{box
 html:not(.js) .sagasu,html:not(.js) .zentai-toji,html:not(.js) .zentai-zu{display:none}
 .ichiran{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--a4) var(--a4);align-items:start}
 .ichi-dai{margin-bottom:8px;font:800 var(--t8)/1.5 var(--mincho);font-feature-settings:"palt"}
-.ichi a{position:relative;display:inline-block;padding:3px 0;font-size:14px;line-height:1.55;text-decoration-color:transparent}
+.ichi a{position:relative;display:inline-block;padding:3px 0;font-size:14px;line-height:1.55;word-break:auto-phrase;text-wrap:balance;text-decoration-color:transparent}
 .ichi a:hover,.ichi a.atari{text-decoration-color:currentColor}
 .ichi a[aria-current]{font-weight:500;text-decoration-color:rgb(var(--sumi-0)/.5)}
 .js .zentai{position:fixed;inset:0;z-index:80;padding:0;visibility:hidden;opacity:0;background:var(--kukan);overflow:auto;overscroll-behavior:contain;transition:opacity var(--m2),visibility 0s var(--m2)}
 .js.ake .zentai{visibility:visible;opacity:1;transition:opacity var(--m1),visibility 0s}
 .js .zentai-in{position:relative;display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);min-height:100%}
 .js .zentai-moji{grid-area:1/1;z-index:1;padding:var(--a3) var(--a4) var(--a4) var(--a3);opacity:0;transform:translateX(-14px);transition:opacity var(--m1),transform 0s var(--m2)}
+/* 一覧の後ろは、先に空間の色へ溶かす（引いていく紙が、文字の下に残らない） */
+.js .zentai-in::before{content:"";grid-area:1/1;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--kukan) calc(100% - 40px),rgb(var(--kukan-0)/0));opacity:0;transition:opacity var(--m1)}
+.js.ake .zentai-in::before{opacity:1;transition:opacity .28s .1s}
 .js.ake .zentai-moji{opacity:1;transform:none;transition:opacity var(--m3) .2s,transform var(--m4) .2s var(--tomari)}
 .js .ichiran{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr);gap:var(--a6) var(--a4)}
 .js .ichi-services,.js .ichi-journal{grid-row:1/span 3}
@@ -147,15 +150,17 @@ html:not(.js) .sagasu,html:not(.js) .zentai-toji,html:not(.js) .zentai-zu{displa
 .zu-sen circle{fill:var(--sumi);opacity:0;animation:tomoru .15s forwards}
 @keyframes hiku{to{stroke-dashoffset:0}}@keyframes tomoru{to{opacity:1}}
 .zu-butai{position:absolute;transform-origin:0 0}
-.zu-men{position:absolute;inset:0;transform-style:preserve-3d}
-.zu-kami{position:absolute;left:0;top:0;transform-origin:0 0;background-color:#fff;background-repeat:no-repeat;cursor:pointer;transition:opacity var(--m3);backface-visibility:visible}
-.zu-kami i{position:absolute;inset:0;transition:transform var(--m3) var(--tomari),box-shadow var(--m3) var(--tomari),opacity var(--m3);background:inherit;box-shadow:0 0 0 1.4px rgb(var(--kage)/.2),4px 8px 10px rgb(var(--kage)/.15),12px 30px 44px -10px rgb(var(--kage)/.2)}
+.zu-butai,.zu-men{pointer-events:none}.zu-men{position:absolute;inset:0;transform-style:preserve-3d}
+.zu-kami{position:absolute;left:0;top:0;transform-origin:0 0;background-color:#fff;background-repeat:no-repeat;cursor:pointer;pointer-events:auto;transition:opacity var(--m3),transform 0s var(--m3);backface-visibility:visible}.zu-kami.atari{transition:opacity var(--m3),transform 0s}
+.zu-men.ugoku .zu-kami{will-change:transform}
+.zu-kami i{position:absolute;inset:0;pointer-events:none;transition:transform var(--m3) var(--tomari),box-shadow var(--m3) var(--tomari),opacity var(--m3);background:inherit;box-shadow:0 0 0 1.4px rgb(var(--kage)/.2),4px 8px 10px rgb(var(--kage)/.15),12px 30px 44px -10px rgb(var(--kage)/.2)}
 .zu-kami.ima i{transform:translate(-14px,-32px) scale(1.05);box-shadow:0 0 0 2.4px rgb(var(--sumi-0)/.5),12px 24px 28px -8px rgb(var(--kage)/.4),40px 90px 100px -26px rgb(var(--kage)/.6)}
 .zu-kami.atari i{transform:translate(-18px,-42px) scale(1.09);box-shadow:0 0 0 2.4px rgb(var(--sumi-0)/.6),14px 32px 36px -8px rgb(var(--kage)/.42),60px 130px 130px -30px rgb(var(--kage)/.66)}
 .zu-kami.naka{opacity:.94}.zu-kami.tooi{opacity:.16}
 .zu-kami.yonda i::after{content:"";position:absolute;right:0;top:0;width:64px;height:64px;background:linear-gradient(45deg,#c2c9e2 50%,var(--kukan) 50%);box-shadow:-4px 7px 9px -2px rgb(var(--kage)/.35)}
 .zu-kami i.zu-kuro{background:#14151c radial-gradient(120% 130% at 12% 0,#2a2c38 0,#181921 50%,#111218 100%);box-shadow:9px 20px 24px -8px rgb(34 40 92/.5),24px 56px 66px -20px rgb(34 40 92/.45)}
 .zu-dai{position:absolute;left:56%;right:var(--a3);bottom:var(--a3);min-height:4.6em;font:800 var(--t6)/1.5 var(--mincho);font-feature-settings:"palt";text-wrap:balance}
+.js .zu-dai{opacity:0;transition:opacity var(--m1)}.js.ake .zu-dai{opacity:1;transition:opacity var(--m2) .45s}
 .zu-dai small{display:block;font:400 14px/1.7 var(--gothic);color:var(--usuzumi)}
 .zentai-toji{position:fixed;right:var(--a3);top:16px;z-index:2;min-width:88px;min-height:48px;padding:0 20px;background:var(--kami);font:500 15px/1 var(--gothic);box-shadow:var(--taka8),var(--fuchi);transition:transform var(--m2) var(--tomari),box-shadow var(--m2) var(--tomari)}
 .zentai-toji:hover{transform:translate(-1px,-3px);box-shadow:var(--taka24),var(--fuchi)}
@@ -443,9 +448,10 @@ html:active-view-transition-type(yoko)::view-transition-new(kami){animation-name
   .koko{justify-content:flex-start}
   .atama-in{padding:0 var(--a4)}
   .js .zentai-in{grid-template-columns:minmax(0,1fr)}
-  .js .zentai-moji{grid-area:2/1}
+  .js .zentai-moji{grid-area:2/1}.js .zentai-in::before{display:none}
   .zentai-zu{grid-area:1/1;position:relative;height:min(46vw,380px)}
   .zu-dai{display:none}
+  .chiisai .kuro{width:140px;padding:0 0 11px 14px}.chiisai .kuro b{font-size:17px}.chiisai .kuro-soe{display:none}
   .js .zentai-moji{padding-top:var(--a6)}
   .ichiran{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -496,6 +502,7 @@ html:active-view-transition-type(yoko)::view-transition-new(kami){animation-name
   .b-hito{gap:16px}.h-e img{width:76px}
 }
 /* 背の低い画面（スマホを横に倒したとき）は、黒い紙を小さく */
+@media (max-height:520px) and (max-width:1100px){.zentai-zu{height:68svh}}
 @media (max-height:520px) and (min-width:761px){.kuro,.chiisai .kuro{right:12px;bottom:12px;width:122px;padding:0 0 9px 12px}.kuro b,.chiisai .kuro b{font-size:16px}.kuro-soe{display:none}.atama{height:56px}}
 
 /* ── 12. 印刷（A4） ────────────────────────── */

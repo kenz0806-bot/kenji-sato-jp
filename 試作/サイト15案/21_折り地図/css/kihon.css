@@ -135,6 +135,7 @@ main.m > .d-atama { grid-column: 1 / -1; position: relative; z-index: 0; color: 
 :is([data-shurui=kansayaku], [data-p=candidate]):not(.chijimu) .atama :is(.atama-ji > [lang=en], .atama-koko) { color: var(--sumi2) } :is([data-shurui=kansayaku], [data-p=candidate]):not(.chijimu) .atama-koko { border-color: var(--sen) }
 :is([data-shurui=kansayaku], [data-p=candidate]):not(.chijimu) .atama-nav a::after { background: var(--enji) }
 :is([data-shurui=kansayaku], [data-p=candidate]):not(.chijimu) .atama a.tobira { color: #fff; background: var(--enji) }
+:is([data-shurui=kansayaku], [data-p=candidate]) .atama a { transition: none } :is([data-shurui=kansayaku], [data-p=candidate]) .atama a.tobira { transition: --kado var(--chu) var(--haru) }      /* 帯の色と字の色を、同じこまで替える（途中で字が沈まない） */
 :is([data-shurui=kansayaku], [data-p=candidate]):not(.chijimu) .atama-menyu i { background: linear-gradient(90deg, var(--enji) 0 33.3%, var(--enji-aka) 33.4% 66.6%, var(--enji) 66.7%) }
 :is([data-shurui=kansayaku], [data-p=candidate]):not(.chijimu) .atama :focus-visible, :is([data-shurui=kansayaku], [data-p=candidate]) :is(.d-atama :focus-visible, .tsumami:focus-visible) { outline-color: var(--enji) }
 /* 人のページは、折り目の無い平らな紙 */

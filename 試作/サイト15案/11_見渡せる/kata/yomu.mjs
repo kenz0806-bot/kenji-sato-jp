@@ -20,6 +20,8 @@ const saki = h => { const m = HI.exec(String(h || '')); return m ? m[1] : /^\.?\
 // 絵の中の置き場所。pc は横1360、sp は横390 の紙の上の [左, 上, 幅, 高さ]
 const oku = (pc, sp) => [pc && `--x:${n2(pc[0] / 13.6)};--y:${n2(pc[1] / 13.6)};--w:${n2(pc[2] / 13.6)};--h:${n2((pc[3] || 0) / 13.6)}`, sp && `--sx:${n2(sp[0] / 3.9)};--sy:${n2(sp[1] / 3.9)};--sw:${n2(sp[2] / 3.9)};--sh:${n2((sp[3] || 0) / 3.9)}`].filter(Boolean).join(';');
 const ek = (cls, pc, sp, naka = '', tag = 'div') => `<${tag} class="ek ${cls}${sp ? '' : ' e-pc'}${pc ? '' : ' e-sp'}" style="${oku(pc, sp)}"${naka ? '' : ' aria-hidden="true"'}>${naka}</${tag}>`;
+// 順番のある紙は、読む順に並べる。重なりの上下は、並びでなく z で決める
+const retsu = L => `<ol class="e-ol">${L.join('\n')}</ol>`, ue = (z, h) => h.replace('style="', `style="z-index:${z};`);
 const sen = (pc, sp) => `<svg class="ek e-sen e-pc" style="--x:0;--y:0;--w:100;--h:${n2(pc[1] / 13.6)}" viewBox="0 0 1360 ${pc[1]}" aria-hidden="true"><path d="${pc[0]}"/></svg>${sp ? `<svg class="ek e-sen e-sp" style="--sx:0;--sy:0;--sw:100;--sh:${n2(sp[1] / 3.9)}" viewBox="0 0 390 ${sp[1]}" aria-hidden="true"><path d="${sp[0]}"/></svg>` : ''}`;
 const et = (cls, pc, naka, jun = 0) => `<div class="et ${cls}" style="${oku(pc)};--jun:${jun}">${naka}</div>`;
 // 文の中から1文を抜き出して、大きく見せる。文も順番も変えない
@@ -27,7 +29,7 @@ const nuku = (html, bun, f) => { const i = html.indexOf(bun); if (i < 0) return 
 const kireN = (n, W, Z) => { const [, , w, h] = kami(n).yoko; return Math.round(w * Math.min(W / w, Z / h)); }, kireW = (n, W, Z) => `style="width:${kireN(n, W, Z)}px"`, kireB = (n, b) => `style="width:${Math.round(kami(n).yoko[2] * b)}px"`;
 // 途中で折れると読みにくい言葉と、かっこに入った短いリンクは、行をまたがせない。1行がまるごとリンクの所には、印を付ける
 // 日付・期・条・かぎかっこの直後の助詞は、行をまたがせない。文節の切れ目がちがう所は、ここで直す
-const TJ = /(?<![一-龠々ァ-ヶー])[一-龠々ァ-ヶー]{1,8}(?:によって|による|により|として|に関する|について|に対する|における)|有価証券報告書|内部統制報告書の|修正後発事象|各部門|親会社の頼み方|主幹事証券会社|東京証券取引所|方法[もがは]|方針[がを]|架空の|一人ずつ|聞いていって|早いほうまでに|規模です|その[後日]に?|[Ⅰ-Ⅹ][０-９]．|連結(?:財務諸表|精算表|子会社|売上高|決算日)|計算書類|キャッシュ・フロー計算書|ショートレビュー|リース会計基準|ウェブサイト|掲載|手がかり|食い違[いう]|解決していけたら|その他の?|その間|(?:\d{4}年)?\d{1,2}月\d{1,2}日(?:から|まで|確認|[にはのへ、])?|N-\d期|第\d+(?:条(?:の\d+)*|[項号回章節])|内部統制|[^\s「」、。<>&;]{1,3}」[のをはがにとでもへや]|この表で|手を付けるまでに|連結担当が/g;
+const TJ = /(?<![一-龠々ァ-ヶー])[一-龠々ァ-ヶー]{1,8}(?:によって|による|により|として|に関する|について|に対する|における)|有価証券報告書|内部統制報告書の|修正後発事象|各部門|親会社の頼み方|主幹事証券会社|東京証券取引所|方法[もがはと]|方針[がをは]|架空の|一人ずつ|聞いていって|早いほうまでに|規模です|その[後日]に?|[Ⅰ-Ⅹ][ 　]?[０-９]．|約[ 　]?\d[\d,.]*(?:億円|万円|円|名|社|件|分|か月|年|日|%|％)?|連結(?:財務諸表|精算表|子会社|売上高|決算日)|計算書類|キャッシュ・フロー計算書|ショートレビュー|新?リース会計基準|ウェブサイト|掲載|手がかり|食い違[いう]|解決していけたら|その他の?|その間|(?:\d{4}年)?\d{1,2}月\d{1,2}日(?:から|まで|確認|[にはのへ、])?|N-\d期|第\d+(?:条(?:の\d+)*|[項号回章節])|内部統制|[^\s「」、。<>&;]{1,3}」[のをはがにとでもへや]|この表で|手を付けるまでに|連結担当(?:が|者に)|などにより/g;
 const NB = '</span><span class="nb">', KIRI = [['後から|た|どれるように', '後から|たどれるように'], ['規程ど|おりの', '規程どおりの'], ['連結精|算表の', '連結精算表の'], ['連結決|算の支援', '連結決算の|支援'], ['この|整理が', 'この整理が']].map(x => x.map(s => s.split('|').join(NB)));
 const matomeru = h => h.split(/(<script\b[\s\S]*?<\/script>|<nav class="d-mokuji"[\s\S]*?<\/nav>|<svg\b[\s\S]*?<\/svg>|<select\b[\s\S]*?<\/select>)/).map((t, i) => i % 2 ? t : t.replace(/(<[^>]+>)([^<]+)(?=<)/g, (_, tag, x) => tag + (/^<span class="(?:nb|tj)"/.test(tag) ? x : x.replace(TJ, '<span class="tj">$&</span>'))).replace(/（(<a [^>]*>(?:<span class="tj">)?[^<]{1,14}(?:<\/span>)?<\/a>)）/g, '<span class="tj">（$1）</span>').replace(/(<a [^>]*\.pdf[#"][^>]*>(?:<span class="tj">)?[^<]{1,14}(?:<\/span>[^<]{0,6})?<\/a>)([、。])/g, '<span class="tj">$1$2</span>').replace(/<(p|dt|dd|li)((?: [^>]*)?)>(\s*)<a (?![^>]*class=)([^>]*)>((?:[^<]|<\/?span[^>]*>)*)<\/a>(\s*)<\/\1>/g, '<$1$2>$3<a class="tan" $4>$5</a>$6</$1>')).map((t, i) => i % 2 ? t : KIRI.reduce((s, [a, b]) => s.split(a).join(b), t)).join('');
 const mado = ids => L(ids).map(i => `<span class="b-id" id="${i}"></span>`).join('');
@@ -51,10 +53,10 @@ const E = {
   // 率の円と、金額の円。面積は、率どうし・金額どうしの比のまま（80:3 と 3億:80万）
   'consolidation-package': { gyo: ['連結パッケージの', '増減分析を、', 'どう設計するか'], eh: 474, seh: 472, shu: { bun: '閾値は、金額で決める', href: '#s2', cls: 'j36' },
     e: (p, H) => { const t = [...zuB(p).svg.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map(m => m[1]); const [zan, zanN, uri, uriN, ritsu, kin, r80, r3, k80, k3, riyu] = t; return [
-      ek('j36', [236, 88, 120, 50], [20, 0, 50, 34], ritsu), ek('j36', [648, 88, 120, 50], [20, 172, 80, 34], kin),
+      ek('j36', [236, 88, 120, 50], [20, 0, 50, 34], ritsu),
       ek('maru t8', [236, 150, 190, 190], [74, 2, 110, 110], `<b class="j48">${r80}</b>`), ek('g14', [236, 352, 200, 50], [74, 116, 150, 44], `${zan}<br>${zanN}`),
       ek('maru t2', [472, 303, 37, 37], [228, 88, 21.6, 21.6]), ek('j24', [522, 300, 90, 40], [260, 80, 60, 34], r3), ek('g14', [472, 352, 176, 50], [228, 116, 160, 44], `${uri}<br>${uriN}`),
-      ek('maru t24 oo', [812, -72, 484, 484], [10, 214, 248, 248], `<b class="j72">${k3}</b><span class="g14">${uri}<br>${uriN}</span><span class="j18 riyu">${riyu}</span>`),
+      ek('j36', [648, 88, 120, 50], [20, 172, 80, 34], kin), ek('maru t24 oo', [812, -72, 484, 484], [10, 214, 248, 248], `<b class="j72">${k3}</b><span class="g14">${uri}<br>${uriN}</span><span class="j18 riyu">${riyu}</span>`),
       ek('maru t2', [648, 315, 25, 25], [230, 187, 12.8, 12.8]), ek('j24', [686, 306, 110, 40], [260, 176, 100, 34], k80), ek('g14', [648, 352, 170, 50], [260, 212, 124, 44], `${zan}<br>${zanN}`)]; },
     moji: x => [et('et-shu', [236, 2, 540], x.shu, 1)], cap: [236, 424, 560] },
   // 128 と 110 の紙。右端の 18 のすきまに、12 と 6 がぴったり入る（1万円＝9px）
@@ -88,9 +90,9 @@ const E = {
   // 1枚目の紙の幅が、残りの5枚の範囲を決める。外の業務は、その外に残る
   'jsox-guide': { dai: 'ichi', eh: 452, seh: 404, shu: { bun: '全体像が見えると、内部統制は、当たり前のことを確かめているのだと分かります。', href: '#s1' }, gy: ['全体像が見えると、', '内部統制は、当たり前のことを', '確かめているのだと分かります。'],
     e: (p, H) => { const [a, soto, c] = zuB(p).blocks, I = c.items, T = ['t24', 't8', 't8', 't2', 't2']; return [
-      ek('awa e-naga', [924, 0, 420, 96], [262, 0, 128, 76], `<span class="g14">${H.nb(soto.html)}</span>`),
-      ...I.map((i, n) => ek(`${T[n]} e-dan`, [68 + n * 172, 114 + n * 26, 162, 172 - n * 12], [14 + n * 14, 92 + n * 60, 262, 68], `<span class="g13">${i.no}</span><b class="j18">${H.nb(i.title)}</b>${i.sub ? `<span class="g13">${H.nb(i.sub)}</span>` : ''}`)).reverse(),
-      ek('t24 e-naga saki0', [56, 0, 872, 96], [6, 0, 262, 76], `<span class="g14">${a.items[0].no}</span><b class="j24">${H.nb(a.items[0].title)}</b>`)]; },
+      retsu([ue(7, ek('t24 e-naga saki0', [56, 0, 872, 96], [6, 0, 262, 76], `<span class="g14">${a.items[0].no}</span><b class="j24">${H.nb(a.items[0].title)}</b>`, 'li')),
+      ...I.map((i, n) => ue(6 - n, ek(`${T[n]} e-dan`, [68 + n * 172, 114 + n * 26, 162, 172 - n * 12], [14 + n * 14, 92 + n * 60, 262, 68], `<span class="g13">${i.no}</span><b class="j18">${H.nb(i.title)}</b>${i.sub ? `<span class="g13">${H.nb(i.sub)}</span>` : ''}`, 'li')))]),
+      ek('awa e-naga', [924, 0, 420, 96], [262, 0, 128, 76], `<span class="g14">${H.nb(soto.html)}</span>`)]; },
     moji: x => [et('et-shu', [236, 346, 560], x.shu, 1), et('et-take', [944, 122, 236], x.take, 3)] },
   // 経営者の紙は、上から下まで切れない。専門家の紙は、途中で並ぶ
   'jsox-outsourcing': { gyo: ['J-SOXの評価を、', '外部に委託するとき'], eh: 500, seh: 456, shu: { take: 0, bun: '<a href="#s1">評価の結論に責任を負う</a>のは経営者です。', kugi: '<a href="#s1">評価の結論に<wbr>責任を負う</a>のは<wbr>経営者です。', cls: 'j36 kugiri' },
@@ -103,18 +105,19 @@ const E = {
   // 4つの期。監査証明が要る2つだけが、手前に立つ
   'ipo-audit-prep': { gyo: ['上場準備で、', '監査を受ける前に'], dai: 'ni', eh: 436, seh: 262, shu: '監査を受ける期に入る前に、会計処理の根拠を後からたどれるようにしておきます。', gy: ['監査を受ける期に入る前に、', '会計処理の根拠を', '後からたどれるように', 'しておきます。'],
     e: (p, H) => { const b = zuB(p), k = it(b, 'periods').map(i => i.html), l = it(b, 'labels').map(i => i.html); return [
-      sen(['M322 2V436', 436], ['M84 0V36', 262]), ek('j18 e-jiku', [334, -2, 220, 32], [92, 0, 160, 26], l[0]),
-      ek('t2 e-ki', [60, 126, 266, 310], [0, 74, 88, 144], `<b class="j36">${k[0]}</b>`), ek('t2 e-ki', [918, 126, 424, 310], [302, 74, 88, 144], `<b class="j36">${k[3]}</b><span class="g14">${H.nb(l[1])}</span>`),
-      ek('t24 e-ki', [322, 36, 300, 400], [84, 34, 111, 184], `<b class="j48">${k[1]}</b>`), ek('t24 e-ki', [622, 36, 300, 400], [195, 34, 111, 184], `<b class="j48">${k[2]}</b>`),
-      ek('t24 e-obi', [388, 168, 468, 60], [96, 122, 198, 44], `<b class="j24">${l[2]}</b>`)]; },
+      sen(['M322 2V436', 436], ['M84 0V36', 262]),
+      retsu([ue(1, ek('t2 e-ki', [60, 126, 266, 310], [0, 74, 88, 144], `<b class="j36">${k[0]}</b>`, 'li')),
+      ue(2, ek('t24 e-ki', [322, 36, 300, 400], [84, 34, 111, 184], `<b class="j48">${k[1]}</b>`, 'li')), ue(2, ek('t24 e-ki', [622, 36, 300, 400], [195, 34, 111, 184], `<b class="j48">${k[2]}</b>`, 'li')),
+      ue(1, ek('t2 e-ki', [918, 126, 424, 310], [302, 74, 88, 144], `<b class="j36">${k[3]}</b><span class="g14">${H.nb(l[1])}</span>`, 'li'))]),
+      ue(3, ek('t24 e-obi', [388, 168, 468, 60], [96, 122, 198, 44], `<b class="j24">${l[2]}</b>`)), ek('j18 e-jiku', [334, -2, 220, 32], [92, 0, 160, 26], l[0])]; },
     moji: x => [et('et-shu', [846, -118, 340], x.shu, 1)] },
   // いまの流れの4枚を手前から。論点の一覧がその先、規程は、まだ遠い
   'ipo-internal-control': { gyo: ['上場準備の', '内部統制は、', 'どこから始めるか'], eh: 470, seh: 322, shu: '上場準備の内部統制は、規程を書くことからは始まりません。', shucls: 'j24', gy: ['上場準備の内部統制は、', '規程を書くことからは始まりません。'],
     e: (p, H) => { const b = zuB(p), f = it(b, 'flow').map(i => i.html); return [
-      ek('awa e-kiroku', [1156, -74, 190, 116], [236, 0, 154, 56], `<b class="j18">${H.nb(f[5])}</b>`), ek('t2 e-kiroku', [1006, -26, 206, 146], [214, 38, 146, 80], `<b class="j18">${f[4]}</b>`),
-      ek('t2 e-kiroku', [806, 36, 232, 168], [172, 82, 156, 90], `<b class="j18">${f[3]}</b>`), ek('t8 e-kiroku', [582, 92, 260, 192], [124, 128, 166, 96], `<b class="j24">${f[2]}</b>`),
-      ek('t8 e-kiroku', [336, 152, 286, 220], [72, 174, 176, 100], `<b class="j24">${f[1]}</b>`), ek('t24 e-kiroku', [60, 214, 322, 250], [14, 222, 188, 100], `<b class="j36">${f[0]}</b>`),
-      ek('g14 e-ima', [60, 176, 200, 30], [214, 288, 160, 26], ko(b, 'label').html)]; },
+      ek('g14 e-ima', [60, 176, 200, 30], [214, 288, 160, 26], ko(b, 'label').html),
+      retsu([ue(6, ek('t24 e-kiroku', [60, 214, 322, 250], [14, 222, 188, 100], `<b class="j36">${f[0]}</b>`, 'li')), ue(5, ek('t8 e-kiroku', [336, 152, 286, 220], [72, 174, 176, 100], `<b class="j24">${f[1]}</b>`, 'li')),
+      ue(4, ek('t8 e-kiroku', [582, 92, 260, 192], [124, 128, 166, 96], `<b class="j24">${f[2]}</b>`, 'li')), ue(3, ek('t2 e-kiroku', [806, 36, 232, 168], [172, 82, 156, 90], `<b class="j18">${f[3]}</b>`, 'li')),
+      ue(2, ek('t2 e-kiroku', [1006, -26, 206, 146], [214, 38, 146, 80], `<b class="j18">${f[4]}</b>`, 'li')), ue(1, ek('awa e-kiroku', [1156, -74, 190, 116], [236, 0, 154, 56], `<b class="j18">${H.nb(f[5])}</b>`, 'li'))])]; },
     moji: x => [et('et-shu', [664, 306, 480], x.shu, 1)] },
 };
 
@@ -243,6 +246,8 @@ const tsugi = (p, H) => { const x = p.after.next; if (!x) return ''; const n = s
 // 左の端にのぞく、前と次のページの紙（PC）
 const tonari = (p, H) => { const J = H.KUMI.find(k => k.oya === 'journal').p.map(x => x[0]).filter(n => n !== 'journal'), i = J.indexOf(p.name), z = [J[(i + J.length - 1) % J.length], J[(i + 1) % J.length]]; return `<nav class="tonari" aria-label="前と次のノート">${z.map(n => `<a class="ori" href="${n}.html" data-kami><span class="tn-m">${H.P[n].mijikai}</span><span class="tn-e" ${kireW(n, 78, 48)}>${kire(n)}</span></a>`).join('')}</nav>`; };
 
+// 頭に大きく出す文は、本文にある文のまま。正本が変わって合わなくなったら、書き出しを止めて知らせる
+const HB = new Map(), aruka = (p, s) => { if (!HB.has(p.name)) HB.set(p.name, JSON.stringify(p).replace(/<[^>]+>/g, '')); if (!HB.get(p.name).includes(s)) throw new Error(p.name + ' 本文に無い文：' + s); return s; };
 const note = (p, H) => {
   shuNo = 0; const h = p.hero, c = E[p.name], Le = h.lead, T = Le.filter(b => b.role === 'take' && b.type === 'p'), th = Le.find(b => b.role === 'take' && b.type === 'h'), hoka = Le.filter(b => b.role !== 'take');
   const pa = b => `<p>${b.html}</p>`, take = l => l.length ? `<div class="take">${th ? `<h2 class="take-dai">${H.dai(th.html, th.kire)}</h2>` : ''}${l.map(pa).join('')}</div>` : '';
@@ -251,7 +256,7 @@ const note = (p, H) => {
   const gy = s => { if (!c.gy) return H.nb(s); if (c.gy.join('') !== s) throw new Error(p.name + ' 主役の文の行が、文と合わない'); return c.gy.map(g => `<span class="gy">${H.nb(g)}</span>`).join(''); };
   if (typeof c.shu === 'string') { const i = hoka.findIndex(b => b.html.includes(c.shu)); if (i < 0) throw new Error(p.name + ' 主役の文が見つからない'); const [a, z] = hoka[i].html.split(c.shu); shu = `<p>${a ? `<span class="shu-mae">${a}</span>` : ''}<strong class="shuyaku ${c.shucls || (c.shu.length < 30 ? 'j36' : 'j24')}">${gy(c.shu)}</strong>${z ? `<span class="shu-ato">${z}</span>` : ''}</p>`; nokori = hoka.filter((b, j) => j !== i); }
   else if (c.shu && c.shu.take !== undefined) { const t = T[c.shu.take].html; const b = c.shu.bun; if (b) { const [a, z] = t.split(b); if (z === undefined) throw new Error(p.name + ' 主役の文が見つからない'); shu = `<p><span class="shu-mae">${a}</span><strong class="shuyaku ${c.shu.cls || 'j24'}">${c.shu.kugi || H.nb(b)}</strong>${z}</p>`; } else shu = `<p><strong class="shuyaku j24">${H.nb(t)}</strong></p>`; takeL = T.filter((_, i) => i !== c.shu.take); }
-  else if (c.shu) shu = `<p><a class="shuyaku ${c.shu.cls || 'j24'}" href="${c.shu.href}">${gy(c.shu.bun)}</a></p>`;
+  else if (c.shu) shu = `<p><a class="shuyaku ${c.shu.cls || 'j24'}" href="${c.shu.href}">${gy(aruka(p, c.shu.bun))}</a></p>`;
   const x = { shu, take: take(takeL) }, nakaTake = c.moji && /et-take/.test(c.moji.toString());
   const h1 = c.gyo ? c.gyo.map(g => `<span class="gyo">${H.nb(g)}</span>`).join('') : H.dai(h.h1, h.kire);
   return `<link rel="stylesheet" href="css/yomu-kiji.css">${tonari(p, H)}
@@ -308,7 +313,7 @@ const eClosing = (p, H) => {
   const b = p.sections.find(s => s.id === 's3').blocks[0], D = b.items, X = d => 96 + d * 13.4, Y = d => 4 + d * 5.45;
   const oki = [[96, 162, 206, 112, 't8'], [310, 34, 224, 108, 't2'], [404, 156, 226, 120, 't8'], [645, -10, 336, 166, 't24'], [660, 172, 218, 108, 't8'], [890, 172, 262, 108, 't8'], [1110, 20, 232, 108, 't2']];
   return eSoto({ cls: 'nittei', eh: 380, seh: 512, alt: b.alt,
-    naka: sen([`M60 308H1300${D.map((i, k) => `M${n2(X(i.day))} ${oki[k][1] + oki[k][3]}V308`).join('')}`, 380], [`M44 4V504${D.map(i => `M44 ${n2(Y(i.day) + 21)}H58`).join('')}`, 512]) + D.map((i, k) => ek(`${oki[k][4]} e-hi1${i.main ? ' main' : ''}`, oki[k].slice(0, 4), [58, Y(i.day), 324, i.main ? 60 : 42], `<span class="g14">${i.time}</span><b class="${i.main ? 'j36' : 'j18'}">${H.nb(i.title)}</b><span class="g13 so">${i.sub}</span>${i.tag ? `<span class="g13 ta">${i.tag}</span>` : ''}`)).join('\n') + D.map(i => ek('e-nichi', [X(i.day) + 8, 310, 80, 36], [12, Y(i.day) + 9, 30, 24], `<b>${i.day}</b>`)).join('\n') + ek('g13 e-tani', [104, 348, 220, 24], null, '数字は、期末からの日数') }, H);
+    naka: sen([`M60 308H1300${D.map((i, k) => `M${n2(X(i.day))} ${oki[k][1] + oki[k][3]}V308`).join('')}`, 380], [`M44 4V504${D.map(i => `M44 ${n2(Y(i.day) + 21)}H58`).join('')}`, 512]) + retsu(D.map((i, k) => ek(`${oki[k][4]} e-hi1${i.main ? ' main' : ''}`, oki[k].slice(0, 4), [58, Y(i.day), 324, i.main ? 60 : 42], `<span class="g14">${i.time}</span><b class="${i.main ? 'j36' : 'j18'}">${H.nb(i.title)}</b><span class="g13 so">${i.sub}</span>${i.tag ? `<span class="g13 ta">${i.tag}</span>` : ''}`, 'li'))) + D.map(i => ek('e-nichi', [X(i.day) + 8, 310, 80, 36], [12, Y(i.day) + 9, 30, 24], `<b>${i.day}</b>`).replace('style="', 'aria-hidden="true" style="')).join('\n') + ek('g13 e-tani', [104, 348, 220, 24], null, '数字は、期末からの日数') }, H);
 };
 // 現状診断：3か月の紙の上に、8つの課題が乗る。1つは、月をまたぐ
 const eJsox = (p, H) => {
@@ -316,15 +321,15 @@ const eJsox = (p, H) => {
   const oki = [[56, 78, 424, 330, 't24'], [474, 44, 424, 330, 't8'], [892, 10, 424, 330, 't2']], so = [[4, 4, 344, 158], [23, 172, 344, 190], [42, 372, 344, 150]];
   const f = (n, [x, y], [sx, sy], w = 330) => ek('e-ka', [x, y, w, 46], [sx, sy, 320, 34], `<span class="g13">${n}</span><b class="${d(n).level === 'high' ? 'j24' : 'j18'}">${H.nb(d(n).q)}</b>`);
   return eSoto({ cls: 'ban', eh: 424, seh: 530, alt: '3か月の工程表に、8つの課題を置いた図',
-    naka: M.map((m, k) => ek(oki[k][4] + ' e-tsuki', oki[k].slice(0, 4), so[k], `<b class="j36">${m.title}</b>`)).join('\n')
-      + KA.map((L, k) => L.map((n, j) => f(n, [oki[k][0] + 34, oki[k][1] + (k === 1 ? 186 : 162) + j * (k === 1 ? 48 : 52)], [so[k][0] + 16, so[k][1] + (k === 1 ? 74 : 52) + j * 36])).join('')).join('\n')
-      + ek('t24 e-ka e-mata', [68, 162, 702, 56], [140, 130, 204, 58], `<span class="g13">1</span><b class="j24">${H.nb(d(1).q)}</b><span class="g13 so">${d(1).a[0].items[3].dd}</span>`) }, H);
+    naka: M.map((m, k) => ue(1, ek(oki[k][4] + ' e-tsuki', oki[k].slice(0, 4), so[k], `<b class="j36">${m.title}</b>`))
+      + (k ? '' : ue(3, ek('t24 e-ka e-mata', [68, 162, 702, 56], [140, 130, 204, 58], `<span class="g13">1</span><b class="j24">${H.nb(d(1).q)}</b><span class="g13 so">${d(1).a[0].items[3].dd}</span>`)))
+      + KA[k].map((n, j) => ue(2, f(n, [oki[k][0] + 34, oki[k][1] + (k === 1 ? 186 : 162) + j * (k === 1 ? 48 : 52)], [so[k][0] + 16, so[k][1] + (k === 1 ? 74 : 52) + j * 36]))).join('')).join('\n') }, H);
 };
 const mihon = (p, H) => `${hokaCss}
 ${tonari(p, H)}
-<header class="d-atama n-atama n-mi n-p-${p.name}">${H.michi(p)}<div class="mi-ue"><div><p class="d-label" lang="en">${p.hero.label}</p><h1 class="d-dai">${p.hero.h1Lines.map(g => `<span class="gyo">${H.nb(g)}</span>`).join('')}</h1></div><p><a class="shuyaku j24" href="#${p.name === 'sample-closing' ? 's3' : 's4'}">${H.nb(p.name === 'sample-closing' ? '子会社の提出日は、親会社がその資料を使う日から逆算します。' : H.text(p.hero.lead[0].html))}</a></p></div>
-${p.name === 'sample-closing' ? eClosing(p, H) : eJsox(p, H)}
-<div class="d-lead mi-lead">${p.hero.lead.map((b, i) => p.name === 'sample-jsox' && !i ? '' : `<p>${b.html}</p>`).join('')}</div></header>
+<header class="d-atama n-atama n-mi n-p-${p.name}">${H.michi(p)}<div class="mi-ue"><div><p class="d-label" lang="en">${p.hero.label}</p><h1 class="d-dai">${p.hero.h1Lines.map(g => `<span class="gyo">${H.nb(g)}</span>`).join('')}</h1></div><p><a class="shuyaku j24" href="#${p.name === 'sample-closing' ? 's3' : 's4'}">${H.nb(p.name === 'sample-closing' ? aruka(p, '子会社の提出日は、親会社がその資料を使う日から逆算します。') : H.text(p.hero.lead[0].html))}</a></p></div>
+<div class="d-lead mi-lead">${p.hero.lead.map((b, i) => p.name === 'sample-jsox' && !i ? '' : `<p>${b.html}</p>`).join('')}</div>
+${p.name === 'sample-closing' ? eClosing(p, H) : eJsox(p, H)}</header>
 ${honTai(p, H)}
 ${cta(p, H)}
 ${tsugi(p, H)}
@@ -336,7 +341,7 @@ const hyouC = (b, H) => {
   return `<div class="hy" data-hy="closing">
 <div class="hy-dai js-dake"><div class="do-ran"><label for="hy-tan">担当</label><select id="hy-tan" name="tan"><option value="">すべて</option>${[...kazu].sort((a, z) => z[1] - a[1]).map(([t, n]) => `<option value="${t}">${t}（${n}）</option>`).join('')}</select></div><fieldset><legend class="vh">並べ方</legend><div class="do-era"><label><input type="radio" name="jun" value="hi" checked><span>日程の順</span></label><label><input type="radio" name="jun" value="tan"><span>担当ごと</span></label></div></fieldset><p class="hy-shi" aria-live="polite">No. を押すと、その作業を使う作業だけが集まります。</p></div>
 <div class="b-hyou"><table aria-label="決算日程表"><thead><tr>${K.map(k => `<th scope="col">${k}</th>`).join('')}</tr></thead>
-${G.map((g, n) => `<tbody data-ku${n === 1 ? '' : ' data-toji'}><tr class="hy-ku"><th colspan="6" scope="rowgroup"><button type="button" aria-expanded="${n === 1}"><b class="j24">${H.nb(g.i.q)}</b><span>${g.i.sub}</span><small>${g.i.tag}</small></button><span class="vh">${g.t.caption}</span></th></tr>
+${G.map((g, n) => `<tbody id="hy-ku-${n + 1}" data-ku${n === 1 ? '' : ' data-toji'}><tr class="hy-ku"><td colspan="6"><h3><button type="button" aria-expanded="${n === 1}" aria-controls="hy-ku-${n + 1}"><b class="j24">${H.nb(g.i.q)}</b><span>${g.i.sub}</span><small>${g.i.tag}</small></button></h3><span class="vh">${g.t.caption}</span></td></tr>
 ${g.p.map(x => `<tr class="hy-bun"><td colspan="6"><p>${x.html}</p></td></tr>`).join('')}${g.t.rows.map((r, j) => `<tr class="hy-g" id="${g.t.rowIds[j]}" data-tan="${H.attr(tan(r).join('|'))}">${r.map((c, k) => k ? `<td data-k="${K[k]}"${c.same ? ' class="onaji"' : ''}${k > 1 && H.text(c.html).length > 18 ? ' data-naga' : ''}>${k === 2 && H.text(c.html).length < 11 ? `<span class="tj">${c.html}</span>` : c.html}</td>` : `<th scope="row">${c.html}</th>`).join('')}</tr>`).join('\n')}</tbody>`).join('\n')}</table></div>
 <div class="do-ato"><button type="button" class="bt js-dake" data-hy-utsusu>表を写す</button><a class="saki" href="contact.html#form" data-okuru="決算スケジュール表の見本を見ました。当社の決算日程と担当を整理する相談をしたいです。">貴社の日程表を作る相談</a></div></div>`;
 };
@@ -364,7 +369,7 @@ const shirase = (p, H) => {
   const s = p.sections[0], D = s.blocks[0].items;
   return `${hokaCss}
 <header class="d-atama ns-atama">${H.michi(p)}${H.dai1(p)}</header>
-<section class="ns" id="${s.id}" data-setsu>${mado(s.ids)}<h2 class="vh">${s.title}</h2><ol data-ns>${D.map((i, k) => `<li class="ns-${k}"><p class="ns-hi">${i.dt}</p><div class="ns-m">${i.dd}</div></li>`).join('\n')}</ol></section>
+<section class="ns" id="${s.id}" data-setsu>${mado(s.ids)}<h2 class="vh">${s.title}</h2><dl data-ns>${D.map((i, k) => `<div class="ns-${k}"><dt class="ns-hi">${i.dt}</dt><dd class="ns-m">${i.dd}</dd></div>`).join('\n')}</dl></section>
 ${cta(p, H)}
 ${tsugi(p, H)}
 <script src="js/yomu-ichiran.js" defer></script>`;

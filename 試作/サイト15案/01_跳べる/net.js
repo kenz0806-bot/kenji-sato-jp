@@ -25,7 +25,7 @@ export class Ami {
     }
   }
   /* dt 秒すすめる。c は波の速さ、modori は平らに戻る強さ */
-  susumu(dt, c = 72, modori = 74, nebari = .9, gen = 2.6) {
+  susumu(dt, c = 72, modori = 74, nebari = .9, gen = 3.2) {
     const N = Math.max(1, Math.min(24, Math.ceil(dt * c / this.m / .62))), s = dt / N, { nx, nz, h, v, a, m, w, d } = this, k2 = c * c / m / m, nu = nebari / m / m;
     let saidai = 0;
     for (let n = 0; n < N; n++) {
@@ -65,29 +65,26 @@ export class Ami {
   }
 }
 
-/* 乗って、沈んで、跳ぶもの。y は底の高さ（平らな網が 0） */
+/* 乗って、沈んで、跳ぶもの。y は底の高さ（平らな網が 0）。深さ d で折り返したものは、高さ d まで跳ぶ */
 export class Noru {
   constructor(o = {}) { Object.assign(this, { y: 0, v: 0, s: 1.5, jou: 'yasumi', on: true, fukasa: 0, takasa: 0 }, o); }   // s は重みでの沈み
-  otosu(h, v = 0) { this.jou = 'kuu'; this.y = h; this.v = v; this.on = false; this.hazumu = false; }
-  /* 触れた所から d まで沈んで、d だけ跳ぶ */
-  osu(d) { this.jou = 'osu'; this.d = d; this.on = true; }
-  hanasu(d) { this.jou = 'tobu'; this.d = Math.max(d || 0, -this.y, this.min || 0); this.on = true; const w = sokudo(this.d) / this.d; this.w = w; this.ph = Math.asin(Math.max(-1, Math.min(1, this.y / this.d))); if (this.v < 0 || -this.y < this.d * .98) { this.mukau = true; } else this.mukau = false; }
-  susumu(dt) {
-    const n = Math.max(1, Math.ceil(dt * 240)), s = dt / n;
-    for (let i = 0; i < n; i++) this.ippo(s);
-    return this.jou !== 'yasumi';
-  }
+  otosu(h) { this.jou = 'kuu'; this.y = h; this.v = 0; this.on = false; this.hazumu = 0; }
+  osu(d) { this.jou = 'osu'; this.d = d; this.on = true; }                                       // 指で d まで
+  hanasu(d) { this.shizumu(Math.max(d, -this.y)); }                                              // d まで沈みきってから、d だけ跳ぶ
+  shizumu(d) { this.d = d; this.jou = 'shizumi'; this.on = true; this.t = 0; this.y0 = this.y; this.v0 = Math.min(0, this.v); this.naga = Math.max(.04, 1.5 * (d + this.y) / Math.max(-this.v0, sokudo(d) * .55)); }
+  susumu(dt) { const n = Math.max(1, Math.ceil(dt * 240)), s = dt / n; for (let i = 0; i < n; i++) this.ippo(s); return this.jou !== 'yasumi'; }
   ippo(s) {
     const q = this;
-    if (q.jou === 'kuu') { q.v -= G * s; q.y += q.v * s; if (q.v < 0 && q.y <= 0) { q.on = true; q.hayasa = -q.v; if (q.hazumu) { q.d = q.hazumu; q.hazumu = 0; q.jou = 'tobu'; q.mukau = true; } else q.jou = 'uke'; q.tsuita && q.tsuita(q); } }
-    else if (q.jou === 'osu') { const a = 190 * (-q.d - q.y) - 27 * q.v; q.v += a * s; q.y += q.v * s; }        // 指についてくる
-    else if (q.jou === 'tobu') {                                                                             // 深さ d で折り返して、離れる
-      const w = sokudo(q.d) / q.d;
-      if (q.mukau) { const a = Math.max(0, q.d + q.y), t = Math.max(6, w * 1.15); q.v = Math.min(q.v, 0); const m = -Math.sqrt(Math.max(0, a * (2 * q.d - a))) * w - .4; q.v += (m - q.v) * Math.min(1, s * (Math.abs(q.v) > Math.abs(m) ? 60 : 26)); q.y += q.v * s; if (q.y <= -q.d * .985 || q.v > -.45) { q.y = Math.max(q.y, -q.d); q.mukau = false; q.fukasa = -q.y; } }
-      else { q.v = Math.sqrt(Math.max(0, q.d * q.d - q.y * q.y)) * w + .6; q.y += q.v * s; if (q.y >= 0) { q.y = 0; q.v = sokudo(q.d); q.jou = 'kuu'; q.on = false; q.hanareta && q.hanareta(q); } }
-    }
-    else if (q.jou === 'uke') { const a = -92 * (q.y + q.s) - 11.4 * q.v; q.v += a * s; q.y += q.v * s; if (Math.abs(q.v) < .05 && Math.abs(q.y + q.s) < .012) { q.y = -q.s; q.v = 0; q.jou = 'yasumi'; } }
-    if (q.jou === 'kuu') q.takasa = Math.max(q.takasa, q.y);
+    if (q.jou === 'kuu') {                                       // 空の上
+      q.y += q.v * s - G * s * s / 2; q.v -= G * s; q.takasa = Math.max(q.takasa, q.y);
+      if (q.v < 0 && q.y <= 0) { q.on = true; if (q.hazumu) { const d = q.hazumu; q.hazumu = 0; q.shizumu(d); } else q.jou = 'uke'; }
+    } else if (q.jou === 'shizumi') {                            // ちょうど d の深さで、止まる
+      q.t += s; const t = Math.min(1, q.t / q.naga), u = 1 - t, y = (1 + 2 * t) * u * u * q.y0 + t * u * u * q.v0 * q.naga - t * t * (3 - 2 * t) * q.d; q.v = (y - q.y) / s; q.y = y;
+      if (t === 1) { q.y = -q.d; q.v = 0; q.t = 0; q.fukasa = q.d; q.jou = 'agari'; }
+    } else if (q.jou === 'agari') {                              // 網に押されて、平らな高さまで
+      q.t += s; const w = sokudo(q.d) / q.d, k = q.t * w; if (k < Math.PI / 2) { q.y = -q.d * Math.cos(k); q.v = q.d * w * Math.sin(k); } else { q.y = 0; q.v = sokudo(q.d); q.jou = 'kuu'; q.on = false; q.takasa = 0; }
+    } else if (q.jou === 'osu') { q.v += (190 * (-q.d - q.y) - 27 * q.v) * s; q.y += q.v * s; }  // 指についてくる
+    else if (q.jou === 'uke') { q.v += (-92 * (q.y + q.s) - 11.4 * q.v) * s; q.y += q.v * s; if (Math.abs(q.v) < .05 && Math.abs(q.y + q.s) < .012) { q.y = -q.s; q.v = 0; q.jou = 'yasumi'; } }   // 受けとめて、静まる
   }
 }
 

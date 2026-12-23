@@ -22,13 +22,13 @@ class Kabe {
   }
   hakaru() {
     const W = this.el.clientWidth, n = this.li.length, sp = hosoi.matches; if (!W || !this.koma) return; this.el.classList.add('e');
-    let k = 0, g; const semai = sp ? 30 : Math.min(17, innerHeight * .0195); for (const x of this.li) { x.o.style.height = 'auto'; k = Math.max(k, Math.max(x.o.firstElementChild.offsetHeight + 24, x.o.lastElementChild.offsetHeight + 12) / x.kazu); }
-    if (sp) g = this.li.map(x => x.o.offsetHeight + 32);                             // 狭い画面は、文の高さそのまま
-    else { this.el.style.height = ''; this.moto = this.el.clientHeight; k = Math.max(k, this.moto * .56 / Math.max(...this.li.map(x => x.kazu))); g = this.li.map(x => k * x.kazu); }
-    const T = Math.round(Math.max(sp ? 0 : this.moto, n * semai + Math.max(...g))), yoko = this.W !== W;
+    let k = 0, g; const semai = sp ? 27 : Math.min(17, innerHeight * .0195), futoi = sp ? 38 : hasami(innerHeight * .053, 36, 60); for (const x of this.li) { x.o.style.height = 'auto'; k = Math.max(k, Math.max(x.o.firstElementChild.offsetHeight + 24, x.o.lastElementChild.offsetHeight + 12) / x.kazu); }
+    if (sp) { const m = Math.max(...this.li.map(x => x.o.offsetHeight)) + 28; g = this.li.map(() => m); }      // 狭い画面は、いちばん長い文に合わせる
+    else { this.el.style.height = ''; this.moto = this.el.clientHeight; k = Math.max(k, this.moto * .53 / Math.max(...this.li.map(x => x.kazu))); g = this.li.map(x => k * x.kazu); }
+    const T = Math.round(Math.max(sp ? 0 : this.moto, (n - 1) * semai + futoi + Math.max(...g))), yoko = this.W !== W;
     if (!yoko && Math.abs(T - this.T) < 6 && this.li.every((x, i) => Math.abs(x.G - g[i]) < 6)) { this.el.style.height = this.T + 'px'; for (const x of this.li) x.o.style.height = px(x.G); return; }      // 書体が届いただけなら、動きを止めない
     this.k = k; this.W = W; this.T = T; this.el.style.height = T + 'px'; this.li.forEach((x, i) => { x.G = g[i]; x.o.style.height = px(x.G); });
-    this.h.resize(W, T); if (this.aki >= 0) { this.h.hiraku(this.aki, this.li[this.aki].G, yoko ? W * .6 : undefined, yoko); if (yoko) this.h.ochitsuku(); } this.mada = true; MA.okosu();
+    this.h.resize(W, T, futoi); if (this.aki >= 0) { this.h.hiraku(this.aki, this.li[this.aki].G, yoko ? W * .6 : undefined, yoko); if (yoko) this.h.ochitsuku(); } this.mada = true; MA.okosu();
   }
   hiraku(j, x, jidou) {
     this.aki = j; this.sawari = -1; this.sasou(); this.h.nozoku(-1, 0); this.h.hiraku(j, j < 0 ? 0 : this.li[j].G, x, !MA.ugoki()); if (!MA.ugoki()) this.h.ochitsuku();
@@ -58,7 +58,7 @@ class Kabe {
       const t = this.te; if (!t || t.id !== e.pointerId) return; this.te = null; this.el.classList.remove('hiku'); const [x] = tokoro(e);
       if (t.hiku) this.hiraku(t.hiro > 34 || !yame && t.hiro > 26 ? t.j : this.aki === t.j ? -1 : this.aki, t.x); else if (!yame) this.hiraku(t.j, x); else this.nozoku(-1, 0);
     };
-    kiku(el, 'pointerup', e => hanasu(e, false)); kiku(el, 'pointercancel', e => hanasu(e, true));
+    kiku(el, 'mousedown', e => { if (this.te) e.preventDefault(); }); kiku(el, 'pointerup', e => hanasu(e, false)); kiku(el, 'pointercancel', e => hanasu(e, true));
     this.li.forEach((x, j) => {
       kiku(x.b, 'click', () => this.hiraku(this.aki === j ? -1 : j, this.W * .5));
       kiku(x.b, 'focus', () => { if (x.b.matches(':focus-visible')) { this.shoten = j; this.nozoku(j, DAKE, this.W * .5); this.mada = true; MA.okosu(); } }); kiku(x.b, 'blur', () => { this.shoten = -1; this.nozoku(-1, 0); this.mada = true; MA.okosu(); });
@@ -69,8 +69,8 @@ class Kabe {
   junban(dt) {
     if (this.dan > 2 || !this.kidou) return false; this.t += dt; const j = this.hajime, x = this.W * .6;
     if (this.dan === 0) { this.dan = 1; if (!MA.ugoki() || this.isogu) { this.hiraku(j, x, true); this.dan = 3; } }
-    else if (this.dan === 1 && this.t > .16) { this.dan = 2; this.h.nozoku(j, 11, x); }
-    else if (this.dan === 2 && this.t > .62) { this.dan = 3; if (this.aki < 0) this.hiraku(j, x, true); }
+    else if (this.dan === 1 && this.t > .16 * (this.hayame || 1)) { this.dan = 2; this.h.nozoku(j, 11, x); }
+    else if (this.dan === 2 && this.t > .62 * (this.hayame || 1)) { this.dan = 3; if (this.aki < 0) this.hiraku(j, x, true); }
     return this.dan < 3;
   }
   // しばらく触れられなければ、別の所が少しだけ開いて、閉じる。2回まで。待つあいだは描かない
@@ -101,7 +101,7 @@ function kabeKumu(aki) {                                                        
   kabe.splice(0).forEach(k => k.dispose()); katachi = hosoi.matches ? 's' : 'h';
   if (hosoi.matches) kumi.forEach((el, i) => kabe.push(new Kabe(el, $$('.kb', el), JI.slice(i * 3, i * 3 + 3), 1))); else kabe.push(new Kabe(kabe9, $$('.kb', kabe9), JI, 1));
   const hima = window.requestIdleCallback || (f => setTimeout(f, 60)); let m = 16; const narasu = () => { const k = kabe[0]; if (k && !k.kidou && m-- > 0) { k.h.narasu(); hima(narasu); } }; hima(narasu);      // 開く前に、計算を慣らしておく
-  kabe.forEach((k, i) => { k.hakaru(); if (aki) { k.isogu = true; } if (!i || !hosoi.matches) ji.then(() => { k.kidou = true; MA.okosu(); }); else { const m = new IntersectionObserver(r => { if (r.some(e => e.isIntersecting)) { k.kidou = true; k.t = 0; MA.okosu(); m.disconnect(); } }, { rootMargin: '0px 0px -38% 0px' }); m.observe(k.el); } });
+  kabe.forEach((k, i) => { k.hakaru(); if (aki) { k.isogu = true; } if (!i || !hosoi.matches) ji.then(() => { k.kidou = true; MA.okosu(); }); else { const m = new IntersectionObserver(r => { if (r.some(e => e.isIntersecting)) { k.kidou = true; k.hayame = .45; k.t = 0; MA.okosu(); m.disconnect(); } }, { rootMargin: '0px 0px -8% 0px' }); m.observe(k.el); } });
 }
 
 // ── 開いた行の、添える資料 ─────────────────────────
@@ -137,8 +137,8 @@ function butai() {
   let ue = 0, zen = 1, T = 0;
   naosu.push(() => {
     const s = root.classList.contains('shizuka'); T = mado.clientHeight; if (s) { N.W = 0; N.x.forEach(x => { x.el.style.transform = x.aida.style.height = x.aida.style.visibility = x.naka.style.height = x.naka.style.transform = x.gyo.style.height = ''; x.ji.hakaru(mado.clientWidth); x.ji.egaku(x.gyo.clientHeight, 0); }); return; }
-    const sp = hosoi.matches, iru = () => Math.max(...N.x.map(x => { const e = $('dl', x.naka); e.style.height = 'auto'; const h = e.offsetHeight; e.style.height = ''; return h; })); mado.classList.remove('komaka');
-    if (sp && iru() > T - 108) mado.classList.add('komaka'); const G = Math.round(sp ? hasami(iru(), T * .5, T - 90) : T * .57); ue = dai.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(mado).top); zen = Math.max(1, dai.offsetHeight - T);
+    const sp = hosoi.matches, iru = () => Math.max(...N.x.map(x => { x.naka.style.height = 'auto'; return x.naka.offsetHeight; })); mado.classList.remove('komaka');
+    if (sp && iru() > T - 108) mado.classList.add('komaka'); const G = Math.round(sp ? hasami(iru(), T * .5, T - 90) : Math.max(iru(), T * .55)); ue = dai.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(mado).top); zen = Math.max(1, dai.offsetHeight - T);
     N.x.forEach(x => { x.naka.style.height = G + 'px'; }); N.oku(T, N.x.map(() => T / 3), N.x.map(() => T * .07), N.x.map(() => G)); mite();
   });
   const mite = () => { if (root.classList.contains('shizuka') || !T) return; const q = (scrollY - ue) / zen; N.hiraku(q < .015 ? -1 : q < .34 ? 0 : q < .67 ? 1 : 2); };

@@ -45,8 +45,8 @@ html,body{overflow-x:clip}
 .e{position:relative;container-type:inline-size;margin:var(--a6) calc((var(--uchi) + var(--soto))*-1) 0;overflow-x:clip}
 .e-naka{display:flex;flex-direction:column}
 .e-zu{order:2;margin-top:var(--a6)}
-.e-ba{position:relative;height:calc(var(--seh)*1cqw);touch-action:pan-y}
-.e-men{position:absolute;inset:0}
+.e-ba{position:relative;isolation:isolate;height:calc(var(--seh)*1cqw);touch-action:pan-y}
+.e-men{position:absolute;inset:0}.e-ol{display:contents}
 .e-men.hodoke{transform-style:preserve-3d}
 .ek{position:absolute;left:calc(var(--sx)*1cqw);top:calc(var(--sy)*1cqw);width:calc(var(--sw)*1cqw);height:calc(var(--sh)*1cqw);transform-origin:0 0}
 .ek.e-pc{display:none}
@@ -179,6 +179,7 @@ html:not(.js) :is(.do-ire,.do-ato .bt,.js-dake){display:none}
   .s-naka>.hito1{width:max-content;max-width:460px;margin-left:auto;margin-right:calc(var(--migi)*-1 + 48px)}
   .s-naka>.hito1+.hito1{margin-top:12px;margin-right:calc(var(--migi)*-1 + 72px)}
 }
+@media (min-width:1101px) and (max-width:1399px){.d-mokuji a{padding-inline:7px;font-feature-settings:"palt"}}
 @media (max-width:374px){.m .s-midashi{font-size:24px}.e .j24{font-size:18px}}
 /* 横に倒したスマホ：題を上へ寄せ、黒い紙は1行の高さに */
 @media (min-width:600px) and (max-height:520px){
@@ -197,5 +198,15 @@ html:not(.js) :is(.do-ire,.do-ato .bt,.js-dake){display:none}
   :root{--uchi:0px!important;--soto:0px!important}
   .tonari,.tg-e,.tn-e,.kr-e,.hito1-e,.do-ato{display:none!important}
   .kr{grid-template-columns:minmax(0,1fr);min-height:0}.kr>*{grid-column:1!important}
-  .e{width:auto}
+  .e{width:430px!important}.e-ki .j36{font-size:20px!important}.tj:has(a){white-space:normal!important}
+  /* 影は刷らないので、図の紙と丸は細い線で囲む。下の紙の線が、上の紙に透けないように白は残す */
+  :is(.ek:is(.t2,.t8,.t24,.awa),.maru,.dn-t,.na-k,.na-a,.b-dl-oku>div),.z :is(.z-ku li,.z-f3 li,.z-f2-r ol),:is(.z-nagare,.z-mukai,.z-gyaku,.z-tadoru) li{outline:.4pt solid #999;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  :is(.m,.do,.take) :is(h2,h3,summary){break-after:avoid}
+  :is(figure,.do-ire,.do-de,.take){break-inside:avoid}
+}
+/* 色を決め打ちにする設定：影だけで分けていた紙・欄・選んだ印を、線で見せる */
+@media (forced-colors:active){
+  :is(.ek,.maru,.mk,.do,.dn-t,.kr,.jt-k,.na-k,.na-a,.z-ku li,.d-cta,.tonari a,.d-mokuji a,.kuro){outline:1px solid}
+  :is(input,select,textarea){border:1px solid}
+  :is([aria-pressed=true],[aria-current],label:has(:checked)){outline:2px solid}
 }

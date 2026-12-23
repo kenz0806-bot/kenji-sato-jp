@@ -43,7 +43,7 @@
   var rei = function (d) { return d.sagyo.some(function (s) { return s.yasumi; }) ? '<p class="n-rei"><i class="n-ten" aria-hidden="true"></i>休日に当たります</p>' : ''; };
   // 印刷して折るための線。山折りは実線、谷折りは破線。紙いっぱい（A4横＝12×5、1面 24.75×42mm）に通るので、切らずに折れる
   ORI.nitteiSen = function () { var k = ORI.kami({ retsu: 12, dan: 5, h: 42 / 24.75 }); return '<svg class="n-ori" viewBox="0 0 297 210" aria-hidden="true" focusable="false">' + ORI.sen(k, 24.75) + '</svg>'; };
-  // 縦の線（期末・きょう）は、字の所で切れる（地図の等高線と同じ）。升は [左, 右, 段, 上, 高さ]。左右は列、上と高さは列の幅の何倍か
+  // 縦の線（期末・きょう）は、字の所で切れる（地図の等高線と同じ）。ほかにも字を足すときは d.aki に升を足す。升は [左, 右, 段, 上, 高さ]。左右は列、上と高さは列の幅の何倍か
   function tatesen(d, x) {
     var B = [[8.04, 8.97, .4215, .1847, .24], [.04, 2.66, 2.5, -.34, .68], [.04, 1.8, 3.5, -.32, .64], [.04, 2.5, 4.5, -.42, .24], [.04, 1, 4.5, -.08, .42], [2.04, 3.3, 4.5, 0, .2]], y = [0, 0], h = '', na = function (a, b) { return 'calc(var(--v)*' + f(a) + ' + var(--u)*' + f(b) + ')'; }, t = function (a, b) { return a * 1.3 + b; };
     d.tsukizuki.forEach(function (m, c) { B.push([c + .04, c + (m.m > 9 ? .79 : .52), .4215, -.3153, .48]); });
@@ -51,7 +51,7 @@
       var L = d.sagyo.filter(function (s) { return s.dan === j; }), ue = j === 3 ? -.515 : -.4, hc = Math.min.apply(null, L.map(function (s) { return s.mae === undefined ? s.c - 2 : Math.floor(s.mae) - 1; })); B.push([hc + .04, hc + .12 + n.length / 7.1, j + 1.5, ue, .2]);
       L.forEach(function (s, g) { B.push([s.c + .04, s.c + .93, j + 1.5, ue + g * .2, .2], [s.c + .99, s.c + 1.05 + s.na.length / 7.1, j + 1.5, ue + g * .2, .2]); });
     });
-    B.filter(function (b) { return x > b[0] && x < b[1]; }).sort(function (p, q) { return t(p[2], p[3]) - t(q[2], q[3]); }).concat([[0, 0, 5, 0, 0]]).forEach(function (b) {
+    B.concat(d.aki || []).filter(function (b) { return x > b[0] && x < b[1]; }).sort(function (p, q) { return t(p[2], p[3]) - t(q[2], q[3]); }).concat([[0, 0, 5, 0, 0]]).forEach(function (b) {
       if (t(b[2], b[3]) > t(y[0], y[1]) + .05) h += '<i style="top:' + na(y[0], y[1]) + ';height:' + na(b[2] - y[0], b[3] - y[1]) + '"></i>'; if (t(b[2], b[3] + b[4]) > t(y[0], y[1])) y = [b[2], b[3] + b[4]];
     });
     return h;

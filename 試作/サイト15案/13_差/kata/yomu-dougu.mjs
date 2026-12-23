@@ -15,7 +15,7 @@ export const nuki = (bl, ...x) => bl.filter(b => !x.includes(b));
 // ── 頭 ──
 // 題は、いまのサイトで手で決めた行（h1Lines）ごとに置く。せまい画面では文節で折る
 export const h1 = (p, H, o = {}) => { const h = p.hero, G = o.gyo || h.h1Lines || [h.h1], K = h.h1Kire || h.kire; return `<h1 class="d-dai">${G.map(g => { const k = K && K.filter(x => g.includes(x)); return `<span class="dg">${H.dai(g, k && k.join('') === g ? k : undefined)}</span>`; }).join('')}</h1>`; };
-export const atama = (p, H, naka, o = {}) => { const n = o.n || (o.gyo || p.hero.h1Lines || [1]).length; return `<header class="ya ya-${p.name}${o.cls ? ' ' + o.cls : ''}" style="--gyo:${n}${o.st ? ';' + o.st : ''}">
+export const atama = (p, H, naka, o = {}) => { const n = o.n || (o.gyo || p.hero.h1Lines || [1]).length; return `<header class="ya ya-${p.name}${o.sl ? ' ya-s' : ''}${o.cls ? ' ' + o.cls : ''}" style="--gyo:${n}${o.sl ? ';--sl:' + o.sl : ''}${o.st ? ';' + o.st : ''}">
 <div class="ya-ue">${H.michi(p)}${p.hero.label ? `<p class="d-label" lang="en">${p.hero.label}</p>` : ''}</div>
 ${o.daiNashi ? '' : h1(p, H, o)}
 ${naka}
@@ -24,7 +24,7 @@ ${naka}
 const v = (a, k) => a.map((x, i) => x === undefined || x === null ? '' : `--${k[i]}:${n2(x)}`).filter(Boolean).join(';');
 export const L = (c, pc, sp, cls = '') => hk(c, v(pc, ['cx', 'cy', 'cw', 'ch']) + ';' + v(sp || pc, ['sx', 'sy', 'sw', 'sh']), cls);
 // sp に 'ato' を渡すと、スマホでは絵の下に、ふつうの文として続く
-export const T = (cls, html, pc, sp, tag = 'p') => `<${tag} class="pt ${cls}${sp === 'ato' ? ' ato' : ''}" style="${v(pc, ['cx', 'cy', 'cw'])}${sp === 'ato' ? '' : ';' + v(sp || pc, ['sx', 'sy', 'sw'])}">${html}</${tag}>`;
+export const T = (cls, html, pc, sp, tag = 'p') => `<${tag} class="pt ${cls}${sp === 'ato' ? ' ato' : ''}" style="${v(pc, ['cx', 'cy', 'cw'])}${sp === 'ato' ? '' : ';' + v(sp || pc, ['sx', 'sy', 'sw', 'so'])}">${html}</${tag}>`;
 export const zu = (H, b, naka, o = {}) => `<figure${H.at({ class: 'ya-zu ' + (o.cls || ''), id: b.id, role: /<figcaption/.test(naka) ? undefined : 'group', 'aria-label': b.alt || o.alt || (String(b.svg || '').match(/<(title|desc)[^>]*>[^<]*/g) || []).map(x => x.replace(/<[^>]*>/, '')).join('。') || undefined, 'data-tsukamu': o.tsukamu === undefined ? '' : o.tsukamu })}>${H.mado(b.ids)}${naka}</figure>`;
 export const iku = (...a) => `<p class="ya-iku">${a.filter(Boolean).map(([h, t, at = '']) => `<a class="shizuka" href="${h}"${at}>${t}</a>`).join('')}</p>`;
 export const soudan = (p) => { const l = (p.after.cta || []).find(b => b.type === 'links'); return l ? [l.items[0].href, l.items[0].t, ' data-soudan'] : null; };
@@ -46,7 +46,7 @@ export const midashi = (H, s, o = {}) => s.title ? `<h2${H.at({ class: 's-midash
 // ── 壁の場：図を、画面の端まで使って直に映す ──
 export const ba = (H, naka, o = {}) => `<${o.tag || 'div'}${H.at({ class: 'y-ba ' + (o.cls || ''), id: o.id, 'data-setsu': o.setsu, 'data-awaseru': o.awaseru === undefined ? true : o.awaseru, 'aria-label': o.label, 'aria-labelledby': o.labelledby })}>${naka}</${o.tag || 'div'}>`;
 // 壁の上の、大きな一文
-export const koto = (H, html, o = {}) => `<div class="y-ba y-koto ${o.cls || ''}">${o.mae ? `<p class="yk-mae">${o.mae}</p>` : ''}<p class="yk-bun">${H.nb(html)}</p></div>`;
+export const koto = (H, html, o = {}) => `<div class="y-ba y-koto ${o.cls || ''}"><p class="yk-bun">${H.nb(html)}</p></div>`;
 
 // ── 終わり：関連（その記事の映し絵つき）・お問い合わせ・次 ──
 export const kanren = (p, H, E) => {

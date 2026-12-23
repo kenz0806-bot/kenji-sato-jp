@@ -40,8 +40,8 @@ const basho = (() => {
 
 /* ─────────── 最初の1枚：会社が網に落ちて、同じだけ跳ぶ ─────────── */
 const sora = (() => {
-  const canvas = $('#sky'), sorE = $('#sora'), bot = $('#kaisha'), dai = $('.dai'), shita = $('.shita'), who = $('.who'); if (!canvas) return null;
-  let B = null, ami, kai = [], W, H, u, q, han, xc, sx, sy, T, jikan = 0, hajimari = true, m = 0, mm = 0, mieru = true, yubi = null, osoi = 0;
+  const canvas = $('#sky'), sorE = $('#sora'), bot = $('#kaisha'), dai = $('.dai'), shita = $('.shita'), verb = $('#kotae .ln:last-child'); if (!canvas) return null;
+  let B = null, ami, kai = [], W, H, u, q, han, xc, sx, sy, mu, my, T, jikan = 0, hajimari = true, m = 0, mm = 0, mieru = true, yubi = null, osoi = 0, tonda = false;
   const FU = 11 * DO, S = 1.5, FUKASA = 6;                         // 見おろす角、重みの沈み、幕開けで沈む深さ（＝跳ぶ高さ）
   function hiroge() {
     W = root.clientWidth; H = canvas.clientHeight || takai(); const r = bot.getBoundingClientRect(), y = r.top + scrollY; if (!r.width) return; u = r.width / 17.6; sx = r.left + r.width / 2; const yn = y + r.height - S * u;
@@ -49,6 +49,7 @@ const sora = (() => {
     q = q || Math.min(2, devicePixelRatio || 1);
     if (!B || !han || han.w !== h2.w) { if (B && han.w !== h2.w) { osamaru(); return; } han = h2; ami = new Ami(han.w, han.d, han.m); try { B = B || butai(canvas, han); } catch (e) { console.error(e); B = null; } if (!B) return; kai = B.ji.map((j, i) => new Noru({ s: S, i, x: xc + j.x, z: 0, hw: j.hw, hd: ATSU / 2, vy: 0, ro: 0, rv: 0 })); ami.oshi = kai; moji(); }
     kai.forEach((k, i) => { k.x = xc + B.ji[i].x; }); T = [xc, TAKE / 2 - S, 0]; sy = yn - T[1] * u * Math.cos(FU); B.hiroge(W, H, q);
+    const mT = $('.m1').getBoundingClientRect().top - $('#message').getBoundingClientRect().top - 20; mu = Math.min(u * (tate() ? 1 : .92), (mT - kazu('--bar') - 16) / 10.2); my = Math.min(H * (tate() ? .33 : .285), mT - 5.6 * mu);   // 見上げるとき、言葉の上に収まる大きさと高さ
   }
   /* シートの上の数字。どれも、このサイトに出てくる数 */
   function moji() {
@@ -66,7 +67,8 @@ const sora = (() => {
       const ko = k.on ? Math.atan((ami.takasa(k.x + k.hw, 0) - ami.takasa(k.x - k.hw, 0)) / (k.hw * 2)) * .55 : 0; k.rv += ((ko - k.ro) * 260 - k.rv * 17) * dt; k.ro += k.rv * dt;
       const ho = k.jou === 'kuu' ? 1 + hasami(Math.abs(k.v) * .0016, 0, .05) : 1 - hasami(-k.y - S, 0, 6) * .007; k.no = mazeru(k.no || 1, ho, Math.min(1, dt * 26));
     }
-    if (ami.susumu(dt) > .06) ugoku = true;
+    if (ami.susumu(dt) > .2) ugoku = true;
+    const ima = kai[0].jou === 'kuu' && kai[0].v > 0; if (ima && !tonda && m < .02 && yuke()) haneru(verb, sx - 9 * u, 1.1 * u); tonda = ima;   // 「会社」が網を離れると、「跳べる。」も跳ぶ
     if (Math.abs(m - mm) > .0004) { mm += (m - mm) * Math.min(1, dt * 14); ugoku = true; } else mm = m;
     if (hajimari && jikan >= 2.2) hajimari = false;
     if (yubi) ugoku = true; if (egakuka) { ami.men(B.H); egaku1(true); } return ugoku && mieru;
@@ -80,10 +82,11 @@ const sora = (() => {
   }
   function egaku1(h) {
     const a = hajimari ? nameraka((jikan - .42) / .92) : 1, ne = hajimari ? 1 - nameraka((jikan - .92) / .56) : 0, p = nameraka(mm), fu = mazeru(mazeru(90 * DO, FU, a), -14 * DO, p);
-    const sup = TAKE / 2 * Math.cos(ne * Math.PI / 2) + ATSU / 2 * Math.sin(ne * Math.PI / 2), y = (kai[0].y + kai[1].y) / 2, uu = mazeru(u, u * (tate() ? 1 : .92), p);
-    B.kaku({ u: uu, sx: mazeru(sx, W * (tate() ? .5 : .6), p), sy: mazeru(sy, H * (tate() ? .33 : .285), p), T, fu, D: 48, h, B: [xc, y, 0], neru: ne,
+    const sup = TAKE / 2 * Math.cos(ne * Math.PI / 2) + ATSU / 2 * Math.sin(ne * Math.PI / 2), y = (kai[0].y + kai[1].y) / 2, uu = mazeru(u, mu, p);
+    const oi = hajimari ? Math.max(0, -y) * .45 * Math.cos(fu) * u * (1 - nameraka((jikan - 1) / .5)) : 0;   // 沈むものを、目で少しだけ追う
+    B.kaku({ u: uu, sx: mazeru(sx, W * (tate() ? .5 : .6), p), sy: mazeru(sy - oi, my, p), T, fu, D: 48, h, B: [xc, y, 0], neru: ne,
       kai: kai.map((k, i) => ({ x: xc, y: k.y + sup, z: 0, ro: k.ro, ne: ne * Math.PI / 2, yaw: -.21 * (1 - ne) * (1 - p * .4), no: k.no || 1 })),
-      futo: [mazeru(1, 1.1, a), mazeru(1, 1.2, a)], koi: [mazeru(.24, .72, a), mazeru(.24, .4, a), .46 * a], kazu: .8 * (1 - nameraka((jikan - .5) / .5)) * (hajimari ? 1 : 0), fuchi: 3 * hasami((a - .62) / .3), waku: hasami((a - .62) / .3), zen: 1, soto: hajimari ? .48 * (1 - nameraka((jikan - .45) / .5)) : 0, oku: a, kage: .3, utsu: 1, yawa: 1 + 40 * hasami(a * 6), ana: hajimari ? aketoku(a) : [] });
+      futo: [mazeru(1, 1.1, a), mazeru(1, 1.2, a)], koi: [mazeru(.24, .72, a), mazeru(.24, .4, a), .46 * a], kazu: .8 * (1 - nameraka((jikan - .5) / .5)) * (hajimari ? 1 : 0), fuchi: 3 * hasami((a - .62) / .3), waku: hasami((a - .62) / .3), tumami: hasami((a - .98) / .02), zen: 1, soto: hajimari ? .48 * (1 - nameraka((jikan - .45) / .5)) : 0, oku: a, kage: .3, utsu: 1, yawa: 1 + 40 * hasami(a * 6), ana: hajimari ? aketoku(a) : [] });
   }
   /* 押すと指についてくる。離すと、沈んだだけ跳ぶ */
   const OSU = 3;
@@ -103,7 +106,7 @@ const sora = (() => {
   if (window.IntersectionObserver) new IntersectionObserver(l => { mieru = l[l.length - 1].isIntersecting; if (mieru && B) hataraku(ippo); }).observe(sorE);
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); root.classList.remove('tatsu'); });
   return {
-    hajimeru() { hiroge(); if (!B) { root.classList.remove('tatsu'); return; } okuru(); if (scrollY > takai() * .3) { mm = m; osamaru(); hataraku(ippo); } else otosu(); },
+    hajimeru() { hiroge(); if (!B) { root.classList.remove('tatsu'); return; } okuru(); if (scrollY > takai() * .3) { mm = m; osamaru(); hataraku(ippo); } else otosu(); if (canvas.animate) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'linear' }); },
     okuru, hiroge() { if (!B) return; hiroge(); if (!hajimari) { mm = m; hataraku(ippo); } }, tomeru() { if (yuke()) { root.classList.add('tatsu'); hiroge(); if (B) { osamaru(); egaku1(true); } } else root.classList.remove('tatsu'); },
     kaku() { if (B && root.classList.contains('tatsu')) { ami.men(B.H); egaku1(true); } },
     get B() { return B; }, get kai() { return kai; }, get ami() { return ami; }, get jikan() { return jikan; },
@@ -122,12 +125,12 @@ class Nose {
     const { oya, hako, c } = this; hako.style.transform = ''; const p = oya.getBoundingClientRect(), r = hako.getBoundingClientRect(); this.W = root.clientWidth; const u = this.u = parseFloat(getComputedStyle(hako.parentNode).getPropertyValue('--gyo')) || 32, q = Math.min(2, devicePixelRatio || 1);
     this.y0 = r.bottom - p.top - this.fuka * u + 1; const ue = 3 * u, sh = 7.5 * u; c.style.top = this.y0 - ue + 'px'; this.H = ue + sh; c.style.height = this.H + 'px'; c.width = Math.round(this.W * q); c.height = Math.round(this.H * q); this.x.setTransform(q, 0, 0, q, 0, 0);
     const w = Math.ceil((this.W / u + 12) / 5) * 5; if (!this.a || this.a.w !== w) { this.a = new Ami(w, 16, .5); this.a.oshi = [this.b]; } this.b.x = (r.left + r.width / 2 - this.W / 2) / u; this.b.hw = r.width / u / 2 - .3;
-    this.o = { W: this.W, H: this.H, u, y0: ue, cx: this.W / 2, fu: 13 * DO, D: 46, kiri: 1, P: null }; if (this.b.jou === 'yasumi') { this.b.y = -this.fuka; this.a.shizumeru(90, 72, 190); this.kaku(); }
+    this.o = { W: this.W, H: this.H, u, y0: ue, cx: this.W / 2, fu: 13 * DO, D: 46, kiri: 1, P: null }; if (this.b.jou === 'yasumi') { this.b.y = -this.b.s; this.a.shizumeru(90, 72, 190); this.kaku(); }
   }
   kaku() { const dy = (-this.b.y - this.fuka) * this.u; this.hako.style.transform = Math.abs(dy) > .05 ? `translateY(${dy.toFixed(2)}px)` : ''; egaku(this.x, this.a, this.o); }
   /* 広い画面では3行上から落ちて3行沈む。狭い画面では、その場で1行半だけ深く沈む */
   otosu() { this.sumi = true; if (!yuke()) return; if (this.ochiru && !semaku()) { this.a.h.fill(0); this.a.v.fill(0); this.b.otosu(3); this.kaku(); } else { this.b.jou = 'uke'; this.b.v = -28; } this.tobasu = true; hataraku(this.ima); }
-  koma(dt) { const b = this.b, a = b.susumu(dt); b.vy = b.v; if (this.tobasu && b.on && b.v > -1 && b.y < -2) { this.tobasu = false; haneru(this.ue, this.b.x * this.u + this.W / 2, 1.5 * this.u); } const v = this.a.susumu(dt, 72, 190), tsuzuku = (a || v > .05) && this.mieru; if (egakuka || !tsuzuku) this.kaku(); return tsuzuku; }
+  koma(dt) { const b = this.b, a = b.susumu(dt); b.vy = b.v; if (this.tobasu && b.on && b.v > -1 && b.y < -2) { this.tobasu = false; haneru(this.ue, this.b.x * this.u + this.W / 2, 1.5 * this.u); } const v = this.a.susumu(dt, 72, 190), tsuzuku = (a || v > .2) && this.mieru; if (egakuka || !tsuzuku) this.kaku(); return tsuzuku; }
 }
 /* 網に乗った言葉が、沈んだものに近い字から順に、ひと跳びする */
 function haneru(el, cx, k) {
@@ -154,17 +157,21 @@ const michi = (() => {
   const taka = x => { let i = KAKU.length - 1; while (i && x < KAKU[i][0]) i--; const [x0, k] = KAKU[i], w = 290 * Math.sqrt(k / 48), s = w * .44, t = x - x0; return t < s ? -k * Math.sin(Math.PI * t / s) : k * (1 - Math.pow((t - s) / (w - s) * 2 - 1, 2)); };
   function kaku(x) { mado.setAttribute('width', x.toFixed(1)); const y = taka(Math.min(1279.9, x)); kaisha.setAttribute('transform', `translate(${x.toFixed(1)} ${(200 - y).toFixed(1)})`); }
   function ippo(dt) { const s = saki - p; if (Math.abs(s) < .0006) { p = saki; kaku(ICHI(p)); return false; } p += s * Math.min(1, dt * 9); if (egakuka) kaku(ICHI(p)); }
-  return { okuru() { if (!yuke()) { if (p !== 1) { p = saki = 1; kaku(ICHI(1)); } return; } const r = e.getBoundingClientRect(), h = takai(); if (r.bottom < -200 || r.top > h + 200) { if (p < 0) { p = 0; kaku(ICHI(0)); } return; } saki = hasami((h * .84 - r.top) / (h * .62)); if (p < 0) p = saki; if (saki !== p) hataraku(ippo); } };
+  return { saigo() { p = saki = 1; kaku(ICHI(1)); }, okuru() { if (!yuke()) { if (p !== 1) { p = saki = 1; kaku(ICHI(1)); } return; } const r = e.getBoundingClientRect(), h = takai(); if (r.bottom < -200 || r.top > h + 200) { if (p < 0) { p = 0; kaku(ICHI(0)); } return; } saki = hasami((h * .84 - r.top) / (h * .62)); if (p < 0) p = saki; if (saki !== p) hataraku(ippo); } };
 })();
 
-/* ─────────── お問い合わせ：書いた言葉の重さで沈む。朱は、画面にいつも1つ ─────────── */
+/* ─────────── お問い合わせ：書いた言葉の分だけ沈み、沈んだ分だけ題が跳ぶ。朱は、画面にいつも1つ ─────────── */
 const otoiawase = {
   n: null,
   shiki() { const q = $('#q'); shiki.kaeru('=IF(佐藤健司,', '"' + (q.value || '＿＿＿＿') + '")', 'B4'); },
+  omosa(v) { const n = this.n, q = $('#q'); if (!n) return; n.b.s = n.fuka + Math.min(1, q.value.length * .05); if (!yuke()) { n.b.y = -n.b.s; n.b.jou = 'yasumi'; n.a.shizumeru(90, 72, 190); n.kaku(); return; } if (v && n.b.y > -n.b.s - .6) n.b.v = Math.max(n.b.v - v, -v); n.b.jou = 'uke'; hataraku(n.ima); },
   hajimeru() {
-    const q = $('#q'), f = $('#ask'), t = $('#toi'); if (!q) return; f.addEventListener('submit', e => { e.preventDefault(); if (this.n && yuke()) { this.n.b.hanasu(3); this.n.tobasu = true; hataraku(this.n.ima); } });
-    q.addEventListener('input', () => { shiki.kaku('"' + (q.value || '＿＿＿＿') + '")'); if (this.n && yuke() && this.n.b.jou !== 'kuu') { this.n.b.v -= 5; this.n.b.jou = 'uke'; hataraku(this.n.ima); } });
+    const q = $('#q'), f = $('#ask'), t = $('#toi'); if (!q) return; const hot = window.claude && window.claude.hot;
+    f.addEventListener('submit', e => { e.preventDefault(); if (!yuke() || !this.n) return; this.omosa(9); this.n.tobasu = true; });
+    q.addEventListener('input', () => { shiki.kaku('"' + (q.value || '＿＿＿＿') + '")'); this.omosa(3); });
     if (window.IntersectionObserver) new IntersectionObserver(l => root.classList.toggle('toi-aru', l[l.length - 1].isIntersecting), { rootMargin: '-64px 0px -48px 0px' }).observe(t);
+    // ページが差し替わっても、書きかけの一文と、読んでいた所を残す（送信も保存もしない）
+    try { if (hot && hot.snapshot) hot.snapshot(() => ({ y: scrollY, q: q.value })); if (hot && hot.ready) hot.ready(s => { if (s && s.q) { q.value = s.q; this.omosa(0); } if (s && s.y) scrollTo(0, s.y); }); } catch (e) { /* ふつうのブラウザには無い */ }
   },
 };
 
@@ -173,7 +180,8 @@ function hajimeru() {
   window.__boot = true; if (sora && root.classList.contains('tatsu')) sora.hajimeru(); norukata(); otoiawase.hajimeru(); basho();
   const okuru = () => { sora && sora.okuru(); michi && michi.okuru(); basho(); }; addEventListener('scroll', okuru, { passive: true }); michi && michi.okuru();
   let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { sora && sora.hiroge(); nose.forEach(n => n.hakaru()); okuru(); }, 60); });
-  d.addEventListener('ks:ugoki', () => { sora && sora.tomeru(); michi && michi.okuru(); nose.forEach(n => { n.b.jou = 'yasumi'; n.b.y = -n.fuka; n.hakaru(); }); });
+  d.addEventListener('ks:ugoki', () => { sora && sora.tomeru(); michi && michi.okuru(); nose.forEach(n => { n.b.jou = 'yasumi'; n.b.y = -n.b.s; n.hakaru(); }); });
+  addEventListener('beforeprint', () => { michi && michi.saigo(); });   // 紙には、最後まで進んだ姿で刷る
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => nose.forEach(n => n.hakaru()));
   window.__ready = true; window.__S = { sora, nose, shigoto };
 }

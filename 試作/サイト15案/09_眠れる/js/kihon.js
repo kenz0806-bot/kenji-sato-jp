@@ -176,7 +176,7 @@
 
   // 夜の壁。mado＝[{x,y,w,h,heya,akari,…}]。壁（明かりの消えた窓まで）の1枚と、窓ごとの明かりの1枚を返す
   function kabe(W, H, mado, o) {
-    o = o || {}; var k = DPR(), c = kanban(W, H, W * H * k * k > 5e6 ? 1 : k), g = c.g, q = g.createLinearGradient(0, 0, 0, H), sora = { yoru: ['#081222', '#0e1b34'], yoake: ['#101f3d', '#33466b'], shirami: ['#22365c', '#7488a8'], ao: ['#081a38', '#123464'] }[o.sora || 'yoru'];
+    o = o || {}; var k = DPR(), c = kanban(W, H, W * H * k * k > 5e6 ? 1 : k), g = c.g, q = g.createLinearGradient(0, 0, 0, H), sora = { yoru: ['#081222', '#0e1b34'], yoake: ['#101f3d', '#33466b'], shirami: ['#20365f', '#4a608c'], ao: ['#081a38', '#123464'] }[o.sora || 'yoru'];
     q.addColorStop(0, sora[0]); q.addColorStop(1, sora[1]); g.fillStyle = q; g.fillRect(0, 0, W, H); tsubu(g, W, H, .5);
     (o.meji || []).forEach(function (m) { g.fillStyle = 'rgba(3,8,18,.62)'; g.fillRect(m[0], m[1], m[2], m[3]); g.fillStyle = 'rgba(150,180,230,.09)'; g.fillRect(m[0] + (m[2] < m[3] ? m[2] : 0), m[1] + (m[2] < m[3] ? 0 : m[3]), m[2] < m[3] ? 1 : m[2], m[2] < m[3] ? m[3] : 1); });
     mado.forEach(function (m) { if (m.ana) { waku(g, m.x, m.y, m.w, m.h, 1); g.clearRect(m.x, m.y, m.w, m.h); return; } heya(g, m.x, m.y, m.w, m.h, Object.assign({}, m, { akari: 0 })); waku(g, m.x, m.y, m.w, m.h, 0); });

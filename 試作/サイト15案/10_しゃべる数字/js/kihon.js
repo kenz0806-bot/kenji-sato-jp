@@ -29,20 +29,25 @@
   var machi = [], ima = null, tokei = [];
   function yasumu(ms, f) { tokei.push(ato(ms, f)); }
   function tsugi() { if (ima || !machi.length) return; ima = machi.shift(); iu(ima, function () { ima = null; tsugi(); }); }
+  var JOUTAI = ['is-koto', 'is-ima', 'is-kieru', 'is-kazu', 'is-usui', 'is-yomeru'];
+  function kesu(el, L) { L.forEach(function (c) { el.classList.remove(c); }); }
+  // 言葉は、はじめから読めている。画面に入ると、そのうしろの薄い数字が1画ずつ消えて、言葉だけが残る。押したときは、いちど数字にもどってから、言う
   function iu(el, owari) {
-    var g = $$('.den-g', el).length, n = $$('.den-gyou', el).length;
-    el.classList.remove('is-koto', 'is-ima', 'is-kieru');
+    var g = $$('.den-g', el).length, n = $$('.den-gyou', el).length, oshita = el.__oshita; el.__oshita = 0;
+    kesu(el, JOUTAI);
     if (!ugoku()) { el.classList.add('is-koto'); owari(); return; }
-    yasumu(el.dataset.ma ? +el.dataset.ma : 620, function () {
+    el.classList.add(oshita ? 'is-kazu' : 'is-usui');
+    yasumu(oshita ? 620 : el.dataset.ma ? +el.dataset.ma : 420, function () {
+      if (!oshita) { el.classList.add('is-oshi'); ato(130, function () { el.classList.remove('is-oshi'); }); }
       el.classList.add('is-kieru');
       yasumu(g * 26 + 110, function () {
-        el.classList.remove('is-kieru'); el.classList.add('is-koto', 'is-ima');
-        yasumu(n * 170 + 420, function () { el.classList.remove('is-ima'); owari(); });
+        kesu(el, ['is-kieru', 'is-kazu', 'is-usui']); el.classList.add('is-koto', 'is-ima'); if (!oshita) el.classList.add('is-yomeru');
+        yasumu(n * 170 + 420, function () { kesu(el, ['is-ima', 'is-yomeru']); owari(); });
       });
     });
   }
   KH.shaberu = function (el, isogu) {
-    if (isogu) { tokei.forEach(clearTimeout); tokei = []; if (ima && ima !== el) { ima.classList.remove('is-kieru', 'is-ima'); ima.classList.add('is-koto'); } ima = null; machi = machi.filter(function (x) { return x !== el; }); machi.unshift(el); }
+    if (isogu) { tokei.forEach(clearTimeout); tokei = []; if (ima && ima !== el) { kesu(ima, JOUTAI); ima.classList.add('is-koto'); } ima = null; el.__oshita = 1; machi = machi.filter(function (x) { return x !== el; }); machi.unshift(el); }
     else if (machi.indexOf(el) < 0 && ima !== el) machi.push(el);
     tsugi();
   };
@@ -50,7 +55,8 @@
     if (el.__den) return; el.__den = 1;
     var b = $('.den-i', el); if (b) b.addEventListener('click', function () { el.classList.add('is-oshi'); ato(130, function () { el.classList.remove('is-oshi'); }); KH.shaberu(el, true); });
     if (!('IntersectionObserver' in window)) { el.classList.add('is-koto'); return; }
-    new IntersectionObserver(function (E, o) { if (E.some(function (x) { return x.isIntersecting; })) { o.disconnect(); KH.shaberu(el); } }, { threshold: .8 }).observe($('.den-k', el) || el);
+    if (KS.ugoki()) el.classList.add('is-usui');
+    new IntersectionObserver(function (E, o) { if (E.some(function (x) { return x.isIntersecting; })) { o.disconnect(); KH.shaberu(el); } }, { threshold: .6 }).observe($('.den-k', el) || el);
   };
 
   // ── 印字：画面に入った瞬間に、一度だけ上から出る。入る前も読める状態のまま
@@ -133,7 +139,7 @@
   function hajime() {
     chijimu(); menyuHajime(); $$('[data-den]').forEach(KH.den); $$('.b-hyou').forEach(KH.hyou); KH.insatsu($$('.b-dan > li, .tape'));
     // 言葉より先に印刷するときは、言葉を出しておく
-    addEventListener('beforeprint', function () { $$('[data-den]').forEach(function (e) { e.classList.add('is-koto'); }); });
+    addEventListener('beforeprint', function () { $$('[data-den]').forEach(function (e) { kesu(e, JOUTAI); e.classList.add('is-koto'); }); });
     if (!window.__ready && !$('[data-junbi]')) window.__ready = true;
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', hajime); else hajime();

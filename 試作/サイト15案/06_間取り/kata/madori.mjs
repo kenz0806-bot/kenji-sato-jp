@@ -2,8 +2,8 @@
 //   const M = madori(p, H)      そのページの間取り。{S 1坪の字数, W, D, rouka, heya:[{i,id,na,ji,x,y,w,d,gawa,to}], hako 壁, to 扉, mado 窓}
 //   const Z = ie(H)             家全体の間取り。1ページ＝1部屋、種類＝棟
 //   zu(M, {fuda})               平面図の SVG（影・壁・扉・弧・窓・部屋の題）
-// 単位は「間」。寸法はすべて半間（0.5）の倍数。北が上で、光は3月31日10時の京都（影は左上へ、高さの 0.680・0.591 倍）
-export const KAGE = [-.680, -.591], ATSUMI = { soto: .16, naka: .1 }, TAKASA = .62;   // 影の向き／壁の厚み／壁の高さ（間）
+// 単位は「間」。寸法はすべて半間（0.5）の倍数。北が上で、光は3月31日9時の京都（影は左上へ、高さの 1.162・0.568 倍）
+export const KAGE = [-1.162, -.568], ATSUMI = { soto: .16, naka: .1 }, TAKASA = .5;   // 影の向き／壁の厚み／影を落とす高さ（間）
 const L = x => x || [];
 const text = h => String(h ?? '').replace(/<br\s*\/?>/g, '').replace(/<[^>]+>/g, '').replace(/&[a-z0-9#]+;/g, 'x').replace(/\s+/g, ' ').trim();
 /** 部品の中の文字を集める（書き出しの道具と同じ数え方） */

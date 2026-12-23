@@ -126,7 +126,7 @@ ${fig(p, H, 'y-naka-nashi', `<div class="ka y-mado1"><p><strong>外部の専門�
   // 4つの期を、4つの列で。藍は監査証明が必要な2期と、申請する期
   'ipo-audit-prep': (p, H) => at0(p, H, 'y-niki', `<div class="ka y-n0"></div><div class="ai y-n1"></div><div class="ka y-n2"></div><div class="ai y-n3"></div><div class="y-ue y-ji-ai ka">${H.michi(p)}${dai(p, H, 'y-tatedai')}</div>
 ${fig(p, H, 'y-naka-nashi', `<ol class="y-ki4"><li class="y-ji-ai ka"><b>N-3期</b>${ki(3, 2026)}</li><li class="y-ji-ka ai"><b>N-2期</b>${ki(2, 2027)}</li><li class="y-ji-ka ai"><b>N-1期</b>${ki(1, 2028)}</li><li class="y-ji-ka ai"><b>N期</b>${ki(0, 2029)}</li></ol>
-<ul class="y-ki4ji"><li class="y-hajimari y-ji-ai ka"><span>N-2期の開始日</span><output id="y-hajimari" aria-live="polite"><small>${ou('2027')}年</small><b>${ou('4')}月${ou('1')}日</b></output><p class="y-chuu" id="y-chuu" hidden>${H.nb('N-2期に入っています。期首にさかのぼる監査は、難しい場合が多いとされています。')}</p></li><li class="y-shinsei y-ji-ka ai"><span class="nb">上場を</span><span class="nb">申請する期</span></li><li class="y-niki2 y-ji-ka ai">監査証明が必要な2期</li></ul>`)}
+<ul class="y-ki4ji"><li class="y-hajimari y-ji-ai ka"><span>N-2期の開始日</span><output id="y-hajimari" aria-live="polite"><small>${ou('2027')}年</small><b>${ou('4')}月${ou('1')}日</b></output><p class="y-chuu" id="y-chuu" hidden>${H.nb('N-2期に入っています。期首にさかのぼる監査は、難しい場合が多いとされています。')}</p></li><li class="y-shinsei y-ji-ka ai"><span class="nb">上場を</span><span class="nb">申請する期</span></li><li class="y-niki2 y-ji-ka ai"><span class="nb">監査証明が</span><span class="nb">必要な2期</span></li></ul>`)}
 <div class="y-shita y-ji-ai ka">${shu(p.hero.lead[4].html, H)}<form class="y-kimeru js-dake" data-dougu="niki"><label>決算月<select id="y-tsuki">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${i === 2 ? ' selected' : ''}>${i + 1}月</option>`).join('')}</select></label><label>上場を申請する期<select id="y-nki"></select></label><a class="iku" href="contact.html" data-okuru="">この日程で相談する</a></form></div>`),
   // 4つの記録が、組み継ぎの指のように並ぶ
   'ipo-internal-control': (p, H) => at0(p, H, 'y-haji', `<div class="ai y-hidari"></div><div class="ka y-migi-m"></div><div class="y-ue y-ji-ka ai">${H.michi(p)}${dai(p, H)}</div>
@@ -335,7 +335,7 @@ const shirase = (p, H) => {
 // ── サイトマップ：1画面の見取り図。列の高さは、ページの数 ─────────────────────
 const chizu = (p, H) => {
   const g = p.sections, na = Object.fromEntries(g.map(s => [s.title, s]));
-  const heya = (t, cls) => { const s = na[t]; return `<section class="y-heya ${cls}" style="--n:${s.blocks[0].items.length}"><h2>${H.nb(s.title)}<span class="s-en" lang="en">${s.en}</span></h2><ul>${s.blocks[0].items.map(i => { const m = /^([a-z0-9-]+)\.html/.exec(H.saki(i.href)); return `<li>${H.a(i, `<span>${H.nb(i.t)}</span>`, { class: 'y-a', at: { 'data-page': m ? m[1] : undefined, 'data-kind': i.kind } })}</li>`; }).join('')}</ul></section>`; };
+  const heya = (t, cls) => { const s = na[t]; return `<section class="y-heya ${cls}" style="--n:${s.blocks[0].items.length}"><h2>${H.nb(s.title)}<span class="s-en" lang="en">${s.en}</span></h2><ul>${s.blocks[0].items.map(i => { const m = /^([a-z0-9-]+)\.html/.exec(H.saki(i.href)); return `<li>${H.a(i, `<span>${H.nb(i.t).replace(/(<span class="nb">（[^<]{1,8})<\/span><span class="nb">([^<]{1,4}）<\/span>)/g, '$1$2')}</span>`, { class: 'y-a', at: { 'data-page': m ? m[1] : undefined, 'data-kind': i.kind } })}</li>`; }).join('')}</ul></section>`; };
   return at0(p, H, 'y-chizu ka', `<div class="y-ue">${H.michi(p)}${dai(p, H)}${H.lead(p)}<p class="b-chu y-chizu-soe js-dake">${H.nb('触れると、関係のあるページも色が替わります。')}</p></div>${heya('ホーム', 'ai y-h1')}${heya('業務内容', 'ai y-h2')}${heya('代表ノート', 'ka y-h3')}${heya('お問い合わせ', 'ka y-h4')}${heya('社外監査役', 'ai y-h5')}${heya('事務所について', 'ai y-h6')}`);
 };
 
@@ -358,8 +358,10 @@ const kumu = (p, H) => {
   return `${atama[p.name](p, H)}\n${H.mokujiNav(p)}\n<div class="d-hon" data-yomu>${hajime(p, H)}\n${honbun(p, H)}</div>\n${owari}`;
 };
 // 仕上げ：日付と、数字に付く単位を、行の途中で離さない。短い出典のリンクも、途中で折らない
-const TANI = /第\d+条(?:の\d+)*(?:\s?第\d+項)?(?:第\d+号)?|\d{4}年(?:\d{1,2}月(?:\d{1,2}日|期)?)?|\d{1,2}月(?:\d{1,2}日)?|(?:約\s?|第)?\d[\d,.]*(?:億|万)?(?:円|日|人|名|件|社|年|か月|営業日|時間|分|本|枚|項目|%|期|回|つ|ページ|条|項|号|段階|種類)|J-SOX|N-\d期|架空の[AB]社|連結精算表|内部監査部|IT全[般社]統制/g;
+const TANI = /第\d+条(?:の\d+)*(?:\s?第\d+項)?(?:第\d+号)?|\d{4}年(?:\d{1,2}月(?:\d{1,2}日(?:に確認。)?|期)?)?|\d{1,2}月(?:\d{1,2}日)?|(?:約\s?|第)?\d[\d,.]*(?:億|万)?(?:円|日|人|名|件|社|年|か月|営業日|時間|分|本|枚|項目|%|期|回|つ|ページ|条|項|号|段階|種類)|J-SOX|N-\d期|架空の[AB]社|連結精算表|(?:連結)?キャッシュ・フロー計算書|内部監査部|IT全[般社]統制/g;
 const shiage = s => s.split(/(<(?:svg|select|script|style|h1|nav|output|button)\b[\s\S]*?<\/(?:svg|select|script|style|h1|nav|output|button)>|<a\b[^>]*\bclass=[\s\S]*?<\/a>)/).map((x, i) => i % 2 ? x : x
-  .replace(/<a (?![^>]*\bclass=)(?=[^>]*\bhref="(?:https?:|[^"]*\.pdf))[^>]*>[^<]{1,10}<\/a>/g, '<span class="kz">$&</span>')
-  .replace(/>([^<>]+)</g, (m, a) => a.trim().length < 9 ? m : `>${a.replace(TANI, '<span class="kz">$&</span>')}<`)).join('');
+  .replace(/<a (?![^>]*\bclass=)(?=[^>]*\bhref="(?:https?:|[^"]*\.pdf))[^>]*>[^<]{1,10}<\/a>/g, a => a.replace('<a ', '<a style="white-space:nowrap" '))
+  .replace(/<(p|dt)( class="b-shutten")?>(<a (?![^>]*\bclass=)(?:(?!<\/a>)[\s\S])*<\/a>)<\/\1>/g, (m, t, c, a) => `<${t} class="${c ? 'b-shutten ' : ''}y-hitori">${a}</${t}>`)
+  .replace(/<td([^>]*)>((?:(?!<\/td>|<(?:p|ul|ol|dl|div|h\d|details)\b)[\s\S])*<a (?:(?!<\/td>|<(?:p|ul|ol|dl|div|h\d|details)\b)[\s\S])*)<\/td>/g, (m, t, a) => `<td${t}><span${/^<a [^>]*>[^<]*<\/a>$/.test(a) ? ' class="y-hitori"' : ''}>${a}</span></td>`)
+  .replace(/>([^<>]+)</g, (m, a) => /^\d+月\d+日（.）$/.test(a) ? `>${a.replace(/^(.+日)(（.）)$/, '<span class="kz">$1</span><span class="kz">$2</span>')}<` : a.trim().length < 9 ? m : `>${a.replace(TANI, '<span class="kz">$&</span>')}<`)).join('');
 export const page = (p, H) => `${kumiCss(p)}\n${shiage(kumu(p, H))}`;

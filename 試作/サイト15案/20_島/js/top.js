@@ -1,4 +1,4 @@
-/* 案20 島：トップ。最初の画面の島と、送ると1つにつながる場面。残りの場面は、この下に足す */
+/* 島：トップ。最初の画面の島と、送ると1つにつながる場面。残りの場面は、この下に足す */
 (function () {
   'use strict';
   var d = document, root = d.documentElement, S = window.Shima, K = window.SHIMA20, KS = window.KS;

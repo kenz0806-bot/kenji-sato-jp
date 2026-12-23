@@ -52,14 +52,13 @@
 html:not(.js) [data-utsusu] { display: none; }
 .dg-chu { font-size: 14px; line-height: 1.8; margin-top: 18px; }
 .y-dg input:not([type="range"], [type="checkbox"], [type="radio"]), .y-dg select { width: 100%; min-height: 48px; padding: 6px 2px; font-size: 17px; color: var(--ji); background: none; border: 0; border-bottom: 1.5px solid var(--ji); border-radius: 0; color-scheme: dark; }
-.y-dg select option { color: var(--sumi); background: #fff; }
+.y-dg select option { color: var(--sumi); background: var(--shiro); }
 .y-dg label { font-size: 15px; }
 .jn4-no { font-size: 17px; } .y-moto { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--sen); font-size: 14px; } .b-toi + .y-moto { margin-top: 0; border-top: 0; }
 .dg-kekka.kawatta::before, .dg-kekka.kawatta::after { animation: yoru .5s var(--kasanaru); }
 .dg-kekka.kawatta::before { transform-origin: right; }
 .dg-kekka.kawatta::after { transform-origin: left; }
 @keyframes yoru { from { transform: scaleX(5); } }
-.yo-mae { grid-column: han-a / han-z !important; }
 .yo-hako { grid-column: zen-a / zen-z !important; position: relative; display: grid; grid-template-columns: subgrid; margin-top: 48px; }
 .yo-hako > .hk.g { left: 0; --x: calc(0px - var(--mv)); right: calc(var(--m) - 24px); width: auto; top: 0; height: calc(100% - 36px); --bl: 0px; }
 .yo-hako > .hk.m { --x: calc(var(--r) * 6 - 36px); right: 0; width: auto; top: 36px; height: calc(100% - 36px); --br: 0px; }
@@ -92,7 +91,6 @@ html:not(.js) [data-utsusu] { display: none; }
 .y-retsu > dl > div { border-top: 1.5px solid var(--ji); padding-top: 18px; }
 .y-retsu dt { font-size: 21px; line-height: 1.5; }
 .y-retsu dd { margin-top: 8px; font-size: 16px; line-height: 1.9; }
-.y-ba .hk.usu { opacity: .55; }
 .wk { grid-column: han-a / zen-z !important; display: grid; grid-template-columns: calc(var(--r) * 7) minmax(0, 1fr); align-items: center; gap: 0 var(--r); padding: 42px 0; }
 .wk + .wk { padding-top: 48px; }
 .wk-ji h3 { font-weight: 400; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.45; }
@@ -225,6 +223,6 @@ html:not(.js) [data-utsusu] { display: none; }
   .hk, .y-hiki .hl::before, .y-hiki .hl::after, .y-yoko.an .yo-hako::after, .d3 .hk { display: none !important; } .y-hon, .y-ba, .ya, .ya-zu { display: block !important; padding: 0 !important; margin: 0 0 6mm !important; height: auto !important; } .y-ba > *, .ya > * { margin-inline: 0 !important; } .ya-zu .pt { position: static !important; transform: none !important; width: auto !important; } .ya-iku, .js-dake, .y-tsugi, .yc-hi, .ye, .y-dg > *, .dg-soe, .dg-te, .dg-kekka::before, .dg-kekka::after { display: none !important; } .y-dg > .dg-atama, .y-dg > .dg-kekka, .y-dg > .dg-chu { display: block !important; } .dg-kekka { padding: 0 !important; background: none !important; } .dg-dai { font-size: 13pt !important; } .dg-dai2 { font-size: 11pt !important; } .tq-atama, .dg-atama, .j2, .n1 { break-after: avoid; } .y-hon *, .ya * { color: #000 !important; }
   .j1, .j2, .n1, .n2, .yk-bun, .re-dai, .yo-q, .fu-dt, .d3-m, .hi-mae { font-size: 12pt !important; line-height: 1.6 !important; } .y-ba p, .y-ba li, .y-ba dd, .y-ba dt, .y-men p, .y-men li, .y-men dd { font-size: 10pt; line-height: 1.7; } .yo-g, .d3 li, .d3 dl > div, .hl, .re-l > div, .y-retsu dl > div, .fu-l > div { padding: 0 0 3mm !important; margin: 0 !important; break-inside: avoid; min-height: 0 !important; } .d3 ol, .d3 dl, .fu-l, .hd, .y-retsu dl, .re-l { display: block !important; } .zz { height: auto !important; padding: 0 !important; } .zz > *, .zz li, .zz p { position: static !important; transform: none !important; width: auto !important; height: auto !important; border: 0 !important; }
 }
-@media (forced-colors: active) { .hk::before, .hk::after { display: none; } .hk, .hl::before, .hl::after { forced-color-adjust: none; background: none !important; -webkit-mask: none; mask: none; mix-blend-mode: normal; outline: 1px solid CanvasText; } .men, .y-men, .ko-ya, .ia-sen { outline: 1px solid CanvasText; } .y-dg input:checked + span, .nt-te input:checked + span { outline: 2px solid Highlight; outline-offset: 2px; } .ye svg path { fill: none; stroke: CanvasText; } }
+@media (forced-colors: active) { .hk::before, .hk::after { display: none; } .hk, .hl::before, .hl::after { forced-color-adjust: none; background: none !important; -webkit-mask: none; mask: none; mix-blend-mode: normal; outline: 1px solid CanvasText; } .men, .y-men, .ko-ya, .ia-sen { outline: 1px solid CanvasText; } .y-dg input:checked + span, .nt-te input:checked + span { outline: 2px solid Highlight; outline-offset: 2px; } .ye svg path { fill: none; stroke: CanvasText; } .sc-sen { mix-blend-mode: normal; } .sc-sen path { stroke: CanvasText; } }
 
 @media (max-width: 999px) { .tq-ato { margin-top: 0; } .tq-ato > .b-saki:first-child { border-top: 0; } }

@@ -262,7 +262,7 @@ export function mado(host, opt = {}) {
     for (const k in P) if (!gl.getProgramParameter(P[k], gl.LINK_STATUS)) {
       console.warn('窓の計算を組み立てられない：' + k, gl.getProgramInfoLog(P[k]), gl.getAttachedShaders(P[k]).map(s => gl.getShaderInfoLog(s)).join('\n')); shinda = true; cv.remove(); O.ushinau?.(); return false;
     }
-    junbi = true; TSUBU = men(1024, 1024, true, true); tsukau('tsubu', {}); nuru(TSUBU); mipmap(TSUBU); resize(true); return true;
+    const t = nashi ? 512 : 1024; junbi = true; TSUBU = men(t, t, true, true); tsukau('tsubu', {}); nuru(TSUBU); mipmap(TSUBU); resize(true); return true;
   }
 
   const G = []; // しずく

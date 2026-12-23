@@ -38,7 +38,7 @@ img, svg { display: block; max-width: 100%; }
 i, time { font-style: normal; }
 [hidden] { display: none !important; }
 .nb { display: inline-block; }
-html[data-p="candidate"] .d-dai .nb:first-child { display: block; }      /* 名前で1行。「佐藤 健司」と「社外監査役」が続いて見えないように */
+html[data-p="candidate"] .d-dai .nb { display: block; }      /* 名前で1行。書体が届く途中でも、行の数が変わらないように */
 details:not([open]) > :not(summary) { opacity: 0; }
 .vh[aria-hidden="true"] { visibility: hidden; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -223,7 +223,12 @@ html.js .hy[data-dan] ~ main :is(.d-dai:not([lang]), .d-dai[lang] + .d-dai2):not
 .d-mokuji a::before { content: ""; flex: none; width: 10px; height: 18px; background: var(--ten); }
 .d-mokuji a.yonda::before { background: var(--ten-han); box-shadow: inset 0 0 0 1.5px var(--sumi); }
 .mo-b { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 50px; border-block: 1px solid var(--sumi); font-weight: 700; font-size: 15px; text-align: left; } .mo-b::before { content: "＋"; width: 20px; height: 36px; font: 800 14px/36px var(--jp); text-align: center; color: var(--shiro); background: var(--fuda); } .mo-b[aria-expanded="true"]::before { content: "−"; } .mo-b small { margin-left: auto; font: 700 15px/1 var(--en); color: var(--usu); }
-@media (max-width: 1023px) { html.js .d-mokuji:has(.mo-b[aria-expanded="false"]) ol { display: none; } }
+.d-mokuji:not(:has(li + li)) { display: none; }
+@media (max-width: 1023px) {
+  html.js .d-mokuji:has(.mo-b[aria-expanded="false"]) ol { display: none; }
+  html.js .d-mokuji[data-mokuji]:not(:has(.mo-b)) { height: 50px; overflow: hidden; visibility: hidden; animation: mo-deru 0s 3s forwards; }      /* js が畳む前から、同じ高さで待つ。js が届かなければ、3秒で一覧が出る */
+}
+@keyframes mo-deru { to { height: auto; overflow: visible; visibility: visible; } }
 @media (min-width: 1024px) {
   .m { --takasa: calc(45px + (100vw - 2 * var(--yoko)) / 18 * 10 / 9 * var(--dan, 1) + var(--tan) * 7); display: grid; grid-template-columns: 4fr 5fr; align-items: start; }      /* --takasa：標の高さ */
   .m > * { grid-column: 2; min-width: 0; }

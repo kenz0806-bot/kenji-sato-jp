@@ -1,15 +1,20 @@
 // 全ページ共通の、頭・メニュー・足
 import { SUJI, yomi, bun } from './suji.mjs';
 import { mado } from './douguya.mjs';
+import { DAI } from './kotoba.mjs';
 
 export const an = {
-  no: '10', na: 'しゃべる数字', dai: '数字が、しゃべりだす。',
-  mie: '原色の地に、太い墨の線で描いた昔の電卓が1台。窓の数字が、押すと言葉に変わる。',
+  no: '10', na: 'しゃべる数字', dai: DAI,
+  mie: '原色の地に、太い墨の線で描いた、仕事場の機械が1台（電卓・レジ・スマートフォン・改札・値札の液晶など）。窓の数字が、押すと言葉に変わる。',
   themeColor: '#FFE04A', colorScheme: 'light',
   bg: '#FFFDF7}</style>\n<link rel="expect" href="#menyu" blocking="render">\n<style>:root{',   // ページが替わるとき、本文がそろってから1枚目を描く
   fonts: ['https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=M+PLUS+1p:wght@400;500;800&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],
 };
+
+// 題の切れ目。道具の割り方で、語の途中が折れるものだけを、ここで決める
+const KIRE = { '連結決算の支援': '連結決算の|支援', '新リース会計基準の対応支援': '新リース|会計基準の|対応支援', 'AUP業務（合意された手続）': 'AUP業務|（合意された|手続）' };
+const oru = (t, H) => KIRE[t] ? KIRE[t].split('|').map(x => `<span class="nb">${x}</span>`).join('') : H.nb(t);
 
 // 頭：事務所の名・いまいる所・主なリンク・全体を開く鍵
 export const atama = (p, H) => {
@@ -30,7 +35,7 @@ ${koko ? `<p class="at-ima"><span class="vh">いまのページ：</span>${k && 
 
 // 全ページの一覧と、探す窓。1ページが1つの鍵
 export const menyu = (p, H) => {
-  const one = n => { const q = H.P[n], s = SUJI[n]; if (!q) return ''; return `<li><a href="${n}.html" data-p="${n}"${s ? ` data-suji="${s.suji}" data-koto="${H.attr(bun(n))}"` : ''}${n === p.name ? ' aria-current="page"' : ''}>${s ? `<span class="mn-suji" aria-hidden="true">${yomi(n)}</span>` : ''}<span class="mn-dai">${H.nb(q.mijikai).replace('新リース会計基準の', '新リース</span><span class="nb">会計基準の')}</span></a></li>`; };
+  const one = n => { const q = H.P[n], s = SUJI[n]; if (!q) return ''; return `<li><a href="${n}.html" data-p="${n}"${s ? ` data-suji="${s.suji}" data-koto="${H.attr(bun(n))}"` : ''}${n === p.name ? ' aria-current="page"' : ''}>${s ? `<span class="mn-suji" aria-hidden="true">${yomi(n)}</span>` : ''}<span class="mn-dai">${oru(q.mijikai, H)}</span></a></li>`; };
   return `<nav class="menyu" id="menyu" aria-label="全ページ" data-menyu-hako>
 <div class="mn-ue"><a class="mn-top" href="index.html" data-p="index"${p.name === 'index' ? ' aria-current="page"' : ''}>トップページ</a><button type="button" class="ik mn-toji" data-menyu-toji aria-label="閉じる"><span class="ik-e" aria-hidden="true"></span></button></div>
 <form class="mn-mado" role="search" action="sitemap.html" data-sagasu><label for="mn-sagasu">探す</label><input id="mn-sagasu" type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="mn-kekka" aria-describedby="mn-koto"><p class="mn-koto" id="mn-koto" aria-live="polite"></p></form>
@@ -46,7 +51,7 @@ export const ashi = (p, H) => {
 <div class="as-ue"><p class="as-na">${f.logo.ja}<span lang="en">${f.logo.en}</span></p>
 ${mado({ suji: '40449', kotoba: '公認会計士の登録番号。', shu: 'kei', cls: 'as-mado' })}
 <address class="as-ji">京都市　公認会計士登録番号 40449　<span class="nb">近畿税理士会 所属</span></address></div>
-<div class="as-retsu">${f.cols.map(c => `<section><h2><a href="${c.href}"${ima(c.href)}>${c.t}</a></h2><ul>${c.items.map(i => `<li><a href="${i.href}"${ima(i.href)}>${i.t}</a></li>`).join('')}</ul></section>`).join('')}<section class="as-soudan"><h2><a href="contact.html"${ima('contact.html')}>${f.contact}</a></h2></section></div>
+<div class="as-retsu">${f.cols.map(c => `<section><h2><a href="${c.href}"${ima(c.href)}>${c.t}</a></h2><ul>${c.items.map(i => `<li><a href="${i.href}"${ima(i.href)}>${oru(i.t, H)}</a></li>`).join('')}</ul></section>`).join('')}<section class="as-soudan"><h2><a href="contact.html"${ima('contact.html')}>${f.contact}</a></h2></section></div>
 <div class="as-shita"><p><small>${f.legal.copy}</small></p><ul aria-label="${f.legal.label}">${f.legal.links.map(l => `<li><a href="${l.href}"${ima(l.href)}>${l.t}</a></li>`).join('')}</ul>
 <button type="button" class="tsumami" data-ks-tomeru aria-pressed="false"><span class="ts-mizo" aria-hidden="true"></span>動きを止める</button>
 <p class="as-by">${f.legal.by.pre}<a href="${f.legal.by.href}">${f.legal.by.t}</a></p></div>

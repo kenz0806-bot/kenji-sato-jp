@@ -1,15 +1,45 @@
-/* 読む側だけの見た目（受け持ち：代表ノート・見本・お知らせ・サイトマップ・404）。共通は kihon.css、道具は hakaru.css */
+/* 読む側の土台（代表ノート・見本・お知らせ・サイトマップ・404 の全部が読む）。ページごとの絵は yomu-e.css、見本・一覧・道具は yomu-○○.css に書き、書き出すときに、そのページで使う規則だけを HTML に入れる（kata/yomu.mjs の kezuru）
+   1 頭の面　2 鋼1本　3 札と数字　4 せまい画面　5 印刷 */
+.y-atama,.y-e,.dg-men{--e-tomaru:linear(0,.36 10%,.68 24%,.9 42%,1.008 58%,.997 72%,1.001 86%,1)}
 
-/* close-faster：5つの日付と、間の4つの原因。長さに意味は無いので、等しい幅で刻む。塗っていない鋼の色＝作業が止まっている時間 */
-.m-f4>ol{grid-template-columns:repeat(4,minmax(0,1fr)) 3.6em!important;border:0!important} .m-f4>ol>li{padding:0 0 0 .55em!important;border:0!important}
-.m-f4>ol:first-of-type>li{position:relative;height:calc(var(--ma)*3);font-size:16px;line-height:calc(var(--ma)*2);white-space:nowrap}
-.m-f4>ol:first-of-type>li::before{content:"";position:absolute;left:0;top:5px;width:1.5px;height:calc(var(--ma)*8.5);background:var(--sumi);z-index:1}
-.m-f4>ol+ol{margin-top:0!important} .m-f4>ol+ol>li{display:grid;align-items:center;height:calc(var(--ma)*5);font-weight:600;line-height:calc(var(--ma)*2);word-break:auto-phrase;background:var(--men-hagane);box-shadow:var(--kage-kami)}
-.m-f4>ol+ol>li:nth-child(-n+2){background:linear-gradient(rgb(167 176 171/.72),rgb(167 176 171/.72)),var(--men-hagane)}
-.m-f4>figcaption{margin-top:calc(var(--ma)*3.5)!important}
+/* ── 1. 頭の面 ── */
+.y-atama .d-label{margin-top:calc(var(--ma)*2.5)} .y-atama .d-dai{font-size:56px;line-height:calc(var(--ma)*6);margin-top:calc(var(--ma)*.5)} .y-ichi .d-dai{font-size:72px;line-height:calc(var(--ma)*7)}
+.y-atama .d-ue{padding-top:calc(var(--ma)*4.5)} .y-atama .d-lead>p.r-take{font-weight:600}
+.y-e{position:relative;z-index:2;grid-column:1/-1!important;height:calc(var(--eh)*var(--hi));margin:calc(var(--ma)*3) 0 calc(var(--eb,4)*var(--ma)) calc(var(--zero)*var(--hi))!important}
+.y-e :is(dl,ul,ol,li,dd){margin:0;padding:0;border:0!important;list-style:none} .y-e.b-zu>:is(ul,ol){display:block!important}
+@media (min-width:1100px){.y-kazu .d-na{grid-row:2;align-self:start;margin:calc(var(--ma)*2.5) 0 0 calc(var(--tx)*var(--hi));position:relative;z-index:3} .y-kazu .d-na .d-label{margin-top:0} .y-kazu .y-e{grid-row:2}}
 
-/* close-faster の頭：期末の線を境に、判断にかかる時間がどちら側へ残るか */
-.m-kimatsu{max-width:calc(var(--ma)*60)} .m-kimatsu>p:not(.z-dai){margin-left:52%;padding-left:.5em;border-left:1.5px solid var(--sumi);font-size:15px;line-height:calc(var(--ma)*2)}
-.m-kimatsu>ul{gap:0!important;border:0!important;background:linear-gradient(var(--sumi),var(--sumi)) 0 0/1.5px 100% no-repeat;background-position-x:52%} .m-kimatsu>ul>li{position:relative;padding:var(--ma) 0 calc(var(--ma)*3.5)!important;border:0!important;font-size:16px;line-height:calc(var(--ma)*2)}
-.m-kimatsu>ul>li::after{content:"";position:absolute;left:52%;right:4%;bottom:var(--ma);height:calc(var(--ma)*2);background:var(--men-hagane);box-shadow:var(--kage-kami);border-right:5px solid var(--sumi)} .m-kimatsu>ul>li:nth-child(2)::after{left:6%;right:39%}
-@media (max-width:767px){.m-f4>ol{grid-template-columns:repeat(4,minmax(0,1fr)) 2.6em!important} .m-f4>ol>li{font-size:13px!important;line-height:20px!important;padding-left:5px!important} .m-f4>ol:first-of-type>li::before{height:81px} .m-f4>ol+ol>li{height:56px}}
+/* ── 2. 鋼1本。長さも幅も、目で決まる ── */
+.y-ob{position:absolute;z-index:1;--n:90;left:calc(var(--a)*var(--hi));top:calc(var(--y)*var(--hi));width:calc(var(--n)*var(--hi));height:calc(var(--h)*var(--hi));--nt:calc(.34s + min(var(--n),100)*.006s)}
+.y-hidari{left:calc(var(--zero)*var(--hi)*-1);width:calc((var(--n) + var(--zero))*var(--hi))} .y-migi{width:auto;right:0} .y-tate{width:calc(var(--h)*var(--hi));height:calc(var(--n)*var(--hi))}
+.y-ita{position:absolute;inset:0;color:var(--sumi);background:repeating-linear-gradient(90deg,var(--sumi) 0 1px,transparent 1px calc(var(--hi)*10)) 0 0/auto 42% repeat-x,repeating-linear-gradient(90deg,var(--sumi) 0 1px,transparent 1px var(--hi)) 0 0/auto 20% repeat-x,var(--men-hagane);box-shadow:var(--kage)} .y-tate>.y-ita{background:repeating-linear-gradient(180deg,var(--sumi) 0 1px,transparent 1px var(--hi)) 0 0/20% auto repeat-y,linear-gradient(90deg,#b7c1ba 0,#d9dfd8 24%,#f3f5ef 46%,#fff 54%,#eef1ea 62%,#e6eae3 86%,#cbd3cc 100%)}
+.y-ob[data-hatta]>.y-ita{background:var(--hagane)} .y-ita>.hg-cv{display:block}
+.y-tsume{position:absolute;z-index:3;left:100%;top:calc(var(--hi)*-.6);bottom:calc(var(--hi)*-.6);width:7px;background:linear-gradient(90deg,#10231b 0 .5px,#fdfefc .5px 1.5px,#cfd6d0 2px,#a3ada7 48%,#7c8882 74%,#5f6b65 90%,#d4dad5 94%);box-shadow:var(--kage)}
+/* 開くと、短い鋼から順に伸びて、ちょうどの所で止まる */
+@keyframes y-nobi{from{clip-path:inset(-20px 100% -40px -20px)}to{clip-path:inset(-20px -30px -40px -20px)}} @keyframes y-nobit{from{clip-path:inset(-20px -30px 100% -20px)}to{clip-path:inset(-20px -30px -40px -20px)}} @keyframes y-hashiru{from{transform:translateX(calc(var(--n)*var(--hi)*-1))}} @keyframes y-hashirut{from{transform:translateY(calc(var(--n)*var(--hi)*-1))}} @keyframes y-deru{from{opacity:0}}
+.y-atama .y-ob>.y-ita{animation:y-nobi var(--nt) var(--e-tomaru) both} .y-atama .y-tate>.y-ita{animation-name:y-nobit} .y-atama .y-ob>.y-tsume{animation:y-hashiru var(--nt) var(--e-tomaru) both} .y-atama .y-tate>.y-tsume{animation-name:y-hashirut} .y-atama .y-ato>*{animation-delay:.14s!important} .y-atama .y-ob>:is(.y-fuda,.y-soto){animation:y-deru .2s .42s both}
+.y-hagane{view-transition-name:hagane}
+/* なぞると、細い線が1目ごとに掛かる */
+.y-yomi{position:absolute;z-index:4;left:var(--p,0);top:0;bottom:0;width:1.5px;margin-left:-.75px;background:var(--sumi);opacity:0;pointer-events:none;transition:opacity .12s} [data-nazoru]>.y-yomi{opacity:1} .y-yomi b{position:absolute;left:-1px;bottom:100%;padding:0 10px;background:var(--sumi);color:#fff;font-size:15px;font-weight:600;line-height:28px;white-space:nowrap;font-variant-numeric:tabular-nums} .y-yomi[data-migi] b{left:auto;right:-1px} .y-ob:has(>.y-yomi){touch-action:pan-y}
+
+/* ── 3. 札と数字 ── */
+.y-fu{position:absolute;left:calc(var(--a)*var(--hi));top:calc(var(--y)*var(--hi));white-space:nowrap;font-size:16px;line-height:calc(var(--ma)*2);color:#eef1ea} .y-e :is(b,strong){font-weight:600}
+.y-hiku{padding-left:9px!important} .y-hiku::before{content:"";position:absolute;left:0;top:5px;width:1px;height:calc(var(--d)*var(--hi));background:var(--midori-u)}
+.y-ji,.y-na{position:absolute;left:calc(var(--ma)*1.1);bottom:calc(var(--ma)*.6);white-space:nowrap;font-size:18px;font-weight:600;line-height:calc(var(--ma)*2);color:var(--sumi);z-index:2} .y-na{font-size:26px;line-height:calc(var(--ma)*2.75)} .y-na+.y-ji,.y-na~.y-ji{left:calc(var(--ma)*10.5);bottom:calc(var(--ma)*.8)}
+.y-soto,.y-fuda{position:absolute;left:calc(100% + var(--ma)*1.75);top:0;bottom:0;display:flex;align-items:center;gap:1em;white-space:nowrap;font-size:17px;line-height:calc(var(--ma)*2);color:#eef1ea} .y-fuda,.y-soto b{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.y-su{position:absolute;z-index:1;left:calc(var(--a)*var(--hi));top:calc(var(--y)*var(--hi));width:calc(var(--w)*var(--hi));height:calc(var(--h)*var(--hi))} .y-su>.hk-su{display:block;width:100%;height:100%;margin:0}
+.y-e figcaption{position:absolute;left:0;bottom:0;margin:0!important;font-size:14px;line-height:calc(var(--ma)*2);color:var(--midori-u)} .y-e .z-dai{position:absolute;margin:0;left:0;top:0;font-size:24px;line-height:calc(var(--ma)*3);max-width:calc(var(--ma)*44)}
+.hr-midashi,.dg-dai{font-size:28px;line-height:calc(var(--ma)*3.5);font-weight:600;font-feature-settings:"palt"} .hr-midashi{margin-bottom:calc(var(--ma)*3);color:#eef1ea}
+
+/* ── 4. せまい画面 ── */
+@media (max-width:1099px){.y-atama .d-dai{font-size:46px;line-height:calc(var(--ma)*5)} .y-ichi .d-dai{font-size:60px;line-height:calc(var(--ma)*6)}}
+@media (max-width:767px){
+  .y-atama .d-dai{font-size:30px;line-height:42px} .y-ichi .d-dai{font-size:36px;line-height:48px} .y-atama .d-label{margin-top:20px} .y-atama .d-ue{padding-top:40px}
+  .y-e{height:calc(var(--es)*var(--hi));margin-top:26px!important;margin-bottom:calc(var(--eb,3)*var(--hi))!important} .y-ob{left:calc(var(--sa,var(--a))*var(--hi));top:calc(var(--sy,var(--y))*var(--hi));width:calc(var(--sn,var(--n))*var(--hi));height:calc(var(--sh,var(--h))*var(--hi))} .y-hidari{left:calc(var(--zero)*var(--hi)*-1);width:calc((var(--sn,var(--n)) + var(--zero))*var(--hi))} .y-migi{width:auto;right:0}
+  .y-tatesp{width:calc(var(--sh,var(--h))*var(--hi));height:calc(var(--sn,var(--n))*var(--hi));right:auto} .y-tatesp>.y-ita{background:repeating-linear-gradient(180deg,var(--sumi) 0 1px,transparent 1px var(--hi)) 0 0/20% auto repeat-y,linear-gradient(90deg,#b7c1ba 0,#f3f5ef 46%,#fff 54%,#cbd3cc 100%)} .y-atama .y-tatesp>.y-ita{animation-name:y-nobit} .y-tatesp>.y-tsume{left:-4px;right:-4px;width:auto;top:100%;bottom:auto;height:6px;background:linear-gradient(180deg,#10231b 0 .5px,#fdfefc .5px 1.5px,#a3ada7 48%,#5f6b65 90%,#d4dad5 94%)} .y-atama .y-tatesp>.y-tsume{animation-name:y-hashirut}
+  .y-fu{left:calc(var(--sa,var(--a))*var(--hi));top:calc(var(--sy,var(--y))*var(--hi));font-size:15px;line-height:20px} .y-hiku::before{height:calc(var(--sd,var(--d))*var(--hi))} .y-migiyose{transform:translateX(-100%);padding:0 9px 0 0!important} .y-migiyose::before{left:auto;right:0} .y-spue::before{top:auto;bottom:4px;height:calc(var(--sd)*var(--hi)*-1)}
+  .y-ji{font-size:15px;line-height:20px;bottom:5px;left:10px} .y-na{font-size:20px;line-height:26px} .y-na+.y-ji,.y-na~.y-ji{left:84px;bottom:6px} .y-soto,.y-fuda{font-size:13px;line-height:19px;left:calc(100% + 12px)} .y-fuda,.y-soto b{font-size:20px} .y-su{left:calc(var(--sa)*var(--hi));top:calc(var(--sy)*var(--hi));width:calc(var(--sw)*var(--hi));height:calc(var(--sh)*var(--hi))} .y-e .z-dai{font-size:17px;line-height:28px;font-feature-settings:"palt"} .y-e :is(figcaption,.z-dai){right:20px;max-width:none} .y-e figcaption{font-size:13px;line-height:20px}
+  .hr-midashi,.dg-dai{font-size:21px;line-height:33px}
+}
+/* ── 5. 印刷：鋼は枠と文字だけにする ── */
+@media print{.y-e{height:auto!important;margin:4mm 0!important;position:static!important} .y-tsume,.y-ito,.y-su,.y-ita,.y-yomi,.h-hiki,.dg-men,.h-shibori,.k-kekka,.k-narabe,.k-shirushi{display:none!important} .y-e *{position:static!important;transform:none!important;width:auto!important;height:auto!important;color:#000!important;white-space:normal!important;margin:0!important;padding:0!important;font-size:10pt!important;line-height:1.6!important;box-shadow:none!important;background:none!important} .y-shi1 svg,.y-e ::before,.y-ana{display:none!important}}
