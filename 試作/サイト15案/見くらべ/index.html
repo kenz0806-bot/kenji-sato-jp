@@ -173,11 +173,11 @@ const AN=window.AN, IMA=AN.find(a=>a.n==='now'), TEN=AN.some(a=>a.ten);
 let st={page:'top',vp:'pc',narabi:'ban',hyoji:'zen',nk:[],ka:'hon'};
 try{st={...st,...JSON.parse(localStorage.getItem('kurabe')||'{}')}}catch(e){}
 if(!TEN)st.narabi='ban';
-const KAN=[['hon','本館'],['betsu','別館'],['hana','離れ']], HAJIME={hon:'15',betsu:'14',hana:'09'}, KUMI=[['15,14,09','おすすめ'],['39,40,41','水・海・空']].filter(([v])=>v.split(',').every(n=>AN.some(a=>a.n===n)));
+const KAN=[['hon','本館'],['betsu','別館'],['hana','離れ']], HAJIME={hon:'15',betsu:'14',hana:'10'}, KUMI=[['15,14,10','おすすめ'],['39,40,41','水・海・空'],['40,41,42','海・空・宇宙']].filter(([v])=>v.split(',').every(n=>AN.some(a=>a.n===n)));
 st.kan={...HAJIME,...(st.kan||{})}; for(const[k]of KAN)if(!AN.some(a=>a.n===st.kan[k]))st.kan[k]=HAJIME[k];
 const shimau=()=>{try{localStorage.setItem('kurabe',JSON.stringify(st))}catch(e){}};
 const e=(n,p='top',v=st.vp)=>`e/${n}${p==='hoka'?'-hoka':''}-${v}.webp`, ookii=(n,p,v=st.vp)=>`src="${e(n,p,v)}"`, ten=v=>v==null?'—':v.toFixed(1), sizuka=matchMedia('(prefers-reduced-motion:reduce)');
-const KAZU=AN.length-1; if(KAZU<41)$('#setsumei').insertAdjacentHTML('beforeend',`<br>いまは${KAZU}案。磨く前の途中版です。残りは順に足します。`);
+const KAZU=AN.length-1; if(KAZU<44)$('#setsumei').insertAdjacentHTML('beforeend',`<br>いまは${KAZU}案。磨く前の途中版です。残りは順に足します。`);
 const na=(k,p)=>(p.find(x=>x[0]===k)||[])[1];
 const seg=(k,ti,ps,id='')=>`<fieldset><legend>${ti}</legend><div class="seg">${ps.map(([v,t])=>`<label><input type="radio" name="${id}${k}" value="${v}"${st[k]===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
 

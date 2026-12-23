@@ -359,7 +359,7 @@ window.AN=[
 {
 "n": "09",
 "na": "よく、眠れる。",
-"kaki": "佐藤健司のおかげで、",
+"kaki": "佐藤健司がいれば、",
 "dare": "提出した夜、あの注記は合っていたかと目がさめる開示の責任者",
 "url": "https://claude.ai/artifact/BxKpENLCpHLKGJsxtYq28J",
 "slug": "https://claude.ai/artifact/BxKpENLCpHLKGJsxtYq28J",
@@ -579,7 +579,7 @@ window.AN=[
 {
 "n": "14",
 "na": "めちゃめちゃ、助かる。",
-"kaki": "佐藤健司公認会計士事務所がいれば、",
+"kaki": "佐藤健司がいれば、",
 "dare": "だれか頼れる人はいないかと、知り合いに聞いてまわっている管理部門の責任者",
 "url": "https://claude.ai/artifact/9pmbyyLCqRT7Ke7i4fT25y",
 "slug": "https://claude.ai/artifact/9pmbyyLCqRT7Ke7i4fT25y",
@@ -931,7 +931,7 @@ window.AN=[
 {
 "n": "22",
 "na": "だれが抜けても、ほどけない。",
-"kaki": "佐藤健司のおかげで、",
+"kaki": "佐藤健司がいれば、",
 "dare": "決算を1人で知っている担当者から、「お話があります」と言われた管理部長",
 "url": "https://claude.ai/artifact/C5r13WANQ9v8aTXDKFKxG8",
 "slug": "https://claude.ai/artifact/C5r13WANQ9v8aTXDKFKxG8",
@@ -975,7 +975,7 @@ window.AN=[
 {
 "n": "23",
 "na": "決算なのに、静か。",
-"kaki": "佐藤健司のおかげで、",
+"kaki": "佐藤健司がいれば、",
 "dare": "4月の経理部に入って、電話も走る人もいないことに驚いた監査役",
 "url": "https://claude.ai/artifact/SDTuJCFbaq7S9xe4q2C71H",
 "slug": "https://claude.ai/artifact/SDTuJCFbaq7S9xe4q2C71H",
@@ -1019,7 +1019,7 @@ window.AN=[
 {
 "n": "24",
 "na": "火曜の午後が、空く。",
-"kaki": "佐藤健司のおかげで、",
+"kaki": "佐藤健司がいれば、",
 "dare": "会議と確かめごとで1週間が埋まり、考える時間がないCFO",
 "url": "https://claude.ai/artifact/PzYQpuf5tgNJof4Z1bjJXT",
 "slug": "https://claude.ai/artifact/PzYQpuf5tgNJof4Z1bjJXT",
@@ -1195,7 +1195,7 @@ window.AN=[
 {
 "n": "28",
 "na": "何も、起きない。",
-"kaki": "佐藤健司のおかげで、",
+"kaki": "佐藤健司がいれば、",
 "dare": "決算発表の日の夕方、今日は静かだったと気づいたIR担当",
 "url": "https://claude.ai/artifact/2siNhEAqCbSg6ewxzjnPb8",
 "slug": "https://claude.ai/artifact/2siNhEAqCbSg6ewxzjnPb8",
@@ -1239,7 +1239,7 @@ window.AN=[
 {
 "n": "29",
 "na": "今年は、連休がある。",
-"kaki": "佐藤健司のおかげで、",
+"kaki": "佐藤健司がいれば、",
 "dare": "4月の終わりに、家族から「今年は？」と聞かれた経理部長",
 "url": "https://claude.ai/artifact/NwReYRRDXMLxd8R6tUQSsK",
 "slug": "https://claude.ai/artifact/NwReYRRDXMLxd8R6tUQSsK",
@@ -1371,7 +1371,7 @@ window.AN=[
 {
 "n": "32",
 "na": "去年の自分に、感謝する。",
-"kaki": "佐藤健司のおかげで、",
+"kaki": "佐藤健司がいれば、",
 "dare": "去年の資料を開き、「なぜこの数字にしたのか」を思い出せない経理主任",
 "url": "https://claude.ai/artifact/8GPChLnYbqT7wzQukptg3T",
 "slug": "https://claude.ai/artifact/8GPChLnYbqT7wzQukptg3T",
