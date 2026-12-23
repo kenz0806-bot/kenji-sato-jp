@@ -10,6 +10,7 @@ const KIRU = { '連結キャッシュ・フロー計算書': '<wbr>連結<wbr>�
 const TOBASU = '<(textarea|option|svg|script|style)\\b[\\s\\S]*?<\\/\\2>|<[^>]*>', KAZU = '(?:約|第)?[0-9][0-9,.]*(?:〜[0-9][0-9,.]*)?(?:年間|年|か月|月|日|時間|分|社|名|件|本|ページ|億円|万円|円|％|%|期|項目|項|条|枚|回|倍|点|つ|人|種類|営業日)';
 const SAGASU = new RegExp(`(${TOBASU})|（?J-SOX）?|連結キャッシュ・フロー計算書|${KAZU}`, 'g');
 export const totonoeru = s => s.replace(SAGASU, (m, t) => t || KIRU[m] || `<span class="nw">${m}</span>`)
+  .replace(/<li><a ([^>]*)>((?:(?!<\/a>)[\s\S])*)<p class="k-ashi">((?:(?!<\/p>)[\s\S])*)<\/p><\/a><\/li>/g, (m, at, naka, x) => `<li class="k-oseru">${naka}<p class="k-ashi"><a ${at.replace(/\s*aria-label="[^"]*"/, '')}>${x}</a></p></li>`)   // 見本のカード：リンクは足の字だけ。押せる範囲は css でカード全体へ広げる
   .replace(/(<(p|dd|dt|li|td|th|span|strong)\b[^>]*>)<a (?=[^>]*>(?:(?!<\/a>).)*<\/a>[。、]?<\/\2>)/g, '$1<a data-hitori ')   // 1本だけのリンクは、押せる範囲を上下に広げる
   .replace(/(<a\b[^>]*>)((?:(?!<\/a>)[\s\S])*<span class="nw">(?:(?!<\/a>)[\s\S])*)<\/a>/g, (m, a, x) => /^<span class="(?!nw)|<(p|d[ltd]|div|[uo]l|table|figure|h[1-6])\b/.test(x) ? m : `${a}<span>${x}</span></a>`)   // 押す所の中の字は、ひとまとめ（段落や表を持つカードは、包まない）
   .replace(/<a\b([^>]*)>((?:(?!<\/a>)[\s\S])*)<\/a>/g, (m, at, x) => /\.pdf\b/.test(at) && !/ data-bun/.test(at) && /PDF/.test(x.replace(/<[^>]*>/g, '')) ? m.replace('<a', '<a data-bun') : m)   // 文に PDF とあれば、印は重ねない

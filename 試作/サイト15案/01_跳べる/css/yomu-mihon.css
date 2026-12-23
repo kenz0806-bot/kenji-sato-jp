@@ -85,13 +85,13 @@
 .h-soe td{padding:16px 0 12px!important;border-bottom:1px solid var(--sen2)}.h-soe td>*{max-width:44em}.y-hon .h-soe:hover{background:none}
 .x-dt{display:none!important}
 .y-hon .onaji{color:var(--sumi2)}
-.y-hon td a{display:inline-block;padding:10px 7px;margin:-10px -7px}
+.y-hon td a{padding:13px 8px;margin:0 -8px}
 .h-tadoru{min-width:44px;min-height:44px;margin:-9px 0;padding:0;border:0;background:none;color:var(--ai);font:600 var(--j1)/1 var(--mono);cursor:pointer;text-align:left}
 .y-hon tr.hi{background:var(--men2)}
 .y-hon tr.moto{background:var(--men3)}
 .y-hon tr.hi>:first-child{box-shadow:inset 6px 0 0 var(--ai);padding-left:18px!important}
 .y-hon tr.moto>:first-child{box-shadow:inset 6px 0 0 var(--ai);padding-left:18px!important}
-.y-hon tr.kakureru,.y-hon tbody.kakureru{display:none}
+.y-hon tr.kakureru,.y-hon tbody.kakureru{display:none!important}
 .y-hon tr:target{background:var(--men2)}
 [data-hyou="nittei"] table{table-layout:fixed}
 [data-hyou="nittei"] thead th:nth-child(1){width:5%}[data-hyou="nittei"] thead th:nth-child(2){width:33%}[data-hyou="nittei"] thead th:nth-child(3){width:13%}[data-hyou="nittei"] thead th:nth-child(4){width:12%}[data-hyou="nittei"] thead th:nth-child(5){width:21%}[data-hyou="nittei"] thead th:nth-child(6){width:16%}
@@ -120,9 +120,10 @@
 .x-gyou li.nuki{opacity:.4}.x-gyou li.nuki i{transform:scaleX(0)}
 @media (hover:hover){.x-gyou a:hover span{color:var(--ai)}.x-gyou li:has(a:hover) i{animation:shizumi6 .5s var(--shizuka)}}
 @media (max-width:600px){.x-zu{--hl:calc(var(--m1)*17)}.x-gyou a{font-size:14px;gap:8px;line-height:19px}.x-tsuki{font-size:13px}.x-tsuki li{padding-left:5px}.x-gyou i{height:24px}.x-gyou li{min-height:46px}}
-.y-soukatsu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.y-soukatsu{display:grid;grid-template-columns:13fr 26fr;gap:0 calc(var(--haba)/40)}
 .y-soukatsu>li{margin:0!important;padding:18px 0 0!important;border-top:3px solid var(--ai);font-size:var(--j1);line-height:36px;font-weight:700}
 .y-soukatsu>li::before{display:none}
+.y-soukatsu>li+li{font-weight:900;font-size:var(--j3);line-height:46px;letter-spacing:-.01em;text-wrap:pretty}
 [data-hyou="kadai"] table{table-layout:fixed}
 [data-hyou="kadai"] thead th:nth-child(1){width:5%}[data-hyou="kadai"] thead th:nth-child(2){width:18%}[data-hyou="kadai"] thead th:nth-child(3){width:7%}[data-hyou="kadai"] thead th:nth-child(4),[data-hyou="kadai"] thead th:nth-child(6){width:22.5%}[data-hyou="kadai"] thead th:nth-child(5){width:16%}
 .y-kadai tbody th span{font:600 var(--j3)/32px var(--mono);color:var(--ai)}
@@ -173,8 +174,18 @@ tr.nuki{color:var(--sumi2)}
   .y-sa .kazu i{margin:0 0 4px}
 }
 @media (max-width:600px){.y-hiro>div{grid-template-columns:1fr}}
-@media print{.h-dougu,.h-tabu,.c-sousa,.y-tsukau,.x-jibun{display:none!important}.h-kumi th{display:table-cell!important}.y-hon tr[data-n]>*{float:none!important;padding:2mm 1mm!important;width:auto!important}.y-hon thead button::after{display:none}.y-hon tr.kakureru,.y-hon tbody.kakureru{display:table-row!important}.y-hon tr{break-inside:avoid}}
+@media print{
+  .h-dougu,.h-tabu,.c-sousa,.y-tsukau,.x-jibun,.h-utsusu,.h-waku,.h-jun,.y-hon .x-dt{display:none!important}
+  .y-hon table{table-layout:fixed!important}
+  .y-hon thead{visibility:visible!important}.y-hon thead button::after{display:none}
+  .y-hon tr[data-n]{padding:0!important}
+  .y-hon tr[data-n]>*{padding:1.6mm 2mm 1.6mm 0!important;margin:0!important;font:500 8.5pt/1.55 var(--wa)!important;color:#0f1726!important;text-align:left!important}
+  .y-hon tr[data-n]>:nth-child(-n+2){font-weight:700!important}
+  .y-hon tr.kakureru{display:table-row!important}.y-hon tbody.kakureru{display:table-row-group!important}
+  .y-hon tr{break-inside:avoid}.h-kumi{break-after:avoid}.h-kumi th{padding:5mm 0 1.5mm!important}.h-kumi strong{display:inline!important;font-size:12pt!important}
+}
 @media (forced-colors:active){.c-sen path.hi{stroke:Highlight}.c-ten rect.hi,.c-ten rect.ima{fill:Highlight}.h-tabu button[aria-pressed="true"]{outline:3px solid Highlight;outline-offset:-3px}}
+html:not(.js) .y-hon thead button::after{display:none}html:not(.js) :is(.y-hon thead button,.h-tadoru){color:inherit;cursor:auto;pointer-events:none}
 .h-jun{display:none!important}
 @media (max-width:900px){.h-jun{display:flex!important}.y-hon thead{visibility:hidden}}
 .h-utsusu{position:absolute;left:0;top:0;z-index:4;min-height:44px;padding:0 16px;border:0;background:var(--ai);color:#fff;font:700 15px/1.3 var(--wa);white-space:nowrap;cursor:pointer}

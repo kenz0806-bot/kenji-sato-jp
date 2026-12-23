@@ -1,16 +1,19 @@
 /* ── 残高が合わない：題をはさむ、128と110 ── */
-.z-bou{display:flex;justify-content:space-between;align-items:center;height:88px;padding:0 24px;font-weight:700;font-size:var(--j1)}
+:root{--z:max(88px,min(12vh,132px))}
+.z-bou{display:flex;justify-content:space-between;align-items:center;height:var(--z);padding:0 24px;font-weight:700;font-size:var(--j1)}
 .z-bou b{font:600 var(--j6)/1 var(--mono);letter-spacing:-.05em}
 .z-oya{background:var(--ai);color:#fff;margin-top:12px}
+.y-intercompany-balances{display:flex;flex-direction:column}.y-intercompany-balances>.d-michi{order:-2}.z-oya{order:-1}.y-intercompany-balances>.d-lead{order:1}.y-intercompany-balances>.b-hito{order:2}
 .y-intercompany-balances .y-dai{margin-top:24px}
 .z-zu{margin-top:24px}
-.z-retsu{display:flex;height:88px}
+.z-retsu{display:flex;height:var(--z)}
+@media (min-width:901px){.z-zu{min-height:calc(100svh - 599px)}}
 .z-ko{width:85.9375%;background:var(--men3)}
 .z-ana{display:block;background:var(--ai);border:solid #fff;border-width:0 0 0 2px}
 .z-12{width:9.375%}.z-6{width:4.6875%}
 .z-zu.tobu .z-ana{animation:ochiru .9s var(--ato,0s) both cubic-bezier(.3,0,.3,1)}
 .z-6{--ato:.25s}
-@keyframes ochiru{0%{transform:translateY(-88px);opacity:0}38%{transform:translateY(24px);opacity:1}66%{transform:translateY(-24px)}100%{transform:none}}
+@keyframes ochiru{0%{transform:translateY(calc(var(--z)*-1));opacity:0}38%{transform:translateY(24px);opacity:1}66%{transform:translateY(-24px)}100%{transform:none}}
 .z-uchi{display:flex;justify-content:flex-end;gap:0 56px;margin-top:22px;padding-right:16px}
 .z-uchi div{display:grid;justify-items:end}
 .z-uchi dt{font-weight:700;font-size:15px;line-height:24px}
@@ -27,7 +30,8 @@
 @media (max-width:600px){.y-tsunagu dt{font-size:13.5px;line-height:20px;padding-right:8px}.y-tsunagu dd{font-size:17px;line-height:30px}}
 .u-gyou{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .u-ko{border-top:1px solid var(--sumi);padding-top:16px}
-.u-na{font-weight:900;font-size:var(--j1);line-height:32px}
+.u-na{font-weight:900;font-size:var(--j1);line-height:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.u-na b{font:600 var(--j3)/32px var(--mono);letter-spacing:-.04em;white-space:nowrap;color:var(--ai)}
+@media (max-width:600px){.u-toi .y-erabi{display:flex}.u-toi .y-erabi button{flex:1;min-width:0;padding:0 4px;white-space:nowrap}}
 .u-toi{margin-top:12px}.u-toi p{font-size:16px;line-height:28px;margin-bottom:6px}
 .u-kotae{font-weight:700;color:var(--ai);margin-top:12px!important;min-height:32px}
 .u-nokori{display:flex;align-items:baseline;gap:20px;font-weight:700}

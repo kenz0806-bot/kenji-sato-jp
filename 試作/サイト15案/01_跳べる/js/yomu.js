@@ -63,13 +63,19 @@
     var q = $('input', gs), li = $$('.g-gyou>li'), st = $('.g-status', gs), zen = li.length, sorou = function (s) { return s.normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 96); }).replace(/[\s・、。\-－]/g, ''); };
     var ii = { 'じぇいそっくす': 'jsox', '短信': '決算開示', '開示': '開示', '顧問': '報酬', '上場準備': 'ipo', '監査役': '監査役' };
     st.textContent = zen + 'の行き先';
-    q.addEventListener('input', function () { var v = sorou(q.value), w = ii[v] ? sorou(ii[v]) : v, n = 0; li.forEach(function (x) { var t = sorou(x.textContent), y = !v || t.indexOf(v) >= 0 || t.indexOf(w) >= 0; x.classList.toggle('kakureru', !y); if (y) n++; }); $$('.g-dan').forEach(function (g) { g.classList.toggle('kara', !$('.g-gyou>li:not(.kakureru)', g)); }); st.textContent = n ? n + 'の行き先' : '見つかりません。別の言葉でお探しください。'; });
+    q.addEventListener('input', function () { var v = sorou(q.value), w = ii[v] ? sorou(ii[v]) : v, n = 0; li.forEach(function (x) { var t = sorou(x.textContent), y = !v || t.indexOf(v) >= 0 || t.indexOf(w) >= 0; x.classList.toggle('kakureru', !y); if (y) n++; }); $$('.g-dan').forEach(function (g) { var a = $$('.g-gyou>li:not(.kakureru)', g).length; g.classList.toggle('kara', !a); $('.g-kazu', g).textContent = a; }); st.textContent = n ? n + 'の行き先' : '見つかりません。別の言葉でお探しください。'; });
     gs.addEventListener('submit', function (ev) { ev.preventDefault(); var h = $('.g-gyou>li:not(.kakureru) a'); if (h && q.value) h.focus(); });
   }
 
-  /* ── 404 ── 住所の言葉から、近いページを1つだけ */
-  var ch = $('.n-chikai'); if (ch && KS.sagasu) {
-    var kotoba = decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/, '').replace(/[-_]+/g, ' ').trim();
-    if (kotoba && kotoba !== '404' && kotoba.length < 60) KS.sagasu(kotoba, 1).then(function (r) { var k = r && r[0]; if (!k) return; var l = $('a', ch); l.textContent = k.t || k.dai || k.na || ''; l.href = k.href || k.h || (k.n ? k.n + '.html' : 'sitemap.html'); if (l.textContent) ch.hidden = false; }, function () {});
+  /* ── 404 ── 打ちまちがえた住所の綴りに、いちばん近いページを1つだけ */
+  var ch = $('.n-chikai'); if (ch && window.fetch) {
+    var tsuzuri = (location.pathname.split('/').filter(Boolean).pop() || '').split('.')[0].toLowerCase();
+    var kumi = function (s) { var o = [], i; s = '^' + s + '$'; for (i = 0; i < s.length - 1; i++) o.push(s.substr(i, 2)); return o; };
+    var niru = function (a, b) { var x = kumi(a), z = kumi(b), k = x.length + z.length, n = 0; x.forEach(function (t) { var i = z.indexOf(t); if (i >= 0) { n++; z.splice(i, 1); } }); return 2 * n / k + (('-' + b + '-').indexOf('-' + a + '-') >= 0 ? .25 : 0); };
+    if (/^[\w-]{3,60}$/.test(tsuzuri) && tsuzuri !== '404') fetch('sitemap.html').then(function (r) { return r.text(); }).then(function (h) {
+      var t = new DOMParser().parseFromString(h, 'text/html'), yoi = .45, k = null;
+      $$('.g-gyou a', t).forEach(function (a) { var m = (a.getAttribute('href') || '').match(/^([a-z0-9-]+)\.html/), v = m ? niru(tsuzuri, m[1]) : 0; if (v > yoi) { yoi = v; k = a; } });
+      if (!k) return; var l = $('a', ch); l.textContent = ($('.s-dai', k) || k).textContent; l.setAttribute('href', k.getAttribute('href').split('#')[0]); ch.hidden = false;
+    }).catch(function () {});
   }
 })();

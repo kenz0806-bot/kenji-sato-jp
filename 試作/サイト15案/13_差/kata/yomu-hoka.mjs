@@ -44,7 +44,7 @@ ${T('j2 jk-shu', H.nb(p.hero.lead[0].html), [0, 2, 3.9], 'ato')}${T('j4', H.nb(p
   // ───────── お知らせ：たての光が日の流れ、よこの光がお知らせ。間は本当の日数 ─────────
   news: (p, H, E) => {
     const D = p.sections[0].blocks[0].items, t = s => Date.parse(H.text(s).replace(/\./g, '-')) / 864e5, K = 2, nen = H.text(D[0].dt).slice(0, 4), me = (a, b) => { const O = []; for (let m = 12; m > 0; m--) { const q = Date.parse(`${nen}-${String(m).padStart(2, '0')}-01`) / 864e5; if (q < a - 8 && q > b + 8) O.push(`<i style="--k:${(a - q) * K}px">${m}月</i>`); } return O.join(''); };
-    return atama(p, H, `<div class="ya-zu nw" id="s1" data-setsu><i class="hk m nw-hi"></i><dl>${D.map((d, i) => `<div class="nw-g sumi" style="--ma:${i ? (t(D[i - 1].dt) - t(d.dt)) * K : 0}px">${i ? `<span class="nw-me" aria-hidden="true">${me(t(D[i - 1].dt), t(d.dt))}</span>` : ''}<i class="hk g"></i><i class="hk m nw-yonda"></i><dt class="su">${d.dt}</dt><dd>${typeof d.dd === 'string' ? d.dd : ''}${d.blocks ? H.blocks(d.blocks) : ''}</dd></div>`).join('')}</dl></div>`, { st: '--sH:0px' }) + js('hoka') + owari(p, H);
+    return atama(p, H, `<div class="ya-zu nw" id="s1" data-setsu><i class="hk m nw-hi"></i><dl>${D.map((d, i) => `<div class="nw-g sumi" style="--ma:${i ? (t(D[i - 1].dt) - t(d.dt)) * K : 0}px">${i ? `<span class="nw-me" aria-hidden="true">${me(t(D[i - 1].dt), t(d.dt))}</span>` : ''}<i class="hk g"></i><i class="hk m nw-yonda"></i><dt class="su">${/<time/.test(d.dt) ? d.dt : `<time datetime="${H.text(d.dt).trim().replace(/\./g, '-')}">${d.dt}</time>`}</dt><dd>${typeof d.dd === 'string' ? d.dd : ''}${d.blocks ? H.blocks(d.blocks) : ''}</dd></div>`).join('')}</dl></div>`, { st: '--sH:0px' }) + js('hoka') + owari(p, H);
   },
 
   // ───────── サイトマップ：左の光が業務、右の光がノート。重なった所に、事務所とお問い合わせ ─────────

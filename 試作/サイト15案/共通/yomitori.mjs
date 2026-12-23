@@ -41,7 +41,7 @@ export const oya = (n, f) => { for (let x = n.o; x; x = x.o) if (f(x)) return x;
 const NUKU = S('script style template noscript svg rt rp head iframe canvas');
 export const vh = n => /(^|\s)(vh|visually-hidden|sr-only)(\s|$)/.test(n.z.class || '');
 export const kakushi = n => ('hidden' in n.z && n.z.hidden !== 'until-found') || /display\s*:\s*none/.test(n.z.style || '');
-const mienai = (n, o) => NUKU.has(n.t) || (!o.vh && vh(n)) || (!o.kakushi && kakushi(n));
+const mienai = (n, o) => NUKU.has(n.t) || (!o.vh && vh(n)) || (!o.kakushi && kakushi(n)) || (o.yomiage && n.z['aria-hidden'] === 'true');   // yomiage：読み上げとAIの道具に渡る文だけ
 
 // 文字を、空白をつめて1本につなぐ。basho は、要素 → [始めの字, 終わりの字]
 export function hira(ne, o = {}) {

@@ -1,8 +1,9 @@
-// 全ページ共通の部分：頭・メニュー・足。文は共通の正本（H.K）から取る
+// 全ページ共通の部分：頭・メニュー・足。文は共通の正本（H.K）から、書き出しと続きの一文は kotoba.mjs から取る
+import { tsuzuki } from './kotoba.mjs';
 export const an = {
-  no: '13', na: '差', dai: '差が、説明できる。',
-  mie: '漆喰の壁に、淡い緑と淡い紅紫の2つの光が映っている。重なった所は白い面になり、合わない所だけに色が残る。',
-  themeColor: '#625f5c', bg: '#625f5c', colorScheme: 'light',
+  no: '13', na: '差', dai: tsuzuki,
+  mie: '暗い展示室の壁に、緑と紅紫の2つの光が映っている。重なった所はまっ白な面になり、合わない所だけに色が残る。',
+  themeColor: '#17191d', bg: '#17191d', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],
 };

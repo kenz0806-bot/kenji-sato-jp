@@ -54,7 +54,7 @@
   }
 
   // ── 行そろえ：高さが行（--r）の倍数でない塊に、下へ少し足して、次の文を罫線に戻す。画面に見えている所は動かさない
-  var KATAMARI = '.s-naka > :is(p, ul, ol, dl, figure, div, blockquote), .t-naka, .f';
+  var KATAMARI = '.s-naka > :is(p:not(.r-poem), ul, ol, dl, figure, div, blockquote), .t-naka, .f';
   function soroeru() {
     if (top) return; mijikai(); var r = parseFloat(getComputedStyle(H).getPropertyValue('--r')) || 32, hon = q('.d-hon'), E = qa(KATAMARI, hon), M = qa('.s-midashi', hon), shita = scrollY + innerHeight, tasu = 0;
     E.concat(M).forEach(function (e) { if (e.dataset.soroe) { e.style.paddingBottom = e.style.paddingTop = ''; delete e.dataset.soroe; } });

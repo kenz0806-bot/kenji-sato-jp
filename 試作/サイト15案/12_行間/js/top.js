@@ -16,7 +16,7 @@ class Kabe {
     this.el = el; this.hajime = hajime; this.aki = -1; this.t = 0; this.dan = 0; this.mieru = true; this.sawari = -1; this.te = null; this.machi = 0; this.sasoi = 0;
     this.li = li.map(e => { const o = $('.kb-obi', e); return { e, b: $('.kb-gyo', e), o, kazu: o.textContent.replace(/\s/g, '').length, G: 0 }; });
     this.c = d.createElement('canvas'); this.c.setAttribute('aria-hidden', 'true'); el.prepend(this.c); this.waku = tsukuru('i', 'kb-waku', el); this.waku.setAttribute('aria-hidden', 'true');
-    this.h = hekimen(this.c, { ji, iro: { sumi: iro('--sumi'), ki: iro('--ki'), naka: iro('--ki-naka'), fuchi: iro('--ki-fuchi') } });
+    this.h = hekimen(this.c, { ji, iro: { sumi: iro('--sumi'), ki: iro('--ki') } });
     this.te_tsukeru(); this.miru = new IntersectionObserver(r => { this.mieru = r[r.length - 1].isIntersecting; if (this.mieru) MA.okosu(); }); this.miru.observe(el);
     this.koma = MA.koma(dt => this.susumu(dt));
   }
@@ -30,9 +30,9 @@ class Kabe {
     this.k = k; this.W = W; this.T = T; this.el.style.height = T + 'px'; this.li.forEach((x, i) => { x.G = g[i]; x.o.style.height = px(x.G); });
     this.h.resize(W, T); if (this.aki >= 0) { this.h.hiraku(this.aki, this.li[this.aki].G, yoko ? W * .6 : undefined, yoko); if (yoko) this.h.ochitsuku(); } this.mada = true; MA.okosu();
   }
-  hiraku(j, x) {
+  hiraku(j, x, jidou) {
     this.aki = j; this.sawari = -1; this.sasou(); this.h.nozoku(-1, 0); this.h.hiraku(j, j < 0 ? 0 : this.li[j].G, x, !MA.ugoki()); if (!MA.ugoki()) this.h.ochitsuku();
-    this.li.forEach((e, i) => e.b.setAttribute('aria-expanded', String(i === j))); if (j >= 0) this.el.dispatchEvent(new CustomEvent('ma:hiraku', { bubbles: true, detail: { li: this.li[j].e } })); this.mada = true; MA.okosu();
+    this.li.forEach((e, i) => e.b.setAttribute('aria-expanded', String(i === j))); if (j >= 0) this.el.dispatchEvent(new CustomEvent('ma:hiraku', { bubbles: true, detail: { li: this.li[j].e, jidou: !!jidou } })); this.mada = true; MA.okosu();
   }
   nozoku(j, hiro, x) { if (j === this.aki) j = -1; if (j < 0 && this.sawari < 0) return; this.sawari = j; this.h.nozoku(j, hiro, x); if (!MA.ugoki()) this.h.ochitsuku(); this.mada = true; MA.okosu(); }
   // いちばん近い行間。開いている帯の中なら naka
@@ -68,9 +68,9 @@ class Kabe {
   // 幕開け：閉じた壁から細い明かりがもれ、押し広げるように開く
   junban(dt) {
     if (this.dan > 2 || !this.kidou) return false; this.t += dt; const j = this.hajime, x = this.W * .6;
-    if (this.dan === 0) { this.dan = 1; if (!MA.ugoki() || this.isogu) { this.hiraku(j, x); this.dan = 3; } }
+    if (this.dan === 0) { this.dan = 1; if (!MA.ugoki() || this.isogu) { this.hiraku(j, x, true); this.dan = 3; } }
     else if (this.dan === 1 && this.t > .16) { this.dan = 2; this.h.nozoku(j, 11, x); }
-    else if (this.dan === 2 && this.t > .62) { this.dan = 3; if (this.aki < 0) this.hiraku(j, x); }
+    else if (this.dan === 2 && this.t > .62) { this.dan = 3; if (this.aki < 0) this.hiraku(j, x, true); }
     return this.dan < 3;
   }
   // しばらく触れられなければ、別の所が少しだけ開いて、閉じる。2回まで。待つあいだは描かない
@@ -99,7 +99,7 @@ const kabe9 = $('#kabe'), kumi = $$('.kb-kumi', kabe9), kabe = []; let katachi =
 const ji = Promise.race([d.fonts ? d.fonts.ready : 0, new Promise(f => setTimeout(f, 1100))]);        // 帯の文の書体が届いてから開く。遅いときは待たない
 function kabeKumu(aki) {                                                            // 広い画面は9行で1枚、狭い画面は3行ずつ3枚
   kabe.splice(0).forEach(k => k.dispose()); katachi = hosoi.matches ? 's' : 'h';
-  if (hosoi.matches) kumi.forEach((el, i) => kabe.push(new Kabe(el, $$('.kb', el), JI.slice(i * 3, i * 3 + 3), i ? 1 : 1))); else kabe.push(new Kabe(kabe9, $$('.kb', kabe9), JI, 2));
+  if (hosoi.matches) kumi.forEach((el, i) => kabe.push(new Kabe(el, $$('.kb', el), JI.slice(i * 3, i * 3 + 3), 1))); else kabe.push(new Kabe(kabe9, $$('.kb', kabe9), JI, 1));
   const hima = window.requestIdleCallback || (f => setTimeout(f, 60)); let m = 16; const narasu = () => { const k = kabe[0]; if (k && !k.kidou && m-- > 0) { k.h.narasu(); hima(narasu); } }; hima(narasu);      // 開く前に、計算を慣らしておく
   kabe.forEach((k, i) => { k.hakaru(); if (aki) { k.isogu = true; } if (!i || !hosoi.matches) ji.then(() => { k.kidou = true; MA.okosu(); }); else { const m = new IntersectionObserver(r => { if (r.some(e => e.isIntersecting)) { k.kidou = true; k.t = 0; MA.okosu(); m.disconnect(); } }, { rootMargin: '0px 0px -38% 0px' }); m.observe(k.el); } });
 }
@@ -169,6 +169,7 @@ function kaku() {
   if (!$('span', ue)) { const s = tsukuru('span'); s.textContent = ue.textContent; ue.textContent = ''; ue.appendChild(s); }
   const N = new Narabi(f, [{ gyo: ue, moji: ue.textContent.trim(), aida: ma }, { gyo: sita, moji: sita.textContent.trim() }], { kf: 0 });
   let m0 = 0, mx = 0;
+  if (window.IntersectionObserver) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { ma.classList.add('mita'); o.disconnect(); } }, { threshold: .6 }).observe(ma);   // 見えたら、しるしの線が4回だけ点滅する
   const hiroge = () => {
     const n = q.value.length, on = d.activeElement === q; q.style.height = 'auto'; q.style.height = '0px'; const naka = q.scrollHeight; q.style.height = ''; const G = hasami(Math.max(naka + 36, m0 * (n || on ? 1.18 : 1)), m0, mx);
     q.style.paddingTop = px(Math.max(0, (G - naka) / 2)); N.G = [G, 0]; N.aki = 0; N.neru(); if (!MA.ugoki()) N.k.ochitsuku(); N.mada = true; MA.okosu();

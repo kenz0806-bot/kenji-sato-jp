@@ -54,6 +54,12 @@
 .t-rei-fuda{font-size:var(--d1);color:var(--hojo);margin-right:1em}
 .t-rei-michi span+span::before{content:"、"}
 @media print,(min-width:900px){.t-jo .t-k{position:absolute;left:var(--haji);top:1.1em}}
+/* 紙では、題の読点が、大きな点になる */
+@media print{
+  .t-hajime.d-men{--k:.72px;--th:58mm;--fh:calc(var(--haba0) / 7.77);height:calc(var(--y0) + var(--th) + 8mm);overflow:visible}
+  .t-bun,.t-usui,.t-imi,.t-hoka,.t-dai .ten,#dougu{display:none!important}
+  .t-copy{top:calc(var(--y0) - 1.116 * var(--fh))}
+}
 
 @media screen and (max-width:899px){
   .m-top{--th:min(44svh,calc((100vw - var(--jiku) - 16px) / var(--hb,1.1)))}

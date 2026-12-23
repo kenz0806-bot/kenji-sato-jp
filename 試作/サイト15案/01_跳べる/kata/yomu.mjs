@@ -31,7 +31,7 @@ const KAMI = { cl: 'y-kami', download: (b, H) => `<div class="y-shi">${H.mado(b.
 
 // ── 頭 ── mae：題の前の絵、e：題のあとの絵、bun：主役の文
 const shu = (H, bun, mae, ato) => `<p class="y-shu">${mae ? `<span class="y-mae">${H.dai(mae)}</span>` : ''}<strong>${H.dai(bun)}</strong>${ato ? `<span class="y-ato">${H.dai(ato)}</span>` : ''}</p>`;
-const atama = (p, H, { mae = '', bun = '', e = '', ato = '' }) => `<header class="d-atama y-a y-${p.name}" data-jibun>${H.michi(p)}${mae}<div class="y-dai">${H.dai1(p)}</div>${bun}${e}<div class="d-lead">${H.lead(p)}</div>${H.chosha(p)}${ato}</header>`;
+const atama = (p, H, { mae = '', bun = '', e = '', ato = '', michibiki }) => `<header class="d-atama y-a y-${p.name}" data-jibun>${H.michi(p)}${michibiki ? '' : mae}<div class="y-dai">${H.dai1(p)}</div>${bun}${michibiki ? '' : e}<div class="d-lead">${H.lead(p)}</div>${michibiki ? mae + e : ''}${H.chosha(p)}${ato}</header>`;
 const narabi = (p, H, a, K) => `${a}\n${H.mokujiNav(p)}\n<div class="d-hon" data-yomu>${hon(p, H, K)}</div>\n${H.kanren(p)}\n${H.cta(p)}\n${H.tsugi(p)}`;
 
 // ── 道具の札 ──
@@ -50,7 +50,7 @@ KIJI['close-faster'] = (p, H) => {
   const HI = [13, 13, 15, 16, 16], fukuro = '<svg class="i-fukuro" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="i-y" d="M0 0C24 0 22 100 50 100S76 0 100 0"/><path class="i-t" d="M0 0C0 24 100 22 100 50S0 76 0 100"/></svg>';
   const e = `<figure class="y-e i-zu" data-dougu="itsutsu" aria-label="${H.esc(f.alt)}">
 <ol class="i-hi">${na.map((x, i) => `<li><span class="i-na">${x}</span><b class="i-d" data-d="${HI[i]}">4月${HI[i]}日</b><span class="y-sousa y-futatsu"><button type="button" data-k="-1" aria-label="${x}を1日早くする">−</button><button type="button" data-k="1" aria-label="${x}を1日遅くする">＋</button></span></li>`).join('')}</ol>
-<ol class="i-aida">${aida.map((x, i) => { const d = HI[i + 1] - HI[i]; return `<li style="--d:${d}" class="${i === 1 ? 'nagai' : d ? '' : 'zero'}">${fukuro}<span class="i-k"><b>${d}</b>日</span><span class="i-aina"${i === 1 ? ' data-waku' : ''}>${x.html}</span></li>`; }).join('')}</ol>
+<ol class="i-aida">${aida.map((x, i) => { const d = HI[i + 1] - HI[i]; return `<li style="--d:${d}" class="${i === 1 ? 'nagai' : d ? '' : 'zero'}">${fukuro}<span class="i-k"><b>${d}</b>日</span><span class="i-aina"${i === 1 ? ' data-waku' : ''}>${x.html.replace('の', 'の<wbr>')}</span></li>`; }).join('')}</ol>
 <div class="i-kotae"><p role="status" id="i-kekka"><strong>いちばん長いのは、<span class="nb">業務の集中の2日。</span></strong> <span class="i-saisho">${ko[1].bun[1]}</span></p>
 <p class="y-tsukau y-sousa">${utsusu('i-kekka')}${soudan(p, 'i-kekka')}<span class="b-chu">架空の例です。日数は暦日で数えます。</span></p></div>
 ${bun(H, ko.map(k => [k.dt, H.text(k.bun[1])]))}</figure>`;
@@ -97,8 +97,9 @@ KIJI['consolidation-package'] = (p, H) => {
 <div class="k-zan"><i class="k-masu" data-waku></i><p><span>残高</span><span>100万円 → 20万円</span><small>率では <b>80%</b></small><strong>80万円</strong></p></div>
 <div class="k-kotae"><div class="y-sousa k-tsumami"><label for="k-v">閾値を動かす</label><input id="k-v" type="range" min="0" max="8" step="1" value="5" aria-valuetext="1億円"></div>
 <p role="status" id="k-kekka"><span data-k="80"><b>残高　80万円の減少</b> 詳しい説明までは求めません。</span><span data-k="30000" class="kaku"><b>売上　3億円の増加</b> 理由を書いてもらう。</span></p><p class="b-chu">説明のための数値です。1マスが80万円。閾値は、会社が決めます。</p></div></figure>`;
-  const k = p.hero.figure, en = `<figure class="b-zu y-en"${k.id ? ` id="${k.id}"` : ''} aria-label="率で見た増減と、金額で見た増減。100万円から20万円に減った残高は、率では80パーセント、金額では80万円。100億円から103億円に増えた売上は、率では3パーセント、金額では3億円"><table><thead><tr><td></td><th scope="col">残高<small>100万円 → 20万円</small></th><th scope="col">売上<small>100億円 → 103億円</small></th></tr></thead><tbody><tr><th scope="row">率</th><td><i style="--r:1"></i><b>80%</b></td><td><i style="--r:.1936"></i><b>3%</b></td></tr><tr><th scope="row">金額</th><td><i style="--r:.0516"></i><b>80万円</b></td><td><i style="--r:1"></i><b>3億円</b></td></tr></tbody></table><figcaption>${k.caption}</figcaption></figure>`;
-  return narabi(p, H, atama(p, H, { bun: shu(H, '閾値は、金額で決める'), e }), {
+  const k = p.hero.figure, [Z, z1, U, u1, RI, GA, r1, r2, g1, g2] = [...k.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m => m[1]), setsumei = [...k.svg.matchAll(/<(?:title|desc)[^>]*>([^<]*)</g)].map(m => m[1]).join('。');
+  const en = `<figure class="b-zu y-en"${k.id ? ` id="${k.id}"` : ''} aria-label="${H.esc(setsumei)}"><table><thead><tr><td></td><th scope="col">${Z}<small>${z1}</small></th><th scope="col">${U}<small>${u1}</small></th></tr></thead><tbody><tr><th scope="row">${RI}</th><td><i style="--r:1"></i><b>${r1}</b></td><td><i style="--r:.1936"></i><b>${r2}</b></td></tr><tr><th scope="row">${GA}</th><td><i style="--r:.0516"></i><b>${g1}</b></td><td><i style="--r:1"></i><b>${g2}</b></td></tr></tbody></table><figcaption>${k.caption}</figcaption></figure>`;
+  return narabi(p, H, atama(p, H, { bun: shu(H, '閾値は、金額で決める'), e, michibiki: 1 }), {
     s1: { 'faq.detail': hiraku('y-kakomi y-rei') },
     s2: { ato: en },
     s3: { cl: 'y-san', 1: (b, H) => `<p class="y-hiku">${b.html}</p>` },
@@ -111,7 +112,7 @@ KIJI['intercompany-balances'] = (p, H) => {
   const bou1 = `<div class="z-bou z-oya"><span>${a[0].dt}</span><b>${a[0].dd}</b></div>`;
   const e = `<figure class="y-e z-zu" id="${f.id}" aria-label="${H.esc(f.alt)}" data-dougu="uchiwake"><div class="z-retsu"><div class="z-bou z-ko"><span>${a[1].dt}</span><b>${a[1].dd}</b></div><i class="z-ana z-12" data-m="12"></i><i class="z-ana z-6" data-m="6"></i></div>
 <dl class="z-uchi"><div class="z-sa"><dt>${a[2].dt}</dt><dd data-waku>${a[2].dd}</dd></div><div><dt>${a[3].dt}</dt><dd>${a[3].dd}</dd></div><div><dt>${a[4].dt}</dt><dd>${a[4].dd}</dd></div></dl><figcaption>${f.caption}</figcaption></figure>`;
-  const T = [['12', '1つ目の請求書　12万円', 'aru', 'onaji'], ['6', '2つ目の請求書　6万円', 'nai', 'chigau']];
+  const T = [['12', '1つ目の請求書 <b>12万円</b>', 'aru', 'onaji'], ['6', '2つ目の請求書 <b>6万円</b>', 'nai', 'chigau']];
   const dougu = `<div class="y-dougu y-uchiwake" data-dougu="uchiwake2"><h3 class="b-h">差のある請求書を、1つずつ確かめる</h3>
 <div class="u-gyou">${T.map(([m, t, x, y]) => `<div class="u-ko" data-m="${m}"><p class="u-na">${t}</p><div class="u-toi"><p>子会社の元帳に、期末の残高はあるか</p>${futatsu('子会社の元帳に、期末の残高はあるか', [['aru', 'ある'], ['nai', 'ない'], ['', 'まだ']], x)}</div><div class="u-toi"><p>両社が計上した月は同じか</p>${futatsu('両社が計上した月は同じか', [['onaji', '同じ'], ['chigau', '違う'], ['', 'まだ']], y)}</div><p class="u-kotae"></p></div>`).join('')}</div>
 <p class="u-nokori" role="status"><span>説明できない差</span><b>0万円</b></p>
@@ -119,7 +120,7 @@ KIJI['intercompany-balances'] = (p, H) => {
 <p class="y-tsukau y-sousa">${utsusu('u-kekka')}${soudan(p, 'u-kekka')}${kimeru}</p></div>`;
   const tsunagu = b => `<figure class="b-zu y-tsunagu" aria-label="${H.esc(b.alt)}"><dl>${b.items.map((i, n) => `<div class="${/なし/.test(i.dd) ? 'nashi' : 'ari'}"><dt>${i.dt}</dt><dd>${i.dd}</dd></div>`).join('')}</dl></figure>`;
   const kiku = (b, H) => hiraku('y-kakomi y-kiku')(b, H).replace(/<dd>(「[\s\S]*?」)<\/dd>/g, (m, t) => { const id = 'q-' + (++kiku.n); return `<dd><span id="${id}">${t}</span><button class="y-oshi y-sousa" type="button" data-y-utsusu="#${id}">写す</button></dd>`; }); kiku.n = 0;
-  return narabi(p, H, atama(p, H, { mae: bou1, bun: shu(H, nuku(p, '12万円と6万円で')), e }), {
+  return narabi(p, H, atama(p, H, { mae: bou1, bun: shu(H, nuku(p, '12万円と6万円で')), e, michibiki: 1 }), {
     s1: { 'faq.detail': wakeru((x, i) => i === 2, hiraku('y-uchi')) },
     s2: { 'dl.matches': tsunagu, 'faq.detail': b => H.block(b) + dougu },
     s3: { 'faq.detail': wakeru((x, i) => i === 0, kiku) },
@@ -179,7 +180,7 @@ KIJI['jsox-guide'] = (p, H) => {
 <p class="y-kekka" id="ze-kekka" role="status"><b>2月28日に終わる場合　</b>${nuku(p, '期末日までに是正されていれば')}</p>
 <p class="y-tsukau y-sousa">${utsusu('ze-kekka')}${soudan(p, 'ze-kekka')}<span class="b-chu">3月決算で、報告書を6月17日に提出する例です。</span></p>${bun(H, ['期末日までに是正されていれば', '期末日のあとに是正しても', 'ただし、内部統制報告書の', '不備が見つかることも考えて'].map(t => nuku(p, t)))}</div>`;
   const nagare = b => cls(H.block(b), 'b-zu', 'y-nagare');
-  return narabi(p, H, atama(p, H, { bun: shu(H, nuku(p, 'まず、経営者が'), nuku(p, '全体像が見えると')), e }), {
+  return narabi(p, H, atama(p, H, { bun: shu(H, nuku(p, 'まず、経営者が'), nuku(p, '全体像が見えると')), e, michibiki: 1 }), {
     s1: { cl: 'y-owari', 5: b => `<p class="y-hiku">${b.html}</p>` },
     s2: { 'steps.flow': nagare },
     s3: { 'steps.map': b => cls(H.block(b), 'b-zu', 'y-suji') + dougu },
@@ -205,10 +206,11 @@ KIJI['jsox-outsourcing'] = (p, H) => {
 
 // 監査を受ける前に：4つの期。監査証明が必要な2つだけを塗る
 KIJI['ipo-audit-prep'] = (p, H) => {
+  const kisyumae = nuku(p, '監査を受ける期に入る前に').replace('監査を受ける期に入る前に', '期首より前に');
   const f = p.hero.figure, [k, la] = f.blocks, lab = zenbu(la.items), TS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2];
   const e = `<figure class="y-e q-zu" id="${f.id}" aria-label="${H.esc(f.alt)}" data-dougu="niki"><ol class="q-ki">${k.items.map((i, n) => `<li class="${i.on ? 'on' : ''}"${n === 1 ? ' data-waku' : ''}><span class="q-na"><b>${i.html.replace('期', '')}</b><small>期</small></span><span class="q-hi" data-n="${n}">${['2026年4月1日', '2027年4月1日', '2028年4月1日', '2029年4月1日'][n]}<br>から1年</span></li>`).join('')}</ol>
 <ul class="q-fuda"><li class="q-kaishi">${lab[0]}</li><li class="q-niki">${lab[2]}</li><li class="q-shinsei">${lab[1]}</li></ul>
-<div class="y-sousa q-sousa"><label>決算月<select id="q-tsuki">${TS.map(m => `<option value="${m}">${m}月</option>`).join('')}</select></label><label>上場を申請する期<select id="q-nen"><option value="2030">2030年3月期</option></select></label><p role="status" id="q-kekka"><strong>N-2期は、2027年4月1日に始まります。</strong> <span>期首より前に、会計処理の根拠を後からたどれるようにしておきます。</span></p><p class="y-tsukau">${utsusu('q-kekka')}${soudan(p, 'q-kekka')}</p></div>${bun(H, [nuku(p, 'N-2期に入ってから、期首に')])}
+<div class="y-sousa q-sousa"><label>決算月<select id="q-tsuki">${TS.map(m => `<option value="${m}">${m}月</option>`).join('')}</select></label><label>上場を申請する期<select id="q-nen"><option value="2030">2030年3月期</option></select></label><p role="status" id="q-kekka"><strong>N-2期は、2027年4月1日に始まります。</strong> <span>${kisyumae}</span></p><p class="y-tsukau">${utsusu('q-kekka')}${soudan(p, 'q-kekka')}</p></div>${bun(H, [nuku(p, 'N-2期に入ってから、期首に'), kisyumae])}
 <p class="b-chu">決算期を変更した会社には、そのまま当てはまりません。</p></figure>`;
   return narabi(p, H, atama(p, H, { bun: shu(H, nuku(p, '監査を受ける期に入る前に')), e }), {
     s1: { dl: narabe('y-futa') },
@@ -257,7 +259,7 @@ ${kumi.map(g => `<tbody data-g="${g.k}"><tr class="h-kumi"><th colspan="6" scope
   const soroeru = `<div class="y-sousa h-dougu" role="group" aria-label="表をしぼる"><label>担当<select data-f="t"><option value="">すべて</option>${tantou.map(t => `<option>${t}</option>`).join('')}</select></label><label class="h-shirushi"><input type="checkbox" data-f="k"><span>前期から変えた作業だけ</span></label><label class="h-jun">並べ方<select data-f="j"><option value="n">No.</option><option value="d">予定日</option><option value="t">担当</option></select></label><p role="status" id="c-kazu">22件</p></div>`;
   const tabu = `<div class="y-sousa h-tabu" role="group" aria-label="時期でしぼる"><button type="button" data-g="" aria-pressed="true">すべて</button>${kumi.map(g => `<button type="button" data-g="${g.k}" aria-pressed="false">${g.q}</button>`).join('')}</div>`;
   const omona = `<figure class="b-zu y-omona" aria-label="${hi.alt}"><ol>${hi.items.map(i => `<li${i.main ? ' class="omo"' : ''} style="--d:${i.day}"><b class="k-toki">${i.time}</b><strong class="k-dai">${H.dai(i.title)}</strong><span class="k-soe">${i.sub}</span>${i.tag ? `<span class="k-fuda">${i.tag}</span>` : ''}</li>`).join('')}</ol></figure>`;
-  const setsuS3 = `<section id="s3" class="s s2" data-setsu>${H.mado(s3.ids)}${H.midashi(s3)}\n<div class="s-naka">${omona}<div class="h-hako">${soroeru}${tbl}${tabu}</div><p class="b-chu y-kakuu">架空のB社の説明用サンプルです。順番と日数は、会社の体制によって変わります。</p></div></section>`;
+  const setsuS3 = `<section id="s3" class="s s2" data-setsu>${H.mado(s3.ids)}${H.midashi(s3)}\n<div class="s-naka">${omona}<div class="h-hako">${soroeru}${tbl}${tabu}</div><p class="b-chu y-kakuu">架空のB社の説明用サンプルです。${nuku(p, '順番と日数は')}</p></div></section>`;
   const K = { s1: { dl: narabe('y-hiro') }, s2: { dl: narabe('y-futa'), 'faq.detail': yoko }, s4: { 'faq.detail': b => H.block(b) }, s5: { 'faq.detail': (b, H) => { const i = b.items[0]; return `<div class="y-hiraku">${H.mado(i.ids)}<h3 class="b-h">${H.dai(i.q, i.kire)}</h3>${i.a.map(x => x.type === 'table' ? sashi(x, H) : H.block(x)).join('')}</div>`; } }, s6: { 'faq.detail': hiraku('y-mitsumata y-yottsume') }, s7: { 'faq.detail': hiraku('y-mitsumata') }, s8: { dl: narabe('y-futa') } };
   return `<header class="d-atama y-a y-sample-closing" data-jibun>${H.michi(p)}<div class="y-dai">${H.dai1(p)}</div><div class="d-lead">${H.lead(p)}</div>${e}</header>\n${H.mokujiNav(p)}\n<div class="d-hon" data-yomu>${setsuS3}\n${p.sections.slice(1).map(s => setsu(p, s, H, K[s.id])).join('\n')}</div>\n${H.kanren(p)}\n${H.cta(p)}\n${H.tsugi(p)}`;
 };
@@ -326,7 +328,7 @@ const HOKA = {
 };
 
 export const page = (p, H) => {
-  if (KIJI[p.name]) return musubi(yobi('yomu-kiji.css', `yomu-${p.name}.css`) + KIJI[p.name](p, H).replace('<img src="img/profile.jpg"', '<img loading="lazy" src="img/profile.jpg"') + '\n' + yobi('yomu-kiji.js'), H, p);
+  if (KIJI[p.name]) return musubi(yobi('yomu-kiji.css', `yomu-${p.name}.css`, 'yomu-kiji-sp.css') + KIJI[p.name](p, H).replace('<img src="img/profile.jpg"', '<img loading="lazy" src="img/profile.jpg"') + '\n' + yobi('yomu-kiji.js'), H, p);
   if (MIHON[p.name]) return musubi(yobi('yomu-mihon.css') + MIHON[p.name](p, H) + '\n' + yobi('yomu-mihon.js'), H, p);
   return musubi(HOKA[p.name] ? HOKA[p.name](p, H) : H.main(p), H, p);
 };

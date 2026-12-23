@@ -3,7 +3,7 @@
 //
 //   import { hekimen } from './hekimen.js';
 //   import JI from './hekimen-ji.js';                          // 字の輪郭 [{ bun, haba, ten }]
-//   const h = hekimen(canvas, { ji: JI, iro: { sumi, ki, naka, fuchi } });
+//   const h = hekimen(canvas, { ji: JI, iro: { sumi, ki } });
 //   h.resize(幅, 高さ)            大きさが変わったとき。高さは壁の全部の高さで、開け閉めしても変わらない
 //   h.hiraku(j, 高さ, x)          j 行目の下を、x の所から左右へ開く（x は左からの px）。前に開いていた所は閉じる
 //   h.nozoku(j, 広さ, x)          j 行目の下を、x のまわりだけ少し開く（触れたとき）。広さ 0 で戻る
@@ -26,7 +26,7 @@ function yomu(ten) {
 }
 
 export function hekimen(canvas, o) {
-  const ctx = canvas.getContext('2d'), n = o.ji.length, K = 49, iro = { sumi: '#141413', ki: '#f2e780', naka: '#f5ec93', fuchi: '#eadd6d', ...o.iro };
+  const ctx = canvas.getContext('2d'), n = o.ji.length, K = 49, iro = { sumi: '#141413', ki: '#fef263', ...o.iro };
   const R = o.ji.map(j => yomu(j.ten)), F = Float64Array;
   let W = 0, T = 0, dpr = 1, h0 = 0, hm = 0, ochita = true, kaki = true;
   const c = new F(n * K), v = new F(n * K), g = new F(n * K), P = new F(n + 1);
@@ -35,8 +35,6 @@ export function hekimen(canvas, o) {
   const KR = 2600, KF = 9, KX = 5200;                          // 行の硬さ、もとの場所へ戻る力、となりの列との張り
   let aki = -1, akiT = 0;
 
-  const rgba = (h, a) => { const m = parseInt(h.slice(1), 16); return `rgba(${m >> 16},${m >> 8 & 255},${m & 255},${a})`; };
-  const TERI = rgba(iro.fuchi, .9);                             // 行のふちに映る、帯の色
 
   function resize(w, t) {
     const mae = T; W = w; T = t; dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(W * dpr); canvas.height = Math.round(T * dpr); canvas.style.width = W + 'px'; canvas.style.height = T + 'px';
@@ -84,9 +82,9 @@ export function hekimen(canvas, o) {
     const N = 72, sita = j < n - 1 ? U[j + 1] : null, ys = x => sita ? tate(sita, x) : T + 60; let y0 = 1e9, y1 = -1e9, mx = 0; ctx.beginPath(); ctx.moveTo(-60, tate(U[j], 0) + tate(D[j], 0));
     for (let k = 0; k <= N; k++) { const x = W * k / N, u = tate(U[j], x) + tate(D[j], x), z = sita ? tate(sita, x) : T; if (u < y0) y0 = u; if (z > y1) y1 = z; if (z - u > mx) mx = z - u; ctx.lineTo(x, u); }
     ctx.lineTo(W + 60, tate(U[j], W) + tate(D[j], W)); ctx.lineTo(W + 60, ys(W)); for (let k = N; k >= 0; k--) ctx.lineTo(W * k / N, ys(W * k / N)); ctx.lineTo(-60, ys(0)); ctx.closePath();
-    const t = Math.min(1, mx / 26), m = ctx.createLinearGradient(0, y0, 0, y1), f = Math.min(.5, 7 / Math.max(1, y1 - y0)); m.addColorStop(0, iro.fuchi); m.addColorStop(f, iro.ki); m.addColorStop(.5, iro.naka); m.addColorStop(1 - f, iro.ki); m.addColorStop(1, iro.fuchi); ctx.fillStyle = m;
-    ctx.globalCompositeOperation = 'source-atop'; niji(TERI, 5 + 10 * t, .15); ctx.fill();
-    ctx.globalCompositeOperation = 'destination-over'; ctx.fill(); niji(iro.ki, 12 + 13 * t, .2);
+    const t = Math.min(1, mx / 26); ctx.fillStyle = iro.ki;
+    ctx.globalCompositeOperation = 'source-atop'; ctx.fill();
+    ctx.globalCompositeOperation = 'destination-over'; ctx.fill(); niji(iro.ki, 12 + 13 * t, .2);      // 明かりは紙にだけにじむ。字は黒いまま
   }
 
   function egaku() {

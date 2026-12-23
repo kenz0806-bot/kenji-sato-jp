@@ -1,5 +1,5 @@
 // 読む側：記事10本の頭の絵。置き方は [よこ列, たて%, はば列, たかさ%]。2つ目の組はスマホ（よこも画面の幅の%）、'ato' は絵の下に続く字
-import { hk, st, S, L, T, br, bun, miru, atama, zu, iku, soudan, n2 } from './yomu-dougu.mjs';
+import { hk, st, S, L, T, br, bun, miru, atama, zu, iku, soudan, n2, kotae } from './yomu-dougu.mjs';
 
 // 11枚の請求書（トップの例と同じ番号と金額。架空）。片方にしか無い2枚が、差の18万円
 export const SEIKYU = [['2031', 206800, 1], ['2038', 88000, 1], ['2044', 154000, 1], ['2047', 120000, 0], ['2052', 55000, 1], ['2059', 176000, 1], ['2063', 96800, 1], ['2070', 138600, 1], ['2074', 74800, 1], ['2081', 110000, 1], ['2086', 60000, 0]];
@@ -45,21 +45,21 @@ ${T('', H.nb(f.caption), [7, 92, 4.2], 'ato', 'figcaption')}`)
     const y = q => 13 + q / 18 * 76; let x = 0; const g = [], m = [], ana = [];
     SEIKYU.forEach(([no, k, au]) => { const w = c(k), sp = [y(x), w / 18 * 76 - .2]; g.push(L('g', [x, 17, w - .016, 45], [0, sp[0], 66, sp[1]], 'kami')); if (au) m.push(L('m', [x, 25.5, w - .016, 45], [10, sp[0], 66, sp[1]], 'kami')); else ana.push([x, w]); x += w; });
     const [d1, d2] = ana, dt = (i, cls, pc, sp) => `<div class="pt ib-${cls}" style="--cx:${pc[0]};--cy:${n2(pc[1])};--cw:${pc[2]};--sx:${sp[0]};--sy:${n2(sp[1])};--sw:${sp[2]}"><dt>${H.nb(D[i].dt)}</dt><dd class="su">${D[i].dd}</dd></div>`;
-    return atama(p, H, zu(H, f, `${g.join('')}${m.join('')}<dl class="ib-dl">${dt(0, 'a', [0, 1, 6], [5, 0, 42])}${dt(1, 'b', [0, 74, 6], [47, 0, 50])}${dt(2, 'c', [n2((d1[0] + 18) / 2 - 2), 92.5, 5], [5, 91, 80])}${dt(3, 'd', [n2(d1[0]), 74, 3], [79, y(d1[0]) - 1, 21])}${dt(4, 'e', [13.4, 74, 4.6], [79, y(d2[0]) - 9.6, 21])}</dl>
+    return atama(p, H, zu(H, f, `${kotae(p, H, 'ib-kotae', [4.1, 0, 9], 'ato')}${g.join('')}${m.join('')}<dl class="ib-dl">${dt(0, 'a', [0, 1, 6], [5, 0, 42])}${dt(1, 'b', [0, 74, 6], [47, 0, 50])}${dt(2, 'c', [n2((d1[0] + 18) / 2 - 2), 92.5, 5], [5, 91, 80])}${dt(3, 'd', [n2(d1[0]), 74, 3], [79, y(d1[0]) - 1, 21])}${dt(4, 'e', [13.4, 74, 4.6], [79, y(d2[0]) - 9.6, 21])}</dl>
 <i class="pt ib-sen" style="--cx:${n2(d1[0])};--cy:89.5;--cw:${n2(18 - d1[0])}"></i>
-${T('sumi naka ib-shu j1', H.nb(shu), [8.45, 43.6, 8.5], [13, 64, 53])}${T('', H.nb(f.caption), [14.4, 6, 3.6], 'ato', 'figcaption')}`)
+${T('sumi naka ib-shu', H.nb(shu), [8.4, 43.6, 8.7], [13, 64, 53])}${T('', H.nb(f.caption), [14.4, 6, 3.6], 'ato', 'figcaption')}`)
       + iku(['#dougu', '2枚の明細を照らし合わせる'], soudan(p)), { st: '--sH:570px' });
   },
 
   'subsidiary-closing': (p, H) => {
-    const f = p.hero.figure, la = miru(f.blocks, 'ul', 'labels'), ri = miru(f.blocks, 'p', 'reason'), shu = p.hero.lead.find(b => b.role === 'take' && b.type === 'p').html, r = [15, 13, 11, 9.5, 8.5, 7.5, 6.5, 5.5], jun = [r[0], r[7], ...r.slice(1, 7)], moto = [0, 7, 1, 2, 3, 4, 5, 6], AKI = 2.7 / 7;
+    const f = p.hero.figure, la = miru(f.blocks, 'ul', 'labels'), ri = miru(f.blocks, 'p', 'reason'), r = [15, 13, 11, 9.5, 8.5, 7.5, 6.5, 5.5], jun = [r[0], r[7], ...r.slice(1, 7)], moto = [0, 7, 1, 2, 3, 4, 5, 6], AKI = 2.7 / 7;
     const narabe = Q => { let x = 0; return Q.map(q => { const o = [x, q / 10]; x += q / 5 + AKI; return o; }); }, tate = Q => { let y = 5; const k = 94 / (153 + 7 * 4); return Q.map(q => { const o = [y, q * k]; y += (q * 2 + 4) * k; return o; }); };
     const sg = tate(r), sm = tate(jun), ng = narabe(r), nm = narabe(jun);
     const maru = (c, Q, s, cy, sx) => Q.map(([x, q], i) => hk(c, st({ cx: x, cy, cw: q * 2, sx, sy: s[i][0], sq: s[i][1] }), 'maru sc')).join('');
     return atama(p, H, zu(H, f, `${maru('g', ng, sg, 35, 18)}${maru('m', nm, sm, 48, 35)}
 <svg class="sc-sen z-pc" viewBox="0 0 1800 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="${moto.map((g, m) => `M${n2((ng[g][0] + ng[g][1]) * 100)} 35L${n2((nm[m][0] + nm[m][1]) * 100)} 48`).join('')}"/></svg><svg class="sc-sen z-sp" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="${moto.map((g, m) => `M18 ${n2(sg[g][0] + sg[g][1])}L35 ${n2(sm[m][0] + sm[m][1])}`).join('')}"/></svg>
 ${T('j4', la.items[0].html, [0, 4], [5, 0, 24])}${T('j4', la.items[1].html, [0, 90], [28, 0, 30])}
-${T('j4 sc-riyuu', H.nb(ri.html), [3.1, 74, 4.4], [53, 17.5, 43])}${T('sc-shu j2', H.nb(link(shu)), [8, 78, 10], [53, 41, 44])}
+${T('j4 sc-riyuu', H.nb(ri.html), [3.1, 74, 4.4], [53, 17.5, 43])}${kotae(p, H, 'sc-shu', [8, 74, 10], [53, 41, 44])}
 ${T('', H.nb(f.caption), [11.6, 2, 6.4], 'ato', 'figcaption')}`)
       + iku(['#jun', '事情の印を付けて、順番を見る'], soudan(p)), { st: '--sH:560px' });
   },
@@ -77,11 +77,11 @@ ${T('', H.nb(f.caption), [0, 92, 13], 'ato', 'figcaption')}`)
   },
 
   'jsox-guide': (p, H) => {
-    const f = p.hero.figure, D = [f.blocks[0].items[0], ...f.blocks[2].items], soto = f.blocks[1], s1 = S(p, 's1').blocks, shu = s1[s1.length - 1].html, kotae = p.hero.lead.find(b => b.role === 'take' && b.type === 'p').html, X = i => 5.6 + i * .95, h = 14.6;
-    return atama(p, H, zu(H, f, `${L('g', [-4, 4, 30, h], [-3, 0, 106, 14], 'e')}${D.map((d, i) => (i ? L('g', [X(i) - .28, 4 + i * (h + 1.2), 26, h], [12 + i * 6, i * 16, 100, 14], 'e') : '') + L('m', [X(i), 4 + i * (h + 1.2) + .9, 26, h], [i ? 14 + i * 6 : 46, i * 16 + .8, 100, 14], 'e')).join('')}
-${D.map((d, i) => T('sumi naka jg-dan', `<b class="su">${d.no}</b><span>${H.dai(d.title)}${d.sub ? `<small>${H.nb(d.sub)}</small>` : ''}</span>`, [X(i) + .5, 4 + i * (h + 1.2) + h / 2 + .4], [i ? 18 + i * 6 : 50, i * 16 + 7.4, i ? 80 - i * 6 : 48])).join('')}
+    const f = p.hero.figure, D = [f.blocks[0].items[0], ...f.blocks[2].items], soto = f.blocks[1], s1 = S(p, 's1').blocks, shu = s1[s1.length - 1].html, X = i => 5.6 + i * .95, h = 14.6;
+    return atama(p, H, zu(H, f, `${kotae(p, H, 'jg-kotae', [0, 23, 5.4], 'ato')}${L('g', [-4, 4, 30, h], [-3, 0, 106, 14], 'e')}${D.map((d, i) => (i ? L('g', [X(i) - .28, 4 + i * (h + 1.2), 26, h], [12 + i * 6, i * 16, 100, 14], 'e') : '') + L('m', [X(i), 4 + i * (h + 1.2) + .9, 26, h], [i ? 14 + i * 6 : 46, i * 16 + .8, 100, 14], 'e')).join('')}
+<ol class="ya-ol">${D.map((d, i) => T('sumi naka jg-dan', `<b class="su">${d.no}</b> <span>${H.dai(d.title)}${d.sub ? `<small>${H.nb(d.sub)}</small>` : ''}</span>`, [X(i) + .5, 4 + i * (h + 1.2) + h / 2 + .4], [i ? 18 + i * 6 : 50, i * 16 + 7.4, i ? 80 - i * 6 : 48], 'li')).join('')}</ol>
 ${T('sumi j3 naka', H.nb(soto.html), [0, 4 + h / 2 + .4, 5], [4, 7, 40])}
-${T('jg-kotae', H.nb(link(kotae)), [0, 24, 5.2], 'ato')}${T('jg-shu', H.nb(shu), [0, 61, 8.4], 'ato')}`)
+${T('jg-shu', H.nb(shu), [0, 61, 8.4], 'ato')}`)
       + iku(['#zesei', '是正の期限を日付で確かめる'], soudan(p)), { st: '--sH:510px' });
   },
 
@@ -89,11 +89,11 @@ ${T('jg-kotae', H.nb(link(kotae)), [0, 24, 5.2], 'ato')}${T('jg-shu', H.nb(shu),
     const f = p.hero.figure, [k, s] = f.blocks[0].items, O = k.blocks[0].items, A = k.blocks[1].items, take = bun(link(p.hero.lead.find(b => b.role === 'take' && b.type === 'p').html))[1], chu = bun(f.alt).slice(-1)[0];
     return atama(p, H, zu(H, f, `${L('g', [7.4, 1, 5.4, 140], [0, 0, 70, 100])}${L('m', [10.7, 32, 14, 28.5], [29, 31, 80, 34])}
 ${T('j4 sumi', k.title, [7.8, 5], [5, 3, 50])}${T('j2 sumi', H.nb(O[0].html), [7.8, 15, 4.8], [5, 12, 62])}
-${T('j4 sumi jo-ya', A[0].html, [10.95, 36, 1.75], [32, 35, 34])}${T('j4 sumi jo-ya hidari', A[1].html, [10.95, 50.5, 1.75], [32, 51, 34])}
+${T('j4 sumi jo-ya', A[0].html, [10.95, 35, 1.75], [32, 35, 34])}${T('j4 sumi jo-ya hidari', A[1].html, [10.95, 48.5, 1.75], [32, 51, 34])}
 ${T('j2 sumi', H.nb(O[1].html), [7.8, 68.5, 4.8], [5, 70, 62])}${T('j2 sumi', H.nb(O[2].html), [7.8, 82.5, 4.8], [5, 87, 62])}
 ${T('j4 sumi', s.title, [13.2, 37], [72, 35, 28])}${T('j2 sumi jo-sen', H.nb(s.html), [13.2, 43, 5.2], [71, 42.5, 28.5])}
 ${T('jo-shu j1', H.nb(take), [0, 72, 6.9], 'ato')}${T('ya-chu', H.nb(chu), [13.2, 88, 4.8], 'ato')}`)
-      + iku(['#kimeru', '委託の前に決めることを書き出す'], soudan(p)), { n: 0, gyo: ['J-SOXの評価を、', '外部に', '委託するとき'], st: '--aki:0px;--sH:440px' });
+      + iku(['#kimeru', '委託の前に決めることを書き出す'], soudan(p)), { n: 3, gyo: ['J-SOXの評価を、', '外部に委託するとき'], st: '--aki:0px;--sH:440px' });
   },
 
   'ipo-audit-prep': (p, H) => {
@@ -109,7 +109,7 @@ ${T('sumi ia-shu', H.nb(shu), [5.1, 71, 8], [30, dy * 2 + 3.4, 66])}`)
   'ipo-internal-control': (p, H) => {
     const f = p.hero.figure, [na, fl] = f.blocks, l = p.hero.lead.slice(-1)[0].html, [a, b, c] = bun(l);
     return atama(p, H, zu(H, f, `${fl.items.slice(0, 4).map((i, n) => L(n % 2 ? 'm' : 'g', [n * 2.95, 7 + n * 5.5, 3.75, 38], [n * 9 - (n ? 0 : 2), 7 + n * 13.4, n ? 58 : 60, 18.6])).join('')}
-${fl.items.map((i, n) => n < 4 ? T('sumi j3 ii-na', `<b class="su">${n + 1}</b>${H.nb(i.html)}`, [n * 2.95 + (n ? 1.1 : .3), 12 + n * 5.5, 2.5], [n * 9 + 5, 7 + n * 13.4 + (n ? 7.2 : 5.6), 50]) : `<p class="pt j3 ii-mada" style="--cx:${n2(12.95 + (n - 4) * 2.62)};--cy:${29 + (n - 4) * 5.5};--cw:2.43;--ch:38;--sx:${n === 4 ? 36 : 45};--sy:${n === 4 ? 67.5 : 84.5};--sw:52;--sh:14.5"><span>${H.nb(i.html)}</span></p>`).join('')}
+<ol class="ya-ol">${fl.items.map((i, n) => n < 4 ? T('sumi j3 ii-na', `<b class="su">${n + 1}</b> ${H.nb(i.html)}`, [n * 2.95 + (n ? 1.1 : .3), 12 + n * 5.5, 2.5], [n * 9 + 5, 7 + n * 13.4 + (n ? 7.2 : 5.6), 50], 'li') : `<li class="pt j3 ii-mada" style="--cx:${n2(12.95 + (n - 4) * 2.62)};--cy:${29 + (n - 4) * 5.5};--cw:2.43;--ch:38;--sx:${n === 4 ? 36 : 45};--sy:${n === 4 ? 67.5 : 84.5};--sw:52;--sh:14.5"><span>${H.nb(i.html)}</span></li>`).join('')}</ol>
 ${T('j4', na.html, [0, 0], [5, 0, 60])}`)
       + `<p class="ii-shu"><b>${H.nb(a)}</b><span>${H.nb(b)}</span><b class="j1">${H.nb(c)}</b></p>` + iku(['#tadoru', '取引を1つ選んで、たどる'], soudan(p)), { st: '--sH:318px' });
   },

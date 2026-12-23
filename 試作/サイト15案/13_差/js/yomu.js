@@ -32,9 +32,9 @@
   YOMU.nichi = function (a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); };
   YOMU.tasu = function (s, n) { return new Date(Date.parse(s) + n * 864e5).toISOString().slice(0, 10); };
 
-  /* 図の場：光のある所が画面に入ったら、2つの光が合う（1か所ずつ） */
+  /* 図の場：光のある所が画面に入ったら、2つの光が合う（1か所ずつ）。一気に下まで送ったときは、通りすぎた所も合わせておく */
   if ('IntersectionObserver' in window && KS.ugoki()) {
-    var io = new IntersectionObserver(function (E) { E.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.toggle('mada', false); } }); }, { rootMargin: '0px 0px -24% 0px' });
+    var io = new IntersectionObserver(function (E) { E.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.toggle('mada', false); } }); }, { rootMargin: '200000px 0px -24% 0px' });
     $$('[data-awaseru] .hk, [data-awaseru] .hl').map(function (x) { return x.classList.contains('hl') ? x : x.parentNode; }).filter(function (x, i, A) { return A.indexOf(x) === i && x.getBoundingClientRect().top > innerHeight * .76; }).forEach(function (x) { x.classList.add('mada'); io.observe(x); });
   }
 

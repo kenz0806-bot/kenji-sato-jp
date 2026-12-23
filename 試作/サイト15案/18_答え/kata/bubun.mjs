@@ -34,7 +34,9 @@ export const owariGo = t => {
 };
 // くくった所のすぐ前の言葉も、途中で切らない
 const kk = (t, k, ushiro = '') => { const mae = t.slice(0, t.length - k.length), n = owariGo(mae), m = n.length <= 10 ? n : ''; return `${mae.slice(0, mae.length - m.length)}${m ? `<span class="kk">${m}</span>` : ''}<span class="kk">${k}${ushiro}</span>`; };
-export const shimekukuri = html => String(html).replace(/([^<>]{10,})((?:<\/a>)?(?:<br>|<\/(?:p|li|dd|td|figcaption|strong)>))/g, (m, t0, z) => { const t = t0.trimEnd(), k = /&[a-z#0-9]*;/.test(t.slice(-20)) ? '' : owariGo(t); return k ? kk(t, k) + z : m; }).replace(/([^<>\s])<a ([^>]*)>([^<>]{2,15}<\/a>[）。]{1,3}<\/(?:p|li|dd|td|figcaption)>)/g, (m, x, z, o) => `${x}<a ${/class="/.test(z) ? z.replace('class="', 'class="kk ') : `class="kk" ${z}`}>${o}`);
+// 条番号（第343条、第1項、第436条の2）は、行をまたがない。図の中の字は触らない
+const jou = html => html.split(/(<svg[\s\S]*?<\/svg>|<[^>]+>)/).map((x, i, A) => i % 2 || /class="kk"/.test(A[i - 1] || '') ? x : x.replace(/第[0-9]+(?:条|項|号)(?:の[0-9]+)?/g, '<span class="kk">$&</span>')).join('');
+export const shimekukuri = html => jou(String(html)).replace(/([^<>]{10,})((?:<\/a>)?(?:<br>|<\/(?:p|li|dd|td|figcaption|strong)>))/g, (m, t0, z) => { const t = t0.trimEnd(), k = /&[a-z#0-9]*;/.test(t.slice(-20)) ? '' : owariGo(t); return k ? kk(t, k) + z : m; }).replace(/([^<>\s])<a ([^>]*)>([^<>]{2,15}<\/a>[）。]{1,3}<\/(?:p|li|dd|td|figcaption)>)/g, (m, x, z, o) => `${x}<a ${/class="/.test(z) ? z.replace('class="', 'class="kk ') : `class="kk" ${z}`}>${o}`);
 // リンクだけの段落に印を付ける（1行ぜんぶを、押しやすい高さにする）
 export const iki = html => String(html).replace(/(<figure\b[^>]*?) role="group"/g, '$1').replace(/<(p|dd)((?: [^>]*)?)>(<a (?:(?!<\/a>|<(?:p|dd)[ >]).)*<\/a>。?)<\/\1>/gs, (m, tag, z, a) => /class="/.test(z) ? `<${tag}${z.replace('class="', 'class="b-iki ')}>${a}</${tag}>` : `<${tag} class="b-iki"${z}>${a}</${tag}>`);
 // 文の終わりの文節に、席や印をくっつける（行の頭に、印だけが落ちない）

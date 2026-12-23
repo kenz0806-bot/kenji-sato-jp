@@ -35,7 +35,7 @@ ${hashira(p, H)}`;
 
 // メニュー：全ページの帯。組ごとに束ね、どの列も高さの合計が同じ。打つと、探した結果の帯に替わる
 export const menyu = (p, H) => {
-  const kumi = k => `<li class="o-kumi"><h2>${k.na}</h2><ul class="o-taba">${k.p.map(([n, , t]) => `<li>${H.link(n, `<span>${t}</span>`, { ima: p.name })}</li>`).join('')}</ul></li>`, K = H.KUMI;
+  const kumi = k => `<li class="o-kumi"><h2>${k.na}</h2><ul class="o-taba">${k.p.map(([n, , t]) => `<li>${H.link(n, `<span>${O.oru(t)}</span>`, { ima: p.name })}</li>`).join('')}</ul></li>`, K = H.KUMI;
   const retsu = [[K[0]], [K[1]], K.slice(2)];
   return `<div class="o-menyu" id="menyu">
 ${sagasu(H, 'sagasu2')}
@@ -47,7 +47,7 @@ ${sagasu(H, 'sagasu2')}
 export const ashi = (p, H) => `<footer class="o-ashi">
 <ul class="o-ashi-omo">${omo(H).map(i => `<li>${H.link(i.href.replace('.html', ''), i.t, { ima: p.name })}</li>`).join('')}</ul>
 <p class="o-touroku"><span class="nb">京都市　</span><wbr><span class="nb">公認会計士登録番号 40449　</span><wbr><span class="nb">近畿税理士会 所属</span></p>
-<p class="o-mamoru">公認会計士法と税理士法による守秘義務を負っています。</p>
+<p class="o-mamoru">${O.oru('公認会計士法と税理士法による守秘義務を負っています。')}</p>
 <p class="o-saki">${H.K.footer.legal.links.map(i => `<a href="${i.href}">${i.t}</a>`).join('')}<button type="button" data-ks-tomeru aria-pressed="false">動きを止める</button></p>
 <p class="jimusho2 o-ooji">${O.ooji(H, H.K.footer.logo.ja, ['佐藤健司', '公認会計士', '事務所'], { pc: { gyou: 1 }, sp: { gyou: 2, mato: .3 } })}</p>
 </footer>`;

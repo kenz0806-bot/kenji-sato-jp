@@ -164,8 +164,8 @@ details:not([open])>:not(summary){opacity:0}
 .d-lead .b-dl{font-size:16px;margin-top:2em}
 .b-in{position:relative;padding:4px 0 4px 28px;font-size:18px;line-height:2}
 .b-in::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;border:1px solid var(--m4);border-right:0;border-radius:9px 0 0 9px/50% 0 0 50%}
-.b-chu,.b-shutten{font-size:14px;line-height:1.85;color:var(--ji2)}
-.b-shutten{padding-left:1px;word-break:auto-phrase;text-wrap:pretty}
+.b-chu,.b-shutten{font-size:14px;line-height:1.85;color:var(--ji2);word-break:auto-phrase;text-wrap:pretty}
+.b-shutten{padding-left:1px}
 .b-shutten>a:only-child{display:inline-block;padding:10px 0;margin:-10px 0;min-width:44px}
 .b-shutten .s-fuda{display:inline-block;margin-right:1em;color:var(--ji3)}
 .s-fuda{font-size:14px}
@@ -222,12 +222,12 @@ details:not([open])>:not(summary){opacity:0}
 .b-dan summary:has(>.k-toki)>.k-dai{grid-area:1/2!important}
 .b-dan details:has(>summary>.k-toki) .t-naka{margin-left:calc(7.4em + 20px)}
 /* 原因から、改善の順番へ。線が2本集まって、1つの段に着く。段は、1つずつ右へ下りる */
-.r-map .b-kashira{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1.5fr)}
+.r-map .b-kashira{display:grid;grid-template-columns:clamp(150px,20vw,232px) 120px minmax(0,1fr);gap:0 14px}
 .r-map .b-kashira>:last-child{grid-column:3}
 .r-map .b-dan>li:has(>details>summary>svg){margin-left:0;padding-left:0;background:none}
-.r-map .b-dan summary:has(>svg){grid-template-columns:minmax(0,1fr) 120px auto minmax(0,1.5fr);gap:0 14px;align-items:center}
-.r-map .b-dan summary>svg{grid-area:1/2;width:calc(100% + var(--i)*16px);height:100%;min-height:44px;fill:none;stroke:var(--m9);stroke-width:1}
-.r-map .b-dan summary:has(>svg)>.k-kara{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-around;gap:2px;align-self:stretch}
+.r-map .b-dan summary:has(>svg){grid-template-columns:clamp(150px,20vw,232px) 120px auto minmax(0,1fr);gap:0 14px;align-items:center}
+.r-map .b-dan summary>svg{grid-area:1/2;width:calc(100% + var(--i)*16px);height:37.5px;fill:none;stroke:var(--m9);stroke-width:1}
+.r-map .b-dan summary:has(>svg)>.k-kara{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:44px;line-height:27px}
 .r-map .b-dan summary:has(>svg)>.k-no{grid-area:1/3;margin-left:calc(var(--i)*16px)}
 .r-map .b-dan summary:has(>svg)>.k-dai{grid-area:1/4}
 .r-map .b-dan li:has(>details>summary>svg) .t-naka{margin-left:0}
@@ -274,11 +274,11 @@ p.k-ashi{margin-top:14px;color:var(--m11)}
 .t-toi{font-weight:500}
 /* 番号・題・ひとこと・札のある質問は、題の下にひとこと、右に札 */
 .t-toi:has(>.k-soe){flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 20px;align-items:baseline}
-.t-toi>.k-soe{grid-column:1;font-weight:400}
+.t-toi>.k-soe{grid-column:1/-1;font-weight:400}
 .t-toi>:is(.k-fuda,.k-io){grid-column:-2/-1;grid-row:1}
 .t-toi>.k-io{display:inline-flex;align-items:baseline;gap:.6em;color:var(--m14);font-size:17px}.t-toi>.k-io small{display:inline;font-weight:400}
 .t-toi:has(>.k-soe):has(>.k-no){grid-template-columns:1.5em minmax(0,1fr) auto}
-.t-toi>.k-no{grid-column:1}.t-toi>.k-no~:is(.k-dai,.k-soe){grid-column:2}
+.t-toi>.k-no{grid-column:1}.t-toi>.k-no~.k-dai{grid-column:2}.t-toi>.k-no~.k-soe{grid-column:2/-1}
 .t-naka{padding:2px 0 30px;max-width:var(--hon)}
 .t-naka>*+*{margin-top:1em}
 
@@ -377,10 +377,17 @@ a[data-soto]:not(.b-saki a){padding-right:.95em;background:linear-gradient(curre
 .f [aria-invalid=true]{border-color:var(--m18)!important;box-shadow:inset 7px 0 0 var(--m18)!important;background:var(--kami2)}
 .f-machigai{display:block;margin-top:0;padding:8px 14px;background:var(--m16);color:#fff;font-size:15px;line-height:1.7}
 .f-machigai:empty{display:none}
-.f-bunrei{margin:0 0 calc(var(--dan)*5)}
-.f-bunrei summary,.f summary{cursor:pointer;min-height:48px;padding:11px 0;line-height:1.6}
-.f-rei{display:block;width:100%;text-align:left;min-height:48px;padding:11px 0;line-height:1.6;border-top:1px solid var(--m1);text-decoration:none;transition:padding var(--t12) var(--hiku),background var(--t8)}
-.f-rei:hover{background:var(--m0);padding-left:12px}
+.f-bunrei{margin:0 0 calc(var(--dan)*5);border:solid var(--m2);border-width:1px 0}
+.f-bunrei>summary{position:relative;list-style:none;cursor:pointer;display:flex;align-items:center;min-height:56px;padding:12px 44px 12px 0;line-height:1.6}
+.f-bunrei>summary::-webkit-details-marker{display:none}
+.f-bunrei>summary::after{content:"";position:absolute;right:10px;top:calc(50% - 4px);width:18px;height:9px;border:solid var(--m9);border-width:1px 0 0;border-radius:50% 50% 0 0/100% 100% 0 0;transform:scaleY(-1);transition:transform var(--t12) var(--hiku)}
+.f-bunrei[open]>summary::after{transform:none}
+.f-bunrei .b-h{margin-top:18px;font-size:17px}
+.f-rei{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:8px}
+.f-rei>li{border-top:1px solid var(--m1)}.f-rei>li[hidden]{display:none}
+.f-rei button{display:block;width:100%;text-align:left;min-height:48px;padding:11px 0;line-height:1.6;transition:padding var(--t12) var(--hiku),background var(--t8)}
+.f-rei button:hover{background:var(--m0);padding-left:12px}
+.f-rei button[aria-pressed=true]{font-weight:500;padding-left:14px;box-shadow:inset 3px 0 0 var(--m16)}
 .f-kesu,.f-tasu,.f-utsusu{min-height:44px;padding:0 14px;font-size:15px;border:1px solid var(--m4);transition:background var(--t8),border-color var(--t8)}
 :is(.f-kesu,.f-tasu,.f-utsusu):hover{background:var(--m0);border-color:var(--m7)}
 .f-mamoru{font-size:14px;line-height:1.8;color:var(--ji2);margin-top:26px}
@@ -459,7 +466,7 @@ footer.k-ashi{position:relative;z-index:1;overflow:hidden;padding:calc(var(--dan
 .k-ashi-na{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-size:18px;font-weight:500}
 .k-ashi-na a{text-decoration:none;padding:8px 0}
 .k-ashi-na span{font:400 15px/1.5 var(--su);color:var(--ji2)}
-.k-ashi-shikaku{color:var(--ji2);margin-top:4px}.k-ashi-shikaku span+span{margin-left:1.4em}
+.k-ashi-shikaku{display:flex;flex-wrap:wrap;gap:0 1.4em;color:var(--ji2);margin-top:4px}
 .k-ashi-an{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:30px clamp(26px,3.6vw,58px);margin-top:34px}
 .k-ashi-an p{font-weight:500}
 footer.k-ashi a{display:inline-block;padding:10px 0;text-decoration-color:transparent}
@@ -525,9 +532,10 @@ footer.k-ashi a:hover{text-decoration-color:currentColor}
   .b-dan summary:has(>.k-toki)>.k-dai{grid-area:auto/1!important}
   .b-kurabetai,.b-kurabezu,.b-zu{width:100%}
   .r-map .b-kashira{display:none}
+  .f-rei{grid-template-columns:1fr}
   .r-map .b-dan summary:has(>svg){grid-template-columns:2.1em minmax(0,1fr);gap:4px 0}
   .r-map .b-dan summary>svg{display:none}
-  .r-map .b-dan summary:has(>svg)>.k-kara{grid-area:1/2;flex-flow:row wrap;justify-content:flex-start;gap:0 1em;font-size:14px}
+  .r-map .b-dan summary:has(>svg)>.k-kara{grid-area:1/2;flex-flow:row wrap;justify-content:flex-start;gap:0 1em;min-height:0;line-height:1.8;font-size:14px}
   .r-map .b-dan summary:has(>svg)>.k-no{grid-area:2/1;margin-left:0}
   .r-map .b-dan summary:has(>svg)>.k-dai{grid-area:2/2}
   .b-kurabe :is(li,a):has(>.b-ran){grid-template-columns:1fr!important}

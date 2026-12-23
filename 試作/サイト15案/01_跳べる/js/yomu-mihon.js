@@ -30,7 +30,7 @@
     }
     function utsusu() { api.utsusu().then(function () { fuda(true); clearTimeout(sugi); sugi = setTimeout(fuda, 2000); }, function () {}); }
     f.addEventListener('click', function () { utsusu(); TOBU.hazumu(f, 6); h.focus({ preventScroll: true }); });
-    h.addEventListener('click', function (e) { if (e.target !== f) setTimeout(fuda, 0); });
+    h.addEventListener('click', function (e) { if (e.target === f) return; if (e.target.closest('a,button,label,input')) f.hidden = true; else setTimeout(fuda, 0); });
     h.addEventListener('keydown', function (e) { if (e.target !== h) return; if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') { fuda(true); clearTimeout(sugi); sugi = setTimeout(fuda, 2000); } else setTimeout(fuda, 0); });
     h.addEventListener('focusout', function () { setTimeout(function () { if (!h.contains(d.activeElement)) f.hidden = true; }, 0); });
 

@@ -65,7 +65,7 @@ void main(){
   float s=max(hon(w1*s1,u,h1,aa,wm,r,pp,HS),hon(w1*g*s2,1.-u,h2,aa,wm,r,pp,HS));
   float mc=uMa/sqrt(M)*1.12,v=abs((r+E)/mc-round((r+E)/mc))*2.,d2=smoothstep(.56,1.,dk)*.66*s1;s=max(s,sat((d2-v)*mc*.5*uS+.5)*step(.03,d2));
   float kf=smoothstep(0.,1.,(uFr*.86-rr)/uFw);K*=kf;A*=kf;
-  float cf=ia>0.?smoothstep(0.,1.,(uIro*1.5-(1.-iu.y)*.5)/.5)*ia:0.;
+  float cf=ia>0.?smoothstep(0.,1.,(uIro*1.5-(1.-iu.y)*.5)/.5)*ia*(1.-ds):0.;
   s=max(s,K);A=max(A,s);vec3 c=KAMI*(A-s)+SUMI*s;
   if(cf>0.){vec4 f=texture(tI,iu);c=mix(c,mix(KAMI,f.rgb,f.a)*A,cf);}
   o=vec4(c,A);
@@ -103,7 +103,7 @@ void main(){
     var am = [2, 2];
     function yomikomu() {
       var m = z.mono && z.mono.length ? z.mono[0].e : null, L = [e('kumo').then(function (i) { hame('tK', 0, i); })];
-      if (z.hito) L.push(e('hito').then(function (i) { hame('tH', 1, i); })); if (z.hito && z.hito.iro !== undefined) L.push(e('sato-nuki').then(function (i) { hame('tI', 3, i); }));
+      if (z.hito) L.push(e('hito').then(function (i) { hame('tH', 1, i); })); if (z.hito && z.hito.iro !== undefined) L.push(e('hito-iro').then(function (i) { hame('tI', 3, i); }));
       if (m) L.push(e('mono/' + m).then(function (i) { hame('tM', 2, i); am = [i.naturalWidth / 2, i.naturalHeight / 2]; }));
       return Promise.all(L);
     }
@@ -112,7 +112,7 @@ void main(){
     function hakaru() {
       var r = el.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height); if (!w || !h) return false;
       var s = clamp(window.devicePixelRatio || 1, 1, 2); while (s > 1 && w * h * s * s > 5.4e6) s -= .25;
-      if (w === W && h === H && s === S) return false; W = w; H = h; S = s; sp = W < 720; z = sp && v.sp ? Object.assign({}, v, v.sp) : v; T = (sp ? Math.min(H, W * 2) : Math.min(H, W * .66)) * (z.T || 1);
+      if (w === W && h === H && s === S) return false; W = w; H = h; S = s; sp = window.innerWidth < 720; z = sp && v.sp ? Object.assign({}, v, v.sp) : v; T = (z.tate ? H : sp ? Math.min(H, W * 2) : Math.min(H, W * .66)) * (z.T || 1);
       cv.width = Math.round(W * S); cv.height = Math.round(H * S); gl.viewport(0, 0, cv.width, cv.height); return true;
     }
 
@@ -131,7 +131,7 @@ void main(){
     function kumitate() {
       n = 0; nh = 0; var C = [z.ten[0] * W, z.ten[1] * T], ware = omoi((t - JI.wareru[0]) / (JI.wareru[1] - JI.wareru[0])), no = nokori(), ma = S < 1.5 ? 1.5 : 2, hs = S < 1.5 ? 0 : 1;
       function kumo(k) {
-        var r = KUMO.e[k.e]; if (!r) return; var w = Math.max((k.w || 0) * T, (k.W || 0) * W), h = w * r[3] / r[2], y = k.s !== undefined ? H - k.s * T : k.y * T;
+        var r = KUMO.e[k.e]; if (!r) return; var w = Math.max((k.w || 0) * T, (k.W || 0) * W), h = w * r[3] / r[2], y = k.b !== undefined ? k.b - h : k.s !== undefined ? H - k.s * T : k.y * T;
         y += okuri * (1 - (k.oku === undefined ? 1 : k.oku)); if (k.noru) y += no; else if (k.ukeru && no > 0) y += no * 1.7;
         var x = k.x * W + (k.ware || 0) * T * (1 - ware); if (y > H || y + h < 0 || x + w / 2 < 0 || x - w / 2 > W) return;
         sou(0, x, y, w, h, .5, 0, 0, r, k.ura, k.usu, (k.zure || 16) * T / 900, 0, hs, 1);

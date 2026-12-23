@@ -255,7 +255,18 @@ html.js .cz-ba:not(.hiraita) .mk{transform:translate(calc(var(--dx)*1cqw),calc(v
 
 /* ── 9. 印刷 ──────────────────────────────── */
 @media print{
-  .jm,.jb,.hy-dai,.cz,.cz-sa,.kj-ue,.do-ato{display:none!important}
-  html.js .hy [data-toji]>tr:not(.hy-ku){display:table-row}.hy{margin-inline:0!important}
+  .jm,.jb,.hy-dai,.cz,.cz-sa,.kj-ue{display:none!important}
   .na-k{transform:none}
+  .hy-no{display:inline;min-width:0;min-height:0;margin:0;padding:0}
+  /* 日程表は、紙の上でも表のまま。見出しの行は、頁ごとに刷る */
+  [data-hy=closing] .b-hyou{padding:0;outline:0}
+  [data-hy=closing] .b-hyou table{display:table;table-layout:fixed}
+  [data-hy=closing] .b-hyou thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+  [data-hy=closing] .b-hyou tbody{display:table-row-group}
+  html [data-hy=closing] .b-hyou tbody>tr:not([hidden]){display:table-row!important}
+  [data-hy=closing] .b-hyou tr>:is(th,td){display:table-cell!important;padding:5px 9px 6px 0!important;border-bottom:.4pt solid #999;font-size:8.5pt!important;line-height:1.55;background:none}
+  [data-hy=closing] .b-hyou tbody td::before{display:none!important}
+  [data-hy=closing] .b-hyou .hy-ku th{padding-top:14px!important}
+  [data-hy=closing] .hy-ku button{min-height:0;padding:0}.hy-ku button::after{display:none}
+  [data-hy=closing] thead th:nth-child(1){width:34px}[data-hy=closing] thead th:nth-child(3){width:112px}[data-hy=closing] thead th:nth-child(4){width:92px}[data-hy=closing] thead th:nth-child(5){width:134px}[data-hy=closing] thead th:nth-child(6){width:112px}
 }

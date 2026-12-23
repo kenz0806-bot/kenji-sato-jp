@@ -1,8 +1,8 @@
 /* 案の全ページに共通の見た目。決まりは kata/kimari.md */
 :root{
   --shiro:#fff; --sumi:#141413; --moji:#242421; --soe:#5e5e57; --sen:#d6d5cf;
-  --ki:#f2e780; --ki-naka:#f5ec93; --ki-fuchi:#eadd6d;   /* 黄檗。行間が開いた所にだけ出る */
-  --akari:linear-gradient(var(--ki-fuchi),var(--ki) 7px,var(--ki-naka) 50%,var(--ki) calc(100% - 7px),var(--ki-fuchi));   /* 行間からもれる明かり */
+  --ki:#fef263;                            /* 黄檗。1色だけ。行間が開いた所にだけ出る */
+  --akari:var(--ki);                       /* 開いた行間の地 */ --ki-fuchi:rgb(20 20 19/.22);   /* 黄の上に引く細い線 */
   --go:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
   --mi:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
   --kabe:"M PLUS 1","Hiragino Sans","Yu Gothic",sans-serif;
@@ -10,13 +10,13 @@
   --hashira:clamp(20px,29.2vw,480px);      /* 本文の左端 */
   --a:60px;                                /* 頭の高さ */
   --h2:46px;                               /* いまの節の行が落ち着く高さ */
-  --hm:19svh; --hm2:12.5svh;               /* 見出しの1段の高さの上限（1段のとき・2段から） */
+  --hm:19svh;                              /* 見出しの1段の高さの上限 */
   --n:8;                                   /* 積もる行の数。JS が本当の数を入れる */
   --u:clamp(13px,min(2.1svh,19svh / var(--n)),20px);   /* 積もった1本の厚み */
   --sp:calc(var(--a) + var(--n)*var(--u) + var(--h2) + 18px);
   --hiraku:cubic-bezier(.16,1,.3,1); --tsubusu:cubic-bezier(.5,0,.1,1);
 }
-@media (max-width:820px){:root{--a:52px;--h2:28px;--hashira:20px;--hm:12svh;--hm2:7svh;--u:calc((45px + (var(--n) - 3)*4px)/var(--n))}}
+@media (max-width:820px){:root{--a:52px;--h2:28px;--hashira:20px;--hm:12svh;--u:calc((45px + (var(--n) - 3)*4px)/var(--n))}}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding:var(--sp) 0 calc(var(--n)*var(--u) + 18px);scroll-behavior:smooth;overflow-x:clip}
@@ -57,7 +57,7 @@ a[data-soto]:not(:has(.s-dai))::after,a[data-soto] .s-dai::after{content:"（別
 @media (max-width:820px){.tsu{--L:var(--ls);--K:var(--ks)}}
 .gyo{font-family:var(--kabe);font-weight:900;color:var(--sumi);line-height:1.15;letter-spacing:0;background:var(--shiro)}
 .gyo-oshi{color:inherit;text-decoration:none;display:block}
-html:not(.js) .gyo{font-size:clamp(30px,4.6vw,64px);padding:.5em var(--fuchi) .1em}
+html:not(.js) .gyo{font-size:clamp(30px,4.6vw,64px);padding:.5em var(--fuchi) .1em} html:not(.js) .gyo-oshi{display:flex;align-items:flex-end;min-height:44px}
 .js .gyo{position:relative;height:var(--H);background:none;pointer-events:none}
 .js:not(.shizuka) .gyo{position:sticky;z-index:6;margin-bottom:var(--mb);top:calc(var(--a) + var(--i)*var(--u));bottom:calc((var(--n) - var(--i))*var(--u) - var(--H))}
 .js:not(.shizuka) .gyo + .aida{margin-top:calc(-1*var(--mb))}
@@ -183,7 +183,7 @@ html:not(.js) .as-na{height:auto} html:not(.js) .as-na a{position:static;display
 ::view-transition-old(root){animation:tojiru .22s var(--tsubusu) both;z-index:2} ::view-transition-new(root){animation:hiraku .34s .2s var(--hiraku) both;z-index:3}
 @keyframes tojiru{to{clip-path:inset(50% 0)}} @keyframes hiraku{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none} html{scroll-behavior:auto} *,*::before,*::after{transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
-:root[data-ugoki=tomeru]{scroll-behavior:auto} :root[data-ugoki=tomeru] :is(*,*::before,*::after){transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+:root[data-ugoki=tomeru]{scroll-behavior:auto} :root[data-ugoki=tomeru] *,:root[data-ugoki=tomeru] *::before,:root[data-ugoki=tomeru] *::after{transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
 
 /* ── 印刷。全部の行間が開いた、ふつうの文書 ── */
 @media print{
@@ -191,6 +191,7 @@ html:not(.js) .as-na{height:auto} html:not(.js) .as-na a{position:static;display
   body{font-size:10.5pt;line-height:1.8} .atama,.menyu,.skip,.d-mokuji,.as-nav,.as-sue,.gyo-hako,.hira,.d-tsugi,.shuyaku{display:none!important} .ashi{min-height:0;padding:10mm 0 0} .as-na{height:auto} .as-ji{position:static!important;font-size:14pt;width:auto;height:auto;clip-path:none}
   .js:not(.shizuka) .gyo,.gyo{position:static!important;height:auto!important;margin:0!important;transform:none!important;font-size:18pt;padding:8mm 0 2mm;break-after:avoid} details>*,details:not([open])>:not(summary){display:block!important} details::details-content{content-visibility:visible!important;display:block!important;block-size:auto!important} .gyo-moto,.t-toi,.as-ji{opacity:1!important;position:static!important;width:auto!important;height:auto!important;clip-path:none!important;white-space:normal!important}
   .js:not(.shizuka) .gyo-oshi{position:static;height:auto!important} .aida{margin:0!important;padding:0 0 6mm!important} .d-atama{min-height:0;padding:0} .s-naka{display:block} .s-naka>*+*{margin-top:1em}
+  tr,.b-dl>div,.b-dan>li,figure,.t-toi,.chu{break-inside:avoid} thead{display:table-header-group} h3,h4,.b-h,.s-midashi,caption,summary{break-after:avoid} p{orphans:2;widows:2} .oshi,.f-okuru,.b-kubari button{color:#000;background:none;border-block:2px solid #000;min-height:0;padding:2mm 6mm;font-size:12pt}
   .kabe{height:auto!important} .kabe>.t{position:static!important;transform:none!important} .kabe>.t>summary,.kabe>.t>.t-naka{height:auto!important;background:none} .kabe .t-oku{padding:0;transform:none!important}
 }
 

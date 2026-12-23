@@ -33,6 +33,8 @@ a[data-pdf]::after{white-space:nowrap;flex:none}
 html,body{overflow-x:clip}
 @media (max-width:1200px){.kuro{background:#181921}}
 @media (min-width:761px) and (max-width:900px){.koko-kumi{display:none}}
+/* タブレット：読み始めたら、黒い紙を小さくして、文にかかる所を減らす */
+@media (min-width:761px) and (max-width:1200px){.chiisai .kuro{right:16px;bottom:16px;width:124px;padding:0 0 10px 13px}.chiisai .kuro b{font-size:16px}.chiisai .kuro-soe{display:none}}
 @media (max-width:760px){
   .d-michi li:last-child:not(:first-child){display:none}
   .d-mokuji ol{grid-template-columns:1fr 1fr;gap:0 16px}
@@ -187,4 +189,13 @@ html:not(.js) :is(.do-ire,.do-ato .bt,.js-dake){display:none}
   .m .d-dai{font-size:36px;margin-top:10px}
   .kuro,.chiisai .kuro{width:auto;aspect-ratio:auto;right:16px;bottom:12px;padding:11px 18px 12px}
   .kuro b,.chiisai .kuro b{font-size:16px}.kuro-soe{display:none}
+}
+
+/* ── 印刷 ── */
+/* 画面では紙の左右へ出している物を、刷る範囲の中へ戻す。飾りの切れ端は刷らない */
+@media print{
+  :root{--uchi:0px!important;--soto:0px!important}
+  .tonari,.tg-e,.tn-e,.kr-e,.hito1-e,.do-ato{display:none!important}
+  .kr{grid-template-columns:minmax(0,1fr);min-height:0}.kr>*{grid-column:1!important}
+  .e{width:auto}
 }

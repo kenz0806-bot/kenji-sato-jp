@@ -5,10 +5,12 @@
 //   O.ooji(H, 文, 切れ目, o) 好きな文を、置いた場所の幅いっぱいに組む
 //   O.futoi(H, 文, o)       太った帯（藍の面に、白い大きな字）
 //   O.soudan(p, H, o)       そのページに近い相談文の帯（1〜3本）。o.k で文を選ぶ
-//   O.totonoe(H, html)     文の終わりに1文字だけ残らないようにする（page の最後に通す。O.main には入っている）
+//   O.totonoe(H, html)     折ってよい所に <wbr> を入れる（page の最後に通す。O.main には入っている）
 //   O.nagasa(H, [{n, t, soe, men}], o)  長さの帯の図。n が長さ、men は shiro・usui・ao・sumi
 //   O.taba(中身の並び, o)   帯の束。触れた1本が太り、ほかが同じだけ細る
 import fs from 'node:fs';
+import { oru, bunsetsu } from './oru.mjs';
+export { oru, bunsetsu };
 const HABA = JSON.parse(fs.readFileSync(new URL('./jihaba.json', import.meta.url), 'utf8'));
 
 // ── 幅いっぱいの字 ─────────────────────────────
@@ -18,7 +20,7 @@ const tsume = (a, b) => { if (!a || !b || AKI.test(a) || AKI.test(b) || HAN.test
 const m2 = n => +n.toFixed(3);
 const haba = s => { const c = [...s]; let w = 0; c.forEach((x, i) => { w += ji1(x).o + (i ? tsume(c[i - 1], x) : 0); }); return w - ji1(c[0]).l - ji1(c[c.length - 1]).r; };   // 墨の左端から右端まで
 // 折り方：高さの合計が mato に近く、行ごとの大きさの差が小さいものを選ぶ。大きさは幅を1とした割合
-function oru(k, { mato, saitei, saidai = 9, gyou = 4 }) {
+function kumiage(k, { mato, saitei, saidai = 9, gyou = 4 }) {
   let yoi = null; const n = k.length;
   for (let bit = 0; bit < 1 << (n - 1); bit++) {
     const g = [[0]]; for (let i = 1; i < n; i++) if (bit >> (i - 1) & 1) g.push([i]); else g[g.length - 1].push(i);
@@ -30,14 +32,13 @@ function oru(k, { mato, saitei, saidai = 9, gyou = 4 }) {
   return yoi;
 }
 const tsumeji = (H, s, tsugi) => { const c = [...s]; let o = ''; c.forEach((x, i) => { const t = tsume(x, c[i + 1] ?? tsugi); o += t ? `<span style="letter-spacing:${m2(t)}em">${H.esc(x)}</span>` : H.esc(x); }); return o; };
-// 文節分けが「連結決／算」で割る所をつなぐ（文節の並びと、包んだ html の両方）
+// 文節分けが「連結決／算」で割る所をつなぐ（幅いっぱいの題だけで使う）
 const kiru = (H, s) => H.kiru(s).reduce((a, x) => { const z = a[a.length - 1]; if (z && /連結[決精計]$/.test(z) && x[0] === '算') a[a.length - 1] = z + x; else a.push(x); return a; }, []);
-const tsunagu = s => s.replace(/(連結[決精計])<\/span><span class="(?:nb|o-owari)">算/g, '$1算');
 // 切れ目：手で決めた切れ目（kire）を使い、長い所だけ文節でさらに切る
 export const kirime = (H, s, kire) => { if (kire && kire.te) return kire.te; const t = H.text(s), k = Array.isArray(kire) && kire.map(H.text).join('') === t ? kire.map(H.text) : [t]; return k.flatMap(x => [...x].length > 7 ? kiru(H, x) : [x]).filter(Boolean); };
 // 組んだ字と、最初と最後の行の大きさ（まわりの空きに使う）
 export function kumu(H, s, kire, o = {}) {
-  const k = kirime(H, s, kire), p = oru(k, { mato: .24, saitei: .05, gyou: 3, ...o.pc }), q = oru(k, { mato: .56, saitei: .082, gyou: 5, ...o.sp }), iti = {};
+  const k = kirime(H, s, kire), p = kumiage(k, { mato: .24, saitei: .05, gyou: 3, ...o.pc }), q = kumiage(k, { mato: .56, saitei: .082, gyou: 5, ...o.sp }), iti = {};
   const okuru = (r, a, b) => r.g.forEach((g, n) => g.forEach((i, j) => {
     const v = iti[i] = iti[i] || {}, c = [...k[i]]; v[a] = m2(r.f[n] * 99.7);
     if (!j) v[a + 'l'] = m2(-ji1(c[0]).l); if (j === g.length - 1 && n < r.g.length - 1) v[b] = 1;
@@ -57,26 +58,17 @@ export function daiji(p, H, o = {}) {
   if (h.enMain) return `${label}<h1 class="d-dai o-chiisai" lang="en">${h.en}${vh}</h1><p class="d-dai2 o-ooji" style="${g.st}">${g.html}</p>`;
   return `${label}<h1 class="d-dai o-ooji" style="${g.st}">${g.html}${vh}</h1>${h.k2 ? `<p class="d-dai2">${H.dai(h.k2)}</p>` : ''}${h.en ? `<p class="d-en" lang="en">${h.en}</p>` : ''}${x}`;
 }
-export const atama = (p, H, o = {}) => tsunagu(`<header class="d-atama o-atama">${H.michi(p)}${daiji(p, H, o)}<div class="d-lead">${totonoe(H, H.lead(p))}</div>${H.chosha(p)}${soudan(p, H)}${totonoe(H, H.atamazu(p))}</header>`);
+export const atama = (p, H, o = {}) => totonoe(H, `<header class="d-atama o-atama">${H.michi(p)}${daiji(p, H, o)}<div class="d-lead">${H.lead(p)}</div>${H.chosha(p)}${soudan(p, H)}${H.atamazu(p)}</header>`);
 export const main = (p, H, o) => totonoe(H, H.main(p)).replace(/<header class="d-atama">[\s\S]*?<\/header>\n?(?=<nav class="d-mokuji"|\n|<div class="d-hon")/, () => atama(p, H, o) + '\n');
 
-// 文の終わりが1文字だけ残らないように、最後の2文節を割れなくする。page の最後に通す： O.totonoe(H, html)
-const wari = s => `<span class="o-owari">${s}</span>`, jisuu = s => [...s].length;
+// 自分で組んだページの最後に通す：O.totonoe(H, html)。折ってよい所を決め（oru.mjs）、読み上げの名前を直す。何度通しても同じ
 // 読み上げの名前（aria-label）に、見えている字が入っていないリンク：短い字は名前の頭に足し、長い字（見本の表など）は名前を外して、そのまま読ませる
 const nuki = s => s.replace(/<svg[\s\S]*?<\/svg>|<[^>]+>/g, ''), moji = s => nuki(s).replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
 const namae = s => s.replace(/<a\b([^>]*?) aria-label="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g, (m, a, l, b, t) => {
   if (!moji(t) || moji(l).includes(moji(t))) return m; const j = nuki(t).trim().replace(/"/g, '&quot;');
   return [...j].length > 40 ? `<a${a}${b}>${t}</a>` : `<a${a} aria-label="${j}：${l}"${b}>${t}</a>`;
 });
-export const totonoe = (H, html) => tsunagu(namae(String(html)).replace(/(<figure\b[^>]*?) role="group"/g, '$1')
-  .replace(/キャッシュ・フロー(?![^<>]*>)/g, wari)                                      // ブラウザの文節分けが「キ／ャ」で割ることがある
-  .replace(/(（?)(<a [^>]*>)[^<]{1,14}<\/a>[、。）」』]+/g, (m, k, a) => k || /href="https?:/.test(a) ? wari(m) : m)      // （No.1）、77〜78ページ） など
-  .replace(/([^<>&]{3,})((?:<\/(?:a|span|strong|em|b)>)*<\/(?:p|dd|li|td|figcaption)>)/g, (m, s, e) => {
-    const c = [...s.replace(/\s+$/, '')], z = c.slice(-26).join(''), k = c.length <= 6 ? [c.join('')] : kiru(H, z); let o = k.pop() || ''; while (k.length && jisuu(o) < 4) o = k.pop() + o;
-    if (/\s/.test(o)) { o = o.split(/\s/).pop(); k.length = 0; } const n = jisuu(o); if (n < 2 || n > 12) return m;
-    const q = k.length > 1 ? k.pop() : '', w = jisuu(q) > 1 && jisuu(q) < 11 && !/\s/.test(q) ? q : '';
-    return c.slice(0, c.length - n - jisuu(w)).join('') + (w && wari(w)) + wari(o) + e;
-  }));
+export const totonoe = (H, html) => oru(namae(String(html)).replace(/(<figure\b[^>]*?) role="group"/g, '$1'));
 
 // ── 太った帯 ─────────────────────────────────
 export const futoi = (H, s, o = {}) => `<${o.tag || 'p'} class="o-futoi${o.class ? ' ' + o.class : ''}"><span class="o-ooji">${ooji(H, s, o.kire, { pc: { mato: .2, saidai: .12, ...o.pc }, sp: { mato: .6, ...o.sp } })}</span></${o.tag || 'p'}>`;

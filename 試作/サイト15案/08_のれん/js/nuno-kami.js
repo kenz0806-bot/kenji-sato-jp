@@ -144,9 +144,9 @@ export default function kakeru(dai) {
   let mawaru = 0, mae0 = 0, nokori = 0, mieru = true, katsu = 0, owari = false, koma = 0, osoi = 0, kaiY = scrollY;
   const ikiteru = () => !owari && mieru && !document.hidden && !window.__manual;
   function maru(t) {
-    mawaru = 0; if (!ikiteru()) return; const d = Math.min(.1, (t - mae0) / 1000 || KOTEI); mae0 = t; nokori = Math.min(nokori + d, KOTEI * 4); let n = 0; const hima = t - katsu; while (nokori >= KOTEI) { iki += ((hima < 1000 ? 1 : 0) - iki) * .06; susumu(); nokori -= KOTEI; n++; }
-    koma++; if (n && (hima < 1000 || koma % 2)) kaku();
-    if (hima > 1600 && iki < .05 && (hima > 2500 || shizuka() < .06)) { iki = 0; kaku(); return yasumu(); }
+    mawaru = 0; if (!ikiteru()) return; const d = Math.min(.1, (t - mae0) / 1000 || KOTEI); mae0 = t; nokori = Math.min(nokori + d, KOTEI * 4); let n = 0; const hima = t - katsu; while (nokori >= KOTEI) { iki += ((hima < 800 ? 1 : 0) - iki) * .075; susumu(); nokori -= KOTEI; n++; }
+    koma++; if (n && (hima < 800 || koma % 2)) kaku();
+    if (hima > 1300 && iki < .05 && (hima > 2100 || shizuka() < .06)) { iki = 0; kaku(); return yasumu(); }
     if (koma > 20 && koma < 90) { osoi += d; if (koma === 89) { const m = osoi / 68; if (m > .034 && G.otosu > .7) { G.otosu *= .75; koma = 0; osoi = 0; hakaru(); } else if (m > .05) return tomeru(); } }
     mawaru = requestAnimationFrame(maru);
   }

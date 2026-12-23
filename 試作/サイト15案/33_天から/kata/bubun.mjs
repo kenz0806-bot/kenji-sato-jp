@@ -14,13 +14,13 @@ export const atama = (p, H) => {
   const K = H.K.header, t = takasa(H, p.name), v = p.name === 'index' ? null : sora(p, H), okii = okisa(p);
   const e = v ? `<div class="sora" data-sora='${JSON.stringify(v).replace(/'/g, '&#39;')}' style="--sh:${Math.round(okii * 100)}svh" aria-hidden="true"><noscript><img src="img/sora/${p.name}.webp" alt="" width="1440" height="${Math.round(okii * 900)}"></noscript></div>` : '';
   const ko = mononoNa(p.name), x = p.after && p.after.next && na(p.after.next), kt = x && H.P[x] ? mononoNa(x) : '';
-  return `<style>:root{${ko ? `--mono:url("img/ko/${ko}.webp");` : ''}${kt ? `--tsugi:url("img/ko/${kt}.webp")` : ''}}</style>
+  return `<style>:root{${ko ? `--mono:url("../img/ko/${ko}.webp");` : ''}${kt ? `--tsugi:url("../img/ko/${kt}.webp")` : ''}}</style>
 <header class="a">
-<p class="a-na"><a href="index.html" data-p="index" aria-label="${K.logo.label}"${p.name === 'index' ? ' aria-current="page"' : ''}><img class="a-shirushi" src="img/shirushi.svg" alt="" width="34" height="34"><span class="a-ja">${K.logo.ja}</span><span class="a-kata">公認会計士・税理士　京都</span></a></p>
+<p class="a-na"><a href="index.html" data-p="index" aria-label="${K.logo.label.replace(K.logo.ja, K.logo.ja + ' 公認会計士・税理士　京都')}"${p.name === 'index' ? ' aria-current="page"' : ''}><img class="a-shirushi" src="img/shirushi.svg" alt="" width="34" height="34"><span class="a-ja">${K.logo.ja}</span><span class="a-kata">公認会計士・税理士　京都</span></a></p>
 <nav class="a-nav" aria-label="${K.nav.label}"><ul>${K.nav.items.map(i => `<li${i.contact ? ' class="a-soudan"' : ''}>${H.link(na(i), i.t, { ima: p.name, class: [p.kumi && p.kumi.oya === na(i) && !i.contact && 'a-koko', i.contact && 'bo'].filter(Boolean).join(' ') || undefined })}</li>`).join('')}</ul></nav>
 <a class="a-hiraku" href="#menyu" role="button" aria-expanded="false" aria-controls="menyu"><span lang="en" data-hiraku="${K.menu.t}" data-toji="${K.menu.open}">${K.menu.t}</span><i aria-hidden="true"></i></a>
 </header>
-${e}${t.ue !== t.shita ? `<a class="me" href="sitemap.html" data-p="sitemap" aria-label="サイトマップ" data-ue="${t.ue}" data-shita="${t.shita}"><span class="me-naka" aria-hidden="true"><i class="me-hito"></i><span class="me-ima"><b>${keta(t.ue)}</b><small>m</small></span></span></a>` : ''}`;
+${e}${t.ue !== t.shita ? `<nav class="me-waku" aria-label="いまの高さ"><a class="me" href="sitemap.html" data-p="sitemap" data-ue="${t.ue}" data-shita="${t.shita}"${p.name === 'sitemap' ? ' aria-current="page"' : ''}><span class="me-naka" aria-hidden="true"><i class="me-hito"></i><span class="me-ima"><b>${keta(t.ue)}</b><small>m</small></span></span><span class="vh">サイトマップ</span></a></nav>` : ''}`;
 };
 
 export const menyu = (p, H) => {

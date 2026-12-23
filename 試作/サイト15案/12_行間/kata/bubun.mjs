@@ -1,6 +1,7 @@
 // 頭・メニュー・足。全部のページに同じ形で入る（共通/kakidashi.mjs が呼ぶ）
+import { DAI } from './kotoba.mjs';
 export const an = {
-  no: '12', na: '行間', dai: '行間が、読める。',
+  no: '12', na: '行間', dai: DAI,
   mie: '左右いっぱいの極太の黒い文字の行が積み重なり、行と行のあいだが開くと、黄色の帯に続きの一文が出る。白と黒と黄の配色。',
   themeColor: '#ffffff', bg: '#ffffff', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;900&family=Shippori+Mincho&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap'],

@@ -4,7 +4,7 @@ import { ji, ichiji, akaku, kire, JUN, WARIATE } from './ji.mjs';
 import { kaki, tsuzuki, uri } from './kotoba.mjs';
 
 export const an = {
-  no: '03', na: tsuzuki.replace(/。$/, ''), dai: tsuzuki,
+  no: '03', na: '止まらない', dai: tsuzuki,      // na は、置き場所の名前（画面には出ない）
   mie: '1ページに漢字が1字。人偏だけが赤く、走ってきて字が立つ。白と黒と、極太の漢字。',
   themeColor: '#ffffff', colorScheme: 'light',
   bg: '#ffffff}</style>\n<link rel="expect" href="#menyu" blocking="render">\n<style>html{background:#ffffff',   // ページが替わるとき、本文を読み終えてから1枚目を描く（main のすぐ後ろのメニューを待つ）

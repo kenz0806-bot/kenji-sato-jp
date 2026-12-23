@@ -108,7 +108,7 @@ p,li,dd,dt,td,th,figcaption{text-wrap:pretty}
 .oten.sutta svg{position:relative;z-index:1;fill:#0A1C13;opacity:calc(.42 * max(0,var(--shizumi,0)))}
 
 /* ───────── 頭（どのページにもある帯） ───────── */
-.at{position:fixed;inset:0 0 auto 0;height:var(--at);z-index:50;font-size:.94rem;line-height:1;color:var(--matsu);background-color:transparent;transition:height var(--t4) var(--suberu),background-color var(--t3) linear}
+.at{position:fixed;inset:0 0 auto 0;height:var(--at);z-index:50;font-size:.94rem;line-height:1;color:var(--matsu);background-color:transparent;transition:height var(--t4) var(--suberu),background-color var(--t1) linear}
 .at a{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;white-space:nowrap}
 /* 頭の字は、うしろの面に合わせて、鴇にも松葉にもなる（--k1 左上の面、--k2 右上の面） */
 .at .at-na{color:var(--k1,var(--matsu))} .at :is(.at-nav,.at-zen,.at-sou){color:var(--k2,var(--matsu))}
@@ -180,18 +180,18 @@ html.yomichuu .susumi{visibility:visible}
 .d-label,.d-en{position:absolute;left:var(--migi);top:calc(var(--y0) - 122px);font-size:var(--d1);line-height:44px;white-space:nowrap;color:var(--h2)}
 .d-label+.d-dai~.d-en{display:block;top:calc(var(--y0) - 144px)}
 /* 題。点の入り（軸、--y0）が基準で、文のほうが合わせる */
-.d-dai,.d-dai2{position:absolute;left:0;top:calc(var(--y0) - 1.116 * var(--fs));font-size:var(--fs);line-height:1;white-space:nowrap;margin:0}
+.d-dai,.d-dai2{position:absolute;left:0;width:100%;height:1.116em;top:calc(var(--y0) - 1.116 * var(--fs));font-size:var(--fs);line-height:1;white-space:nowrap;margin:0;pointer-events:none}      /* 幅と高さを持つ箱にしておく。ページの切り替わりで、文だけを1枚の絵としてすべらせるため */
 .d-dai .jk,.d-dai2 .jk{display:block}
 .d-dai br,.d-dai2 br{display:none}
-.d-dai .mae,.d-dai .nashi::before{position:absolute;top:0;right:calc(-1 * var(--jiku) + .1em);left:auto;text-align:right;color:var(--j1)}
+.d-dai .mae,.d-dai .nashi::before{position:absolute;top:0;right:calc(100% - var(--jiku) + .1em);left:auto;text-align:right;color:var(--j1)}
 .d-dai .nashi::before{content:attr(data-oya);content:attr(data-oya) / "";color:var(--h1);letter-spacing:-.02em}
 .d-dai .ato,.d-dai2 .ato{color:var(--j2);position:absolute;top:0;left:calc(var(--jiku) + max(var(--g),.74em))}
 .d-dai .tou-ji{position:absolute;left:var(--jiku);top:0;opacity:0}
 .d-dai small,.d-dai [class*="soe"]{font-size:.5em}
-.d-dai[lang="en"]{right:calc(100% - var(--jiku) + .16em);left:auto;font-size:min(var(--fs),2.6vw);top:calc(var(--y0) - 1.116 * min(var(--fs),2.6vw));color:var(--h1);letter-spacing:-.01em}
+.d-dai[lang="en"]{right:calc(100% - var(--jiku) + .16em);left:auto;width:auto;font-size:min(var(--fs),2.6vw);top:calc(var(--y0) - 1.116 * min(var(--fs),2.6vw));color:var(--h1);letter-spacing:-.01em}
 /* 題の下に事務所の名を持つページは、その名が、点の左に入る */
 .d-dai:not([lang]):has(+.d-dai2) .nashi::before{content:none}
-.d-dai:not([lang])+.d-dai2 .ato{left:auto;right:calc(-1 * var(--jiku) + .1em);color:var(--j1)}
+.d-dai:not([lang])+.d-dai2 .ato{left:auto;right:calc(100% - var(--jiku) + .1em);color:var(--j1)}
 .d-soba{position:absolute;left:var(--haji);width:var(--hidari);top:calc(var(--y0) + 34px + var(--fs) * .5);font-size:var(--d1);line-height:1.8;text-align:right;color:var(--h3)}
 .d-lead{margin:calc(var(--th) * (1 - var(--soko)) + var(--m5)) var(--haji) 0 var(--migi);max-width:calc(var(--hon) * 1.06);font-size:var(--d3);line-height:1.95}
 .d-lead p+p,.d-lead .l2,.d-lead .l2>*+*{margin-top:.7em}
@@ -211,12 +211,12 @@ html.yomichuu .susumi{visibility:visible}
   .d-michi{left:calc(var(--migi) + 24px);right:auto;top:56px}
   .d-michi li:first-child{display:none} .d-michi li:nth-child(2)::before{content:none}
   .d-label,.d-en{left:auto;right:var(--haji);top:56px;color:var(--h1)}.d-men>.d-label+.d-dai~.d-en{display:none}
-  .d-dai,.d-dai2{writing-mode:vertical-rl;top:var(--y0);left:calc(var(--jiku) - .5em);width:1em;height:0;font-size:var(--fs)}
-  .d-dai .mae,.d-dai .nashi::before{right:0;top:auto;bottom:calc(100% + .06em);left:0}
-  .d-dai .ato,.d-dai2 .ato{left:0;top:.98em}
-  .d-dai:not([lang])+.d-dai2 .ato{left:0;right:0;top:auto;bottom:calc(100% + .06em)}
+  .d-dai,.d-dai2{writing-mode:vertical-rl;top:0;left:calc(var(--jiku) - .5em);width:1em;height:var(--y0);font-size:var(--fs)}
+  .d-dai .mae,.d-dai .nashi::before{right:0;top:auto;bottom:.06em;left:0}
+  .d-dai .ato,.d-dai2 .ato{left:0;top:calc(100% + .98em)}
+  .d-dai:not([lang])+.d-dai2 .ato{left:0;right:0;top:auto;bottom:.06em}
   .d-dai i,.d-dai2 i{letter-spacing:-.03em}
-  .d-dai .tou-ji{left:0;top:0}
+  .d-dai .tou-ji{left:0;top:100%}
   .d-dai[lang="en"]{left:calc(var(--jiku) - .5em);right:auto;top:auto;bottom:calc(100% - var(--y0) + .3em);height:auto;font-size:min(var(--fs),24px);width:1em}
   /* だれが・いつ：点の右上。導入は、その場合は点の下へ */
   .d-soba{left:calc(var(--migi) + 24px);width:auto;top:104px;text-align:left}
@@ -273,6 +273,7 @@ html.yomichuu .susumi{visibility:visible}
 .s-naka>.b-id+*,.s-naka>.b-id{margin-top:0}
 .s3{padding-top:var(--m5)}
 .s3>.s-midashi{font-size:1.2rem;line-height:1.75;font-weight:600}
+.s3>.s-midashi .nb{display:inline}      /* 読点が、行の頭に来ない */
 @media print,(min-width:900px){
   /* 節の英語名は、題の行の左。題が左まで来ている節では、題の下 */
   .s2>.s-midashi .s-en,.d-kanren>.s-midashi .s-en{position:absolute;right:calc(100% - var(--jiku) + var(--g));top:.72em;line-height:1.8;white-space:nowrap}
@@ -299,10 +300,11 @@ a{color:inherit}
 :is(p,li,dd,td,figcaption) a:hover{text-decoration-color:currentColor;text-underline-offset:.24em}
 :is(p,li,dd,td,figcaption) a:active{text-underline-offset:.18em}
 /* リンクだけの段落は、押せる高さを持つ */
-.p-a>a,dd>strong>a{padding-block:10px}
+.p-a>a,dd>strong>a{padding-block:10px}dt.p-a>a{padding-block:13px}
 .b-shutten>a:only-of-type,.b-chu>a:only-of-type{padding-block:12px}
 .s-naka .p-a+.p-a{margin-top:.7em}
 .ow{white-space:nowrap}
+code{font-family:inherit;font-size:var(--d1);display:inline-block;max-width:100%;overflow-wrap:anywhere;text-wrap:balance;text-decoration:inherit}
 /* 外のサイトへ出るリンクと PDF は、小さな字で書いておく */
 a[data-soto]::after,a[data-pdf="fuda"]::after{content:"外部";font-size:max(13px,.78em);margin-left:.4em;color:var(--hojo);white-space:nowrap}
 a[data-pdf="fuda"]::after{content:"PDF"}
@@ -726,7 +728,8 @@ html.menyu-hiraku .me-gyo a[aria-current] .ten{animation:shizumu var(--t5) 520ms
 .f-hako>:is(input,textarea){display:block;width:100%;min-height:56px;padding:13px 4px;background:none;border:0;border-bottom:1px solid var(--hojo);border-radius:0;font-size:max(16px,1.0625rem);line-height:1.95;transition:border-color var(--t3) linear,background-color var(--t3) linear}
 .f-hako>textarea{min-height:12em;resize:vertical}
 .f-hako>:is(input,textarea):hover{background-color:var(--toki-usu)}
-.f-hako>:is(input,textarea):focus{outline:2px solid var(--matsu);outline-offset:3px;background-color:#fff0}
+/* 書く欄は、囲まずに、下の線が太くなる（線の太さの違いが見えない設定では、枠が出る） */
+.f-hako>:is(input,textarea):focus,.me-sagasu input:focus,.t-kaku input:focus{outline:2px solid transparent;outline-offset:0;box-shadow:0 2px 0 var(--matsu);border-bottom-color:var(--matsu)}
 /* 欄の印：書くと点が軸に入り、まちがいがあると軸から外れ、直すと戻る */
 .f-ran::after{content:"";position:absolute;left:var(--jx);top:calc(21px + .82em);width:.66em;height:.6em;background:var(--matsu);-webkit-mask:var(--ten-e) 0 0/100% 100% no-repeat;mask:var(--ten-e) 0 0/100% 100% no-repeat;transform:translateX(0);opacity:.22;transition:transform var(--t5) var(--kachi),opacity var(--t2) linear}
 .f-ran:has(:is(input,textarea):focus)::after,.f-ran[data-kaita]::after{opacity:1}
@@ -793,6 +796,7 @@ html.tomeru *,html.tomeru *::before,html.tomeru *::after{animation:none!importan
 /* 点は、入りを動かさずに、次のページの大きさへ変わる */
 ::view-transition-group(ten){animation-duration:.34s}::view-transition-old(ten),::view-transition-new(ten){animation-duration:.21s}
 ::view-transition-image-pair(bun),::view-transition-image-pair(bun2){isolation:auto}
+::view-transition-old(bun),::view-transition-new(bun),::view-transition-old(bun2),::view-transition-new(bun2){width:auto;height:auto}
 ::view-transition-old(bun),::view-transition-old(bun2){animation:bun-deru .34s cubic-bezier(.5,0,.8,.4) both;mix-blend-mode:normal}
 ::view-transition-new(bun),::view-transition-new(bun2){animation:bun-kuru .55s linear(0,.03 5%,.13 13%,.33 23%,.55 34%,.73 46%,.845 58%,.905 70%,.936 81%,.95 89%,1 96%,1) both;mix-blend-mode:normal}
 @keyframes bun-deru{to{transform:translateX(-38vw);opacity:0}}

@@ -207,7 +207,7 @@ function butai(el) {
     const m = me(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, cv.width, cv.height);
     if (m.z + D > 8) { const s = f / (m.z + D), r = s / ka.s0; g.drawImage(ka.c, m.ox + (ka.cx - m.cx) * s - ka.ox * r, m.oy + (ka.cy - m.cy) * s - ka.oy * r, ka.c.width / ka.q * r, ka.c.height / ka.q * r); }
     if (m.z + D > 8) { const s = f / (m.z + D), r = s / ka.s0, x0 = m.ox + (ka.cx - m.cx) * s - ka.ox * r, y0 = m.oy + (ka.cy - m.cy) * s - ka.oy * r, x1 = x0 + ka.c.width / ka.q * r, y1 = y0 + ka.c.height / ka.q * r; g.fillStyle = '#050506'; if (x0 > 0) g.fillRect(0, 0, x0 + 1, cv.height); if (y0 > 0) g.fillRect(0, 0, cv.width, y0 + 1); if (x1 < cv.width) g.fillRect(x1 - 1, 0, cv.width, cv.height); if (y1 < cv.height) g.fillRect(0, y1 - 1, cv.width, cv.height); }
-    kaku(g, F, m, { kage: yami ? 0 : 1 - nameraka(.45, .95, t), dan: nameraka(.08, .4, t), soko: yami ? '#000' : '', yami });
+    kaku(g, F, m, { kage: yami ? 0 : 1 - nameraka(.45, .95, t), dan: nameraka(.08, .4, t), soko: yami ? '#000' : ugoku() ? '' : '#fff', yami });      // 動きを止めているときは、下の床が後ろに来ないので、底の白をここで塗る
     g.globalCompositeOperation = 'source-atop'; g.fillStyle = tsubuP ||= g.createPattern(tsubu(), 'repeat'); g.fillRect(0, 0, cv.width, cv.height);
     if (akari < 1) { const e = 1 - Math.pow(1 - akari, 3), a = mix(-.5, 1.1, e) * cv.width, lg = g.createLinearGradient(a, 0, a + cv.width * .55, cv.height * .2); lg.addColorStop(0, 'rgba(5,5,6,0)'); lg.addColorStop(1, 'rgba(5,5,6,.94)'); g.fillStyle = lg; g.fillRect(0, 0, cv.width, cv.height); }
     g.globalCompositeOperation = 'source-over';

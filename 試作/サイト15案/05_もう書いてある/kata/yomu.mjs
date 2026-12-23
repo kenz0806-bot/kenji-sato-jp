@@ -3,4 +3,7 @@
 import * as O from './obi.mjs';
 export const css = ['css/yomu.css'], js = ['js/yomu.js'];
 export const buhin = {};
-export const page = (p, H) => O.main(p, H);
+// ページごとの組み方。書いていないページは、既定の並び（O.main）になる。例：  journal: (p, H) => `${O.atama(p, H)}…`,
+const KUMI = {
+};
+export const page = (p, H) => O.totonoe(H, (KUMI[p.name] || O.main)(p, H));

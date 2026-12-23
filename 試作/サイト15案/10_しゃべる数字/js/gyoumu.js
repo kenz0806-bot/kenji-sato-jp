@@ -120,7 +120,7 @@
 
   // 題のアイコン：このページの主役の数字
   (function () {
-    var e = $('.gk [data-suji]') || $('.at-na'), v = e && e.dataset.suji, k = $('#k7-a'); if (!v || !k) return; v = v.replace(/[^0-9]/g, '').slice(0, 2); if (!v) return;
+    var e = $('.gk [data-suji]') || $('a[data-p="' + p + '"][data-suji]'), v = e && e.dataset.suji, k = $('#k7-a'); if (!v || !k) return; v = v.replace(/[^0-9]/g, '').slice(0, 2); if (!v) return;
     var g = { gyoumu: '#FFE04A', soudan: '#FFE04A' }[root.dataset.shurui] || getComputedStyle(root).getPropertyValue('--ji').trim() || '#FFE04A';
     var h = v.split('').map(function (c, n) { return '<g transform="translate(' + (v.length === 1 ? 17 : 3 + n * 29) + ' 8) scale(.6)"><g transform="translate(-23 -9)">' + GY.NANA[c].split('').map(function (q) { return '<path d="' + $('#k7-' + q).getAttribute('d') + '"/>'; }).join('') + '</g></g>'; }).join('');
     var l = $('link[rel~="icon"]'); if (!l) { l = d.createElement('link'); l.rel = 'icon'; d.head.appendChild(l); } l.type = 'image/svg+xml'; l.href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="' + g + '"/><g fill="#14142B">' + h + '</g></svg>');

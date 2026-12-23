@@ -16,7 +16,11 @@
     if (n > 9) { while (i < N && uchi(i) > n) i++; m = L + 9 - M[i]; for (; i <= N; i++) d += 'L' + (m + X[i]).toFixed(1) + ' ' + (Y[i] - 6).toFixed(1); } else if (n > .5) d += 'l' + n.toFixed(1) + ' ' + (-n * .3).toFixed(1);
     pa.setAttribute('d', d); W.__ito = { hodoketa: L - n, nokori: n, nagasa: L };
   }
-  function awaseru() { katachi(); if (s) s.atai(function (z, T) { if (z.hito) z.hito.kyori = L / T; }); kaku(s ? -s.ichi().nokori : 0); }
+  function awaseru() { katachi(); if (s) s.atai(function (z, T) {
+    if (z.hito) z.hito.kyori = L / T;
+    // 左上の雲は、題のすぐ上まで。窓の高さが変わっても重ならない
+    var k = (z.kumo || []).filter(function (x) { return x.e === 'hidari'; })[0], n = q('.t1-na'); if (k && n && W.innerWidth >= 720) k.b = Math.round(n.getBoundingClientRect().top - el.getBoundingClientRect().top - 16);
+  }); kaku(s ? -s.ichi().nokori : 0); }
   if (wa && pa) { katachi(); kaku(s && (!KS.ugoki || KS.ugoki()) ? L : 0); if (D.fonts && D.fonts.ready) D.fonts.ready.then(awaseru); W.addEventListener('resize', awaseru); if (s) { awaseru(); s.koma = function (i) { kaku(Math.max(0, -i.nokori)); }; } }
   if (s) s.deki.then(function () { W.__ready = true; }, function () { W.__ready = true; }); else W.__ready = true;
   // 地上：待っていれば、先に着いている

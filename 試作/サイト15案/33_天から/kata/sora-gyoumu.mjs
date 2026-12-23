@@ -1,8 +1,8 @@
 // 業務の側の、頭の空。1ページ1行。書き方は kimari.md の「空の値」
 const mono = (e, w, y, o = {}) => ({ e, x: .735, y, w, ...o });
 export default {
-  services: { x: .73, mono: [mono('tsutsumi3', .30, -.02, { k: [0, 0, .335, 1], x: .585, y: .40, ay: .06, jikan: 1.9, xs: .20, ws: .34, ys: .42 }), mono('tsutsumi3', .32, -.02, { k: [.335, 0, .33, 1], x: .745, y: .20, ay: .06, jikan: 1.3, okure: .15, isou: 1.2, xs: .54, ws: .36, ys: .20 }), mono('tsutsumi3', .30, -.02, { k: [.665, 0, .335, 1], x: .895, y: .47, ay: .08, jikan: 2.3, okure: .3, isou: 2.1, xs: .84, ws: .34, ys: .50 })] },
-  'closing-improvement': { x: .735, mono: [mono('nittei', .74, -.03, { ay: .08, tsuna: 0, jikan: 3.2, kyori: .62, yure: .07, shuuki: 3.6, gen: .5, owari: 5, ws: .80 })] },
+  services: { x: .73, mono: [mono('tsutsumi3', .30, -.02, { k: [0, 0, .335, 1], x: .585, y: .40, ay: .06, jikan: 1.9, xs: .23, ws: .34, ys: .42 }), mono('tsutsumi3', .32, -.02, { k: [.335, 0, .33, 1], x: .745, y: .20, ay: .06, jikan: 1.3, okure: .15, isou: 1.2, xs: .54, ws: .36, ys: .20 }), mono('tsutsumi3', .30, -.02, { k: [.665, 0, .335, 1], x: .885, y: .47, ay: .08, jikan: 2.3, okure: .3, isou: 2.1, xs: .81, ws: .34, ys: .50 })] },
+  'closing-improvement': { x: .735, mono: [mono('nittei', .60, .185, { ay: .08, tsuna: 0, jikan: 3.2, kyori: .62, yure: .07, shuuki: 3.6, gen: .5, owari: 5, ws: .62, ys: .21 })] },
   'jsox-ipo': { x: .74, mono: [mono('akari', .62, .20, { ay: .13, jikan: 1.5, yure: .06, shuuki: 2.6 })], kurasa: [.42, .84, .20] },
   'ipo-preparation': { x: .735, mono: [mono('hashigo', .46, -.10, { ay: 0, tsuna: 0, jikan: 1.7, kyori: 1.05, yure: .02 })] },
   'consolidated-closing': { x: .74, mono: [mono('hako3', .62, .10, { ay: .09, jikan: 1.8, yure: .015 })] },
@@ -19,6 +19,6 @@ export default {
   office: { x: .735, mono: [mono('hyousatsu', .32, .06, { ay: .04, tsuna: 4, jikan: 1.6, yure: .02 })] },
   candidate: { x: .74, mono: [mono('sekifuda', .70, .30, { ay: .16, jikan: 1.6, yure: .02 })] },
   auditor: { x: .735, noru: { y: .20, h: .60, kyori: .30 }, mono: [mono('isu', .50, .205, { ay: .10, tsuna: 0, noru: 1, yure: 0, jikan: 6.7 })],
-    kumo: [{ e: 'migi', x: 1.0, y: -.05, w: .60, usu: .1, ware: -.26, oku: .72 }, { e: 'umi', x: .74, y: .87, W: .95, oku: 1 }, { e: 'nori', x: .745, y: .555, w: .74, noru: 1, mae: 1 }] },
+    kumo: [{ e: 'migi', x: 1.0, y: -.05, w: .60, usu: .1, ware: -.26, oku: .72 }, { e: 'nori', x: .745, y: .555, w: .74, noru: 1, mae: 1 }] },
   'outside-auditor': { x: .735, mono: [mono('rupe', .54, .12, { ay: .05, jikan: 1.5, yure: .05 })] },
 };

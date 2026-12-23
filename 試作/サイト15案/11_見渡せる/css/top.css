@@ -44,7 +44,9 @@ html:not(.gl) .men-a>a:hover>span{opacity:1;visibility:visible}
 /* 紙が飛ばないときは、道のりを短く */
 html:not(.js) .b-top,html[data-ugoki] .b-top,.hira .b-top{min-height:calc(100svh + 8vh)}
 @media (prefers-reduced-motion:reduce){.b-top{min-height:calc(100svh + 8vh)}}
-html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){pointer-events:none}
+/* 押すには小さい紙は、絵としてだけ残す（行き先は「全体」にある） */
+html:not(.gl) .men-a>a::before{content:"";position:absolute;inset:0;visibility:visible;background:inherit;box-shadow:inherit}
+html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
 .t-waki::before,.t-tsugi::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--kukan);box-shadow:0 -6px 14px 8px var(--kukan)}
 .t-dai{position:absolute;left:var(--a3);top:112px;font:800 clamp(28px,2.5vw,48px)/1.4 var(--mincho);font-feature-settings:"palt"}
 .t-ato{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -73,7 +75,9 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){pointer-events:none}
 .g-dl dt{font-size:15px;color:var(--usuzumi)}
 .g-dl dd{font-size:var(--t8);line-height:1.8}
 .g-saki dd{font:800 clamp(24px,2.1vw,36px)/1.5 var(--mincho);font-feature-settings:"palt"}
-.g1{width:min(840px,72%);margin-top:var(--a3)}
+.g1{width:min(100%,840px,max(72%,780px));margin-top:var(--a3)}
+@media (min-width:761px){.g-dai{font-size:min(var(--t2),6.6vw)}}
+@media (min-width:761px) and (max-width:1400px){.g1 .g-kami::after{--kb:.3}}
 .g2{width:min(960px,80%);margin:var(--a1) 0 0 auto}
 .g2 .g-kami::after,.g3 .g-kami::after{--kb:0!important}
 .g2 .g-dai{max-width:5.4em}
@@ -235,9 +239,10 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){pointer-events:none}
 .s-chiisai{position:absolute;inset:0;display:grid;place-content:center;opacity:0;font:800 72px/1 var(--mincho);font-feature-settings:"palt";pointer-events:none}
 .s-kami :focus-visible{outline-color:#fff}
 /* 穴へ入っていくところ（js/top.js が、行き先を決める） */
-.s-kami.hamaru{transition:transform .95s var(--suitsuku),box-shadow .95s var(--tomari);box-shadow:inset 1px 1px 0 rgb(255 255 255/.13),0 0 0 rgb(24 28 64/0),0 0 0 rgb(34 40 92/0),0 0 0 rgb(40 48 110/0)}
+.s-chiisai b{display:block}
+.s-kami.hamaru{transition:box-shadow .95s var(--tomari);box-shadow:inset 1px 1px 0 rgb(255 255 255/.13),0 0 0 rgb(24 28 64/0),0 0 0 rgb(34 40 92/0),0 0 0 rgb(40 48 110/0)}
 .s-kami .s-naka{transition:opacity .25s}.s-kami.hamaru .s-naka{opacity:0}
-.s-kami .s-chiisai{transition:opacity .3s .4s}.s-kami.hamaru .s-chiisai{opacity:1}
+.s-kami .s-chiisai{transition:opacity .25s .3s}.s-kami.hamaru .s-chiisai{opacity:1}
 
 /* ── 縦長の画面 ─────────────────────────────── */
 @media (max-aspect-ratio:9/10){
@@ -264,7 +269,7 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){pointer-events:none}
 }
 @media (max-width:760px){
   html:not(.chiisai) .atama::before{inset:0 0 -12px}
-  html:not(.gl) .men-a>a{pointer-events:none}
+  html:not(.gl) .men-a>a{visibility:hidden}
   .b-works{padding-top:0}
   .g-kami{padding:28px 22px 32px}
   .waku[data-kami]::after{--kb:.24}
@@ -287,6 +292,7 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){pointer-events:none}
   .dg-1{grid-row:auto}
   .dg-kami a,.dg-1 a{min-height:148px;padding:18px 20px 18px}.dg-1 a{min-height:176px}
   .dg-na{font-size:20px}.dg-1 .dg-na{font-size:26px}
+  .dg-bun{max-width:calc(100% - 92px)}
   .mi-atama{display:block}
   .mi{padding:24px 20px 26px}
   .mi1{width:auto;margin-top:var(--a6);padding:112px 20px 88px}.mi1::after{--kb:.14!important}
@@ -322,6 +328,29 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){pointer-events:none}
   .b-top{--mh:min(100svh - 318px,(100vw - 84px)*1.9)}
   .t-gyoumu{gap:0 14px}.t-gyoumu a{font-size:18px}
 }
+/* 横長の、中くらいの幅（タブレットの横など）。題の下に、業務と経歴を1段で */
+@media (min-width:761px) and (max-width:1263px) and (min-aspect-ratio:9/10){
+  .t-dai{top:92px}
+  .t-waki{left:var(--a3);top:144px;display:grid;grid-template-columns:auto 1fr;gap:0 clamp(24px,4vw,44px)}
+  .t-lead{grid-row:1/3;align-self:center;max-width:19em;line-height:1.75}
+  .t-gyoumu{margin-top:0}
+}
+@media (min-width:761px) and (max-width:959px) and (min-aspect-ratio:9/10){.t-gyoumu{gap:0 16px}.t-gyoumu a{font-size:18px}.t-lead{font-size:15px}}
+/* スマホを横に倒したとき。面を左いっぱいに、業務と経歴は右に */
+@media (max-height:520px) and (min-aspect-ratio:9/10){
+  .b-top{--mw:min(100vw - 250px,(100svh - 118px)*2.118);--mh:calc(var(--mw)/2.118);min-height:calc(100svh + 72vh)}
+  .b-top::before{display:block;height:100px}
+  .men-a{left:16px;top:100px}
+  html:not(.chiisai) .atama::before{inset:0}
+  .t-dai{left:16px;top:66px;transform:none;writing-mode:horizontal-tb;font-size:18px;font-feature-settings:"palt"}.t-dai::before,.t-waki::before{display:none}
+  .t-waki{display:contents}
+  .t-lead{position:absolute;left:16px;top:calc(108px + var(--mw)/2.118);max-width:calc(100vw - 160px);font-size:14px;line-height:1.6}
+  .t-gyoumu,.t-keireki{position:absolute;left:calc(16px + var(--mw) + 22px);right:12px}
+  .t-gyoumu{display:block;top:92px;margin:0}.t-gyoumu a{font-size:18px}
+  .t-keireki{display:block;top:232px;max-width:none;font-size:13px;line-height:1.6}
+  .t-tsugi{display:none}
+}
+@media (max-height:520px) and (min-width:800px) and (min-aspect-ratio:9/10){.t-lead{left:330px;top:69px;max-width:none;font-size:13px;white-space:nowrap}}
 @media (min-width:761px) and (max-aspect-ratio:9/10){
   .b-contact{--mw:min(100vw - 200px,(100svh - 240px)/1.8998)}
   .t-gyoumu a{font-size:22px}

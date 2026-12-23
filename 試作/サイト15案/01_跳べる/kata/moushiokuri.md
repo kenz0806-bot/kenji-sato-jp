@@ -1,0 +1,4 @@
+- 【読む側→意匠】`css/kihon.css` の `@media print`：`:root{--haba:100%}` のため、`.d-dai` の `calc(var(--haba)/var(--ji))` が約1ptになり、**紙で題が消える**（全ページ）。例：`.d-dai{font-size:24pt!important;max-width:none!important}`。読む側16ページは `css/yomu.css` で直した。業務の側とトップは、まだ。
+- 【読む側→意匠】`css/kihon.css` の `@media print`：A4の幅ではスマホの組み方が効くのに、`.b-hyou tbody` だけ `display:block` のまま戻らず、**表が1文字ずつの縦長になる**。例：`.b-hyou tbody{display:table-row-group!important}.b-hyou caption{display:table-caption!important}`。読む側は `css/yomu.css` で直した。表のある業務のページは、まだ。
+- 【読む側→意匠】同じく `@media print`：スマホの `.b-hyou tr>:is(td,th){padding-left:7.6em}`（札の分の余白）が紙でも残り、表の列が細くなる。例：`.b-hyou tr>:is(td,th){padding:1.6mm 3mm 1.6mm 0!important}`。読む側は `css/yomu.css` で直した。
+- 【読む側→意匠】`css/kihon.css` の `@media print` の `--haba:100%` は、`--haba` から高さや字の大きさを計算している図（全ページの頭の絵）を、紙でつぶす。例：`--haba:182mm;--m1:4.55mm`（A4の幅から、左右の余白14mmずつを引いた長さ）。読む側は `css/yomu.css` の `main` で直した。

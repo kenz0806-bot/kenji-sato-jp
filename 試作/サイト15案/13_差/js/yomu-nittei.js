@@ -35,7 +35,7 @@
   F.concat([S]).forEach(function (x) { x.addEventListener('change', miseru); });
   /* スマホ：時期ごとに開く。はじめは、期末から数値の確定まで */
   function hiraku(b, k) { b.querySelector('.nt-g').classList.toggle('tojita', !k); var u = b.querySelector('.nt-g button'); if (u) u.setAttribute('aria-expanded', String(k)); }
-  B.forEach(function (b, i) { var g = b.querySelector('.nt-gn'), u = d.createElement('button'); u.type = 'button'; u.setAttribute('aria-label', g.querySelector('b').textContent + 'の作業を開く'); u.addEventListener('click', function () { hiraku(b, b.querySelector('.nt-g').classList.contains('tojita')); }); g.appendChild(u); });
+  B.forEach(function (b, i) { var g = b.querySelector('.nt-gn'), u = d.createElement('button'); u.type = 'button'; u.setAttribute('aria-label', g.querySelector('h3').textContent + 'の作業を開く'); u.addEventListener('click', function () { hiraku(b, b.querySelector('.nt-g').classList.contains('tojita')); }); g.appendChild(u); });
   function kumi() { B.forEach(function (b, i) { hiraku(b, !sp.matches || i === 1); b.querySelector('.nt-g button').hidden = !sp.matches; }); }
   kumi(); sp.addEventListener('change', kumi);
   function tobu() { var m = /^#task-(\d+)$/.exec(location.hash); if (!m || !M[m[1]]) return; var r = M[m[1]]; if (r.hidden) { F[0].checked = true; S.value = ''; miseru(); } if (r._b === r.parentNode) hiraku(r._b, true); erabu(+m[1]); r.scrollIntoView({ block: 'center' }); }

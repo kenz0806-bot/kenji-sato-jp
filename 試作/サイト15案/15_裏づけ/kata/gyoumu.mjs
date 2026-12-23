@@ -29,7 +29,7 @@ const kumu = (men, o = {}) => {
   men.forEach(m => {
     if (m.li === undefined) tojiru(); else if (ima === undefined) out.push(`<${o.narabi || 'ol'} class="tsutsu"><li class="tsutsu">`); else if (m.li !== ima) out.push('</li><li class="tsutsu">');
     ima = m.li;
-    const s = `--a:${m.pc ? hachi(m.pc, G[0]) : 'auto'};--h:${m.sp ? hachi(m.sp, G[1]) : 'auto'}${m.st ? ';' + m.st : ''}`, t = m.tag || 'div';
+    const s = `--a:${m.pc ? hachi(m.pc, G[0]) : 'auto'};--h:${m.sp ? hachi(m.sp, G[1]) : 'auto'}${at && m.pc ? ';--y:' + m.pc[3] : ''}${at && m.sp ? ';--z:' + m.sp[3] : ''}${m.st ? ';' + m.st : ''}`, t = m.tag || 'div';
     out.push(`<${t}${H.at({ class: ['men', m.c, m.cls, !m.pc && 'sp-dake', !m.sp && 'pc-dake'].filter(Boolean).join(' '), style: s, 'aria-hidden': m.n ? undefined : 'true', ...m.at })}>${m.n || ''}</${t}>`);
   });
   tojiru(); const naka = out.join('\n');

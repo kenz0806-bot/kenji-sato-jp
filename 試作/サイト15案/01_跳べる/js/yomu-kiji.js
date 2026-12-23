@@ -10,7 +10,7 @@
     var na = $$('.i-na', e).map(function (x) { return x.textContent; }), aida = $$('.i-aida li', e), saisho = bun(e), K = $('#i-kekka'), moto = Y.nichi(2027, 4, 13), v = [0, 0, 2, 3, 3], mw = [0, 2, 1, 0], JUN = [3, 0, 1, 2];
     function egaku() {
       var w = [Math.max(0, v[1] - v[0]), v[2] - v[1], v[3] - v[2], v[4] - v[3]], m = Math.max.apply(0, w), n = -1; JUN.forEach(function (i) { if (w[i] === m && n < 0 && m) n = i; });
-      var u = innerWidth <= 900 ? 44 : (innerHeight < 820 ? 60 : 80), W = innerWidth <= 900 ? 110 : 190; e.style.setProperty('--u', Math.min(u, W / Math.max(1, m)).toFixed(1) + 'px');
+      var u = innerWidth <= 900 ? 44 : (innerHeight < 820 ? 60 : 80), W = innerWidth <= 900 ? 88 : 190; e.style.setProperty('--u', Math.min(u, W / Math.max(1, m)).toFixed(1) + 'px');
       e.classList.toggle('tobu', w.some(function (x, i) { return x < mw[i]; })); mw = w;
       aida.forEach(function (l, i) { l.style.setProperty('--d', w[i]); l.className = i === n ? 'nagai' : w[i] ? '' : 'zero'; $('.i-k b', l).textContent = w[i]; });
       $$('.i-d', e).forEach(function (b, i) { b.textContent = hi(moto + v[i]); });
@@ -101,7 +101,7 @@
     function kaishi(Y0, M, k) { return matsu(Y0 - k - 1, M) + 1; }                      // k 期前の、始まりの日
     function toshi() { var M = +m.value, t = Y.hizuke(kyou), a = [], s; for (s = t.y; s < t.y + 9; s++) if (matsu(s, M) >= kyou) a.push(s); a = a.slice(0, 7); var h = a.filter(function (z) { return kaishi(z, M, 2) > kyou; })[0]; y.innerHTML = a.map(function (z) { return '<option value="' + z + '"' + (z === h ? ' selected' : '') + '>' + z + '年' + M + '月期</option>'; }).join(''); }
     function dasu() { var M = +m.value, Z = +y.value; H.forEach(function (h, i) { h.innerHTML = hi(kaishi(Z, M, 3 - i), 1) + '<br>から1年'; }); var s = kaishi(Z, M, 2), mada = s > kyou;
-      Y.kaku(K, '<strong>N-2期は、' + hi(s, 1) + 'に' + (mada ? '始まります。' : '始まっています。') + '</strong> <span>' + (mada ? '期首より前に、会計処理の根拠を後からたどれるようにしておきます。' : B[0]) + '</span>'); }
+      Y.kaku(K, '<strong>N-2期は、' + hi(s, 1) + 'に' + (mada ? '始まります。' : '始まっています。') + '</strong> <span>' + B[mada ? 1 : 0] + '</span>'); }
     m.addEventListener('change', function () { toshi(); dasu(); TOBU.hazumu($$('.q-ki li', e)[1], 6); }); y.addEventListener('change', function () { dasu(); TOBU.hazumu($$('.q-ki li', e)[1], 6); }); toshi(); dasu();
   };
 

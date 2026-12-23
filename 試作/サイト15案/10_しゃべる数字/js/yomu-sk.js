@@ -11,7 +11,7 @@ window.KY.dougu('sk', function (z, o) {
   // 期限・目安までの日数（5章の表から）
   var SA = {}, t5 = d.getElementById('earnings-target'); if (t5) [].forEach.call(t5.parentNode.children, function (r) { SA[r.children[0].textContent.trim()] = r.children[3].textContent.trim(); });
   function sa(q) { return Object.keys(SA).filter(function (k) { return k.indexOf(q) === 0; }).map(function (k) { return SA[k]; }).filter(function (v, i, A) { return A.indexOf(v) === i; }).join('・'); }
-  var SAKI = { 13: ['決算短信の発表', '目安まで', '決算短信'], 14: ['会計監査報告', '期限まで', '会計監査報告'], 15: ['監査役会の監査報告', '期限まで', '監査役会の監査報告'], 19: ['総会資料のウェブサイト掲載', '期限まで', '総会資料'], 21: ['有価証券報告書などの提出', '期限まで', '有価証券報告書'] };
+  var SAKI = { 13: ['決算短信の発表', '決算短信'], 14: ['会計監査報告'], 15: ['監査役会の監査報告'], 19: ['総会資料のウェブサイト掲載', '総会資料'], 21: ['有価証券報告書などの提出', '有価証券報告書'] };
   // 近い順にたどる。dan は、何段先か
   function tadoru(n) { var J = [], m = S[n].tsugi.map(function (x) { return [x, 1]; }), mita = {}; while (m.length) { var q = m.shift(); if (mita[q[0]]) continue; mita[q[0]] = q[1]; J.push(q[0]); S[q[0]].tsugi.forEach(function (x) { m.push([x, q[1] + 1]); }); } return { J: J.sort(function (a, b) { return a - b; }), dan: mita }; }
   function kaku(n) {
@@ -20,7 +20,7 @@ window.KY.dougu('sk', function (z, o) {
     B.forEach(function (b) { var k = q.dan[b.dataset.no]; b.classList.toggle('is-teru', !!k); b.style.setProperty('--j', k || 0); });
     R.forEach(function (r) { r.classList.toggle('is-moto', no(r) === n); r.classList.toggle('is-saki', !!q.dan[no(r)]); });
     o.$('[data-sk-n]').textContent = 'No.' + n + '　' + s.na + '（' + s.hi + '・' + s.dare + '）'; U.textContent = '';
-    q.J.filter(function (k) { return SAKI[k]; }).forEach(function (k) { var l = U.appendChild(d.createElement('li')), a = l.appendChild(d.createElement('a')); a.href = '#task-' + k; a.textContent = 'No.' + k + ' ' + SAKI[k][0]; l.appendChild(d.createElement('b')).textContent = SAKI[k][1] + sa(SAKI[k][2]); });
+    q.J.filter(function (k) { return SAKI[k]; }).forEach(function (k) { var l = U.appendChild(d.createElement('li')), a = l.appendChild(d.createElement('a')); a.href = '#task-' + k; a.textContent = 'No.' + k + ' ' + SAKI[k][0]; l.appendChild(d.createElement('b')).textContent = (k === 13 ? '目安まで' : '期限まで') + sa(SAKI[k][1] || SAKI[k][0]); });
     var oo = q.J.length ? 'No.' + n + 'の結果は、' + q.J.length + 'つの作業で使います。' : '表に、次に使う作業は書いてありません。';
     o.dasu({ suji: q.J.length, tani: 'つの作業', o: oo, bun: '見本の決算日程表で、No.' + n + ' ' + s.na + '（' + s.hi + '）を選びました。' + (q.J.length ? 'たどれる作業は、No.' + q.J.join('、') + 'です。' : oo) });
   }
@@ -28,7 +28,7 @@ window.KY.dougu('sk', function (z, o) {
   o.$('[data-sk]').addEventListener('keydown', function (e) { var k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key], i = B.indexOf(d.activeElement); if (!k || i < 0) return; e.preventDefault(); var b = B[(i + k + 22) % 22]; b.focus(); b.click(); });
   kaku(6);
 
-  var oya = d.querySelector('#s3 .b-toi'), T = $$('.t', oya), A = {}; if (!oya) return;
+  var oya = d.querySelector('#s3 .b-toi'), T = $$('.t', oya), A = {};
   R.forEach(function (r) { r.children[3].textContent.split(/、|（/).forEach(function (x) { x = x.replace(/[）\s].*$/, '').replace(/^子会社.*/, '子会社'); if (x) (A[x] = A[x] || []).push(r); }); });
   var N = Object.keys(A).filter(function (k) { return A[k].length > 1; });
   KY.narabi(oya, '担当と並べ方', [

@@ -41,14 +41,14 @@
     return this;
   };
   // h 行の高さ、lh 立っているときの1段の高さ。動いているあいだは true
-  Gyo.prototype.egaku = function (h, dt, lh, hitotsu) {      // hitotsu は、1段目に続きの語を入れない
+  Gyo.prototype.egaku = function (h, dt, lh) {      // this.hitotsu なら、1段目に続きの語を入れない
     var L = this.el.length, ug = false; if (this.ma) h -= Math.min(this.ma, h * .12); lh = lh || h / L;
     for (var i = 0; i < L; i++) {
       var hi = L === 1 ? h : i ? hasami(h - i * lh, 0, lh) : Math.min(h, lh), ws = this.ws[i], sx, y = i * lh; if (!ws || !ws.length) continue;
       if (i) sx = this.W / ws[0];
       else {
         var ii = 1.9 * hi / 100, k = 0, s = 1e9;
-        for (var j = 0; j < (hitotsu ? 1 : ws.length); j++) { var q = Math.abs(Math.log(this.W / ws[j] / ii)) - (j === this.k ? .1 : 0); if (q < s) { s = q; k = j; } }
+        for (var j = 0; j < (this.hitotsu ? 1 : ws.length); j++) { var q = Math.abs(Math.log(this.W / ws[j] / ii)) - (j === this.k ? .1 : 0); if (q < s) { s = q; k = j; } }
         var t = Math.log(this.W / ws[k]);
         if (this.k < 0 || !dt || !ugoki()) { this.x = t; this.v = 0; }
         else { var n = Math.ceil(dt / .008), q2 = dt / n; for (var m = 0; m < n; m++) { this.v += (300 * (t - this.x) - 31 * this.v) * q2; this.x += this.v * q2; } if (Math.abs(t - this.x) < .0006 && Math.abs(this.v) < .004) { this.x = t; this.v = 0; } else ug = true; }
@@ -147,7 +147,8 @@
       var h = Math.min(z.H, sh - z.Y, Math.max(this.h2, z.D + z.H - y - z.Y)); if (i < N - 1) h = Math.min(h, r[i + 1].Y - z.Y); h = Math.max(h, e[i]); z.h = h;
       var tr = Math.abs(z.Y - S) > .05 ? 'translate3d(0,' + (z.Y - S).toFixed(2) + 'px,0)' : '', m = Math.max(0, z.b) * Math.min(8, h * .22);
       if (z._tr !== tr) z.g.style.transform = z._tr = tr; var hs = h.toFixed(2) + 'px'; if (z._h !== hs) z.k.style.height = z._h = hs; var ms = m.toFixed(1) + 'px'; if (z._m !== ms) z.k.style.setProperty('--m', z._m = ms);
-      var dan = z.L > 1 && f > .02, ha = h - Math.max(m, 7 * f); if (z.Y < vh + 5 && z.Y + h > -5 && z.gyo.egaku(ha, dt, dan ? maze(z.H / z.L, ha / z.L, f) : z.H / z.L, dan && f > .4)) ug = true;
+      var dan = z.L > 1 && f > .02, ha = h - Math.max(m, 7 * f); z.gyo.hitotsu = dan && f > .4;
+      if (z.Y < vh + 5 && z.Y + h > -5 && z.gyo.egaku(ha, dt, dan ? maze(z.H / z.L, ha / z.L, f) : z.H / z.L)) ug = true;
       if (i === ka && this.ki) { var s = this.ki.style; if (g < 1) s.visibility = 'hidden'; else { s.visibility = 'visible'; s.top = (z.Y + h).toFixed(2) + 'px'; s.height = g.toFixed(2) + 'px'; this.ki.firstElementChild.style.transform = 'translateY(' + ((g - this.g0) / 2).toFixed(2) + 'px)'; } }
     }
     this.c = c; return ug;

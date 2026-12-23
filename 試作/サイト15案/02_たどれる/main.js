@@ -1,4 +1,4 @@
-// 佐藤健司公認会計士事務所がいれば、底まで、たどれる。
+// 数字の穴を、底まで下りる
 // 数字の穴をくぐって、内訳 → 倉庫 → 現物 → 期限 → 人 へ潜り、最後に一気に地上へ戻る。
 import * as THREE from './three.module.min.js';
 import { solid, wall, plug, tunnel, outline, bounds, setNumber } from './solid.js';
@@ -142,7 +142,7 @@ function phrases(s) { // 文節らしい所で分ける：句読点の後と、�
 }
 function writeWall() {
   if (!carve.g) return;
-  const g = carve.g, W = 2048, H = 1024, lines = [], words = phrases(rest.value.trim() || '底まで、たどれる。'), per = innerWidth < 760 ? max(7, min(10, max(...words.map(w => w.length)))) : 14;
+  const g = carve.g, W = 2048, H = 1024, lines = [], words = phrases(rest.value.trim() || $('h1 .ans').textContent), per = innerWidth < 760 ? max(7, min(10, max(...words.map(w => w.length)))) : 14;
   for (let w of words) { // 行に詰める。長い文節だけ途中で割る（句読点や小さい字は行頭に置かない）
     const k = lines.length - 1; if (k >= 0 && lines[k].length + w.length <= per) { lines[k] += w; continue; }
     while (w.length > per) { let n = Math.ceil(w.length / Math.ceil(w.length / per)); while (n > 1 && NOHEAD.test(w[n])) n--; lines.push(w.slice(0, n)); w = w.slice(n); }

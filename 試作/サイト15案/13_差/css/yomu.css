@@ -1,7 +1,8 @@
 /* 13　読む側（代表ノート・記事・見本・お知らせ・サイトマップ・404）
    光 → 頭 → 本文の版 → くり返し使う組み立て → 終わり → スマホ
    ページごとの絵は css/yomu-e.css、図と道具は css/yomu-zu.css、見本と一覧は css/yomu-hoka.css */
-:root { --akari: var(--ji); --beni-usu: #e3ced3; --m: max(48px, calc((100% - 18 * var(--r)) / 2)); --mv: max(48px, calc((100vw - 18 * var(--r)) / 2)); }
+/* 色は、土台の変数から作る。線は、壁の上（--hs）と、光の上（--hk）で、濃さだけを変える */
+:root { --akari: var(--ji); --beni-usu: color-mix(in srgb, var(--beni) 50%, var(--shiro)); --shirushi-gk: color-mix(in srgb, var(--midori-sen) 45%, var(--sumi)); --shirushi-mk: color-mix(in srgb, var(--beni-sen) 45%, var(--sumi)); --hs3: color-mix(in srgb, var(--ji-shiro) 30%, transparent); --hs5: color-mix(in srgb, var(--ji-shiro) 50%, transparent); --hs8: color-mix(in srgb, var(--ji-shiro) 80%, transparent); --m: max(48px, calc((100% - 18 * var(--r)) / 2)); --mv: max(48px, calc((100vw - 18 * var(--r)) / 2)); }
 main.m { padding-top: 0; word-break: auto-phrase; }
 h-n { white-space: nowrap; }
 :is(h-n, td, .b-shutten) > a { padding-block: 15px; } :is(h-n, td, .b-shutten) > a[data-soto]::after { bottom: calc(.5em + 15px); }
@@ -13,22 +14,25 @@ summary { text-wrap: balance; } .k-soe { text-wrap: pretty; } .b-shutten { text-
 .y-sagasu details:not([open])::details-content { visibility: visible; }
 
 /* ───────── 光 ─────────
-   凹凸の絵は壁に止めたまま、光だけが動く。遠い側のふちほど、ぼける */
+   凹凸の絵は壁に止めたまま、光だけが動く。遠い側のふちほど、ぼける。まわりの壁には、明かりがうっすらこぼれる（::before） */
 .hk {
-  --x: 0px; --y: 0px; --dx: 0px; --dy: 0px; --bl: 2px; --br: 5px; --bt: 2.5px; --bb: 3.5px;
+  --x: 0px; --y: 0px; --dx: 0px; --dy: 0px; --bl: 2px; --br: 5px; --bt: 2.5px; --bb: 3.5px; --hc: var(--hi-g); --ko: 110px; --kk: 22%;
   position: absolute; z-index: -1; pointer-events: none; left: calc(var(--m) + var(--x)); top: var(--y); width: var(--w, auto); height: var(--h, auto);
-  mix-blend-mode: plus-lighter; background-blend-mode: multiply; background-color: var(--hi-g);
-  background-image: url(../img/hidari.webp), radial-gradient(130% 130% at 38% 34%, #fff 46%, #dedede);
+  mix-blend-mode: plus-lighter; transform: translate(var(--dx), var(--dy));
+}
+.hk::before { content: ""; position: absolute; inset: 7px; border-radius: inherit; box-shadow: 0 0 var(--ko) color-mix(in srgb, var(--hc) var(--kk), transparent); }
+.hk::after {
+  content: ""; position: absolute; inset: 0; background-blend-mode: multiply; background-color: var(--hc);
+  background-image: url(../img/hidari.webp), radial-gradient(130% 130% at 38% 34%, #fff 46%, #e8e8e8);
   background-size: 640px, 100% 100%; background-position: calc(0px - var(--mv) - var(--x) - var(--dx)) calc(0px - var(--y) - var(--dy)), 0 0;
-  transform: translate(var(--dx), var(--dy));
   -webkit-mask: linear-gradient(90deg, transparent, #000 var(--bl), #000 calc(100% - var(--br)), transparent), linear-gradient(transparent, #000 var(--bt), #000 calc(100% - var(--bb)), transparent); -webkit-mask-composite: source-in;
   mask: linear-gradient(90deg, transparent, #000 var(--bl), #000 calc(100% - var(--br)), transparent), linear-gradient(transparent, #000 var(--bt), #000 calc(100% - var(--bb)), transparent); mask-composite: intersect;
 }
-.hk.m { --bl: 5px; --br: 2px; background-color: var(--hi-m); background-image: url(../img/migi.webp), radial-gradient(130% 130% at 62% 34%, #fff 46%, #dedede); }
-.hk.maru { border-radius: 50%; -webkit-mask: radial-gradient(closest-side, #000 calc(100% - 4px), transparent); mask: radial-gradient(closest-side, #000 calc(100% - 4px), transparent); }
+.hk.m { --bl: 5px; --br: 2px; --hc: var(--hi-m); } .hk.m::after { background-image: url(../img/migi.webp), radial-gradient(130% 130% at 62% 34%, #fff 46%, #e8e8e8); }
+.hk.maru { border-radius: 50%; } .hk.maru::after { -webkit-mask: radial-gradient(closest-side, #000 calc(100% - 4px), transparent); mask: radial-gradient(closest-side, #000 calc(100% - 4px), transparent); }
 .ya, .y-ba { --hi-g: var(--hi-g-dai); --hi-m: var(--hi-m-dai); }
 /* 光の上の字は墨、壁の上の字は白 */
-.sumi { --ji: var(--sumi); --ji2: #3b3833; --sen: rgb(66 63 60 / .5); --waku: var(--sumi); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); color: var(--ji); }
+.sumi { --ji: var(--sumi); --ji2: var(--sumi2); --sen: var(--sen-iro); --waku: var(--sumi); --shirushi-g: var(--shirushi-gk); --shirushi-m: var(--shirushi-mk); color: var(--ji); }
 
 /* ───────── 字の大きさ ───────── */
 .j1 { font-size: clamp(26px, 3.2vw, 46px); line-height: 1.46; letter-spacing: -.018em; font-feature-settings: "palt"; font-weight: 400; text-wrap: balance; }

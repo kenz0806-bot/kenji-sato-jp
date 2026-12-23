@@ -156,17 +156,23 @@ function wakeru(naka, w) {
 // 仕上げ：page の返り値は、かならずこれを通す。
 //   章の頭の面を敷き、相談の入口の1文を、軸ぞろえにする。o.shou に節の id の並びを渡すと、面を敷く章を自分で選べる（[] で無し）
 export function shiage(html, H, o = {}) {
-  const zoroe = s => sokubun(H.nb(s)), ow = (m, a, b) => /[^\x00-\x7f]/.test(a) ? `<span class="ow">${a}</span>${b}` : m;
+  // 段落の終わりは、文節のまま次の行へ移る（4字以上。長すぎる文節は、終わりの4字だけ）。英語の語と、短い文には付けない
+  const zoroe = s => sokubun(H.nb(s)), ow = (m, a, b) => {
+    const c = [...a]; if (c.length < 6 || /[&;]/.test(c.slice(-14).join(''))) return m;
+    const L = H.kiru(c.slice(-30).join('')), nagai = /<\/p>$/.test(b) ? 12 : 8; let t = ''; while (L.length && [...t].length < 4) t = L.pop() + t;
+    if ([...t].length > nagai) t = c.slice(-4).join('').split(/[\s　]/).pop(); if (!/[^\x00-\x7f]/.test(t) || /^\s|[a-z]{4}/i.test(t.slice(0, 4)) || /[a-z]$/i.test(a.slice(0, a.length - t.length)) && /^[a-z]/i.test(t)) return m;
+    return `${a.slice(0, a.length - t.length)}<span class="ow">${t}</span>${b}`;
+  };
   return shou(String(html), H._p, H, o.shou)
     .replace(/<section class="d-cta"[\s\S]*?<\/section>/, m => m      // 相談の入口の1文は、先に軸ぞろえにする
       .replace(/<span class="s-dai">([^<]*、[^<]*)<\/span>/, (a, s) => `<span class="s-dai c-dai">${zoroe(s)}</span>`)
       .replace(/<p class="r-state">([^<]*、[^<]*)<\/p>/, (a, s) => `<p class="r-state c-dai">${zoroe(s)}</p>`))
-    .replace(/<(p|dt|dd)>([^<]{0,5}<a\b[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>[^<]{0,5})<\/\1>/g, '<$1 class="p-a">$2</$1>')      // リンクだけの行は、押せる高さを持つ
+    .replace(/<(p|dt|dd)((?:\s+id="[^"]*")?)>([^<]{0,5}<a\b[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>[^<]{0,5})<\/\1>/g, '<$1$2 class="p-a">$3</$1>')      // リンクだけの行は、押せる高さを持つ
     .replace(/(<figure\b[^>]*?) role="group"([^>]*>(?:(?!<\/figure>)[\s\S])*<figcaption)/g, '$1$2')      // 説明のある図は、そのまま図として読まれる
     .replace(/(<div class="d-hon"[\s\S]*)$/, m => m.replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" '))      // 下の写真は、近づいてから読む
     .replace(/>([^<>]*（(?:PDF|A4)[^<>（）]{0,12}）[^<>]*)</g, (m, x) => `>${x.replace(/（(?:PDF|A4)[^（）]{0,12}）/g, k => `<span class="ow">${k}</span>`)}<`)      // 札は、途中で折らない
-    .replace(/([^<>\s&;]{4})(<br\b)/g, ow)
-    .replace(/([^<>\s&;]{4})((?:<\/(?:a|strong|b|em|small|span|time)>)*<\/(?:p|li|dd|figcaption|blockquote)>)/g, ow)      // 段落の終わりの4字は、離れない（英語の語は切らない）
+    .replace(/([^<>\n]+)(<br\b)/g, ow)
+    .replace(/([^<>\n]+)((?:<\/(?:a|strong|b|em|small|span|time)>)*<\/(?:p|li|dd|figcaption|blockquote)>)/g, ow)
     .replace(/<(p|dd|li)(\s[^>]*)?>((?:(?!<\/?(?:p|dd|li|div|ul|ol|dl|dt|figure|table|details|h\d)\b)[\s\S])*)<\/\1>/g, (m, t, z = '', naka) => {      // 短い文は、文節で折る。長い段落は、行の右端がそろうほうを取る
       const L = naka.split(/<br\b[^>]*>/).map(x => moji(x).length); if (Math.max(...L) > 46 || Math.max(...L) < 9) return m;
       return `<${t}${/\bclass="/.test(z) ? z.replace(/\bclass="/, 'class="mj ') : z + ' class="mj"'}>${naka}</${t}>`;

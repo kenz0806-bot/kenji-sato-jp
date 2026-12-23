@@ -33,7 +33,7 @@
     kawatta: function (p) {
       if (okuri) scrollTo(0, Math.round(p * R));
       // 紙が、文字の上へひろがる。覆われた文字は、もう触れない
-      var o = 1 - ORI.nameraka(.16, .5, p); mon.style.opacity = o; mon.style.visibility = o <= 0 ? 'hidden' : ''; H.classList.toggle('susunda', p > .4); tsu.classList.toggle('hirakikake', p > .03); butai.style.setProperty('--kura', ORI.nameraka(.1, .8, p).toFixed(3));
+      var o = 1 - ORI.nameraka(.16, .5, Math.max(p, scrollY / R)); mon.style.opacity = o; mon.style.visibility = o <= 0 ? 'hidden' : ''; H.classList.toggle('susunda', p > .4); tsu.style.setProperty('--fuda', Math.max(0, 1 - p / .03).toFixed(2)); butai.style.setProperty('--kura', ORI.nameraka(.1, .8, p).toFixed(3));
     },
     owatta: function (p) { okuri = false; },
     shin: { hiita: function (p) { tameshi = null; okuri = false; scrollTo(0, Math.round(p * R)); }, hanashita: function (a) { okuru(a ? 1 : 0, 5); }, oshita: function () { okuru(S.p < .5 ? 1 : 0); }, oku: function (p) { okuru(p, 8); } }

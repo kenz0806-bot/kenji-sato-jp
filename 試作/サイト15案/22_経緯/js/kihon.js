@@ -74,18 +74,18 @@
   KI.iku = function (id) { var e = id && d.getElementById(id); if (!e) return; KS.hiraku(e); e.scrollIntoView({ behavior: KS.ugoki() ? 'smooth' : 'auto', block: 'start' }); try { history.replaceState(null, '', '#' + encodeURIComponent(id)); } catch (x) { /* 置き場所によっては使えない */ } };
 
   // ── 帯：12本の細いたて糸に、読んだ分だけ段が入る ───────────────────
-  var OBI = { k: ['#a79c8a', '#7b7061'], s: ['#57514c', '#2f2b28'], m: ['#8f7aa4', '#5f4d71'] };
+  var OBI = { k: ['#c9cfda', '#8d95a5'], s: ['#3c404b', '#14161c'], m: ['#6c50ff', '#3f24c4'] };
   // 帯の絵を1枚に描く。ma 糸の間隔、dn 1段の高さ、n 段の数、iro 段の色（文字列）、yoko 横向き
   KI.obiE = function (o) {
     var qp = Math.min(3, window.devicePixelRatio || 1), w = 12 * o.ma, h = o.n * o.dn, c = ITO.cvs((o.yoko ? h : w) * qp, (o.yoko ? w : h) * qp), g = c.getContext('2d'), j, k; if (o.yoko) g.setTransform(0, qp, qp, 0, 0, 0); else g.scale(qp, qp);
-    g.fillStyle = '#6d6356'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#5b6272'; g.fillRect(0, 0, w, h);
     for (j = 0; j < o.n; j++) {
       var I = OBI[o.zenbu || o.iro[j]] || OBI.k, y = j * o.dn, ue = o.ue(j), G = g.createLinearGradient(0, y, 0, y + o.dn); G.addColorStop(0, I[0]); G.addColorStop(.35, I[0]); G.addColorStop(1, I[1]); g.fillStyle = G; g.fillRect(0, y + o.dn * .05, w, o.dn * .9);
-      for (k = 0; k < 12; k++) if (ue[k]) { var x = (k + .5) * o.ma, b = o.ma * .40, T = g.createLinearGradient(x - b, 0, x + b, 0); T.addColorStop(0, '#fffaf0'); T.addColorStop(.45, '#f3ecdd'); T.addColorStop(1, '#bdb29d'); g.fillStyle = 'rgba(40,30,20,.35)'; g.fillRect(x - b * .8, y - .2, b * 2.1, o.dn + .5); g.fillStyle = T; g.fillRect(x - b, y - .35, b * 2, o.dn + .7); }
+      for (k = 0; k < 12; k++) if (ue[k]) { var x = (k + .5) * o.ma, b = o.ma * .40, T = g.createLinearGradient(x - b, 0, x + b, 0); T.addColorStop(0, '#ffffff'); T.addColorStop(.45, '#eff2f7'); T.addColorStop(1, '#aeb6c5'); g.fillStyle = 'rgba(14,17,36,.38)'; g.fillRect(x - b * .8, y - .2, b * 2.1, o.dn + .5); g.fillStyle = T; g.fillRect(x - b, y - .35, b * 2, o.dn + .7); }
     }
     return c;
   };
-  KI.tateE = function (g, ma, h, y0) { for (var k = 0; k < 12; k++) { var x = (k + .5) * ma, b = ma * .30, G = g.createLinearGradient(x - b, 0, x + b * 1.9, 0); G.addColorStop(0, '#efe8d9'); G.addColorStop(.5, '#d9cfbb'); G.addColorStop(.52, 'rgba(70,55,35,.20)'); G.addColorStop(1, 'rgba(70,55,35,0)'); g.fillStyle = G; g.fillRect(x - b, y0 || 0, b * 3, h - (y0 || 0)); } };
+  KI.tateE = function (g, ma, h, y0) { for (var k = 0; k < 12; k++) { var x = (k + .5) * ma, b = ma * .30, G = g.createLinearGradient(x - b, 0, x + b * 1.9, 0); G.addColorStop(0, '#f0f3f8'); G.addColorStop(.5, '#c6cdd9'); G.addColorStop(.52, 'rgba(28,34,60,.20)'); G.addColorStop(1, 'rgba(28,34,60,0)'); g.fillStyle = G; g.fillRect(x - b, y0 || 0, b * 3, h - (y0 || 0)); } };
 
   // 読む所の位置（px）と、帯の段の対応。節ごとに、まっすぐ割り当てる
   function taiou(hon) {
@@ -102,10 +102,10 @@
     }
     function egaku() {
       if (E) {
-        g.setTransform(qp, 0, 0, qp, 0, 0); g.clearRect(0, 0, 84, H); KI.tateE(g, 7, H); var h = ima * dn; if (h > .5) { var b = E.width / 84; g.drawImage(E, 0, 0, E.width, h * b, 0, 0, 84, h); g.fillStyle = 'rgba(46,34,22,.30)'; g.fillRect(0, h, 84, 1.5);
+        g.setTransform(qp, 0, 0, qp, 0, 0); g.clearRect(0, 0, 84, H); KI.tateE(g, 7, H); var h = ima * dn; if (h > .5) { var b = E.width / 84; g.drawImage(E, 0, 0, E.width, h * b, 0, 0, 84, h); g.fillStyle = 'rgba(18,22,40,.30)'; g.fillRect(0, h, 84, 1.5);
           if (era) { var a = Math.floor(era[0]) * dn, z = Math.min(ima, Math.ceil(era[1])) * dn; if (z > a) g.drawImage(M, 0, a * b, M.width, (z - a) * b, 0, a, 84, z - a); }
           if (fure >= 0 && fure < ima) { var y = Math.floor(fure) * dn; g.drawImage(E, 0, y * b, E.width, dn * b, -3, y - 2, 90, dn + 4); } }
-        if (shiori > ima + 1) { g.fillStyle = '#76618A'; g.fillRect(0, shiori * dn, 84, 2); }
+        if (shiori > ima + 1) { g.fillStyle = '#5B3DF5'; g.fillRect(0, shiori * dn, 84, 2); }
       } else if (Es) { gs.setTransform(qp, 0, 0, qp, 0, 0); gs.clearRect(0, 0, cs.width, 10); var w = ima / Z.n * root.clientWidth, s = Es.width / root.clientWidth; if (w > 1) gs.drawImage(Es, 0, 0, w * s, Es.height, 0, 0, w, 10); }
     }
     function yomu() { saki = kagiru(T.dan(scrollY + innerHeight * .42), 0, Z.n); if (scrollY + innerHeight > d.documentElement.scrollHeight - 4) saki = Z.n; }
@@ -141,7 +141,7 @@
     if (I) qq('.d-cta a[href*="contact.html"], .z-soudan a, [data-soudan-iriguchi]').forEach(function (a) { I.observe(a); });
   }
   // 題のアイコン：このページの織り図。読み進んだ分だけ、紫になる
-  function favicon(w) { if (!Z.n) return; var c = ITO.cvs(48, 48), g = c.getContext('2d'), l = q('link[rel="icon"]'); g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, 48, 48); for (var j = 0; j < 12; j++) { g.fillStyle = j < Math.round(w * 12) ? '#76618a' : '#2b2826'; KI.ue(j).forEach(function (u, k) { if (u) g.fillRect(k * 4, j * 4, 4, 4); }); } try { if (l) { l.type = 'image/png'; l.href = c.toDataURL(); } } catch (e) { /* そのままの印で */ } }
+  function favicon(w) { if (!Z.n) return; var c = ITO.cvs(48, 48), g = c.getContext('2d'), l = q('link[rel="icon"]'); g.fillStyle = '#fcfdfe'; g.fillRect(0, 0, 48, 48); for (var j = 0; j < 12; j++) { g.fillStyle = j < Math.round(w * 12) ? '#5B3DF5' : '#1B1D24'; KI.ue(j).forEach(function (u, k) { if (u) g.fillRect(k * 4, j * 4, 4, 4); }); } try { if (l) { l.type = 'image/png'; l.href = c.toDataURL(); } } catch (e) { /* そのままの印で */ } }
 
   // ── 全ページの一覧と、探す ─────────────────────────────
   function menyu() {
@@ -169,8 +169,14 @@
 
   // 字の布は、要るページだけ読む
   function jinuno() { var x = q('[data-jinuno]') && tsukuru('script', '', d.body); if (x) x.src = q('script[src*="js/kihon.js"]').getAttribute('src').replace('kihon.js', 'jinuno.js'); }
+  // 戻ってきた時：開いていた所を、開いたままにする（高さが変わらないので、元の場所へ戻れる）
+  function oboeru() {
+    var K = 'aita-' + root.getAttribute('data-p'), L = qq('main details'), N = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    try { if (N && N.type === 'back_forward') (sessionStorage.getItem(K) || '').split(',').forEach(function (i) { if (i && L[i]) L[i].open = true; }); } catch (e) { /* 覚えられない所では、閉じたまま */ }
+    addEventListener('pagehide', function () { try { sessionStorage.setItem(K, L.map(function (x, i) { return x.open ? i : ''; }).filter(String).join(',')); } catch (e) { /* 同じ */ } });
+  }
   function hajime() {
-    var at = q('.d-atama:not([data-nuno="nashi"])'), hon = q('[data-yomu]'); qq('.s2[data-setsu]').forEach(function (s, i) { KI.kireme(s, i); });
+    oboeru(); var at = q('.d-atama:not([data-nuno="nashi"])'), hon = q('[data-yomu]'); qq('.s2[data-setsu]').forEach(function (s, i) { KI.kireme(s, i); });
     menyu(); atamaUgoki(); yukisaki(); jinuno(); if (hon && Z.n && Z.s.length) KI.obi(hon); favicon(0);
     if (at) KI.atama(at).then(function () { window.__ready = true; }, function () { window.__ready = true; }); else if (!q('.t-atama')) window.__ready = true;
   }

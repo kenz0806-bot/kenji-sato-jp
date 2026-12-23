@@ -34,23 +34,26 @@ if (zenbu || opt.includes('--naka')) {
   const nai = kiroku.filter(f => !aru(path.join(dir, f))); nai.length ? warui('いまのサイトにあるのに、無くなったファイル', nai) : yoi(`いまのサイトのファイル ${kiroku.length}件は、全部同じ場所にある`);
   const T = {}, ids = {}, OLD = {}; for (const f of PG) { T[f] = aru(path.join(dir, f)) ? yomu(path.join(dir, f)) : ''; OLD[f] = yomu(path.join(moto, f)); ids[f] = new Set([...kezuru(T[f]).matchAll(/\sid="([^"]+)"/g)].map(m => moji(m[1]))); ids[f].add('top'); }
   // 検索の情報：1文字ずつ同じか（共有の絵の住所と説明だけは、新しくなってよい）
-  const chigau = [], jl = [], oga = [];
+  const chigau = [], jl = [], uwa = [];
+  // 構造化データは、いまのまま か、上乗せ（honban.mjs --uwanose）の直しだけ なら、よし。公開する日は、書き出したトップの更新日から読む
+  const JLD = /<script type="application\/ld\+json">[\s\S]*?<\/script>/g, hi = (/"dateModified":"(\d{4}-\d\d-\d\d)T00:00:00\+09:00"/.exec(atama(T['index.html'] || '')) || [])[1] || '', U = (await import('./uwanose.mjs')).uwanose({ moto, hi });
   for (const f of PG) {
     const a = atama(OLD[f]), b = atama(T[f]), dai = h => (/<title>([\s\S]*?)<\/title>/.exec(h) || [])[1]; if (dai(a) !== dai(b)) chigau.push(`${f} 題`);
     const A = TAGS(a), B = TAGS(b), k = o => o.name || o.property || (/^(canonical|alternate)$/.test(o.rel || '') ? 'link:' + o.rel : ''), REN = /^(description|robots|format-detection|google-site-verification|msvalidate\.01|link:canonical|link:alternate)$|^(og|twitter|article|profile):/;
     for (const x of A.filter(x => REN.test(k(x)))) { const y = B.filter(z => k(z) === k(x)), v = o => o.content ?? o.href; if (!y.length) chigau.push(`${f} ${k(x)} が無い`); else if (y.length > A.filter(z => k(z) === k(x)).length) chigau.push(`${f} ${k(x)} が二重`); else if (!y.some(z => v(z) === v(x))) { if (/image/.test(k(x))) { if (/image$/.test(k(x))) { const g = v(y[0]).replace(SITE, '').replace(/\?.*/, ''); if (!aru(path.join(dir, g))) chigau.push(`${f} 共有の絵が無い ${g}`); } } else chigau.push(`${f} ${k(x)}`); } }
     for (const y of B.filter(x => REN.test(k(x)))) if (!A.some(x => k(x) === k(y))) chigau.push(`${f} ${k(y)} が余計`);
-    const J = h => (h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || []).map(x => x.replace(/<\/?script[^>]*>/g, '')); const ja = J(OLD[f]), jb = J(T[f]); if (ja.length !== jb.length || ja.some((x, i) => JSON.stringify(JSON.parse(x)) !== JSON.stringify(JSON.parse(jb[i])))) jl.push(f);
+    const J = h => (h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) || []).map(x => x.replace(/<\/?script[^>]*>/g, '')); const ja = J(OLD[f]), jb = J(T[f]); const onaji = (p, q) => { try { return p.length === q.length && p.every((x, i) => JSON.stringify(JSON.parse(x)) === JSON.stringify(JSON.parse(q[i]))); } catch { return false; } }; if (!onaji(ja, jb)) (onaji(J(U.jld(f, atama(OLD[f]).match(JLD) || []).join('\n')), jb) ? uwa : jl).push(f);
   }
-  chigau.length ? warui('検索の情報がちがう', chigau) : yoi(`題・説明・canonical・robots・OGP・所有者の確認・フィードは、${PG.length}ページとも同じ`); jl.length ? warui('構造化データがちがう', jl) : yoi('構造化データは、全ページ同じ');
+  chigau.length ? warui('検索の情報がちがう', chigau) : yoi(`題・説明・canonical・robots・OGP・所有者の確認・フィードは、${PG.length}ページとも同じ`); jl.length ? warui('構造化データがちがう', jl) : yoi(uwa.length ? `構造化データは、上乗せの直し（${uwa.length}ページ）のほかは、同じ` : '構造化データは、全ページ同じ');
   // 文：いまのページの本文のかたまりが、新しいページに全部あるか（正本を通さず、HTML どうしを直接くらべる）
-  const MUSHI = /^(目次|もくじ|この記事の目次|このページの目次|閉じる|開く|コピー|本文へ|メニュー|ページの先頭へ|前へ|次へ)$/; let n0 = 0; const ochi = [], lo = [], io = [], top = [];
+  const MUSHI = /^(目次|もくじ|この記事の目次|このページの目次|閉じる|開く|コピー|本文へ|メニュー|ページの先頭へ|前へ|次へ)$/; let n0 = 0; const ochi = [], lo = [], io = [], top = [], kazari = [];
   for (const f of PG) {
     const Z = tsume(T[f].replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '')), mita = new Set();
-    for (const { s, fushi } of katamari(main(OLD[f]))) { if (MUSHI.test(s) || mita.has(s)) continue; mita.add(s); n0++; if (Z.includes(s) || Z.includes(s.replace(/^\d\d|\d\d$/g, ''))) continue; const nai = fushi.filter(x => !Z.includes(x) && !Z.includes(x.replace(/^\d\d|\d\d$/g, ''))); if (nai.length) (f === 'index.html' ? top : ochi).push(`${f}「${nai[0].slice(0, 44)}」`); }
+    for (const { s, fushi } of katamari(main(OLD[f]))) { if (MUSHI.test(s) || mita.has(s)) continue; mita.add(s); n0++; if (Z.includes(s) || Z.includes(s.replace(/^\d\d|\d\d$/g, ''))) continue; const nai = fushi.filter(x => !Z.includes(x) && !Z.includes(x.replace(/^\d\d|\d\d$/g, ''))); if (nai.length) (f === 'index.html' ? top : nai.every(x => /^[\x21-\x7e]{1,39}$/.test(x) && !/\d.*\d/.test(x)) ? kazari : ochi).push(`${f}「${nai[0].slice(0, 44)}」`); }
     const H = h => new Set([...kezuru(h).matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(m => soroe(m[1], f))); const nb = H(T[f]); if (f !== 'index.html') for (const h of H(main(OLD[f]))) if (!nb.has(h)) lo.push(`${f} → ${h.slice(0, 80)}`);
   }
   ochi.length ? warui(`本文 ${n0}かたまりのうち、見つからない文`, ochi) : yoi(`本文 ${n0}かたまりは、全部ある`); lo.length ? warui('本文のリンクで、無くなったもの', lo) : yoi('本文のリンクは、全部ある');
+  if (kazari.length) console.log(`  （英語だけの飾りで、新しい画面に無いもの ${kazari.length}${kuwa ? '：' + kazari.join(' ／ ') : ''}）`);
   if (top.length) console.log(`  （トップは新しく書いている。前のトップの文で、新しいトップに無いもの ${top.length}${kuwa ? '：' + top.join(' ／ ') : ''}）`);
   // 飛び先：いまのサイトのどこか・フィード・llms・サイトマップから指されている id と、見出しの id
   const sasu = {}; for (const f of [...PG, 'feed.xml', 'llms.txt', 'sitemap.xml']) if (aru(path.join(moto, f))) for (const m of yomu(path.join(moto, f)).matchAll(/(?:href="|\(|>)((?:https:\/\/www\.kenji-sato\.jp\/|\.?\/)?[a-z0-9-]*(?:\.html)?#[^"<)\s]+)/g)) { const h = soroe(m[1], PG.includes(f) ? f : null), [g, x] = h.split('#'); if (PG.includes(g) && x) (sasu[g] = sasu[g] || new Set()).add(decodeURIComponent(x)); }

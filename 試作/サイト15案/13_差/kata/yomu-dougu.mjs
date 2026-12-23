@@ -25,21 +25,24 @@ const v = (a, k) => a.map((x, i) => x === undefined || x === null ? '' : `--${k[
 export const L = (c, pc, sp, cls = '') => hk(c, v(pc, ['cx', 'cy', 'cw', 'ch']) + ';' + v(sp || pc, ['sx', 'sy', 'sw', 'sh']), cls);
 // sp に 'ato' を渡すと、スマホでは絵の下に、ふつうの文として続く
 export const T = (cls, html, pc, sp, tag = 'p') => `<${tag} class="pt ${cls}${sp === 'ato' ? ' ato' : ''}" style="${v(pc, ['cx', 'cy', 'cw'])}${sp === 'ato' ? '' : ';' + v(sp || pc, ['sx', 'sy', 'sw'])}">${html}</${tag}>`;
-export const zu = (H, b, naka, o = {}) => `<figure${H.at({ class: 'ya-zu ' + (o.cls || ''), id: b.id, role: 'group', 'aria-label': b.alt || o.alt || (String(b.svg || '').match(/<(title|desc)[^>]*>[^<]*/g) || []).map(x => x.replace(/<[^>]*>/, '')).join('。') || undefined, 'data-tsukamu': o.tsukamu === undefined ? '' : o.tsukamu })}>${H.mado(b.ids)}${naka}</figure>`;
+export const zu = (H, b, naka, o = {}) => `<figure${H.at({ class: 'ya-zu ' + (o.cls || ''), id: b.id, role: /<figcaption/.test(naka) ? undefined : 'group', 'aria-label': b.alt || o.alt || (String(b.svg || '').match(/<(title|desc)[^>]*>[^<]*/g) || []).map(x => x.replace(/<[^>]*>/, '')).join('。') || undefined, 'data-tsukamu': o.tsukamu === undefined ? '' : o.tsukamu })}>${H.mado(b.ids)}${naka}</figure>`;
 export const iku = (...a) => `<p class="ya-iku">${a.filter(Boolean).map(([h, t, at = '']) => `<a class="shizuka" href="${h}"${at}>${t}</a>`).join('')}</p>`;
 export const soudan = (p) => { const l = (p.after.cta || []).find(b => b.type === 'links'); return l ? [l.items[0].href, l.items[0].t, ' data-soudan'] : null; };
 
+// 頭の絵の中に置く「この記事で分かること」と、その1つ目の文
+export const kotae = (p, H, cls, pc, sp) => { const L = p.hero.lead; return T('ya-kotae ' + cls, `<h2 class="yh-dai">${H.dai(miru(L, 'h', 'take').html)}</h2><p>${H.nb(miru(L, 'p', 'take').html)}</p>`, pc, sp, 'div'); };
+
 // ── 導入の白い面：この記事で分かること・だれに向けた記事か・書いた人 ──
 export const hajimeni = (p, H, o = {}) => {
-  const L = p.hero.lead, h = miru(L, 'h', 'take'), T = L.filter(b => b.type === 'p' && b.role === 'take'), hoka = (o.nuku ? nuki(L, ...o.nuku) : L).filter(b => b !== h && !T.includes(b));
-  return `<section class="men y-men y-haji${T.length ? '' : ' nashi'}" data-maku>${h ? `<h2 class="yh-dai">${H.dai(h.html)}</h2>` : ''}
+  const L = p.hero.lead, h = miru(L, 'h', 'take'), T0 = L.filter(b => b.type === 'p' && b.role === 'take'), T = o.tsuzuki ? T0.slice(1) : T0, hoka = L.filter(b => b !== h && !T0.includes(b));
+  return `<section class="men y-men y-haji${T.length ? '' : ' nashi'}${o.tsuzuki ? ' tsugi' : ''}" data-maku>${h && !o.tsuzuki ? `<h2 class="yh-dai">${H.dai(h.html)}</h2>` : ''}
 ${T.length ? `<ul class="yh-take">${T.map(t => `<li>${t.html}</li>`).join('')}</ul>` : ''}
 <div class="yh-soko">${hoka.length ? `<div class="yh-dare">${H.blocks(hoka)}</div>` : ''}${H.chosha(p)}</div></section>`;
 };
 
 // ── 白い面の節 ──
 export const men = (p, H, s, naka, o = {}) => `<section${H.at({ id: s.id, class: 'men y-men ' + (o.cls || ''), 'data-setsu': true, 'data-maku': true, 'aria-label': s.title ? undefined : s.label })}>${H.mado(s.ids)}${o.daiNashi ? '' : midashi(H, s)}<div class="s-naka">${naka}</div></section>`;
-export const midashi = (H, s, o = {}) => s.title ? `<h2${H.at({ class: 's-midashi' + (o.cls ? ' ' + o.cls : ''), id: s.titleId })}>${s.no ? `<span class="s-bangou">${s.no}</span>` : ''}${H.dai(s.title, s.kire)}</h2>` : '';
+export const midashi = (H, s, o = {}) => s.title ? `<h2${H.at({ class: 's-midashi' + (o.cls ? ' ' + o.cls : ''), id: s.titleId })}>${H.dai(s.title, s.kire)}</h2>` : '';
 // ── 壁の場：図を、画面の端まで使って直に映す ──
 export const ba = (H, naka, o = {}) => `<${o.tag || 'div'}${H.at({ class: 'y-ba ' + (o.cls || ''), id: o.id, 'data-setsu': o.setsu, 'data-awaseru': o.awaseru === undefined ? true : o.awaseru, 'aria-label': o.label, 'aria-labelledby': o.labelledby })}>${naka}</${o.tag || 'div'}>`;
 // 壁の上の、大きな一文

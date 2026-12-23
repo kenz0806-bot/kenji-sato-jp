@@ -310,7 +310,7 @@ html:not([data-ugoki]) .tn details[open]::details-content{block-size:auto}}
 :is(.k-hito,.k-hito2) :is(.b-hito,.b-hito>a){display:block}
 .k-hito .h-e img{width:200px}.k-hito2 .h-e img{width:150px}
 :is(.k-hito,.k-hito2) .h-moji{margin-top:14px}
-.k-toi,.k-yoko{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);column-gap:44px;align-items:start}
+.k-toi,.k-yoko{display:grid;grid-template-columns:minmax(min-content,30%) minmax(0,1fr);column-gap:44px;align-items:start}
 :is(.k-toi,.k-yoko)>.s-midashi{position:sticky;top:112px;font-size:28px}.k-toi>.s-naka,.k-yoko>.s-naka{margin-top:0}
 }
 .wt{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
@@ -400,7 +400,7 @@ dd .wt{grid-template-columns:1fr 1fr;row-gap:14px}dd .wt>li{margin:0}dd .wt>li:n
 .ns-ol::after{content:"";position:absolute;z-index:6;left:0;right:0;top:132px;height:1px;background:rgb(var(--sumi-0)/.5);pointer-events:none}
 .ns-mai{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:178px;padding:18px 18px 0 20px;text-align:left;background:#fff;box-shadow:var(--s2);transition:var(--un)}
 .ns-moto{z-index:5;box-shadow:var(--s24)}
-.ns-na{font-size:15px;line-height:1.5}
+.ns-na{font-size:15px;line-height:1.5;word-break:keep-all}
 .ns-su{position:absolute;left:18px;bottom:46px;font:800 clamp(30px,3.4vw,46px)/1 var(--mincho);letter-spacing:-.02em;font-feature-settings:"lnum"}
 button.ns-mai{transform:translateY(20px)}
 button.ns-mai[aria-pressed=true]{transform:none;box-shadow:var(--s8)}
@@ -589,6 +589,7 @@ a[data-soto]::after{margin:0 .35em 0 .2em}.oz{white-space:nowrap}
 .bu-san{aspect-ratio:1097/720;margin-inline:var(--hd)}
 .dn-ba{height:322px}.dn-mai[data-o="0"] .dn-toi{font-size:34px}.oo-bun{font-size:45px}.it-tsuki{margin-right:0}.a-lease-accounting .d-dai{font-size:40px}
 .a-office{padding-right:31vw}.of-a4{height:60vw}
+.k-yoko{display:block}.k-yoko>.s-midashi{position:relative;top:0;font-size:32px}.k-yoko>.s-naka{margin-top:var(--a4)}
 .ki-bu{height:250px}.ki-mai[data-to="0"]{--fz:150px}.at .eru{margin-left:32px}.d-atama.a-candidate{min-height:70vh}
 .ab-e{top:150px;width:300px}.ab-koe{bottom:160px}.ab-2{font-size:42px}
 }

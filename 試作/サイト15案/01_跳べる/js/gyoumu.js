@@ -11,7 +11,7 @@
   function mawasu(t) { koma = 0; if (d.hidden) return; shigoto = shigoto.filter(function (f) { return f(t); }); if (shigoto.length && !koma) koma = requestAnimationFrame(mawasu); }
   function hataraku(f) { if (shigoto.indexOf(f) < 0) shigoto.push(f); if (!koma) koma = requestAnimationFrame(mawasu); }
 
-  /* ── 頭の絵：マスの重みで沈み、同じだけ跳ぶ、正面から見た網 ── */
+  /* ── 頭の絵：マスが乗る、正面から見た網 ── */
   function ami(basho) {
     var atama = basho.parentNode, hako = $('.g-e', atama), ban = $$('.g-m', hako), c = el('canvas', 'ami'), x = c.getContext('2d'); if (!x) return;
     c.setAttribute('aria-hidden', 'true'); atama.insertBefore(c, atama.firstChild);
@@ -54,7 +54,7 @@
       if (!omo.length) return; toku(); x.clearRect(0, 0, W, H); var i, j, st = M / 2, nx = Math.ceil((W - ox) / st) + 2, n0 = -Math.ceil(ox / st) - 2, ny = Math.ceil(H / st) + 1, y0 = oy % M - M, P = [], Q = [];
       for (j = 0; j <= ny + 1; j++) { var R = []; for (i = n0; i <= nx; i++) R.push(u(ox + i * st, y0 + j * st, t)); Q.push(R); }
       for (j = 0; j <= ny + 1; j++) { var Rr = []; for (i = 0; i < Q[j].length; i++) { var s = Q[j][i], gx = ((Q[j][i + 1] === undefined ? s : Q[j][i + 1]) - (Q[j][i - 1] === undefined ? s : Q[j][i - 1])) / M, f = s / (Math.abs(s) + 10); Rr.push([ox + (n0 + i) * st + gx * f * (sp ? 10 : 26), y0 + j * st + s, s]); } P.push(Rr); }
-      /* 面：沈んだ所・跳んだ所だけ、傾きに合わせて3段の薄い藍 */
+      /* 面：3段の薄い藍 */
       var men = [[], [], []];
       for (j = 0; j < P.length - 2; j += 2) for (i = 0; i < P[j].length - 2; i += 2) { var A = P[j][i], B = P[j][i + 2], C = P[j + 2][i + 2], D = P[j + 2][i], m = Math.abs(A[2] + B[2] + C[2] + D[2]) / 4 / (sp ? 40 : 96) * Math.sin(Math.PI * Math.min(1, (j + 1) / P.length)), n = m > .62 ? 2 : m > .3 ? 1 : m > .06 ? 0 : -1; if (n >= 0) men[n].push(A, B, C, D); }
       men.forEach(function (q, n) { if (!q.length) return; x.fillStyle = 'rgba(' + iro + ',' + [.035, .085, .15][n] + ')'; x.beginPath(); for (var k = 0; k < q.length; k += 4) { x.moveTo(q[k][0], q[k][1]); x.lineTo(q[k + 1][0], q[k + 1][1]); x.lineTo(q[k + 2][0], q[k + 2][1]); x.lineTo(q[k + 3][0], q[k + 3][1]); x.closePath(); } x.fill(); });
@@ -76,7 +76,7 @@
       if (mieru) kaku(t); return tsuzuku && mieru;
     }
     function haneru(o, a, osoi) { if (!KS.ugoki() || o.t >= 0) return; o.t = performance.now() + (osoi || 0); o.a = a; hataraku(koma1); }
-    function zen() { omo.slice().sort(function (p, q) { return p.x0 - q.x0; }).forEach(function (o, i) { haneru(o, sp ? 8 : 16, i * 70); }); }
+    function zen() { omo.slice().sort(function (p, q) { return p.x0 - q.x0; }).forEach(function (o, i) { haneru(o, sp ? 6 : 12, i * 70); }); }
     ban.forEach(function (b) {
       function sawaru() { var o = omo.filter(function (k) { return k.b === b; })[0]; if (o) haneru(o, 6); if ($('a.g-b', b)) T.utsuru(b); }
       b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !sp) sawaru(); }); b.addEventListener('focusin', sawaru);

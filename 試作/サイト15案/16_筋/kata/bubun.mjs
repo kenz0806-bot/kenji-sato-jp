@@ -1,13 +1,23 @@
 // 頭・枠（トンボと柱とノンブル）・総目次・足。全部のページに同じ形で入る（共通/kakidashi.mjs が呼ぶ）
+import { readFileSync, writeFileSync } from 'node:fs';
 import { toiHako } from './toi.mjs';
+import { kaki, tsuzuki, uri } from './kotoba.mjs';
 
 export const an = {
-  no: '16', na: '筋', dai: '筋が、通る。',
+  no: '16', na: '筋', dai: tsuzuki.join(''),
   mie: '四隅に線の入った白い校正紙の上に、大きな明朝の活字の文と、青鉛筆の線と問いが入っている。色は紙の白・墨・青の3つだけ。',
   themeColor: '#fcfcfa', bg: '#fcfcfa}</style>\n<link rel="expect" href="#main" blocking="render">\n<style>html{background:#fcfcfa', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/enpitsu.js', 'js/kihon.js'],
 };
+
+// トップの題と、最後の場面の言葉を、kotoba.mjs から入れる
+const ireru = () => {
+  const f = new URL('../index.html', import.meta.url), t = readFileSync(f, 'utf8'), nb = x => `<span class="nb">${x}</span>`, moji = x => x.replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<[^>]+>|\s+/g, '');
+  const u = t.replace(/(<span class="dai-o">)[\s\S]*?(<\/span><\/h1>)/, (m, a, z) => a + nb(kaki) + `<span class="nb">${tsuzuki.join('')}</span>` + z).replace(/(<label for="q">)[^<]*/, (m, a) => a + kaki);
+  if (u !== t) writeFileSync(f, u); const nai = uri.filter(x => !moji(u).includes(moji(x))); if (nai.length) console.log(`  ！ トップに見えていない文（kata/kotoba.mjs）：${nai.join('／')}`);
+};
+ireru();
 
 const NAV = [['services', '業務内容'], ['about', '事務所について'], ['journal', '代表ノート'], ['auditor', '社外監査役']];
 const oya = p => p.kumi ? p.kumi.oya : '';

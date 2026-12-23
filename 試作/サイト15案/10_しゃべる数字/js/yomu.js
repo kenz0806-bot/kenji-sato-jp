@@ -1,7 +1,7 @@
 /* 読む側の動き。基本の js（KS・KH）のあとに読む */
 (function () {
   'use strict';
-  var d = document, KS = window.KS;
+  var d = document, H = d.documentElement, KS = window.KS;
   var $ = function (s, e) { return (e || d).querySelector(s); }, $$ = function (s, e) { return [].slice.call((e || d).querySelectorAll(s)); };
   var KY = window.KY = { $: $, $$: $$ };   // ページごとの js から使う
   function ugoku() { return KS.ugoki() && !d.hidden; }
@@ -13,13 +13,21 @@
     return 'M' + [[-a, 0], [-a + k, -h], [a - k, -h], [a, 0], [a - k, h], [-a + k, h]].map(function (p) { return r1(x + p[0] * c - p[1] * s) + ' ' + r1(y + p[0] * s + p[1] * c); }).join('L') + 'Z';
   };
 
+  // キーボードで移るときは、待たせずに送る
+  d.addEventListener('keydown', function (e) { if (e.key === 'Tab') H.style.scrollBehavior = 'auto'; });
+  d.addEventListener('pointerdown', function () { H.style.scrollBehavior = ''; });
+
+  // 字を大きくする・字の間を広げる設定では、頭の字を縦に並べる
+  var mo = $('.hd h1');
+  if (mo) new ResizeObserver(function () { $('.hd').classList.toggle('is-tate', H.classList.contains('moji-ooki') || parseFloat(getComputedStyle(mo).letterSpacing) > 0); }).observe(mo);
+
   // 窓の画素が、消える順（26ミリ秒ずつ）に飛び立って、図の棒になる
   function tobasu(z) {
     var den = $('.den', z) || $('.hd .den'); if (!den || !$('.bo[data-i]', z)) return;
     var B = [], hajime = 0, tomo = 0, NAGASA = 720;
     function owari(b) { b.e.setAttribute('d', bo.apply(null, b.o)); b.e.style.opacity = ''; }
     function atsumeru() {
-      var s = $$('.bz', z).filter(function (x) { return x.getBoundingClientRect().width; })[0], R = s.getBoundingClientRect(), k = s.viewBox.baseVal.width / R.width, G = $$('.den-g', den);
+      var s = $$('.bz', z).filter(function (x) { return x.getBoundingClientRect().width; })[0]; if (!s) return []; var R = s.getBoundingClientRect(), k = s.viewBox.baseVal.width / R.width, G = $$('.den-g', den);
       return $$('.bo[data-i]', s).map(function (e) {
         var g = G[+e.dataset.i], q = g && g.getBoundingClientRect(), o = e.dataset.b.split(',').map(Number); if (!q) return null;
         var tate = q.height > q.width;
@@ -43,24 +51,23 @@
     }).observe(den, { attributes: true, attributeFilter: ['class'] });
     if (!KS.ugoki()) { z.classList.add('is-tobi'); return; }
     // 電卓が画面の外なら、図の棒は先に出しておく
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (E, o) { if (E[0].isIntersecting) { o.disconnect(); setTimeout(function () { z.classList.add('is-tobi'); }, 1400); } }, { threshold: .3 }).observe(z);
+    new IntersectionObserver(function (E, o) { if (E[0].isIntersecting) { o.disconnect(); setTimeout(function () { z.classList.add('is-tobi'); }, 1400); } }, { threshold: .3 }).observe(z);
   }
   $$('.zb').forEach(tobasu);
 
   // 同じものを指す所（data-z が同じ）が、いっしょに応える
-  function teru(na, on) { if (na) $$('[data-z="' + na + '"]').forEach(function (e) { e.classList.toggle('is-teru', on); }); }
-  function oya(e) { return e.target.closest && e.target.closest('[data-z]'); }
-  ['pointerover', 'focusin'].forEach(function (n) { d.addEventListener(n, function (e) { var x = oya(e); if (x) teru(x.dataset.z, true); }); });
-  ['pointerout', 'focusout'].forEach(function (n) { d.addEventListener(n, function (e) { var x = oya(e); if (x) teru(x.dataset.z, false); }); });
+  [['pointerover', 1], ['focusin', 1], ['pointerout'], ['focusout']].forEach(function (n) {
+    d.addEventListener(n[0], function (e) { var x = e.target.closest && e.target.closest('[data-z]'); if (x) $$('[data-z="' + x.dataset.z + '"]').forEach(function (y) { y.classList.toggle('is-teru', !!n[1]); }); });
+  });
 
   // 鍵の列と1枚の紙：1つ開くと、ほかは閉じる
   $$('[data-kami]').forEach(function (z) {
-    var T = $$('.t', z), hiroi = matchMedia('(min-width: 860px)'), RO = window.ResizeObserver && new ResizeObserver(taka);
+    var T = $$('.t', z), hiroi = matchMedia('(min-width: 860px)'), RO = new ResizeObserver(taka);
     function taka() { var o = T.filter(function (t) { return t.open; })[0], n = o && $('.t-naka', o); if (n) z.style.setProperty('--th', n.offsetHeight + 'px'); }
     T.forEach(function (t) {
       $('summary', t).addEventListener('click', function (e) { if (hiroi.matches && t.open) e.preventDefault(); });
       t.addEventListener('toggle', function () { if (!hiroi.matches || !t.open) return; T.forEach(function (x) { if (x !== t) x.open = false; }); taka(); });
-      if (RO) RO.observe($('.t-naka', t));
+      RO.observe($('.t-naka', t));
     });
     function hajime() { z.classList.toggle('is-kami', hiroi.matches); if (hiroi.matches && !T.some(function (t) { return t.open; })) T[0].open = true; taka(); }
     hajime(); hiroi.addEventListener('change', hajime);
@@ -69,9 +76,10 @@
   // 目次の小さな窓：読んだ分だけ、ページの数字の画素が点く
   var me = $('.m > .d-mokuji'), G = $$('.hd .den-g');
   if (me && G.length) {
-    var bb = null, ns = 'http://www.w3.org/2000/svg', s = d.createElementNS(ns, 'svg'), M = d.createElement('p');
-    G.forEach(function (g) { var b = g.getBBox(), x = [b.x, b.y, b.x + b.width, b.y + b.height]; bb = bb ? [Math.min(bb[0], x[0]), Math.min(bb[1], x[1]), Math.max(bb[2], x[2]), Math.max(bb[3], x[3])] : x; });
-    M.className = 'me-mado'; M.setAttribute('aria-hidden', 'true'); s.setAttribute('viewBox', [bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]].map(r1).join(' '));
+    var X = [], T = [], ns = 'http://www.w3.org/2000/svg', s = d.createElementNS(ns, 'svg'), M = d.createElement('p');
+    G.forEach(function (g) { var b = g.getBBox(); X.push(b.x, b.x + b.width); T.push(b.y, b.y + b.height); });
+    var l = Math.min.apply(null, X), t = Math.min.apply(null, T);
+    M.className = 'me-mado'; M.setAttribute('aria-hidden', 'true'); s.setAttribute('viewBox', [l, t, Math.max.apply(null, X) - l, Math.max.apply(null, T) - t].map(r1).join(' '));
     var P = G.map(function (g) { var p = d.createElementNS(ns, 'path'); p.setAttribute('d', g.getAttribute('d')); s.appendChild(p); return p; });
     M.appendChild(s); me.insertBefore(M, me.firstChild);
     KS.yomi(function (y) { var n = Math.round(y.wariai * P.length); P.forEach(function (p, i) { p.classList.toggle('on', i < n); }); });
@@ -129,7 +137,4 @@
       KS.utsusu(bun, $('.dm', z)).then(function () { u.textContent = '写しました'; }, function () { u.textContent = '選びました'; }).then(function () { clearTimeout(t0); t0 = setTimeout(function () { u.textContent = moto; }, 2400); });
     });
   };
-  // 日付（世界時の0時で持つ）
-  KY.hi = function (t) { var x = new Date(t); return x.getUTCFullYear() + '年' + (x.getUTCMonth() + 1) + '月' + x.getUTCDate() + '日'; };
-  KY.kyou = function () { var k = window.__kyou ? new Date(window.__kyou + 'T00:00:00Z') : new Date(Date.now() + 324e5); return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()); };
 })();

@@ -50,12 +50,12 @@ const obi = (p, H, nuku = []) => {
   const A = L(p.hero.lead).filter((b, i) => !nuku.includes(i)), T = A.filter(b => b.role === 'take'), N = A.filter(b => b.role !== 'take'), d = p.hero.dates || {};
   const hi = [d.published && `${H.hi(d.published)} 公開`, d.updated && `${H.hi(d.updated)} 更新`].filter(Boolean);
   return `<div class="hd-yo">${T.length ? `<div class="yo-take">${H.blocks(T.filter(b => b.type === 'h'))}<div class="yo-w">${H.blocks(T.filter(b => b.type !== 'h'))}</div></div>` : ''}${N.length ? `<div class="yo-dare">${H.blocks(N)}</div>` : ''}
-<div class="yo-hito">${p.hero.author ? H.block({ type: 'person', ...p.hero.author, career: '' }).replace(/src="[^"]*profile\.jpg"([^>]*?) width="480" height="640"/, 'src="img/profile-s.jpg"$1 width="216" height="288"') : ''}<p class="yo-hi">${hi.concat('').join('<br>')}<span class="yo-fun">読む時間は、約${p.fun}分</span></p></div></div>`;
+<div class="yo-hito">${p.hero.author ? H.block({ type: 'person', ...p.hero.author, career: '' }).replace(/src="[^"]*profile\.jpg"([^>]*?) width="480" height="640"/, 'src="img/profile-s.webp"$1 width="216" height="288"') : ''}<p class="yo-hi">${hi.concat('').join('<br>')}<span class="yo-fun">読む時間は、約${p.fun}分</span></p></div></div>`;
 };
 // saki：導入の文を、図より先に読む（見た目の順は変わらない）
 const hd = (p, H, cls, naka, nuku, saki) => { const o = obi(p, H, nuku); return `<header class="d-atama hd hd-${cls}"><div class="hd-n${saki ? ' hd-ob' : ''}">${saki ? naka.replace('<div class="zb ', () => o + '<div class="zb ') : naka}</div>${saki ? '' : o}</header>`; };
 // 題の置き場の幅（1440の紙の上で）
-const MW = { 'closing-outsourcing': 600, 'subsidiary-closing': 550, 'accounting-changes-2027': 850, 'jsox-guide': 800, 'jsox-outsourcing': 1000, 'ipo-internal-control': 530, 'ipo-audit-prep': 620, 'sample-closing': 760, 'sample-jsox': 590, 404: 820, journal: 1060, news: 800, sitemap: 800 };
+const MW = { 'closing-outsourcing': 600, 'subsidiary-closing': 550, 'accounting-changes-2027': 850, 'jsox-guide': 800, 'jsox-outsourcing': 1000, 'ipo-internal-control': 530, 'ipo-audit-prep': 620, 'sample-closing': 860, 'sample-jsox': 590, 404: 820, journal: 1060, news: 800, sitemap: 800 };
 const mo = (p, H, naka) => `<div class="hd-mo"${MW[p.name] ? ` style="--mw:${MW[p.name]}"` : ''}>${H.michi(p)}${naka}</div>`;
 
 // 45：4つの棒が「期末のあとに残る」、5つの棒が「期末前に整理する」と、期末の線になる
@@ -128,7 +128,7 @@ HD['subsidiary-closing'] = (p, H) => {
     return { A, B, mae: A.map(c => key(c, y1)).join('') + B.map(c => key(c, y2)).join(''), b: [[s.cx, (ya + ym) / 2, ym - ya - 2, t, 90, { i: 1 }], [s.cx - d / 2, ym, d - 4, t, 0, { i: 0 }], [s.cx - d * 1.5, ym, d - 4, t, 0, { i: 4 }], [s.cx - d * 2.5, ym, d - 4, t, 0, { i: 2 }], [e.cx, (yb + ym) / 2, yb - ym - 2, t, 90, { i: 3 }]] };
   };
   const P = g(726, 86, 270, 3.62, 12, 13), S = g(20, 52, 160, 1.97, 6, 7);
-  return hd(p, H, 'sc', mo(p, H, `${daiG(p, H, ['子会社の決算と内部統制は、', 'どこから確かめるか'], { h: 45 })}
+  return hd(p, H, 'sc', mo(p, H, `${daiG(p, H, ['子会社の決算と', '内部統制は、', 'どこから確かめるか'], { h: 45 })}
 <div class="hd-shu"><p class="hd-dai hd-dai2">${H.nb(le[1].html)}</p></div>${oriru('8社を、確かめる順に並べる', '#dougu')}`) +
     zb('z-junban', { w: 1440, h: 690, mae0: 1, ...P, mae: '<circle class="men" cx="1112" cy="330" r="478"/>' + P.mae }, { w: 390, h: 462, ...S, mae: '<circle class="men" cx="212" cy="214" r="262"/>' + S.mae },
       `<figure class="zb-f" id="outline-figure" role="group" aria-label="${H.attr(f.alt)}"><ul class="kara-ul">${fu(lab.items[0].html, [728, -6], [22, -4], { tag: 'li', cls: 'ko' })}${fu(lab.items[1].html, [728, 172], [20, 108], { tag: 'li', cls: 'ko' })}</ul>
@@ -148,7 +148,7 @@ HD['accounting-changes-2027'] = (p, H) => {
       `<figure class="zb-f" id="outline-figure" role="group" aria-label="${H.attr(f.alt)}">${fu(H.dai(f.title, f.kire), [78, 372], [20, 340], { cls: 'z-na' })}<dl class="kara-ul">${jiku.items.map((i, k) => fu(`<dt class="suu">${i.dt}</dt><dd>${i.dd}</dd>`, [632 + k * 328, 308], [28 + k * 148, 0], { tag: 'div', cls: 'zu-hi' })).join('')}</dl>
 <ul class="kara-ul"><li>${fu(kettei.title, [78, 407], [30, 56], { cls: 'zd zd-g' })}<ul class="kara-ul">${fu(A[0].html, [600, 397], [30, 92], { tag: 'li', cls: 'ko fu-m2' })}${fu(A[1].html, [600, 453], [30, 140], { tag: 'li', cls: 'ko fu-m2' })}</ul></li>
 <li>${fu(an.title, [78, 547], [30, 194], { cls: 'zd zd-g' })}<ul class="kara-ul">${fu(`${B[0].html} <small>${B[0].note}</small>`, [600, 537], [30, 230], { tag: 'li', cls: 'ko fu-m2' })}${fu(B[1].html, [600, 593], [178, 278], { tag: 'li', cls: 'ko fu-m2' })}</ul></li></ul>
-${fu(H.nb(f.caption), [78, 650, 520], [20, 368, 350], { tag: 'figcaption', cls: 'chu' })}</figure>${fuDen(p.name, [980, 0, 392], [44, 422, 304])}`));
+${fu(H.nb(f.caption), [78, 690, 520], [20, 368, 350], { tag: 'figcaption', cls: 'chu hi-ue' })}</figure>${fuDen(p.name, [980, 0, 392], [44, 422, 304])}`));
 };
 
 // 25：2の5本が、範囲を決める前の5つ。5の5本が、範囲の中で進む5段。範囲の外の1本は消えたまま

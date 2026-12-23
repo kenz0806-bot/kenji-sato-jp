@@ -1,4 +1,4 @@
-// 案13「差が、説明できる。」　読む側（代表ノートの一覧・記事10本・見本2つ・お知らせ・サイトマップ・404）
+// 読む側（代表ノートの一覧・記事10本・見本2つ・お知らせ・サイトマップ・404）
 // 頭の絵は yomu-kao.mjs、小さな映し絵は yomu-e.mjs、本文の並びは yomu-kiji.mjs と yomu-kiji2.mjs、記事ではないページは yomu-hoka.mjs
 import * as H0 from './yomu-dougu.mjs';
 import { tsukuru } from './yomu-e.mjs';

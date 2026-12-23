@@ -2,12 +2,12 @@
 import { hk, st, n2, S, L, T, br, bun, miru, nuki, men, midashi } from './yomu-dougu.mjs';
 
 export const nakami = (p, H, x, B, o) => men(p, H, x, H.blocks(B || H.naka1(p, x)), o);
-export const hon = (p, H, ...x) => `<div class="y-hon" data-yomu>${H.mokujiNav(p)}${x.filter(Boolean).join('\n')}</div>`;
+export const hon = (p, H, ...x) => { const L = x.filter(Boolean), n = /y-haji/.test(L[0].slice(0, 60)) ? 1 : 0; return `<div class="y-hon" data-yomu>${L.slice(0, n).join('')}${H.mokujiNav(p)}${L.slice(n).join('\n')}</div>`; };
 const setsu = (H, s, cls, naka, o = {}) => `<${o.tag || 'section'}${H.at({ class: 'y-ba ' + cls, id: s && s.id, 'data-setsu': s ? true : undefined, 'data-awaseru': o.awaseru, 'aria-label': o.label })}>${s ? H.mado(s.ids) : ''}${naka}</${o.tag || 'section'}>`;
 export { setsu };
 
 // 図の場。置き方は頭の絵と同じ（よこは版の列、たては F の%）。F は PC、sF はスマホの高さ（px）
-export const zz = (H, naka, o) => `<${o.tag || 'figure'}${H.at({ class: 'zz ' + (o.cls || ''), id: o.id, role: o.alt ? 'group' : undefined, 'aria-label': o.alt })} style="--F:${o.F}px;--sF:${o.sF || o.F}px">${H.mado(o.ids)}${naka}</${o.tag || 'figure'}>`;
+export const zz = (H, naka, o) => `<${o.tag || 'figure'}${H.at({ class: 'zz ' + (o.cls || ''), id: o.id, role: o.alt && !/<figcaption/.test(naka) ? 'group' : undefined, 'aria-label': o.alt })} style="--F:${o.F}px;--sF:${o.sF || o.F}px">${H.mado(o.ids)}${naka}</${o.tag || 'figure'}>`;
 
 // 左に問い、右に答え。選んだ問いから答えまで、光が一つながりになる。せまい画面では、ふつうの開閉
 export const toi2 = (p, H, s, o = {}) => {

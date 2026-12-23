@@ -198,7 +198,7 @@ ATAMA.auditor = (p, H) => `${dai1(p, H)}${lead(p, H)}`;
 // 決算・開示の道具：直した仕訳が、どの書類まで届いているか
 const naoshi = (p, H) => `<section class="s s2 ns" data-setsu data-dougu="naoshi" aria-labelledby="nsDai"><h2 class="s-midashi" id="nsDai"><span class="nb">締めたあとに、</span><span class="nb">仕訳を一つ直した</span></h2>
 <p class="b-chu">元帳と、そこから先の4つの書類の例。金額は架空です（千円）。</p>
-<ol class="ns-ol"><li><span class="ns-mai ns-moto"><span class="ns-na">元帳</span><b class="ns-su">1,180</b></span></li>${['集計表', '決算短信の案', '計算書類の案', '有価証券報告書の案'].map((n, k) => `<li><button type="button" class="ns-mai" data-ns="${k}" aria-pressed="false"><span class="ns-na">${n}</span><b class="ns-su">1,200</b></button></li>`).join('')}</ol>
+<ol class="ns-ol"><li><span class="ns-mai ns-moto"><span class="ns-na">元帳</span><b class="ns-su">1,180</b></span></li>${['集計表', '決算短信の案', '計算書類の案', '有価証券報告書の案'].map((n, k) => `<li><button type="button" class="ns-mai" data-ns="${k}" aria-pressed="false"><span class="ns-na">${n.replace('報告書', '<wbr>報告書')}</span><b class="ns-su">1,200</b></button></li>`).join('')}</ol>
 <div class="ns-shita"><p class="ns-kotae" id="nsKotae" aria-live="polite">書類の案は、どれも1,200で一致しています。どれも、修正前の数字です。</p><p class="dg-saki"><a href="contact.html#form" data-okuru-kara="#nsBun">この確かめ方を相談する</a></p></div><p id="nsBun" hidden></p>${bunrei(H, 'close-2')}</section>`;
 // 連結の道具：提出日にできる幅
 const teishutsu = (p, H) => `<section class="s s2 ts" data-setsu data-dougu="teishutsu" aria-labelledby="tsDai"><h2 class="s-midashi" id="tsDai"><span class="nb">連結パッケージの、</span><span class="nb">提出日を決める</span></h2>

@@ -124,7 +124,7 @@
         const off = !r || r.dataset.on === 'ima'; tr.forEach(x => { delete x.dataset.on; $('.y-sagyou', x).setAttribute('aria-pressed', false); }); h.toggleAttribute('data-ima', !off); p.hidden = off; if (off) return;
         r.dataset.on = 'ima'; const b = $('.y-sagyou', r); b.setAttribute('aria-pressed', true);
         (r.dataset.tsugi || '').split(' ').filter(Boolean).forEach(n => { const x = $('#task-' + n); if (x) { x.dataset.on = 'tsugi'; } });
-        const c = k => $(`td[data-k="${k}"]`, r).textContent, na = b.textContent; kaku($('[data-na]', p), na); kaku($('[data-tsugi]', p), c('次に使う作業')); kaku($('[data-kigen]', p), `予定日：${c('予定日')}　担当：${c('担当')}`); okuru(p, `決算日程の相談です。見本の「${na}」にあたる作業の日程を見直したいと考えています。`);
+        const c = k => $(`td[data-k="${k}"]`, r).textContent, na = b.closest('th').textContent.trim(); kaku($('[data-na]', p), na); kaku($('[data-tsugi]', p), c('次に使う作業')); kaku($('[data-kigen]', p), `予定日：${c('予定日')}　担当：${c('担当')}`); okuru(p, `決算日程の相談です。見本の「${na}」にあたる作業の日程を見直したいと考えています。`);
       };
       tr.forEach(r => kiku($('.y-sagyou', r), 'click', () => erabu(r)));
       const tobu = () => { const e = location.hash && d.getElementById(decodeURIComponent(location.hash.slice(1))), b = e && e.closest('.y-hyou tbody'); if (b) { ake(b, true); zen(); requestAnimationFrame(() => e.scrollIntoView({ block: 'center' })); } }; addEventListener('hashchange', tobu); tobu();

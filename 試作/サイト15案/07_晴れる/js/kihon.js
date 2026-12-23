@@ -198,6 +198,12 @@
       L.forEach((s, g) => [...s].forEach((t, k) => { i++; const x = x0 + (k + .5) * fs, y = y0 + (g + .5) * fs * 1.28, r = c.createLinearGradient(x - fs / 2, 0, x + fs / 2, 0); r.addColorStop(0, itsu(i / n)); r.addColorStop(1, itsu((i + 1) / n)); c.fillStyle = c.strokeStyle = r; c.strokeText(t, x, y); c.fillText(t, x, y); }));
     };
   }
+  // 描き終わりを、画面を止めずに待つ
+  const egaita = gl => new Promise(ok => {
+    if (window.__manual) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return ok(); }
+    const s = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); if (!s) return ok(); gl.flush(); let n = 0;
+    const f = () => { if (gl.clientWaitSync(s, 0, 0) === gl.TIMEOUT_EXPIRED && n++ < 300) setTimeout(f, 12); else { gl.deleteSync(s); ok(); } }; setTimeout(f, 4);
+  });
   // MADO.omado(要素, {kata:'akarui'|'kiri'|'aki', dai:指の字にする見出し, sawaru:ぬぐえる範囲の要素, hitofuki:false か data-hitofuki="nashi" で最初のひと拭きなし, …mado.js の設定})
   async function omado(host, o = {}) {
     let M; try { M = await import('../mado.js'); } catch (e) { return null; }
@@ -226,7 +232,7 @@
         if (h < 48) return; const n = hasamu(Math.round(h / (S ? 82 : 108)), 1, 3), aida = h / n, R = Math.min(aida * .5, S ? 44 : 80), P = [];
         for (let i = 0; i < n; i++) { const a = x0 + (x1 - x0) * (i ? .05 + q() * .14 : 0), b = x1 - (x1 - x0) * (i ? .05 + q() * .22 : 0), y = y0 + aida * (i + .5), L = []; for (let j = 0; j <= 12; j++) { const u = j / 12; L.push([naka(a, b, u), y + aida * .12 * (1 - 2 * u) - Math.min(aida * .2, (b - a) * .035) * 4 * u * (1 - u), .74 + .26 * Math.sin(Math.PI * hasamu(u * 1.15, 0, 1))]); } P.push(...(i % 2 ? L.reverse() : L)); }
         w.nuguu(P.map(([x, y, f]) => [x / W, y / H, f]), R, TOKEI.nuguu, sugu);
-        if (!sugu) [.24, .68].forEach((u, i) => m.shizuku(naka(x0, x1, u + q() * .1), y1 - aida * .5 + R * .96, .8, { made: ((S ? 2.6 : 3.4) + i) * (omoi ? .4 : 1), tomari: H * .97 })); // 下の縁に水がたまって、流れ出す
+        if (!sugu) tare = omoi ? 2.4 : 6; if (!sugu) [.24, .68].forEach((u, i) => m.shizuku(naka(x0, x1, u + q() * .1), y1 - aida * .5 + R * .96, .8, { made: ((S ? 2.6 : 3.4) + i) * (omoi ? .4 : 1), tomari: H * .97 })); // 下の縁に水がたまって、流れ出す
       },
       // 次に描くまでの秒。ぬぐっている間は毎コマ、しずくが落ちる間は1秒に30枚まで、何も起きていないときは12枚（絵の部品が無い機械では4秒に1枚）
       yasumu: () => (isogi > 0 ? omoi ? .12 : 0 : tare > 0 ? omoi ? .4 : .033 : omoi ? 4 : .085) - tamari,
@@ -247,10 +253,13 @@
     const hitotsu = (c, r) => { const x = c.clientX - r.left, y = c.clientY - r.top, t = c.timeStamp, yubi = c.pointerType !== 'mouse', a = yubi ? 20 : 15, b = yubi ? 42 : 62; if (y > r.height + 30) { p = null; m.hanasu(); return; } if (!p || t - p.t > 180) { p = { x, y, t, h: a }; m.hanasu(); if (yubi) m.nuguu(x, y, a); return; } const l = Math.hypot(x - p.x, y - p.y), v = l / Math.max(1, t - p.t); if (l < 1.5) return; p.h += (naka(a, b, nada(hasamu((v - .35) / 1.5, 0, 1))) - p.h) * .28; m.nuguu(x, y, p.h); p.x = x; p.y = y; p.t = t; };
     if (kata !== 'aki') { const ugo = ev => { const r = host.getBoundingClientRect(); if (ev.clientY > r.bottom + 40) return; const e = ev.getCoalescedEvents ? ev.getCoalescedEvents() : []; for (const c of e.length ? e : [ev]) hitotsu(c, r); isogi = 3; okosu(); }; saw.addEventListener('pointerdown', ugo); saw.addEventListener('pointermove', ugo); for (const n of ['pointerleave', 'pointerup', 'pointercancel']) saw.addEventListener(n, ev => { if (ev.type === 'pointerup' && ev.pointerType === 'mouse') return; p = null; m.hanasu(); }); saw.style.touchAction = 'pan-y'; }
     await Promise.all([m.yomi, d.fonts.load('60px "Zen Kurenaido"', dai ? dai.textContent : 'あ').catch(() => 0), d.fonts.ready]);
-    w.kaku(); if (hito && kata === 'akarui' && !ugoki()) w.hitofuki(true); m.basho(host.getBoundingClientRect().left, host.getBoundingClientRect().top); const t0 = performance.now(); m.tick(1 / 60, true, 0); m.gl.readPixels(0, 0, 1, 1, m.gl.RGBA, m.gl.UNSIGNED_BYTE, new Uint8Array(4));
-    if (performance.now() - t0 > 90 && !window.__manual) { omoi = true; m.O.bairitsu = .8; if (m.resize()) w.kaku(); m.tick(1 / 60, true, 0); } // 絵の部品が無い機械では、画素とコマを減らす
+    // 会社の仮想の画面など、絵の部品が無い機械では、画素とコマを減らし、はじめから拭いた姿で出す
+    const nashi = m.nashi, herasu = () => { omoi = true; m.O.bairitsu = .8; m.resize(); w.kaku(); }, ichimai = async () => { const t = performance.now(); m.tick(1 / 60, true, 0); await egaita(m.gl); return performance.now() - t; };
+    if (nashi) herasu(); else w.kaku(); if (hito && kata === 'akarui' && (nashi || !ugoki())) { w.hitofuki(true); isogi = 0; }
+    m.basho(host.getBoundingClientRect().left, host.getBoundingClientRect().top);
+    if (await ichimai() > 90 && !nashi && !window.__manual && await ichimai() > 60) { herasu(); m.tick(1 / 60, true, 0); }
     host.classList.add('deta'); if (dai) html.classList.add('madoari');
-    if (ugoki() && kata === 'akarui') { isogi = omoi ? 2.4 : 4; setTimeout(() => { if (hito) w.hitofuki(); const K = w.shita; if (K.length) [[.24, 1], [.76, .8]].forEach(([q, k], i) => { const j = Math.floor(q * K.length); if (i && j === Math.floor(.24 * K.length)) return; const [x, y] = K[j], h = host.getBoundingClientRect(), ue = [...host.parentNode.querySelectorAll('.d-dai2,.d-en')].flatMap(jiWaku).filter(c => c.top - h.top > y && c.left - h.left - 14 < x && c.right - h.left + 14 > x).map(c => c.top - h.top - 12); m.shizuku(x, y, (sp() ? 3.4 : 4.6) * k, { hashi: 1, tomari: ue.length ? Math.min(...ue) : i ? m.H * .93 : 0 }); }); }, window.__manual ? 0 : 420); }
+    if (ugoki() && kata === 'akarui' && !nashi) { isogi = omoi ? 2.4 : 4; setTimeout(() => { if (hito) w.hitofuki(); const K = w.shita; if (K.length) [[.24, 1], [.76, .8]].forEach(([q, k], i) => { const j = Math.floor(q * K.length); if (i && j === Math.floor(.24 * K.length)) return; const [x, y] = K[j], h = host.getBoundingClientRect(), ue = [...host.parentNode.querySelectorAll('.d-dai2,.d-en')].flatMap(jiWaku).filter(c => c.top - h.top > y && c.left - h.left - 14 < x && c.right - h.left + 14 > x).map(c => c.top - h.top - 12); m.shizuku(x, y, (sp() ? 3.4 : 4.6) * k, { hashi: 1, tomari: ue.length ? Math.min(...ue) : i ? m.H * .93 : 0 }); }); }, window.__manual ? 0 : 420); }
     addEventListener('resize', () => { if (m.resize()) { w.kaku(); if (!ugoki()) { m.tick(0, true, 0); } isogi = 1; okosu(); } else w.kaku(); });
     oo.add(w); host._omado = w; kaette.observe(host); okosu(); return w;
   }

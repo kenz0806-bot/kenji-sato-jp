@@ -39,7 +39,7 @@ function hiraku(kara) {
 }
 function shimeru(modosu = true) {
   if (!me.classList.contains('is-aki')) return; const owari = () => { me.classList.remove('is-aki'); me.setAttribute('role', 'region'); me.removeAttribute('aria-modal'); root.classList.remove('is-menyu'); men.setAttribute('aria-expanded', 'false'); };
-  for (const e of d.body.children) e.inert = false; if (modosu) (maeFo && maeFo.isConnected ? maeFo : men).focus({ preventScroll: true });
+  for (const e of d.body.children) e.inert = false; if (modosu) (maeFo && maeFo !== d.body && maeFo.isConnected ? maeFo : men).focus({ preventScroll: true });
   if (!ugoku()) return owari(); const x = me.style.getPropertyValue('--mx'), y = me.style.getPropertyValue('--my');
   tojiru = me.animate([{ clipPath: `ellipse(140vmax 160vmax at ${x} ${y})` }, { clipPath: `ellipse(0px 0px at ${x} ${y})` }], { duration: HAYASA.futsu, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }); tojiru.onfinish = () => { owari(); tojiru.cancel(); };
 }
@@ -73,7 +73,7 @@ d.addEventListener('click', e => { const s = e.target.closest('summary'); if (s 
 let ban2 = 0;
 function shita(oya, naka, o = {}) {
   const id = 'shita-' + ++ban2, b = d.createElement('button'), s = d.createElement('div'); b.type = 'button'; b.className = 'ana'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id); b.setAttribute('aria-label', o.na || '根拠を見る');
-  s.className = 'shita'; s.id = id; s.hidden = true; s.setAttribute('role', 'group'); s.setAttribute('aria-label', '下の階'); s.innerHTML = '<p class="shita-ue"><button type="button">上の階へ</button></p>';
+  s.className = 'shita'; s.id = id; s.hidden = true; s.setAttribute('role', 'group'); s.setAttribute('aria-label', '下の階'); s.innerHTML = `<p class="shita-ue">${/^(根拠|出典)/.test(o.na || '根拠') ? '<b>その根拠は？</b>' : ''}<button type="button">上の階へ</button></p>`;
   const w = d.createElement('span'); w.className = 'ana-w'; w.append(b); oya.append(w); (o.ato || oya).after(s); const ire = x => { typeof x === 'string' ? s.insertAdjacentHTML('beforeend', x) : [].concat(x).forEach(e => s.append(e)); }; if (typeof naka !== 'function') ire(naka);
   let ugo = null, yonda = false;
   const aru = () => b.getAttribute('aria-expanded') === 'true';

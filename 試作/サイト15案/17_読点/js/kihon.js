@@ -119,7 +119,10 @@
       f.append(s.slice(i)); n.replaceWith(f);
     }
   }
-  ato(() => $$('.s-naka p, .d-lead p, .s-naka dd, .s-naka li').filter(e => !e.querySelector('p,li,dd')).forEach(tenWake));
+  // 触れた段落と、選んだ段落だけを分ける。はじめの文は、ひと続きのまま
+  const BUN = '.s-naka p, .d-lead p, .s-naka dd, .s-naka li', waketa = new WeakSet(), wakeru = e => { if (!e || waketa.has(e) || e.querySelector('p,li,dd')) return; waketa.add(e); tenWake(e); };
+  ['pointerover', 'pointerdown'].forEach(k => D.addEventListener(k, e => wakeru(e.target.closest && e.target.closest(BUN)), { passive: true }));
+  let erabi = 0; D.addEventListener('selectionchange', () => { if (erabi) return; erabi = requestAnimationFrame(() => { erabi = 0; const s = getSelection(); if (!s.isCollapsed) $$(BUN).forEach(e => { if (!waketa.has(e) && s.containsNode(e)) wakeru(e); }); }); });
 
   /* ---------- 飛び先に着くと、その題の点が沈む ---------- */
   D.addEventListener('ks:tobisaki', e => { const s = (e.detail && e.detail.nodeType ? e.detail : e.target); const t = s && s.querySelector && s.querySelector('.s-midashi :is(.oten,.ten)'); if (t) t.animate && ugoki() && t.animate([{ transform: 'scale(1)' }, { transform: 'scale(.78)', offset: .13 }, { transform: 'scale(1.05)', offset: .46 }, { transform: 'scale(1)' }], { duration: 550 }); });

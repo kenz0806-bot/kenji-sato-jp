@@ -22,7 +22,7 @@ export const mine = (p, H) => {
 };
 // 頭の島の構図 [名, 数, 左（vw）, 上（svh）]。大きな形はページの中身で決まり、置き場所はページごとに少しずつ違う（kata/kimari.md の6-0）
 const KOUZU = { services: ['mitsu', 8], journal: ['rettou', 10], sitemap: ['guntou', 5], 'sample-closing': ['koyomi', 0], 'sample-jsox': ['yattsu', 8], news: ['misaki', 0], contact: ['maru', 0], office: ['hiroi', 1], profile: ['hiroi', 2], candidate: ['hiroi', 3] };
-const OKIBA = { oki: [58, 63, 22, 31], hantou: [56, 61, 46, 52], misaki: [60, 63, 22, 30], kaikyou: [57, 62, 19, 22], hiroi: [58.5, 61, 28, 38], hanare: [58, 61, 21, 25], maru: [57, 58, 25, 26], koyomi: [57, 58, 54, 56], mitsu: [57, 58, 55, 56], rettou: [57, 59, 54, 56], guntou: [57, 58, 55, 57], yattsu: [57, 58, 55, 57] };
+const OKIBA = { oki: [58, 63, 22, 31], hantou: [56, 61, 46, 52], misaki: [60, 63, 22, 30], kaikyou: [57, 62, 19, 22], hiroi: [58.5, 61, 28, 38], hanare: [58, 61, 21, 25], maru: [57, 58, 25, 26], koyomi: [57, 58, 54, 56], mitsu: [58, 59, 21, 22], rettou: [57, 59, 54, 56], guntou: [57, 58, 55, 57], yattsu: [57, 58, 55, 57] };
 const ikutsu = (p, t) => (JSON.stringify(p.sections).match(new RegExp(`"type":"(${t})"`, 'g')) || []).length;
 export const kouzu = (p, H) => {
   const [k, n] = KOUZU[p.name] || (/^(jimusho|hito)$/.test(p.shurui) ? ['hiroi', 0] : p.shurui === 'kansayaku' ? ['hanare', 0] : ikutsu(p, 'steps') > 2 ? ['hantou', 0] : ikutsu(p, 'table') ? ['misaki', 0] : ikutsu(p, 'figure|compare') ? ['kaikyou', 0] : ['oki', ikutsu(p, 'faq|qa|details')]);

@@ -93,9 +93,10 @@
 
   // ── 探す：打つと、当たった帯だけが太る。↑↓で選び、Enter でその場所へ ────
   function eru(k) { var L = [].slice.call(narabi.children); if (!L.length) { iru = -1; return; } iru = (k + L.length) % L.length; L.forEach(function (l, i) { l.classList.toggle('ima', i === iru); }); }
+  function oru(e, s) { String(s || '').replace(/([はがをにでのともへた])(?=[一-龠ァ-ヶ「（])/g, '$1\u0000').split('\u0000').forEach(function (x, i) { if (i) e.append(d.createElement('wbr')); e.append(x); }); }      // 折ってよい所だけで折る
   function gyou(href, dai, soe, nuki, cls, okuru) {
     var li = d.createElement('li'), a = d.createElement('a'), s = d.createElement('strong'), b = d.createElement('span'), c = d.createElement('span');
-    li.className = cls || ''; a.href = href; if (okuru) a.setAttribute('data-okuru', okuru); s.textContent = dai; b.textContent = soe; c.className = 'o-nuki'; c.textContent = nuki; a.append(s); if (soe) a.append(b); if (nuki) a.append(c); li.append(a);
+    li.className = cls || ''; a.href = href; if (okuru) a.setAttribute('data-okuru', okuru); oru(s, dai); b.textContent = soe; c.className = 'o-nuki'; oru(c, nuki); a.append(s); if (soe) a.append(b); if (nuki) a.append(c); li.append(a);
     li.addEventListener('pointerenter', function () { eru([].indexOf.call(narabi.children, li)); }); a.addEventListener('focus', function () { eru([].indexOf.call(narabi.children, li)); }); return li;
   }
   var ban = 0;

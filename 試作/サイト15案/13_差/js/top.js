@@ -5,8 +5,14 @@
   var $ = function (s, e) { return (e || d).querySelector(s); }, $$ = function (s, e) { return [].slice.call((e || d).querySelectorAll(s)); };
 
   /* ── 最初の画面：2つの光。つかむと動き、離すと重なる。スマホでは、画面を送ると、もう1枚が下から上がってきて重なる ── */
-  var hikari = $('#hikari'), G = $('.hk.G', hikari), M = $('.hk.M', hikari), sp = matchMedia('(max-width: 999px)'), oku = sp.matches && KS.ugoki() ? 1 : 0, hazumi = 0, tojita = false, yasumi = 0;
-  function kimeru() { hikari.toggleAttribute('data-atta', hikari.hasAttribute('data-kasanatta') && (!sp.matches || oku < .012 && hazumi < .01)); }
+  var hikari = $('#hikari'), G = $('.hk.G', hikari), M = $('.hk.M', hikari), sp = matchMedia('(max-width: 999px)'), oku = sp.matches && KS.ugoki() ? 1 : 0, hazumi = 0, tojita = false, yasumi = 0, ba = $('#top'), narabi = false, hajimete = true, shin = 0;
+  /* 合ったか。合った瞬間に、題の「合う。」が白くなる。はじめの1回は、そのまま1秒、しんと止まってから、合った行が消えていく */
+  function kimeru() {
+    var au = hikari.hasAttribute('data-kasanatta') && !narabi && (!sp.matches || oku < .012 && hazumi < .01); ba.toggleAttribute('data-au', au);
+    if (!au) { hikari.removeAttribute('data-atta'); return; } if (hikari.hasAttribute('data-atta') || shin) return;
+    if (!hajimete || !KS.ugoki()) { hikari.setAttribute('data-atta', ''); return; }
+    shin = .001; K.koma(function (dt, hon) { if (!ba.hasAttribute('data-au')) { shin = 0; return false; } shin += Math.min(hon, .2); if (shin < (sp.matches ? .5 : 1)) return; shin = 0; hajimete = false; hikari.setAttribute('data-atta', ''); return false; });
+  }
   function sue() { hikari.toggleAttribute('data-noboru', sp.matches && oku > .012); hikari.style.setProperty('--oku', oku.toFixed(4)); hikari.style.setProperty('--hazumi', hazumi.toFixed(4)); kimeru(); }
   var U = K.utsushi(hikari, { saisho: KS.ugoki() && !sp.matches ? 1 : 0, muki: 1, haba: function () { return sp.matches ? G.clientWidth * .55 : $('.t-han').clientWidth / 18 * 4; }, bane: { kata: 34, buru: 10.4 }, kawatta: kimeru });
   var agaru = K.bane(oku, function (x) { oku = Math.max(0, x); sue(); }, { kata: 260, buru: 30 });
@@ -18,6 +24,12 @@
     agaru.he(1 - p); if (p > .1) yasumi = setTimeout(function () { tojita = true; agaru.he(0); }, 170);
   }
   addEventListener('scroll', okuru, { passive: true }); addEventListener('resize', okuru); d.addEventListener('ks:ugoki', okuru);
+  /* 題をはなれると、足りなかったほうの光が届いて、残った色も消える。戻ると、また残る */
+  var asa = -1; function akeru() {
+    var H = innerHeight, r = sp.matches ? hikari.getBoundingClientRect() : 0, p = !KS.ugoki() || !hikari.hasAttribute('data-atta') ? 0 : sp.matches ? (H * .60 - r.bottom) / (H * .30) : (scrollY - 36) / (H * .36);
+    p = Math.min(1, Math.max(0, p)); p = p * p * (3 - 2 * p); if (Math.abs(p - asa) < .002) return; asa = p; hikari.style.setProperty('--asa', p.toFixed(3)); hikari.toggleAttribute('data-asa', p > 0);
+  }
+  addEventListener('scroll', akeru, { passive: true }); addEventListener('resize', akeru); d.addEventListener('ks:ugoki', akeru);
   /* 残った帯か、その理由に触れると、光が文の下まで届く。面に触れると、つかめることが分かるだけ、わずかにずれる */
   if (matchMedia('(hover: hover)').matches) {
     hikari.addEventListener('pointermove', function (e) {
@@ -28,16 +40,21 @@
     hikari.addEventListener('pointerenter', function () { if (hikari.hasAttribute('data-atta')) U.he(.017); });
     hikari.addEventListener('pointerleave', function () { hikari.removeAttribute('data-sasu'); if (hikari.hasAttribute('data-atta')) U.he(0); });
   }
+  /* 紅紫の光が、1行ずつ寄る。最後の1行が重なったら、合った */
+  function narabe() {
+    narabi = true; hikari.setAttribute('data-narabu', ''); U.ni(0); void hikari.offsetWidth; hikari.setAttribute('data-yoru', ''); var t = 0;
+    K.koma(function (dt, hon) { t += Math.min(hon, .4); if (t < 1.66) return; narabi = false; hikari.removeAttribute('data-narabu'); hikari.removeAttribute('data-yoru'); kimeru(); return false; });
+  }
   function hajimari() {
     if (d.hidden) { d.addEventListener('visibilitychange', hajimari, { once: true }); return; }      // 裏のタブで開かれたら、見られるまで待つ
-    if (!KS.ugoki() || scrollY > innerHeight * .6) { U.ni(0); okuru(); return; }
+    if (!KS.ugoki() || scrollY > innerHeight * .6) { hajimete = false; U.ni(0); okuru(); return; }
     // 1コマに時間がかかる機械では、動きを見せずに、合った姿をすぐ出す
-    function sugu() { hikari.setAttribute('data-sugu', ''); hazumi = 0; if (sp.matches) sue(); else U.ni(0); return false; }
+    function sugu() { hikari.setAttribute('data-sugu', ''); hazumi = 0; hajimete = false; if (sp.matches) sue(); else U.ni(0); return false; }
     okuru(); var osoi = 0, t = 0, takasa = sp.matches ? M.getBoundingClientRect().top - G.getBoundingClientRect().top : 0; K.koma(function (dt, hon) {
       osoi += hon > .7 ? 2 : hon > .25 ? 1 : 0; if (osoi > 1 && !hikari.hasAttribute('data-tsukami')) return sugu();
-      t += Math.min(hon, .4); if (t < (sp.matches ? .75 : 1.15)) return;
+      t += Math.min(hon, .4); if (t < (sp.matches ? .75 : .95)) return;
       if (sp.matches) { var h = K.bane(0, function (x) { hazumi = Math.max(0, x); sue(); }, { kata: 46, buru: 8.6 }); h.v = 1000 / Math.max(74, takasa); h.he(0); }      // 下から、もう1枚がのぞく
-      else if (!hikari.hasAttribute('data-tsukami') && U.ima() > .98) U.he(0); return false;
+      else if (!hikari.hasAttribute('data-tsukami') && U.ima() > .98) narabe(); return false;
     });
   }
 
@@ -91,8 +108,8 @@
 
   /* ── 書きかけの一文を、お問い合わせへ ── */
   function kaku() {
-    var q = $('#q'), a = $('#okuru'), ran = $('.c-ran'); if (!q || !a) return;
-    function naosu() { var v = q.value.trim(); ran.toggleAttribute('data-kaita', v.length > 0); if (v) a.setAttribute('data-okuru', '佐藤健司がいれば、' + v); else a.removeAttribute('data-okuru'); }
+    var q = $('#q'), a = $('#okuru'), ran = $('.c-ran'), kaki = $('label[for=q]').textContent.trim(); if (!q || !a) return;
+    function naosu() { var v = q.value.trim(); ran.toggleAttribute('data-kaita', v.length > 0); if (v) a.setAttribute('data-okuru', kaki + v); else a.removeAttribute('data-okuru'); }
     q.addEventListener('input', naosu); naosu(); $('#kaku').addEventListener('submit', function (e) { e.preventDefault(); a.focus(); });
     try { var H = window.claude && claude.hot; if (H && H.ready) H.ready(function (s) { if (s && s.q && !q.value) { q.value = s.q; naosu(); } }); } catch (e) { /* ふつうのブラウザには無い */ }
   }

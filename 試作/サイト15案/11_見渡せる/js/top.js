@@ -25,7 +25,12 @@
   function dougu() {
     var ba = $('[data-erabu]'); if (!ba) return; var mae = '';
     ba.innerHTML = KIGAKARI.map(function (k, i) { var h = (k[0] !== mae ? (mae ? '</div>' : '') + '<div><p class="dg-kumi">' + k[0] + '</p>' : '') + '<label><input type="radio" name="kigakari" value="' + i + '"' + (i ? '' : ' checked') + '><span>' + k[1] + '</span></label>'; mae = k[0]; return h; }).join('') + '</div>';
-    ba.addEventListener('change', function (e) { erabu(+e.target.value); });
+    // 指やマウスで選んで、答えが画面の下に隠れているときは、答えまで送る（矢印キーで選んでいる間は、送らない）
+    var yubi = false; ba.addEventListener('pointerdown', function () { yubi = true; }); ba.addEventListener('keydown', function () { yubi = false; });
+    ba.addEventListener('change', function (e) {
+      var t = $('[data-ima]').getBoundingClientRect().top, okuru = yubi && t > innerHeight * .55; erabu(+e.target.value, false, okuru ? .32 : 0);
+      if (okuru) scrollTo({ top: scrollY + $('[data-ima]').getBoundingClientRect().top - 112, behavior: KS.ugoki() ? 'smooth' : 'instant' });
+    });
     var u = $('[data-utsusu]'); u.hidden = false;
     u.addEventListener('click', function () {
       var k = KIGAKARI[eranda], s = k[2].replace(/\//g, '') + '\n' + JUN.map(function (j, i) { return j + '：' + k[3 + i][2] + '（' + k[3 + i][3].replace('　', '「') + '」）'; }).join('\n') + '\nhttps://www.kenji-sato.jp/';
@@ -33,13 +38,13 @@
       Promise.resolve(KS.utsusu(s, $('[data-kotae]'))).then(iu('写しました。'), iu('選んだ状態にしました。'));
     });
   }
-  function erabu(i, shizuka) {
+  function erabu(i, shizuka, okure) {
     var k = KIGAKARI[i]; if (!k) return; eranda = i;
     $('[data-ima]').innerHTML = k[2].split('/').map(function (x) { return '<span class="nb">' + x + '</span>'; }).join('');
     $$('[data-kotae]>li').forEach(function (li, j) { var x = k[3 + j]; li.dataset.waku = x[0]; $('a', li).setAttribute('href', x[0] + '.html#' + x[1]); $('a', li).setAttribute('data-p', x[0]); $('.dg-na', li).textContent = x[2]; $('.dg-doko', li).textContent = x[3]; });
     $('[data-bun]').textContent = k[7]; $('[data-soudan]').setAttribute('href', 'contact.html#' + k[6]); $('[data-shirase]').textContent = '';
     var r = $('[data-erabu] input[value="' + i + '"]'); if (r) r.checked = true; if (shizuka || !G) return;
-    kotae[kumi].forEach(function (s) { s.F.forEach(function (F) { F.sari = true; }); }); kumi = 1 - kumi; hakaru(); kotae[kumi].forEach(function (s, j) { s.w = {}; s.F.forEach(function (F) { F.matsu = .05 + j * .07; }); }); okosu();
+    kotae[kumi].forEach(function (s) { s.F.forEach(function (F) { F.sari = true; }); }); kumi = 1 - kumi; hakaru(); kotae[kumi].forEach(function (s, j) { s.w = {}; s.F.forEach(function (F) { F.matsu = (okure || 0) + .05 + j * .07; }); }); okosu();
   }
 
   // ── 描く場 ──────────────────────────────────
@@ -80,12 +85,16 @@
     var mi = tate ? 1 : 0, jiyu = [];
     L.forEach(function (s) {
       var q = s.k[mi], r = rnd('oku' + s.n + s.F.length); s.V = [];
+      if (s.hoka) {                                    // 選ぶと入れ替わる紙は、その場の奥へ下がり、その場の奥から来る（文の上を横切らない）
+        s.F.forEach(function (F) { var g = F.sari ? .95 : .88, o = F.sari ? 0 : 1; s.V.push({ Y: F.y, x: F.x + F.w * (1 - g) / 2 + 12 * o, y: F.y + F.h * (1 - g) / 2 + 26 * o, w: F.w * g, h: F.h * g, d: 1.6, yoko: 0, tate: 0, ex: W / 2, ey: F.y, kiri: 1, sumi: 0 }); });
+        if (!s.V.length) s.V.push(uku(W / 2, H * 3, 3, 80, 80, 20, 10, 1)); return;
+      }
       s.F.forEach(function (F) {
         var D = 2.3 + r() * .6, g = A.s * 1.9 / D, w = q[2] * g, h = q[3] * g, m = F.e.hasAttribute('data-kami') && !F.taba, X, Y;
         for (var c = 0; c < 14; c++) { X = tate ? W * (.66 + r() * .24) : clamp(F.x + F.w * (.2 + r() * .6 + c * .03), W * .2, W * .92); Y = F.y - H * (.46 - r() * .22); if (!T.some(function (b) { return b[0] < X + w / 2 && b[2] > X - w / 2 && b[1] < Y + h / 2 + H * .1 && b[3] > Y - h / 2 - H * .1; })) break; }
         s.V.push(uku(X, Y, D, w, h, katamuki(r, 44), katamuki(r, 26), m ? .4 : 1));
       });
-      if (s.hoka) { if (!s.V.length) s.V.push(uku(W / 2, H * 3, 3, 80, 80, 20, 10, 1)); return; } if (!s.F.length) jiyu.push(s);
+      if (!s.F.length) jiyu.push(s);
       var D = 3 + r() * 2, g = A.s * 1.5 / D; s.V.push(uku(W * (.04 + r() * .92), Z.c + H * (r() - .5) * 1.4, D, q[2] * g, q[3] * g, katamuki(r, 50), katamuki(r, 34), 1));
     });
     var hs = HASHI[tate ? 'tate' : 'yoko'].split(' '); L.forEach(function (s) { if (hs.indexOf(s.n) >= 0) s.V.forEach(function (v) { v.sumi = 0; }); });
@@ -118,7 +127,7 @@
     var q = s.k[tate ? 1 : 0], dd = s.k[2], r = s.r, now = me.y, a = [q[0], q[1], q[2], q[3]], o = s.o || (s.o = {}), c = now;
     var n = clamp(sy / hashiri, 0, 2);
     var P = matteiru(s, now);
-    if (s.hoka) P.kiri = 1; else {
+    if (s.hoka) { P.kiri = 1; P.ey = now; } else {
     // 最初の面。下へ送ると、紙の間を前へ進む。紙は道をあけて、近い順に横を過ぎて行く
     var u = susumu(n);
     if (n < 1.1 && u < dd - .03) {
@@ -249,9 +258,14 @@
     var k = $('[data-skami]'), q = $('#q'), a = $('[data-hamaru]'), fm = $('[data-hitokoto]'), ana = $('[data-ana]'); if (!k) return; var ima = false;
     function hamaru() {
       if (ima) return; ima = true; if (q.value.trim()) KS.okuru(q.value.trim()); var href = ikisaki(a); if (!KS.ugoki()) { location.href = href; return; }
-      var b = basho(k), o = basho(ana), g = o.w / b.w; k.style.setProperty('aspect-ratio', 'auto'); k.style.height = b.h + 'px'; $('.s-chiisai b').style.fontSize = '1em';
-      k.classList.add('hamaru'); k.style.transform = 'translate(' + (o.x - b.x) + 'px,' + (o.y - b.y) + 'px) scale(' + g + ',' + o.h / b.h + ')'; var y = clamp(Z.sy - H * .02, 0, saigo); if (Math.abs(scrollY - y) > H * .12 || o.y < scrollY + 60) scrollTo({ top: y, behavior: 'smooth' });
-      setTimeout(function () { location.href = href; }, 1380);
+      var b = basho(k), o = basho(ana), ji = $('.s-chiisai b'), y0 = scrollY, y1 = clamp(Z.sy - H * .02, 0, saigo), t = 0; if (Math.abs(y0 - y1) <= H * .12 && o.y >= y0 + 60) y1 = y0;
+      k.style.setProperty('aspect-ratio', 'auto'); k.style.height = b.h + 'px'; ji.style.fontSize = b.w * .135 + 'px'; k.classList.add('hamaru');
+      // 紙と、見る場所を、同じ調子で動かす。紙は、ずっと見えたまま穴へ入る
+      KH.ugokasu(function (dt) {
+        t = Math.min(1, t + dt / .95); var e = KH.suitsuku(t), sx = mix(1, o.w / b.w, e), sy = mix(1, o.h / b.h, e); if (y1 !== y0) scrollTo({ top: mix(y0, y1, e), behavior: 'instant' });
+        k.style.transform = 'translate(' + (o.x - b.x) * e + 'px,' + (o.y - b.y) * e + 'px) scale(' + sx + ',' + sy + ')'; ji.style.transform = 'scaleY(' + sx / sy + ')'; return t < 1;
+      });
+      setTimeout(function () { location.href = href; }, 1320);
     }
     a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); hamaru(); });
     fm.addEventListener('submit', function (e) { e.preventDefault(); hamaru(); });

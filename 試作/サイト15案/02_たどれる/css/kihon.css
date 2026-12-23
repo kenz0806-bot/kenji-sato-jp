@@ -3,7 +3,7 @@
    左右の縁は画面の幅の20分の1。時間は 128 256 512 1024 ミリ秒。新しい数を足さない */
 :root{
   --kuro:#050506; --oku:#0d0f13; --ji:#14161b; --hai:#4a4f59; --usu:#aeb4be; --shiro:#fff;
-  --yuka:#fff; --kai1:#f1f3f6; --shita:#e6e9ee; --sen:#d3d7de; --sen-k:#30343d;
+  --yuka:#fff; --kai1:#e4e8ee; --shita:#fff; --sen:#c2c8d1; --sen-k:#30343d;
   --ai:#0a4ea0; --ai-hi:#9cc3f5; --yon:#48598a; --aka:#b3261e;
   --rin:#5d6882; --heri:#b9bfca; --ho1:#8b93a1; --ho2:#a1a8b5;   /* 縁：黒い面の右下、床の段、凹みの左上、凹みの右下 */
   --ita:linear-gradient(118deg,var(--kuro) 34%,var(--ji) 58%,#3a3e48 82%,#1b1d23);
@@ -172,7 +172,7 @@ html:not(.js) .at{position:absolute;background:var(--kuro)}
 .s2{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);padding:var(--a5) 0;--f:var(--yuka)}
 .s2::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 calc(-1*var(--haba));width:100vw;background:linear-gradient(rgba(20,24,34,.16),rgba(20,24,34,.05) 9px,transparent 30px),var(--f);box-shadow:inset 0 1px 0 var(--heri)}
 .s2.is-ue{z-index:1}
-.s2:nth-last-of-type(2){--f:#fdfdfe}.s2:nth-last-of-type(3){--f:#fbfbfc}.s2:nth-last-of-type(4){--f:#f9fafb}.s2:nth-last-of-type(5){--f:#f7f8fa}.s2:nth-last-of-type(6){--f:#f5f6f8}.s2:nth-last-of-type(n+7){--f:var(--kai1)}
+.s2:nth-last-of-type(2){--f:#fbfcfd}.s2:nth-last-of-type(3){--f:#f6f8fa}.s2:nth-last-of-type(4){--f:#f2f4f7}.s2:nth-last-of-type(5){--f:#edf0f4}.s2:nth-last-of-type(6){--f:#e9ecf1}.s2:nth-last-of-type(n+7){--f:var(--kai1)}
 .s2>.s-midashi{grid-column:1/-1}
 .s2>.s-naka{grid-column:2}
 .s2>:is(.s3,.s4){grid-column:2}
@@ -358,7 +358,8 @@ summary::-webkit-details-marker{display:none}
 .ana:focus-visible{outline-offset:-8px;border-radius:50%}
 .shita{position:absolute;z-index:6;left:0;right:0;margin-top:12px!important;font-size:16px;line-height:30px;color:var(--ji);filter:none}
 .shita[hidden]{display:none}
-.shita-ue{display:flex;justify-content:flex-end;margin:-8px 0 0!important}
+.shita-ue{display:flex;justify-content:space-between;align-items:center;margin:-8px 0 0!important}
+.shita-ue b{font:700 17px/44px var(--fo-dai);font-feature-settings:"palt"}.shita-ue button{margin-left:auto}
 .shita-ue button{font:700 14px/44px var(--fo-hon);color:var(--ai);background:none;border:0;padding:0 0 0 24px;cursor:pointer;position:relative}
 .shita-ue button::before{content:"";position:absolute;left:4px;top:19px;width:9px;height:9px;border-left:2px solid;border-top:2px solid;transform:none}
 .shita-ue button:hover{text-decoration:underline;text-underline-offset:.32em}
@@ -382,7 +383,7 @@ html:not(.js) .ana{display:none}
 .dm-kazu{display:block;margin-top:auto;font:900 40px/56px var(--fo-kazu);letter-spacing:-.01em;white-space:nowrap}   /* 名が2行になっても、数は同じ高さに並ぶ */
 .dm-kazu b{font-weight:900}
 .dm-kazu small{font:700 15px/24px var(--fo-hon);margin-left:4px;letter-spacing:0}
-.is-ue .dm-kazu{font-size:72px;line-height:80px}
+.is-ue .dm-kazu{font-size:72px;line-height:80px;padding-top:8px}
 .dm-soe{display:block;font:500 15px/26px var(--fo-hon)}
 .dm-michi{display:block;height:64px;background:linear-gradient(var(--kuro),var(--rin) 60%,var(--usu));clip-path:polygon(var(--x0) 0,var(--x1) 0,100% 100%,0 100%)}
 .dm-michi+.dm-kai .dm-kazu{font-size:56px;line-height:72px}
@@ -415,7 +416,7 @@ html:not(.js) .ana{display:none}
 .kd-dan>li[data-h="1"]{grid-column:2/4}
 .kd-dan>.fuchi{background:#fff}
 @media (max-width:600px){
-  .dm-kai>li{padding:calc(16px - var(--bt,0px)) calc(8px - var(--br,0px)) 16px calc(16px - var(--bt,0px))}.dm-kai>.ana{padding:16px 0 16px 16px}.dm-kai>.is-semai{padding-left:8px}.dm-kai:has(.is-semai) .dm-kazu{margin-top:0;font-size:30px}.is-semai .dm-kazu small{display:block;margin:-8px 0 0}.dm-na{font-size:clamp(13px,3.8vw,15px)}.dm-kazu,.dm-michi+.dm-kai .dm-kazu{font-size:32px;line-height:44px}.is-ue .dm-kazu{font-size:56px;line-height:64px}.dm-michi{height:48px}
+  .dm-kai>li{padding:calc(16px - var(--bt,0px)) calc(8px - var(--br,0px)) 16px calc(16px - var(--bt,0px))}.dm-kai>.ana{padding:16px 0 16px 16px}.dm-kai>.is-semai{padding-left:8px}.dm-kai:has(.is-semai) .dm-kazu{margin-top:0;font-size:30px}.is-semai .dm-kazu small{display:block;margin:-4px 0 0}.dm-na{font-size:clamp(13px,3.8vw,15px)}.dm-kazu,.dm-michi+.dm-kai .dm-kazu{font-size:32px;line-height:44px}.is-ue .dm-kazu{font-size:56px;line-height:64px}.dm-michi{height:48px}
   .ob-ten>li{font-size:14px}.ob-retsu:has(.ji){height:48px}.ob-k{font-size:14px;line-height:22px;padding:calc(16px - var(--bt,0px)) 4px 0 calc(12px - var(--bt,0px))}
   .kd-na{gap:0 24px}.kd-dan{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}.kd-dan>li{padding:16px 12px;font-size:16px;line-height:26px}
 }
@@ -483,10 +484,12 @@ html:not(.js) .ana{display:none}
 .f-hissu{color:var(--ai)}
 .f-ue{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .f-soe{font-size:15px;line-height:26px;color:var(--hai)}
-.f-hako{margin-top:8px;border-style:solid;border-width:7px 4px 4px 7px;border-color:var(--ho1) var(--shiro) var(--shiro) var(--ho2);background:var(--shita);box-shadow:inset 8px 10px 16px -10px rgba(16,20,32,.45),0 0 0 1px transparent;transition:background-color var(--t1),box-shadow var(--t0)}
+.f-hako{margin-top:8px;border-style:solid;border-width:7px 4px 4px 7px;border-color:var(--ho1) var(--shiro) var(--shiro) var(--ho2);background:var(--kai1);box-shadow:inset 8px 10px 16px -10px rgba(16,20,32,.45),0 0 0 1px transparent;transition:background-color var(--t1),box-shadow var(--t0)}
 .f-hako :is(input,textarea){display:block;width:100%;min-height:56px;padding:12px 16px;border:0;border-radius:0;background:none;color:var(--ji);font:500 17px/32px var(--fo-hon);resize:vertical;outline:0}
 .f-hako textarea{min-height:224px}
-.f-hako:hover{background:var(--kai1)}
+.f-hako :is(input,textarea){caret-color:var(--ai)}.me-sagasu input{caret-color:var(--ai-hi)}
+.f-hako :is(input,textarea):autofill{-webkit-text-fill-color:var(--ji);box-shadow:inset 0 0 0 99vmax #fff}   /* ブラウザが入れた字も、書いた欄と同じ白い底に */
+.f-hako:hover{background:#f2f4f7}
 .f-hako:focus-within{background:#fff}
 .f-hako :is(input,textarea):focus{outline:3px solid var(--ai);outline-offset:0}
 /* 書いた欄は、底が明るくなる（is-kaita は kihon.js が付ける） */
@@ -592,7 +595,7 @@ html:not(.js) .ana{display:none}
 .js .me-tate{flex:1;display:flex;flex-direction:column}
 .js .me-kai:last-child{flex:1}
 @media (max-width:1179px){.me-kai{display:block;padding-block:16px 24px}.me-l{columns:2 260px}.me-ue{min-height:64px}.me-ue{gap:0 16px}.js .me-sagasu{display:block}.me-sagasu label{display:block;line-height:32px}}
-html.is-menyu{overflow:hidden}
+html.is-menyu{overflow:hidden}.me{scrollbar-color:var(--rin) var(--kuro)}
 
 /* 11. 足。床の縁の下 */
 .as{position:relative;z-index:3;background:var(--kuro);color:var(--shiro);font:500 15px/26px var(--fo-hon)}
@@ -620,6 +623,7 @@ html:not(.js) .as-js{display:none}
 @media (max-width:1179px){.as-hako{grid-template-columns:1fr;padding-top:64px}.as-iku{max-width:none}}
 @media (max-width:760px){.as-iku{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.as-iku{gap:24px 16px}.as-na>a{font-size:20px}}
+@media (max-width:345px){.d-cta .b-saki a{font-size:25px}.as-iku li a{font-size:14px}.ob-k.ji{font-size:13px;letter-spacing:-.03em}}
 
 /* 12. ページの切り替わり。押した所から穴が開き、くぐって着く */
 @view-transition{navigation:auto}

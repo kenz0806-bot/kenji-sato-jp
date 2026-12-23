@@ -225,6 +225,7 @@ export function mado(host, opt = {}) {
   const cv = document.createElement('canvas'); cv.className = 'mado'; cv.setAttribute('aria-hidden', 'true'); cv.style.visibility = 'hidden'; // はじめの1枚が描けるまでは見せない
   const gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!O.nokosu });
   if (!gl) return null;
+  const na = gl.getExtension('WEBGL_debug_renderer_info'), nashi = !O.matsu && /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(na ? na.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); // 絵の部品が無い機械か（会社の仮想の画面など）。描きはじめる前に聞く
   host.prepend(cv);
   cv.addEventListener('webglcontextlost', () => { shinda = true; O.ushinau?.(); });
 
@@ -391,7 +392,7 @@ export function mado(host, opt = {}) {
 
   resize(); if (!ura) kumiagari();
   return {
-    cv, gl, O, G, yomi, resize, tick, nuguu, hanasu, hiku, iki, kaku, kakinaosu, shizuku, modosu, get S() { return S; },
+    cv, gl, O, G, nashi, yomi, resize, tick, nuguu, hanasu, hiku, iki, kaku, kakinaosu, shizuku, modosu, get S() { return S; },
     set(o) { for (const k in o) if (O[k] !== o[k]) { O[k] = o[k]; yogore = true; if (/^(mie|ake|fuka|kasumi|ue|umitaka)$/.test(k)) keOld = -99; } },
     basho(x, y) { if (Math.abs(x - oki[0]) + Math.abs(y - oki[1]) > .05) { oki = [x, y]; yogore = true; } }, // 窓が画面のどこにあるか。景色は画面に留まる
     utsuru(h) { host = h; h.prepend(cv); W = 0; S.forEach(kesu); S = []; resize(true); },

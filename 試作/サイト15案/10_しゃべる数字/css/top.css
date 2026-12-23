@@ -303,15 +303,21 @@ html:not(.js) .n-mado { display: none; }
   .c-shita { display: block; margin-top: 96px; } .c-soe { margin-top: 20px; } .c-mado { margin: 32px -8px 0; padding: 12px 14px 14px; border-width: 12px; border-radius: 24px; outline-offset: -9px; } .c-mado input { height: 60px; } .c-saki { margin-top: 32px; }
 }
 
+/* ── スマホ：右へはみ出す2台は、窓を押すと、もう一度しゃべる。鍵の列は、貼りつく窓の下に隠れない ── */
+@media (max-width: 859px) {
+  .k-ki .den-i, .w2 .den-i { transform: none !important; } .k-ki .den-i { left: 9.8% !important; top: 32% !important; width: 39.2% !important; height: max(33%, 48px) !important; } .w2 .den-i { left: 10.5% !important; top: 25% !important; width: 28.2% !important; height: 17.9% !important; }
+  .n li a, .n-ichiran a { scroll-margin-top: 200px; }
+}
+
 /* ── 字だけを大きくする設定：絵に重ねた字を、ふつうの並びに戻す ── */
 .moji-ooki .tp .nb { display: inline; white-space: normal; } .moji-ooki .tp article h3 { white-space: normal; } .moji-ooki .tp :is(h1, h2, h3, p, dd, li, a) { overflow-wrap: anywhere; }
 .moji-ooki .u { height: auto; min-height: 100svh; max-height: none; grid-template: 300px auto/minmax(0, 1fr); } .moji-ooki .u-tsu, .moji-ooki .a-dai { margin-right: 0; }
 .moji-ooki .u-shita { grid-template-columns: minmax(0, 1fr); gap: 20px; } .moji-ooki .u-shita > * { grid-area: auto; } .moji-ooki .u-saki { flex-wrap: wrap; justify-content: flex-start; white-space: normal; }
 .moji-ooki .a-hito { grid-template-columns: minmax(0, 1fr); } .moji-ooki .a-hito > * { grid-column: 1; }
-.moji-ooki .tp article { display: block; } .moji-ooki .tp article dl { display: block; margin: 40px 0 0; padding: 0; } .moji-ooki .tp article dl > div { position: static; width: auto; height: auto; margin: 0 0 28px; } .moji-ooki .tp article dl dt { position: static; margin: 0; } .moji-ooki .tp article dl dd::after { content: none; } .moji-ooki .tp article .den { width: min(100%, 560px); margin: 0; } .moji-ooki .tp .w1 .den { margin-top: min(29cqw, 163px); }
+.moji-ooki .tp article { display: block; } .moji-ooki .tp article dl { display: block; margin: 40px 0 0; padding: 0; } .moji-ooki .tp article dl > div { position: static; width: auto; height: auto; margin: 0 0 28px; } .moji-ooki .tp article dl dt { position: static; margin: 0; } .moji-ooki .tp article dl dd::after { content: none; } .moji-ooki .tp .w1 .den { width: min(100%, 560px); margin: min(29cqw, 163px) 0 0; }
 .moji-ooki .den-k { transform: scale(calc(1 / var(--mj, 1))); } .moji-ooki .den-tate .den-k { transform-origin: 50% 0; }
 .moji-ooki .d-mado { height: auto; min-height: 120px; padding-block: 12px; } .moji-ooki .d-san { grid-template-columns: minmax(0, 1fr); }
-.moji-ooki .c-bou { height: auto; min-height: calc(var(--bw) * .25); padding-block: 14px; } .moji-ooki .d-kagi button { white-space: nowrap; letter-spacing: -.08em; } @media (min-width: 860px) { .moji-ooki #samples .s-soe { margin-top: calc(var(--s-h2) * var(--mj, 1) * 2.8); } }
+.moji-ooki .c-bou { height: auto; min-height: calc(var(--bw) * .25); padding-block: 14px; } .moji-ooki .d-kagi button { white-space: nowrap; letter-spacing: -.08em; } @media (max-width: 859px) { .moji-ooki #notes h2 { margin-bottom: calc(var(--s-h2) * var(--mj, 1) * 2.2); } .moji-ooki .n-ichiran { align-self: end; } } @media (min-width: 860px) { .moji-ooki #samples .s-soe { margin-top: calc(var(--s-h2) * var(--mj, 1) * 2.8); } }
 .moji-ooki .y-pen { position: relative; right: auto; top: auto; margin: 32px 0 0; }
 
 /* ── 強制の配色のとき */

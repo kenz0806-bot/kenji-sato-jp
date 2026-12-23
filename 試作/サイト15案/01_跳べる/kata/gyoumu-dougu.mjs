@@ -4,7 +4,7 @@ const bun = (H, k) => (H.BUNREI.find(x => x.k === k) || {}).b || '';
 const waku = (na, dai, soe, naka, ato = '') => `
 <section class="g-dg g-dg-${na}" data-dg="${na}" aria-labelledby="dg-${na}"><div class="g-dg-in"><div class="g-dg-a"><h2 class="g-dg-dai" id="dg-${na}">${dai}</h2>${soe ? `<p class="g-dg-soe">${soe}</p>` : ''}</div>${naka}${ato}</div></section>`;
 // 結果を持っていく2つ：写す・相談の文にする
-const mochidasu = (na, b, utsusu) => `<div class="g-mochi">${utsusu ? `<button type="button" class="f-utsusu" data-utsusu="${na}">${utsusu}</button>` : ''}<a class="g-iku" href="contact.html" data-okuru-kara="#bun-${na}">この内容で相談する</a></div><p class="vh" id="bun-${na}">${b}</p>`;
+const mochidasu = (na, b, utsusu) => `<div class="g-mochi">${utsusu ? `<button type="button" class="f-utsusu" data-utsusu="${na}">${utsusu}</button>` : ''}<a class="g-iku" href="contact.html" data-okuru-kara="#bun-${na}">この内容で相談する</a></div><p class="g-watasu" id="bun-${na}" hidden>${b}</p>`;
 const ita = (l, cl = '') => `<ol class="g-ita ${cl}" style="--n:${l.length}">${l.map(x => `<li style="--s:${x.s || 0}"${x.cl ? ` class="${x.cl}"` : ''}>${x.h}</li>`).join('')}</ol>`;
 const futari = (a, b) => `<dl class="g-futari"><div><dt>${a[0]}</dt><dd>${a[1]}</dd></div><div><dt>${b[0]}</dt><dd>${b[1]}</dd></div></dl>`;
 const erabi = (na, l, ima) => `<select name="${na}" aria-label="${na}">${l.map(x => `<option${x === ima ? ' selected' : ''}>${x}</option>`).join('')}</select>`;
@@ -25,7 +25,7 @@ const D = {
     return waku('jsox', 'いま、どこまでありますか', '有効か無効かの判定はしません。次に取りかかる段階が分かります。',
       ita([...na.map((x, i) => ({ s: i === 2 ? 2 : 0, h: `<button type="button" aria-pressed="${i < 2}"><i class="g-shi" aria-hidden="true"></i><span>${x}</span><small>${i < 2 ? 'ある' : 'まだ'}</small></button>` })), { cl: 'g-saigo', s: 0, h: `<div><span>${b.items[5].title}</span></div>` }]),
       `<div class="g-shiteki"><button type="button" aria-pressed="false"><i class="g-shi" aria-hidden="true"></i>監査法人から指摘を受けている</button></div>
-      <div class="g-ke" role="status">${b.items.map((i, n) => `<div class="g-pan"${n === 2 ? '' : ' hidden'}><p class="g-pan-no"><b>${i.no}</b> ${i.title}</p><p class="g-toi">${i.sub}</p>${futari([L(i.io)[0].k.replace('：', ''), L(i.io)[0].v], [L(i.io)[1].k.replace('：', ''), L(i.io)[1].v])}<p class="g-pan-saki"><a href="#${i.id}">${i.title}の内容</a></p><p class="vh g-bun">${bun(H, k[n])}</p></div>`).join('')}</div>
+      <div class="g-ke" role="status">${b.items.map((i, n) => `<div class="g-pan"${n === 2 ? '' : ' hidden'}><p class="g-pan-no"><b>${i.no}</b> ${i.title}</p><p class="g-toi">${i.sub}</p>${futari([L(i.io)[0].k.replace('：', ''), L(i.io)[0].v], [L(i.io)[1].k.replace('：', ''), L(i.io)[1].v])}<p class="g-pan-saki"><a href="#${i.id}">${i.title}の内容</a></p><p class="g-bun" hidden>${bun(H, k[n])}</p></div>`).join('')}</div>
       <div class="g-soko"><div></div>${mochidasu('jsox', bun(H, k[2]))}</div>`);
   } },
   // 期の暦：文の中の2か所を選ぶと、4つの期の始まりと、残りの日数が返る
@@ -35,13 +35,13 @@ const D = {
       `<p class="g-bunshou"><span>${erabi('決算月', [...Array(12)].map((x, i) => i + 1 + '月'), '3月')}決算の会社が、</span><span>${erabi('申請期', ['2028年3月期', '2029年3月期', '2030年3月期', '2031年3月期', '2032年3月期'], '2030年3月期')}に申請する。</span></p>`,
       `<div class="g-ke" role="status"><p class="g-ato"><span>N-2期の始まりまで</span><b><span class="g-nichi">99</span>日</b></p><p class="g-ichi">申請期の2期前（N-2期）が始まる前に、監査法人への依頼時期を検討します。</p></div>
       <ol class="g-ki">${s.map((x, i) => `<li${i === 1 || i === 2 ? ' class="g-kansa2"' : ''}><b>${x[0]}</b><span class="g-hi1">${x[1]}</span><span class="g-suru">${x[2]}</span></li>`).join('')}<li class="g-kyou" aria-hidden="true"><span>きょう</span></li></ol>
-      <div class="g-soko"><p class="g-dg-soe">N-2期とN-1期の2期分に、監査法人の監査証明が必要です。</p>${mochidasu('koyomi', bun(H, 'ask-ipo-2') + '\n\n3月決算、申請期は2030年3月期の予定です。')}</div><p class="vh" data-bun="${['ask-ipo-2', 'ask-ipo-controls', 'ask-ipo-1'].map(k => H.attr(bun(H, k))).join('|')}"></p>`);
+      <div class="g-soko"><p class="g-dg-soe">N-2期とN-1期の2期分に、監査法人の監査証明が必要です。</p>${mochidasu('koyomi', bun(H, 'ask-ipo-2') + '\n\n3月決算、申請期は2030年3月期の予定です。')}</div><p hidden data-bun="${['ask-ipo-2', 'ask-ipo-controls', 'ask-ipo-1'].map(k => H.attr(bun(H, k))).join('|')}"></p>`);
   } },
   // 連結パッケージの提出日を決める：3つの日
   'consolidated-closing': { ato: 'shien', f(p, H) {
     const l = [['内訳がそろう日', '子会社', 13], ['提出する日', '子会社から親会社へ', 13], ['照合を始める日', '親会社', 15]];
     return waku('teishutsu', '連結パッケージの提出日を決める', '架空のB社の日程です。期末は3月31日です。',
-      `<div class="g-mijun">${l.map((x, i) => `<label><span class="g-mj-na"><strong>${x[0]}</strong><small>${x[1]}</small></span><output>4月${x[2]}日</output><input type="range" min="1" max="30" value="${x[2]}" style="--v:${x[2]}" aria-valuetext="4月${x[2]}日"></label>`).join('')}<span class="g-haba" aria-hidden="true"></span></div>`,
+      `<div class="g-mijun">${l.map((x, i) => `<label><span class="g-mj-na"><strong>${x[0]}</strong><small>${x[1]}</small></span><output>4月${x[2]}日</output><input type="range" aria-label="${x[0]}" min="1" max="30" value="${x[2]}" style="--v:${x[2]}" aria-valuetext="4月${x[2]}日"></label>`).join('')}<span class="g-haba" aria-hidden="true"></span></div>`,
       `<div class="g-ke" role="status">${futari(['提出日にできる幅', '4月13日から15日まで'], ['親会社で待つ日数', '2日'])}<p class="g-ichi">取引先ごとの内訳をそえて、4月13日までにご提出ください。</p></div>
       <div class="g-soko"><div></div>${mochidasu('teishutsu', bun(H, 'ask-close-4'), '依頼の1行を写す')}</div>`);
   } },
@@ -75,6 +75,6 @@ export const dougu = (p, s, kind, H) => { const x = D[p.name]; if (!x || x.ato !
 
 // 就任前に確かめること（社外監査役）：7つの事項
 export const shuunin = (l, H) => waku('shuunin', '就任前に確かめること', '就任できるかどうかの判定はしません。まだの事項の説明を、1枚にまとめます。',
-  `<ol class="g-nana">${l.map((x, i) => `<li><button type="button" aria-pressed="${i < 2}"><i class="g-shi" aria-hidden="true"></i><span>${x[0]}</span><small>${i < 2 ? '確かめた' : 'まだ'}</small></button><p class="vh g-bun">${x[1]}</p></li>`).join('')}</ol>`,
+  `<ol class="g-nana">${l.map((x, i) => `<li><button type="button" aria-pressed="${i < 2}"><i class="g-shi" aria-hidden="true"></i><span>${x[0]}</span><small>${i < 2 ? '確かめた' : 'まだ'}</small></button><p class="g-bun" hidden>${x[1]}</p></li>`).join('')}</ol>`,
   `<div class="g-ke" role="status"><p class="g-ato"><span>これから確かめる事項</span><b><span class="g-nichi">5</span>つ</b></p><div class="g-shita" id="shita">${l.slice(2).map(x => x[0] + '\n' + x[1]).join('\n\n')}</div></div>
   <div class="g-soko"><div></div>${mochidasu('shuunin', bun(H, 'ask-auditor'), '1枚を写す')}</div>`);

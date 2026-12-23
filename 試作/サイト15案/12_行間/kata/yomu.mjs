@@ -1,6 +1,6 @@
 // 下層の型（読む側の16ページ）。骨は tsumi.mjs。行（黒い平たい字）と行間だけで、ページごとに組む
 import * as T from './tsumi.mjs';
-export const css = ['css/yomu.css'], js = ['js/yomu.js', 'js/yomu-dougu.js'];
+export const css = ['css/yomu.css'], js = ['js/yomu.js'];
 const L = x => x || [];
 
 // ── 平たい字。SVG の中で箱いっぱいに伸ばすので、行の高さを変えても、拡大しても崩れない ──
@@ -141,7 +141,7 @@ const F = {
   fm: (b, H) => { const S = [10, 8.8, 7.7, 6.8, 6, 5.3, 4.6, 4, 3.4, 2.8], c = b.blocks[0].items;
     return `<figure class="b-zu zen f-fm" aria-label="${H.attr(b.alt)}">${c.map(x => `<div class="fm-g"><p class="fm-na"><strong>${H.dai(x.title)}</strong>${x.sub ? `<span>${x.sub}</span>` : ''}</p><div class="fm-n">${x.marks.map((m, i) => `<i class="ten3 m-${m}" style="--d:${S[i]}"></i>`).join('')}</div></div>`).join('')}<ul class="fm-r">${b.blocks[1].items.map(i => `<li><i class="ten3 m-${i.mark}" style="--d:2"></i>${i.html}</li>`).join('')}</ul>${chu(b)}</figure>`; },
 
-  f3: (b, H) => { const s = b.blocks[0].items.map(i => i.html); return `<figure class="b-zu zen f-f3" aria-label="${H.attr(b.alt)}"><div class="vh">${b.html}</div><div class="f3" aria-hidden="true"><div class="gy">${futa(H, s[0], 99, 4)}<span class="vh">${s[0]}</span></div><div class="gy">${futa(H, s[1], 7, 4)}<span class="vh">${s[1]}</span></div><div class="gy uro">${futa(H, s[2], 6, 4)}<span class="vh">${s[2]}</span></div><p class="ki"><span class="ki-n">${b.blocks[1].html}</span></p></div>${chu(b)}</figure>`; },
+  f3: (b, H) => { const s = b.blocks[0].items.map(i => i.html); return `<figure class="b-zu zen f-f3" aria-label="${H.attr(b.alt)}"><div class="vh">${b.html}</div><div class="f3" aria-hidden="true"><div class="gy">${futa(H, s[0], 99, 4)}<span class="vh">${s[0]}</span></div><div class="gy">${futa(H, s[1], 7, 7)}<span class="vh">${s[1]}</span></div><div class="gy uro">${futa(H, s[2], 6, 99)}<span class="vh">${s[2]}</span></div><p class="ki"><span class="ki-n">${b.blocks[1].html}</span></p></div>${chu(b)}</figure>`; },
 
   f2: (b, H) => { const c = b.blocks[0].items, t = c.map(x => x.title); return `<figure class="b-zu zen f-f2" aria-label="${H.attr(b.alt)}"><div class="vh">${b.html}</div><div class="f2" aria-hidden="true"><p class="f2-hi f2-0">決算日</p><p class="f2-hi f2-1">確認日</p><p class="f2-hi f2-2">公表の承認日</p><div class="gy f2-a">${futa(H, t[0], 99, 5)}<span class="vh">${t[0]}</span></div><div class="ki f2-k"><span class="ki-n">確認日の後、<span class="nb">公表の承認日まで</span></span></div><div class="gy f2-b">${futa(H, t[1], 99, 8)}<span class="vh">${t[1]}</span></div></div>${chu(b)}</figure>`; },
 };
@@ -297,9 +297,11 @@ ${H.tsugi(p)}`;
 
 // ── サイトマップ。全部のページを積んだ1枚の壁。探した言葉のある行だけふくらむ ──
 const SOUDAN = { after: { cta: [{ items: [{ href: 'contact.html#form', t: 'まずは、お話を聞かせてください。', kire: ['まずは、', 'お話を', '聞かせて', 'ください。'] }] }] } };
+// 同じページの節を指す行には、その節の題を出す。題が行の言葉と同じなら、いちばん上の問い
+const fushi = (H, q, h, t) => { const s = L(q.sections).find(s => s.id && s.id === h.split('#')[1]), x = s ? H.text(s.title || '') : '', f = s && s.blocks.find(b => b.type === 'faq'); return x && x !== t ? x : f ? H.text(f.items[0].q) : ''; };
 const chizuPage = (p, H) => `${hon(1)}<div class="tsumi y-chizu" data-tsumi data-yomu data-hajime="0" style="--n:1"><div class="sm" data-dg="chizu"><header class="sm-ue">${H.michi(p)}${h1(p, H)}<div class="sm-lead">${H.lead(p)}</div>
 <form class="sm-s" role="search" data-js><label for="sm-q">言葉で探す</label><input id="sm-q" type="search" autocomplete="off" enterkeyhint="search"><p class="sm-kekka" role="status" aria-live="polite"></p></form></header>
-<div class="sm-n">${[p.sections.slice(0, 3), p.sections.slice(3)].map(r => `<div class="sm-r">${r.map(s => `<section${H.at({ id: s.id, class: 'sm-k', 'data-setsu': true })}>${H.mado(s.ids)}<h2>${s.title || s.label}</h2><ul>${s.blocks.flatMap(b => b.items).map(i => { const h = H.saki(i.href), n = na(h), q = H.P[n], pdf = /\.pdf/.test(h); return `<li${H.at({ 'data-p': pdf ? undefined : n })}><a${H.at({ href: i.href, type: i.mime, 'aria-label': i.label })}><span class="w-g">${futa(H, i.t, 24, 16)}</span><span class="vh">${i.t}${pdf ? '（PDF）' : ''}</span></a><p class="sm-a"><span>${q && !pdf ? H.esc(q.hito === H.text(i.t) ? H.text(L(q.hensyu).shuyaku || '') : q.hito) : ''}</span></p></li>`; }).join('')}</ul></section>`).join('\n')}</div>`).join('\n')}</div>
+<div class="sm-n">${[p.sections.slice(0, 3), p.sections.slice(3)].map(r => `<div class="sm-r">${r.map(s => `<section${H.at({ id: s.id, class: 'sm-k', 'data-setsu': true })}>${H.mado(s.ids)}<h2>${s.title || s.label}</h2><ul>${s.blocks.flatMap(b => b.items).map(i => { const h = H.saki(i.href), n = na(h), q = H.P[n], pdf = /\.pdf/.test(h); return `<li${H.at({ 'data-p': pdf ? undefined : n })}><a${H.at({ href: i.href, type: i.mime, 'aria-label': i.label })}><span class="w-g">${futa(H, i.t, 24, 16)}</span><span class="vh">${i.t}${pdf ? '（PDF）' : ''}</span></a><p class="sm-a"><span>${pdf ? 'PDF' : q ? H.esc(fushi(H, q, h, H.text(i.t)) || (q.hito === H.text(i.t) ? H.text(L(q.hensyu).shuyaku || '') : q.hito)) : ''}</span></p></li>`; }).join('')}</ul></section>`).join('\n')}</div>`).join('\n')}</div>
 </div>
 ${soudan(L(p.after.cta).length ? p : SOUDAN, H, 0)}
 </div>${H.tsugi(p)}`;
@@ -311,8 +313,10 @@ const nashiPage = (p, H) => { const l = p.hero.lead, sk = l.find(b => b.type ===
 
 const TYPE = { note: kiji, mihon: kiji, 'note-ichiran': ichiranPage, shirase: shirasePage, chizu: chizuPage, nashi: nashiPage };
 // 専門の語・日付・号数は、途中で折らない。言葉に PDF があるリンクには、（PDF）を重ねない。文字は変えない
-const KATAI = /J-SOX|企業会計基準|内部統制報告書|内部統制|内部監査部|内部監査|内部管理|連結精算表|連結決算日|連結担当者|連結修正|会計方針|税効果会計|一時差異|企業結合|関係会社|全般統制|外部確認|毎期|架空|方法|\d{4}年\d{1,2}月(?:\d{1,2}日|期)?|\d{1,2}月\d{1,2}日(?:（[月火水木金土日]）)?|第\d+(?:条|項|号)(?:の\d+)?|\d+(?:,\d{3})*(?:万円|億円|か月|か所|営業日|時間|週間|ページ|項目)/g;
+const KATAI = /[「『（]*(?:J-SOX|企業会計基準|内部統制報告書|内部統制|内部監査部|内部監査|内部管理|連結精算表|連結決算日|連結担当者|連結修正|会計方針|税効果会計|一時差異|企業結合|関係会社|全般統制|外部確認|毎期|架空|方法|\d{4}年\d{1,2}月(?:\d{1,2}日|期)?|\d{1,2}月\d{1,2}日(?:（[月火水木金土日]）)?|第\d+(?:条|項|号)(?:の\d+)?|\d+(?:,\d{3})*(?:万円|億円|か月|か所|営業日|時間|週間|ページ|項目))[、。，．）」』]*/g;
 const katameru = h => h.split(/(<(?:option|textarea|title|svg|script|style)\b[\s\S]*?<\/(?:option|textarea|title|svg|script|style)>|<[^>]*>)/).map((x, n) => n % 2 ? x : x.replace(KATAI, '<span class="tg">$&</span>')).join('')
   .replace(/(資料がそろう前でもご相談いただけます。)(一文でも構いません。)/g, '<span class="nb">$1</span><span class="nb">$2</span>')
-  .replace(/<a ([^>]*\bhref="[^"]*\.pdf(?:[?#][^"]*)?"[^>]*)>((?:(?!<\/a>)[\s\S])*)<\/a>/g, (m, a, t) => /PDF/.test(t.replace(/<[^>]*>/g, '')) ? `<a ${/\bclass="/.test(a) ? a.replace(/\bclass="/, 'class="pdf-ari ') : a + ' class="pdf-ari"'}>${t}</a>` : m);
-export const page = (p, H) => katameru((TYPE[p.shurui] || T.page)(p, H));
+  .replace(/<a ([^>]*\bhref="[^"]*\.pdf(?:[?#][^"]*)?"[^>]*)>((?:(?!<\/a>)[\s\S])*)<\/a>/g, (m, a, t) => { const x = t.replace(/<[^>]*>/g, ''), k = /PDF/.test(x) ? 'pdf-ari' : x.length < 13 ? 'tg' : ''; return k ? `<a ${/\bclass="/.test(a) ? a.replace(/\bclass="/, `class="${k} `) : `${a} class="${k}"`}>${t}</a>` : m; });
+// 道具は、そのページで使う分だけを読み込む
+const DOUGU = { note: 'dougu', mihon: 'dougu', 'note-ichiran': 'ichiran', chizu: 'ichiran', nashi: 'ichiran' };
+export const page = (p, H) => katameru((TYPE[p.shurui] || T.page)(p, H)) + (DOUGU[p.shurui] ? `\n<script src="js/yomu-${DOUGU[p.shurui]}.js" defer></script>` : '');

@@ -91,14 +91,13 @@ export class Noru {
   }
 }
 
-/* 平らな紙の上に、網を線だけで描く（2D）。箱 hako の後ろの糸は隠し、手前の糸は箱の縁に重ねる */
+/* 網を、手前で切った断面で描く（2D）。いちばん手前の1本だけ太い。沈んだ深さが、そのまま見える */
 export function egaku(x, ami, o) {
-  const { W, H, u, y0, cx, fu, D, hako } = o, { nx, nz, m, w, d, h } = ami, c = Math.cos(fu), n = Math.sin(fu), P = o.P || (o.P = new Float32Array(nx * nz * 2));
-  for (let j = 0, k = 0; j < nz; j++) { const Z = j * m - d / 2; for (let i = 0; i < nx; i++, k++) { const Y = h[k], s = u * D / (D - Y * n - Z * c); P[k * 2] = cx + s * (i * m - w / 2); P[k * 2 + 1] = y0 - s * (Y * c - Z * n); } }
-  x.clearRect(0, 0, W, H); x.lineJoin = 'round';
-  const koi = j => Math.pow(Math.sin(Math.PI * (j + 1.2) / (nz + 1.4)), .7), hen = (a, b) => {
-    for (let j = a; j <= b; j += 2) { const f = koi(j); x.globalAlpha = f * (.34 + .5 * j / nz); x.lineWidth = .9 + .7 * j / nz; x.beginPath(); let k = j * nx * 2; x.moveTo(P[k], P[k + 1]); for (let i = 1; i < nx - 1; i++) { k += 2; x.quadraticCurveTo(P[k], P[k + 1], (P[k] + P[k + 2]) / 2, (P[k + 1] + P[k + 3]) / 2); } x.stroke(); }
-    x.lineWidth = .9; for (let j = a; j < b; j += 2) { x.globalAlpha = (koi(j) + koi(j + 2)) * .2; x.beginPath(); for (let i = (nx >> 1) % 5; i < nx; i += 5) { let k = (j * nx + i) * 2; x.moveTo(P[k], P[k + 1]); k += nx * 2; x.lineTo(P[k], P[k + 1]); k += nx * 2; x.lineTo(P[k], P[k + 1]); } x.stroke(); }
-  };
-  x.strokeStyle = '#0A4EA0'; const naka = (nz >> 1) & ~1; hen(0, naka); if (hako) x.clearRect(hako[0], hako[1], hako[2], hako[3]); hen(naka, nz - 1); x.globalAlpha = 1;
+  const { W, H, u, y0, cx, fu, D, kiri } = o, { nx, nz, m, w, d, h } = ami, c = Math.cos(fu), n = Math.sin(fu), P = o.P || (o.P = new Float32Array(nx * nz * 2)), J = Math.round((kiri + d / 2) / m);
+  for (let j = 0, k = 0; j <= J; j++) { const Z = j * m - d / 2 - kiri; for (let i = 0; i < nx; i++, k++) { const Y = h[k], s = u * D / (D - Y * n - Z * c); P[k * 2] = cx + s * (i * m - w / 2); P[k * 2 + 1] = y0 - s * (Y * c - Z * n); } }
+  const sen = j => { let k = j * nx * 2; x.beginPath(); x.moveTo(P[k], P[k + 1]); for (let i = 1; i < nx - 1; i++) { k += 2; x.quadraticCurveTo(P[k], P[k + 1], (P[k] + P[k + 2]) / 2, (P[k + 1] + P[k + 3]) / 2); } x.stroke(); };
+  x.clearRect(0, 0, W, H); x.lineJoin = 'round'; x.strokeStyle = '#0A4EA0';
+  for (let j = J % 2; j < J; j += 2) { const t = j / J; x.globalAlpha = .08 + .62 * t * t; x.lineWidth = .8 + .5 * t; sen(j); }
+  x.lineWidth = .9; for (let j = J % 2; j < J; j += 2) { const t = (j + 1) / J; x.globalAlpha = .05 + .3 * t * t; x.beginPath(); for (let i = (nx >> 1) % 5; i < nx; i += 5) { let k = (j * nx + i) * 2; x.moveTo(P[k], P[k + 1]); k += nx * 2; x.lineTo(P[k], P[k + 1]); k += nx * 2; x.lineTo(P[k], P[k + 1]); } x.stroke(); }
+  x.globalAlpha = 1; x.lineWidth = o.futo || 3; sen(J);
 }

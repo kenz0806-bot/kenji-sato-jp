@@ -9,7 +9,7 @@
 .sg-rh { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; }
 .sg-rh label { font-size: 17px !important; }
 .sg-rh output { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.4; letter-spacing: -.02em; white-space: nowrap; }
-.sg-r textarea { display: block; width: 100%; height: 354px; margin-top: 12px; padding: 12px 14px; border: 0; border-bottom: 1.5px solid var(--sumi); border-radius: 0; background: rgb(249 248 244 / .3); color: var(--sumi); font-size: 17px; line-height: 30px; font-variant-numeric: tabular-nums; resize: vertical; }
+.sg-r textarea { display: block; width: 100%; height: 354px; margin-top: 12px; padding: 12px 14px; border: 0; border-bottom: 1.5px solid var(--sumi); border-radius: 0; background: color-mix(in srgb, var(--shiro) 30%, transparent); color: var(--sumi); font-size: 17px; line-height: 30px; font-variant-numeric: tabular-nums; resize: vertical; }
 .sg-osu { display: flex; gap: 30px; margin-top: 18px; }
 .sg-kekka { margin-top: 42px; }
 .sg-dai { font-size: clamp(22px, 2.4vw, 34px); line-height: 1.6; letter-spacing: -.01em; }
@@ -44,7 +44,7 @@
 .mt .hk { left: 0; top: 0; width: 100%; height: 100%; }
 .mt-0 .hk { --bl: 0px; }
 .mt-2 .hk { --br: 0px; }
-.mt-1::before { content: ""; position: absolute; inset: 0; border-block: 1.5px dashed rgb(251 249 245 / .7); }
+.mt-1::before { content: ""; position: absolute; inset: 0; border-block: 1.5px dashed var(--hs8); }
 .mt dt { font-size: 17px; }
 .mt dd { margin: 4px 0 0; }
 .y-tazu { padding-block: 84px 0; }
@@ -68,7 +68,7 @@
   .sg-toi legend { float: none; width: auto; }
   .y-mt { padding-block: 44px 40px; }
   .mt > div, .mt > .mt-0 { padding: 20px 20px 22px; }
-  .mt-1::before { border-block: 0; border-inline: 1.5px dashed rgb(251 249 245 / .7); inset: 0 10px; }
+  .mt-1::before { border-block: 0; border-inline: 1.5px dashed var(--hs8); inset: 0 10px; }
   .y-tazu { padding-top: 50px; }
   .hi-a > .tz-h, .hi-a > .tz-p { grid-column: 1 / -1; margin-inline: 44px 18px; }
   .hi-b > .tz-h, .hi-b > .tz-p { grid-column: 1 / -1; margin-inline: 18px 44px; }

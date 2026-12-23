@@ -30,7 +30,7 @@ main.t { isolation: isolate; overflow-x: clip }
 .js:not(.hira) .maku-tsumami.ugoku { left: 0 !important; top: 0 !important }
 .maku-tsumami > span { font-size: 16px; left: calc(50% + var(--bw) * .19); top: 50%; transform: none; margin-top: 4px }
 .maku-tsumami > span::before { content: ""; position: absolute; right: 100%; bottom: -1px; width: calc(var(--bw) * .16); height: 1px; background: rgba(255, 255, 255, .5); transform-origin: 100% 50%; transform: rotate(12deg) }      /* 角から名札への引き出し線 */
-.maku-tsumami.hirakikake > span { opacity: 0 }
+.maku-tsumami > span { opacity: var(--fuda, 1); transition: none }      /* 引いた分だけ、名札が消える */
 .hiraita .maku-tsumami > span { opacity: 0 }
 html[data-p=index] .tobira { transition: opacity var(--ko), visibility 0s, --kado var(--chu) var(--haru) }
 html[data-p=index]:not(.susunda) .tobira { opacity: 0; visibility: hidden } html[data-p=index].susunda .tobira { transition-delay: .26s, .26s, 0s }      /* 先に「メニュー」が場所をあけ、そのあとに扉が出る */
@@ -71,7 +71,7 @@ html[data-p=index] :is(.atama-nav, .atama-menyu) { transition: transform var(--c
 /* 帯の上下の縁も、折り目の通りに山と谷でつながる */
 .t-samples, .t-auditor { isolation: isolate } .t-samples::before, .t-auditor::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--nana) * var(--w) * -1) 0; background: var(--obi); -webkit-mask: var(--zig-ue) var(--hashi) 0 / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, var(--zig-shita) var(--hashi) 100% / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, linear-gradient(#000, #000) 0 50% / 100% calc(100% - 2 * var(--nana) * var(--w) + 3px) no-repeat; mask: var(--zig-ue) var(--hashi) 0 / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, var(--zig-shita) var(--hashi) 100% / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, linear-gradient(#000, #000) 0 50% / 100% calc(100% - 2 * var(--nana) * var(--w) + 3px) no-repeat }
 .t-samples { --obi: radial-gradient(90% 150% at 20% 0, #74263e 0, var(--enji) 55%, #4f1429 100%); background: linear-gradient(transparent, transparent); color: #fff } .t-samples a { color: #fff; font-size: clamp(22px, 2vw, 32px); font-weight: 300; text-decoration-color: rgba(255, 255, 255, .45) }
-.t-samples .t-mae { grid-column: 2 / span 4 } .t-samples ul { grid-column: 7 / span 7; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--w) }
+.t-samples .t-mae { grid-column: 2 / span 4; position: relative; z-index: 1 } .t-samples ul { grid-column: 7 / span 7; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--w) }
 .t-samples li { min-width: 0 } .t-samples li img { display: block; width: 150%; max-width: none; margin: -25% -25% -20% }
 .t-samples li p { color: var(--ura); margin-top: 6px }
 .t-flow h2 { grid-column: 2 / span 4 } .t-flow .b-dan { grid-column: 6 / span 8 } .t-flow .t-iku { grid-column: 6 / span 8; margin-top: 24px } .t-flow h3 { font-size: 24px; margin-bottom: 8px } .t-flow .b-dan > li { padding-left: calc(2 * var(--w)) } .t-flow .k-toki { max-width: calc(1.9 * var(--w)) }
@@ -98,7 +98,7 @@ html[data-p=index] :is(.atama-nav, .atama-menyu) { transition: transform var(--c
 @media (max-width: 699px) {
   html[data-p=index] { --tobi: 124px } .maku-tsumami > span { font-size: 15px }
   .maku-mon { padding: 70px 0 18px; min-height: 0 } .maku-ko { font-size: 16px } .maku-oo { font-size: min(17.6vw, 12.6vh) }
-  .maku-tsutsumi { width: min(66vw, 31vh); left: 62%; top: 43vh; top: 43svh } .maku-tsumami { --bw: min(66vw, 31vh); left: calc(62% + (var(--tx) - .5) * var(--bw)) !important; top: calc(43% + (var(--ty) - .5) * var(--bw)) !important }
+  .maku-tsutsumi { width: min(66vw, 31vh); left: 62%; top: 44.6vh; top: 44.6svh } .maku-tsumami { --bw: min(66vw, 31vh); left: calc(62% + (var(--tx) - .5) * var(--bw)) !important; top: calc(44.6% + (var(--ty) - .5) * var(--bw)) !important }
   .maku-nani a { min-height: 44px; font-size: 14px; letter-spacing: -.02em } .maku-hito { font-size: 13px; line-height: 1.6; padding-top: 8px; gap: 0 1.2em }
   .maku-lead { font-size: 15px; line-height: 1.75 } .maku-osu { margin-top: 12px; gap: 24px } .maku-osu .osu { min-height: 54px } .maku-hidari { margin-top: 10px }
   .t-dan { padding: 72px 0 } .t-san { grid-template-columns: 1fr } .t-men, .t-men:nth-child(2) { padding: 36px 24px 34px } .t-men { clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%) } .t-men:nth-child(2) { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%) }

@@ -87,13 +87,13 @@ html:not(.js) .o-hiraku{display:none}
   .o-hiraku{padding:0 4px;margin-right:-4px;font-size:14px}
   .chijimu .o-ue{height:var(--ue)}
   .chijimu.shita .o-ue{translate:0 calc(var(--ue)*-1)}                                  /* 読み進むあいだは隠れ、戻ると出る */
-  .o-ue>:not(.o-ima){transition:opacity .08s}
-  .chijimu.shita:not(.hiraku) .o-ue>:not(.o-ima){opacity:0}                             /* 板が動く前に字を消し、帯の字と重ねない */
+  .o-ue>:not(.o-ima){transition:opacity .08s var(--t1)}                                /* 順番に入れかわる：前の字が去ってから、次の字が来る（重ならない） */
+  .chijimu.shita:not(.hiraku) .o-ue>:not(.o-ima){opacity:0;transition-delay:0s}
   .o-ue:has(>:not(.o-ima):focus-visible,>:not(.o-ima) :focus-visible){translate:0!important}   /* キーボードで頭へ戻ったときは、出す */
   .o-ue:has(>:not(.o-ima):focus-visible,>:not(.o-ima) :focus-visible)>:not(.o-ima){opacity:1!important}
-  .o-ima{position:absolute;left:0;right:0;top:100%;display:flex;align-items:center;gap:12px;width:100%;height:var(--ue2);padding:0 36% 0 var(--pad);border:0;border-radius:0;background:#fff;color:var(--kuro);font:700 14px/1 "Noto Sans JP",Kari,sans-serif;text-align:left;visibility:hidden;translate:0 -100%;z-index:-2;transition:translate var(--t2) var(--sut),visibility 0s var(--t2)}
+  .o-ima{position:absolute;left:0;right:0;top:100%;display:flex;align-items:center;gap:12px;width:100%;height:var(--ue2);padding:0 36% 0 var(--pad);border:0;border-radius:0;background:#fff;color:var(--kuro);font:700 14px/1 "Noto Sans JP",Kari,sans-serif;text-align:left;visibility:hidden;translate:0 -100%;z-index:-2;transition:translate var(--t1) var(--sut),visibility 0s var(--t1)}
   .o-ue::before{content:"";position:absolute;inset:0;z-index:-1;background:inherit}          /* 帯は、頭の板の後ろから出てくる */
-  .yomichu .o-ima{visibility:visible;translate:0;transition:translate var(--t2) var(--sut)}
+  .yomichu .o-ima{visibility:visible;translate:0;transition:translate var(--t2) var(--sut) var(--t1),visibility 0s var(--t1)}
   .o-ima::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--kuro)}
   .o-ima b{flex:none;font-weight:900}
   .o-ima span{flex:0 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.6}      /* 左の64に節の名、右の36を人が歩く */
@@ -759,6 +759,9 @@ details:not([open])>:not(summary){opacity:0;transition:opacity 0s var(--t3)}
 /* 事務所・人・お知らせ・地図 */
 [data-shurui=shirase],[data-shurui=chizu]{--z:.7}
 @media (min-width:1025px){:is(.m-shirase,.m-chizu) .d-hon{padding-top:calc(var(--m3) + 14px)}.m-chizu .d-mokuji{margin-top:var(--m3)}:is(.m-shirase,.m-chizu) .d-atama{min-height:calc((100svh - var(--ue))*.7 + var(--ue))}:is([data-shurui=shirase],[data-shurui=chizu]) .ichiji{height:calc((100svh - var(--ue))*.7)}}
+@media (max-width:1024px){[data-shurui=shirase]{--zs:min(112vw,50svh)}[data-shurui=chizu]{--zs:min(112vw,48svh)}}      /* 一覧の1行目が、画面の下の端で切れない高さ */
+@media (max-width:1024px) and (max-height:740px){:is([data-shurui=shirase],[data-shurui=chizu]){--zs:min(112vw,48svh)}}
+@media (max-width:1024px) and (max-height:700px){:is([data-shurui=shirase],[data-shurui=chizu]){--zs:min(112vw,46svh)}}
 
 /* 横長の小さい画面（小さなタブレットや、スマホを横にしたとき）：頭だけは、広い画面と同じ向き。字は右、題は左の下 */
 @media (min-width:600px) and (max-width:1024px) and (orientation:landscape){
@@ -780,8 +783,10 @@ details:not([open])>:not(summary){opacity:0;transition:opacity 0s var(--t3)}
 }
 
 /* ── 20 動きの切り替え ─────────────────────────── */
-@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
-[data-ugoki=tomeru] *,[data-ugoki=tomeru] ::before,[data-ugoki=tomeru] ::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+[data-ugoki=tomeru] *,[data-ugoki=tomeru] ::before,[data-ugoki=tomeru] ::after{animation:none!important;transition:none!important}      /* 短い時間を残すと、親から子へ色が1コマずつ遅れて伝わる。だから、無しにする */
+@media (prefers-reduced-motion:reduce){::details-content{transition:none!important}}
+[data-ugoki=tomeru] ::details-content{transition:none!important}
 /* トップ：色は、下にある場面に合わせる */
 [data-p=index].ugoku:not(.hajimatta,.chijimu,.o-deru) .o-ue:not(:focus-within){translate:0 -100%}      /* 最初の場面のあいだだけ上げておき、送る・Tab で入る・6秒たつ、のどれかで降りてくる */
 

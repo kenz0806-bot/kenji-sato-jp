@@ -38,7 +38,7 @@ function yomuPage(dir, f, atama) {
   p.mihon = /<meta name="claude:search"|<!--kata:head-->/.test(html);
   const H = hitotsu(p.mihon && atama ? atama.ne : ne, n => n.t === 'head') || ne, metas = sagasu(H, n => n.t === 'meta'), M = k => (metas.find(n => n.z.name === k || n.z.property === k) || { z: {} }).z.content;
   p.head = { dai: (hitotsu(H, n => n.t === 'title') || { k: [] }).k.map(x => x.s).join('').trim(), setsumei: M('description'), robots: M('robots'), canonical: (hitotsu(H, n => n.t === 'link' && n.z.rel === 'canonical') || { z: {} }).z.href, ogp: M('og:title') + '｜' + M('og:description'), e: M('og:image') };
-  p.jldMoji = Y.jsonld(p.mihon && atama ? atama.ne : ne); p.jld = []; p.jldDame = 0; for (const s of p.jldMoji) try { p.jld.push(...Y.fushi(JSON.parse(s))); } catch { p.jldDame++; }
+  p.lang = (hitotsu(ne, n => n.t === 'html') || { z: {} }).z.lang || ''; p.jldMoji = Y.jsonld(p.mihon && atama ? atama.ne : ne); p.jld = []; p.jldDame = 0; for (const s of p.jldMoji) try { p.jld.push(...Y.fushi(JSON.parse(s))); } catch { p.jldDame++; }
   p.h = Y.hira(main); p.zen = Y.mojiNo(body, { vh: 1 });
   p.mid = [...p.h.basho].filter(([n]) => MIDASHI(n, f)).map(([n, [a, b]]) => ({ n, a, b })).filter(x => x.b > x.a).sort((x, y) => x.b - y.b || x.a - y.a);
   p.a = sagasu(body, n => n.t === 'a' && n.z.href !== undefined).map(n => ({ n, na: Y.namae(n, p.ids), saki: saki(n.z.href, f), honbun: !!Y.oya(n, x => x === main) }));
@@ -68,7 +68,7 @@ const KOTOBA = new Set('name alternateName headline alternativeHeadline jobTitle
 const JISSHITSU = /^(Person|Organization|AccountingService|ProfessionalService|LocalBusiness|Service|Offer|OfferCatalog|PostalAddress|EducationalOccupationalCredential|PropertyValue|OrganizationRole|EmployeeRole|Role|Occupation|OpeningHoursSpecification|WebSite)$/;   // 出典・話題・読む人の説明は、要約なので見ない
 const onaji = (a, b) => JSON.stringify(a) === JSON.stringify(b), jst = s => isNaN(Date.parse(s)) ? '' : new Date(Date.parse(s) + 9 * 36e5).toISOString().slice(0, 10), wa = d => { const [y, m, n] = d.split('-').map(Number); return `${y}年${m}月${n}日`; };
 // 目次＝「このページの中」「このページの目次」などの名の nav。中の #… を、並んでいる順に
-const mokuji = p => sagasu(p.body, n => n.t === 'nav' && /^(このページの(中|目次|項目)|目次)$/.test(n.z['aria-label'] || '')).map(v => sagasu(v, n => n.t === 'a' && n.z.href?.[0] === '#').map(n => decodeURIComponent(n.z.href.slice(1))));
+const MOKUJI = /^(このページの(中|目次|項目)|目次)$/, mokuji = p => sagasu(p.body, n => n.t === 'nav' && MOKUJI.test(n.z['aria-label'] || '')).map(v => sagasu(v, n => n.t === 'a' && n.z.href?.[0] === '#').map(n => decodeURIComponent(n.z.href.slice(1))));
 function yowai(p, z, P) {
   const o = [], d = (k, m) => o.push([k, m]), kiri = (s, n = 34) => (s = String(s)).length > n ? s.slice(0, n) + '…' : s, B = n => bun(n, { vh: 1 });
   // 見出し
@@ -87,7 +87,7 @@ function yowai(p, z, P) {
     const th = sagasu(n, x => x.t === 'th'); if (!na.length) d('名前の無い表', `「${kiri(th.slice(0, 3).map(B).join('・'))}」の表`); if (!th.length) d('見出しの欄（th）が無い表', kiri(B(n), 24)); const s = th.filter(x => !x.z.scope); if (s.length) for (const x of s) d('表の見出しに scope が無い', kiri(B(x), 20));
   }
   if (p.f === 'news') sagasu(p.main, n => { for (const c of n.k) if (c.t === '#' && /^\s*20\d\d[.年/-]\d\d?[.月/-]\d\d?日?\s*$/.test(c.s) && n.t !== 'time' && !Y.oya(c, x => x.t === 'time')) d('日付が time でない', c.s.trim()); return false; });
-  for (const n of sagasu(p.main, n => n.t === 'time')) if (!/^\d{4}-\d\d(-\d\d)?(T[\d:]+(Z|[+-]\d\d:\d\d))?$/.test(n.z.datetime || '')) d('time の日付が読めない', B(n));
+  for (const n of sagasu(p.main, n => n.t === 'time')) if (!/^\d{4}-\d\d(-\d\d)?(T[\d:]+(Z|[+-]\d\d:\d\d))?$/.test(n.z.datetime || '')) d('time の日付が読めない', B(n)); else { const m = /(20\d\d)\s*[年.\/-]\s*(\d\d?)\s*[月.\/-]\s*(\d\d?)/.exec(B(n)), z = m && [m[1], ...m.slice(2).map(x => x.padStart(2, '0'))].join('-'); if (z && z !== n.z.datetime.slice(0, 10)) d('time の日付が、見える日付とちがう', `${B(n)}（${n.z.datetime}）`); }
   const juusho = /(〒\s*\d{3}|京都市[^、。・（）()\s]{1,4}区|\d丁目|\d番地|(?:TEL|電話番号)\s*[:：]?\s*\d|0\d{1,3}-\d{2,4}-\d{4})/.exec(p.zen); if (juusho) d('住所は京都市まで・電話は出さない', juusho[0]);
   // リンクの文
   for (const a of p.a) { const s = tsume(a.na); if (!s && (a.n.z['aria-hidden'] === 'true' || Y.oya(a.n, x => x.z['aria-hidden'] === 'true'))) continue; if (!s) d('名前の無いリンク', kiri(a.n.z.href, 50)); else if (WAKARANAI.test(s)) d('行き先の分からないリンクの文', `「${a.na}」→ ${kiri(a.n.z.href, 40)}`); }
@@ -99,6 +99,7 @@ function yowai(p, z, P) {
   { const J = [...p.ids.keys()], g = new Set(); for (const L of mokuji(p)) { let mae = -1; for (const x of L) { const k = J.indexOf(x); if (k < 0) continue; if (k < mae) g.add('#' + x); else mae = k; } } for (const x of g) d('目次の順が、本文とちがう', x); }
   // 絵
   for (const n of sagasu(p.body, n => n.t === 'img')) { const s = (n.z.src || '').split('/').pop().replace(/\?.*/, ''); if (n.z.alt === undefined) d('絵の代わりの文（alt）が無い', s); else if (/^(画像|写真|図|イメージ|image|photo|img)\d*$|\.(png|jpe?g|webp|avif|svg)$/i.test(n.z.alt.trim())) d('絵の代わりの文が、中身を言っていない', n.z.alt); if (!n.z.width || !n.z.height) d('絵の大きさ（width・height）が無い', s); }
+  for (const n of sagasu(p.body, n => n.z.role === 'img' && n.t !== 'img' && !Y.oya(n, x => x.z['aria-hidden'] === 'true'))) if (!Y.namae({ ...n, k: [] }, p.ids) && !(hitotsu(n, x => x.t === 'title') || { k: [] }).k.map(x => x.s).join('').trim()) d('絵や図（role=img）の名前が無い', `${n.t}「${kiri(B(n), 24)}」`);
   // id
   for (const i of new Set(p.kasanari)) d('重なった id', '#' + i);
   // 構造化データ
@@ -116,11 +117,11 @@ function yowai(p, z, P) {
   for (const x of J(/Page$/).filter(x => !/^FAQPage$/.test(x['@type']))) { if (can && x.url !== can) d('ページの住所がちがう（構造化データ）', x.url); if (tsume(x.name || '') !== tsume(p.head.dai)) d('ページの題がちがう（構造化データ）', kiri(x.name)); if (tsume(x.description || '') !== tsume(p.head.setsumei || '')) d('ページの説明がちがう（構造化データ）', kiri(x.description || 'なし')); }
   if (!/^(404)$/.test(p.f) && !J(/Page$/).length) d('ページの情報（WebPage）が無い', '');
   for (const x of J(/^BreadcrumbList$/)) {
-    const li = [x.itemListElement].flat().sort((a, b) => a.position - b.position); li.forEach((i, n) => { if (!i.name && !i.item?.name || !i.position || !(i.item || n === li.length - 1)) d('パンくずの必須が欠ける', `${n + 1}段目`); });
+    const li = [x.itemListElement].flat().filter(Boolean).sort((a, b) => a.position - b.position); li.forEach((i, n) => { if (!i.name && !i.item?.name || !i.position || !(i.item || n === li.length - 1)) d('パンくずの必須が欠ける', `${n + 1}段目`); });
     const nav = hitotsu(p.body, n => n.t === 'nav' && /いまの位置|パンくず|breadcrumb/i.test(n.z['aria-label'] || '')) || (() => { const c = hitotsu(p.main, n => n.z['aria-current'] === 'page' && Y.oya(n, y => /^(ol|ul)$/.test(y.t))); return c && Y.oya(c, y => /^(ol|ul)$/.test(y.t)); })();
     const g = nav ? sagasu(nav, n => n.t === 'li').map(n => tsume(B(n)).replace(/^[／/›>＞]|[／/›>＞]$/g, '')) : []; if (!nav) d('画面にパンくずが無い', ''); else if (g.join('>') !== li.map(i => tsume(i.name || i.item?.name || '')).join('>')) d('パンくずが、画面とちがう', `画面「${kiri(g.join('>'), 60)}」`);
   }
-  for (const x of J(/^FAQPage$/)) for (const q of [x.mainEntity].flat()) {
+  for (const x of J(/^FAQPage$/)) for (const q of [x.mainEntity].flat().filter(Boolean)) {
     const n = p.ids.get(String(q.url || '').split('#')[1]), a = tsume(Y.modosu(String(q.acceptedAnswer?.text || '').replace(/<[^>]+>/g, ''))), t = tsume(q.name || ''), au = s => s.includes(t) && s.slice(s.indexOf(t) + t.length).includes(a);
     if (!n) d('問答の飛び先が、画面に無い', kiri(q.name)); else if (!au(Y.mojiNo(n, { vh: 1 }))) d('問答が、画面の文と一致しない', kiri(q.name)); else if (!au(Y.mojiNo(n))) d('問答の一部が、読み上げだけの文字', kiri(q.name));
   }
@@ -143,10 +144,16 @@ const tonari = (p, x) => { const s = p.h.s; for (const a of x.a) for (let k = s.
 const kotae = (p, x) => { const s = p.h.s, k = tsume(x.kotae), n = x.id && p.ids.get(x.id); let i = n && p.h.basho.get(n) ? s.indexOf(k, p.h.basho.get(n)[0]) : -1; if (i < 0) i = s.indexOf(k); if (i < 0) return -1; let m = null; for (const y of p.mid) { if (y.b > i) break; m = y; } return i - (m ? m.b : 0); };
 // 見出しの並び：言葉（番号と英語の飾りは除く）と、その上にある見出し
 const midashi = p => { const o = [], st = []; for (const n of sagasu(p.main, n => /^h[2-6]$/.test(n.t) && !Y.kakushi(n) && !Y.oya(n, x => Y.kakushi(x) || x.t === 'noscript'))) { const k = +n.t[1], s = Y.mojiNo(n, { vh: 1 }).replace(/[\x00-\x7f]/g, ''); if (s.length < 2) continue; while (st.length && st.at(-1).k >= k) st.pop(); o.push({ s, ue: st.map(x => x.s) }); st.push({ k, s }); } return o; };
+// 本文のかたまりごとに、すぐ上の見出し。目次（nav）と見出しそのものは除く。N は、くらべる見出しの言葉（無ければ全部）
+const DAI = n => Y.mojiNo(n, { vh: 1 }).replace(/[\x00-\x7f]/g, ''), midashiBasho = p => sagasu(p.main, n => /^h[2-4]$/.test(n.t) && p.h.basho.has(n) && !Y.oya(n, x => x.t === 'nav')).map(n => ({ s: DAI(n), a: p.h.basho.get(n)[0], b: p.h.basho.get(n)[1] })).filter(x => x.s.length > 1);   // 読み上げだけの見出し（.vh）も、区切りとして数える
+const honbunL = p => { const o = []; let k = 0; const nuku = [...sagasu(p.main, n => /^(nav|h[1-6]|summary|caption)$/.test(n.t)).map(n => p.h.basho.get(n)).filter(Boolean)]; for (const x of Y.katamari(p.main)) { const i = p.h.s.indexOf(x.s, k); if (i < 0) continue; k = i + x.s.length; if (NIHONGO.test(x.s) && !nuku.some(([a, b]) => i >= a && i < b)) o.push({ s: x.s, i }); } return o; };
+const uekara = (M, i) => { let m = null; for (const x of M) { if (x.b > i) break; m = x; } return m; };
 const niru = (a, b) => a === b || (a.length > 3 && b.includes(a)) || (b.length > 3 && a.includes(b));
 // 「。」で終わる文だけを取り出す（ボタンや札は入らない）
 const bunL = p => new Set(Y.katamari(p.main).flatMap(x => x.s.split(/(?<=。)/)).filter(s => s.length >= 12 && s.endsWith('。'))), kai = (s, x) => s.split(x).length - 1;
-const IMA_ZENBU = PG.map(f => Y.mojiNo(IMA[f].body, { kakushi: 1, vh: 1 }) + '\n' + tsume([IMA[f].head.setsumei, ...IMA[f].jldMoji].join('\n'))).join('\n');   // いまのサイトにある、全部の文
+const IMA_ZENBU = PG.map(f => Y.mojiNo(IMA[f].body, { kakushi: 1, vh: 1 }) + '\n' + tsume([IMA[f].head.setsumei, ...IMA[f].jldMoji].join('\n'))).join('\n') + (aru(path.join(MOTO, 'js')) ? fs.readdirSync(path.join(MOTO, 'js')).filter(f => f.endsWith('.js')).map(f => tsume(yomu(path.join(MOTO, 'js', f)))).join('\n') : '');   // いまのサイトにある、全部の文（相談の文例など、js の中の文も）
+const SOTO_IMA = new Set(PG.flatMap(f => sagasu(IMA[f].body, n => n.t === 'a' && /^https?:/.test(n.z.href || '')).map(n => n.z.href)));   // いまのサイトにある、外へのリンク
+const KINSHI = /無料|タダで|(?:費用|料金|報酬|相談料?)は?0円|No\.?\d|№\d|ナンバーワン|日本一|日本初|業界(?:最|トップ|初|唯一)|地域(?:最|一番)|最安|格安|激安|割引|満足度|口コミ|お客様の声|導入事例|受賞|[\d,０-９]+社(?:以上|超)?(?:の|を|へ|に)?(?:支援|実績|導入)|実績[\d０-９,]+|成功率|合格率|必ず(?:上場|成功|解決)|返金|キャンペーン|今だけ|期間限定/g;
 // 1ページの重さ：HTML＋css＋js（縮めた大きさ）と、はじめに読む絵。書体と css の絵は入らない（hayasa.mjs が測る）
 function omosaPage(p) {
   const L = f => path.join(p.dir, f.replace(/^\//, '').replace(/[?#].*/, '')), mita = new Set(); let z = zlib.gzipSync(p.html).length, e = 0; const soto = new Set();
@@ -159,7 +166,7 @@ function omosaPage(p) {
 // ── ページごとに、いまと新しい形をくらべる ─────────────────────
 const SHO = [], sho = (in_, f, k, m = '') => SHO.push({ in: in_, f, k, m }), num = n => n.toLocaleString('ja-JP'), KB = n => Math.round(n / 1024);
 const HAKO = { // 弱い所の種類 → 表のどの列に入るか
-  見出し: /^(h1|見出しの段|空の見出し|見出しに番号)/, 形: /(表|日付が time|time の日付|住所)/, 文: /(リンク|行き先|飛び先が無い|目次の順)/, 絵: /^絵の/, 印: /(構造化データ|参照|@id|パンくず|問答|公開日|更新日|書いた人|記事の題|ページの情報|共有の絵)/, id: /^重なった/,
+  見出し: /^(h1|見出しの段|空の見出し|見出しに番号)/, 形: /(表|日付が time|time の日付|住所)/, 文: /(リンク|行き先|飛び先が無い|目次の順)/, 絵: /^絵/, 印: /(構造化データ|参照|@id|パンくず|問答|公開日|更新日|書いた人|記事の題|ページの情報|共有の絵)/, id: /^重なった/,
 };
 const SASU = {}; for (const m of (PG.map(f => IMA[f].jldMoji.join('\n')).join('\n') + ['llms.txt', 'feed.xml'].map(f => aru(path.join(MOTO, f)) ? yomu(path.join(MOTO, f)) : '').join('\n')).matchAll(/https:\/\/www\.kenji-sato\.jp\/([a-z0-9-]*)(?:\.html)?#([^"\\)\s<]+)/g)) { const g = m[1] || 'index'; (SASU[g] = SASU[g] || new Set()).add(decodeURIComponent(m[2])); }
 const HYOU = [];
@@ -169,6 +176,7 @@ for (const f of MIRU) {
   // 題・説明・canonical・robots・共有の情報
   const c = ['dai', 'setsumei', 'canonical', 'robots', 'ogp'].filter(k => (a.head[k] || '') !== (b.head[k] || '')).map(k => ({ dai: '題', setsumei: '説明', canonical: 'canonical', robots: 'robots', ogp: '共有の題・説明' }[k]));
   if (c.length) sho('×', f, '検索の情報が、いまとちがう', c.join('・')); cell('題', c.length ? '×' : '○');
+  if (a.lang !== b.lang) sho('×', f, '言語（html の lang）が、いまとちがう', `${a.lang}→${b.lang || 'なし'}`);
   // 弱い所を、種類ごとの数でくらべる
   const ya = yowai(a, ZI, IMA), yb = a === b ? ya : yowai(b, ZS, SHIN), in2 = {}, SHURUI = new Set([...ya, ...yb].map(x => x[0]));
   for (const k of SHURUI) {
@@ -181,20 +189,44 @@ for (const f of MIRU) {
   // 見出しの親子：いまと同じ見出しの下にあるか（段の数字は変わってよい。間に見出しが増えてもよい）
   const ma = midashi(a), mb = midashi(b), betsu = [], agatta = [], yameta = []; if (!top) for (const x of ma) {
     let c = mb.filter(y => y.s === x.s); if (!c.length) c = mb.filter(y => niru(x.s, y.s) && !ma.some(z => z.s === y.s));   // 同じ言葉 → 近い言葉（別の見出しと取りちがえない）
-    if (!c.length) { if (!sagasu(b.main, n => /^(li|dt|th|summary|caption)$/.test(n.t) && Y.mojiNo(n, { vh: 1 }).replace(/[\x00-\x7f]/g, '').includes(x.s)).length) yameta.push(`「${x.s.slice(0, 24)}」`); continue; }
+    if (!c.length) { if (!sagasu(b.main, n => /^(li|dt|th|summary|caption)$/.test(n.t) && !Y.oya(n, y => y.t === 'nav') && !sagasu(n, y => y.t === 'a' && y.z.href?.[0] === '#' && Y.mojiNo(y) === Y.mojiNo(n)).length && Y.mojiNo(n, { vh: 1 }).replace(/[\x00-\x7f]/g, '').includes(x.s)).length) yameta.push(`「${x.s.slice(0, 24)}」`); continue; }
     if (c.some(y => x.ue.length ? y.ue.some(u => niru(x.ue.at(-1), u)) : !y.ue.length)) continue; const u = c[0].ue.findLast(u => ma.some(z => niru(z.s, u))) || c[0].ue.at(-1); (u ? betsu : agatta).push(`「${x.s.slice(0, 20)}」${u ? `が「${u.slice(0, 16)}」の下に` : ''}`);
   }
   if (betsu.length) { sho('×', f, '見出しが、ちがう話の下に入った', betsu.join(' ')); g.見出し = '×' + g.見出し.slice(1); } if (agatta.length) sho('△', f, '見出しの上下の関係が、いまとちがう', agatta.join(' ')); if (yameta.length) sho('△', f, '見出しでなくなった', yameta.join(' '));
+  // h1 の言葉／見出しと、その下の文の組／節の並び
+  if (!top) {
+    const h = p => tsume(DAI(hitotsu(p.main, n => n.t === 'h1') || hitotsu(p.body, n => n.t === 'h1') || p.main).slice(0, 200)), ha = h(a), hb = h(b); if (ha && !hb.includes(ha)) sho('×', f, 'h1（ページの題）の言葉が、いまとちがう', `「${ha.slice(0, 40)}」→「${hb.slice(0, 40)}」`);
+    const Ma = midashiBasho(a), Mb0 = midashiBasho(b), Sa = new Set(Ma.map(x => x.s)), Sb = new Set(Mb0.map(x => x.s)), Mb = Mb0.filter(x => Sa.has(x.s)), G = new Map(); for (const x of honbunL(a)) { const m = uekara(Ma, x.i); if (!m || !Sb.has(m.s) || x.s.length < 8) continue; const g = G.get(m.s) || { n: 0, chigau: [], jun: [] }; G.set(m.s, g); g.n++; let ok = 0, aru2 = 0, saki2 = ''; for (let k = b.h.s.indexOf(x.s); k >= 0; k = b.h.s.indexOf(x.s, k + 1)) { aru2 = 1; const y = uekara(Mb, k); if (y && y.s === m.s) { ok = 1; if (x.s.includes('。') && b.h.s.indexOf(x.s, k + 1) < 0) g.jun.push([x.s, k]); break; } saki2 = y ? y.s : ''; } if (aru2 && !ok) g.chigau.push([x.s, saki2]); }
+    const zure = [...G].filter(([, g]) => g.chigau.length * 2 > g.n); if (zure.length) sho('×', f, '文が、ちがう見出しの下にある', zure.map(([m, g]) => `「${m.slice(0, 18)}」の文「${g.chigau[0][0].slice(0, 24)}」が、${g.chigau[0][1] ? `「${g.chigau[0][1].slice(0, 18)}」の下` : 'どの見出しの下でもない所'}`).join(' ／ '));
+    const irekae = [...G.values()].flatMap(g => g.jun.filter((x, i) => i && x[1] < g.jun[i - 1][1]).map(x => x[0])); if (irekae.length) sho('△', f, '同じ見出しの中で、文の順がいまとちがう', irekae.map(s => `「${s.slice(0, 30)}」が前へ`).join(' '));
+    const na = Ma.filter(x => Sb.has(x.s)).map(x => x.s), nb = Mb.map(x => x.s), ui = L => [...new Set(L)], U1 = ui(na), U2 = ui(nb).filter(x => U1.includes(x)), gyaku = U1.filter((x, i) => i && U2.indexOf(x) < U2.indexOf(U1[i - 1])); if (gyaku.length) sho('△', f, '節の並びが、いまとちがう', gyaku.map(x => `「${x.slice(0, 20)}」が前へ`).join(' '));
+  }
   // 目次：いまの目次にある節が、新しい目次にもあるか
-  { const ma = new Set(mokuji(a).flat()), mb = new Set(mokuji(b).flat()), nai = [...ma].filter(x => !mb.has(x)); if (!top && ma.size) { if (!mb.size) sho('△', f, '目次（このページの中）が無くなった', `いまは ${ma.size}項目`); else if (nai.length) sho('×', f, '目次から、節が落ちた', nai.map(x => '#' + x).join(' ')); } }
+  { const ma = new Set(mokuji(a).flat()), mb = new Set(mokuji(b).flat()), nai = [...ma].filter(x => !mb.has(x)); if (!top && ma.size) { if (!mb.size) sho('△', f, '目次（このページの中）が無くなった', `いまは ${ma.size}項目`); else if (nai.length) sho('×', f, '目次から、節が落ちた', nai.map(x => '#' + x).join(' ')); const mk = p => new Map(sagasu(p.body, n => n.t === 'nav' && MOKUJI.test(n.z['aria-label'] || '')).flatMap(v => sagasu(v, n => n.t === 'a' && n.z.href?.[0] === '#')).map(n => [decodeURIComponent(n.z.href.slice(1)), tsume(Y.namae(n, p.ids)).replace(/^\d+/, '')])), A = mk(a), B = mk(b), kw = top ? [] : [...A].filter(([k, s]) => B.has(k) && !B.get(k).includes(s) && !s.includes(B.get(k)) && !(b.ids.get(k) && Y.mojiNo(b.ids.get(k), { vh: 1 }).includes(B.get(k)))); if (kw.length) sho('×', f, '目次の言葉が、いまとも、その節の文ともちがう', kw.map(([k, s]) => `「${s}」→「${B.get(k)}」`).join(' ')); } }
   // 字数と、文が全部あるか（JS なし・隠れていない文で）
   const ja = a.h.s.length, jb = b.h.s.length;
   // 英語だけの飾り（Scope など）は数えない。見える文 → 読み上げだけの文字 → 隠れた文 の順に探す
-  const K = [...new Map(Y.katamari(a.main).map(x => [x.s, x])).values()].filter(x => NIHONGO.test(x.s) || x.s.length >= 40), Z1 = Y.mojiNo(b.body), Z2 = Y.mojiNo(b.body, { vh: 1 }), Z3 = Y.mojiNo(b.body, { kakushi: 1, vh: 1 }), Z0 = sagasu(b.body, n => n.t === 'noscript').map(n => Y.mojiNo(n, { vh: 1 })).join(''), ochi = [], kakure = [], yomiage = [];
-  for (const { s, fushi } of K) { const aru1 = (Z, x) => Z.includes(x) || Z.includes(x.replace(/^\d\d|\d\d$/g, '')), nai1 = aru1(Z1, s) ? [] : fushi.filter(x => (NIHONGO.test(x) || x.length >= 40) && !aru1(Z1, x) && !Z0.includes(x)); if (!nai1.length || /^(目次|もくじ|このページの目次|閉じる|開く|コピー|本文へ|メニュー)$/.test(s)) continue; (nai1.every(x => aru1(Z2, x)) ? yomiage : nai1.every(x => aru1(Z3, x)) ? kakure : ochi).push(nai1[0].slice(0, 40)); }
+  const K = [...new Map(Y.katamari(a.main).map(x => [x.s, x])).values()].filter(x => NIHONGO.test(x.s) || x.s.length >= 40 || (/\d/.test(x.s) && !/^\d{1,2}[A-Za-z&/\s-]*$/.test(x.s))), Z1 = Y.mojiNo(b.body), Z2 = Y.mojiNo(b.body, { vh: 1 }), Z3 = Y.mojiNo(b.body, { kakushi: 1, vh: 1 }), Z0 = sagasu(b.body, n => n.t === 'noscript').map(n => Y.mojiNo(n, { vh: 1 })).join(''), ochi = [], kakure = [], yomiage = [], kireta = [];
+  const Z20 = Z2 + '｜' + Z0, tsuzuku = L => { const P = L.map(x => x.replace(/^\d\d(?=\D)|[A-Za-z&/.\s-]{3,}$/g, '')).filter(x => NIHONGO.test(x) || /\d/.test(x)); if (P.length < 2) return true; for (let i = Z20.indexOf(P[0]); i >= 0; i = Z20.indexOf(P[0], i + 1)) { let p = i + P[0].length, ok = 1; for (const x of P.slice(1)) { const j = Z20.indexOf(x, p); if (j < 0 || j - p > 24) { ok = 0; break; } p = j + x.length; } if (ok) return true; } return false; };
+  for (const { s, fushi } of K) { const aru1 = (Z, x) => Z.includes(x) || Z.includes(x.replace(/^\d\d|\d\d$/g, '')), nai1 = aru1(Z1, s) ? [] : fushi.filter(x => (NIHONGO.test(x) || x.length >= 40 || /\d.*\d/.test(x)) && !aru1(Z1, x) && !Z0.includes(x)); if (!nai1.length && !aru1(Z1, s) && !aru1(Z2, s) && !tsuzuku(fushi)) kireta.push(s.slice(0, 60)); if (!nai1.length || /^(目次|もくじ|このページの目次|閉じる|開く|コピー|本文へ|メニュー)$/.test(s)) continue; (nai1.every(x => aru1(Z2, x)) ? yomiage : nai1.every(x => aru1(Z3, x)) ? kakure : ochi).push(nai1[0].slice(0, 40)); }
   const hetta = !(top || f === '404' || f === 'sitemap') && jb < ja * (ochi.length || kakure.length ? .97 : .9); cell('字数', hetta ? '×' : '', `${num(ja)}→${num(jb)}`); if (hetta) sho('×', f, '本文の字数が減った', `${num(ja)}→${num(jb)}`);   // 文が全部あるなら、減ったのは英語の飾りだけ
   const nokori = K.length - ochi.length - kakure.length; cell('全文', top ? '' : ochi.length || kakure.length ? '×' : yomiage.length ? '△' : '○', `${nokori}/${K.length}`);
   const kako = L => L.map(x => `「${x}」`).join(' '); if (top) { if (ochi.length) sho('△', f, 'トップは新しく書いている。前のトップの文で、新しいトップに無いもの', `${ochi.length}`); } else { if (ochi.length) sho('×', f, '本文が落ちた', kako(ochi)); if (kakure.length) sho('×', f, '文はあるが、隠れている（hidden。JS が動くまで読めない）', kako(kakure)); if (yomiage.length) sho('△', f, '見えていた文が、読み上げだけの文字（.vh）になった', kako(yomiage)); }
+  if (!top && kireta.length) sho('△', f, '文の部品は全部あるが、いまのようには続いていない（途中の数字や語が変わっていないか、1つずつ見る）', kako(kireta));
+  if (!top) {
+    const Y1 = Y.mojiNo(b.body, { vh: 1, yomiage: 1 }), Ya = Y.mojiNo(a.body, { vh: 1, yomiage: 1 }), kage = K.filter(x => NIHONGO.test(x.s) && x.s.length >= 8 && Z1.includes(x.s) && !Y1.includes(x.s) && Ya.includes(x.s)); for (const [i, L] of [['×', kage.filter(x => x.s.includes('。'))], ['△', kage.filter(x => !x.s.includes('。'))]]) if (L.length) sho(i, f, '見えている文が、読み上げとAIの道具から隠れている（aria-hidden）', L.map(x => `「${x.s.slice(0, 40)}」`).join(' '));
+    // 表：同じ表の欄の中身（短い数字も）が、全部あるか。見出しの欄（th）のままか
+    const ran = n => sagasu(n, x => /^t[dh]$/.test(x.t)).map(x => Y.mojiNo(x)).filter(Boolean), kazu = L => { const m = new Map(); for (const x of L) m.set(x, (m.get(x) || 0) + 1); return m; }, TB = sagasu(b.main, n => n.t === 'table').map(n => ({ n, r: ran(n) })), kake = [], thOchi = [];
+    for (const n of sagasu(a.main, n => n.t === 'table')) { const r = ran(n), y = TB.map(x => ({ x, k: r.filter(s => x.r.includes(s)).length })).sort((p, q) => q.k - p.k)[0]; if (!y || y.k < r.length * .8) continue; const m = kazu(y.x.r); for (const [s, c] of kazu(r)) if ((m.get(s) || 0) < c && r.filter(z => z.includes(s)).length > y.x.r.filter(z => z.includes(s)).length) kake.push(s); const th = new Set(sagasu(y.x.n, x => x.t === 'th').map(x => Y.mojiNo(x))), td = new Set(sagasu(y.x.n, x => x.t === 'td').map(x => Y.mojiNo(x))); for (const x of sagasu(n, x => x.t === 'th')) { const s = Y.mojiNo(x); if (s && !th.has(s) && td.has(s)) thOchi.push(s); } }
+    if (kake.length) sho('×', f, '表の欄の中身が落ちた', kake.map(s => `「${s.slice(0, 24)}」`).join(' ')); if (thOchi.length) sho('×', f, '表の見出しの欄（th）が、ふつうの欄（td）になった', thOchi.map(s => `「${s.slice(0, 20)}」`).join(' '));
+  }
+  // 絵：同じ絵の代わりの文。足してはいけない言葉。画面に出ない文。外の住所
+  if (a !== b) {
+    const na = n => (n.z.src || '').split('/').pop().replace(/[?#].*/, '').replace(/\.\w+$/, ''), E = p => sagasu(p.body, n => n.t === 'img').map(n => [na(n), (n.z.alt || '').trim()]), ea = E(a), eb = E(b), kara = [], kara2 = [], kawari = []; for (const [s, t] of new Map(ea.filter(x => x[1]))) { const x = eb.filter(y => y[0] === s); if (!x.length) continue; if (!x.some(y => y[1])) kara.push(`${s}（いまは「${t}」）`); else if (x.filter(y => y[1]).length < Math.min(x.length, ea.filter(y => y[0] === s && y[1]).length)) kara2.push(`${s}（いまは「${t}」）`); else if (!x.some(y => y[1] && IMA_ZENBU.includes(tsume(y[1])) || y[1] === t)) kawari.push(`${s}「${t}」→「${x.find(y => y[1])[1]}」`); } if (kara.length) sho('×', f, '絵の代わりの文（alt）が、空になった', kara.join(' ')); if (kara2.length) sho('△', f, '同じ絵の、片方の代わりの文（alt）が空', kara2.join(' ')); if (kawari.length) sho('△', f, '絵の代わりの文が、いまのサイトのどこにも無い', kawari.join(' '));
+    const zen = Y.mojiNo(b.body, { kakushi: 1, vh: 1 }) + '｜' + sagasu(b.body, n => n.z.alt || n.z['aria-label'] || n.z.placeholder || n.z.title || n.t === 'svg').map(n => tsume([n.z.alt, n.z['aria-label'], n.z.placeholder, n.z.title, ...(n.t === 'svg' ? sagasu(n, x => /^(text|title|desc)$/.test(x.t)).map(x => x.k.map(y => y.s || '').join('')) : [])].filter(Boolean).join('｜'))).join('｜'), kin = [...new Set([...zen.matchAll(KINSHI)].map(m => m[0]))].filter(s => !IMA_ZENBU.includes(s)); if (kin.length) sho('×', f, '足してはいけない言葉（無料・No.1・実績の数など）', kin.map(s => { const i = zen.indexOf(s); return `「${zen.slice(Math.max(0, i - 12), i + s.length + 12)}」`; }).join(' '));
+    const mieru = Y.mojiNo(b.body), kakure2 = [...new Set(Y.katamari(b.main, { kakushi: 1, vh: 1 }).flatMap(x => x.s.split(/(?<=。)/)))].filter(s => s.length >= 12 && NIHONGO.test(s) && !IMA_ZENBU.includes(s) && !mieru.includes(s) && !/^この見本からは/.test(s)); if (kakure2.length) sho('△', f, '画面に出ない文（読み上げだけ・隠れた所）で、いまのサイトのどこにも無いもの。図の説明か、押すと出る文か、1つずつ見る', `${kakure2.length}文：${kakure2.map(s => `「${s.slice(0, 60)}」`).join(' ')}`);
+    const sotoB = [...new Set(sagasu(b.body, n => n.t === 'a' && /^https?:/.test(n.z.href || '') && !n.z.href.startsWith(SITE)).map(n => n.z.href))].filter(x => !SOTO_IMA.has(x)); if (sotoB.length) sho('×', f, 'いまのサイトに無い、外へのリンク', sotoB.map(x => x.slice(0, 90)).join(' '));
+  }
   // 押したあとに出る文（送信の案内など）、くり返し出る文、案が足した文
   if (!top) { const mae1 = Y.mojiNo(a.body), Z4 = Y.mojiNo(b.body, { kakushi: 1 }), od = [...new Set(Y.katamari(a.main, { kakushi: 1 }).map(x => x.s))].filter(s => NIHONGO.test(s) && !mae1.includes(s) && !Z3.includes(s) && !Z4.includes(s)); if (od.length) sho('×', f, 'はじめは隠れている文（送ったあとの案内など）が落ちた', kako(od.map(s => s.slice(0, 40)))); const zenbu = p => Y.mojiNo(p.main, { kakushi: 1, vh: 1 }) + sagasu(p.main, n => n.t === 'noscript').map(n => Y.mojiNo(n)).join(''), Za = zenbu(a), Zb = zenbu(b), he = [...bunL(a)].filter(s => { const n = kai(Zb, s); return n && n < kai(Za, s); }); if (he.length) sho('×', f, 'くり返し出る文が、減った', kako(he.map(s => s.slice(0, 40)))); }
   const tashita = a === b ? [] : [...bunL(b)].filter(s => !IMA_ZENBU.includes(s)); if (tashita.length) sho('△', f, 'いまのサイトのどこにも無い文（案が足した）。事実か、1つずつ見る', `${tashita.length}文：${kako(tashita)}`);
@@ -238,6 +270,7 @@ if (!arg('page')) {
     const la = yomu(path.join(MOTO, 'llms.txt')), lb = aru(path.join(DIR, 'llms.txt')) ? yomu(path.join(DIR, 'llms.txt')) : ''; if (lb !== la && lb !== U.llms(la, { top: SHIN.index?.html })) sho('×', 'サイト全体', 'llms.txt が、いまのサイトとも、上乗せの直しともちがう', '');
   }
   const M = d => aru(path.join(d, 'sitemap.xml')) ? [...yomu(path.join(d, 'sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)/g)].map(m => [m[1], m[2]]) : [], mb = M(mihon ? MOTO : DIR), nozoku = PG.filter(f => /noindex/.test(SHIN[f]?.head.robots || '')); const nokke = PG.filter(f => !nozoku.includes(f) && f !== '404' && !mb.some(([u]) => u === SITE + (f === 'index' ? '' : f + '.html'))), yokei = mb.filter(([u]) => nozoku.some(f => u === SITE + f + '.html')); if (nokke.length) sho('×', 'サイト全体', 'サイトマップに無いページ', nokke.join(' ')); if (yokei.length) sho('×', 'サイト全体', '検索に出さないページが、サイトマップにある', yokei.map(x => x[0]).join(' '));
+  if (!mihon) for (const [u, l] of mb) { const f = PG.find(f => u === SITE + (f === 'index' ? '' : f + '.html')), w = f && SHIN[f]?.jld.find(x => /Page$/.test([x['@type']].flat()[0] || '') && x.url === u && x.dateModified); if (w && jst(w.dateModified) !== l.slice(0, 10)) sho('×', f, 'ページの更新日が、サイトマップとちがう', `構造化データ ${jst(w.dateModified) || w.dateModified}・サイトマップ ${l}`); }
 }
 
 // ── 出す ─────────────────────────────────────
@@ -252,6 +285,7 @@ const matome = (i, na, kagiri) => {                                       // 同
   for (const [k, xs] of [...G].sort((a, b) => b[1].length - a[1].length)) { console.log(`  ${k}（${xs.length}ページ）`); for (const x of xs.slice(0, KUWA ? 99 : kagiri)) console.log(`      ${sorou(x.f, 26)}${KUWA ? x.m : x.m.length > 150 ? x.m.slice(0, 150) + '…' : x.m}`); if (!KUWA && xs.length > kagiri) console.log(`      ほか ${xs.length - kagiri}ページ（--kuwashiku で全部）`); }
 };
 matome('×', 'いまのサイトより悪い所。直す', 8); matome('△', '変わった所。見て決める', 4); matome('◎', 'いまのサイトより良くなった所', 3); if (KUWA || DIR === MOTO) matome('・', 'いまのサイトにもある弱い所', DIR === MOTO ? 12 : 3); matome('○', 'サイト全体', 3);
+if (arg('page')) console.log('\n（--page でしぼったので、サイト全体の検査（構造化データが いまのまま か上乗せだけか・llms.txt・サイトマップ・公開前の検査）は、していない）');
 console.log(`\n${N('×') ? `直すところ ${N('×')}件` : '悪くなった所は、無い'}　◎ ${N('◎')}　△ ${N('△')}　・ ${N('・')}（いまと同じ弱い所）`);
 if (arg('json')) fs.writeFileSync(path.resolve(arg('json')), JSON.stringify({ dir: DIR, hyou: HYOU, sho: SHO }, null, 1));
 if (N('×')) process.exitCode = 2;

@@ -16,18 +16,19 @@
   .g-office .g-a4{display:block!important;min-height:0!important}
   .g-profile .g-namae{padding-bottom:18px}
   html[data-p="profile"]{--j12:136px}
-  .g-profile .d-dai{margin-top:0!important}.g-profile .d-label{position:static!important}
+  .g-profile .d-dai{margin-top:12px!important}.g-profile .d-label{position:static!important}
   .g-profile .d-lead{display:flex;gap:40px;align-items:baseline;margin-top:8px!important}
   .g-profile .d-lead [lang="en"]{font-size:var(--j6);line-height:60px;font-weight:500}
   html[data-p="profile"] .d-hon{display:grid;grid-template-columns:1fr 1fr;gap:0 calc(var(--haba)/40*3)}
   html[data-p="profile"] .d-hon .s2{display:block;border:0;padding-top:0}
-  html[data-p="profile"] .d-hon .s-midashi{position:static!important;font-size:var(--j3);line-height:42px;min-height:84px}
+  html[data-p="profile"] .d-hon .s-midashi{position:relative!important;top:auto!important;font-size:var(--j3);line-height:42px;min-height:84px}
   html[data-p="profile"] .d-hon .s-naka{margin-top:var(--g)}
   html[data-p="candidate"]{--j12:64px;--ji-gyou:3}.g-candidate .d-label{right:calc(var(--haba)*12/40)}
   .g-candidate .g-ji .g-b{display:grid;align-content:center;padding:14px 20px}.g-candidate .g-ji .g-d{font:900 var(--j6)/60px var(--wa);letter-spacing:-.03em}
   .g-candidate .g-e{pointer-events:none}
+  html[data-shurui] .g-shuunin>.g-lead,html[data-shurui] .g-candidate>.g-lead{display:grid;grid-template-columns:22fr 1fr 17fr;margin:var(--g) 0 0}
   html[data-p="outside-auditor"]{--j12:81px;--ji-gyou:2}
-  .g-e-michi .g-b{padding:12px 14px}.g-e-michi .g-d{font-size:16px;line-height:24px}
+  .g-e-michi .g-b{padding:12px 14px;display:grid;align-content:center}.g-e-michi .g-d{font-size:16px;line-height:24px}
   html[data-p="auditor"]{--j12:96px}
 }
 @media (max-width:900px){
@@ -43,8 +44,8 @@
   .g-atama:is(.g-about,.g-profile,.g-candidate)>.g-e{order:2}
   .g-profile .g-shashin{width:76%;margin-left:-24px}
 }
-/* 事務所について：真ん中の1枚と、行って戻る7つの連 */
-.g-aisatsu>.s-naka>p:first-child{font-weight:900;font-size:var(--j3);line-height:1.5;margin-bottom:8px}
+/* 事務所について：真ん中の1枚と、7つの連 */
+.g-aisatsu>.s-naka>p:first-child{word-break:auto-phrase;text-wrap:balance;font-weight:900;font-size:var(--j3);line-height:1.5;margin-bottom:8px}
 .r-copy-en{font-weight:700!important;font-family:var(--wa)!important;font-size:clamp(40px,8.1vw,122px)!important;line-height:1.05!important;letter-spacing:-.045em;color:var(--ai);text-wrap:balance}
 .g-venn .zu{overflow:visible}
 @media (min-width:901px){
@@ -76,9 +77,10 @@ html[data-p="office"] .d-hon::after{content:"";position:absolute;right:-8px;bott
 html[data-p="office"] .d-hon .s2{padding-block:calc(var(--g)*1.25)}
 html[data-p="office"] .d-hon .s-midashi{font-size:var(--j1);line-height:32px;position:static!important}
 html[data-p="office"] .b-dl>div{padding:8px 0;font-size:16px;line-height:28px}
+html[data-p="office"] .d-hon .waku{display:none}
 @media (min-width:901px){html[data-p="office"] .d-hon .s2{grid-template-columns:9fr 1fr 30fr}html[data-p="office"]{--j12:96px}}
 @media (max-width:600px){html[data-p="office"] .d-hon{padding:0 14px}}
-.g-vn{font:900 28px/1 var(--wa);fill:var(--sumi)}
+.z-sp .g-vn{font-size:22px}.g-vn{font:900 28px/1 var(--wa);fill:var(--sumi)}
 /* お問い合わせ */
 @media (min-width:901px){
   html[data-p="contact"]{--j12:81px}
@@ -103,5 +105,6 @@ html[data-p="office"] .b-dl>div{padding:8px 0;font-size:16px;line-height:28px}
   .g-contact :is(.f-soko,.f-mamoru,.f-shirase:not(:empty)){padding-left:0!important}
   .g-contact .f-ran:first-of-type{border-top:1px solid var(--sumi)}
 }
+@media (max-width:900px){.g-contact .g-atama{padding-bottom:0}.g-contact .d-mokuji{display:none}.g-contact #form{padding-top:var(--g)}.g-contact .f-dai{font-size:var(--j3);line-height:36px;margin-bottom:12px!important}.g-contact .f-ran{padding:16px 0}}
 .g-bamen2{margin-top:20px;padding:16px 20px 20px;border-left:3px solid var(--ai);background:var(--men1)}
 .g-bamen2 .b-h{margin:0 0 10px!important}

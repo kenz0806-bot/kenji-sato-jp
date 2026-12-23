@@ -11,11 +11,11 @@
   function dg(na, f) { var e = $('[data-dg="' + na + '"]'); if (e) f(e); }
   function kaeru(e, t) { if (!e || e.textContent === t) return false; e.textContent = t; return true; }
   function futari(e, a, b) { var l = $$('.g-futari dd', e); [a, b].forEach(function (t, i) { if (kaeru(l[i], t) && KS.ugoki()) T.hazumu(l[i], 6); }); }
-  function yohaku(e, t) { kaeru($('.g-mochi+.vh', e), t); }
+  function yohaku(e, t) { kaeru($('.g-watasu', e), t); }
   function osu(b, v, a, z) { b.setAttribute('aria-pressed', v); kaeru($('small', b), v ? a : z); }
   function hi(y, m, k) { return y + '年' + m + '月' + k + '日'; }
   function kyou() { var t = window.__kyou ? new Date(window.__kyou + 'T00:00:00') : new Date(); return Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()); }
-  function bun(k, ushiro) { KS.bunrei().then(function (l) { var x = l.filter(function (i) { return i.k === k; })[0]; if (x) ushiro(x.b); }); }
+  function bun(k, ushiro) { KS.bunrei().then(function (l) { var x = l.filter(function (i) { return i.k === k; })[0]; if (x) ushiro(x.b); }, function () {}); }
   /* 板が乗る糸 */
   function tsuru(ol) {
     var s = d.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = d.createElementNS('http://www.w3.org/2000/svg', 'path'), ko = 0; s.setAttribute('class', 'g-tsuru'); s.setAttribute('aria-hidden', 'true'); s.appendChild(p); ol.parentNode.insertBefore(s, ol);
@@ -83,11 +83,6 @@
     var s = $('.g-shita', e), n = $('.g-nichi', e), W = ['見た人が決められる', '動いたら手を打つと決めている', '手を打ったことがある'];
     function miru() { var l = []; $$('.g-heru li', e).forEach(function (r) { var a = $$('button', r).map(function (b, i) { return b.getAttribute('aria-pressed') === 'true' ? W[i] : ''; }).filter(Boolean); r.classList.toggle('g-hazusu', !a.length); if (a.length) l.push((r.firstElementChild.value.trim() || '名前のない数字') + '　' + a.join('／')); }); s.textContent = l.join('\n') || '残す数字は、まだありません。'; if (kaeru(n, String(l.length)) && KS.ugoki()) T.hazumu(n, 12); bun('ask-cfo-2', function (b) { yohaku(e, b + (l.length ? '\n\n会議に残したい数字\n' + l.join('\n') : '')); }); }
     e.addEventListener('click', function (v) { var b = v.target.closest('.g-heru button'); if (!b) return; osu(b, b.getAttribute('aria-pressed') !== 'true', 'はい', 'いいえ'); miru(); }); e.addEventListener('input', miru); miru();
-  });
-  dg('shuunin', function (e) {
-    var s = $('.g-shita', e), n = $('.g-nichi', e), l = $$('.g-nana li', e), saisho = $('.g-mochi+.vh', e).textContent;
-    function miru() { var m = l.filter(function (x) { return $('button', x).getAttribute('aria-pressed') !== 'true'; }); s.textContent = m.map(function (x) { return $('span', x).textContent + '\n' + $('.g-bun', x).textContent; }).join('\n\n') || '7つとも確かめています。'; if (kaeru(n, String(m.length)) && KS.ugoki()) T.hazumu(n, 12); yohaku(e, saisho.split('\n')[0] + (m.length ? '\n\nこれから確かめる事項：' + m.map(function (x) { return $('span', x).textContent; }).join('、') : '')); }
-    e.addEventListener('click', function (v) { var b = v.target.closest('.g-nana button'); if (b) { osu(b, b.getAttribute('aria-pressed') !== 'true', '確かめた', 'まだ'); miru(); } }); miru();
   });
   d.addEventListener('click', function (v) {
     var b = v.target.closest('[data-utsusu]'); if (!b) return; var e = b.closest('.g-dg'), na = b.getAttribute('data-utsusu'), s = $('.g-shita', e), moto = b.getAttribute('data-moto') || b.textContent, t = BUN[na] ? BUN[na]() : s ? s.textContent : $$('.g-jun li', e).map(function (l, i) { return i + 1 + ' ' + l.textContent; }).join('\n'); b.setAttribute('data-moto', moto);
