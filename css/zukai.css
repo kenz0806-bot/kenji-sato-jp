@@ -36,7 +36,11 @@ main .dankai details.guide-detail>div {width:100%;max-width:44rem;margin-left:2.
 main .dankai details[open] .d-s:before {bottom:-20px}
 main .roku .ato {margin-top:32px}
 main:has(.dankai) .doc .bd2>:is(.pp,dl)+details.guide-detail {margin-top:32px}
-main:has(.dankai) #s7 ol.shindan {margin-top:36px}
+main:has(.dankai) #s7 ol.shindan {margin-top:8px}
+/* 開閉の中の一覧は、線を引かず余白で区切る */
+main .bd2 #closing-delegation dl.rw2 {margin-block:28px}
+main .bd2 #closing-delegation dl.rw2>div {border:0;padding-block:0 28px !important}
+main .bd2 #closing-delegation dl.rw2>div:last-child {padding-block:0 !important}
 main:has(.dankai) .kotoba .pp p {text-align:start !important;text-justify:none}
 @media (min-width:900px) {
   main:has(.dankai)>.scope {display:grid}
@@ -218,3 +222,13 @@ main .dankai .mb.mo {position:static;width:auto;height:auto;clip-path:none;white
 main .dankai details>div.bd2>.d-toi+.pp,main .dankai details>div.bd2>p:first-child {margin-top:0 !important}
 main .dankai details>div.bd2>:is(.pp,ul):not(:first-child):not(.d-toi+*) {margin-top:12px !important}
 main .dankai details>div.bd2 .pp p+p {margin-top:12px !important}
+
+/* 段階の表：触れたとき・選んだときの線は、題の字にだけ付ける */
+@media (hover:hover) {
+  :root main .dankai summary:hover {text-decoration:none}
+  :root main .dankai summary:hover .d-n b {text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+}
+:root main .dankai summary:is(:focus-visible,:active) {text-decoration:none}
+:root main .dankai summary:is(:focus-visible,:active) .d-n b {text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+/* いちばん狭い画面：図の言葉が語の途中で折れないように、右の余白を詰める */
+@media (max-width:359px) { main .bd2 ol.shindan li {padding-right:4px;letter-spacing:0 !important} }

@@ -230,7 +230,7 @@
     var target = fit();
     done = true;
     if (target) {
-      try { target.focus({ preventScroll: true }); } catch (e) { }
+      try { (target.closest('#askForm') || target).focus({ preventScroll: true }); } catch (e) { }
     }
     if (observer) observer.disconnect();
     root.classList.remove('nosm');

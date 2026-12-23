@@ -293,12 +293,11 @@ main.p-services #contents{margin-top:var(--between)}
 
   #askForm .message-label:focus-visible,
   #askForm .hint[tabindex="-1"]:focus-visible,
-  #form:focus-visible #formFields>h2,
   #form:focus-visible #formFallback {
     outline:1px solid currentColor;
     outline-offset:4px;
   }
-  #askForm:focus-visible .message-label label {box-shadow:none;text-decoration:underline;text-underline-offset:.38em;text-decoration-color:var(--acc)}
+  :is(#askForm,#form):focus-visible .message-label .nm {text-decoration:underline;text-underline-offset:.38em;text-decoration-thickness:1px}
 }
 
 @media print { :root .top .mode2, .drawer, .guide-nav, .sbar {display:none!important} }
