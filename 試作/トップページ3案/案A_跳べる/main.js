@@ -24,7 +24,13 @@ function typeOn(dt) {
   if (F.n >= F.full.length) return; F.t += dt * 30;
   const n = Math.min(F.full.length, 1 + Math.floor(F.t)); if (n !== F.n) f2.textContent = F.full.slice(0, F.n = n);
 }
-const tabFor = id => { for (const a of tabs) a.dataset.s.split(' ').includes(id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); };
+const tabFor = id => {
+  for (const a of tabs) {
+    if (!a.dataset.s.split(' ').includes(id)) { a.removeAttribute('aria-current'); continue; }
+    a.setAttribute('aria-current', 'true'); const room = tabBar.clientWidth;                                   // 横に流れる幅のときは、いまの見出しが見えるように送る
+    if (tabBar.scrollWidth > room) tabBar.scrollTo({ left: a.offsetLeft - (room - a.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+  }
+};
 
 /* ───────── お問い合わせの一文（この画面の中だけ。送信も保存もしない） ───────── */
 const q = $('#q'), hot = window.claude?.hot;
@@ -53,17 +59,18 @@ const sheet = $('#sheet'), HEAD = 26, ROW = 32;
 
 /* ───────── 動く版か、静かな版か ───────── */
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, canvas = $('#sky');
-let R = null; try { R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch { R = null; }
+let R = null; try { const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' }); if (context) R = new THREE.WebGLRenderer({ canvas, context, antialias: true }); } catch { R = null; }
 if (R) boot().catch(e => { console.error(e); quiet(); }); else quiet();
 
 // 静かな版：全部の内容を、ふつうの縦の紙面で読める形にする
 function quiet() {
-  root.classList.remove('live', 'paper', 'inked'); formula('思いきり、跳べる。', 'B4', true);
+  window.__boot = true;   root.classList.remove('live', 'paper', 'inked'); formula('思いきり、跳べる。', 'B4', true);
   const seen = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { const s = e.target.closest('section'); formula(e.target.dataset.f || '', s.dataset.ref, true); tabFor(s.id); } }, { rootMargin: '-45% 0px -45% 0px' });
   $$('[data-f]').forEach(e => seen.observe(e)); window.__ready = true;
 }
 
 async function boot() {
+  window.__boot = true;
   if (still) root.classList.remove('live', 'paper', 'inked'); else { root.classList.add('live', 'paper', 'inked'); formula('', 'B4', true); }
   R.outputColorSpace = THREE.LinearSRGBColorSpace;
   // 立体の面に書く字を先に読み込む（遅いときは待ち切らずに始める）
@@ -114,8 +121,8 @@ void main(){
     digits.push({ i, m, x: 0, y: -99, z: 0, vx: 0, vy: 0, vz: 0, tx: 0, tz: 0, k: 1, lane: 0, deep: 0, rx: 0, ry: rnd(-1, 1), rz: 0, wx: 0, wy: 0, wz: 0, min: rnd(7, 12), s: rnd(.8, 1.12), wait: 0, hop: 0, hopV: 0, see: 1, on: false });
   }
 
-  // 主な支援の塊：表は黒い「いま」、裏は白い「目指す状態」
-  const WX = [-13.5, -4.5, 4.5, 13.5], WAZ = [-15, 13, -12, 15], TURN = [1, -3, 3, 1], AXIS = ['x', 'y', 'x', 'y'], HB = PH / 2;
+  // 主な支援の塊：表は黒い「いま」、裏は白い「目指す状態」。右から左へ並べ、前の塊が文字と反対の側へ抜けるようにする
+  const WX = [13.5, 4.5, -4.5, -13.5], WAZ = [-15, 13, -12, 15], TURN = [1, -3, 3, 1], AXIS = ['x', 'y', 'x', 'y'], HB = PH / 2;
   const SAY = [
     [['担当者に聞かないと、', '分からない。'], ['担当が替わっても、', '説明できる。']],
     [['評価の作業まで、', '手が回らない。'], ['記録と手順が、', '翌期も社内で使える。']],
@@ -129,7 +136,7 @@ void main(){
   let word = null;                                           // お問い合わせで打った言葉の塊
 
   // ホップ・ステップ・ジャンプ：だんだん高くなる3つの弧と、その軌跡
-  const ARC = [[-15.4, -8.6, 2.7], [-8.6, 3.2, 6.6], [3.2, 19.4, 19]], trail = [];
+  const ARC = [[-15.4, -8.6, 2.4], [-8.6, 3.2, 4.5], [3.2, 19.4, 19]], trail = [];
   {
     const g = new THREE.BoxGeometry(.44, .13, .13), m = solid('#ffffff', '#ffffff', '#cfe1fb');
     ARC.forEach(([a, b, h], k) => {
@@ -144,7 +151,7 @@ void main(){
   /* ═════════ 画面の寸法と、カメラの置き場所 ═════════ */
   const L = { keys: [], nd: 30 }, heads = $('#heads'), [colsEl, rowsEl, corner] = heads.children;
   const sec = {}; for (const id of ['top', 'message', 'works', 'sheet', 'flow', 'notes', 'contact']) sec[id] = { e: $('#' + id), y: 0, h: 0 };
-  const E = { stage: $('.hero .stage'), h1: $('h1'), if: $('#if'), ans: $('#answer'), intro: $('.intro'), hint: $('.hint'), mh: $('.message h2'), m1: $('.m1'), m2: $('.m2'), m3: $('.m3'), wh: $('.works-h'), track: $('#works .track'), works: $$('.work'), ftrack: $('#flow .track'), fh: $('.flow h2'), steps: $$('.step'), nh: $('.notes h2'), nu: $('.notes ul'), np: $('.notes p'), c: $('#contactStage') };
+  const E = { stage: $('.hero .stage'), h1: $('h1'), if: $('#if'), ans: $('#answer'), intro: $('.intro'), hint: $('#hint'), mh: $('.message h2'), m1: $('.m1'), m2: $('.m2'), m3: $('.m3'), wh: $('.works-h'), track: $('#works .track'), works: $$('.work'), ws: $('#workStage'), flow: $('#flow'), fs: $('#flowStage'), ftrack: $('#flow .track'), fh: $('.flow h2'), steps: $$('.step'), nh: $('.notes h2'), nu: $('.notes ul'), np: $('.notes p'), c: $('#contactStage') };
   let dpr = 1, dprMax = 9;
 
   // 焦点 c を画面の (px,py) に、1単位を pxu ピクセルの大きさで置くカメラ
@@ -156,6 +163,8 @@ void main(){
     const css = getComputedStyle(root), num = n => parseFloat(css.getPropertyValue(n)), side = L.w > 900 ? 44 : 0; L.bar = still ? 0 : num('--bar'); L.tabs = still ? 0 : num('--tabs');
     dpr = Math.min(devicePixelRatio || 1, L.w < 900 ? 1.75 : 2, dprMax); R.setPixelRatio(dpr); R.setSize(L.w, L.h, false); cam.aspect = L.w / L.h;
     N.U.uRes.value.set(L.w * dpr, L.h * dpr); N.U.uDpr.value = dpr;
+    E.flow.classList.toggle('one', L.tall);                   // 縦長の画面では、進め方の説明を1つずつ同じ場所に出す
+    for (const [stage, list] of [[E.ws, E.works], [E.fs, E.steps]]) { stage.style.setProperty('--ph', 'auto'); stage.style.setProperty('--ph', Math.max(...list.map(e => e.offsetHeight)) + 'px'); }
     L.nd = L.tall ? 17 : 30; digits.forEach((d, i) => { d.lane = -1 + 2 * (i + .5) / L.nd; d.deep = (i * .618034 + .35) % 1; });
 
     // 真上から見たときの1マスを、表計算らしい大きさにそろえる。罫線は行・列の見出しの端にぴったり合わせる
@@ -164,35 +173,43 @@ void main(){
     L.hc = L.h / 2 / ppu / T; L.cx = N.X0 + nx * N.CW - (side - L.w / 2) / ppu; L.cz = N.Z0 + nz * N.CD - (top - L.h / 2) / ppu; L.top = [L.cx, 0, L.cz, L.hc, 90, 0, 0, 36, 0, 0, 0];
     colsEl.replaceChildren(...Array.from({ length: Math.ceil(L.w / cw) }, (_, i) => el('span', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[i] || '', { left: side + i * cw + 'px', width: cw + 'px' })));
     rowsEl.replaceChildren(...Array.from({ length: side ? Math.ceil(L.h / cd) : 0 }, (_, j) => el('span', j + 1, { top: HEAD + j * cd + 'px', height: cd + 'px' }))); rowsEl.style.display = corner.style.display = side ? '' : 'none';
+    L.foot = still ? 0 : E.c.lastElementChild.offsetHeight; E.c.style.setProperty('--foot', L.foot + 'px'); E.c.style.setProperty('--cd', cd + 'px');
     drawNumbers(nx, nz, Math.ceil(L.w / cw) + 1, Math.ceil(L.h / cd) + 1, cw, cd);
 
     // 各場面の始まりと長さ
     const vh = L.vh = E.c.offsetHeight || L.h, topOf = e => e.getBoundingClientRect().top + scrollY; for (const s of Object.values(sec)) { s.y = topOf(s.e); s.h = s.e.offsetHeight; }
     L.my = sec.message.y; L.ml = sec.message.h - vh; L.wy = topOf(E.track); L.wl = (E.track.offsetHeight - vh) / 4; L.fy = topOf(E.ftrack); L.fl = E.ftrack.offsetHeight - vh; L.ny = sec.notes.y; L.cy = sec.contact.y; L.cl = sec.contact.h - vh;
 
+    root.style.setProperty('--it', E.stage.offsetHeight - E.intro.offsetTop + 'px');                      // 説明の箱の上端（縦長では、触り方の案内をここに付ける）
     // 見出しを必ず全部読めるように、「会社」が跳ぶ場所を先に決める（横長＝見出しの右、縦長＝見出しの下）
     const s0 = E.stage.getBoundingClientRect(), box = e => { const r = e.getBoundingClientRect(); return { l: r.left - s0.left, r: r.right - s0.left, t: r.top - s0.top, b: r.bottom - s0.top, w: r.width }; };
-    const ans = box(E.ans.lastElementChild), an1 = box(E.ans.firstElementChild), intro = box(E.intro), hint = box(E.hint); L.headR = Math.max(...$$('#answer b').map(b => box(b).r));
-    const k36 = L.h / 2 / T, k46 = L.h / 2 / Math.tan(23 * D); let px, py, pxu, free;
+    const ans = box(E.ans.lastElementChild), hint = E.hint.getBoundingClientRect(); L.headR = Math.max(...$$('#answer b').map(b => box(b).r));
+    const k36 = L.h / 2 / T, k46 = L.h / 2 / Math.tan(23 * D); let px, py, pxu, free, low = 8;
     if (L.tall) {
-      py = (hint.w ? hint.t : intro.t) - L.h * .018; free = py - ans.b - 10; pxu = k46 / 27; px = L.w / 2;
+      pxu = k46 / 27; py = hint.width ? hint.top - pxu * .9 : E.intro.offsetTop - L.h * .018; free = py - ans.b - 10; px = L.w / 2;
       L.ls = Math.min(.6 * free / (LS * .94 * pxu), .86 * L.w / (LS * 1.95 * pxu)); L.up = Math.max(.5, (free - LS * .94 * L.ls * pxu) * .82 / pxu);
     } else {
       const x0 = L.headR + L.w * .018, x1 = L.w * .985; px = (x0 + x1) / 2; py = L.h * .815; pxu = k36 / 22.5;
+      const sky = clamp(ans.b + L.h * .012, L.h * .5, L.h * .74), deg = y => Math.atan((y - L.h / 2) / k36) / D; low = clamp(deg(py) - deg(sky), 3.6, 7.5);        // 見出しが空の中に収まる仰角
       L.ls = Math.min(1, (x1 - x0) / (LS * 1.98 * pxu)); free = py - L.bar - 14; L.up = Math.max(.8, Math.min(5.4, (free - LS * .94 * L.ls * pxu) / pxu));
     }
     const hx = L.tall ? .5 : .62, hy = L.tall ? .62 : .56; L.ix = L.cx + (hx - .5) * L.w / ppu; L.iz = L.cz + (hy - .5) * L.h / ppu;
     const c0 = [L.ix, 0, L.iz], fov = L.tall ? 46 : 36, P = L.tall ? (a, b) => b : a => a;                 // P(横長, 縦長)
-    L.hero = aim(c0, pxu, L.tall ? 8 : 7.5, 0, fov, px, py);
+    L.hero = aim(c0, pxu, low, 0, fov, px, py);
     const near = aim(c0, pxu * 1.2, 4, 0, fov, px, py);
     L.pit = aim([L.ix, -2.4, L.iz], (L.tall ? L.h / 2 / Math.tan(26 * D) / 23 : L.h / 2 / Math.tan(22 * D) / 19), 52, 0, L.tall ? 52 : 44, L.w * (L.tall ? .5 : .56), L.h * .56);
     // 網の下
     const ku = L.h / 2 / Math.tan(23 * D), un = P(aim([0, 0, -1], ku / 18.5, -12.5, -5, 46, L.w * .58, L.h * .245), aim([0, 0, -1], ku / 24, -13, 0, 46, L.w * .5, L.h * .235)), un2 = P(aim([0, 0, -1], ku / 16.5, -13, 5, 46, L.w * .58, L.h * .235, 1.6), aim([0, 0, -1], ku / 22, -13.5, 3, 46, L.w * .5, L.h * .225, 1.6));
     // 主な支援：塊の大きさから距離を決める
-    const cellTop = L.tall ? Math.min(...E.works.map(e => L.h - (L.h - vh) - L.tabs - e.offsetHeight)) : L.h - L.tabs; L.bp = P(L.w * .515, Math.min(L.w * .9, 620)) / (PW + 1.1);
-    const work = (k, s) => aim([WX[k], 1, 0], L.bp, P(11, 12), WAZ[k] * s * P(1, .7), P(36, 46), P(L.w * .668, L.w * .5), P(L.h * .60, cellTop - L.bp * 3.95)), over = aim([-2, 0, 0], P(k36 / 27, k46 / 32), 11, -30, P(36, 46), L.w * .5, L.h * .72);
+    const cellTop = L.tall ? Math.min(...E.works.map(e => L.h - (L.h - vh) - L.tabs - e.offsetHeight)) : L.h - L.tabs; L.bp = P(Math.min(L.w * .515, L.h * .9), Math.min(L.w * .9, 620)) / (PW + 1.1);
+    L.goal = L.tall ? clamp(1.1 + (cellTop - L.bp * 3.95 - mix(L.bar, cellTop, .37)) / L.bp, 4.75, 7.4) : clamp((L.h * .565 - L.bar) / L.bp - 1.85, 3.9, 4.75);      // 白い塊が浮く高さ（縦長では空いている上のほうまで。横長では上の帯に触れない所まで）
+    const work = (k, s) => aim([WX[k], 1, 0], L.bp, P(11, 12), WAZ[k] * s * P(1, .7), P(36, 46), P(L.w * .668, L.w * .5), P(L.h * .565, cellTop - L.bp * 3.95)), over = aim([-2, 0, 0], P(k36 / 27, k46 / 32), 11, -30, P(36, 46), L.w * .5, L.h * .72);
     // 進め方：横長では3つの弧を1枚に収め、縦長では「会社」を追う
     const stepH = Math.max(...E.steps.map(e => e.offsetHeight)); L.fg = L.h - (L.h - vh) - L.tabs - stepH - P(L.h * .045, L.h * .085); L.fp = P(L.w / 37.5, L.w * .54 / (LS * 1.95 * .62));
+    {                                                          // 「会社」が上がってよいのは、見出しの下まで。最後のジャンプだけ、横長では見出しの右を抜けて上がる
+      const half = HALF * (L.tall ? .62 : .56) * L.fp, y0 = L.fg - half, below = E.fh.getBoundingClientRect().bottom - E.fs.getBoundingClientRect().top + half + L.h * .025;
+      L.share = clamp((y0 - below) / (ARC[1][2] * L.fp), .15, L.tall ? .6 : 1); L.ftop = L.tall ? Math.min(y0 - 20, below) : L.bar + (y0 - L.bar) * .3;
+    }
     const flow = e => aim([0, 0, 0], L.fp, e, 0, P(36, 46), L.w * .5, L.fg);
     // 空の上、そして見下ろして、はじめのシートへ
     const high = a => aim([4, 0, -14], P(k36 / 66, k46 / 74), 21, a, P(36, 46), L.w * .5, L.h * .86), dive = [L.cx, 0, L.cz, Math.max(62, L.hc * 2.2), 62, -30, 0, 36, 0, 0, -12];
@@ -205,7 +222,7 @@ void main(){
   function drawNumbers(nx, nz, nc, nr, cw, cd) {
     const s = Math.min(dpr, 4096 / (nc * cw), 4096 / (nr * cd)), g = numC.getContext('2d'); numC.width = Math.round(nc * cw * s); numC.height = Math.round(nr * cd * s); g.scale(s, s); g.fillStyle = '#fff'; g.fillRect(0, 0, nc * cw, nr * cd); g.textBaseline = 'middle';
     const names = ['', '売上高', '売上原価', '売上総利益', '販売費', '一般管理費', '営業利益', '受取利息', '支払利息', '経常利益', '', '現金及び預金', '売掛金', '棚卸資産', '前払費用', '建物', '機械装置', '土地', '', '買掛金', '未払金', '借入金', '資本金', '利益剰余金'], size = L.w <= 600 ? 13 : 15;
-    const note = Math.floor(((still ? L.h : E.c.offsetHeight || L.h) - L.bar - HEAD - L.tabs) / cd) - 1; let r = 5; const rn = () => (r = r * 48271 % 2147483647) / 2147483647;
+    const note = Math.floor(((still ? L.h : E.c.offsetHeight || L.h) - L.bar - HEAD - L.tabs - L.foot) / cd + .2) - 1; let r = 5; const rn = () => (r = r * 48271 % 2147483647) / 2147483647;
     const put = (t, x, y, right, col, font) => { g.font = `500 ${size}px ${font}`; g.fillStyle = col; g.textAlign = right ? 'right' : 'left'; g.fillText(t, x, y); };
     for (let j = 0; j < nr; j++) for (let i = 0; i < nc; i++) {
       const y = (j + .52) * cd, v = rn(), name = names[j];
@@ -296,7 +313,7 @@ void main(){
       const e = 1 - Math.exp(-dt * 4.2); d.rx += (d.wx - d.rx) * e; d.ry += (d.wy - d.ry) * e; d.rz += (d.wz - d.rz) * e; if (d.rx < -6.1) { d.rx += 6.2832; d.wx += 6.2832; }
       // 文字の上に来た数字は、姿を消す
       v3.set(d.x, d.y, d.z).project(cam); const sx = (v3.x + 1) / 2 * L.w, sy = (1 - v3.y) / 2 * L.h, rad = d.s * .95 * zoom / Math.max(.5, -(vm[2] * d.x + vm[6] * d.y + vm[10] * d.z + vm[14])); let see = 1;
-      for (const b of keep) if (sx + rad > b.left - 8 && sx - rad < b.right + 8 && sy + rad > b.top - 4 && sy - rad < b.bottom + 4) see = 0;
+      for (const b of keep) if (!(d.z < b.z) && sx + rad > b.left - 8 && sx - rad < b.right + 8 && sy + rad > b.top - 4 && sy - rad < b.bottom + 4) see = 0;
       d.see += (see - d.see) * (1 - Math.exp(-dt * (see ? 7 : 26)));
       d.m.visible = d.see * scale > .03; d.m.position.set(d.x, d.y, d.z); d.m.rotation.set(d.rx, d.ry, d.rz); d.m.scale.setScalar(d.s * scale * d.see);
     }
@@ -331,6 +348,7 @@ void main(){
       const u = (s - (LAND - .38)) / .38; co.visible = u > 0; const y0 = 17 * (1 - u) + 7 * u * (1 - u); co.position.set(L.ix, y0 + HALF * L.ls, L.iz); co.rotation.set(0, (1 - u) * .7, (1 - u) * .3);
       if (s >= LAND) { Object.assign(B, { air: true, y: 0, v: -64, n: 0, tz: .04, ty: .12, rz: 0, ry: 0 }); }
     }
+    if (S.mode !== 'hero') co.visible = false;
   }
 
   /* ═════════ 場面ごとの動き ═════════ */
@@ -351,7 +369,7 @@ void main(){
 
   // 重い塊：落ちて網を深く沈ませ、放り上げられて裏返ると、白く軽くなって浮く
   function worksScene(dt, w) {
-    dark.value = 0; let follow = 0; const goal = 4.75;
+    dark.value = 0; S.clear = true; let follow = 0; const goal = L.goal;
     for (const p of blocks) {
       const u = w - p.k, o = p.o, on = S.mode === 'works', want = !on || u < -.02 ? 0 : u < (p.st === 2 ? .43 : .47) ? 1 : u < .975 ? 2 : 3;
       if (want !== p.st) {
@@ -361,7 +379,7 @@ void main(){
       }
       const low = p.y - HB, x = WX[p.k];
       if (p.st === 1) {                                      // 黒：重い。沈んだまま、網が支える（読み進めると、さらに沈んで力をためる）
-        const rest = -2.7 - 2.5 * ss(.24, .46, u);
+        const rest = -2.4 - .9 * ss(.26, .46, u);
         if (low < 0) { if (!p.hit) { p.hit = true; hit(x, 0, 1.25, 5.4); } p.v += ((rest - low) * 60 - p.v * 5.2) * dt; } else p.v -= 80 * dt;
         p.r = Math.max(0, p.r - dt / .4); p.lean += ([.05, -.06, .045, -.05][p.k] * (low < .5 ? 1 : 2) - p.lean) * (1 - Math.exp(-dt * 6));
       } else if (p.st === 2) {                               // 白：軽い。高く上がり、ふわりと降りて浮く
@@ -371,25 +389,34 @@ void main(){
       const calm = p.st === 2 ? clamp(1 - Math.abs(p.v) / 8) : 0, turn = Math.PI * TURN[p.k] * io(p.r), face = pose[5] * D + [.34, -.3, .32, -.32][p.k] * (L.tall ? .8 : 1);
       o.position.set(x, p.y + Math.sin(S.t * 1.5) * .16 * calm, 0); o.rotation.set((AXIS[p.k] === 'x' ? turn : 0) + Math.sin(S.t * 1.1) * .02 * calm, face + (AXIS[p.k] === 'y' ? turn : 0), p.lean + Math.sin(S.t * 1.3 + 1) * .014 * calm);
       if (low < .4) pushes.push([x, 0, PW * .49, PD * .52, low, p.st === 1 ? 0 : p.v]);
+      if (p.k !== S.wk && !L.tall) {                         // ほかの塊が文字の側にある間は、次の字を出さない
+        v3.copy(o.position).project(cam); const sx = (v3.x + 1) / 2 * L.w, sy = (1 - v3.y) / 2 * L.h, hw = L.bp * PW * .56; if (sx + hw > 0 && sx - hw < L.w * .4 && sy + L.bp * PH * .6 > L.bar) S.clear = false;
+      }
       if (p.k === S.wk) { follow = p.st === 1 ? -.35 : p.st === 2 ? (L.tall ? .1 : 1.15) + clamp((p.y - goal) * .16, 0, 1.4) : 0; shade.set(x, 0, PW * .5, PD * .6); dark.value = clamp(1 - low / 9) * (p.st === 1 ? .5 : .16); }
     }
     S.folV += ((follow - S.fol) * 40 - S.folV * 11) * dt; S.fol += S.folV * dt;
   }
 
   // ホップ・ステップ・ジャンプ：会社が、だんだん高く3回跳ぶ
+  const hops = y => clamp((clamp((y - L.fy) / L.fl) - .05) / .85) * 2.5;      // 0〜1 ホップ、1〜2 ステップ、2〜2.5 ジャンプの頂点まで
   function flowScene(y) {
-    const u = clamp((y - L.fy) / L.fl), g = clamp((u - .05) / .85) * 2.5, k = Math.min(2, Math.floor(g)), e = g - k, A = ARC[k], s = L.tall ? .62 : .56, was = S.g; S.g = g;
+    const g = hops(y), k = Math.min(2, Math.floor(g)), e = g - k, A = ARC[k], s = L.tall ? .62 : .56, was = S.g; S.g = g;
     S.jx = mix(A[0], A[1], e); S.jy = 4 * A[2] * e * (1 - e); const near = Math.min(g, Math.abs(g - 1), Math.abs(g - 2)); let low = S.jy;
     if (near < .07) low -= (g < .5 ? .5 : 1.5) * Math.cos(near / .07 * Math.PI / 2);
+    low += 26 * (1 - ss(L.fy - L.vh * .14, L.fy + L.fl * .035, y));                                     // 見出しが上がりきってから、空から降りてくる
     if (Math.floor(g + .001) !== Math.floor(was + .001) && Math.abs(g - was) < .6) hit(ARC[Math.max(1, Math.round(g))]?.[0] ?? S.jx, 0, .62 + .22 * Math.round(g), 3);
     co.visible = true; co.scale.setScalar(s); co.position.set(S.jx, low + HALF * s, 0); co.rotation.set(0, k === 2 ? e * .7 : 0, Math.sin(e * Math.PI * 2) * .15); if (low < .3) pushes.push([S.jx, 0, LS * .9 * s, .9, low, 0]);
-    const t = ss(L.fy - L.vh, L.fy - L.vh * .1, y); if (L.tall) { pose[0] += S.jx * t; pose[1] += S.jy * .74 * t; } else if (k === 2) pose[1] += S.jy * .47;
+    // カメラ：縦長では会社を追いかける。横長では最後のジャンプだけ追い、見出しの右上で全身を見せる。節を抜けるときに手を離すと、会社は画面の上へ跳び去る
+    const t = ss(L.fy - L.vh, L.fy - L.vh * .1, y), hold = 1 - ss(L.fy + L.fl, L.ny - L.vh * .57, y);
+    const y0 = L.fg - HALF * s * L.fp, at = k === 2 ? mix(y0, L.ftop, ss(0, .5, e)) : y0 - S.jy * L.share * L.fp, rise = (S.jy + HALF * s - (L.fg - at) / L.fp) * hold;
+    if (L.tall) { pose[0] += S.jx * t * hold; pose[1] += rise * t; } else pose[1] += rise;
     for (const o of trail) o.visible = o.userData.t < g - .05;
+    pose[9] -= 2 * clamp(L.fy - scrollY, 0, L.vh) / L.h;                                                // この場面の絵は、紙面と一緒に下から上がってくる（見出しは、いつも空の上）
   }
 
   // 空の上：文のない所に浮かぶ
   function skyScene(y) {
-    const t = ss(L.ny - L.vh * .55, L.ny + L.vh * .05, y), list = L.ny - y, sx = L.tall ? L.w * .5 : L.w * .805, sy = L.tall ? list + L.vh * .235 : L.h * mix(-.3, .5, t), wide = L.tall ? L.w * .6 : L.w * .3, dist = 20, s = wide * dist / (L.h / 2 * cam.projectionMatrix.elements[5]) / (LS * 1.95);
+    const t = ss(L.ny - L.vh * .55, L.ny + L.vh * .05, y), list = L.ny - y, sx = L.tall ? L.w * .5 : L.w * .795, sy = L.tall ? list + L.vh * .235 : L.h * mix(-.3, .5, t), wide = L.tall ? L.w * .6 : L.w * .275, dist = 20, s = wide * dist / (L.h / 2 * cam.projectionMatrix.elements[5]) / (LS * 1.95);
     screenTo(sx, sy, dist, co.position); co.visible = L.tall ? sy > -L.h * .2 : y < L.cy + L.cl * .04; co.scale.setScalar(s); co.position.y += Math.sin(S.t * 1.1) * .22; co.rotation.set(cam.rotation.x * .7, cam.rotation.y + Math.sin(S.t * .55) * .45 + .1, Math.sin(S.t * .8) * .07);
   }
 
@@ -401,7 +428,7 @@ void main(){
     S.toss += dt; const FL = .44, t = S.toss, v = t - FL, sc = word.scale.x, flat = PD / 2 * sc; word.visible = true;
     if (v < 0) { const u = t / FL, w = u * u * .9 + u * .1; word.position.set(L.cx, mix(L.hc * 1.4, flat, w), L.cz); word.rotation.set(-Math.PI / 2, 0, (1 - u) * .2); S.uT = -1; S.load = 0; paperSh.set(L.cx, L.cz, mix(26, PW * sc * 1.24, w), ss(0, 1, u) * .6); return 0; }
     if (!S.tossed) { S.tossed = true; S.stop = .05; paperSh.w = 0; hit(L.cx, L.cz, 1.3, 5); burst(L.cx, L.cz); }
-    const read = L.hc - PW * sc * (L.h / 2 / Math.tan(18 * D)) / (L.w * (L.tall ? .9 : .6)), T = .58; let low;
+    const read = L.hc - PW * sc * (L.h / 2 / Math.tan(18 * D)) / (L.w * (L.tall ? .84 : .6)), T = .58; let low;
     if (v < T) { low = -7 * dip(v / T); pushes.push([L.cx, L.cz, PW * .49 * sc, PH * .49 * sc, low, 0]); } else { const u = clamp((v - T) / .8); low = mix(0, read, 1 - Math.exp(-u * 5) * Math.cos(u * 7)) ; if (u >= 1) low = read; low += Math.sin(v * 1.6) * .12 * u; }
     word.position.set(L.cx, low + flat, L.cz); word.rotation.set(-Math.PI / 2 + (v > T ? io(clamp((v - T) / .75)) * Math.PI * 2 : 0) + Math.sin(v * 1.3) * .04, Math.sin(v * 1.05) * .06, 0); S.uT = v; S.load = 3.2; S.damp = 2;
     if (v > 4.3) { const u = clamp((v - 4.3) / 1.4); word.position.y += u * u * 40; S.uT = mix(2.5, -.35, io(u)); S.load = 3.2 * (1 - u); S.damp = 6; shown = 1 - ss(0, .5, u); if (u >= 1) endToss(); }
@@ -416,6 +443,7 @@ void main(){
     const w = (y - L.wy) / L.wl, m = (y - L.my) / L.ml, before = S.mode; S.wk = clamp(Math.floor(w + .02), 0, 3);
     S.mode = y < L.my - vh * .5 ? 'hero' : y < L.my + L.ml + vh * .42 ? 'under' : y < sec.sheet.y + vh * .2 ? 'works' : y < L.ny - vh * .55 ? 'flow' : y < L.cy - vh * .2 ? 'sky' : 'contact';
     if (S.mode !== before) { if (S.mode === 'hero') Object.assign(B, { air: true, y: 9, v: 0 }); if (before === 'under') under.st = 0; if (before === 'contact' && S.toss >= 0) endToss(); if (word && S.mode !== 'contact') word.visible = false; }
+    if (S.phase === 'live' && S.mode !== 'hero' && S.t - S.born < 3.4) S.born -= dt * 9;                 // 幕開けの途中で読み進めたら、残りを早送りする（次の見出しにかからないように）
     poseAt(y); for (const o of trail) o.visible = false; if (S.mode !== 'hero') { paperSh.w = 0; tint(1); }
     const since = S.t - S.born; let shown = 1;
     if (S.phase !== 'live' || since < LAND + .02) opening(dt);
@@ -444,6 +472,7 @@ void main(){
     keep.length = 0; if (since < LAND) return;
     const list = S.mode === 'hero' ? [E.if, E.ans, E.hint] : S.mode === 'under' ? [E.mh, E.m3] : S.mode === 'works' ? [E.wh, E.works[S.wk]] : S.mode === 'flow' ? [E.fh] : S.mode === 'sky' ? [E.nh, E.nu, E.np] : [];
     for (const e of list) { const r = e.getBoundingClientRect(); if (r.width && r.bottom > 0 && r.top < L.h) keep.push(r); }
+    if (S.mode === 'works') { const o = blocks[S.wk].o; v3.copy(o.position).project(cam); const x = (v3.x + 1) / 2 * L.w, y = (1 - v3.y) / 2 * L.h, hw = L.bp * PW * .5, hh = L.bp * PH * .56; if (o.visible) keep.push({ left: x - hw, right: x + hw, top: y - hh, bottom: y + hh, z: 0 }); }        // 塊の面は、その手前に来た数字だけを隠す
   }
 
   /* ═════════ 文字の側 ═════════ */
@@ -451,7 +480,7 @@ void main(){
   function dom(dt, y) {
     const vh = L.vh, since = S.phase === 'live' ? S.t - S.born : -1;
     // 題名とシート見出しは、衝撃で上下に揺れる
-    S.joltV += (-S.jolt * 430 - S.joltV * 15) * dt; S.jolt += S.joltV * dt; const j = Math.abs(S.jolt) > .1 ? S.jolt.toFixed(1) : ''; if (j !== S.joltS) { S.joltS = j; bar.style.transform = j && `translateY(${j}px)`; tabBar.style.transform = j && `translateY(${-j}px)`; }
+    S.joltV += (-S.jolt * 430 - S.joltV * 15) * dt; S.jolt += S.joltV * dt; const j = Math.abs(S.jolt) > .1 ? S.jolt.toFixed(1) : ''; if (j !== S.joltS) { S.joltS = j; bar.style.transform = j && `translateY(${j}px)`; tabBar.style.transform = j && `translateY(${-j}px)`; if (!L.tall) E.hint.style.transform = tabBar.style.transform; }
     // 見出しの字は、「会社」が戻ってきた着地で、下から放り上げられる
     if (since >= 0 && y < vh * 1.6) for (const c of chars) {
       if (!c.on) { if (since < LAND + .03 + c.i * .042) continue; c.on = true; c.y = 250; c.v = -2500 - (c.i === 5 ? 700 : 0); c.r = rnd(-24, 24); c.a = 0; }
@@ -461,13 +490,13 @@ void main(){
     const back = S.mode === 'contact' && S.toss < 0 ? S.uT < .3 : S.toss >= 0 && S.uT < 0;
     tog(root, 'inked', since < LAND - .5); tog(root, 'paper', since < .06 || back); if (since > LAND + .55) tog(root, 'ready', true);
     const m = (y - L.my) / L.ml, hitAt = under.st === 1 ? S.t - under.at : -1; tog(E.m1, 'on', m > -.05 && (hitAt < 0 || hitAt > .62)); tog(E.m2, 'on', hitAt > .3); tog(E.m3, 'on', hitAt > .85);
-    const inW = S.mode === 'works' && y > L.wy - vh * .1; E.works.forEach((e, i) => { tog(e, 'on', inW && i === S.wk); tog(e, 'caught', blocks[i].st >= 2); });
-    const inF = y > L.fy - vh * .5; E.steps.forEach((e, i) => { tog(e, 'on', inF && S.g > [.1, 1.02, 2.02][i]); tog(e, 'now', inF && i === clamp(Math.floor(S.g - .02), 0, 2)); });
+    const inW = S.mode === 'works' && y > L.wy - vh * .1; tog(E.ws, 'in', inW); tog(E.hint, 'on', S.mode === 'hero' && y < vh * .5 || !L.tall && (S.mode === 'under' || S.mode === 'works') && y + vh * .8 < sec.sheet.y); E.works.forEach((e, i) => { tog(e, 'on', inW && i === S.wk && S.clear); tog(e, 'caught', blocks[i].st >= 2); });
+    const inF = y > L.fy - vh * (L.tall ? 1.1 : .12) && y < L.ny + vh * .1, g = hops(y), at = clamp(Math.floor(g - .02), 0, 2); tog(E.fs, 'in', inF); E.steps.forEach((e, i) => { tog(e, 'on', inF && g > [.1, 1.02, 2.02][i]); tog(e, 'now', inF && i === at); });
     tog(E.c, 'on', S.mode === 'contact' && y > L.cy + L.cl * .73);
     // いまの場所を、数式とシート見出しに出す
     const mid = scrollY + vh * .5; let p = parts[0]; for (const s of parts) if (s.y <= mid) p = s; const id = p.e.id; let f = p.e.dataset.f, cell = p.e.dataset.ref;
     if (id === 'works') { const b = blocks[S.wk]; f = !inW ? '困りごとは、受けとめる。' : b.st >= 2 ? E.works[S.wk].dataset.f : ''; cell = 'D' + (14 + S.wk * 4); }
-    if (id === 'flow') f = E.steps[clamp(Math.floor(S.g - .02), 0, 2)].dataset.f; if (id === 'contact') f = askText() || '＿＿＿＿';
+    if (id === 'flow') f = E.steps[at].dataset.f; if (id === 'contact') f = askText() || '＿＿＿＿';
     if (S.phase === 'live' || id !== 'top') formula(f, cell); if (id !== S.sec) tabFor(S.sec = id); typeOn(dt);
   }
 
@@ -519,7 +548,7 @@ void main(){
     slow += (Math.min(ms, 80) - slow) * .05; if (++n > 90 && slow > 24 && dpr > 1) { dprMax = Math.max(1, dpr - .25); n = 0; slow = 16; layout(); }                              // 重い端末では、描く細かさを下げる
   }
   const run = () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-  document.addEventListener('visibilitychange', run); tick(1 / 60); render(); run();
+  document.addEventListener('visibilitychange', run); tick(1 / 60); render(); root.classList.add('drawn'); run();
   window.__tick = (dt, times = 1) => { for (let i = 0; i < times; i++) tick(dt); render(); };                                    // 検査用：時間を手で進める
   window.__S = S; window.__info = () => ({ calls: R.info.render.calls, tris: R.info.render.triangles, dpr, ls: L.ls, up: L.up, pose: [...pose].map(v => +v.toFixed(2)) }); window.__ready = true;
 }

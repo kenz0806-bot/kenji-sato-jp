@@ -491,6 +491,7 @@ function iroawase() {
   const soko = innerHeight * .86; let ba = false;               // 狭い画面では、読む場所に来たら引っこむ
   for (const s of tones) { const r = s.getBoundingClientRect(); if (r.top <= soko && r.bottom > soko) ba = s.classList.contains('pin'); }
   root.classList.toggle('yomu', innerWidth <= 900 && !ba);
+  root.classList.toggle('toukita', $('#contact').getBoundingClientRect().top < innerHeight * .55);   // お問い合わせの場面では、下端の帯はしまう
 }
 addEventListener('scroll', iroawase, { passive: true }); iroawase();
 addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mausu.x = e.clientX / innerWidth; mausu.y = e.clientY / innerHeight; yo.px = e.clientX; yo.py = e.clientY; }, { passive: true });

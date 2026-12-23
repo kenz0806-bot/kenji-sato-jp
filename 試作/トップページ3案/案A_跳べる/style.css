@@ -1,27 +1,32 @@
-/* 案A：表計算のマス目が、会社を受けとめる網になる */
+/* 表計算のマス目が、会社を受けとめる網になる */
 :root{
   color-scheme:light;
-  --blue:#0A4EA0; --sky:#0c55b0; --deep:#062f68; --ink:#0f1726; --ink2:#46536a;
-  --line:#dbe2ec; --head:#f1f4f8; --headline:#c9d2df; --pale:#e8f0fb;
-  --shu:#c4302b;
+  --blue:#0A4EA0; --sky:#0c55b0; --ink:#0f1726; --ink2:#46536a;
+  --line:#dbe2ec; --head:#f1f4f8; --headline:#c9d2df; --pale:#e8f0fb; --tab:#e3e8ef;
+  --shu:#c4302b;                                   /* 朱は、お問い合わせの1か所だけ */
   --titleH:44px; --formH:40px; --bar:84px; --tabs:48px;
   --row:32px; --side:44px; --cw:calc((100vw - var(--side))/12);
+  --c0:118px; --r0:55.31px;                        /* 冒頭のシートの1マス */
+  --ph:180px;                                      /* 縦長の画面：下の白いセルの高さ（main.js が測って入れる） */
   --jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;
   --mono:"IBM Plex Mono","Zen Kaku Gothic New",Consolas,monospace;
 }
 *{box-sizing:border-box;min-width:0}
-html{background:var(--sky);scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+html{background:var(--sky);scroll-padding:var(--bar) 0 calc(var(--tabs) + 28px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--sky);color:#fff;font:500 17px/1.9 var(--jp);overflow-x:clip;font-feature-settings:"palt" 1;word-break:keep-all;overflow-wrap:anywhere}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 a{color:inherit}
 .nb{display:inline-block}
 :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+section:focus{outline:0;box-shadow:none}
+.sheet :focus-visible{outline-color:var(--blue);outline-offset:0;box-shadow:none}
+.sheet .fill :focus-visible{outline-color:#fff}
 .skip{position:fixed;left:8px;top:-80px;z-index:50;background:#fff;color:var(--ink);padding:10px 18px}
 .skip:focus{top:8px}
 
-/* 上の題名と数式バー */
-.bar{position:fixed;inset:0 0 auto 0;z-index:20;color:var(--ink)}
+/* ─────────── 上：題名と数式バー ─────────── */
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;color:var(--ink);box-shadow:0 -40px 0 var(--blue)}
 .title{height:var(--titleH);display:flex;align-items:stretch;justify-content:space-between;background:var(--blue);color:#fff}
 .logo{display:flex;align-items:center;gap:14px;padding:0 18px;text-decoration:none;font-weight:900;font-size:16px;letter-spacing:.02em;white-space:nowrap}
 .logo span{font-weight:500;font-size:14px;opacity:.86;letter-spacing:0}
@@ -36,47 +41,55 @@ a{color:inherit}
 .caret{display:inline-block;width:2px;height:20px;background:var(--ink);margin-left:2px;vertical-align:-4px;animation:blink 1.06s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 
-/* 下のシート見出し */
-.tabs{position:fixed;inset:auto 0 0 0;z-index:20;height:var(--tabs);display:flex;background:#e3e8ef;border-top:1px solid var(--headline);overflow-x:auto;scrollbar-width:none;padding-left:var(--side)}
+/* ─────────── 下：シート見出しと、触り方の案内 ─────────── */
+.tabs{position:fixed;inset:auto 0 0 0;z-index:20;height:var(--tabs);display:flex;background:var(--tab);border-top:1px solid var(--headline);overflow-x:auto;scrollbar-width:none;padding-left:var(--side);box-shadow:0 40px 0 var(--tab)}
 .tabs::-webkit-scrollbar{display:none}
-.tabs a{flex:none;display:flex;align-items:center;padding:0 24px;height:var(--tabs);color:#36435a;text-decoration:none;font-weight:700;font-size:15px;border-right:1px solid var(--headline);position:relative;white-space:nowrap}
+.tabs a{flex:none;display:flex;align-items:center;padding:0 24px;height:calc(var(--tabs) - 1px);color:#36435a;text-decoration:none;font-weight:700;font-size:15px;border-right:1px solid var(--headline);position:relative;white-space:nowrap}
 .tabs a:hover{background:#edf1f6}
 .tabs a[aria-current]{background:#fff;color:var(--blue)}
 .tabs a[aria-current]::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--blue)}
-.tabs a:focus-visible,.formula a:focus-visible{outline-color:var(--blue);outline-offset:-4px;box-shadow:none}
+.tabs a:focus-visible{outline-color:var(--blue);outline-offset:-4px;box-shadow:none}
+/* 横長の画面では、下の帯の右端に置く（「会社」が跳ぶ場所にかからない） */
+.hint{position:fixed;right:0;bottom:0;z-index:21;height:calc(var(--tabs) - 1px);display:flex;align-items:center;gap:12px;padding:0 26px 0 20px;background:#fff;color:var(--blue);border-left:1px solid var(--headline);font-weight:700;font-size:16px;line-height:1.5;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}
+.hint::before{content:"";width:26px;height:15px;border:2.5px solid var(--blue)}
+.live.ready .hint.on{opacity:1}
 
-/* 立体の場面 */
-#sky{position:fixed;inset:0;width:100%;height:100%;display:none;z-index:0}
+/* ─────────── 立体の場面の土台 ─────────── */
+/* 目に見えないほどの傾き：不透明な帯が重なると、立体の絵がその高さぶん欠けるブラウザの癖を避ける */
+#sky{position:fixed;inset:0;width:100%;height:100%;display:none;z-index:0;transform:rotate(.001deg)}
 main{position:relative;z-index:1}
 .heads{display:none}
 section{position:relative}
 
-/* ─── 動く版（html.live） ─── */
-.live #sky{display:block}
+/* 立体を描き終えるまでは、同じマス目を紙に敷いておく */
+.live.paper:not(.drawn) body{background:
+  linear-gradient(90deg,#ccd5e1 1px,transparent 1px) var(--side) 0/var(--c0) 100%,
+  linear-gradient(#ccd5e1 1px,transparent 1px) 0 calc(var(--bar) + 26px)/100% var(--r0),#fff}
+.live:not(.drawn) #sky,.live:not(.drawn) #f2{visibility:hidden}
+.live #sky{display:block;height:100lvh}
 .live .hero{height:170vh;height:170svh}
-.live .message{height:260vh;height:260svh}
-.live .works .track{height:720vh;height:720svh}
-.live .flow .track{height:430vh;height:430svh}
-.live .contact{height:330vh;height:330svh}
+.live .message{height:250vh;height:250svh}
+.live .works .track{height:660vh;height:660svh}
+.live .flow .track{height:410vh;height:410svh}
+.live .contact{height:320vh;height:320svh}
 .live .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
 .live .hero,.live .message,.live .works,.live .flow{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 
-/* 見出し */
-h1{position:absolute;left:6vw;top:calc(var(--bar) + 7.5vh);font-weight:900}
-.if{display:inline-block;font-size:min(2.36vw,35px);line-height:1.5;font-weight:900;letter-spacing:.01em;padding:.18em .5em .2em .42em;margin-left:-.42em;position:relative}
+/* ─────────── 1 見出し（地平線より上に収める） ─────────── */
+h1{position:absolute;left:6vw;top:calc(var(--bar) + 4.6vh);font-weight:900}
+.if{display:inline-block;font-size:min(2.36vw,44px);line-height:1.5;font-weight:900;letter-spacing:.01em;padding:.18em .5em .2em .42em;margin-left:-.42em;position:relative}
 .if::before{content:"";position:absolute;inset:0;border:2.5px solid var(--blue);transition:opacity .2s}
 .if::after{content:"";position:absolute;right:-6px;bottom:-6px;width:10px;height:10px;background:var(--blue);border:2px solid #fff;box-sizing:content-box;transition:opacity .2s}
-#answer{display:block;font-size:min(11vw,19.2vh);line-height:1.1;letter-spacing:-.035em;margin-top:.06em;white-space:nowrap}
+#answer{display:block;width:max-content;font-size:min(10.6vw,18.4vh);line-height:1.1;letter-spacing:-.035em;margin-top:.06em;white-space:nowrap}
 #answer .ln{display:block}
-#answer b{display:inline-block;font-weight:900;will-change:transform}
+#answer b{display:inline-block;font-weight:900}
 .intro{position:absolute;left:6vw;bottom:calc(var(--tabs) + 4.4vh);width:min(43vw,600px);font-size:18px;line-height:1.8;font-weight:700;background:#fff;color:var(--ink);padding:16px 24px 17px;border:2.5px solid var(--blue)}
-.intro::after{content:"";position:absolute;right:-7px;bottom:-7px;width:9px;height:9px;background:var(--blue);border:2px solid #fff}
+.intro::after{content:"";position:absolute;right:-7px;bottom:-7px;width:9px;height:9px;background:var(--blue);border:2px solid #fff;box-sizing:content-box}
 .intro .who{margin-top:.15em;font-weight:500;font-size:16px;color:var(--ink2)}
-.hint{position:absolute;right:3.4vw;bottom:calc(var(--tabs) + 5vh);font-weight:700;font-size:17px;line-height:1.5;border:2px solid #fff;padding:.42em 1em;background:rgb(10 78 160 / .72)}
-.live .hero .intro,.live .hero .hint{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.3,1)}
-.live.ready .hero .intro,.live.ready .hero .hint{opacity:1;transform:none}
+.live .hero .intro{opacity:0;transform:translateY(24px);transition:opacity .3s,transform .7s cubic-bezier(.2,.9,.3,1)}
+.live.ready .hero .intro{opacity:1;transform:none}
 .live:not(.ready) #answer b{opacity:0}
-/* 冒頭の白いシートの間は、字を墨色にする */
+/* 白いシートの間は、選択中のセルに墨の字。空に変わったら白い字だけになる */
 .live.inked h1{color:var(--ink)}
 .live.inked .if{background:#fff}
 .live:not(.inked) .if::before,.live:not(.inked) .if::after{opacity:0}
@@ -95,83 +108,90 @@ h1{position:absolute;left:6vw;top:calc(var(--bar) + 7.5vh);font-weight:900}
 .live:not(.paper) .rows{transform:translateX(-120%)}
 .live:not(.paper) .corner{opacity:0}
 
-/* 網の下から見上げる */
-.message h2{font-weight:900;line-height:1.36}
+/* ─────────── 2 網の下から見上げる ─────────── */
+.message h2{font-weight:900}
 .message .m1,.message .m2{display:block}
-.message .m1{font-size:min(2.9vw,42px)}
-.message .m2{font-size:min(5.6vw,84px);line-height:1.24;letter-spacing:-.01em;margin-top:.28em}
-.message .m3{font-size:20px;margin-top:1.1em}
+.message .m1{font-size:min(2.9vw,42px);line-height:1.36}
+.message .m2{font-size:min(5.6vw,84px);line-height:1.24;letter-spacing:-.01em;margin-top:.26em}
+.message .m2 .nb{display:block;width:max-content}
+.message .m3{font-size:20px}
 .live .message .stage>*{position:absolute;left:6vw}
-.live .message h2{bottom:calc(var(--tabs) + 15vh)}
-.live .message .m3{bottom:calc(var(--tabs) + 7vh)}
-.live .message .m1,.live .message .m2,.live .message .m3{transition:opacity .35s,transform .7s cubic-bezier(.2,1.5,.4,1)}
-.live .message .m1:not(.on),.live .message .m2:not(.on),.live .message .m3:not(.on){opacity:0;transform:translateY(46px)}
+.live .message h2{bottom:calc(var(--tabs) + 12.5vh)}
+.live .message .m3{bottom:calc(var(--tabs) + 5vh)}
+.live .message .m1,.live .message .m2,.live .message .m3{transition:opacity .3s,transform .7s cubic-bezier(.2,1.5,.4,1)}
+.live .message .m1:not(.on),.live .message .m2:not(.on),.live .message .m3:not(.on){opacity:0;transform:translateY(46px);transition:opacity .12s,transform .2s ease-in}
 
-/* 主な支援 */
+/* ─────────── 3 主な支援 ─────────── */
 .works-h{font-weight:900;font-size:min(4.6vw,68px);line-height:1.3;letter-spacing:-.01em}
 .live .works{padding-top:78vh}
-.live .works-h{position:absolute;left:6vw;top:16vh;z-index:2}
-.live .work{position:absolute;left:6vw;top:calc(var(--bar) + 12vh);width:min(31vw,440px);transition:opacity .3s,visibility 0s .3s;opacity:0;visibility:hidden}
-.live .work.on{opacity:1;visibility:visible;transition:opacity .3s .1s,visibility 0s}
+.live .works-h{position:absolute;left:6vw;top:calc(var(--bar) + 8vh);z-index:2}
+.live .work{position:absolute;left:6vw;top:calc(var(--bar) + 7vh);width:min(31vw,440px)}
 .work h3{font-weight:900;font-size:min(3.9vw,56px);line-height:1.25;letter-spacing:-.01em}
-.work .do{font-weight:700;font-size:22px;line-height:1.7;margin-top:.9em}
-.live .work .do{transition:opacity .3s,transform .6s cubic-bezier(.2,1.7,.4,1)}
-.live .work:not(.caught) .do{opacity:.0;transform:translateY(-26px)}
+.work .do{font-weight:700;font-size:22px;line-height:1.7;margin-top:.8em}
 .more{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:17px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.36em;transition:text-underline-offset .2s}
 .more:hover{text-underline-offset:.56em}
-.work .more{margin-top:14px}
+.work .more{margin-top:12px}
+.live .work .more{margin-top:16px;padding:0 18px;background:#fff;color:var(--blue);text-decoration-color:transparent}     /* 網の線と重ならないよう、白いセルに入れる */
+.live .work .more:hover{text-decoration-color:currentColor}
+/* 前の字が消えきってから、次の字を出す（消える .12秒 → 間 → 出る） */
+.live .work,.live .flow.one .step{opacity:0;pointer-events:none;transition:opacity .12s linear}
+.live .work.on,.live .flow.one .step.now{opacity:1;pointer-events:auto;transition:opacity .16s linear .15s}
+.live .work .do,.live .work .more{transition:opacity .2s,transform .6s cubic-bezier(.2,1.7,.4,1)}
+.live .work:not(.caught):not(:focus-within) .do,.live .work:not(.caught):not(:focus-within) .more{opacity:0;transform:translateY(30px);transition-duration:.12s}
 .live .ba{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* 白いシート（読む所） */
+/* ─────────── 4・5 白いシート（読む所） ─────────── */
 .sheet{position:relative;z-index:3;background-color:#fff;color:var(--ink);padding-top:26px;
-  --rl:linear-gradient(var(--line) 1px,transparent 1px);
-  background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px),var(--rl);background-size:var(--cw) 100%,100% var(--row);background-position:var(--side) 0,0 26px}
+  background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(var(--line) 1px,transparent 1px);background-size:var(--cw) 100%,100% var(--row);background-position:var(--side) 0,0 26px}
 .sheet .hc,.sheet .hr{position:absolute;background:var(--head);font:500 14px/1 var(--mono);color:#5b6880}
-.sheet .hc{left:0;right:0;top:0;height:26px;padding-left:var(--side);display:grid;grid-template-columns:repeat(12,var(--cw));border-bottom:1px solid var(--headline);z-index:2}
+.sheet .hc{left:0;right:0;top:0;height:26px;padding-left:var(--side);display:grid;grid-template-columns:repeat(12,var(--cw));border-bottom:1px solid var(--headline);z-index:2;overflow:clip}
 .sheet .hr{left:0;top:26px;bottom:0;width:var(--side);border-right:1px solid var(--headline);overflow:clip}
 .sheet .hc span,.sheet .hr span{display:grid;place-items:center}
 .sheet .hc span{border-right:1px solid var(--headline)}
 .sheet .hr span{height:var(--row);border-bottom:1px solid var(--headline)}
 .sel{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--row) + 1px);border:2.5px solid var(--blue);pointer-events:none;opacity:0;z-index:1;transition:transform .09s ease-out,opacity .2s}
-.sel::after{content:"";position:absolute;right:-6px;bottom:-6px;width:7px;height:7px;background:var(--blue);border:1.5px solid #fff}
+.sel::after{content:"";position:absolute;right:-6px;bottom:-6px;width:7px;height:7px;background:var(--blue);border:1.5px solid #fff;box-sizing:content-box}
 .sheet section{padding-left:calc(var(--side) + var(--cw));padding-right:var(--cw);padding-top:calc(var(--row)*3);z-index:1}
 .sheet section:last-of-type{padding-bottom:calc(var(--row)*4)}
 .sheet h2,.sheet p{background:linear-gradient(var(--line) 1px,#fff 1px) 0 0/100% var(--row)}
 .sheet p{line-height:var(--row);font-size:17px}
 .sheet h2{font-weight:900;font-size:min(3.5vw,50px);line-height:calc(var(--row)*2);letter-spacing:-.01em}
-.others{display:grid;grid-template-columns:repeat(10,var(--cw))}
-.others h2{grid-column:1/-1}
+.others,.auditor,.about{display:grid;grid-template-columns:repeat(10,var(--cw))}
+.others h2,.auditor h2{grid-column:1/-1}
 .cells{grid-column:1/-1;margin-top:var(--row);display:grid;grid-template-columns:repeat(3,1fr);border:solid var(--ink);border-width:2px 0 0 2px;background:#fff}
-.cells li{height:calc(var(--row)*4);border:solid var(--ink);border-width:0 2px 2px 0;padding:0 26px;display:flex;flex-direction:column;justify-content:center;font-weight:900;font-size:25px;line-height:1.35;transition:background .15s,color .15s}
+.cells li{height:calc(var(--row)*4);border:solid var(--ink);border-width:0 2px 2px 0;padding:0 26px;display:flex;flex-direction:column;justify-content:center;font-weight:900;font-size:clamp(20px,2.1vw,25px);line-height:1.35;transition:background .15s,color .15s}
 .cells li:hover{background:var(--blue);color:#fff}
 .cells small{font-weight:500;font-size:16px;margin-top:4px}
 .others .after{grid-column:1/-1;margin-top:var(--row);display:flex;flex-wrap:wrap;gap:0 28px}
 .sheet .more{min-height:44px;margin-block:-6px;color:var(--blue)}
-.auditor{display:grid;grid-template-columns:repeat(10,var(--cw))}
-.auditor h2{grid-column:1/-1}
 .fill{grid-column:1/-1;margin-top:var(--row);background:var(--blue);color:#fff;padding:calc(var(--row)*2) var(--cw) calc(var(--row)*2) 40px;display:grid;grid-template-columns:1.5fr 1fr;gap:0 48px;align-items:end}
 .sheet .fill p{background:none}
+.fill .ln{display:block}
 .fill .big{grid-row:span 2;font-weight:900;font-size:min(3vw,43px);line-height:1.42}
 .sheet .fill .more{color:#fff;margin-top:12px;justify-self:start}
-.about{display:grid;grid-template-columns:repeat(10,var(--cw))}
 .about img{grid-column:1/4;width:100%;height:calc(var(--row)*15);object-fit:cover;object-position:50% 20%;display:block}
 .about .tx{grid-column:4/-1;padding-left:calc(var(--cw)*.5)}
-.about h2{line-height:calc(var(--row)*2)}
-.about .name{margin-top:calc(var(--row)*1);display:flex;flex-wrap:wrap;gap:0 18px;align-items:baseline}
+.about .name{margin-top:var(--row);display:flex;flex-wrap:wrap;gap:0 18px;align-items:baseline}
 .about .name b{font-weight:900;font-size:26px}
 .about .name+p{margin-top:var(--row)}
 .about .tx p{max-width:640px}
 
-/* ホップ・ステップ・ジャンプ */
+/* ─────────── 6 ホップ・ステップ・ジャンプ ─────────── */
 .flow h2,.notes h2,.contact h2{font-weight:900;font-size:min(4.6vw,68px);line-height:1.3;letter-spacing:-.01em}
+.live .flow h2{position:absolute;left:6vw;top:calc(var(--bar) + 4vh);font-size:min(4.2vw,64px)}
 .step h3{font-weight:900;font-size:min(2.2vw,30px);line-height:1.3}
-.step small{display:block;font-size:min(1.5vw,20px);font-weight:700;margin-bottom:.2em}
-.step p{font-size:17px;line-height:1.75;margin-top:.5em}
-.live .flow h2{position:absolute;left:6vw;top:calc(var(--bar) + 6vh)}
-.live .step{position:absolute;left:0;top:0;width:min(23vw,330px);opacity:0;transition:opacity .4s}
-.live .step.on{opacity:1}
+.step small{display:block;font-size:min(1.5vw,18px);font-weight:700;margin-bottom:.2em}
+.step p{font-size:17px;line-height:1.7;margin-top:.45em}
+/* 説明は、画面の下に並ぶ3つのセル。「会社」が跳ぶたびに、1つずつ埋まる */
+.live .flow ol{position:absolute;left:0;right:0;bottom:var(--tabs);z-index:1;display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}
+.live .step{background:#fff;color:var(--ink);padding:20px 2.4vw 22px;border-top:5px solid var(--headline);border-right:1px solid var(--headline)}
+.live .step:first-child{padding-left:6vw}
+.live .flow:not(.one) .step{transform:translateY(104%);transition:transform .45s cubic-bezier(.2,1.3,.4,1),border-color .2s}
+.live .flow:not(.one) .step.on{transform:none}
+.live .step.now{border-top-color:var(--blue)}
+.live .step.now h3{color:var(--blue)}
 
-/* 代表ノート（空の上） */
+/* ─────────── 7 代表ノート（空の上） ─────────── */
 .notes{padding:26vh 6vw 34vh}
 .notes ul{margin-top:32px;width:min(54vw,780px);border-top:2px solid #fff}
 .notes li{border-bottom:2px solid #fff}
@@ -179,51 +199,57 @@ h1{position:absolute;left:6vw;top:calc(var(--bar) + 7.5vh);font-weight:900}
 .notes li a:hover{padding-left:22px}
 .notes p{margin-top:18px}
 
-/* お問い合わせ：空から見下ろすと、はじめのシート */
-.live .contact .stage>*{position:absolute;left:50%;translate:-50% 0;transition:opacity .45s}
-.live .contact .stage:not(.on)>*{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+/* ─────────── 8 お問い合わせ（はじめのシートに戻る） ─────────── */
 .contact{color:var(--ink)}
-.live .contact h2{top:calc(var(--bar) + 26px + 9vh);width:max-content;max-width:92vw;text-align:center}
-.contact h2{background:#fff;padding:.02em .3em}
-.cell{background:#fff;border:3px solid var(--blue);width:min(980px,90vw);padding:26px 30px 28px;position:relative}
-.cell::after{content:"";position:absolute;right:-8px;bottom:-8px;width:10px;height:10px;background:var(--blue);border:2.5px solid #fff}
+.live .contact .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.4vh;padding:calc(var(--bar) + 26px) 24px calc(var(--tabs) + var(--foot,48px))}
+/* 中央の数字を白くぼかす。枠のまわりで、途中から切れて見えないように */
+.live .contact .stage::before{content:"";position:absolute;z-index:-1;left:50%;translate:-50% 0;width:min(1280px,100%);top:calc(var(--bar) + 26px);bottom:calc(var(--tabs) + var(--foot,48px) + var(--cd,55px));background:#fff;opacity:0;transition:opacity .35s;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent) intersect,linear-gradient(transparent,#000 7%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent) intersect,linear-gradient(transparent,#000 7%,#000 88%,transparent)}
+.live .contact .stage.on:not(.away)::before{opacity:.9}
+.live .contact .stage>*{transition:opacity .35s}
+.live .contact .stage:not(.on)>*,.live .contact .stage.away>:not(footer){opacity:0;pointer-events:none;transition:opacity .2s}
+.contact h2{background:#fff;padding:.02em .3em;text-align:center}
+.cell{background:#fff;border:3px solid var(--blue);width:min(980px,100%);padding:26px 32px 32px;position:relative}
+.cell::after{content:"";position:absolute;right:-8px;bottom:-8px;width:10px;height:10px;background:var(--blue);border:2.5px solid #fff;box-sizing:content-box}
 .cell label{display:block;font-weight:900;font-size:min(3.1vw,38px);line-height:1.4;letter-spacing:-.01em}
-.cell input{width:calc(100% - 190px);height:68px;border:0;border-bottom:3px solid var(--ink);background:#fff;color:var(--blue);font:900 min(3.1vw,36px)/1.2 var(--jp);padding:0 4px;border-radius:0;outline:0}
-.cell input::placeholder{color:#8a97ac;font-weight:700;opacity:1}
+.write{display:flex;gap:20px;align-items:flex-end;margin-top:6px}
+.cell input{flex:1;height:68px;border:0;border-bottom:3px solid var(--ink);background:#fff;color:var(--blue);font:900 min(3.1vw,36px)/1.2 var(--jp);padding:0 4px;border-radius:0;outline:0}
+.cell input::placeholder{color:#6f7d94;font-weight:700;opacity:1}
 .cell input:focus{border-bottom-color:var(--blue);background:var(--pale)}
-.toss{width:170px;height:56px;margin-left:16px;border:0;background:var(--ink);color:#fff;font:700 17px/1 var(--jp);cursor:pointer;vertical-align:bottom;border-radius:0;transition:background .2s}
+.toss{flex:none;width:176px;height:58px;border:0;background:var(--ink);color:#fff;font:700 17px/1 var(--jp);cursor:pointer;border-radius:0;transition:background .2s}
 .toss:hover{background:#2a3650}
-.live .cell{top:calc(50% - 60px)}
-.go{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;justify-content:center}
-.live .contact .go{top:calc(50% + 168px);width:max-content;max-width:92vw}
-.contact .go p{background:#fff;padding:0 .5em;font-weight:700}
-.send{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 38px;background:var(--blue);color:#fff;font-weight:900;font-size:19px;text-decoration:none;transition:background .2s}
+.go{display:flex;flex-direction:column;gap:8px;align-items:center}
+.contact .go p{background:#fff;padding:0 .7em;font-weight:700;text-align:center}
+.send{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:0 44px;background:var(--blue);color:#fff;font-weight:900;font-size:19px;text-decoration:none;transition:background .2s}
 .send:hover{background:#083f83}
-.contact footer{font-size:15px;line-height:1.7;display:flex;flex-wrap:wrap;gap:0 24px;justify-content:center;background:#fff}
-.live .contact footer{bottom:calc(var(--tabs) + 14px);width:max-content;max-width:94vw;padding:2px 12px}
+/* 事務所の情報は、白い帯に載せる（後ろの表の数字と重ねない） */
+.contact footer{font-size:15px;line-height:1.7;display:flex;flex-wrap:wrap;gap:0 26px;justify-content:center;background:#fff}
+.live .contact footer{position:absolute;left:0;right:0;bottom:var(--tabs);padding:11px calc(var(--side) + 16px) 12px;border-top:1px solid var(--headline)}
 .contact :focus-visible{outline-color:var(--blue);box-shadow:none}
-.live .contact .stage.away>*{opacity:0;pointer-events:none}
 
-/* ─── 静かな版（動きを減らす設定・立体を描けない端末・スクリプトなし） ─── */
+/* ─────────── 静かな版（動きを減らす設定・立体を描けない端末・スクリプトなし） ─────────── */
 html:not(.live) body{padding:var(--bar) 0 var(--tabs)}
 html:not(.live) .stage{padding:0 6vw}
-html:not(.live) .hero{min-height:calc(100vh - var(--bar) - var(--tabs));background:var(--sky)}
-html:not(.live) .hero .stage{position:relative;min-height:calc(100vh - var(--bar) - var(--tabs));overflow:clip}
-html:not(.live) h1{top:7vh}
+html:not(.live) .hero{background:var(--sky)}
+html:not(.live) .hero .stage{position:relative;height:calc(100vh - var(--bar) - var(--tabs));min-height:600px;overflow:clip}
+html:not(.live) h1{top:4.6vh}
 html:not(.live) .if::before,html:not(.live) .if::after{display:none}
 html:not(.live) .hint{display:none}
 html:not(.live) .intro{bottom:6vh}
 html:not(.live) .caret{animation:none}
-.still #sky{display:block;position:absolute;inset:var(--bar) 0 auto 0;height:calc(100vh - var(--bar) - var(--tabs))}
-.still .hero{background:none}
+/* 立体を描けないときは、網の地平線だけをCSSで敷く */
+html:not(.live):not(.still) .hero .stage{isolation:isolate}
+html:not(.live):not(.still) .hero .stage::after{content:"";position:absolute;z-index:-1;left:-110%;right:-110%;bottom:0;height:210%;transform:perspective(700px) rotateX(63deg);transform-origin:50% 100%;
+  background:linear-gradient(90deg,#fff 3px,transparent 3px) 50% 0/118px 100%,linear-gradient(#fff 3px,transparent 3px) 0 0/100% 62px;-webkit-mask:linear-gradient(transparent 6%,#000 75%);mask:linear-gradient(transparent 6%,#000 75%);opacity:.85}
+.still #sky{display:block;position:absolute;inset:var(--bar) 0 auto 0;height:calc(100vh - var(--bar) - var(--tabs));min-height:600px}
+html.still .hero{background:none}
 html:not(.live) .message{background:var(--blue);padding:16vh 0}
+html:not(.live) .message .m3{margin-top:1.4em}
 html:not(.live) .works{background:var(--sky);padding:14vh 6vw 10vh}
 html:not(.live) .works .stage{padding:0}
 html:not(.live) .work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 5vw;padding:7vh 0;border-top:2px solid #fff;margin-top:7vh}
 html:not(.live) .work+.work{margin-top:0}
-html:not(.live) .work h3{grid-column:1}
-html:not(.live) .work .do{grid-column:1}
-html:not(.live) .work .more{grid-column:1;justify-self:start}
+html:not(.live) .work h3,html:not(.live) .work .do,html:not(.live) .work .more{grid-column:1;justify-self:start}
 html:not(.live) .ba{grid-column:2;grid-row:1/5;font-weight:900;font-size:min(3vw,38px);line-height:1.4}
 html:not(.live) .ba div{padding:28px 34px 32px}
 html:not(.live) .ba dt{font-size:17px;font-weight:700;margin-bottom:.4em}
@@ -239,28 +265,60 @@ html:not(.live) .notes{background:var(--sky);padding:14vh 6vw}
 html:not(.live) .contact{background:#fff;padding:12vh 0 5vh}
 html:not(.live) .contact .stage{display:grid;justify-items:center;gap:36px}
 html:not(.live) .toss{display:none}
-html:not(.live) .cell input{width:100%}
 
-/* ─── タブレット・スマホ ─── */
+/* ─────────── 画面の幅に合わせる ─────────── */
+@media (max-width:999px){:root{--c0:104px;--r0:48.75px}}
+@media (max-width:980px) and (min-aspect-ratio:1/1){.hint{display:none}}
 @media (max-width:900px){
-  :root{--row:32px;--side:0px;--cw:calc(100vw/6)}
-  .live .work{width:42vw}
+  :root{--side:0px;--cw:calc(100vw/6)}
   .cells{grid-template-columns:repeat(2,1fr)}
+  .cells li{font-size:25px}
   .fill{grid-template-columns:1fr;gap:20px}
-  .about img{grid-column:1/-1;width:300px;height:400px}
-  .about .tx{grid-column:1/-1;padding:var(--row) 0 0}
+  .fill .big{font-size:min(4.7vw,38px)}
   .sheet .hr{display:none}
   .sheet .hc{grid-template-columns:repeat(6,var(--cw))}
-  .sheet section{padding-inline:24px}
+  .sheet section{padding-inline:32px}
   .others,.auditor,.about{grid-template-columns:repeat(10,1fr)}
+  .about img{grid-column:1/-1;width:300px;height:400px}
+  .about .tx{grid-column:1/-1;padding:var(--row) 0 0}
   .sheet h2{font-size:min(6vw,46px)}
-  .live .step{width:34vw}
-  .step h3{font-size:24px}.step small{font-size:17px}
-  .notes ul{width:auto}
   .notes li a{font-size:27px}
+  .step h3{font-size:25px}.step small{font-size:17px}
+}
+
+/* 縦長の画面：文は下の白いセルに、立体は上に */
+@media (max-aspect-ratio:1/1){
+  h1{top:calc(var(--bar) + 26px + 18px)}
+  #answer{font-size:min(14.6vw,14.4vh)}
+  .if{font-size:min(4vw,32px)}
+  .intro{width:min(88vw,600px)}
+  .hint{right:auto;left:6vw;bottom:calc(var(--it,210px) - 3px);height:auto;padding:.28em .9em;background:var(--blue);color:#fff;border:2.5px solid var(--blue)}      /* 説明の箱の上に付ける */
+  .hint::before{display:none}
+  .works-h,.live .flow h2,.notes h2{font-size:min(7vw,58px)}
+  .contact h2{font-size:min(6.4vw,56px)}
+  .message .m1{font-size:min(4.2vw,34px)}
+  .message .m2{font-size:min(7.4vw,60px)}
+  /* 白いセルは1枚だけ敷いて、中の字だけを入れ替える */
+  .live #workStage::before,.live #flowStage::before{content:"";position:absolute;left:0;right:0;bottom:var(--tabs);height:var(--ph);background:#fff;border-top:4px solid var(--blue);opacity:0;transition:opacity .15s}
+  .live #workStage.in::before,.live #flowStage.in::before{opacity:1}
+  .live .work,.live .step,.live .step:first-child{left:0;right:0;width:auto;background:none;color:var(--ink);padding:26px 6vw 14px;border:0}
+  .live .work{top:auto;bottom:var(--tabs);height:var(--ph)}
+  .work h3{font-size:min(6.6vw,38px)}
+  .work .do{font-size:20px;line-height:1.6;margin-top:.4em}
+  .live .work .more{margin-top:4px;padding:0;text-decoration-color:currentColor}
+  .live .flow ol{grid-template-columns:1fr;height:var(--ph)}
+  .live .step,.live .step:first-child{grid-area:1/1;padding-bottom:24px}
+  .notes{padding:39vh 6vw 30vh}
+  .notes ul{width:auto}
+  .cell label{font-size:min(4.6vw,34px)}
+  .cell input{font-size:min(4.4vw,30px)}
+  html:not(.live) .work{display:block}
+  html:not(.live) .ba{margin:22px 0 12px;font-size:min(6vw,32px)}
+  html:not(.live) .flow ol{grid-template-columns:1fr;gap:34px}
+  html:not(.live) .step:nth-child(n){margin:0}
 }
 @media (max-width:600px){
-  :root{--formH:54px;--bar:98px;--tabs:50px;--cw:25vw}
+  :root{--formH:54px;--bar:98px;--tabs:50px;--cw:25vw;--c0:88px;--r0:41.25px}
   body{font-size:16px}
   .logo{padding:0 14px;font-size:15px}.logo span{display:none}
   .ask{padding:0 16px;font-size:14px}
@@ -272,64 +330,94 @@ html:not(.live) .cell input{width:100%}
   .f2{padding-left:1.2em;font-size:15px;font-weight:600}
   .caret{height:17px;vertical-align:-3px}
   .tabs a{padding:0 17px}
-  h1{left:20px;right:20px;top:calc(var(--bar) + 26px + 18px)}
+  h1{left:20px;right:20px}
   .if{font-size:min(5.06vw,24px);padding:.16em .36em .18em;margin-left:-.36em;white-space:nowrap}
   #answer{font-size:min(18.6vw,14.4vh);margin-top:.12em}
-  .intro{left:16px;right:16px;width:auto;font-size:16px;line-height:1.65;padding:12px 16px 12px;bottom:calc(var(--tabs) + 14px)}
+  .intro{left:16px;right:16px;width:auto;font-size:16px;line-height:1.65;padding:12px 16px;bottom:calc(var(--tabs) + 14px)}
   .intro .who{font-size:15px;margin-top:.1em}
-  .hint{right:auto;left:50%;translate:-50% 0;bottom:calc(var(--tabs) + 158px);font-size:15px;white-space:nowrap;padding:.3em .9em}
-  .message .m1{font-size:min(5.6vw,26px)}
-  .message .m2{font-size:min(8.6vw,40px);line-height:1.3;margin-top:.5em}
-  .message .m3{font-size:16px}
+  .hint{left:16px;font-size:15px}
+  .message .m1{font-size:min(5.5vw,26px)}
+  .message .m2{font-size:min(7.7vw,38px);line-height:1.32;margin-top:.45em}
+  .message .m3{font-size:16px;line-height:1.75}
   .live .message .stage>*{left:20px;right:20px}
-  .live .message h2{bottom:calc(var(--tabs) + 118px)}
-  .live .message .m3{bottom:calc(var(--tabs) + 34px)}
-  .works-h,.flow h2,.notes h2,.contact h2{font-size:min(8.6vw,40px)}
+  .live .message h2{bottom:calc(var(--tabs) + 106px)}
+  .live .message .m3{bottom:calc(var(--tabs) + 26px)}
+  .works-h,.flow h2,.notes h2{font-size:min(8.6vw,40px)}
+  .contact h2{font-size:min(8.8vw,38px)}
   .live .works-h{left:20px;right:20px}
-  /* 業務の説明は、下のセルに収める */
-  .live .work{left:0;right:0;top:auto;bottom:var(--tabs);width:auto;background:#fff;color:var(--ink);padding:16px 20px 10px;border-top:3px solid var(--blue);min-height:176px}
+  .live #workStage::before,.live #flowStage::before{border-top-width:3px}
+  .live .work{padding:19px 20px 8px}
   .work h3{font-size:25px}
   .work .do{font-size:17px;line-height:1.6;margin-top:.35em}
-  .live .work .more{margin-top:4px;color:var(--blue)}
-  .sheet h2{font-size:min(7.6vw,34px);line-height:48px;background-size:100% 48px}
+  .sheet section{padding-inline:20px}
+  .sheet h2{font-size:min(7.4vw,34px);line-height:1.45}
   .sheet h2,.sheet p{background:#fff}
   .sheet p{line-height:1.85;font-size:16px}
   .cells{grid-template-columns:1fr}
   .cells li{height:auto;min-height:80px;padding:12px 18px;font-size:20px}
   .fill{padding:30px 22px 26px}
-  .fill .big{font-size:min(6.6vw,30px)}
+  .fill .big{font-size:min(6.4vw,29px)}
   .about img{width:72vw;height:96vw;max-width:320px;max-height:427px}
-  .live .flow h2{left:20px;top:calc(var(--bar) + 20px)}
-  .live .step{left:0;right:0;top:auto;bottom:var(--tabs);width:auto;background:#fff;color:var(--ink);padding:18px 20px 16px;border-top:3px solid var(--blue);min-height:206px;transform:none!important}
-  .step h3{font-size:23px}
+  .live .flow h2{left:20px;top:calc(var(--bar) + 20px);font-size:min(8.6vw,40px)}
+  .live .step,.live .step:first-child{padding:19px 20px 18px}
+  .step h3{font-size:23px}.step small{font-size:16px}
   .step p{font-size:16px;line-height:1.7}
-  .notes{padding:24vh 20px 30vh}
+  .notes{padding:39vh 20px 30vh}
   .notes li a{font-size:21px;padding:20px 2px}
-  .cell{width:calc(100vw - 32px);padding:18px 16px 20px}
-  .cell label{font-size:min(5.1vw,24px)}
-  .cell input{width:100%;height:56px;font-size:min(5.4vw,24px)}
-  .toss{width:100%;height:50px;margin:14px 0 0}
-  .live .contact h2{top:calc(var(--bar) + 26px + 3vh)}
-  .live .cell{top:calc(var(--bar) + 26px + 15vh)}
-  .live .contact .go{top:calc(var(--bar) + 26px + 15vh + 232px);width:calc(100vw - 32px)}
+  .live .contact .stage{gap:20px;padding:calc(var(--bar) + 34px) 16px calc(var(--tabs) + var(--foot,72px))}
+  .cell{padding:16px 16px 20px}
+  .cell label{font-size:min(4.7vw,24px);white-space:nowrap}
+  .write{flex-direction:column;align-items:stretch;gap:14px}
+  .cell input{flex:none;width:100%;height:54px;font-size:min(5.4vw,24px)}
+  .toss{width:100%;height:50px}
+  .go{width:100%;gap:10px}
   .send{width:100%;font-size:18px;min-height:56px}
-  .contact .go p{font-size:16px;text-align:center;line-height:1.6}
-  .contact footer{font-size:13px;line-height:1.55;text-align:center}
-  .live .contact footer{bottom:calc(var(--tabs) + 6px)}
-  html:not(.live) .work{display:block}
+  .contact .go p{font-size:16px;line-height:1.6}
+  .contact footer{font-size:13px;line-height:1.6;text-align:center}
+  .live .contact footer{padding:9px 12px 10px}
   html:not(.live) .ba{margin:18px 0 8px;font-size:min(6vw,27px)}
   html:not(.live) .ba div{padding:18px 20px 20px}
   html:not(.live) .stage{padding:0 20px}
   html:not(.live) .works{padding-inline:20px}
-  html:not(.live) .flow ol{grid-template-columns:1fr;gap:34px}
-  html:not(.live) .step:nth-child(n){margin:0}
-  html:not(.live) h1{top:28px}
-  html:not(.live) .intro{bottom:22px}
+  html:not(.live) .contact .stage{padding:0 16px}
+  html:not(.live) h1{top:26px}
+  html:not(.live) .intro{bottom:20px}
 }
-@media (max-height:700px) and (max-width:600px){
-  #answer{font-size:min(17vw,13.4vh)}
-  .live .intro .who{display:none}
-  .hint{bottom:calc(var(--tabs) + 128px)}
-  .live .step{min-height:0;padding-block:12px}
-  .live .work{min-height:0;padding-top:12px}
+/* 背の低い画面：「会社」が跳ぶ場所を先に空ける */
+@media (max-height:720px) and (max-width:600px){
+  #answer{font-size:min(17vw,13.2vh)}
+  .live .intro .who,.live .hint{display:none}
+  .live .work{padding-top:14px}
+  .live .step,.live .step:first-child{padding-block:14px 12px}
+  .contact h2{font-size:min(7.6vw,30px);line-height:1.22}
+  .live .contact .stage{gap:12px;padding-top:calc(var(--bar) + 30px)}
+  .cell{padding:11px 14px 15px}
+  .cell input{height:48px}
+  .write{gap:11px}
+  .toss{height:46px}
+  .go{gap:6px}
+  .send{min-height:50px}
+}
+/* 背の低い横長の画面（小さめのノートパソコンなど） */
+@media (max-height:700px) and (min-aspect-ratio:1/1){
+  #answer{font-size:min(10.6vw,16.6vh)}
+  .intro{width:min(47vw,620px);font-size:clamp(16px,1.3vw,17px);line-height:1.7;padding:10px 20px 11px;bottom:calc(var(--tabs) + 2.6vh)}
+  .live .contact .stage{gap:2.6vh}
+  .contact h2{font-size:min(4.6vw,52px)}
+  .cell{padding:16px 30px 24px}
+  .cell label{font-size:min(3.1vw,33px)}
+  .write{margin-top:2px}
+  .cell input{height:58px;font-size:min(3vw,31px)}
+  .toss{height:52px}
+  .send{min-height:54px}
+  .go{gap:4px}
+}
+@media (max-height:560px) and (min-width:601px){
+  .live .intro,.live .hint{display:none}
+}
+@media (max-width:374px){.exp{padding:0 8px}.f2{padding-left:.4em}}
+/* 背の低いスマホのお問い合わせは文字で埋まるので、後ろの表は全体を白くぼかす（行が半分だけ見えないように） */
+@media (max-width:600px) and (max-height:700px){
+  .live .contact .stage::before{bottom:calc(var(--tabs) + var(--foot,48px));-webkit-mask:none;mask:none}
+  .live .contact .stage.on:not(.away)::before{opacity:.95}
 }

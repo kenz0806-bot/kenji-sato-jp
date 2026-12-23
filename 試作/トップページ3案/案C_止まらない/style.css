@@ -178,6 +178,9 @@ footer{padding-bottom:110px}
 .sw.chiisai span{display:none}.sw.chiisai{padding:0 11px}
 .shizuka .sw{display:none}
 
+/* 狭い画面では、お問い合わせを下端にいつも置く（広い画面では上端にある） */
+.soku{display:none}
+
 /* 静かな配置（動きを減らす設定・3Dなしでも全部読める） */
 .shizuka .hero .stage{min-height:0;height:100svh}
 .shizuka .kabe .stage,.shizuka .namae .stage{height:100svh}
@@ -201,6 +204,16 @@ footer{padding-bottom:110px}
   .nagare h3{margin-top:0}
   .nagare li p{font-size:clamp(15px,2.2vw,19px)}
   .toiawase .naka{padding-top:calc(var(--ue) + min(60vw,400px))}
+  .soku{position:fixed;z-index:59;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;height:calc(60px + env(safe-area-inset-bottom,0px));padding:0 var(--pad) env(safe-area-inset-bottom,0px);background:var(--kuro);color:#fff;font-weight:900;font-size:17px;text-decoration:none;transition:background .2s,color .2s,transform .35s var(--sut),visibility 0s}
+  .soku small{font-weight:500;font-size:13px;display:none}
+  .sw.chiisai+.soku small,.shizuka .soku small{display:inline}
+  [data-ue=kuro] .soku{background:#fff;color:var(--kuro)}
+  .toukita .soku{transform:translateY(110%);visibility:hidden;transition:background .2s,color .2s,transform .35s var(--sut),visibility 0s .35s}
+  .soku:focus-visible{outline-offset:-6px}
+  .kabe .naka{padding-bottom:calc(60px + clamp(18px,3.4vh,34px) + env(safe-area-inset-bottom,0px))}
+  .sw,.sw.chiisai{right:0;bottom:0;height:calc(60px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-left:1px solid #fff}
+  [data-ue=kuro] .sw{border-color:var(--kuro)}
+  .sw svg{width:40px;height:40px}
 }
 @media (max-width:700px){
   body{font-size:16px}

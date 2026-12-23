@@ -75,7 +75,7 @@ export const U = {
   uRip: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, -99, 0)) },  // 光る波：x,z,始まり,強さ
   uPress: { value: new THREE.Vector4(0, 0, 1, 0) },      // 押している範囲：x,z,半径,強さ
   uRes: { value: new THREE.Vector2(1, 1) }, uFocal: { value: 1000 }, uDpr: { value: 1 },
-  uFar: { value: new THREE.Color('#2a6fcb') }
+  uFar: { value: new THREE.Color(.0232, .1589, .5972) }  // 縄の縁と、沈んだ所の青
 };
 let slot = 0;
 export function ripple(x, z, power) { U.uRip.value[slot = (slot + 1) % 4].set(x, z, U.uNow.value, power); }
@@ -128,7 +128,7 @@ function lineMesh(seg, wide, isCell) {
     uniforms: { ...U, uW: { value: .05 }, uLift: { value: 0 }, uCell: { value: new THREE.Vector4(0, 0, 0, 0) }, uCol: { value: new THREE.Color('#ffffff') }, uSheet: { value: new THREE.Color('#ccd5e1') } },
     vertexShader: `${GLSL}
 uniform vec3 uHit;uniform float uT,uFocal,uW,uDpr,uLift;uniform vec2 uRes;uniform vec4 uCell;
-attribute vec4 seg;attribute float wide;varying float vD,vW,vK,vA,vY,vG;
+attribute vec4 seg;attribute float wide;varying float vD,vW,vK,vA,vY,vG,vF;
 vec4 at(vec2 p){return projectionMatrix*viewMatrix*vec4(p.x,H(p)+uLift+min(rip(p),1.4)*.6,p.y,1.);}
 void main(){
   vec4 s=seg;${isCell ? 's=uCell.xyxy+seg*uCell.zwzw;' : ''}
@@ -144,16 +144,18 @@ void main(){
   ${isCell ? '' : `// 縄と縄の間が画面でつまる所は、そのぶん淡くする（地平が白くつぶれないように）
   vec2 o=abs(s.y-s.w)<1e-4?vec2(0.,${CD}):vec2(${CW},0.);vec4 Q=projectionMatrix*viewMatrix*vec4(q.x+o.x,vY,q.y+o.y,1.);
   if(Q.w>n)gap=clamp(length((Q.xy/Q.w-P.xy/P.w)*uRes*.5)/(4.6*uDpr),.04,1.);`}
-  vA=mix(1.,clamp(w/mn,0.,1.)*gap*(1.-smoothstep(58.,112.,P.w)),vK);
+  vF=smoothstep(24.,60.,P.w)*vK;                                      // 遠いほど、空の青に溶ける
+  float sheet=step(abs(q.x),${(CW * COLS / 2 + .01).toFixed(3)})*step(abs(q.y),${(CD * ROWS / 2 + .01).toFixed(3)});   // 紙の外の線は、波が届くまで描かない
+  vA=mix(sheet,clamp(w/mn,0.,1.)*gap*(1.-smoothstep(58.,112.,P.w)),vK);
   w=min(mix(max(uDpr*wide,1.),max(w,mn),vK),uFocal*.03);
   vW=w*.5;vD=position.y*(vW+1.);
   vec2 px=mix(a,b,position.x)+vec2(-d.y,d.x)*vD+d*(position.x*2.-1.)*vW*.5;
   gl_Position=vec4(px/(uRes*.5)*P.w,P.z-.0005*P.w,P.w);}`,
-    fragmentShader: `uniform vec3 uCol,uSheet,uFar;varying float vD,vW,vK,vA,vY,vG;
+    fragmentShader: `uniform vec3 uCol,uSheet,uFar;varying float vD,vW,vK,vA,vY,vG,vF;
 void main(){
   float e=clamp(vW+.5-abs(vD),0.,1.),r=clamp(abs(vD)/max(vW,.5),0.,1.);
   vec3 c=mix(uCol,uFar,smoothstep(.35,1.,r)*.34*step(2.2,vW));        // 縄の丸み：縁をわずかに暗く
-  c=mix(c,uFar,clamp(-vY*.05,0.,.34)*(1.-min(vG,1.)));
+  c=mix(c,uFar,clamp(-vY*.05,0.,.34)*(1.-min(vG,1.)));c=mix(c,vec3(.20,.49,.87),vF*.9);
   gl_FragColor=vec4(mix(uSheet,c,vK),e*vA);if(gl_FragColor.a<.01)discard;}`
   });
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; return o;
