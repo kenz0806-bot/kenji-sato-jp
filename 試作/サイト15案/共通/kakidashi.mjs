@@ -57,7 +57,7 @@ const HEN = fs.existsSync(path.join(NAIYOU, 'hensyu.json')) ? yomu(path.join(NAI
 const P = {};
 for (const f of fs.readdirSync(path.join(NAIYOU, 'pages')).filter(f => f.endsWith('.json')).sort()) {
   const p = yomu(path.join(NAIYOU, 'pages', f)); if (p.raw !== undefined) continue;
-  p.name = p.name || f.replace(/\.json$/, ''); P[p.name] = p;
+  p.name = p.name || f.replace(/\.json$/, ''); if (p.hero && !p.hero.kire && p.hero.h1Kire) p.hero.kire = p.hero.h1Kire; P[p.name] = p;
 }
 // 相談の文例68（お問い合わせの正本から）。k は飛び先の名（#ask-close の ask-close）、l 札、m 見出し、b 文、s もとの分類
 const BUN = (() => { const o = []; if (P.contact) JSON.stringify(P.contact.sections, (k, v) => { if (v && v.type === 'form') L(v.ask).forEach(x => o.push({ k: x.hash, l: text(x.label), m: text(x.subject).replace(/^ご相談：/, ''), b: text(x.body), s: x.kind || x.key })); return v; }); return o; })();
@@ -116,7 +116,7 @@ function dougu(an, kata) {
   H.setsuZenbu = p => p.sections.map(s => H.setsu(p, s)).join('\n');
   // 頭：いる場所・題・導入・書いた人・図
   H.michi = p => p.crumbs.length ? `<nav class="d-michi" aria-label="いまの位置"><ol>${p.crumbs.map(c => c.href ? `<li><a${at({ href: c.href })}>${c.t}</a></li>` : `<li><span aria-current="page">${c.t}</span></li>`).join('')}</ol></nav>` : '';
-  H.dai1 = p => { const h = p.hero, vh = h.vh ? `<span class="vh">${h.vh}</span>` : ''; return (h.label ? `<p class="d-label" lang="en">${h.label}</p>` : '') + (h.enMain ? `<h1 class="d-dai" lang="en">${h.en}${vh}</h1>${h.h1 ? `<p class="d-dai2">${H.dai(h.h1, h.kire)}</p>` : ''}` : `<h1 class="d-dai">${H.dai(h.h1, h.kire)}${vh}</h1>${h.k2 ? `<p class="d-dai2">${H.dai(h.k2)}</p>` : ''}${h.en ? `<p class="d-en" lang="en">${h.en}</p>` : ''}`); };
+  H.dai1 = p => { const h = p.hero, vh = h.vh ? `<span class="vh">${h.vh}</span>` : ''; return (h.label ? `<p class="d-label" lang="en">${h.label}</p>` : '') + (h.enMain ? `<h1 class="d-dai" lang="en">${h.en}${vh}</h1>${h.h1 ? `<p class="d-dai2">${H.dai(h.h1, h.h1Kire || h.kire)}</p>` : ''}` : `<h1 class="d-dai">${H.dai(h.h1, h.h1Kire || h.kire)}${vh}</h1>${h.k2 ? `<p class="d-dai2">${H.dai(h.k2, h.k2Kire)}</p>` : ''}${h.en ? `<p class="d-en" lang="en">${h.en}</p>` : ''}`); };
   H.lead = p => H.blocks(p.hero.lead);
   H.chosha = p => { const h = p.hero, d = h.dates; if (!h.author && !d) return ''; const hidzuke = d ? [d.published && `${hi(d.published)} 公開`, d.updated && `${hi(d.updated)} 更新`].filter(Boolean).join('<br>') : ''; return h.author ? H.block({ type: 'person', ...h.author, career: hidzuke || h.author.career }) : `<p class="d-hi">${hidzuke}</p>`; };
   H.atamazu = p => p.hero.figure ? H.block(p.hero.figure) : '';
@@ -131,6 +131,12 @@ function dougu(an, kata) {
   H.tsugi = p => { const x = p.after.next; return x ? `<p class="d-tsugi"><a${at({ href: x.href })}><span class="s-fuda">${x.label || ''}</span>${x.group ? `<span class="s-soe">${x.group}</span>` : ''}<strong class="s-dai">${H.dai(x.t, x.kire)}</strong></a></p>` : ''; };
   // 既定の並び。kata.mjs の page が無いときに使う（全部の文が出る）
   H.main = p => `<header class="d-atama">${H.michi(p)}${H.dai1(p)}<div class="d-lead">${H.lead(p)}</div>${H.chosha(p)}${H.atamazu(p)}</header>\n${H.mokujiNav(p)}\n<div class="d-hon" data-yomu>${H.setsuZenbu(p)}</div>\n${H.kanren(p)}\n${H.cta(p)}\n${H.tsugi(p)}`;
+  // トップの「ご相談の例」。いまのトップにある3つを、閉じた1行にする（開くと、例・読む先・相談の文例）。na は stock・control・ipo
+  H.rei = na => {
+    const s = L(P.index && P.index.sections).find(x => x.id === 'examples'), i = s && L(s.blocks).flatMap(b => L(b.items)).find(x => x.id === 'example-' + na); if (!i) return '';
+    const michi = i.a.find(b => b.type === 'steps'), yomuSaki = i.a.find(b => b.type === 'links' && b.role !== 'end'), sou = i.a.find(b => b.type === 'links' && b.role === 'end');
+    return `<details class="t-rei" id="${i.id}">\n<summary><span class="t-rei-fuda">${s.title}</span><span class="t-rei-dai">${nb(i.sub)}</span></summary>\n<div class="t-rei-naka">\n${michi ? `<p class="t-rei-michi">${michi.items.map(x => `<span>${x.title}</span>`).join('')}</p>\n` : ''}${i.a.filter(b => b.type === 'p').map(b => `<p>${b.html}</p>`).join('\n')}\n${yomuSaki ? `<ul class="t-rei-saki">${yomuSaki.items.map(x => `<li><a${at({ href: x.href })}><span class="s-fuda">${x.kind || ''}</span><span class="s-dai">${nb(x.t)}</span></a></li>`).join('')}</ul>\n` : ''}${sou ? `<p class="t-rei-soudan"><a${at({ href: sou.items[0].href })}>${sou.items[0].t}</a></p>\n` : ''}</div>\n</details>`;
+  };
   // 相談の文例（分類つき）
   H.bunreiNo = (re) => BUN.filter(b => re.test(b.k));
   return H;
@@ -188,12 +194,22 @@ async function main() {
       let t = fs.readFileSync(f, 'utf8'); const nai = [];
       const ireru = (na, s) => { const re = new RegExp(`(<!--kata:${na}-->)[\\s\\S]*?(<!--/kata:${na}-->)`); if (!re.test(t)) { nai.push(na); return; } t = t.replace(re, (m, x, y) => `${x}\n${s}\n${y}`); };
       ireru('head', head(p, an, H, an.css, an.js)); if (bubun.atama) ireru('atama', naosu(bubun.atama(p, H))); if (bubun.menyu) ireru('menyu', naosu(bubun.menyu(p, H))); if (bubun.ashi) ireru('ashi', naosu(bubun.ashi(p, H)));
+      const reiNai = []; for (const r of ['stock', 'control', 'ipo']) { const k = nai.length; ireru('rei-' + r, naosu(H.rei(r))); if (nai.length > k) { nai.pop(); if (!t.includes(`id="example-${r}"`)) reiNai.push('rei-' + r); } }
       t = t.replace(/<html\b[^>]*>/, m => { const c = /\sclass="[^"]*"/.exec(m); return `<html${zokusei(p, an)}${c ? c[0] : ''}>`; });
-      fs.writeFileSync(f, t); kaita++; if (nai.length) dame.push('index.html に目印が無い：' + nai.join('、')); continue;
+      fs.writeFileSync(f, t); kaita++; if (nai.length) dame.push('index.html に目印が無い：' + nai.join('、'));
+      if (reiNai.length) dame.push(`【お願い】トップの3つの業務の中に、「ご相談の例」の目印を1つずつ置く：${reiNai.map(r => `<!--kata:${r}--><!--/kata:${r}-->`).join(' ')}（決算・開示＝stock、内部統制＝control、IPO＝ipo）。いまのトップにある例3つで、下層の記事から #example-stock・#example-control が指されている。中身は道具が入れる。ふだんは題の1行だけが見え、押すと開く。見た目は .t-rei で、この案の世界に合わせる（使い方.md の2）`);
+      continue;
     }
     let naka, ue, naka2, shita; try { naka = (kata.page ? kata.page(p, H) : null) ?? H.main(p); ue = bubun.atama ? naosu(bubun.atama(p, H)) : ''; naka2 = bubun.menyu ? naosu(bubun.menyu(p, H)) : ''; shita = bubun.ashi ? naosu(bubun.ashi(p, H)) : ''; } catch (e) { dame.push(`${n}：${decodeURIComponent(e.stack.split('\n').slice(0, 3).join(' ').replace(/file:\/\/\S*\//g, '')).slice(0, 260)}`); continue; }
     const t = `<!DOCTYPE html>\n<html${zokusei(p, an)}>\n<head>\n${head(p, an, H, css, js)}\n</head>\n<body>\n<a class="skip" href="#main">本文へ</a>\n<span id="top"></span>\n${ue}\n<main id="main" class="m m-${p.shurui}">\n${naosu(naka)}\n</main>\n${naka2}\n${shita}\n</body>\n</html>\n`;
     fs.writeFileSync(path.join(dir, n + '.html'), t); kaita++;
+  }
+  // 担当への知らせ：全ページの土台（kihon.css）に、見た目がまだ無い既定の部品
+  if (gawa !== 'gyoumu' && gawa !== 'yomu') {
+    const kc = aru('css/kihon.css') ? fs.readFileSync(path.join(dir, 'css/kihon.css'), 'utf8') : '', km = aru('kata/kimari.md') ? fs.readFileSync(path.join(dir, 'kata/kimari.md'), 'utf8') : '';
+    const nai = 'b-h b-ul b-ol b-dl b-hyou b-dan k-no k-toki k-dai k-soe k-fuda b-kurabe b-kashira b-toi b-zu b-chu b-shutten b-saki b-kubari b-hito b-in s-midashi d-atama d-dai d-lead d-mokuji d-kanren d-cta d-tsugi f-ran f-hissu f-machigai f-bunrei f-rei f-okuru f-todoita f-mail'.split(' ').filter(c => !new RegExp('\\.' + c + '(?![a-z0-9-])').test(kc));
+    if (nai.length) dame.push(`【先にお願い】css/kihon.css に見た目が無い既定の部品：${nai.join(' ')} → 下層の2人（業務の側・読む側）が同じ土台で作れるように、いま足す（使い方.md の3）`);
+    if (/shita\.(css|js)/.test(km)) dame.push('kimari.md の shita.css / shita.js は、kata/gyoumu.mjs・css/gyoumu.css・js/gyoumu.js（業務の側）と kata/yomu.mjs・css/yomu.css・js/yomu.js（読む側）に書きかえる（下層は2人で分けて作る。使い方.md の3と7）');
   }
   console.log(`${path.basename(dir)}：${kaita}ページを書いた`); for (const d of dame) console.log('  ！ ' + d); if (dame.length) process.exitCode = 2;
 }
