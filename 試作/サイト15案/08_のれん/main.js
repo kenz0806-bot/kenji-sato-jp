@@ -5,8 +5,8 @@ const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [..
 const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), mix = (a, b, t) => a + (b - a) * t;
 const nm = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };            // なめらかに 0→1
 const MIN = '"Noto Serif JP"', SHIZUKA = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sosuu = v => { let n = Math.max(2, Math.ceil(v - 1e-6)); for (;; n++) { let k = 2; while (k * k <= n && n % k) k++; if (k * k > n) return n; } };
-const cm = m => sosuu(m * 100) / 100;                                                               // のれんの寸法をそろえる（m を渡すと、cm の単位で返す）
+const kiriage = v => { let n = Math.max(2, Math.ceil(v - 1e-6)); for (;; n++) { let k = 2; while (k * k <= n && n % k) k++; if (k * k > n) return n; } };
+const cm = m => kiriage(m * 100) / 100;                                                               // のれんの寸法をそろえる（m を渡すと、cm の単位で返す）
 
 let B = null, ga = {}, kaimaku = 0, kaze = 0;                                                       // のれんの舞台／画面の寸法／幕開けからの秒数／送ったときに起きる風
 
@@ -163,7 +163,7 @@ function dougu(dt) {
   const TK = 2.03; Object.assign(B.me, { x: 0, y: TK, z: me.f * Hc / g.k, yaw: 0, f: me.f, sx: 0, sy: .5 - g.yp / Hc });
   heya([1.35, 1.32, 1.24], [2.3, 2.2, 2.0], 1); B.hikari.kageY = [0, 1]; B.hikari.kage = [.05, .045, .035, .34];
   g.li.forEach((b, i) => {
-    const w = sosuu((b.width - r * (sp ? .5 : 1)) / g.k * 100) / 100, L = r * (1.35 + hosa * kaze4.su[i]) / g.k; let n = B.noren['k' + i];
+    const w = kiriage((b.width - r * (sp ? .5 : 1)) / g.k * 100) / 100, L = r * (1.35 + hosa * kaze4.su[i]) / g.k; let n = B.noren['k' + i];
     if (n && Math.abs(n.haba - w) > .001) { B.hazusu(n); n = null; }
     if (!n) { kaze4.L[i] = L; n = B.kakeru({ na: 'k' + i, mieru: false, maku: 2, haba: w, x: 0, take: L, saki: .11, takasa: TK, iro: 'ai', wa: sp ? 2 : 3, waHaba: .4, saoNobi: i ? .2 : 4, chi: .035, ny: 17, nx: 9, hida: .24, someBai: sp ? 520 : 400, x: (b.left + r * (sp ? .25 : .5) + w * g.k / 2 - W / 2) / g.k * 1, some: (c, cw, ch) => suuji(c, cw, ch, i) }); }
     kaze4.v[i] += ((L - kaze4.L[i]) * 90 - kaze4.v[i] * 15) * dt; kaze4.L[i] = Math.max(.06, kaze4.L[i] + kaze4.v[i] * dt); const t = kaze4.L[i];
@@ -255,11 +255,7 @@ function osu(e) {
   s.tabIndex = -1; s.focus({ preventScroll: true });
 }
 document.addEventListener('click', osu);
-const menyu = $('.hiraku'), ichiran = $('#ichiran');
-const hiraku = v => { ichiran.classList.toggle('aita', v); menyu.setAttribute('aria-expanded', v); menyu.textContent = v ? '閉じる' : 'メニュー'; $('.kami').classList.toggle('hiraita', v); };
-menyu.addEventListener('click', () => hiraku(!ichiran.classList.contains('aita')));
-addEventListener('keydown', e => { if (e.key === 'Escape' && ichiran.classList.contains('aita')) { hiraku(false); menyu.focus(); } if (e.key === 'Tab') D.classList.add('kagi'); });
-ichiran.addEventListener('focusout', e => { if (e.relatedTarget && !$('.kami nav').contains(e.relatedTarget)) hiraku(false); });
+addEventListener('keydown', e => { if (e.key === 'Tab') D.classList.add('kagi'); });   // メニューの開閉は js/kihon.js
 addEventListener('focusin', e => { // キーで進んだとき、その文字が読める所まで送る
   const b = B && D.classList.contains('kagi') && BA.find(b => b.e.contains(e.target)); if (!b || e.target === b.e) return; const q = b.e.id === 'top' ? 0 : b.e.id === 'auditor' ? 1.1 : 1.9;
   if (Math.abs(-b.e.getBoundingClientRect().top / ga.H - q) > .3) scrollTo({ top: basho(b.e) + q * ga.H, behavior: 'instant' });

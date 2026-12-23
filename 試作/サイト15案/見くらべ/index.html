@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>33案の見くらべ</title>
+<meta name="claude:search" content="会計事務所のウェブサイトの新しいデザイン33案と、いまのサイトを、同じページ・同じ画面の大きさで並べて見くらべるページ。ページやPC・スマホを切り替えると全部の絵が一斉に変わる。残したい案に印を付けて絞り、2つを横に並べて比べ、そのまま動かして確かめられる。デザイン案の比較表、コンペの審査ボード、ギャラリー。案ごとに、コンセプトと美学の3行と、なぜそうなるかも読める。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho&display=swap">
+<style>
+:root{color-scheme:light dark;--kami:light-dark(#fcfdfe,#10141d);--sumi:light-dark(#1a2238,#e9edf5);--sumi2:light-dark(#434d66,#b9c2d3);--sumi3:light-dark(#5b6880,#9aa5ba);--ai:light-dark(#0a4ea0,#93bcf4);--aijiro:light-dark(#eef4f9,#1a2233);--sen:light-dark(#cdd8e5,#303b53);--fuji:light-dark(#dcd0f0,#54477a);--on:light-dark(#fff,#0f1420);--kage:light-dark(rgb(26 34 56/.16),rgb(0 0 0/.5));
+--h:'Zen Old Mincho','Yu Mincho','Hiragino Mincho ProN',serif;--b:'Zen Kaku Gothic New','Yu Gothic','Hiragino Sans',sans-serif;--s:Archivo,'Segoe UI',sans-serif;--yoko:max(clamp(16px,3.2vw,48px),env(safe-area-inset-left,0px))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--kami);color:var(--sumi);font:400 16px/1.7 var(--b);overflow-x:clip;font-feature-settings:"palt"}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--ai)}
+:focus-visible{outline:2px solid var(--ai);outline-offset:3px;border-radius:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+img{max-width:100%;display:block}
+
+header{padding:clamp(24px,3.4vw,44px) var(--yoko) 20px;display:flex;flex-wrap:wrap;gap:8px 48px;align-items:end;justify-content:space-between}
+h1{font:400 clamp(32px,4vw,46px)/1.2 var(--h);margin:0;letter-spacing:.01em}
+header p{margin:0;color:var(--sumi2);max-width:34em}
+
+.kiri{position:sticky;top:0;z-index:5;background:var(--kami);border-block:1px solid var(--sen);padding:0 var(--yoko);display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+.kiri::-webkit-scrollbar{display:none}
+fieldset{border:0;margin:0;padding:0;display:flex;align-items:center;gap:10px;flex:none}
+legend{float:left;font-size:13px;color:var(--sumi3)}
+.seg{display:flex}
+.seg label{position:relative;display:block}
+.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.seg span{display:block;padding:0 11px;line-height:52px;font-size:15px;color:var(--sumi2);white-space:nowrap;box-shadow:inset 0 0 0 var(--ai);transition:box-shadow .25s,color .25s}
+.seg input:checked+span{color:var(--sumi);font-weight:700;box-shadow:inset 0 -3px 0 var(--ai)}
+.seg input:focus-visible+span{outline:2px solid var(--ai);outline-offset:-4px}
+.seg label:hover span{color:var(--sumi)}
+.seg b{font:500 14px var(--s);margin-left:5px}
+
+main{padding:28px var(--yoko) 140px}
+.men{display:grid;gap:34px 22px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.men.sp{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:1180px){.men{grid-template-columns:repeat(3,minmax(0,1fr))}.men.sp{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:760px){.men,.men.sp{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+.e{display:block;width:100%;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--aijiro);box-shadow:0 0 0 1px var(--sen);transition:box-shadow .3s}
+.sp .e{aspect-ratio:390/760}
+.e img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .32s}
+.e img.mae{opacity:0}
+.e:hover{box-shadow:0 0 0 1px var(--ai),0 14px 34px -14px var(--kage)}
+.me{position:absolute;inset:auto 0 0;display:flex;gap:3px;padding:0 8px 8px;opacity:0;transition:opacity .2s}
+.me i{flex:1;height:3px;background:rgb(255 255 255/.72);box-shadow:0 0 0 .5px rgb(20 28 48/.5)}
+.me i.o{background:#0a4ea0}
+@media(hover:hover){.e:hover .me{opacity:1}}
+.na{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:baseline;padding-top:10px}
+.na b{font:500 14px var(--s);color:var(--sumi3)}
+.na h2{font:500 16px/1.5 var(--b);margin:0;word-break:keep-all}
+.ima .na{grid-template-columns:1fr auto}
+.na h2 span{background:linear-gradient(var(--fuji),var(--fuji)) 0 88%/0 .62em no-repeat;transition:background-size .4s cubic-bezier(.3,.7,.2,1);padding-right:.15em}
+.nk .na h2 span{background-size:100% .62em}
+.ten{font:500 18px var(--s);font-variant-numeric:tabular-nums}
+.ten small{font:400 12px var(--b);color:var(--sumi3)}
+.te{display:flex;gap:18px;align-items:center}
+.te button,.te a{min-height:44px;display:inline-flex;align-items:center;font-size:15px;color:var(--ai);text-decoration:none}
+.te button::before{content:"";width:16px;height:16px;border:1.5px solid var(--sumi3);margin-right:7px;border-radius:2px;transition:background .2s,border-color .2s}
+.te button[aria-pressed=true]::before{background:var(--fuji);border-color:var(--sumi2);box-shadow:inset 0 0 0 2px var(--kami)}
+.te button:hover,.te a:hover{text-decoration:underline;text-underline-offset:4px}
+.osusume{font-size:13px;color:var(--sumi);display:block;grid-column:2/-1;line-height:1.5}
+.ima .na h2{color:var(--sumi2)}
+.kara{grid-column:1/-1;color:var(--sumi2);padding:40px 0}
+
+.soko{position:fixed;inset:auto 0 0;z-index:6;background:var(--sumi);color:var(--kami);display:flex;align-items:center;gap:8px 20px;padding:10px var(--yoko) max(10px,env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s;visibility:hidden}
+.soko.aru{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.soko p{margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.soko b{font:500 16px var(--s);margin:0 2px}
+.soko button{min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:2px;font-size:15px;white-space:nowrap}
+.soko button.shu{background:var(--kami);color:var(--sumi);font-weight:700}
+.soko button:disabled{opacity:.5;cursor:default}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--kami);color:var(--sumi);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(16 20 29/.6)}
+.atama{position:sticky;top:0;z-index:3;background:var(--kami);border-bottom:1px solid var(--sen);display:flex;align-items:center;gap:4px 18px;padding:8px var(--yoko);flex-wrap:wrap}
+.atama h2{font:400 clamp(20px,2.2vw,27px)/1.3 var(--h);margin:0;flex:1 1 200px}
+.atama h2 b{font:500 16px var(--s);color:var(--sumi3);margin-right:10px}
+.bt{min-width:44px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--sen);border-radius:2px;font-size:15px;color:var(--sumi);text-decoration:none}
+.bt:hover{border-color:var(--ai);color:var(--ai)}
+.bt.shu{background:var(--ai);border-color:var(--ai);color:var(--on)}
+.bt.shu:hover{color:var(--on);filter:brightness(1.08)}
+.eran{padding:0 var(--yoko);display:flex;gap:26px;overflow-x:auto;border-bottom:1px solid var(--sen)}
+.oku{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding:22px var(--yoko) 60px;align-items:start}
+.dai{background:var(--aijiro)}
+.dai>img{width:100%;box-shadow:0 0 0 1px var(--sen)}
+.dai.sp{max-width:430px;margin-inline:auto}
+.live{height:min(80dvh,940px)}
+.live>img{width:100%;height:100%;object-fit:cover;object-position:top}
+.sp .live{height:min(84dvh,860px)}
+.soba{position:sticky;top:84px}
+.soba h3,.nara h3{font:700 16px/1.5 var(--b);margin:0 0 8px}
+.soba p{margin:0 0 18px;font-size:15px}
+.jiku{display:grid;grid-template-columns:6.2em 1fr 2.4em;gap:4px 10px;align-items:center;font-size:14px;margin:0 0 22px}
+.jiku i{height:8px;background:var(--aijiro);position:relative;display:block}
+.jiku i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--ai)}
+.jiku i::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--n);width:2px;background:var(--sumi)}
+.jiku b{font:500 15px var(--s);text-align:right;font-variant-numeric:tabular-nums}
+.chu{font-size:13px!important;color:var(--sumi3)}
+.wake{padding-top:22px}
+.wake ul{list-style:none;margin:0 0 26px;padding:0}
+.wake li{font-size:clamp(16px,1.35vw,19px);line-height:1.8;padding:.6em 0;border-top:1px solid var(--sen)}
+.wake li:last-child{border-bottom:1px solid var(--sen)}
+.wake dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 24px}
+.wake dt{font-weight:700;font-size:15px;color:var(--ai)}
+.wake dd{margin:0;font-size:15px;line-height:1.8}
+.wake li,.wake dd{word-break:auto-phrase;text-wrap:pretty}
+.nara{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px var(--yoko) 60px}
+.nara select{width:100%;min-height:48px;border:1px solid var(--sen);border-radius:2px;background:var(--kami);padding:0 12px;margin-bottom:12px}
+.nara .dai{margin-bottom:18px}
+@media(max-width:1200px){.wake dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wake dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.oku{grid-template-columns:1fr;gap:20px;padding-top:16px}.soba{position:static}.nara{gap:12px}.nara .jiku{grid-template-columns:5.2em 1fr 2.2em;font-size:13px;gap:4px 6px}}
+@media(max-width:760px){.nara:not(:has(.dai.sp)){grid-template-columns:1fr;gap:30px}header{padding-bottom:14px}.kiri{gap:20px}.na h2{font-size:15px}.te{gap:12px;justify-content:space-between}.soko{flex-wrap:wrap}.soko p{flex:1 1 100%}.soko button{flex:1;padding:0 8px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>33案の見くらべ</h1>
+  <p>いまのサイトと33案を、同じ条件で並べました。<br>絵を押すと、考え方と、なぜそうなるかも読めます。</p>
+</header>
+<form class="kiri" id="kiri" aria-label="見せ方"></form>
+<main><h2 class="vh">案の一覧</h2><div class="men" id="men"></div></main>
+<div class="soko" id="soko" role="region" aria-label="残したもの"><p id="sokoMoji" aria-live="polite"></p><button type="button" id="dake">残したものだけ</button><button type="button" class="shu" id="futatsu">2つ並べる</button></div>
+<dialog id="oo" aria-labelledby="ooDai"></dialog>
+<script src="data.js"></script>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)], esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PAGE=[['top','トップ'],['gyoumu','業務'],['kiji','記事'],['mihon','見本'],['daihyo','代表'],['soudan','お問い合わせ']], VP=[['pc','PC'],['sp','スマホ']];
+const JIKU=[['d','デザイン'],['u','使いやすさ'],['o','独創性'],['c','中身']];
+const AN=window.AN, IMA=AN.find(a=>a.n==='now'), TEN=AN.some(a=>a.ten);
+let st={page:'top',vp:'pc',narabi:'ban',hyoji:'zen',nk:[]};
+try{st={...st,...JSON.parse(localStorage.getItem('kurabe')||'{}')}}catch(e){}
+if(!TEN)st.narabi='ban';
+const shimau=()=>{try{localStorage.setItem('kurabe',JSON.stringify(st))}catch(e){}};
+const e=(n,p=st.page,v=st.vp,o='')=>`img/${n}-${p}-${v}${o}.webp`, ookii=(n,p,v=st.vp)=>`src="${e(n,p,v,'-l')}" onerror="this.onerror=null;this.src='${e(n,p,v)}'"`, ten=v=>v==null?'—':v.toFixed(1), sizuka=matchMedia('(prefers-reduced-motion:reduce)');
+const na=(k,p)=>(p.find(x=>x[0]===k)||[])[1];
+const seg=(k,ti,ps,id='')=>`<fieldset><legend>${ti}</legend><div class="seg">${ps.map(([v,t])=>`<label><input type="radio" name="${id}${k}" value="${v}"${st[k]===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
+
+$('#kiri').innerHTML=seg('page','ページ',PAGE)+seg('vp','画面',VP)+(TEN?seg('narabi','並び',[['ban','番号'],['ten','点数']]):'')+seg('hyoji','表示',[['zen','全部'],['nk','残したもの<b id="kazu"></b>']]);
+
+const men=$('#men');
+men.innerHTML=AN.map((a,i)=>`<article class="a${a.n==='now'?' ima':''}" data-n="${a.n}">
+<button type="button" class="e" aria-label="${esc(a.na)}を大きく見る"><img src="${e(a.n)}" alt="" width="720" height="450"${i>7?' loading="lazy"':''}><span class="me" aria-hidden="true">${PAGE.map(()=>'<i></i>').join('')}</span></button>
+<div class="na">${a.n==='now'?'':`<b>${a.n}</b>`}<h2><span>${esc(a.na).replace(/、/g,"、<wbr>")}</span></h2><span class="ten">${a.ten?ten(a.ten.g):''}</span>${a.susume?`<span class="osusume">${esc(a.susume)}</span>`:''}</div>
+<div class="te">${a.n==='now'?'':`<button type="button" class="nokosu" aria-pressed="false" aria-label="${esc(a.na)}を残す">残す</button>`}<a href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(a.na)}を別の画面で開く">開く</a></div></article>`).join('')+'<p class="kara" id="kara" hidden>まだ残していません。「残す」を押すと、ここに集まります。</p>';
+const FUDA=new Map($$('.a',men).map(x=>[x.dataset.n,x]));
+
+function kae(img,src,okure){ // 絵を入れかえる。次の絵が読めてから、重ねて消す
+  if(img.getAttribute('src')===src)return;
+  const go=()=>{ if(sizuka.matches){img.src=src;return} const m=img.cloneNode(); m.src=img.currentSrc||img.src; m.removeAttribute('loading'); img.after(m); img.src=src; (img.decode?img.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(()=>{m.className='mae';setTimeout(()=>m.remove(),340)},okure)); };
+  go();
+}
+function kaku(kae_){
+  men.classList.toggle('sp',st.vp==='sp');
+  const nk=new Set(st.nk); let jun=[...AN];
+  if(st.narabi==='ten')jun.sort((a,b)=>(b.ten?.g??0)-(a.ten?.g??0));
+  let miru=0;
+  jun.forEach((a,i)=>{ const x=FUDA.get(a.n), on=nk.has(a.n); x.style.order=i; x.classList.toggle('nk',on); const b=$('.nokosu',x); if(b)b.setAttribute('aria-pressed',on);
+    const miseru=st.hyoji==='zen'||on||a.n==='now'; x.hidden=!miseru; if(miseru&&a.n!=='now')miru++; if(kae_)kae($('img',x),e(a.n),Math.min(i,12)*26); });
+  $('#kara').hidden=miru>0; $('#kara').style.order=99; $('#kazu').textContent=st.nk.length||'';
+  $('#soko').classList.toggle('aru',st.nk.length>0);
+  $('#sokoMoji').innerHTML=`残したもの <b>${st.nk.length}</b>案　`+st.nk.slice().sort().map(n=>esc(AN.find(a=>a.n===n)?.na)).join('　');
+  $('#futatsu').disabled=!st.nk.length; $('#dake').textContent=st.hyoji==='nk'?'全部に戻す':'残したものだけ';
+  shimau();
+}
+$('#kiri').addEventListener('change',ev=>{const{name,value}=ev.target; st[name]=value; kaku(name==='page'||name==='vp')});
+$('#kiri').addEventListener('submit',ev=>ev.preventDefault());
+men.addEventListener('click',ev=>{ const x=ev.target.closest('.a'); if(!x)return; if(ev.target.closest('.nokosu'))nokosu(x.dataset.n); else if(ev.target.closest('.e'))hiraku(x.dataset.n); });
+function nokosu(n){ st.nk=st.nk.includes(n)?st.nk.filter(m=>m!==n):[...st.nk,n]; kaku(); }
+$('#dake').onclick=()=>{ st.hyoji=st.hyoji==='nk'?'zen':'nk'; const r=$(`input[name=hyoji][value=${st.hyoji}]`); r.checked=true; kaku(); scrollTo({top:0,behavior:sizuka.matches?'auto':'smooth'}); };
+
+// 絵の上を横になぞると、6ページが順に見える（マウスのとき）
+men.addEventListener('pointerover',ev=>{ const b=ev.target.closest('.e'); if(!b||ev.pointerType!=='mouse'||b.dataset.y)return; b.dataset.y=1; PAGE.forEach(([p])=>{new Image().src=e(b.closest('.a').dataset.n,p)}); });
+men.addEventListener('pointermove',ev=>{ const b=ev.target.closest('.e'); if(!b||ev.pointerType!=='mouse')return; const r=b.getBoundingClientRect(), i=Math.max(0,Math.min(5,Math.floor((ev.clientX-r.left)/r.width*6))); if(b.dataset.i==i)return; b.dataset.i=i; $$('i',b).forEach((x,k)=>x.classList.toggle('o',k===i)); $('img',b).src=e(b.closest('.a').dataset.n,PAGE[i][0]); });
+men.addEventListener('pointerout',ev=>{ const b=ev.target.closest('.e'); if(!b||b.contains(ev.relatedTarget))return; delete b.dataset.i; $('img',b).src=e(b.closest('.a').dataset.n); });
+
+// 大きく見る
+const oo=$('#oo'); let live=null, ima=null, miru='ugoku', modoru=null;
+const bou=a=>a.ten?`<div class="jiku">${JIKU.map(([k,t])=>`<span>${t}</span><i style="--v:${a.ten[k]*10}%;--n:${(IMA?.ten?.[k]??0)*10}%"></i><b>${ten(a.ten[k])}</b>`).join('')}</div>`:'';
+const wake=a=>a.san?`<section class="wake" aria-label="コンセプトと理由"><ul>${a.san.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><dl><div><dt>佐藤さんとのゆかり</dt><dd>${esc(a.yukari)}</dd></div>${a.naze.map(([k,t])=>`<div><dt>${esc(k)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl></section>`:'';
+async function tomeru(){ const l=live; live=null; try{await l?.remove?.()}catch(e){} }
+function hiraku(n){ modoru=modoru||document.activeElement; ima=n; tomeru(); const a=AN.find(x=>x.n===n), nk=st.nk.includes(n), ugoku=!!a.slug;
+  if(!ugoku&&miru==='ugoku')miru=st.page;
+  oo.innerHTML=`<div class="atama"><h2 id="ooDai">${a.n==='now'?'':`<b>${a.n}</b>`}${esc(a.na)}</h2>${a.n==='now'?'':`<button type="button" class="bt" data-d="nokosu" aria-pressed="${nk}">${nk?'残した':'残す'}</button>`}<a class="bt" href="${esc(a.url)}" target="_blank" rel="noopener">別の画面で開く</a><button type="button" class="bt" data-d="mae" aria-label="前の案">←</button><button type="button" class="bt" data-d="tsugi" aria-label="次の案">→</button><button type="button" class="bt shu" data-d="tojiru">閉じる</button></div>
+<form class="eran" aria-label="見るもの"><fieldset><legend class="vh">見るもの</legend><div class="seg">${[...(ugoku?[['ugoku','動かす']]:[]),...PAGE].map(([v,t])=>`<label><input type="radio" name="miru" value="${v}"${miru===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>${seg('vp','画面',VP,'oo')}</form>
+<div class="oku"><div><div class="dai${st.vp==='sp'?' sp':''}" id="dai"></div>${wake(a)}</div><div class="soba">${a.ten?`<h3>採点 ${ten(a.ten.g)}</h3>${bou(a)}<p class="chu">縦の細い線は、いまのサイトの点。</p>`:''}${a.yoi?`<h3>良い所</h3><p>${esc(a.yoi)}</p>`:''}${a.yowai?`<h3>弱い所</h3><p>${esc(a.yowai)}</p>`:''}</div></div>`;
+  if(!oo.open)oo.showModal(); oo.scrollTop=0; egaku(a);
+}
+async function egaku(a){ const d=$('#dai'); d.className='dai'+(st.vp==='sp'?' sp':''); await tomeru();
+  const p=miru==='ugoku'?'top':miru, alt=`${a.na}の${na(p,PAGE)}（${na(st.vp,VP)}）`;
+  if(miru!=='ugoku'){ d.innerHTML=`<img ${ookii(a.n,p)} alt="${esc(alt)}">`; return; }
+  d.innerHTML=`<div class="live" title="${esc(a.na)}"><img ${ookii(a.n,p)} alt="${esc(alt)}"></div>`;
+  try{ const em=typeof claude!=='undefined'?await claude.use('embed'):null; if(ima!==a.n||miru!=='ugoku')return; live=await em?.render?.($('.live',d),{server:'Artifacts',tool:'render_artifact',input:{slug:a.slug},editable:false}); }catch(e){}
+}
+const junban=()=>$$('.a:not([hidden])',men).sort((x,y)=>x.style.order-y.style.order).map(x=>x.dataset.n);
+const ugoku=d=>{const j=junban(); if(ima)hiraku(j[(j.indexOf(ima)+d+j.length)%j.length])};
+oo.addEventListener('click',ev=>{ const k=ev.target.closest('[data-d]')?.dataset.d; if(!k)return; if(k==='tojiru')oo.close(); if(k==='mae')ugoku(-1); if(k==='tsugi')ugoku(1); if(k==='nokosu'){ nokosu(ima); const b=ev.target.closest('button'),on=st.nk.includes(ima); b.setAttribute('aria-pressed',on); b.textContent=on?'残した':'残す'; } if(k==='mae'||k==='tsugi')$(`[data-d=${k}]`,oo).focus(); });
+oo.addEventListener('submit',ev=>ev.preventDefault());
+oo.addEventListener('keydown',ev=>{ if(!ima||ev.target.matches('input,select'))return; if(ev.key==='ArrowLeft')ugoku(-1); if(ev.key==='ArrowRight')ugoku(1); });
+oo.addEventListener('close',()=>{ tomeru(); oo.innerHTML=''; ima=null; futa=null; modoru?.focus?.(); modoru=null; });
+oo.addEventListener('change',ev=>{ const t=ev.target;
+  if(t.name==='miru'){miru=t.value;egaku(AN.find(a=>a.n===ima))}
+  if(t.name==='oovp'||t.name==='oopage'){ const k=t.name.slice(2); st[k]=t.value; $(`#kiri input[name=${k}][value=${t.value}]`).checked=true; kaku(true); futa?narabu():egaku(AN.find(a=>a.n===ima)); }
+  if(t.matches('select')){ futa[+t.dataset.i]=t.value; narabu(); $(`select[data-i="${t.dataset.i}"]`,oo).focus(); }
+});
+
+// 2つ並べる
+let futa=null;
+$('#futatsu').onclick=()=>{ modoru=document.activeElement; const n=st.nk.slice(); futa=[n[0],n[1]||'now']; narabu(); };
+function narabu(){ const kouho=[...st.nk,...AN.map(a=>a.n).filter(n=>!st.nk.includes(n))];
+  oo.innerHTML=`<div class="atama"><h2 id="ooDai">2つ並べる</h2><button type="button" class="bt shu" data-d="tojiru">閉じる</button></div><form class="eran" aria-label="見せ方">${seg('page','ページ',PAGE,'oo')}${seg('vp','画面',VP,'oo')}</form>
+<div class="nara">${futa.map((n,i)=>{const a=AN.find(x=>x.n===n);return `<div><label class="vh" for="sel${i}">${i?'右':'左'}に置く案</label><select id="sel${i}" data-i="${i}">${kouho.map(m=>{const b=AN.find(x=>x.n===m);return `<option value="${m}"${m===n?' selected':''}>${m==='now'?'':m+'　'}${esc(b.na)}</option>`}).join('')}</select><div class="dai${st.vp==='sp'?' sp':''}"><img ${ookii(n,st.page)} alt="${esc(a.na)}"></div>${bou(a)}${a.yoi?`<h3>良い所</h3><p>${esc(a.yoi)}</p>`:''}<a class="bt" href="${esc(a.url)}" target="_blank" rel="noopener">開く</a></div>`}).join('')}</div>`;
+  if(!oo.open)oo.showModal();
+}
+kaku();
+}
+</script>
+</body>
+</html>

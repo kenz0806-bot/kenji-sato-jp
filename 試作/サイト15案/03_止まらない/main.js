@@ -192,7 +192,7 @@ class Ba {
   naosu() {
     const r = this.stage.getBoundingClientRect(), W = Math.round(r.width * shitsu), H = Math.round(r.height * shitsu);
     if (this.cv.width !== W || this.cv.height !== H) { this.cv.width = W; this.cv.height = H; }
-    this.w = r.width; this.h = r.height; this.ue = $('.top').offsetHeight; this.pad = parseFloat(getComputedStyle($('.top')).paddingLeft); this.semai = r.width <= 900;
+    this.w = r.width; this.h = r.height; this.ue = $('.o-ue').offsetHeight; this.pad = parseFloat(getComputedStyle($('.o-ue')).paddingLeft); this.semai = r.width <= 900;
     this.narabe?.();
     if (shizuka) this.koma(0);
   }
@@ -449,7 +449,6 @@ function nagasu() {
 $$('[data-ji]').forEach(jika);
 $$('.kotae b').forEach((b, i) => b.style.setProperty('--i', i));
 $$('.gyo').forEach(a => a.insertAdjacentHTML('beforeend', `<svg class="hashiru" viewBox="0 0 1000 1000" aria-hidden="true">${KUMI['信'].man.map(k => `<path transform="translate(290 0)" d="${k.d}"/>`).join('')}</svg>`));
-$('.sw svg').innerHTML = KUMI['信'].man.map(k => `<path transform="translate(290 0)" d="${k.d}"/>`).join('').replace(/^([\s\S]*)$/, '<g>$1</g>');
 const hero = new Hajimari($('.hero')); new Kabe($('.kabe'));
 $$('.kumi').forEach(s => new KumiBa(s)); new Namae($('.namae')); new Nagare($('.nagare'));
 nagasu();
@@ -467,18 +466,15 @@ if (!shizuka) {
   let oshi = 0, x0 = 0, y0 = 0;
   const hanasu = () => { clearTimeout(oshi); kieru(false); };
   addEventListener('pointerdown', e => {
-    const sw = e.target.closest('.sw'); if (!sw && (!e.target.closest('[data-oshi]') || e.target.closest('a,button,input,label'))) return;
+    if (!e.target.closest('[data-oshi]') || e.target.closest('a,button,input,label')) return;
     if (e.pointerType === 'mouse' && e.button) return;
     x0 = e.clientX; y0 = e.clientY; clearTimeout(oshi);
     if (e.pointerType !== 'mouse') { yo.px = x0; yo.py = y0; setTimeout(() => { yo.px = yo.py = -999; }, 160); }
-    if (sw || e.pointerType === 'mouse') kieru(true); else oshi = setTimeout(() => kieru(true), 200);
+    if (e.pointerType === 'mouse') oshi = setTimeout(() => kieru(true), 90); else oshi = setTimeout(() => kieru(true), 200);
   });
   addEventListener('pointermove', e => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 14 && !yo.inai) clearTimeout(oshi); }, { passive: true });
   for (const n of ['pointerup', 'pointercancel', 'blur']) addEventListener(n, hanasu);
-  addEventListener('contextmenu', e => { if (e.target.closest('[data-oshi],.sw')) e.preventDefault(); });
-  const sw = $('.sw');
-  sw.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); kieru(true); } });
-  sw.addEventListener('keyup', () => kieru(false)); sw.addEventListener('blur', () => kieru(false));
+  addEventListener('contextmenu', e => { if (e.target.closest('[data-oshi]')) e.preventDefault(); });
 }
 
 // 上端の色を、いま下にある場面に合わせる
@@ -487,16 +483,13 @@ function iroawase() {
   const y = 36; let ima = 'shiro';
   for (const s of tones) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) ima = s.dataset.tone; }
   root.dataset.ue = yo.inai ? 'kuro' : ima;
-  $('.sw').classList.toggle('chiisai', scrollY > innerHeight * 1.1);
   const soko = innerHeight * .86; let ba = false;               // 狭い画面では、読む場所に来たら引っこむ
   for (const s of tones) { const r = s.getBoundingClientRect(); if (r.top <= soko && r.bottom > soko) ba = s.classList.contains('pin'); }
   root.classList.toggle('yomu', innerWidth <= 900 && !ba);
-  root.classList.toggle('toukita', $('#contact').getBoundingClientRect().top < innerHeight * .55);   // お問い合わせの場面では、下端の帯はしまう
 }
 addEventListener('scroll', iroawase, { passive: true }); iroawase();
 addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mausu.x = e.clientX / innerWidth; mausu.y = e.clientY / innerHeight; yo.px = e.clientX; yo.py = e.clientY; }, { passive: true });
-$('.menu').addEventListener('click', e => { const on = root.classList.toggle('hiraku'); e.currentTarget.setAttribute('aria-expanded', on); e.currentTarget.textContent = on ? 'とじる' : 'メニュー'; });
-$('#nav').addEventListener('click', () => { root.classList.remove('hiraku'); const m = $('.menu'); m.setAttribute('aria-expanded', false); m.textContent = 'メニュー'; });
+document.addEventListener('ks:ugoki', () => location.reload());          // 「動きを止める」を切り替えたら、その形で開き直す
 
 // 一文の続き
 const ran = $('#tsuzuki'); let mz = 0;

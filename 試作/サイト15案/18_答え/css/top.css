@@ -1,0 +1,79 @@
+/* トップだけの組み方 */
+/* ── 最初の画面。問いは左上、題は左下、「？」は題の終わりに立つ ── */
+.t1{--ji:min(7.3vw,12svh);position:relative;min-height:max(620px,100svh);padding:calc(var(--atama) + 3.4svh) var(--yoko) calc(var(--d5) - 6px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow-x:clip}
+.t1-toi{grid-row:1;position:relative;z-index:2;font:700 var(--d4)/1.4 var(--min);letter-spacing:.02em;font-feature-settings:"palt"}
+.t1-koto{grid-row:2;align-self:center;position:relative;z-index:2;max-width:min(47vw,40em)}
+.t1-gyou{font:700 var(--d2)/1.8 var(--min);letter-spacing:.03em;font-feature-settings:"palt"}
+.t1-reki{margin-top:1.1em;line-height:1.9}
+.t1-dai{grid-row:3;position:relative;z-index:2;line-height:1.2;letter-spacing:.01em}
+.t1-na{display:block;font-size:max(var(--d3),min(2.5vw,4.1svh));letter-spacing:.04em;margin-bottom:.32em}
+.t1-ji{display:block;font-size:var(--ji);line-height:1.1;letter-spacing:-.03em;margin-left:-.05em;white-space:nowrap}
+/* 題の終わりの「。」は、字の2つ分 */
+.t1 .a-seki{--sl:.02em;--st:-1.76em;--sw:2.42em;width:0}
+/* 「？」の点が、題の終わりの字のすぐ右に来る */
+.t1 .u{--u:min(69svh,43vw);grid-area:auto;position:absolute;left:calc(var(--yoko) + var(--ji)*9.75 - var(--u)*.319);bottom:calc(var(--d5) + 22px - var(--u)*.08);margin:0}
+
+/* ── 3つの業務 ── */
+.t2{padding-top:var(--d6)}
+.t-h2{margin:0 0 var(--d5) var(--yoko);font-size:var(--d2)}
+.w-toi{text-wrap:balance;font:700 var(--d4)/1.45 var(--min);letter-spacing:.02em;font-feature-settings:"palt";margin-bottom:var(--d2)}
+.w-toi .tsubu{height:1.35em;width:.972em;vertical-align:-.24em;margin-left:.06em}
+.w-dl dt{color:var(--tame);font-size:var(--ko);line-height:2.1}
+.w-dl dd{font:700 calc(var(--k)*1.1892)/1.75 var(--min);letter-spacing:.03em}
+.w-saki{font-weight:700}
+.w-hoka{margin-top:var(--d5)}
+.w-hoka-na{display:grid;gap:.1em}
+.w-hoka-na a{display:inline-block;min-height:44px;padding:.35em 0;line-height:1.7}
+.t-kimeru{margin:var(--d6) var(--yoko) 0 var(--hidari);font:700 var(--d4)/1.5 var(--min);letter-spacing:.02em}
+.maru-ji{--m:1.7em;display:inline-block;margin:0 0 0 .2em;vertical-align:-.62em}
+#samples{margin-top:var(--d7)}
+.t-narabi{display:flex;flex-wrap:wrap;gap:.2em 2em}
+.t-narabi a{display:inline-flex;align-items:center;min-height:44px}
+.b-dan h3{display:block}
+
+/* ── 代表 ── */
+.t-hito{display:grid;grid-template-columns:calc(var(--hidari) - var(--yoko) - var(--d4)) minmax(0,1fr);column-gap:var(--d4);align-items:end;padding:0 var(--yoko);margin-top:var(--d7)}
+.t-hito-e{display:block;width:min(100%,400px);height:auto}
+.t-hito-moji{max-width:var(--hon);display:grid;gap:.5em}
+.t-hito-koe{font:700 var(--d3)/1.7 var(--min);letter-spacing:.03em;margin-bottom:var(--d3)}
+.t-hito-na{font:700 var(--d2)/1.5 var(--min);letter-spacing:.08em}
+#auditor{margin-top:var(--d7)}
+
+/* ── 終わり ── */
+.t-owari{margin-top:var(--d7);padding:0 var(--yoko) var(--d6)}
+.t-owari-dai{font-size:min(5.2vw,var(--d6));line-height:1.35;letter-spacing:.01em}
+.t-owari-naka{margin:var(--d4) 0 0 calc(var(--hidari) - var(--yoko));max-width:var(--hon);display:grid;gap:var(--d2)}
+.t-tsuzuki label{display:block;font:700 calc(var(--k)*1.1892)/1.7 var(--min);margin-bottom:.4em}
+.t-tsuzuki input{width:100%;min-height:60px;padding:.6em 1.4em;border:0;border-radius:999px;background:var(--wara-usui);box-shadow:inset 0 2px 5px #5b46243d,inset 0 0 0 1.5px #54402Fb0;font:700 calc(var(--k)*1.1892)/1.6 var(--min)}
+.t-tsuzuki input:focus{outline:0;box-shadow:inset 0 2px 5px #5b46243d,inset 0 0 0 3px var(--tame)}
+
+@media(max-width:900px){
+  .t1{--ji:min(13.4vw,6.8svh);display:flex;flex-direction:column;min-height:calc(100svh - 6px);padding:calc(var(--atama) + 10px) var(--yoko) var(--d2)}
+  .t1-toi{order:1;font-size:min(6.3vw,calc(var(--k)*1.6818));white-space:nowrap}
+  .t1 .u{--u:min(36svh,78vw);order:2;position:relative;left:auto;bottom:auto;align-self:flex-end;margin:auto -2vw auto 0}
+  .t1-dai{order:3}
+  .t1-na{font-size:min(4.95vw,21px);letter-spacing:.02em;white-space:nowrap;margin-bottom:.4em}
+  .t1-ji{line-height:1.2}
+  .t1-ji>.nb{display:block}
+  .t1 .a-seki{--sl:-.08em;--st:-1.36em;--sw:1.96em}
+  .t1-koto{order:4;align-self:stretch;max-width:none;margin-top:var(--d2)}
+  .t1-gyou{font-size:var(--k);line-height:1.75}
+  .t1-reki{margin-top:.6em;font-size:14px;line-height:1.75}
+  .t-h2{margin-bottom:var(--d4)}
+  .w-toi{font-size:calc(var(--k)*1.6818)}
+  .w-dl>div{grid-template-columns:5.6em minmax(0,1fr)!important}
+  .t-kimeru{margin:var(--d5) var(--yoko) 0;font-size:calc(var(--k)*1.6818)}
+  .t-hito{display:block}
+  .t-hito-e{width:66vw;margin-bottom:var(--d3)}
+  .t-hito-koe{font-size:calc(var(--k)*1.4142)}
+  .t-owari-dai{font-size:calc(var(--k)*2)}
+  .t-owari-naka{margin-left:0}
+}
+@media(min-width:600px) and (max-width:900px){      /* 縦に持ったタブレット：業務と経歴は、問いのすぐ下 */
+  .t1-koto{order:1;margin-top:var(--d3)}
+  .t1-gyou{font-size:var(--d2)}
+  .t1-reki{font-size:var(--k)}
+  .t1-toi{font-size:var(--d4)}
+  .t1-na{font-size:min(4.4vw,38px)}
+  .t1 .u{--u:min(26svh,50vw)}
+}

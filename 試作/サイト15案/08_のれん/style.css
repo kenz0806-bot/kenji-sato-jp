@@ -248,14 +248,14 @@ html:not(.js) .onsha { display: none; }
 html:not(.ugoku) #top { background: var(--yami); padding: calc(var(--r) * 3) 0 0; }
 html:not(.ugoku) #top h1, html:not(.ugoku) .gyomu > .tome > .gyo-h { position: relative; }
 html:not(.ugoku) #top h1 { height: calc(var(--r) * 18); width: 100%; padding: calc(var(--r) * 1.5) var(--m) 0; display: flex; flex-direction: column; justify-content: flex-start; gap: calc(var(--r) * 1); --s: calc(var(--r) * 3.8); white-space: nowrap; border-top: 5px solid #1b1a1a;
-  background: linear-gradient(transparent 97%, #04122e 97%), repeating-linear-gradient(90deg, #04122e 0 2px, #0a4ea000 3px calc(20vw - 2px), #04122e calc(20vw - 1px) 20vw), linear-gradient(90deg, #04163a, #0a4ea0 70%, #083f86); }
+  background: linear-gradient(transparent 97%, var(--fukami) 97%), repeating-linear-gradient(90deg, var(--fukami) 0 2px, transparent 3px calc(20vw - 2px), var(--fukami) calc(20vw - 1px) 20vw), linear-gradient(90deg, #04163a, var(--a5) 70%, #083f86); }
 html:not(.ugoku) #top .h1a { font-size: .225em; } html:not(.ugoku) #top .h1b { font-size: .78em; } html:not(.ugoku) .kuwashiku { justify-self: start; }
 html:not(.ugoku) .yottsu { height: auto; } html:not(.ugoku) .yottsu li::after { content: ""; display: block; width: calc(100% - var(--r)); height: calc(var(--d, 0) * var(--r)); background: var(--ai); }
 html:not(.ugoku) .doma { padding: calc(var(--r) * 3) var(--m); display: flex; justify-content: space-between; flex-wrap: wrap; } html:not(.ugoku) .keireki { background: var(--shiro); padding: calc(var(--r) * 6) var(--m); }
 html:not(.ugoku) #works > .fuda { padding: calc(var(--r) * 2) var(--m) 0; }
 html:not(.ugoku) .gyomu .tome { padding: calc(var(--r) * 4) var(--m); display: grid; row-gap: var(--r); }
 html:not(.ugoku) .gyomu dl { display: grid; row-gap: calc(var(--r) * 2); }
-html:not(.ugoku) .gyomu .gyo-h { --s: 60px; --g: 5; color: #fff; padding: 0 calc(var(--r) * 2); margin: 0 calc(var(--m) * -1); background: var(--nuno, #16181c); line-height: calc(var(--r) * 5); top: 0; }
+html:not(.ugoku) .gyomu .gyo-h { --s: 60px; --g: 5; color: #fff; padding: 0 calc(var(--r) * 2); margin: 0 calc(var(--m) * -1); background: var(--nuno, var(--sumi)); line-height: calc(var(--r) * 5); top: 0; }
 #tousei { --nuno: #46583a; } #joujou { --nuno: #7b2418; } #kessan { --nuno: #1c1d20; }
 html:not(.ugoku) #auditor { background: var(--yami); padding: calc(var(--r) * 7) var(--m); } html:not(.ugoku) #auditor .tome { display: grid; row-gap: var(--r); }
 html:not(.ugoku) .shiroi { height: calc(var(--r) * 3); }
@@ -269,3 +269,12 @@ html.tomari .gyomu .tome { padding-top: calc(var(--r) * 2); } html.tomari .shiro
 footer { padding: calc(var(--r) * 2) var(--m) calc(var(--r) * 2); }
 .f-so, .f-li, .f-li a { --s: 14px; font-size: 14px; } .f-li { display: flex; gap: var(--r); top: 0; }
 @media (max-width: 767px) { .f-so, .f-li { --s: 14px; } }
+
+/* ご相談の例（トップの3つの業務に1つずつ）：短いのれんに題の1行だけ。押すとめくれて、中が読める */
+.rei-oki { display: grid; gap: calc(var(--k) * 2); } .t-rei { --om: soft-light; max-width: calc(var(--r) * 25); margin-top: calc(var(--k) * 4); scroll-margin-top: calc(var(--r) * 3); } .rei-oki .t-rei { margin-top: 0; }
+.t-rei > summary { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 calc(var(--k) * 3); min-height: 54px; padding: 12px calc(var(--k) * 3) 12px; line-height: 30px; font-family: var(--gyo); font-size: 17px; font-weight: 700; color: var(--a6); transition: color .24s; &::before { content: ""; position: absolute; z-index: -1; inset: 0; transform-origin: 50% 0; transition: transform .44s var(--yuru); background: linear-gradient(var(--bou), var(--bou)) 0 0 / 100% 4px no-repeat, linear-gradient(to top, rgb(12 47 110 / .14) 8px, transparent 8px), var(--ori) 0 0 / 191px, var(--a1); background-blend-mode: normal, normal, soft-light; box-shadow: 0 3px 6px rgb(18 30 60 / .16); } }
+.t-rei[open] > summary::before { transform: scaleY(.2); } .t-rei-fuda { font-size: 14px; font-weight: 500; } .t-rei-naka { padding: calc(var(--k) * 2) calc(var(--k) * 3) var(--r); font-family: var(--gyo); & p, & li { position: static; font-family: var(--gyo); font-size: 16px; line-height: 32px; font-weight: 500; max-width: var(--hon); text-wrap: pretty; line-break: strict; } & p + p, & .t-rei-saki { margin-top: calc(var(--k) * 2); } }
+.t-rei-naka .t-rei-michi { display: flex; flex-wrap: wrap; gap: 0 3px; margin-bottom: calc(var(--k) * 3); border-top: 4px solid var(--bou); width: fit-content; font-weight: 700; & span { padding: 2px 18px 6px; background: var(--iro) var(--ori) 0 0 / 191px; background-blend-mode: var(--om); color: var(--iro-ji); } & span:nth-child(1) { --iro: var(--a2); --iro-ji: var(--a6); } & span:nth-child(2) { --iro: var(--a3); --iro-ji: var(--nuki); --om: hard-light; } & span:nth-child(n+3) { --iro: var(--a5); --iro-ji: var(--nuki); --om: hard-light; } }
+.t-rei-saki a { position: relative; display: grid; grid-template-columns: 16px 5em minmax(0, 1fr); gap: 0 16px; align-items: center; min-height: 44px; font-size: 16px; line-height: 24px; &::before { content: ""; align-self: stretch; margin: 6px 0; background: linear-gradient(var(--bou), var(--bou)) 0 0 / 100% 3px no-repeat, var(--ori) 0 0 / 191px, var(--iki, var(--a4)); background-blend-mode: normal, var(--iki-om, hard-light); transition: transform .32s var(--yuru); transform-origin: 0 50%; } & .s-fuda { font-size: 14px; color: var(--usuzumi); } & .s-dai { font-weight: 700; } }
+.t-rei-soudan a { display: inline-block; font-weight: 700; background: linear-gradient(var(--ai), var(--ai)) 0 100% / 100% 1px no-repeat; }
+@media (hover: hover) { .t-rei:not([open]) > summary:hover::before { transform: scaleY(.86); } .t-rei-saki a:hover::before { transform: scaleX(1.5); } .t-rei-saki a:hover { color: var(--ai); } }

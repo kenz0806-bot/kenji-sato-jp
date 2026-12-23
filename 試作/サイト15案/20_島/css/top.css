@@ -1,0 +1,93 @@
+/* 案20 島：トップ。土台は css/kihon.css */
+.t-ue{position:relative;height:205svh}
+html:not(.js) .t-ue{height:auto}
+.t-men{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:var(--m18);color:#fff}
+.t-shima{position:absolute;inset:0}
+.t-h1{position:absolute;z-index:2;left:var(--yo);bottom:calc(132px + 13svh);font-weight:300;line-height:1.24}
+.t-h1a{display:block;font-size:clamp(18px,1.95vw,29px);font-weight:400;margin-bottom:.7em}
+.t-h1b{display:block;font-size:clamp(44px,5.62vw,88px);max-width:8.4em}
+.t-h1b .nb{display:block}
+/* 峰の名。置いた所が、そのまま島の高い所になる */
+.t-mine{color:var(--ji)}
+.t-mine li{position:absolute;z-index:2;left:calc(var(--x)*1%);top:calc(var(--y)*1svh);transform:translate(-50%,-50%);text-align:center;white-space:nowrap;font-size:17px;line-height:1.35;transition:opacity var(--t12)}
+.t-mine b{display:block;font-weight:500}
+.t-mine small{display:block;font:400 14px/1.4 var(--su);color:var(--ji2)}
+.js .t-mine li:not(.deta){opacity:0}
+html:not(.js) .t-mine li,html:not(.js) .t-mine small{color:#fff}
+.t-kaku{position:absolute;z-index:3;right:var(--yo);bottom:74px;color:var(--ji2);font-size:14px;line-height:1.6}
+/* 下の陸。何を頼めるか・だれか */
+.t-riku{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:18px var(--yo) 24px;display:grid;grid-template-columns:1fr auto;gap:2px 40px;align-items:end;color:var(--ji)}
+html:not(.mizu) .t-riku{background:var(--kami);padding-top:22px}
+.t-gyou{font-size:clamp(17px,1.53vw,23px);line-height:1.7}
+.t-dare{grid-column:1;font-size:16px;line-height:1.7;color:var(--ji2)}
+.t-dare .nb+.nb{margin-left:1.6em}
+.t-e{grid-column:2;grid-row:1/3}
+.t-e a{position:relative;display:flex;align-items:center;min-height:48px;padding-right:38px;font-size:17px;text-decoration:none}
+.t-e a::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:9px;margin-top:-4px;border:solid var(--m9);border-width:0 0 1px;border-radius:0 0 50% 50%/0 0 100% 100%;transition:transform var(--t12) var(--hiku)}
+.t-e a:hover::after{transform:translateY(5px)}
+
+/* 3つの業務。目指す状態が、いちばん高い（大きい） */
+.t-g{display:grid;grid-template-columns:minmax(0,1fr);max-width:var(--hiro);padding:calc(var(--dan)*8) 0 calc(var(--dan)*9);border-top:1px solid var(--m1)}
+.t-g h3{font-size:18px;font-weight:500;line-height:1.6}
+.t-g h3 a{display:inline-flex;align-items:center;min-height:44px}
+.t-g dl{display:grid;gap:18px;margin-top:10px}
+.t-g dt{font-size:14px;line-height:1.7;color:var(--ji3)}
+.t-g3 dd{font-size:clamp(28px,3.35vw,50px);font-weight:300;line-height:1.42}
+.t-g2 dd{font-size:18px}.t-g1 dd{font-size:16px;color:var(--ji2)}
+.t-g2,.t-g1{padding-left:calc(var(--dan)*5)}
+.t-rei{margin:26px 0 0;border-top:1px solid var(--m1);border-bottom:1px solid var(--m1);max-width:var(--hon)}
+.t-rei>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;min-height:56px;padding:12px 40px 12px 0;position:relative;line-height:1.6;font-size:16px}
+.t-rei>summary::-webkit-details-marker{display:none}
+.t-rei>summary::after{content:"";position:absolute;right:8px;top:50%;width:18px;height:9px;margin-top:-4px;border:solid var(--m9);border-width:1px 0 0;border-radius:50% 50% 0 0/100% 100% 0 0;transform:scaleY(-1);transition:transform var(--t12) var(--hiku)}
+.t-rei[open]>summary::after{transform:none}
+.t-rei-fuda{font-size:14px;color:var(--ji3);flex:none}
+.t-rei-naka{padding:4px 0 28px}
+.t-rei-naka>*+*{margin-top:1em}
+.t-rei-michi{display:flex;flex-wrap:wrap;gap:4px 0;font-weight:500;line-height:1.7}
+.t-rei-michi span+span::before{content:"";display:inline-block;width:20px;height:1px;background:var(--m6);margin:0 12px;vertical-align:.35em}
+.t-rei-saki a{display:grid;padding:12px 0;min-height:48px;line-height:1.6;text-decoration:none;border-top:1px solid var(--m1)}
+.t-rei-saki .s-fuda{font-size:14px;color:var(--ji3)}
+.t-rei-saki a:hover .s-dai{text-decoration:underline;text-underline-offset:.3em}
+.t-hoka{max-width:var(--hon);padding-top:calc(var(--dan)*12)}
+.t-tsuzuki{display:flex;flex-wrap:wrap;gap:4px 34px;margin-top:22px}
+.t-tsuzuki a{display:inline-flex;align-items:center;min-height:44px}
+.t-kisha{margin-top:calc(var(--dan)*9);font-size:clamp(22px,2.1vw,30px);font-weight:300;line-height:1.6}
+.t-mihon .s-dai{font-size:clamp(20px,1.8vw,26px)}
+.t-mihon>li>a{padding:22px 0}
+.t-flow .b-dan li>p{margin-top:8px}
+.t-hito{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(30px,4.6vw,70px);align-items:end;max-width:var(--hiro)}
+.t-hito img{width:100%}
+.t-koe{font-size:clamp(23px,2.2vw,32px);font-weight:300;line-height:1.75}
+.t-hito .t-koe{margin-bottom:34px}
+.t-reki{margin-top:14px;font-size:16px;color:var(--ji2)}
+.t-contact .s-midashi{font-size:clamp(32px,4.4vw,66px);line-height:1.4;max-width:none}
+.t-hitokoto{margin-top:34px!important}
+.t-hitokoto label{font-size:17px}
+.t-okuru{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:26px}
+.t-okuru span{font-size:15px;color:var(--ji2)}
+
+@media (max-width:1180px){.t-mine li{font-size:15px}}
+@media (max-width:760px){
+  .t-ue{height:185svh}
+  .t-men{min-height:560px}
+  .t-h1{bottom:calc(224px + 5.4svh);right:var(--yo)}
+  .t-h1a{font-size:clamp(15px,4.4vw,18px);margin-bottom:.5em}
+  .t-h1b{font-size:clamp(38px,11.3vw,50px)}
+  .t-mine li{left:calc(var(--sx)*1%);top:calc(var(--sy)*1svh);font-size:14px}
+  .t-mine small{display:none}
+  .t-kaku{bottom:22px;font-size:13px}
+  .t-riku{grid-template-columns:1fr;padding-top:22px;padding-bottom:12px}
+  .t-gyou{font-size:17px;line-height:1.75}
+  .t-dare{font-size:14px;line-height:1.75}
+  .t-dare .nb+.nb{margin-left:0}.t-dare .nb{display:block}
+  .t-e{grid-row:auto;grid-column:1}
+  .t-e a{min-height:44px;font-size:16px;justify-content:flex-start;width:max-content}
+  .t-hito{grid-template-columns:1fr}
+  .t-hito img{max-width:230px}
+  .t-rei>summary{flex-wrap:wrap;gap:0 14px}
+}
+@media (max-width:760px) and (max-height:700px){
+  .t-mine li:nth-child(n+5){display:none}
+  .t-h1{bottom:calc(218px + 1.6svh)}
+}
+@media print{.t-ue{height:auto}.t-men{position:static;height:auto;min-height:0;background:none;color:#000}.t-h1,.t-riku,.t-mine li,.t-kaku{position:static;transform:none;color:#000;opacity:1!important}.t-shima canvas{display:none}}

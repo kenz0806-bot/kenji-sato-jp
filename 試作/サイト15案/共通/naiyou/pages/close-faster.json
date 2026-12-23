@@ -257,10 +257,14 @@
      "role": "bars",
      "items": [
       {
-       "html": "期末のあとに残る"
+       "html": "期末のあとに残る",
+       "before": 12,
+       "after": 50
       },
       {
-       "html": "期末前に整理する"
+       "html": "期末前に整理する",
+       "before": 50,
+       "after": 12
       }
      ]
     }
@@ -568,7 +572,8 @@
         },
         {
          "type": "p",
-         "html": "<a href=\"./#example-stock\">ご相談の例　在庫の評価額の根拠が残っていないとき</a>"
+         "html": "<a href=\"./#example-stock\">ご相談の例　在庫の評価額の根拠が残っていないとき</a>",
+         "linkOnly": true
         }
        ]
       },
@@ -673,7 +678,8 @@
         },
         {
          "type": "p",
-         "html": "<a href=\"ai.html#matching-example\">親子会社の明細照合で、どこまでを自動化するか</a>"
+         "html": "<a href=\"ai.html#matching-example\">親子会社の明細照合で、どこまでを自動化するか</a>",
+         "linkOnly": true
         }
        ]
       }

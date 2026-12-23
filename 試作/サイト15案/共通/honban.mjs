@@ -6,6 +6,7 @@
 //   変える　：見た目と動き。古い css・js・絵は残す（前の画面を開いたままの人と、外からの直リンクのため）
 //   --hi  サイトマップの更新日を、この日にそろえる（書かなければ、いまのまま）
 //   --e   記事の共有用の絵（16:9・4:3・1:1）も、新しい記事ページの画面から作り直す
+//   --uwanose  検索とAIのための情報（構造化データ・サイトマップ・llms.txt）の、誤り・抜け・食い違いも直す。文と見た目は変わらない（uwanose.mjs）
 // 確かめるのは honban-kensa.mjs。手順は 差し替えの手順.md
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,6 +26,7 @@ const hash = b => createHash('sha256').update(b).digest('hex').slice(0, 10);
 const yomu = f => fs.readFileSync(f, 'utf8'), aru = f => fs.existsSync(f);
 const kaku = (f, b) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, b); };
 const shirase = [], chuui = [];
+const { uwanose, ichiran } = opt.includes('--uwanose') ? await import('./uwanose.mjs') : {}, U = uwanose?.({ moto, hi: hidzuke });   // 付けたときだけ効く
 
 // ── 1. いまのサイトを丸ごと写す（記録されているファイルだけ。試作は除く） ──
 const kiroku = execFileSync('git', ['-C', moto, 'ls-files', '-z'], { maxBuffer: 1 << 26 }).toString('utf8').split('\0').filter(f => f && !f.startsWith('試作/'));
@@ -92,6 +94,7 @@ for (const f of html) {
   const shin = [...tags, ...(V.shirushi || (yomu(path.join(moto, f)).match(/<link rel="(?:icon|apple-touch-icon)"[^>]*>/g) || [])), f === 'contact.html' && '<noscript><style>#askForm{display:none!important}</style></noscript>'].filter(Boolean).join('\n');
   head = head.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${M.dai}</title>`);
   if (M.setsumei) head = /<meta name="description"[^>]*>/.test(head) ? head.replace(/<meta name="description"[^>]*>/, () => M.setsumei + '\n' + shin) : head.replace('</title>', () => '</title>\n' + M.setsumei + '\n' + shin); else head = head.replace('</title>', () => '</title>\n' + shin);
+  if (U) M.jld = U.jld(f, M.jld);
   head = head.trimEnd() + (M.jld.length ? '\n' + M.jld.join('\n') : '') + '\n';
   // トップへのリンクは「./」。PDF は自分の場所のもの
   body = body.replace(/(<a\b[^>]*\shref=")index\.html(#[^"]*)?"/g, (m, x, y) => `${x}./${y || ''}"`);
@@ -109,6 +112,7 @@ for (const f of html) {
   t = t.replace(/(<(?:link|script)\b[^>]*\s(?:href|src)=")((?!https?:|\/\/|data:)[^"?#]+\.(?:css|js))"/g, (m, x, y) => { const g = path.join(out, y); if (!aru(g)) return m; if (/type="module"/.test(m) || /rel="modulepreload"/.test(m)) return m; return `${x}${y}?v=${hash(fs.readFileSync(g))}"`; });
   // 見つからないページは、どの深さの住所でも出る。だから、頭から書いた住所にする
   if (f === '404.html') t = t.replace(/(\s(?:href|src|poster)=")(?!https?:|\/|#|data:|mailto:|tel:)(?:\.\/)?([^"]*)"/g, (m, x, y) => `${x}/${y}"`).replace(/(\ssrcset=")([^"]*)"/g, (m, x, y) => x + y.split(',').map(s => s.trim().replace(/^(?!https?:|\/|data:)/, '/')).join(', ') + '"').replace(/url\((['"]?)(?!https?:|\/|#|data:)([^)'"]+)\1\)/g, 'url($1/$2$1)');
+  if (U) t = U.html(f, t);
   kaku(path.join(out, f), t);
 }
 if (html.includes('contact.html') && !mihon.includes('contact.html')) chuui.push('contact.html に「見本からは送信されません」の段落（p.f-mihon）が見つからなかった。文が別の形で残っていないか確かめる');
@@ -126,8 +130,12 @@ if (opt.includes('--e')) {
 }
 await b.close();
 
-// ── 6. サイトマップの更新日 ──
-if (/^\d{4}-\d\d-\d\d$/.test(hidzuke)) { const f = path.join(out, 'sitemap.xml'); let c = 0; kaku(f, yomu(f).replace(/<lastmod>[^<]*<\/lastmod>/g, () => { c++; return `<lastmod>${hidzuke}</lastmod>`; })); shirase.push(`サイトマップの更新日 ${c}件を ${hidzuke} に`); }
+// ── 6. サイトマップの更新日（--uwanose のときは、案を重ねたページだけ。llms.txt と、公開前の検査の写しも直す） ──
+if (U) {
+  for (const [f, naosu] of [['sitemap.xml', t => U.sitemap(t, html)], ['llms.txt', t => U.llms(t, { top: html.includes('index.html') ? yomu(path.join(out, 'index.html')) : '' })], ['scripts/search-pages.mjs', U.kensa]]) { const g = path.join(out, f); if (aru(g)) kaku(g, naosu(yomu(g))); else chuui.push(`${f} が無い`); }
+  shirase.push(`上乗せで直した所 ${U.naoshita.length}か所：` + [...Map.groupBy(U.naoshita, x => x.nani)].map(([k, v]) => `${k} ${v.length}`).join('、') + '（中身は node uwanose.mjs）'); chuui.push(...U.chuui);
+  if (opt.includes('--kuwashiku')) for (const s of ichiran(U.naoshita, true)) shirase.push('  ' + s);
+} else if (/^\d{4}-\d\d-\d\d$/.test(hidzuke)) { const f = path.join(out, 'sitemap.xml'); let c = 0; kaku(f, yomu(f).replace(/<lastmod>[^<]*<\/lastmod>/g, () => { c++; return `<lastmod>${hidzuke}</lastmod>`; })); shirase.push(`サイトマップの更新日 ${c}件を ${hidzuke} に`); }
 
 const oko = arau(out).filter(f => !f.startsWith('.git/')).length;
 console.log(`${path.basename(dir)} → ${out}\n  いまのサイト ${kiroku.length}ファイルの上に、案の ${an.length}ファイル（HTML ${html.length}枚）を重ねた。合計 ${oko}ファイル`);

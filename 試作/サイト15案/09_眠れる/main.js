@@ -266,19 +266,6 @@ const koma = now => { const dt = Math.min(.05, (now - mt) / 1000); mt = now; raf
 function okiru() { nemu = 0; if (!raf && !window.__manual && !document.hidden) { mt = performance.now(); raf = requestAnimationFrame(koma); } }
 window.__tick = (dt, n = 1) => { while (n--) susumu(dt); };
 
-// ---------------------------------------------------------------- 上の帯
-{
-  const b = $('.menyu-b'), h = $('#hisashi'); b.hidden = false;
-  const kae = v => { h.classList.toggle('hiraku', v); b.setAttribute('aria-expanded', v); };
-  b.addEventListener('click', () => kae(!h.classList.contains('hiraku')));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && h.classList.contains('hiraku')) { kae(false); b.focus(); } });
-  document.addEventListener('click', e => { if (!h.contains(e.target)) kae(false); });
-  // 同じ画面に「お問い合わせ」が2つ並ばないよう、本文のほうが見えている間は帯のほうを休ませる
-  const so = $('nav .soudan', h), nav = $('nav', h), semai = matchMedia('(max-width: 860px)'), utsusu = () => semai.matches ? h.append(so) : nav.append(so); utsusu(); semai.addEventListener('change', utsusu);
-  const mieru = new Set(), io = new IntersectionObserver(L => { for (const e of L) mieru[e.isIntersecting && e.boundingClientRect.width ? 'add' : 'delete'](e.target); h.classList.toggle('kasane', mieru.size > 0); }, { rootMargin: '-64px 0px 0px' });
-  $$('main .soudan').forEach(e => io.observe(e));
-}
-
 // ---------------------------------------------------------------- はじめる
 function start(moto) {
   yoru.modosu(moto?.yoru); window.__q.atai = moto?.q; hakaru(); if (!bu) egara();

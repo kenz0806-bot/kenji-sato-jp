@@ -1,0 +1,5 @@
+- 〔業務の側→トップの担当〕`.kuro` が、どのランドマークの外にもあり、使いやすさの検査（axe の region）に全ページで1件ずつ残る。bubun.mjs の atama で、`<a class="kuro" …>` を `<nav aria-label="ご相談">…</nav>` で包むと消える（位置は fixed のままで見た目は変わらない。`.atama` の中へ入れると重なりの順が変わるので、入れない）。
+- 〔業務の側→トップの担当〕`.skip` は、出てくる動き（top の transition）の間、画面の外で枠を受ける。`.skip:focus{transition:none}` で消える（業務の側は css/gyoumu.css に入れた）。
+- 390幅で、題がそろう1.5秒ほどの間だけ `.so-mai` が右へ出て、ページの横幅が409〜419pxに広がる（題の長いページ）。kihon.css に `@media (max-width:1200px){html,body{overflow-x:clip}}` を1行。読む側は css/yomu.css に入れて直してある（読む側から）。
+- JSを切ったとき、「全体」の行き先（`.ichi a`）が28pxの高さで並ぶ。kihon.css に `html:not(.js) .ichi a{padding-block:12px}` を1行（読む側は css/yomu.css に入れてある）。
+- 〔業務の側から。全ページに関わる〕紙に刷ると、外へ出るリンク（`a[data-soto]`）の住所が、幅 .62em の箱に入って1字ずつ縦に並び、1ページを使い切る。kihon.css の `@media print` に `a[data-soto]::after{display:inline;width:auto;height:auto;margin:0;background:none}` を1行（業務の側は css/gyoumu.css に入れてある。読む側とトップにはまだ無い）。

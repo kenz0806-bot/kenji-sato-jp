@@ -101,6 +101,9 @@ html:not(.js) :is(.d-nagare, .d-mado, .d-setsu, .d-utsusu, .q-utsusu) { display:
 .ugoku .s-jsox .waku { left: 35.5%; top: 47%; width: min(34.4vw, 59svh); height: min(34vw, 59svh); } .ugoku .s-jsox h3 { left: 63%; top: 55svh; } .ugoku .s-jsox :is(.ima, .saki) { left: 63%; top: 61svh; } .ugoku .s-jsox .saki dd { font-size: clamp(26px, 2.9vw, 52px); } .s-jsox .ima dd { font-size: clamp(21px, 2.4vw, 44px); }
 .ugoku .s-ipo .waku { left: 40.5%; top: 62%; width: min(43vw, 74svh); height: min(38vw, 64svh); } .ugoku .s-ipo h3 { left: 58%; top: calc(var(--ue) + 10svh); } .ugoku .s-ipo :is(.ima, .saki) { left: 58%; top: calc(var(--ue) + 16svh); }
 
+/* ご相談の例：引き戸（中の見た目は css/kihon.css の .t-rei） */
+.reidan { padding: 12svh var(--fuchi); background: var(--ji); } .reidan .t-rei { max-width: 1008px; margin-left: auto; } .reidan .t-rei:first-child { border-top: 2px solid var(--sumi); }
+
 /* そのほかの支援：青図 */
 .sonohoka { position: relative; background: var(--ao); color: #fff; min-height: 100vh; min-height: 100svh; padding: 12svh var(--fuchi) 9svh; display: flex; justify-content: flex-end; align-items: flex-end; overflow: hidden; }
 .aozu { position: absolute; left: -5vw; top: 50%; height: min(104svh, calc(125vw - 700px)); width: auto; transform: translateY(-50%); } .aozu path { fill: none; stroke: #fff; vector-effect: non-scaling-stroke; } .a-hoso { stroke-width: 1px; stroke-opacity: .5; } .a-kabe { stroke-width: 1.5px; } .a-ko { stroke-width: 1px; stroke-opacity: .7; } .a-to { stroke-width: 4px; }

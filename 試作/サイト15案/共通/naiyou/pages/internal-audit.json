@@ -304,6 +304,9 @@
  "sections": [
   {
    "id": "nagare",
+   "ids": [
+    "goal"
+   ],
    "title": "はじめに、貴社の現状を、ありのままに伺います。",
    "kire": [
     "はじめに、",
@@ -317,7 +320,6 @@
      "type": "steps",
      "role": "flow",
      "figure": true,
-     "id": "goal",
      "items": [
       {
        "no": "01",
@@ -755,6 +757,7 @@
         },
         {
          "type": "table",
+         "label": "会計システムの利用者一覧を例に、確かめることを比べます。",
          "head": [
           {
            "html": "業務"
@@ -817,7 +820,8 @@
     },
     {
      "type": "p",
-     "html": "<a href=\"contact.html#ask-iaudit-fees\">内部監査の範囲と費用を相談する</a>"
+     "html": "<a href=\"contact.html#ask-iaudit-fees\">内部監査の範囲と費用を相談する</a>",
+     "linkOnly": true
     },
     {
      "type": "faq",
@@ -920,19 +924,23 @@
    "blocks": [
     {
      "type": "p",
-     "html": "<a href=\"jsox-ipo.html\">内部統制・J-SOX</a>"
+     "html": "<a href=\"jsox-ipo.html\">内部統制・J-SOX</a>",
+     "linkOnly": true
     },
     {
      "type": "p",
-     "html": "<a href=\"fraud-investigation.html\">不正調査・不正対応</a>"
+     "html": "<a href=\"fraud-investigation.html\">不正調査・不正対応</a>",
+     "linkOnly": true
     },
     {
      "type": "p",
-     "html": "<a href=\"services.html#role\">代表が担うことと、責任の範囲</a>"
+     "html": "<a href=\"services.html#role\">代表が担うことと、責任の範囲</a>",
+     "linkOnly": true
     },
     {
      "type": "p",
      "html": "<a href=\"online.html#s1\">オンラインと出張で全国に対応します</a>",
+     "linkOnly": true,
      "id": "service-area"
     },
     {

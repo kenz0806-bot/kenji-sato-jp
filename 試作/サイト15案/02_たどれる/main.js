@@ -6,19 +6,14 @@ import { LIGHT, levelUniforms, material } from './shade.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, body = document.body;
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.ugoki === 'tomeru';   // 端末の設定か、足の「動きを止める」
 const { PI, sin, cos, exp, log, pow, tan, min, max, abs, sign, round, floor } = Math;
 const clamp = (x, a = 0, b = 1) => min(b, max(a, x)), mix = (a, b, t) => a + (b - a) * t;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const inout = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - pow(2 - 2 * t, 3) / 2; };
 const spring = t => { t = clamp(t); const s = t - 1; return 1 + 2.1 * s * s * s + 1.1 * s * s; }; // 少し行き過ぎて止まる
 
-/* ───────── 案内の開閉と、一文の欄（立体がなくても動く） ───────── */
-const menu = $('.menu');
-const openMenu = on => { root.classList.toggle('menuopen', on); menu.setAttribute('aria-expanded', on); menu.textContent = on ? '閉じる' : 'メニュー'; };
-menu.addEventListener('click', () => openMenu(!root.classList.contains('menuopen')));
-$('#gnav').addEventListener('click', e => { if (e.target.closest('a')) openMenu(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menuopen')) { openMenu(false); menu.focus(); } });
+/* ───────── 一文の欄（立体がなくても動く）。頭・メニュー・足は js/kihon.js が受け持つ ───────── */
 const rest = $('#rest');
 $('#ask').addEventListener('submit', e => { e.preventDefault(); rest.blur(); });
 window.claude?.hot?.snapshot?.(() => ({ q: rest.value }));
@@ -386,3 +381,6 @@ function stills() { // 動きを減らす設定：各階を1枚の絵にして�
 }
 rest.addEventListener('input', writeWall);
 if (gl) (still ? stills : start)(); root.classList.remove('wait'); window.__ready = true;
+/* 足の「動きを止める」。止まった版と動く版を入れ替えて、同じ所（足）に戻る */
+document.addEventListener('ks:ugoki', () => { try { sessionStorage.setItem('ks02:ashi', '1'); } catch (e) { /* 上から読む */ } location.reload(); });
+try { if (sessionStorage.getItem('ks02:ashi')) { sessionStorage.setItem('ks02:ashi', ''); requestAnimationFrame(() => $('#as').scrollIntoView({ block: 'end', behavior: 'instant' })); } } catch (e) { /* しまう場所が使えない */ }

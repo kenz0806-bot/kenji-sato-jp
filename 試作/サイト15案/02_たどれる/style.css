@@ -1,12 +1,12 @@
 /* 案B　底まで、たどれる。 */
 :root{
   color-scheme:dark;
-  --black:#050506; --white:#fff; --blue:#0a4ea0; --ink:#0b0c0f;
+  --black:#050506; --white:#fff; --blue:#0a4ea0; --ink:#14161b;
   --go:"Zen Kaku Gothic New","Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif;
   --mi:"Kaisei Tokumin","Yu Mincho","Hiragino Mincho ProN",serif;
   --bo:"Bodoni Moda","Didot","Bodoni 72",serif;
   --m:clamp(20px,5vw,84px);      /* 左右の余白 */
-  --fg:#f3f5f8; --sub:#aeb4be; --line:rgba(255,255,255,.3);
+  --fg:#fff; --sub:#aeb4be; --line:rgba(255,255,255,.3);
 }
 *{box-sizing:border-box;min-width:0}
 html{background:var(--black);-webkit-text-size-adjust:100%}
@@ -17,11 +17,11 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
 a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 b{font-weight:inherit}
-.skip{position:fixed;left:12px;top:-80px;z-index:50;background:#fff;color:#000;padding:12px 18px}
+.skip{position:fixed;left:12px;top:-80px;z-index:50;background:#fff;color:var(--black);padding:12px 18px}
 .skip:focus{top:12px}
 
 /* 立体の用意ができるまでは、黒い舞台のまま待つ */
-.wait .floor .text,.wait .fallnum,.wait .fallnote,.wait .top{opacity:0}
+.wait .floor .text,.wait .fallnum,.wait .fallnote,.wait .at{opacity:0}
 
 /* 舞台 */
 #stage{position:fixed;inset:0;width:100%;height:100%;display:none;background:var(--black)}
@@ -41,22 +41,9 @@ b{font-weight:inherit}
 #labels .hint::before{content:"";display:block;width:1px;height:34px;background:currentColor;margin:0 auto 8px;transform-origin:top;animation:drop 2.6s cubic-bezier(.6,0,.2,1) infinite}
 @keyframes drop{0%{transform:scaleY(0)}45%,70%{transform:scaleY(1);transform-origin:top}71%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* 上端 */
-.top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px var(--m);color:var(--fg);transition:opacity .6s}
-.is3d:not(.opened) .top,.is3d:not(.opened) .gauge{opacity:0}
-.top .name{font-weight:700;font-size:17px;text-decoration:none;min-height:44px;display:flex;align-items:center;letter-spacing:.02em}
-.top nav{display:flex;gap:clamp(14px,2.1vw,34px)}
-.top nav a{font-size:15px;text-decoration:none;min-height:44px;display:flex;align-items:center;background:linear-gradient(currentColor,currentColor) 0 calc(50% + 15px)/0 1px no-repeat;transition:background-size .35s}
-.top nav a:hover,.top nav a:focus-visible{background-size:100% 1px}
-.top .ask{font-weight:700}
-.top .name,.soku,.menu{white-space:nowrap}
-.soku{display:none;font-weight:700;font-size:15px;text-decoration:none;min-height:44px;align-items:center;margin-left:auto;padding:0 6px;position:relative;z-index:2}   /* 狭い画面で、いつでも押せるお問い合わせ */
-.menu{display:none;font:700 15px/1 var(--go);color:inherit;background:none;border:0;min-width:44px;min-height:44px;padding:0 0 0 12px;cursor:pointer}
-
-/* 読み物の上では、上端に地を敷く */
-.onpaper .top{background:rgba(255,255,255,.985);box-shadow:0 1px 0 rgba(11,12,15,.14)}
-.onwall .top{background:rgba(5,5,6,.94)}
-/* 立体に重なる面は、ごくわずかに透かす（完全な不透明だと、背後の立体の端が欠けて描かれることがある） */
+/* 上端（.at）の見た目は css/kihon.css。ここでは、立体の幕開けに合わせて出すだけ */
+.at{transition:opacity .6s}
+.is3d:not(.opened) :is(.at,.gauge){opacity:0}
 
 /* 深さの目盛り */
 .gauge{position:fixed;right:clamp(14px,2vw,30px);top:50%;transform:translateY(-50%);z-index:15;display:none;flex-direction:column;color:var(--fg);transition:opacity .6s}
@@ -70,12 +57,12 @@ b{font-weight:inherit}
 
 /* 各階：素の状態は、普通に縦へ読める配置 */
 .floor{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px var(--m) 90px;overflow:clip}
-.floor[data-tone=dark]{background:var(--black);color:#f3f5f8;--sub:#aeb4be;--line:rgba(255,255,255,.3)}
+.floor[data-tone=dark]{background:var(--black);color:#fff;--sub:#aeb4be;--line:rgba(255,255,255,.3)}
 .floor[data-tone=light]{background:#eef0f3;color:var(--ink);--sub:#4a4f59;--line:rgba(11,12,15,.32)}
 .floor[data-tone=blue]{background:var(--blue);color:#fff;--sub:#c9dbf3;--line:rgba(255,255,255,.42)}
 .still{position:absolute;inset:0;width:100%;height:100%}
 .contact>:not(.still){position:relative}
-html:not(.is3d) .top{position:absolute}   /* 静かな配置では、上端は最初の画面にだけ置く */
+html:not(.is3d) .at{position:absolute}   /* 静かな配置では、上端は最初の画面にだけ置く */
 @media(min-aspect-ratio:5/4){.stills .person{align-items:flex-start;padding-top:calc(172px + 8.4vw)}}
 @media(max-aspect-ratio:5/4){.stills .floor{min-height:max(100svh,780px)}}   /* 背の低い画面でも、数字と札が重ならない高さを取る */
 .fallnum{position:absolute;right:var(--m);top:50%;transform:translateY(-50%);font:900 clamp(110px,27vw,440px)/.8 var(--bo);letter-spacing:-.02em;opacity:.16}
@@ -108,7 +95,7 @@ h1 .ans{display:block;font-size:clamp(50px,6.5vw,118px);line-height:1.12;margin:
 .person .text{width:100%;max-width:1320px;display:grid;grid-template-columns:max-content minmax(190px,310px) minmax(0,1fr);gap:0 clamp(28px,4vw,64px);align-items:end}
 .person h2 span{display:block;white-space:nowrap}
 .person h2{font:700 clamp(38px,4.7vw,74px)/1.3 var(--mi);letter-spacing:-.02em;align-self:start;margin-top:-.16em}
-.person img{width:auto;max-width:100%;height:auto;max-height:calc(100vh - 380px);display:block;justify-self:end;box-shadow:0 1px 2px rgba(20,28,44,.18),14px 22px 40px rgba(20,28,44,.24)}
+.person img{width:auto;max-width:100%;height:auto;max-height:calc(100vh - 380px);max-height:calc(100svh - 380px);display:block;justify-self:end;box-shadow:0 1px 2px rgba(20,28,44,.18),14px 22px 40px rgba(20,28,44,.24)}
 .person .say{font:700 clamp(19px,1.6vw,23px)/1.75 var(--mi)}
 .person .nm{font-weight:700;font-size:22px;line-height:1.4;margin-top:1em}
 .person .nm small{display:block;font-weight:500;font-size:14px;color:var(--sub);margin-top:.2em}
@@ -163,35 +150,24 @@ h1 .ans{display:block;font-size:clamp(50px,6.5vw,118px);line-height:1.12;margin:
 .notes a:hover,.notes a:focus-visible{padding-left:.6em}
 
 /* お問い合わせ：黒い壁 */
-.contact{position:relative;z-index:4;min-height:112vh;padding:clamp(80px,10vw,130px) var(--m) clamp(56px,7vw,90px);display:flex;flex-direction:column;justify-content:space-between;gap:44vh;color:#f3f5f8;--sub:#aeb4be;background:var(--black)}
+.contact{position:relative;z-index:4;min-height:112vh;padding:clamp(80px,10vw,130px) var(--m) clamp(56px,7vw,90px);display:flex;flex-direction:column;justify-content:space-between;gap:44vh;color:#fff;--sub:#aeb4be;background:var(--black)}
 .is3d .contact{background:none}
 .contact h2{font:700 clamp(30px,4.1vw,62px)/1.36 var(--mi);letter-spacing:-.015em}
 .contact form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end;max-width:1180px}
 .contact label{grid-column:1/-1;font:700 clamp(20px,2.2vw,32px)/1.5 var(--mi)}
-.contact input{font:700 clamp(18px,2vw,28px)/1.4 var(--mi);color:#fff;background:rgba(5,5,6,.62);border:0;border-bottom:2px solid #f3f5f8;border-radius:0;height:68px;padding:0 4px;width:100%}
+.contact input{font:700 clamp(18px,2vw,28px)/1.4 var(--mi);color:#fff;background:rgba(5,5,6,.62);border:0;border-bottom:2px solid #fff;border-radius:0;height:68px;padding:0 4px;width:100%}
 .contact input::placeholder{color:#a4abb6;opacity:1}
 .contact input:focus{outline:0;border-bottom-width:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:68px;padding:0 34px;background:#fff;color:#0b0c0f;font-weight:700;font-size:17px;text-decoration:none;transition:background .25s,color .25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:68px;padding:0 34px;background:#fff;color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;transition:background .25s,color .25s}
 .btn:hover{background:var(--blue);color:#fff}
 #askmemo{font-size:15px;color:var(--sub);max-width:46em;margin-top:-41vh}
-footer{position:relative;z-index:16;background:rgba(5,5,6,.98);color:#c3c8d0;border-top:1px solid rgba(255,255,255,.22);padding:30px var(--m) 40px;display:flex;flex-wrap:wrap;gap:4px 34px;align-items:center;font-size:15px}
-footer .fn{font-weight:700;color:#fff}
-footer .up{margin-left:auto;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:.4em}
+.as,.me{z-index:16}
+.js .me{z-index:50}
+.rei .t-rei:last-child{border-bottom:1px solid var(--line)}
 
 /* タブレット・スマホ：立体は上、文は下 */
 @media(max-width:1000px) and (max-aspect-ratio:5/4){
   body{font-size:16px}
-  .soku{display:flex}
-  .top .name{font-size:clamp(13px,3.6vw,17px)}
-  .soku,.menu{font-size:clamp(13px,3.6vw,15px)}
-  .menu{padding-left:6px}
-  .menu{display:block}
-  .top{padding:8px var(--m)}
-  .top nav{position:fixed;inset:0;background:rgba(5,5,6,.96);color:#fff;flex-direction:column;justify-content:center;gap:4px;padding:0 var(--m);visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
-  .top nav a{font:700 26px/1.3 var(--mi);min-height:60px;background:none}
-  .menuopen .top{color:#fff}
-  .menuopen .top nav{visibility:visible;opacity:1;transition:opacity .25s}
-  .top .name,.menu{position:relative;z-index:2}
   .gauge{left:0;right:0;top:auto;bottom:0;transform:none;flex-direction:row;padding:0 10px;padding-bottom:env(safe-area-inset-bottom)}
   .gauge a{flex:1;min-width:0;height:50px;padding:8px 0 0;justify-content:center;font-size:14px}
   .gauge a::after{right:50%;top:0;width:1px;height:8px}
@@ -229,8 +205,6 @@ footer .up{margin-left:auto;min-height:44px;display:inline-flex;align-items:cent
   .contact form{grid-template-columns:1fr}
   .contact label{font-size:clamp(17.5px,5.05vw,32px)}
   #askmemo{margin-top:-37vh}
-  footer .up{margin-left:0}
-  footer .sl{display:none}
 }
 /* 背の低いスマホ（ブラウザの帯が出ている時など）：文を詰めて、立体の場所を空ける */
 @media(max-width:1000px) and (max-aspect-ratio:5/4) and (max-height:760px){
@@ -258,7 +232,6 @@ footer .up{margin-left:auto;min-height:44px;display:inline-flex;align-items:cent
 /* 横向きのスマホ・低い窓：左に文、右に立体 */
 @media(min-aspect-ratio:5/4) and (max-height:620px){
   body{font-size:16px;line-height:1.6}
-  .top{padding-block:4px}
   .gauge a{height:44px}
   .gauge i{top:21px}
   .floor .q{font-size:26px;margin:.1em 0 .3em}
@@ -298,13 +271,5 @@ footer .up{margin-left:auto;min-height:44px;display:inline-flex;align-items:cent
 @media(min-aspect-ratio:5/4) and (max-width:1000px){
   .floor .text{width:min(440px,44vw)}
   .flow ol{grid-template-columns:1fr;gap:34px}
-  .soku{display:flex}
-  .menu{display:block}
-  .top nav{position:fixed;inset:0;background:rgba(5,5,6,.96);color:#fff;flex-flow:row wrap;align-content:center;justify-content:center;gap:4px 34px;padding:60px var(--m) 20px;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
-  .top nav a{font:700 22px/1.3 var(--mi);min-height:54px;background:none}
-  .menuopen .top{color:#fff}
-  .menuopen .top nav{visibility:visible;opacity:1;transition:opacity .25s}
-  .top .name,.menu{position:relative;z-index:2}
 }
-@media print{.soku{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

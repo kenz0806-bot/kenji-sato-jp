@@ -287,6 +287,9 @@
  "sections": [
   {
    "id": "nagare",
+   "ids": [
+    "deliverables"
+   ],
    "title": "はじめに、貴社の現状を、ありのままに伺います。",
    "kire": [
     "はじめに、",
@@ -300,7 +303,6 @@
      "type": "steps",
      "role": "flow",
      "figure": true,
-     "id": "deliverables",
      "items": [
       {
        "no": "01",
@@ -428,7 +430,8 @@
         },
         {
          "type": "p",
-         "html": "<a href=\"internal-audit.html#audit-difference\">同じ利用者一覧で、内部監査とJ-SOXでは何を確かめるか</a>"
+         "html": "<a href=\"internal-audit.html#audit-difference\">同じ利用者一覧で、内部監査とJ-SOXでは何を確かめるか</a>",
+         "linkOnly": true
         }
        ]
       },
@@ -474,7 +477,8 @@
         },
         {
          "type": "p",
-         "html": "<a href=\"sample-jsox.html#issue-3\">退職後のIDを調べる例（架空の会社）</a>"
+         "html": "<a href=\"sample-jsox.html#issue-3\">退職後のIDを調べる例（架空の会社）</a>",
+         "linkOnly": true
         }
        ]
       }
@@ -523,6 +527,7 @@
    "blocks": [
     {
      "type": "table",
+     "label": "監査・レビューとの違い",
      "head": [
       {
        "html": "業務"
@@ -739,11 +744,13 @@
     },
     {
      "type": "p",
-     "html": "<a href=\"services.html#fees\">ご依頼の流れ</a>"
+     "html": "<a href=\"services.html#fees\">ご依頼の流れ</a>",
+     "linkOnly": true
     },
     {
      "type": "p",
-     "html": "<a href=\"services.html#role\">代表が担うことと、責任の範囲</a>"
+     "html": "<a href=\"services.html#role\">代表が担うことと、責任の範囲</a>",
+     "linkOnly": true
     }
    ],
    "children": []

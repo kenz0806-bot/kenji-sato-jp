@@ -66,7 +66,8 @@ export function moji(x) {
   if (x === null || x === undefined) return ''; if (typeof x === 'string') return text(x); if (typeof x !== 'object') return '';
   if (Array.isArray(x)) return x.map(moji).filter(Boolean).join(' ');
   if (x.type === 'form' || x.type === 'html') return text(x.html);
-  return Object.entries(x).filter(([k, v]) => !/^(type|id|ids|href|src|rel|target|level|lang|mime|role|only|fold|figure|unordered|start|w|h|svgSp|deco|label|desc|groupStart|rowIds|no|figureAt|authorAt|img)$/.test(k) || k === 'figure' && typeof v === 'object').map(([, v]) => moji(v)).filter(Boolean).join(' ');
+  if (x.type === 'figure' && x.blocks) x = { ...x, html: undefined }; // 図の html は blocks と同じ中身
+  return Object.entries(x).filter(([k, v]) => !/^(type|id|ids|href|src|rel|target|level|lang|mime|role|only|fold|figure|unordered|start|w|h|svgSp|deco|label|desc|groupStart|rowIds|no|figureAt|authorAt|img|kire|moto|alt|titleId|tId|download|nameHref|state|carry|dir|part|marks?|groupLabel)$/.test(k) || k === 'figure' && typeof v === 'object').map(([, v]) => moji(v)).filter(Boolean).join(' ');
 }
 const setsuZenbu = p => { const o = []; const f = (s, oya) => { o.push({ ...s, oya }); L(s.children).forEach(c => f(c, s)); }; L(p.sections).forEach(s => f(s, null)); return o; };
 const HTML_KARA = (html, na) => { const o = []; String(html).replace(/href="([^"]+)"/g, (m, h) => { const n = /^([a-z0-9-]+)\.html/.exec(saki(h)); if (n && n[1] !== na && P[n[1]]) o.push(n[1]); }); return o; };

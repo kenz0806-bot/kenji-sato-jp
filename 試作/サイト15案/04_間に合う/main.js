@@ -403,12 +403,7 @@ if (!herasu && matchMedia('(hover: hover)').matches) {
   }, { passive: true });
 }
 
-// ---------- 上の帯。最初の画面では書き出しの一文が名前を兼ね、最後の画面では大きな出口が役目を引き継ぐ ----------
-const nav = $('.atama nav'), menyu = $('.menyu');
-const hiraku = v => { nav.classList.toggle('hiraku', v); menyu.setAttribute('aria-expanded', v); };
-menyu.addEventListener('click', () => hiraku(!nav.classList.contains('hiraku')));
-addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('hiraku')) { hiraku(false); menyu.focus(); } });
-document.addEventListener('click', e => { if (!nav.contains(e.target)) hiraku(false); });
+// ---------- 頭（部品は kata/bubun.mjs と js/kihon.js）。最初の画面では書き出しの一文が名前を兼ね、最後の画面では大きな出口が役目を引き継ぐ ----------
 miru($('#top .d1'), m => html.classList.toggle('ue', m), '-28px 0px 0px 0px');
 miru($('#deguchi'), m => html.classList.toggle('shita', m));
 

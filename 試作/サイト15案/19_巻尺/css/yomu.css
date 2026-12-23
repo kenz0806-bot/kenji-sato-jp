@@ -1,0 +1,15 @@
+/* 読む側だけの見た目（受け持ち：代表ノート・見本・お知らせ・サイトマップ・404）。共通は kihon.css、道具は hakaru.css */
+
+/* close-faster：5つの日付と、間の4つの原因。長さに意味は無いので、等しい幅で刻む。塗っていない鋼の色＝作業が止まっている時間 */
+.m-f4>ol{grid-template-columns:repeat(4,minmax(0,1fr)) 3.6em!important;border:0!important} .m-f4>ol>li{padding:0 0 0 .55em!important;border:0!important}
+.m-f4>ol:first-of-type>li{position:relative;height:calc(var(--ma)*3);font-size:16px;line-height:calc(var(--ma)*2);white-space:nowrap}
+.m-f4>ol:first-of-type>li::before{content:"";position:absolute;left:0;top:5px;width:1.5px;height:calc(var(--ma)*8.5);background:var(--sumi);z-index:1}
+.m-f4>ol+ol{margin-top:0!important} .m-f4>ol+ol>li{display:grid;align-items:center;height:calc(var(--ma)*5);font-weight:600;line-height:calc(var(--ma)*2);word-break:auto-phrase;background:var(--men-hagane);box-shadow:var(--kage-kami)}
+.m-f4>ol+ol>li:nth-child(-n+2){background:linear-gradient(rgb(167 176 171/.72),rgb(167 176 171/.72)),var(--men-hagane)}
+.m-f4>figcaption{margin-top:calc(var(--ma)*3.5)!important}
+
+/* close-faster の頭：期末の線を境に、判断にかかる時間がどちら側へ残るか */
+.m-kimatsu{max-width:calc(var(--ma)*60)} .m-kimatsu>p:not(.z-dai){margin-left:52%;padding-left:.5em;border-left:1.5px solid var(--sumi);font-size:15px;line-height:calc(var(--ma)*2)}
+.m-kimatsu>ul{gap:0!important;border:0!important;background:linear-gradient(var(--sumi),var(--sumi)) 0 0/1.5px 100% no-repeat;background-position-x:52%} .m-kimatsu>ul>li{position:relative;padding:var(--ma) 0 calc(var(--ma)*3.5)!important;border:0!important;font-size:16px;line-height:calc(var(--ma)*2)}
+.m-kimatsu>ul>li::after{content:"";position:absolute;left:52%;right:4%;bottom:var(--ma);height:calc(var(--ma)*2);background:var(--men-hagane);box-shadow:var(--kage-kami);border-right:5px solid var(--sumi)} .m-kimatsu>ul>li:nth-child(2)::after{left:6%;right:39%}
+@media (max-width:767px){.m-f4>ol{grid-template-columns:repeat(4,minmax(0,1fr)) 2.6em!important} .m-f4>ol>li{font-size:13px!important;line-height:20px!important;padding-left:5px!important} .m-f4>ol:first-of-type>li::before{height:81px} .m-f4>ol+ol>li{height:56px}}

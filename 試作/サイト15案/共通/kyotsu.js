@@ -5,6 +5,8 @@
   var an = root.getAttribute('data-an') || '00';           // 案の番号。しまう場所を案ごとに分ける
   var koko = root.getAttribute('data-p') || 'index';       // いまのページの名前
   var KS = window.KS = { an: an, koko: koko };
+  // 自分の置き場（どの深さの住所で開かれても、データを正しく読むため）
+  var MOTO = ((d.currentScript && d.currentScript.src) || '').replace(/[?#].*$/, '').replace(/(js\/)?[^\/]*$/, '');
   var genryou = matchMedia('(prefers-reduced-motion: reduce)');
 
   // しまう・出す（使えない環境では、黙って何もしない）
@@ -29,7 +31,7 @@
   // ── データ（探すときに初めて読む） ─────────────────────
   var yomikomi = {};
   function data(na) {
-    if (!yomikomi[na]) yomikomi[na] = fetch('data/' + na + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    if (!yomikomi[na]) yomikomi[na] = fetch(MOTO + 'data/' + na + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .catch(function (e) { delete yomikomi[na]; throw e; });
     return yomikomi[na];
   }

@@ -157,13 +157,13 @@ function saigo(utsusu) {
   shirase.moto = () => hyoji;
   utsusuB.addEventListener('click', () => utsusu(q.value, shirase));
   $('a', tobira).addEventListener('click', () => { if (q.value.trim()) utsusu(q.value, shirase); });      // 書いた文は、写してから次のページへ
-  new IntersectionObserver(l => $('.ue').classList.toggle('nakushi', l[0].isIntersecting)).observe($('a', tobira));
+  new IntersectionObserver(l => document.body.classList.toggle('o-nakushi', l[0].isIntersecting)).observe($('a', tobira));
   return { kumi, kaku(s) { r.naru(s); r.owari(); } };
 }
 
 export function shita({ utsusu }) {
   const fu = mitsu($('.mitsu')), ni = nittei($('.zu')); koutei($('.zu2'));
-  const aw = $$('#notes li a').map(awase), sai = saigo(utsusu), ooki = $$('.ooki').filter(e => !e.closest('.men')), na = $('.jimusho2'), mei = na.textContent;
+  const aw = $$('#notes li a').map(awase), sai = saigo(utsusu), ooki = $$('.ooki').filter(e => !e.closest('.men')), na = $('.jimusho2');
   const t = $('#flow li:nth-child(2)');
   okuriDe(t, 0.8, 0.45, p => { t.style.setProperty('--p', hasami(p * 1.7)); t.style.setProperty('--q', hasami(p * 2 - 1)); });
   okuriDe(na, 0.7, 0.3, p => { na.style.setProperty('--p', hasami(p * 2)); na.style.setProperty('--q', hasami(p * 2 - 1)); });
@@ -173,7 +173,6 @@ export function shita({ utsusu }) {
     resize(s) {
       semai = s;
       for (const e of ooki) e.replaceChildren(...hameru(e, gyoNi(e), Infinity, semai ? 6 : 12));
-      na.replaceChildren(...hameru(na, semai ? [mei.slice(0, 4), mei.slice(4)] : [mei], Infinity, semai ? 6 : 0));
       fu(); ni(); for (const f of aw) f(); sai.kumi(); hakariOkuri();
     },
     kaku: sai.kaku, get q() { return $('#q').value; },

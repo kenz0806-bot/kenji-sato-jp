@@ -64,7 +64,7 @@ export function tsukuru(uwagaki = {}, H0) {
   const B = {
     p: b => { const s = `<p${at({ class: r('', b), id: b.id, lang: b.lang })}>${mado(b.ids)}${b.html}</p>`; return b.role === 'quote' ? `<blockquote class="b-in">${s}</blockquote>` : s; },
     h: b => `<h${b.level}${at({ class: r('b-h', b), id: b.id, lang: b.lang })}>${mado(b.ids)}${dai(b.html, b.kire)}</h${b.level}>`,
-    ul: (b, tag = 'ul') => `<${tag}${at({ class: r('b-' + tag, b), id: b.id, start: b.start })}>${L(b.items).map(i => `<li${at({ id: i.id })}>${mado(i.ids)}${i.html || ''}${i.blocks ? blocks(i.blocks) : ''}</li>`).join('\n')}</${tag}>`,
+    ul: (b, tag = 'ul') => `<${tag}${at({ class: r('b-' + tag, b), id: b.id, start: b.start })}>${L(b.items).map(i => `<li${at({ id: i.id })}>${mado(i.ids)}${i.html || ''}${i.note ? `<small>（${i.note}）</small>` : ''}${i.blocks ? blocks(i.blocks) : ''}</li>`).join('\n')}</${tag}>`,
     ol: b => B.ul(b, 'ol'),
     dl: b => `<dl${at({ class: r('b-dl', b), id: b.id })}>${b.items.map(i => `<div${at({ id: i.id })}>${mado(i.ids)}<dt>${i.dt}</dt><dd>${i.dd || ''}${i.blocks ? blocks(i.blocks) : ''}</dd></div>`).join('\n')}</dl>`,
     // 表：横に長いときは中で送れる。td の data-k に列の見出しが入るので、スマホで縦に積める

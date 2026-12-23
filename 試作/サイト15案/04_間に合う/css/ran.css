@@ -1,0 +1,38 @@
+/* 間に合う：入力欄（お問い合わせだけが読む。kata/bubun.mjs の atama が入れる）
+   状態：空＝地が灰、触った＝藍の太枠、書いた＝白い地と点が半分返る、まちがい＝墨の太枠と▲と文、送っている間＝form[data-okurichuu]、送れない＝form[data-okurenai]、届いた＝.f-todoita */
+.m .f-dai { font: 800 24px/35px var(--jp); }
+.f-ue { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 14px; }
+.f-ran label { display: flex; align-items: center; gap: 12px; min-height: 44px; } .f-na { font-weight: 800; font-size: 18px; }
+.f-ran label::before { content: ""; flex: none; width: 10px; height: 18px; background: var(--ten); }
+.f-ran:focus-within label::before { background: var(--ten-ao); }
+.f-ran:has([aria-invalid="false"]:not(:placeholder-shown)) label::before { background: var(--ten-han); box-shadow: inset 0 0 0 1.5px var(--sumi); }
+.f-hissu, .f-nini { padding: 0 .6em; font: 700 13px/22px var(--jp); } .f-hissu { color: var(--shiro); background: var(--fuda); } .f-nini { background: var(--rangai); }
+.m .f-soe { font-size: 15px; line-height: 25px; color: var(--usu); } .m .f-soe + .f-soe { margin-top: 2px; }
+.f-hako { margin-top: 8px; }
+.f-hako :is(input, textarea, select) { display: block; width: 100%; min-height: 54px; padding: 12px 14px; font-size: 17px; line-height: 30px; background: var(--rangai); box-shadow: inset 0 -2px var(--sumi); transition: background .15s; }
+.f-hako textarea { min-height: 204px; resize: vertical; }
+.f-hako :is(input, textarea, select):focus { background: #fff; outline: 3px solid var(--ao); outline-offset: 0; box-shadow: none; }
+.f-hako :is(input, textarea, select):not(:placeholder-shown, :focus) { background: #fff; box-shadow: inset 0 0 0 1px var(--kei), inset 0 -2px var(--sumi); }
+.f-hako [aria-invalid="true"]:not(:focus) { background: #fff; box-shadow: inset 0 0 0 3px var(--sumi); }
+.f-hako ::placeholder { color: var(--usu); opacity: 1; }
+.m .f-machigai { position: relative; margin-top: 8px; padding-left: 26px; font-weight: 700; font-size: 16px; line-height: 27px; } .f-machigai::before { content: "▲"; position: absolute; left: 0; }
+:is(.f-kesu, .f-tasu, .f-utsusu) { min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 700; color: var(--ao); box-shadow: inset 0 0 0 1px currentColor; transition: transform .42s var(--hazu); } :is(.f-kesu, .f-tasu, .f-utsusu, .f-rei button):active { transform: scale(.955) translateY(2px); transition-duration: .05s; }
+.f-bunrei { margin-top: calc(var(--tan) * 4); border-block: 1px solid var(--sumi); } .f-bunrei > summary { display: grid; grid-template-columns: 25px 1fr; align-items: center; gap: 18px; min-height: 63px; font-weight: 700; list-style: none; } .f-bunrei > summary::before { content: "＋"; width: 25px; height: 45px; font: 800 16px/45px var(--jp); text-align: center; color: var(--shiro); background: var(--fuda); } .f-bunrei[open] > summary::before { content: "−"; background: var(--fuda-ao); } .f-bunrei > .t-naka { padding: 4px 0 calc(var(--tan) * 4); }
+.f-rei button { min-height: 44px; padding: 6px 14px; font-size: 15px; line-height: 22px; font-weight: 600; text-align: left; box-shadow: inset 0 0 0 1px var(--sumi); transition: transform .42s var(--hazu), background .15s, color .15s; } .f-rei [aria-pressed="true"] { color: #fff; background: var(--fuda-ao); box-shadow: none; }
+@media (hover: hover) { .f-rei button:not([aria-pressed="true"]):hover { background: var(--ao-usu); } }
+.m .f-mamoru { margin-top: calc(var(--tan) * 5); font-size: 15px; line-height: 27px; } .m .f-shirase { min-height: 30px; font-weight: 700; }
+.f-soko { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.f-okuru { position: relative; min-height: 63px; padding: 0 2.2em; font: 800 19px/1.3 var(--jp); color: #fff; background: linear-gradient(var(--ao-2), var(--ao-2)) 0 0 / 0 100% no-repeat var(--ao); transition: background-size .3s var(--tsuku), transform .42s var(--hazu); } .f-okuru:active { transform: scale(.955) translateY(2px); transition-duration: .05s; }
+@media (hover: hover) { .f-okuru:hover { background-position: 100% 0; background-size: 100% 100%; } }
+.f-todoita { padding: calc(var(--tan) * 6) calc(var(--tan) * 4); color: var(--shiro); background: var(--ita); } .m .f-todoita a { color: var(--akari); } .m .f-todoita-dai { font: 800 24px/40px var(--jp); }
+.f-mihon { font-size: 15px; }
+.f-mail { margin-top: calc(var(--tan) * 7); padding-top: calc(var(--tan) * 3); border-top: 1px dotted var(--usu); } .m .f-ate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font: 700 18px/30px var(--en); } .f-ate a { display: inline-flex; align-items: center; min-height: 44px; }
+.f-daitai { font-weight: 700; }
+/* 送っている間：札が返り続ける（ボタンの字は道具が「送信しています」に替える） */
+form[data-okurichuu] .f-okuru { background: var(--ita); } form[data-okurichuu] .f-hako :is(input, textarea) { background: var(--rangai); color: var(--usu); }
+form[data-okurichuu] .f-okuru::after { content: ""; display: inline-block; width: 15px; height: 27px; margin-left: .8em; vertical-align: -7px; background: linear-gradient(transparent 12px, var(--ita) 0 15px, transparent 0), var(--akari); animation: matsu-fuda .9s cubic-bezier(.55, .06, .9, .5) infinite; }
+@keyframes matsu-fuda { 0% { transform: perspective(60px) rotateX(-88deg); } 45%, 100% { transform: perspective(60px) rotateX(0); } }
+/* 送れなかった：書いた内容は残る。何をすればよいかを、太い枠で */
+.m form[data-okurenai] .f-shirase { position: relative; margin-bottom: calc(var(--tan) * 4); padding: 14px 18px 14px 44px; box-shadow: inset 0 0 0 3px var(--sumi); } form[data-okurenai] .f-shirase::before { content: "▲"; position: absolute; left: 18px; }
+/* 書いている間：狭い画面では、貼りつく頭を引っこめる */
+@media (max-width: 1023px) { .hy { transition: translate .25s var(--tsuku); } html[data-kaiteiru] .hy { translate: 0 -110%; } }

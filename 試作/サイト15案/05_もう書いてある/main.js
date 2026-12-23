@@ -36,7 +36,7 @@ function kabeWo() {
 }
 function hakariWo() {                                             // 大きさが決まったら、組む
   const p = getComputedStyle(midashi);
-  kabe.fuchi = parseFloat(p.paddingLeft); kabe.soto = $('.ue').offsetHeight;
+  kabe.fuchi = parseFloat(p.paddingLeft); kabe.soto = $('.o-ue').offsetHeight;
   top.style.height = okuru ? `calc(100svh - var(--ue) + ${(retsu.length + hajime - 1) * OKURI}px)` : '';
   kabe.resize(); heki.style.setProperty('--kami', 672 / kabe.uchi);                              // 紙の幅に合わせる縮み（印刷用）
   if (joutai.i >= 0 && kaku.value !== moto[joutai.i]) kakikae(kaku.value, -1);
@@ -253,11 +253,5 @@ async function start(mae) {
   window.__ready = true;
 }
 addEventListener('resize', () => { if (!kabe) return; if (semaiKa() !== semai || okuru !== okuruKa()) { tojiru(); kabe.dispose(); kabeWo(); } else hakariWo(); shitaB.resize(semai); });
-// 狭い画面のメニュー
-const menyu = $('.menyu'), ue = $('.ue');
-const menyuWo = b => { menyu.setAttribute('aria-expanded', b); ue.classList.toggle('hiraku', b); };
-menyu.addEventListener('click', () => menyuWo(menyu.getAttribute('aria-expanded') !== 'true'));
-ue.addEventListener('keydown', e => { if (e.key === 'Escape') { menyuWo(false); menyu.focus(); } });
-document.addEventListener('click', e => { if (!ue.contains(e.target) || e.target.closest('nav a')) menyuWo(false); });
 window.claude?.hot?.snapshot?.(() => joutai);
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});

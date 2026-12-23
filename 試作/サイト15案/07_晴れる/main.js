@@ -2,7 +2,11 @@
 import { mado, TOKEI } from './mado.js';
 
 const $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [...o.querySelectorAll(s)];
-const html = document.documentElement, shizuka = matchMedia('(prefers-reduced-motion: reduce)').matches; if (shizuka) html.classList.add('shizuka');
+const html = document.documentElement, KS = window.KS, shizuka = !KS.ugoki(); if (shizuka) html.classList.add('shizuka');
+// 見ている途中で「動きを止める」を押したら、さわるか送るかした間だけ描く。止めた姿から動かすときは、開き直す
+let tometa = false, okiru = 0;
+document.addEventListener('ks:ugoki', () => { tometa = !KS.ugoki(); if (shizuka && !tometa) location.reload(); });
+for (const n of ['scroll', 'resize', 'pointermove', 'pointerdown', 'keydown', 'input']) addEventListener(n, () => { okiru = performance.now() + 1500; }, { passive: true });
 const nerai = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), naka = (a, b, t) => a + (b - a) * t, nada = t => (t = nerai(t), t * t * (3 - 2 * t));
 const kan = (u, a, b) => nerai((u - a) / (b - a));          // u が a から b へ進む間に、0→1
 const hosoi = () => innerWidth < 768;                       // スマホの組み
@@ -161,7 +165,7 @@ function kekka() {
 }
 // 光の中に落ちる、ガラスの水の影。くもった窓ほど多い
 function kageru() {
-  const tsuki = Math.floor(ima / TOKEI.shitatari), s0 = ima - tsuki * TOKEI.shitatari, nagare = tsuki && s0 < 5 && !shizuka ? s0 / 5 : -1;
+  const tsuki = Math.floor(ima / TOKEI.shitatari), s0 = ima - tsuki * TOKEI.shitatari, nagare = tsuki && s0 < 5 && !shizuka && !tometa ? s0 / 5 : -1;
   for (const { n, c, x } of kage) {
     const r = hako(n); if (r.bottom < 0 || r.top > innerHeight || !r.width) continue; const v = [...hareta].sort() + '|' + (r.width | 0) + '|' + nagare; if (c.dataset.v === v) continue; c.dataset.v = v;
     const i = $$('i', n), sw = 720 / n.clientWidth; c.width = 720; c.height = Math.round(n.clientHeight * sw); let z = 5; const ran = () => (z = z * 16807 % 2147483647) / 2147483647;
@@ -212,7 +216,7 @@ $('.utsusu2').addEventListener('click', ev => utsusu('佐藤健司公認会計�
 
 /* ================= 窓C：業務の3つの晴れ方と、代表の一枚窓 ================= */
 const okuri = $('.okuri'), butai = $('.butai'), ichimai = $('.ichimai'), utsuri = $('.utsuri');
-const ba = $$('.gyomu').map(e => ({ e, ima: $('.ima', e), dd: $('.ima dd', e), mezasu: $('.mezasu', e), soba: [$('.ninau', e), $(':scope>a', e)].filter(Boolean), h: $('h3', e) }));
+const ba = $$('.gyomu').map(e => ({ e, ima: $('.ima', e), dd: $('.ima dd', e), mezasu: $('.mezasu', e), soba: [$('.ninau', e), $('.t-rei', e), $(':scope>a', e)].filter(Boolean), h: $('h3', e) }));
 let C = null, us = null, bamen = -1;
 // 窓についた365の粒。置き場所はいつも同じ
 const tsuyu = (() => {
@@ -256,6 +260,11 @@ function ugokiC(dt) {
     miseru(g.ima, Math.min(kan(u, 3.33, 3.45), 1 - kan(ue, .06, .18)), null); const a = nada(kan(ue, .74, .97)); miseru(g.mezasu, a, (1 - a) * -H * .10); g.soba.forEach(e => miseru(e, kan(ue, .93, 1), null)); g.e.classList.toggle('ue', ue > .5); butai.style.setProperty('--h', ue * 100 + '%');
   }
 }
+// 記事から「ご相談の例」（#example-…）へ来たとき：その業務が晴れ終わった所まで送る
+document.addEventListener('ks:tobisaki', ev => {
+  const e = ev.detail, i = e && e.classList?.contains('t-rei') ? ba.findIndex(g => g.e.contains(e)) : -1; if (i < 0 || shizuka) return;
+  const r = hako(okuri); scrollTo({ top: scrollY + r.top + Math.max(1, r.height - butai.clientHeight) * [1.36, 3.09, 4.98][i] / 5, behavior: 'instant' });
+});
 function bashoC() {
   const vh = innerHeight, w = hako(okuri), a = hako(ichimai), saki = C.host === butai ? (w.bottom < -vh * .5 && a.top < vh * 1.8 ? ichimai : null) : (a.top > vh * 1.9 && w.bottom > -vh * .8 ? butai : null); if (!saki) return;
   C.host = saki; C.m.utsuru(saki); bamen = -1; us = null; if (saki === ichimai) { C.m.set({ na: 0, sui: null, ame: null, ue: 0, ake: null, mie: DAIHYO() }); C.m.G.length = 0; } else C.m.set({ mie: SORA_C() });
@@ -287,21 +296,12 @@ function tomeru() {
   Promise.all([m.yomi, document.fonts.ready]).then(egaku); addEventListener('resize', () => { clearTimeout(matsu); matsu = setTimeout(egaku, 240); });
 }
 
-/* ================= 札と扉と、壁の光 ================= */
-const menOf = $$('[data-iro]'), hiraku = $('.hiraku'), menu = $('.menu'), nijimi = $$('.nijimi');
-let yMae = scrollY;
-const iroAt = y => { let k = 'mado'; for (const e of menOf) { const r = hako(e); if (r.top <= y && r.bottom > y) k = e.dataset.iro; } return k === 'kabe'; };
-function okutta() {
-  const y = scrollY, vh = innerHeight, d = y - yMae; if (Math.abs(d) > 4 || y < 80) { html.classList.toggle('saguru', d > 0 && y > 120 && !menu.classList.contains('aku')); yMae = y; }
-  html.classList.toggle('kabe-ni', iroAt(44)); html.classList.toggle('tobira-kabe', iroAt(hosoi() ? vh - 48 : vh / 2));
-  const t = hako($('.tobira2')); html.classList.toggle('ato', t.top < vh && t.bottom > 0);
+/* ================= 壁の光 ================= */
+const nijimi = $$('.nijimi');
+function okutta() {                                         // 頭とメニューと窓口は、js/kihon.js が受け持つ
+  const vh = innerHeight;
   if (!shizuka) for (const n of nijimi) { const r = hako(n.parentNode); if (r.top < vh && r.bottom > 0) n.style.setProperty('--p', kan(vh - r.top, 0, vh + r.height).toFixed(4)); }
 }
-function akeru(v) { menu.classList.toggle('aku', v); hiraku.setAttribute('aria-expanded', v); }
-hiraku.addEventListener('click', () => akeru(!menu.classList.contains('aku')));
-addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('aku')) { akeru(false); hiraku.focus(); } });
-document.addEventListener('pointerdown', e => { if (!e.target.closest('nav')) akeru(false); });
-document.addEventListener('focusin', e => { html.classList.remove('saguru'); if (!e.target.closest('nav')) akeru(false); });
 addEventListener('scroll', okutta, { passive: true });
 
 /* ================= 1本のコマ送り ================= */
@@ -316,7 +316,7 @@ function koma(dt, egaku = true, sugita = dt) {
   for (const w of madoguchi) {
     const r = hako(w.host); if (r.bottom < -30 || r.top > innerHeight + 30) continue;
     // 動きを減らす設定では、窓の時計を止める
-    const s = shizuka ? 0 : ima - w.saigo; w.saigo = ima; w.ugoki?.(dt); w.m.basho(r.left + w.host.clientLeft, r.top + w.host.clientTop);
+    const s = shizuka || tometa ? 0 : ima - w.saigo; w.saigo = ima; w.ugoki?.(dt); w.m.basho(r.left + w.host.clientLeft, r.top + w.host.clientTop);
     const e = w.m.tick(dt, egaku, s); if (e) w.host.classList.add('eari');
     if (e && w.utsusu) { w.utsusu = false; const c = utsuri; if (c.width !== 480) { c.width = 480; c.height = Math.round(480 * w.m.H / w.m.W); } w.m.sora(c.getContext('2d')); }
   }
@@ -324,7 +324,7 @@ function koma(dt, egaku = true, sugita = dt) {
 // 重い機械では、まず画素を減らし、それでも重ければ描く回数を減らす
 let kazu = 0, goukei = 0, aida = 0, tamari = 0;
 function loop(t) {
-  const s = Math.max(0, (t - mae) / 1000); mae = t; requestAnimationFrame(loop); if (window.__manual) return;
+  const s = Math.max(0, (t - mae) / 1000); mae = t; requestAnimationFrame(loop); if (window.__manual || tometa && t > okiru) return;
   if (s < .8) { kazu++; goukei += s; if (kazu === (aida ? 60 : 24)) { const h = goukei / kazu; kazu = goukei = 0; if (h > .11) aida = .30; else if (h > .024) for (const w of madoguchi) if (w.m.O.bairitsu > 1) { w.m.O.bairitsu = Math.max(1, w.m.O.bairitsu * .82); if (w.m.resize()) w.sunda?.(); } } }
   tamari += s; if (tamari < aida) return; koma(Math.min(aida ? .12 : .05, tamari), true, tamari); tamari = 0;
 }

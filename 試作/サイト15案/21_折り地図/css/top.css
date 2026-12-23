@@ -1,0 +1,121 @@
+/* トップだけの組み方。幕（.maku）は、送った分だけ紙がひらく長い場面。中の .butai が画面に留まる */
+main.t { isolation: isolate; overflow-x: clip }
+.t { --w: calc((min(100vw, 1680px) - 2 * var(--yo) - 16px) / 12) }
+.maku { position: relative; color: #fff; background: var(--enji) }
+.js .maku { height: 290vh; height: 290svh }
+.js.hira .maku { height: auto }
+.butai { position: relative; min-height: 100vh; min-height: 100svh; background: radial-gradient(120% 130% at 20% 6%, #78283f 0, var(--enji) 48%, var(--enji-fuka) 100%) }
+.js:not(.hira) .butai { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip }
+.butai::before { content: ""; position: absolute; inset: 0; background: rgba(30, 2, 11, .5); opacity: var(--kura, 0) }
+.js[data-p=index]:not(.makuato):not(.hira) .atama { background: none; box-shadow: none } .js[data-p=index]:not(.makuato):not(.hira) .atama::after { opacity: 0 }
+.maku::after { content: ""; position: absolute; z-index: 7; left: 0; right: 0; bottom: -1px; height: calc(var(--nana) * var(--w)); background: var(--kami); -webkit-mask: var(--zig-ue) var(--hashi) 0 / calc(2 * var(--w)) 100% repeat-x; mask: var(--zig-ue) var(--hashi) 0 / calc(2 * var(--w)) 100% repeat-x; pointer-events: none }
+.butai .ori-cv { z-index: 2 }
+.maku-mon { position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 620px; display: grid; grid-template-columns: minmax(0, 1fr) repeat(12, var(--w)) minmax(0, 1fr); grid-template-rows: auto 1fr auto; padding: calc(var(--atama) + 5.5vh) 0 max(40px, 5.6vh) }
+.maku-dai { grid-column: 2 / -2; font-weight: 200 }
+.maku-ko { display: block; font-size: clamp(18px, 1.75vw, 30px); font-weight: 300; line-height: 1.5; color: #f6e9ed }
+.maku-oo { display: block; font-size: min(11.6vw, 21.5vh, 196px); line-height: 1.16; margin: .1em 0 0 -.05em; letter-spacing: -.01em }
+.maku-oo .nb { display: table }
+.maku-hidari { grid-column: 2 / span 5; grid-row: 3; align-self: end }
+.maku-lead { font-size: 18px; line-height: 1.9; color: #fbf4f6 }
+.maku-osu { margin-top: 24px; display: flex; align-items: center; gap: 36px }
+.maku-tsugi { display: inline-flex; align-items: center; min-height: 48px; font-size: 17px }
+.maku-migi { grid-column: 8 / span 6; grid-row: 3; align-self: end }
+.maku-nani { display: grid; grid-template-columns: repeat(3, 1fr) }
+.maku-nani a { display: flex; align-items: center; min-height: 60px; font-size: clamp(17px, 1.4vw, 22px); text-decoration: none; border-top: 1px solid rgba(255, 255, 255, .42) }
+.maku-hito { font-size: 15px; line-height: 1.8; color: var(--ura); display: flex; flex-wrap: wrap; gap: 0 2em; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .42) }
+.maku-tsutsumi { position: absolute; z-index: 2; width: min(34vw, 57vh, 560px); aspect-ratio: 1; left: calc(50% + 2.9 * var(--w)); top: 41.5vh; top: 41.5svh; translate: -50% -50%; pointer-events: none }
+.maku-tsutsumi img { position: absolute; left: -30%; top: -30%; width: 160%; max-width: none; height: 160% }
+.butai .tsumami { z-index: 6; left: calc(50% + 2.9 * var(--w) + (var(--tx, 72%) - 50%)); top: 50% }
+.maku-tsumami { --bw: min(34vw, 57vh, 560px); left: calc(50% + 2.9 * var(--w) + (var(--tx) - .5) * var(--bw)) !important; top: calc(41.5% + (var(--ty) - .5) * var(--bw)) !important }
+.js:not(.hira) .maku-tsumami.ugoku { left: 0 !important; top: 0 !important }
+.maku-tsumami > span { font-size: 16px; left: calc(50% + var(--bw) * .19); top: 50%; transform: none; margin-top: 4px }
+.maku-tsumami > span::before { content: ""; position: absolute; right: 100%; bottom: -1px; width: calc(var(--bw) * .16); height: 1px; background: rgba(255, 255, 255, .5); transform-origin: 100% 50%; transform: rotate(12deg) }      /* 角から名札への引き出し線 */
+.maku-tsumami.hirakikake > span { opacity: 0 }
+.hiraita .maku-tsumami > span { opacity: 0 }
+html[data-p=index] .tobira { transition: opacity var(--ko), visibility 0s, --kado var(--chu) var(--haru) }
+html[data-p=index]:not(.susunda) .tobira { opacity: 0; visibility: hidden } html[data-p=index].susunda .tobira { transition-delay: .26s, .26s, 0s }      /* 先に「メニュー」が場所をあけ、そのあとに扉が出る */
+/* 最初の画面には、相談の入口がもう1つある。頭の扉が出るときに、並びが左へ寄って場所をあける */
+html[data-p=index] :is(.atama-nav, .atama-menyu) { transition: transform var(--chu) var(--haru) } html[data-p=index]:not(.susunda) :is(.atama-nav, .atama-menyu) { transform: translateX(var(--tobi, 158px)); transition-delay: .16s }
+/* ひらいた1枚 */
+.butai .nittei { --haba: min(calc(12 * var(--w)), calc((100vh - 118px) * 12 / 6.35)); --haba: min(calc(12 * var(--w)), calc((100svh - 118px) * 12 / 6.35)); z-index: 3 }
+.js:not(.hira) .butai .nittei { position: absolute; left: 50%; top: calc(50% + 24px); translate: -50% -50% }
+.js.hira .butai .nittei, html:not(.js) .butai .nittei { visibility: visible; margin: calc(var(--w) * .3 + 12px) auto 0; padding: 0; background: var(--enji-omo); outline: calc(var(--w) * .3) solid var(--enji-omo) }
+.js.hira .butai, html:not(.js) .butai { padding-bottom: calc(var(--w) * 1.2 + 40px) }
+.js.hira .maku-tsumami, html:not(.js) .maku-tsumami { display: none }
+@media screen and (max-width: 1199px) { .butai .nittei { --haba: min(calc(100vw - 2 * var(--yo) - 8px), 720px); --v: min(60px, calc((100vh - 84px) / 15.4)); --v: min(60px, calc((100svh - 84px) / 15.4)) } }
+
+/* ---- 幕のあと ---- */
+.t-dan { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) repeat(12, var(--w)) minmax(0, 1fr); padding: calc(var(--w) * 1.1 + 24px) 0 }
+.t-dan > * { grid-column: 2 / -2; min-width: 0 }
+.t-dan h2 { font-size: clamp(34px, 4.6vw, 76px); font-weight: 200; line-height: 1.25 }
+.t-iku { display: flex; flex-wrap: wrap; gap: 4px 30px } .t-iku a { display: inline-flex; align-items: center; min-height: 44px }
+/* 業務3つ：1枚の紙の、となり合う3つの面 */
+.t-san { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: calc(var(--w) * .5); --sa: calc(4 * var(--w) * var(--nana)) }
+.t-men { position: relative; z-index: 0; color: #fff; padding: calc(var(--sa) + 24px) 36px calc(var(--sa) + 30px); display: grid; align-content: start; grid-template-rows: auto auto auto }
+.t-men::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(97deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, 0) 34%), #7a2842; clip-path: polygon(0 var(--sa), 100% 0, 100% calc(100% - var(--sa)), 0 100%) }
+.t-men:nth-child(2)::before { background: linear-gradient(83deg, rgba(38, 3, 15, .34), rgba(38, 3, 15, 0) 40%), #641d35; clip-path: polygon(0 0, 100% var(--sa), 100% 100%, 0 calc(100% - var(--sa))) }
+.t-men a, .t-men dt { color: #fff }
+.t-men a { text-decoration-color: rgba(255, 255, 255, .45) }
+.t-men h3 { font-size: clamp(24px, 2.3vw, 36px); margin-bottom: 24px }
+.t-men dl > div { padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .28) }
+.t-men dt { font-size: 14px; color: var(--ura) } .t-men dd { font-size: 17px; line-height: 1.7 }
+.t-men .t-iku { margin-top: 12px }
+.t-men .t-rei > summary { border-top: 1px solid rgba(255, 255, 255, .28); color: #fff; font-size: 15px } .t-men .t-rei > summary::after { background: linear-gradient(135deg, #fff, var(--ura) 34%, #b98a99 49%, transparent 50.5%); --kado: 14px }
+.t-men .t-rei-michi { color: var(--ura) } .t-men .t-rei-soudan { color: var(--sumi); background: var(--ura-usu) } .t-men .t-rei-soudan a { color: var(--enji) }
+.t-hoka { display: grid; grid-template-columns: subgrid; margin-top: calc(var(--w) * .7) }
+.t-hoka h3 { grid-column: span 4; font-size: 27px }
+.t-hoka ul { grid-column: span 8; columns: 2; column-gap: calc(.5 * var(--w)); border-top: 1px solid var(--sen) }
+.t-hoka li { break-inside: avoid; border-bottom: 1px solid var(--sen) } .t-hoka li a { display: block; padding: 14px 0; line-height: 1.6; text-decoration: none }
+.t-hoka .t-iku { grid-column: 5 / span 8; margin-top: 14px }
+.t-kimeru { font-size: clamp(27px, 3.4vw, 54px); font-weight: 200; line-height: 1.5; font-feature-settings: "palt"; margin-top: calc(var(--w) * .8) }
+/* 成果物：それぞれのページの、本物の包み */
+/* 帯の上下の縁も、折り目の通りに山と谷でつながる */
+.t-samples, .t-auditor { isolation: isolate } .t-samples::before, .t-auditor::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--nana) * var(--w) * -1) 0; background: var(--obi); -webkit-mask: var(--zig-ue) var(--hashi) 0 / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, var(--zig-shita) var(--hashi) 100% / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, linear-gradient(#000, #000) 0 50% / 100% calc(100% - 2 * var(--nana) * var(--w) + 3px) no-repeat; mask: var(--zig-ue) var(--hashi) 0 / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, var(--zig-shita) var(--hashi) 100% / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, linear-gradient(#000, #000) 0 50% / 100% calc(100% - 2 * var(--nana) * var(--w) + 3px) no-repeat }
+.t-samples { --obi: radial-gradient(90% 150% at 20% 0, #74263e 0, var(--enji) 55%, #4f1429 100%); background: linear-gradient(transparent, transparent); color: #fff } .t-samples a { color: #fff; font-size: clamp(22px, 2vw, 32px); font-weight: 300; text-decoration-color: rgba(255, 255, 255, .45) }
+.t-samples .t-mae { grid-column: 2 / span 4 } .t-samples ul { grid-column: 7 / span 7; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--w) }
+.t-samples li { min-width: 0 } .t-samples li img { display: block; width: 150%; max-width: none; margin: -25% -25% -20% }
+.t-samples li p { color: var(--ura); margin-top: 6px }
+.t-flow h2 { grid-column: 2 / span 4 } .t-flow .b-dan { grid-column: 6 / span 8 } .t-flow .t-iku { grid-column: 6 / span 8; margin-top: 24px } .t-flow h3 { font-size: 24px; margin-bottom: 8px } .t-flow .b-dan > li { padding-left: calc(2 * var(--w)) } .t-flow .k-toki { max-width: calc(1.9 * var(--w)) }
+.t-about { align-items: end } .t-about img { grid-column: 2 / span 5; width: 100%; height: auto } .t-hito { grid-column: 8 / span 6 } .t-koto { font-size: clamp(23px, 2.3vw, 36px); font-weight: 300; line-height: 1.7; font-feature-settings: "palt"; margin-bottom: 1em } .t-na { font-size: 26px; font-weight: 300 } .t-na small, .t-yaku { font-size: 14px; color: var(--sumi2); margin: 0 1em 0 0 } .t-na small { margin: 0 0 0 1em }
+.t-auditor { --obi: linear-gradient(var(--men), var(--men)); background: linear-gradient(var(--men), var(--men)) } .t-auditor h2 { grid-column: 2 / span 5 } .t-auditor > div { grid-column: 8 / span 6 }
+.t-notes h2 { grid-column: 2 / span 4 } .t-notes ul, .t-notes .t-iku { grid-column: 6 / span 8 } .t-notes .t-iku { margin-top: 18px } .t-notes .s-dai { font-size: 20px }
+.t-contact { background: radial-gradient(120% 130% at 20% 6%, #78283f 0, var(--enji) 48%, var(--enji-fuka) 100%); color: #fff; padding-bottom: calc(var(--w) * 1.4 + 40px) } .t-contact > p { margin-top: 18px }
+.t-kaku { background: var(--kami); color: var(--sumi); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0 18px; padding: 26px 30px; margin: 42px 0 18px; box-shadow: var(--kage); font-size: clamp(18px, 1.7vw, 26px); font-weight: 300 }
+.t-kaku input { border: 0; border-bottom: 1px solid var(--sumi2); min-height: 52px; background: none; min-width: 0; caret-color: var(--enji); border-radius: 0 } .t-kaku input:focus { outline: 0; box-shadow: inset 0 -2px 0 var(--enji) }
+.t-utsusu { min-width: 44px; min-height: 44px; font-size: 15px; color: var(--enji) } .t-utsusu span { border-bottom: 1px solid currentColor }
+.t-osu { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px } .t-ato { color: var(--ura); font-size: 15px }
+
+@media (max-width: 1099px) {
+  .t { --w: calc((100vw - 2 * var(--yo) - 1px) / 12) }
+  .maku-migi { grid-column: 2 / -2 } .maku-hidari { grid-column: 2 / -2; grid-row: 4; margin-top: 18px } .maku-mon { grid-template-rows: auto 1fr auto auto }
+  .maku-oo { font-size: min(16vw, 15vh) }
+  .maku-tsumami > span { left: auto; right: calc(50% - (1 - var(--tx)) * var(--bw)); top: calc(50% + (.9 - var(--ty)) * var(--bw)); margin: 0 } .js .maku-tsumami.ugoku > span { top: calc(50% + var(--ny, 90px)) } .maku-tsumami > span::before { content: none }
+  .maku-tsutsumi { width: min(50vw, 30vh); left: 68%; top: 55.5vh; top: 55.5svh } .maku-tsumami { --bw: min(50vw, 30vh); left: calc(68% + (var(--tx) - .5) * var(--bw)) !important; top: calc(55.5% + (var(--ty) - .5) * var(--bw)) !important }
+  .t-hoka h3, .t-hoka ul, .t-hoka .t-iku, .t-flow :is(h2, .b-dan, .t-iku), .t-auditor h2, .t-auditor > div, .t-notes :is(h2, ul, .t-iku), .t-samples :is(.t-mae, ul) { grid-column: 2 / -2 } .t-hoka ul, .t-flow .b-dan, .t-auditor > div, .t-notes ul { margin-top: 24px }
+}
+@media (min-width: 700px) and (max-width: 1099px) and (orientation: landscape) {      /* 横に持ったタブレット：題の右に置く */
+  .maku-tsutsumi { width: min(32vw, 40vh); left: 80%; top: 37vh; top: 37svh } .maku-tsumami { --bw: min(32vw, 40vh); left: calc(80% + (var(--tx) - .5) * var(--bw)) !important; top: calc(37% + (var(--ty) - .5) * var(--bw)) !important }
+}
+@media (max-width: 699px) {
+  html[data-p=index] { --tobi: 124px } .maku-tsumami > span { font-size: 15px }
+  .maku-mon { padding: 70px 0 18px; min-height: 0 } .maku-ko { font-size: 16px } .maku-oo { font-size: min(17.6vw, 12.6vh); margin-top: 2px }
+  .maku-tsutsumi { width: min(66vw, 31vh); left: 62%; top: 43vh; top: 43svh } .maku-tsumami { --bw: min(66vw, 31vh); left: calc(62% + (var(--tx) - .5) * var(--bw)) !important; top: calc(43% + (var(--ty) - .5) * var(--bw)) !important }
+  .maku-nani a { min-height: 44px; font-size: 14px; letter-spacing: -.02em } .maku-hito { font-size: 13px; line-height: 1.6; padding-top: 8px; gap: 0 1.2em }
+  .maku-lead { font-size: 15px; line-height: 1.75 } .maku-osu { margin-top: 12px; gap: 24px } .maku-osu .osu { min-height: 54px } .maku-hidari { margin-top: 10px }
+  .t-dan { padding: 72px 0 } .t-san { grid-template-columns: 1fr } .t-men, .t-men:nth-child(2) { padding: 36px 24px 34px } .t-men::before { clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%) } .t-men:nth-child(2)::before { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%) }
+  .t-hoka ul { columns: 1 } .t-samples ul { grid-template-columns: 1fr } .t-samples li img { width: 110%; margin: -14% 0 -18% -5% }
+  .t-about img { grid-column: 2 / span 9 } .t-hito { grid-column: 2 / -2; margin-top: 30px } .t-flow .b-dan > li { padding-left: 0 } .t-flow .k-toki { position: static; max-width: none; margin-bottom: 6px } .t-flow .k-toki br { display: none }
+  .t-kaku { grid-template-columns: 1fr auto; padding: 20px } .t-kaku label { grid-column: 1 / -1 }
+}
+/* 印刷：1枚目に題、2枚目に日程（A4横・折り線つき）、そのあとに業務の中身 */
+@media print {
+  .t { --w: 14.6mm } main.t { overflow: visible }
+  .maku, .js .maku { height: auto; background: none } .butai, .js:not(.hira) .butai { position: static; height: auto; min-height: 0; background: none; overflow: visible } .maku-tsutsumi, .maku-tsumami, .butai .ori-cv, .maku::after, .t-samples::before, .t-auditor::before, .t-men::before, .t-kaku, .t-contact .t-osu { display: none !important }
+  .maku-mon { display: block; height: auto; min-height: 0; padding: 34mm 0 0; opacity: 1 !important; visibility: visible !important } .maku-ko { font-size: 13pt } .maku-oo { font-size: 58pt } .maku-migi { margin-top: 40mm } .maku-nani a { border-color: #b98a99 } .maku-hito { border-color: #b98a99; font-size: 10pt } .maku-hidari { margin-top: 6mm } .maku-lead { font-size: 11pt } .maku-osu { display: none }
+  .js:not(.hira) .butai .nittei, .js.hira .butai .nittei, html:not(.js) .butai .nittei { position: relative; left: 0; top: 0; translate: none; margin: 0; background: none; outline: 0 }
+  .t-dan { display: block; padding: 0 0 11mm; background: none !important; break-inside: auto } .t-dan h2 { font-size: 20pt; font-weight: 300; margin-bottom: 4mm; break-after: avoid }
+  .t-san { grid-template-columns: repeat(3, 1fr); gap: 0 7mm; margin: 0 } .t-men, .t-men:nth-child(2) { padding: 0; break-inside: avoid } .t-men h3 { font-size: 13pt; margin-bottom: 2mm } .t-men dt { font-size: 8pt } .t-men dd { font-size: 9.5pt } .t-men dl > div, .t-men .t-rei > summary { border-color: #ccc; padding: 2mm 0 } .t-men :is(p, li, a, summary) { font-size: 8.5pt }
+  .t-hoka { display: block; margin-top: 8mm } .t-hoka h3 { font-size: 13pt; margin-bottom: 2mm; break-after: avoid } .t-hoka ul { columns: 1; break-inside: avoid; display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm } .t-hoka li a { padding: 1.6mm 0; font-size: 9.5pt }
+  .t-kimeru { font-size: 15pt; font-weight: 400; margin-top: 8mm } .t-samples ul { grid-template-columns: 1fr 1fr; gap: 0 10mm } .t-samples li { break-inside: avoid } .t-samples li img { width: 62mm; margin: -9mm 0 -7mm -6mm } .t-samples a { font-size: 12pt }
+  .t-flow .b-dan > li { padding-left: calc(2 * var(--w)) } .t-flow h3 { font-size: 12pt; margin: 0 } .t-about { display: grid; grid-template-columns: 52mm 1fr; gap: 0 9mm; break-inside: avoid } .t-about img { grid-column: 1 } .t-about .t-hito { grid-column: 2 } .t-koto { font-size: 14pt } .t-notes .s-dai { font-size: 11pt }
+}

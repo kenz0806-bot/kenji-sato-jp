@@ -1,0 +1,74 @@
+/* 1年の日程の紙（中身は js/nittei.js）。寸法は、1面の幅 --u と高さ --v だけから出る
+   1面に7字。作業の名は必ず列の頭から始まるので、どの字も折り目にかからない */
+.nittei { --retsu: 12; --dan: 5; --muki: tate; --u: calc(var(--haba) / 12); --v: calc(var(--u) * var(--tate, 1.27)); --g: calc(var(--v) * .5 - var(--u) * .4); --ue: calc(var(--v) * .4215 - var(--u) * .5353); position: relative; width: var(--haba); height: calc(5 * var(--v)); font-size: calc(var(--u) / 7.15); line-height: calc(var(--u) * .2); letter-spacing: 0; white-space: nowrap; color: #fff }
+.nittei :is(p, li, h2, h3) { text-wrap: nowrap }
+.nittei h2, .nittei h3, .nittei b { font-feature-settings: normal; word-break: normal }
+.n-tsuki li { position: absolute; top: 0; left: calc(var(--c) * var(--u)); width: var(--u); height: calc(var(--v) * .9); padding: calc(var(--u) * .24 + var(--ue)) 0 0 calc(var(--u) * .08); color: var(--n-usu, #ecd9df); cursor: pointer }
+.n-tsuki b { font-size: calc(var(--u) * .44); font-weight: 200; line-height: 1; color: var(--n-koi, #fff) }
+.n-tsuki .n-nen { position: absolute; top: calc(var(--u) * .045 + var(--ue)); left: calc(var(--u) * .08) }
+.n-tsuki .ki b { font-weight: 400 }
+.n-matsu { position: absolute; left: calc(var(--u) * .08); top: calc(var(--u) * .74 + var(--ue)); color: var(--n-koi, #fff); font-weight: 500 }
+.n-tsuki li::after { content: ""; position: absolute; left: calc(var(--u) * .08); width: 0; top: calc(var(--u) * .7 + var(--ue)); height: 1px; background: #fff; transition: width .55s var(--haru) }
+@media (hover: hover) { .n-tsuki li:not(.ki):hover::after { width: calc(var(--u) * .5) } }
+.n-kimatsu { position: absolute; left: calc(9 * var(--u) - 1px); top: 0; bottom: 0; width: 2px } .n-kimatsu > i, .n-kyou > i { position: absolute; left: 0; width: 100%; background: var(--n-koi, #fff) }
+.n-kyou { position: absolute; left: calc(var(--x) * var(--u)); top: 0; bottom: 0; width: 1px } .n-kyou > i { background: var(--n-sen, rgba(255, 255, 255, .42)) } .n-kyou > i:first-child { background: var(--n-usu, #ecd9df) }
+.n-kyou span { position: absolute; top: calc(var(--u) * .045 + var(--ue)); left: calc(var(--u) * .06); color: var(--n-koi, #fff) }
+.n-kyou.hidari span { left: auto; right: calc(var(--u) * .06) }
+.n-dan { position: absolute; left: 0; top: calc(var(--j) * var(--v) + var(--g)); width: 100% }
+.n-dan:nth-of-type(4) { --g: calc(var(--v) * .5 - var(--u) * .515) }
+.n-dan h3 { position: absolute; left: calc(var(--h) * var(--u) + var(--u) * .08); font: inherit; font-weight: 500; color: var(--n-koi, #fff) }
+.n-dan li { position: relative; margin-left: calc(var(--c) * var(--u)); height: calc(var(--u) * .2) }
+.n-dan time { position: absolute; left: calc(var(--u) * .08); color: var(--n-usu, #ecd9df) }
+.n-dan .n-na { position: absolute; left: calc(var(--u) * 1.014) }
+.n-ten { position: absolute; left: calc((var(--t, var(--x)) - var(--c)) * var(--u) - var(--u) * .04); top: calc(var(--u) * .06); width: calc(var(--u) * .08); height: calc(var(--u) * .08); border-radius: 50%; background: var(--n-koi, #fff) }
+.yasumi .n-ten, .n-rei .n-ten { background: transparent; border: 1.5px solid var(--n-koi, #fff) }
+.n-owari { border-radius: 0; width: 2px; background: transparent }
+.n-sen, .n-mae { position: absolute; top: calc(var(--u) * .1 - .5px); height: 1px; background: var(--n-sen, rgba(255, 255, 255, .42)) }
+.n-sen { left: calc(var(--u) * (1.05 + var(--n) / 7)); right: auto; width: calc(var(--u) * (var(--x) - var(--c) - 1.13 - var(--n) / 7)) }
+.n-mae { left: calc((var(--m) - var(--c)) * var(--u)); width: calc((var(--c) - var(--m) - .04) * var(--u)) }
+/* 左の空いた面：題と、決算月 */
+.n-te { position: absolute; left: calc(var(--u) * .08); top: calc(2 * var(--v)); width: calc(3.9 * var(--u)); height: calc(3 * var(--v)) }
+.n-te h2 { position: absolute; top: calc(var(--v) * .5 - var(--u) * .32); font-size: calc(var(--u) * .5); font-weight: 200; line-height: calc(var(--u) * .64) }
+.n-erabu { position: absolute; top: calc(var(--v) * 1.5 - var(--u) * .3); left: 0; display: flex; align-items: center; gap: calc(var(--u) * .16); min-height: calc(var(--u) * .6) }
+.n-ban { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 calc(var(--u) * .34) 0 calc(var(--u) * .14); border-bottom: 1px solid #fff; font-size: calc(var(--u) * .3); font-weight: 300; line-height: 1.2 }
+.n-ban::after { content: ""; position: absolute; right: 0; bottom: 0; width: 13px; height: 13px; background: linear-gradient(135deg, #fff, var(--ura) 34%, #cfb3bc 50%, transparent 50.5%) }
+.n-ban select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 17px; cursor: pointer; color: var(--sumi); background: #fff }
+.n-ban:has(select:focus-visible) { outline: 2px solid #fff; outline-offset: 4px }
+.n-soe { position: absolute; top: calc(var(--v) * 2 + var(--g)); left: 0; color: var(--ura) }
+.n-utsusu { position: absolute; top: calc(var(--v) * 2 + var(--g) + var(--u) * .3); left: 0; min-height: 44px; min-width: 44px; text-align: left; line-height: 1.4; font-size: max(14px, calc(var(--u) / 7)) }
+.n-utsusu span { border-bottom: 1px solid rgba(255, 255, 255, .6); padding-bottom: 2px }
+.n-rei { position: absolute; left: calc(var(--u) * 2.08); top: calc(4 * var(--v) + var(--g) + var(--u) * .4); padding-left: calc(var(--u) * .16); color: var(--n-usu, #ecd9df) }
+.n-rei .n-ten { left: 0 }
+.n-ori { display: none }
+
+/* 期末からの13週（1199px まで）。横の折り目がまっすぐな紙。上の1段で決算月、下の1段で写す */
+@media screen and (max-width: 1199px) {
+  .nittei { --retsu: 4; --dan: 15; --muki: yoko; --u: calc(var(--haba) / 4); height: calc(15 * var(--v)); font-size: min(calc(var(--u) / 6.2), 18px); line-height: 1.32 }
+  .n-shuu li { position: absolute; left: 0; right: 0; top: calc((var(--k) + 1) * var(--v)); height: var(--v); display: grid; align-content: center }
+  .n-shuu p { display: flex; align-items: center }
+  /* 日付は1列目の中に収め、作業の名は、ジグザグの折り目を越えた所から始める */
+  .n-shuu time, .n-shuu .n-aida { width: calc(var(--u) + var(--v) * .21256 + 3px); padding-left: 7px; font-size: min(calc(var(--u) / 6.75), 16px); color: #ecd9df; flex: none }
+  .n-shuu .n-na { font-size: min(calc(var(--u) / 5.6), 18px) }
+  .n-shuu .n-aida { width: auto; opacity: .82 }
+  .n-shuu .n-ten { position: static; width: 9px; height: 9px; margin-left: 8px; flex: none }
+  .n-te { left: 0; right: 0; top: 0; width: auto; height: 100%; pointer-events: none }
+  .n-te > * { pointer-events: auto }
+  .n-te h2 { top: 0; left: 8px; font-size: min(calc(var(--v) * .62), 34px); line-height: var(--v) }
+  .n-erabu { top: 0; left: auto; right: 10px; height: var(--v); min-height: 0; gap: 10px }
+  .n-ban { min-height: min(44px, var(--v)); font-size: 22px; padding: 0 26px 0 8px }
+  .n-soe { top: auto; bottom: 0; left: 8px; line-height: var(--v); font-size: 13px }
+  .n-utsusu { top: auto; bottom: calc((var(--v) - 44px) / 2); left: auto; right: 46px; font-size: 15px }
+  .n-rei { display: none }
+}
+/* 印刷：A4横の1枚。線のとおりに折ると、角を1か所引くだけでひらく（実線＝山、破線＝谷） */
+@media print {
+  .nittei { --haba: 297mm; --tate: 1.69697; --n-koi: #471226; --n-usu: #641d35; --n-sen: #b98a99; --u: 24.75mm; --v: 42mm; width: 297mm; height: 209.6mm; color: #471226; visibility: visible !important; page: nittei; break-before: page; break-after: page; overflow: clip; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: none }
+  .nittei .n-ori { display: block; position: absolute; inset: 0; width: 297mm; height: 210mm; fill: none; stroke: #b98a99; stroke-width: .2 }
+  .nittei .n-ori .tani { stroke-dasharray: 1.6 1.2 }
+  .nittei { isolation: isolate } .nittei .n-ori { z-index: -1 }
+  /* 刷れない紙の端から7mm入れる。題は1面に2字、注は1面に8字で組み直すので、折り目は字の間を通る */
+  .n-te { left: calc(var(--u) * .3) } .n-te h2 { color: #641d35; font-size: calc(var(--u) * .34); font-weight: 300 } .n-soe { color: #641d35; font-size: calc(var(--u) * .125) } .n-erabu .n-ban { position: absolute; left: calc(var(--u) * .78) }
+  .n-tsuki li:first-child { padding-left: calc(var(--u) * .28) } .n-tsuki li:first-child .n-nen, .n-dan:first-of-type h3 { left: calc(var(--u) * .28) }
+  .n-ban { border: 0; padding: 0 } .n-ban::after, .n-utsusu { display: none } .n-tsuki li { cursor: auto }
+  @page nittei { size: A4 landscape; margin: 0 }
+}

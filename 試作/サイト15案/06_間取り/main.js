@@ -108,8 +108,8 @@ function egaku(hajime) {                                                        
   [...heya.children].forEach((b, i) => { $('.fuda', b).textContent = namae(t[i]); b.setAttribute('aria-label', `${n.shigoto[i]}　${namae(t[i])}`); });
   [...dhyo.children].forEach((r, i) => { const f = $('input', r); if (document.activeElement !== f) f.value = S.namae[t[i]] ?? ''; f.setAttribute('aria-label', n.shigoto[i] + 'の担当の名前'); r.children[2].textContent = tsugi(i); });
   heimenwoKaku(); const y = yobina(); dna.innerHTML = y.replace(/(.+)、(.+)/, '<span class="nb">$1、</span><span class="nb">$2</span>'); dmado.hidden = !bunten().some(g => g.length > 1); const m = madoNoHeya() >= 0; dna.classList.toggle('nagai', m); dmado.setAttribute('aria-pressed', m); dmado.textContent = m ? '窓をはずす' : '窓をつける';
-  $('#d-tashika').innerHTML = [...(m ? [MADO] : []), ...n.bun].map(b => `<p>${nb(b)}</p>`).join('') + `<a class="sen" href="${SITE}${m ? 'subsidiary-closing.html' : n.moto}" target="_blank" rel="noopener"><span>${nb(m ? NAGARE.okane.dai : n.dai)}</span></a>`;
-  $('.d-soudan').href = SITE + n.saki; if (!hajime) dlive.textContent = `${y}。${t.map((p, i) => `${n.shigoto[i]}は${namae(p)}`).join('、')}。`;
+  $('#d-tashika').innerHTML = [...(m ? [MADO] : []), ...n.bun].map(b => `<p>${nb(b)}</p>`).join('') + `<a class="sen" href="${m ? 'subsidiary-closing.html' : n.moto}"><span>${nb(m ? NAGARE.okane.dai : n.dai)}</span></a>`;
+  $('.d-soudan').href = n.saki; if (!hajime) dlive.textContent = `${y}。${t.map((p, i) => `${n.shigoto[i]}は${namae(p)}`).join('、')}。`;
 }
 $$('.d-nagare button').forEach((b, i, A) => {
   const erabu = () => { S.nagare = b.dataset.n; kumikae(); };
@@ -156,14 +156,6 @@ $('.d-utsusu').addEventListener('click', () => {
 });
 const q = $('#q'); q.addEventListener('input', () => { S.bun = q.value; });
 $('#hitokoto').addEventListener('submit', e => { e.preventDefault(); if (!q.value.trim()) return q.focus(); utsusu('佐藤健司公認会計士事務所がいれば、' + q.value.trim(), $('.q-utsushita'), () => q.select()); });
-
-// ---------------------------------------------------------------- 上の帯：お問い合わせは、画面に1つだけ
-const ue = $('.ue'), ueTo = $('.ue-to'), miete = new Set();
-new IntersectionObserver(L => { for (const x of L) x.isIntersecting ? miete.add(x.target) : miete.delete(x.target); ueTo.classList.toggle('kakureru', miete.size > 0); }).observe($('#h-toi'));
-new IntersectionObserver(L => { for (const x of L) x.isIntersecting ? miete.add(x.target) : miete.delete(x.target); ueTo.classList.toggle('kakureru', miete.size > 0); }).observe($('#t-toi'));
-const menyu = $('.menyu'), hiraku = v => { ue.classList.toggle('hiraita', v); menyu.setAttribute('aria-expanded', v); menyu.textContent = v ? '閉じる' : 'メニュー'; };
-menyu.addEventListener('click', () => hiraku(!ue.classList.contains('hiraita'))); $('#menyu').addEventListener('click', e => e.target.closest('a') && hiraku(false));
-addEventListener('keydown', e => { if (e.key === 'Escape' && ue.classList.contains('hiraita')) { hiraku(false); menyu.focus(); } });
 
 // ---------------------------------------------------------------- 進め方：廊下を、一人が歩いていく
 const rouka = $('.rouka'), hitori = document.createElement('div'), RI = $$('li', rouka), aru = new Bane(0, 30, 11); hitori.className = 'aruku'; hitori.setAttribute('aria-hidden', 'true');

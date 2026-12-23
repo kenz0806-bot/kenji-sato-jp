@@ -1,0 +1,33 @@
+/* 13　決算期だけ、経理業務を外部に委託するとき */
+.wa-hako { grid-column: zen-a / zen-z !important; position: relative; display: grid; grid-template-columns: subgrid; margin-top: 42px; }
+.wa-hako > .hk.g { left: 0; right: 0; width: auto; --x: calc(0px - var(--mv)); top: 54px; height: calc(100% - 108px); --bl: 0px; --br: 0px; }
+.wa-hako > .hk.m { --x: calc(var(--r) * 6 - 30px); width: calc(var(--r) * 6 + 12px); top: 0; height: 100%; }
+.wa-hako > dl { grid-column: han-a / han-z; display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
+.wa-hako > dl > div { padding: 96px 48px 108px 0; }
+.wa-hako dt { font-size: clamp(21px, 1.9vw, 27px); line-height: 1.5; }
+.wa-hako dd { margin-top: 10px; font-size: 17px; }
+.tk-na { margin-top: 36px; max-width: 480px; }
+.tk-na input { font-size: 21px !important; }
+.tk-san { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 42px; margin: 42px 0 54px; }
+.tk-ran { position: relative; padding: 42px 24px 36px; }
+.tk-ran .hk { left: 0; top: 0; width: 100%; height: calc(100% - 14px); --dx: calc(var(--hanare, 0) * -20px); }
+.tk-ran .hk.m { top: 14px; --x: 10px; left: 0; --dx: calc(var(--hanare, 0) * 20px); clip-path: inset(0 0 0 calc(var(--hanare, 0) * 88%)); }
+.tk-ran .hk.g { clip-path: inset(0 calc(var(--hanare, 0) * 88%) 0 0); }
+.tk-ran label { font-size: 15px !important; color: var(--ji); }
+.tk-ran textarea { display: block; width: 100%; margin-top: 8px; border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; background: none; color: inherit; font-size: 18px; line-height: 1.7; resize: none; padding: 4px 0; field-sizing: content; min-height: 98px; }
+.tk-ran[data-kara] { --ji: var(--akari); color: var(--akari); }
+
+@media (max-width: 999px) {
+  .wa-hako { margin-inline: 0 !important; margin-top: 28px; }
+  .wa-hako > dl { grid-template-columns: minmax(0, 1fr); margin-inline: 0; }
+  .wa-hako > dl > div { padding: 28px 40px 30px 24px; }
+  .wa-hako > dl > div:nth-child(2) { padding-block: 44px; }
+  .wa-hako > .hk.g { left: 0; right: 24px; top: 0; height: 100%; }
+  .wa-hako > .hk.m { left: 10px; right: 0; width: auto; top: 33%; height: 33%; }
+  .wa-hako dd { font-size: 16px; }
+  .tk-san { grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 26px 0 32px; }
+  .tk-ran { padding: 26px 18px 26px; }
+  .tk-ran textarea { font-size: 16px; min-height: 64px; }
+  .tk-na { margin-top: 24px; }
+  .tk-na input { font-size: 18px !important; }
+}
