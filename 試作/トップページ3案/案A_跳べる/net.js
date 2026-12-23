@@ -75,7 +75,9 @@ export const U = {
   uRip: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, -99, 0)) },  // 光る波：x,z,始まり,強さ
   uPress: { value: new THREE.Vector4(0, 0, 1, 0) },      // 押している範囲：x,z,半径,強さ
   uRes: { value: new THREE.Vector2(1, 1) }, uFocal: { value: 1000 }, uDpr: { value: 1 },
-  uFar: { value: new THREE.Color(.0232, .1589, .5972) }  // 縄の縁と、沈んだ所の青
+  uFar: { value: new THREE.Color(.0232, .1589, .5972) },  // 縄の縁と、沈んだ所の青
+  uBand: { value: 999 },                                 // 描く縄を、中央の数列だけに絞る（半分の幅）
+  uQuiet: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uQuietK: { value: new THREE.Vector2() }, uSoft: { value: 90 }  // 文字の後ろで縄を溶かす四角（中心と半分の幅、px）、強さ、縁のぼかし
 };
 let slot = 0;
 export function ripple(x, z, power) { U.uRip.value[slot = (slot + 1) % 4].set(x, z, U.uNow.value, power); }
@@ -99,6 +101,12 @@ float rip(vec2 p){
     float d=distance(p,r.xy),e=(d-26.*t)/(1.5+t*2.4);
     g+=r.w*(exp(-e*e)*exp(-t*1.7)+exp(-d*d*.05)*exp(-t*7.));}
   return g;}
+`;
+
+// 文字のある所だけ、縄と結び目と光を空に溶かす
+const QUIET = `uniform vec4 uQuiet[2];uniform vec2 uQuietK;uniform float uSoft;
+float quiet(){vec2 p=gl_FragCoord.xy,a=max(abs(p-uQuiet[0].xy)-uQuiet[0].zw,0.)/uSoft,b=max(abs(p-uQuiet[1].xy)-uQuiet[1].zw,0.)/uSoft;
+return (1.-uQuietK.x*(1.-smoothstep(0.,1.,length(a))))*(1.-uQuietK.y*(1.-smoothstep(0.,1.,length(b))));}
 `;
 
 /* ───────── 縄：太さを持つ帯。遠いほど細く淡い ───────── */
@@ -127,7 +135,7 @@ function lineMesh(seg, wide, isCell) {
     transparent: true, depthWrite: false,
     uniforms: { ...U, uW: { value: .05 }, uLift: { value: 0 }, uCell: { value: new THREE.Vector4(0, 0, 0, 0) }, uCol: { value: new THREE.Color('#ffffff') }, uSheet: { value: new THREE.Color('#ccd5e1') } },
     vertexShader: `${GLSL}
-uniform vec3 uHit;uniform float uT,uFocal,uW,uDpr,uLift;uniform vec2 uRes;uniform vec4 uCell;
+uniform vec3 uHit;uniform float uT,uFocal,uW,uDpr,uLift,uBand;uniform vec2 uRes;uniform vec4 uCell;
 attribute vec4 seg;attribute float wide;varying float vD,vW,vK,vA,vY,vG,vF;
 vec4 at(vec2 p){return projectionMatrix*viewMatrix*vec4(p.x,H(p)+uLift+min(rip(p),1.4)*.6,p.y,1.);}
 void main(){
@@ -146,17 +154,17 @@ void main(){
   if(Q.w>n)gap=clamp(length((Q.xy/Q.w-P.xy/P.w)*uRes*.5)/(4.6*uDpr),.04,1.);`}
   vF=smoothstep(24.,60.,P.w)*vK;                                      // 遠いほど、空の青に溶ける
   float sheet=step(abs(q.x),${(CW * COLS / 2 + .01).toFixed(3)})*step(abs(q.y),${(CD * ROWS / 2 + .01).toFixed(3)});   // 紙の外の線は、波が届くまで描かない
-  vA=mix(sheet,clamp(w/mn,0.,1.)*gap*(1.-smoothstep(58.,112.,P.w)),vK);
+  vA=mix(sheet,clamp(w/mn,0.,1.)*gap*(1.-smoothstep(58.,112.,P.w))*(1.-smoothstep(uBand,uBand+1.,abs(q.y))),vK);
   w=min(mix(max(uDpr*wide,1.),max(w,mn),vK),uFocal*.03);
   vW=w*.5;vD=position.y*(vW+1.);
   vec2 px=mix(a,b,position.x)+vec2(-d.y,d.x)*vD+d*(position.x*2.-1.)*vW*.5;
   gl_Position=vec4(px/(uRes*.5)*P.w,P.z-.0005*P.w,P.w);}`,
-    fragmentShader: `uniform vec3 uCol,uSheet,uFar;varying float vD,vW,vK,vA,vY,vG,vF;
+    fragmentShader: `${QUIET}uniform vec3 uCol,uSheet,uFar;varying float vD,vW,vK,vA,vY,vG,vF;
 void main(){
   float e=clamp(vW+.5-abs(vD),0.,1.),r=clamp(abs(vD)/max(vW,.5),0.,1.);
   vec3 c=mix(uCol,uFar,smoothstep(.35,1.,r)*.34*step(2.2,vW));        // 縄の丸み：縁をわずかに暗く
   c=mix(c,uFar,clamp(-vY*.05,0.,.34)*(1.-min(vG,1.)));c=mix(c,vec3(.20,.49,.87),vF*.9);
-  gl_FragColor=vec4(mix(uSheet,c,vK),e*vA);if(gl_FragColor.a<.01)discard;}`
+  gl_FragColor=vec4(mix(uSheet,c,vK),e*vA*quiet());if(gl_FragColor.a<.01)discard;}`
   });
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; return o;
 }
@@ -170,16 +178,16 @@ export function makeKnots() {
   const m = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, uniforms: U,
     vertexShader: `${GLSL}
-uniform vec3 uHit;uniform float uT,uFocal,uDpr;uniform vec2 uRes;attribute vec2 at;varying vec2 vQ;varying float vA;
+uniform vec3 uHit;uniform float uT,uFocal,uDpr,uBand;uniform vec2 uRes;attribute vec2 at;varying vec2 vQ;varying float vA;
 void main(){
   float gl=min(rip(at),1.4);vec4 P=projectionMatrix*viewMatrix*vec4(at.x,H(at)+gl*.6,at.y,1.);
   float k=smoothstep(0.,.16,uT-distance(at,uHit.xy)/uHit.z),w=min(uFocal*.05*(1.+gl)/P.w,uFocal*.016);
-  vA=k*smoothstep(1.2*uDpr,2.4*uDpr,w)*(1.-smoothstep(26.,48.,P.w));
+  vA=k*smoothstep(1.2*uDpr,2.4*uDpr,w)*(1.-smoothstep(26.,48.,P.w))*(1.-smoothstep(uBand,uBand+1.,abs(at.y)));
   if(P.w<.3||vA<.01){gl_Position=vec4(2.,2.,2.,1.);return;}
   vQ=position.xy;gl_Position=vec4(P.xy+position.xy*w/(uRes*.5)*P.w,P.z-.0006*P.w,P.w);}`,
-    fragmentShader: `uniform vec3 uFar;varying vec2 vQ;varying float vA;
+    fragmentShader: `${QUIET}uniform vec3 uFar;varying vec2 vQ;varying float vA;
 void main(){
-  float a=(1.-smoothstep(.82,1.,length(vQ)))*vA;if(a<.01)discard;
+  float a=(1.-smoothstep(.82,1.,length(vQ)))*vA*quiet();if(a<.01)discard;
   gl_FragColor=vec4(mix(vec3(1.),uFar,smoothstep(.55,1.,length(vQ-vec2(-.18,.22)))*.4),a);}`
   });
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; return o;
@@ -205,10 +213,10 @@ void main(){
   g=min(g,1.3)*on;vG=g;vS=uDark*on;vP=(q-uShade.xy)/uShade.zw;
   if(g<.02&&(vS<.02||max(n.x,n.y)>2.)){gl_Position=vec4(2.,2.,2.,1.);return;}
   gl_Position=projectionMatrix*viewMatrix*vec4(q.x,H(q)+g*.85,q.y,1.);}`,
-    fragmentShader: `varying float vG,vS;varying vec2 vP;
+    fragmentShader: `${QUIET}varying float vG,vS;varying vec2 vP;
 void main(){
   float k=clamp(vG*.66,0.,.86),d=vS*(1.-smoothstep(0.,1.1,length(max(abs(vP)-.45,0.))));
-  float a=max(k,d);if(a<.01)discard;
+  float a=max(k,d)*quiet();if(a<.01)discard;
   gl_FragColor=vec4(mix(vec3(.02,.13,.32),mix(vec3(.66,.84,1.),vec3(1.),min(vG,1.)),k/(k+d+.0001)),a);}`
   });
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; return o;
