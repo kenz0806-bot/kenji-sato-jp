@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { ICHIBUN, SHIKAKU, OKITA, UGOITA } from './kotoba.mjs';
 import { utsuwa, chiisai, jisuu, daiji } from './utsuwa.mjs';
 export const an = {
-  no: '28', na: '何も起きない', dai: ICHIBUN, mie: '闇の中、「何も、」と「起きない。」のあいだに、水の入ったコップが1つ立っている。書類の束や電話など25個の仕事の物が跳ね上がった瞬間で時間が止まり、水面だけがまっすぐなまま。',
+  no: '28', na: '何も起きない', dai: ICHIBUN, mie: '闇の中、「何も、」と「起きない。」のあいだに、水の入ったコップが1つ立っている。書類の束や電話など12個の仕事の物が跳ね上がった瞬間で時間が止まり、水面だけがまっすぐなまま。',
   themeColor: '#0E1114', bg: '#EDF2F4', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Geist:wght@300;400&family=LINE+Seed+JP:wght@400;700&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/utsuwa.js', 'js/kihon.js'],

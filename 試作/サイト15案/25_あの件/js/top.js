@@ -27,12 +27,13 @@
     if (t < 2.78) return 1 - (1 + SUGI) * nami(((t - 1.2) / 1.58) ** .9);
     return -SUGI * (1 - nami((t - 2.78) / .22));
   };
-  // ふくらみ。4段を、0.36秒ずつ
-  const fukurami = t => { const s = (t - 1.2) / .36; if (s <= 0) return 0; if (s >= 4) return 8; const n = Math.floor(s); return 2 * (n + nami((s - n) / .75)); };
+  // ふくらみ。4段を、0.36秒ずつ。2回目からは、はじめの0.3秒でもとの姿へ戻す
+  let kai = 0;
+  const fukurami = t => { if (kai > 1 && t < .3) return 8 * (1 - nami(t / .3)); const s = (t - 1.2) / .36; if (s <= 0) return 0; if (s >= 4) return 8; const n = Math.floor(s); return 2 * (n + nami((s - n) / .75)); };
 
   let ugoki = false;
   const ugokasu = t0 => {
-    if (ugoki) return; ugoki = true; let mae = -1; R.classList.add('ugokichuu');
+    if (ugoki) return; ugoki = true; kai++; let mae = -1; R.classList.add('ugokichuu');
     const koma = ima => {
       const t = tomaru() ? 3 : Math.max(0, (ima - t0) / 1000), f = fukurami(t);
       if (f !== mae) { kaku(mae = f); if (!cv.parentNode) { ken.append(cv); ken.classList.add('ugoku'); } }

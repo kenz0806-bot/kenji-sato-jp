@@ -95,4 +95,13 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
 @media print{.a,.n,.d-mokuji,.d-tsugi,.z-retsu,.skip{display:none!important}.d-atama{background:none!important;color:#000;min-height:0}body{font-size:10.5pt;color:#000;background:#fff}details::details-content{content-visibility:visible;height:auto}}
 
 /* この案だけ */
-:root{--kf:clamp(5px,1.1vw,16px);--moyou:linear-gradient(#A8CBFE,#A8CBFE) 0 0/26% var(--kf) no-repeat,linear-gradient(#A8CBFE,#A8CBFE) 0 0/calc(var(--kf)*2) 62% no-repeat,linear-gradient(#A8CBFE,#A8CBFE) 100% 100%/26% var(--kf) no-repeat,linear-gradient(#A8CBFE,#A8CBFE) 100% 100%/calc(var(--kf)*2) 62% no-repeat}
+:root{--kf:clamp(4px,1.1vw,16px);--moyou:linear-gradient(#A8CBFE,#A8CBFE) 0 0/26% var(--kf) no-repeat,linear-gradient(#A8CBFE,#A8CBFE) 0 0/calc(var(--kf)*2) 62% no-repeat,linear-gradient(#A8CBFE,#A8CBFE) 100% 100%/26% var(--kf) no-repeat,linear-gradient(#A8CBFE,#A8CBFE) 100% 100%/calc(var(--kf)*2) 62% no-repeat}
+:is(.d-atama,.n,.z,.t-soudan){--sashi:#A8CBFE;--sashi-ji:#752A16}.d-atama{--sumi:var(--iro-ji);--sumi2:var(--iro-ji);--bo-ji:var(--iro)}
+.d-atama{padding-top:66px}@media(max-width:560px){.d-atama{padding-top:92px}}
+/* 頭：道しるべ・題・書き手・図のあいだを、いつも空ける */
+.d-atama{padding-top:clamp(86px,7vw,104px)}
+.d-atama>:is(.b-hito,.b-zu){margin-top:clamp(26px,2.6vw,40px)}
+.d-atama>.b-hito .h-e{width:76px}
+.d-michi ol{align-items:center}
+/* せまい画面で、入力欄が横にはみ出さない */
+.n-sagasu{grid-template-columns:minmax(0,1fr)}:is(.n-sagasu,.t-soudan form)>*{min-width:0}:is(.n-sagasu,.t-soudan) :is(input,select,textarea){width:100%;max-width:100%;min-width:0}

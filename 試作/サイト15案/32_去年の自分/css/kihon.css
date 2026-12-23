@@ -93,3 +93,14 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}
 html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tomeru] *::after{animation:none!important;transition:none!important}
 @media print{.a,.n,.d-mokuji,.d-tsugi,.z-retsu,.skip{display:none!important}.d-atama{background:none!important;color:#000;min-height:0}body{font-size:10.5pt;color:#000;background:#fff}details::details-content{content-visibility:visible;height:auto}}
+
+/* この案だけ */
+:root{--moyou:linear-gradient(90deg,transparent calc(100% - var(--x)),#E9EDE6 0),radial-gradient(ellipse 62% 105% at 30% 104%,#45442F 0,#3A3A29 38%,rgba(35,37,23,0) 74%)}
+.d-atama,.d-tsugi a:hover{--sumi2:#CFCBB0}.d-atama .k-dai{color:inherit}
+/* 頭：道しるべ・題・書き手・図のあいだを、いつも空ける */
+.d-atama{padding-top:clamp(86px,7vw,104px)}
+.d-atama>:is(.b-hito,.b-zu){margin-top:clamp(26px,2.6vw,40px)}
+.d-atama>.b-hito .h-e{width:76px}
+.d-michi ol{align-items:center}
+/* せまい画面で、入力欄が横にはみ出さない */
+.n-sagasu{grid-template-columns:minmax(0,1fr)}:is(.n-sagasu,.t-soudan form)>*{min-width:0}:is(.n-sagasu,.t-soudan) :is(input,select,textarea){width:100%;max-width:100%;min-width:0}

@@ -82,7 +82,7 @@ vec4 mieru(vec2 p,float px,out float edge){
       float d0=sd(i,p+vec2(0.,z*NAN_)).x;edge=min(edge,abs(d0));
       if(d0<0.){float a=zt;for(int j=0;j<4;j++){a=clamp(a-v.x/(max(v.z,.05)*NAN_),z,zt);v=sd(i,p+vec2(0.,a*NAN_));}
         z=a;n=v.yz;soku=1.;kabe=0.;ana=0.;hit=i;suri=0.;
-        float kn=clamp((a-(zt-D[i].z))/(.5*px)+.5,0.,1.);mt=E[i].w*kn;al=mix(vec3(1.),F[i].rgb,kn);edge=min(edge,abs(a-(zt-D[i].z))*NAN_);}
+        float kn=clamp((a-(zt-D[i].z))/(.5*px)+.5,0.,1.);mt=E[i].w*kn;al=mix(toL(uMen),F[i].rgb,kn);edge=min(edge,abs(a-(zt-D[i].z))*NAN_);}
     }}
   vec2 u=p+vec2(0.,z*NAN_);
   // 影・すき間の暗さ・照り返し
@@ -128,7 +128,7 @@ void main(){
   BAN.tateru = function (cv, o) {
     o = o || {}; var gl = null; try { gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true, powerPreference: 'low-power' }); } catch (e) { gl = null; } if (!gl) return null;
     var inf = gl.getExtension('WEBGL_debug_renderer_info'), na = inf ? String(gl.getParameter(inf.UNMASKED_RENDERER_WEBGL)) : ''; if (/swiftshader|llvmpipe|software|basic render/i.test(na)) BAN._osoi = true;
-    if (BAN._osoi && !window.__egaku) return null;                       // 画面の部品が無い機械では、置いてある絵のまま（試すときだけ window.__egaku = true）
+    if (BAN._osoi && !o.osokutemo) return null;                            // 画面の部品が無い機械では、置いてある絵のまま（osokutemo なら、粗く描いて動かす）
     var P = null, U = {}, machi = [];
     var tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([242, 242, 242, 255])); 
     program(gl, function (p) { if (!p) { S.dame = true; if (o.ushinatta) o.ushinatta(); return; } P = p; gl.useProgram(P); var b = gl.createBuffer(), la = gl.getAttribLocation(P, 'a'); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);

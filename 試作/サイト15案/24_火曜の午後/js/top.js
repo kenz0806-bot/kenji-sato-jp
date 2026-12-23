@@ -58,6 +58,7 @@
     var s = 0, hazushita = false, okita = true; t.egaku(0); cv.classList.add('deta'); E.forEach(function (e) { e.style.visibility = 'hidden'; });
     function shimai(isogu) { if (!okita) return; okita = false; naka = null; cv.classList.remove('deta'); t.dispose(); E.concat(hoka).forEach(function (e) { e.remove(); }); if (isogu) root.classList.add('isogu'); owari(); }
     naka = { shimai: shimai, t: t };
+    setTimeout(function () { shimai(true); }, 4800);   // 遅い機械でも、5秒までに午後が空く
     KI.mawasu(function (dt) { if (!okita) return false; s += dt; if (s > .86 && !hazushita) { hazushita = true; hoka.forEach(function (e) { e.classList.add('nai'); }); } if (t.susumu(s, Math.min(dt, .017) * .62)) { shimai(); return false; } });
   }
   function aita() { root.classList.remove('mada'); window.__owatta = true; try { localStorage.setItem('ks24:mita', new Date().toDateString()); } catch (e) { /* 使えなくても困らない */ } }
@@ -70,7 +71,7 @@
     hakaru(); egakuOku(); tokei(); setInterval(tokei, 6e4); addEventListener('resize', function () { if (naka) naka.shimai(true); hakaru(); egakuOku(); tokei(); });
     if (!root.classList.contains('mada')) { window.__ready = true; return; }
     var ji = '読み合わせ（3回目）差し戻しの説明再提出の準備監査法人臨時', f = d.fonts ? Promise.all([d.fonts.load('700 40px "BIZ UDPGothic"', ji), d.fonts.load('600 30px Figtree', '12/29:')]) : Promise.resolve(), jikan = new Promise(function (ok) { setTimeout(ok, 700); });
-    Promise.race([f, jikan]).catch(function () { }).then(function () { nuku(aita); window.__ready = true; ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, function tobu() { if (naka) naka.shimai(true); removeEventListener(n, tobu); }, { passive: true }); }); });
+    Promise.race([f, jikan]).catch(function () { }).then(function () { nuku(function () { aita(); window.__ready = true; }); ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, function tobu() { if (naka) naka.shimai(true); removeEventListener(n, tobu); }, { passive: true }); }); });
   }
   hajime();
 })();

@@ -122,3 +122,5 @@ main.m > .y-atama { position: relative; isolation: isolate; grid-column: 1 / -1;
   .y-omo { margin-block: calc(var(--r) * 2) !important; & strong { font-size: 27px; line-height: 44px; } }
   .y-dg { padding: var(--r) calc(var(--k) * 2.5); margin-inline: calc(var(--k) * -1); } .y-dg-dai { font-size: 22px; line-height: 32px; margin-bottom: calc(var(--k) * 2); } .y-dg-bun { font-size: 17px !important; line-height: 32px !important; }
 }
+/* せまい画面では、5つの日を縦に並べる */
+@media (max-width: 560px) { .y-hi5 { grid-template-columns: minmax(0, 1fr); } .y-hi5 li { grid-template-columns: minmax(0, 1fr) 44px 6em 44px; } .y-hi5 li > span { grid-column: auto; text-align: left; } }

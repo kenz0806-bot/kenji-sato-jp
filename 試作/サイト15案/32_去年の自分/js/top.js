@@ -1,5 +1,8 @@
-/* 最初の画面の動き */
+/* 最初の画面の動きが終わったら、動かすための用意を外す */
 (() => {
   'use strict';
-  window.__ready = true;
+  const e = document.querySelector('.t-hero');
+  const owari = () => { e.setAttribute('data-tomatta', ''); window.__ready = true; };
+  const u = e.getAnimations ? e.getAnimations({ subtree: true }) : [];
+  if (u.length) Promise.allSettled(u.map(x => x.finished)).then(owari); else owari();
 })();

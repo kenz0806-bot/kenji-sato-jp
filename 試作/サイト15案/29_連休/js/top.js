@@ -19,7 +19,7 @@ uniform float uF,uT,uA;     // 水の縁、水の時計、水面の揺れ
 uniform float uD[5];        // 1日ごとの床の深さ
 uniform sampler2D uJ;       // 底の字
 out vec4 o;
-const vec3 YUKA=vec3(.9686,.9569,.9490),MEJI=vec3(.9176,.8902,.8706),KAGE=vec3(.9412,.8471,.8078),KON=vec3(.043,.165,.22);
+const vec3 YUKA=vec3(.9686,.9569,.9490),MEJI=vec3(.941,.918,.902),KAGE=vec3(.9412,.8471,.8078),KON=vec3(.043,.165,.22);
 float ra(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float fuka(float i){return i<0.||i>4.?0.:uD[int(i)];}
 vec3 iro(float z){return exp(-vec3(.4526,.0767,.0083)*z/uZ);}
@@ -28,8 +28,8 @@ float sen(vec2 q,float k){vec2 g=abs(fract((q-uS.z*.5)/k+.5)-.5)*k;return 1.-smo
 void nami(vec2 u,out vec2 g,out vec3 h){
   g=vec2(0);h=vec3(0);
   for(float i=0.;i<8.;i++){
-    float w=2.399963*i+.4,n=6.2832*(.95+1.35*fract(i*.618034+.2));vec2 k=vec2(cos(w),sin(w));
-    float s=n*dot(k,u)+uT*(.5+.11*n)+i*i*1.3;
+    float w=2.399963*i+.4,n=6.2832*(1.25+1.6*fract(i*.618034+.2));vec2 k=vec2(cos(w),sin(w));
+    float s=n*dot(k,u)+uT*(.5+.09*n)+i*i*1.3;
     g+=k*cos(s)/n;h-=vec3(k.x*k.x,k.x*k.y,k.y*k.y)*sin(s);
   }
 }
@@ -37,7 +37,7 @@ void nami(vec2 u,out vec2 g,out vec3 h){
 float ami(vec2 u,float b){
   vec2 g,p=u;vec3 h;
   nami(p,g,h);p=u-b*g;nami(p,g,h);p=u-b*g;nami(p,g,h);
-  return 1./(abs((1.+b*h.x)*(1.+b*h.z)-b*b*h.y*h.y)+.24);
+  return 1./(abs((1.+b*h.x)*(1.+b*h.z)-b*b*h.y*h.y)+.2);
 }
 vec3 yuka(vec2 a,vec2 p){
   vec2 t=floor(a/uK),m=a-t*uK;
@@ -60,17 +60,17 @@ vec3 naka(vec2 a){
   vec3 c=YUKA,k;float s=1.,j;
   if(men<.5){
     // 右の、少し手前からの低い日。となりの床と壁が影を落とす
-    float r=(uC*(i+1.)-q.x)/.8,m=1.2+uS.z*.6+r*.03;
+    float r=(uC*(i+1.)-q.x-g.x*uC*.06)/.8,m=1.2+uS.z*.6+r*.03;
     s=1.-smoothstep(-m,m,z-r-fuka(i+1.));s*=1.-smoothstep(-m,m,z-(uP.w-q.y)/.2);
     j=sen(q,uK);c*=1.+.03*(ra(floor(q/uK))-.5);
-    float l=mix(.863,.80+.225*min(ami((q+vec2(.8,.2)*z)/uC,.40*z/uZ),2.6),s);
+    float l=mix(.863,.935+.085*min(ami((q+vec2(.8,.2)*z)/uC,.36*z/uZ),3.4),s);
     // 底の字と、コースの線
     float t=q.y<uC?texture(uJ,q/vec2(uC*5.,uC)).a:0.,e=uP.w-uC*.62,x0=abs(q.x-(i+.5)*uC);
-    float n=e-uC*1.36>uC*.3?smoothstep(.8,-.8,max(x0-uC*.042,max(uC*1.36-q.y,q.y-e))):0.;
-    n=max(n,e-uC*1.36>uC*.3?smoothstep(.8,-.8,max(x0-uC*.2,max(e-uC*.085-q.y,q.y-e))):0.);
-    k=mix(mix(c,c*vec3(.80,.87,.90),j),KON,max(t,n*.86))*l*iro(z);k+=vec3(.012,.035,.04)*z/uZ;
+    float n=e-uC*1.36>uC*.3?smoothstep(.8,-.8,max(x0-uC*.036,max(uC*1.36-q.y,q.y-e))):0.;
+    n=max(n,e-uC*1.36>uC*.3?smoothstep(.8,-.8,max(x0-uC*.2,max(e-uC*.072-q.y,q.y-e))):0.);
+    k=mix(mix(mix(c,c*vec3(.84,.90,.92),j),vec3(.10,.40,.50),n*.9),KON,t)*l*iro(z);k+=vec3(.012,.035,.04)*z/uZ;
   }else{
-    vec2 m=men<1.5?vec2(q.y,z/.75):vec2(q.x,z/.75);j=sen(m,uK);
+    j=.45*sen(vec2(men<1.5?q.y:q.x,uK*.5),uK);
     s=men<1.5?(v.x>0.?.78:1.03):(v.y>0.?.84:.98);k=mix(c,c*vec3(.86,.91,.93),j)*s*iro(z);
   }
   // 水がまだ来ていない所は、乾いたタイル。目地から先に濡れる
@@ -112,14 +112,15 @@ void main(){
   const kaku = t => {
     ima = t; const u = hasami((t - 3) / 3);
     gl.uniform1fv(U.uD, [0, 1, 2, 3, 4].map(i => Z * oriru((t - HAJIME - ZURE * i) / NAGASA)));
-    gl.uniform1f(U.uF, C * Math.min(6, (t - HAJIME - .12) / ZURE)); gl.uniform1f(U.uT, Math.min(t, 3) + 3 * (u - u * u / 2)); gl.uniform1f(U.uA, .010 + .035 * (1 - maru(1.2, 3.2, t)));
+    gl.uniform1f(U.uF, C * Math.min(6, (t - HAJIME - .12) / ZURE)); gl.uniform1f(U.uT, Math.min(t, 3) + 3 * (u - u * u / 2)); gl.uniform1f(U.uA, .055 + .10 * (1 - maru(1.2, 3.2, t)));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   ga.addEventListener('webglcontextlost', nashi);
 
   const s = getComputedStyle(mizu), moji = Promise.race([D.fonts.load(`${s.fontWeight} 100px ${s.fontFamily}`, mizu.textContent), new Promise(r => setTimeout(r, 1300))]).catch(() => {});
-  const ugoku = window.KS && window.KS.ugoki ? window.KS.ugoki() : !matchMedia('(prefers-reduced-motion:reduce)').matches;
   moji.then(() => {
+    // もう字が出ているとき（動きを止めている・読み込みが遅れた）は、着いた姿から
+    const ugoku = (!window.KS || !window.KS.ugoki || window.KS.ugoki()) && getComputedStyle(mizu).opacity < .5;
     hakaru(); kaku(ugoku ? 0 : SHIZUMARU); H.classList.add('t-on');
     new ResizeObserver(() => { hakaru(); kaku(ima); }).observe(H);
     if (!ugoku) return owari();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>サイト案の見くらべ</title>
-<meta name="claude:search" content="会計事務所のウェブサイトの新しいデザイン案と、いまのサイトを、同じ画面の大きさで並べて見くらべるページ。PCとスマホを切り替えると全部の絵が一斉に変わる。残したい案に印を付けて絞り、2つを横に並べて比べ、そのまま動かして確かめられる。デザイン案の比較表、コンペの審査ボード、ギャラリー。案ごとに、コンセプトと美学の3行と、なぜそうなるかも読める。">
+<meta name="claude:search" content="会計事務所のウェブサイトの新しいデザイン案と、いまのサイトを、同じ画面の大きさで並べて見くらべるページ。PCとスマホを切り替えると全部の絵が一斉に変わる。残したい案に印を付けて絞り、2つを横に並べて比べ、そのまま動かして確かめられる。3つの案を本館・別館・離れに置いて、切り替えて見くらべられる。デザイン案の比較表、コンペの審査ボード、ギャラリー。案ごとに、コンセプトと美学の3行と、なぜそうなるかも読める。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,34 @@ img{max-width:100%;display:block}
 header{padding:clamp(24px,3.4vw,44px) var(--yoko) 20px;display:flex;flex-wrap:wrap;gap:8px 48px;align-items:end;justify-content:space-between}
 h1{font:400 clamp(32px,4vw,46px)/1.2 var(--h);margin:0;letter-spacing:.01em}
 header p{margin:0;color:var(--sumi2);max-width:25em;word-break:auto-phrase;text-wrap:pretty}
+
+.yakata{padding:4px var(--yoko) 34px;display:grid;grid-template-columns:minmax(0,660px) minmax(300px,480px);gap:20px clamp(24px,4vw,64px);align-items:center}
+.michi{display:block;width:100%;overflow:hidden;background:var(--aijiro);box-shadow:0 0 0 1px var(--sen)}
+.michi span{display:flex;transition:translate .8s cubic-bezier(.72,0,.16,1)}
+.michi img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.michi i{flex:0 0 26%}
+[data-k=betsu] .michi span{translate:-100%}[data-k=hana] .michi span{translate:-226%}
+.yakata h2{font:400 clamp(24px,2.5vw,32px)/1.4 var(--h);margin:0 0 4px}
+.yakata p{margin:0;color:var(--sumi2);font-size:15px;word-break:auto-phrase;text-wrap:pretty}
+.kan{align-items:end;gap:0;margin:22px 0 20px}
+.kan label{position:relative;display:grid;justify-items:center;gap:6px;font-size:15px;color:var(--sumi2);margin-right:18px}
+.kan label:last-child{margin:0 0 0 34px}
+.kan input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.kan i{width:112px;height:66px;border:2px solid currentColor;transition:background .35s}
+.kan label:nth-of-type(2) i{width:74px;height:50px}
+.kan label:nth-of-type(3) i{width:44px;height:34px}
+.kan label:nth-of-type(2)::before{content:"";position:absolute;left:-18px;bottom:45px;width:18px;height:12px;border-block:2px solid currentColor}
+.kan label:has(:checked){color:var(--ai);font-weight:700}.kan :checked+i{background:var(--ai)}
+.kan label:hover{color:var(--ai)}.kan label:has(:focus-visible){outline:2px solid var(--ai);outline-offset:5px}
+.san3 label{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;border-top:1px solid var(--sen);font-size:15px}
+.san3 label:last-child{border-bottom:1px solid var(--sen)}
+.san3 select{min-height:46px;width:100%;border:0;background:var(--kami);color:var(--sumi);font-size:16px}
+.yakata .kumi{margin-top:14px}.kumi b{color:var(--sumi);font-weight:700;user-select:all}
+.na b[data-kan]::after{content:attr(data-kan);display:block;width:max-content;margin-top:4px;padding:1px 6px 2px;background:var(--ai);color:var(--on);font:700 12px/1.4 var(--b)}
+.te select,.atama select{min-height:44px;border:0;background:var(--kami);color:var(--ai);font-size:15px;max-width:5.4em;cursor:pointer}
+.atama select{border:1px solid var(--sen);border-radius:2px;padding:0 8px;color:var(--sumi);max-width:8em}
+@media(max-width:900px){.yakata{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.te{flex-wrap:wrap;gap:0 14px}}
 
 .kiri{position:sticky;top:0;z-index:5;background:var(--kami);border-block:1px solid var(--sen);padding:0 var(--yoko);display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
 .kiri::-webkit-scrollbar{display:none}
@@ -54,8 +82,8 @@ main{padding:28px var(--yoko) 140px}
 .e:hover{box-shadow:0 0 0 1px var(--ai),0 14px 34px -14px var(--kage)}
 .na{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:baseline;padding-top:10px}
 .na b{font:500 14px var(--s);color:var(--sumi3)}
-.na h2{font:500 16px/1.5 var(--b);margin:0;word-break:keep-all}
-.na h2 small{display:block;font:400 13px/1.5 var(--b);color:var(--sumi3)}
+.na h2{font:500 16px/1.5 var(--b);margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.na h2 small{word-break:auto-phrase;display:block;font:400 13px/1.5 var(--b);color:var(--sumi3)}
 .ima .na{grid-template-columns:1fr auto}
 .na h2 span{background:linear-gradient(var(--fuji),var(--fuji)) 0 88%/0 .62em no-repeat;transition:background-size .4s cubic-bezier(.3,.7,.2,1);padding-right:.15em}
 .nk .na h2 span{background-size:100% .62em}
@@ -129,6 +157,7 @@ dialog::backdrop{background:rgb(16 20 29/.6)}
   <h1>サイト案の見くらべ</h1>
   <p id="setsumei">いまのサイトと並べました。絵を押すと、そのまま動かせて、考え方も読めます。「開く」で全ページを歩けます。</p>
 </header>
+<section class="yakata" id="yakata" aria-labelledby="yakataDai"></section>
 <form class="kiri" id="kiri" aria-label="見せ方"></form>
 <main><h2 class="vh">案の一覧</h2><div class="men" id="men"></div></main>
 <div class="soko" id="soko" role="region" aria-label="残したもの"><p id="sokoMoji" aria-live="polite"></p><button type="button" id="dake">残したものだけ</button><button type="button" class="shu" id="futatsu">2つ並べる</button></div>
@@ -140,9 +169,11 @@ const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelect
 const PAGE=[['top','トップ'],['hoka','ほかのページ']], VP=[['pc','PC'],['sp','スマホ']];
 const JIKU=[['d','デザイン'],['u','使いやすさ'],['o','独創性'],['c','中身']];
 const AN=window.AN, IMA=AN.find(a=>a.n==='now'), TEN=AN.some(a=>a.ten);
-let st={page:'top',vp:'pc',narabi:'ban',hyoji:'zen',nk:[]};
+let st={page:'top',vp:'pc',narabi:'ban',hyoji:'zen',nk:[],ka:'hon'};
 try{st={...st,...JSON.parse(localStorage.getItem('kurabe')||'{}')}}catch(e){}
 if(!TEN)st.narabi='ban';
+const KAN=[['hon','本館'],['betsu','別館'],['hana','離れ']], HAJIME={hon:'15',betsu:'14',hana:'09'};
+st.kan={...HAJIME,...(st.kan||{})}; for(const[k]of KAN)if(!AN.some(a=>a.n===st.kan[k]))st.kan[k]=HAJIME[k];
 const shimau=()=>{try{localStorage.setItem('kurabe',JSON.stringify(st))}catch(e){}};
 const e=(n,p='top',v=st.vp)=>`e/${n}${p==='hoka'?'-hoka':''}-${v}.webp`, ookii=(n,p,v=st.vp)=>`src="${e(n,p,v)}"`, ten=v=>v==null?'—':v.toFixed(1), sizuka=matchMedia('(prefers-reduced-motion:reduce)');
 const KAZU=AN.length-1; if(KAZU<38)$('#setsumei').insertAdjacentHTML('beforeend',`<br>いまは${KAZU}案。磨く前の途中版です。残りは順に足します。`);
@@ -151,12 +182,27 @@ const seg=(k,ti,ps,id='')=>`<fieldset><legend>${ti}</legend><div class="seg">${p
 
 $('#kiri').innerHTML=seg('vp','画面',VP)+(TEN?seg('narabi','並び',[['ban','番号'],['ten','点数']]):'')+seg('hyoji','表示',[['zen','全部'],['nk','残したもの<b id="kazu"></b>']]);
 
+// 3つの館。横に並べた絵の帯を、館から館へ動かす（離れの手前だけ、庭のぶん間があく）
+const ya=$('#yakata'), sono=n=>AN.find(a=>a.n===n), okuSen=a=>`<select data-oku="${a.n}" aria-label="${esc(a.na)}を館に置く"><option value="">置く</option>${KAN.map(([k,t])=>`<option value="${k}">${t}に置く</option>`).join('')}</select>`;
+ya.innerHTML=`<button type="button" class="michi"><span>${KAN.map(([k])=>`${k==='hana'?'<i></i>':''}<img data-e="${k}" alt="" width="1280" height="800">`).join('')}</span></button>
+<div><h2 id="yakataDai">3つの館を、切り替える</h2><p>本館・別館・離れに置く案を選べます。はじめは、おすすめの組み合わせです。</p>
+<fieldset class="kan"><legend class="vh">いま見る館</legend>${KAN.map(([k,t])=>`<label><input type="radio" name="ka" value="${k}"><i></i>${t}</label>`).join('')}</fieldset>
+<div class="san3">${KAN.map(([k,t])=>`<label>${t}<select data-k="${k}">${AN.filter(a=>a.n!=='now').map(a=>`<option value="${a.n}">${a.n}　${esc(a.na)}</option>`).join('')}</select></label>`).join('')}</div>
+<p class="kumi">決まったら、この番号をお知らせください。<br><b id="kumi" aria-live="polite"></b></p></div>`;
+function tateru(){ ya.dataset.k=st.ka; const a=sono(st.kan[st.ka]);
+  for(const[k]of KAN){ const m=$(`[data-e=${k}]`,ya), s=`e/${st.kan[k]}-pc.webp`; if(m.getAttribute('src')!==s)m.src=s; $(`select[data-k=${k}]`,ya).value=st.kan[k]; }
+  $(`input[value=${st.ka}]`,ya).checked=true; $('.michi',ya).setAttribute('aria-label',`${na(st.ka,KAN)}の案${a.n}「${a.na}」を大きく見る`);
+  $('#kumi').textContent=KAN.map(([k,t])=>t+st.kan[k]).join('・'); }
+function oku(k,n){ const m=KAN.map(x=>x[0]).find(x=>st.kan[x]===n); if(m&&m!==k)st.kan[m]=st.kan[k]; st.kan[k]=n; st.ka=k; tateru(); kaku(); }
+ya.addEventListener('change',ev=>{ const x=ev.target; if(x.name==='ka'){st.ka=x.value;tateru();shimau()} else oku(x.dataset.k,x.value); });
+$('.michi',ya).onclick=()=>hiraku(st.kan[st.ka]);
+
 const men=$('#men');
 men.innerHTML=AN.map((a,i)=>`<article class="a${a.n==='now'?' ima':''}" data-n="${a.n}">
 <button type="button" class="e" aria-label="${esc(a.na)}を大きく見る"><img src="${e(a.n)}" alt="" width="720" height="450"${i>7?' loading="lazy"':''}></button>
 <div class="na">${a.n==='now'?'':`<b>${a.n}</b>`}<h2>${a.kaki?`<small>${esc(a.kaki)}</small>`:''}<span>${esc(a.na).replace(/、/g,"、<wbr>")}</span></h2><span class="ten">${a.ten?ten(a.ten.g):''}</span>${a.susume?`<span class="osusume">${esc(a.susume)}</span>`:''}</div>
 <p class="dare">${esc(a.dare)}</p>
-<div class="te">${a.n==='now'?'':`<button type="button" class="nokosu" aria-pressed="false" aria-label="${esc(a.na)}を残す">残す</button>`}<a href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(a.na)}を別の画面で開く">開く</a></div></article>`).join('')+'<p class="kara" id="kara" hidden>まだ残していません。「残す」を押すと、ここに集まります。</p>';
+<div class="te">${a.n==='now'?'':`<button type="button" class="nokosu" aria-pressed="false" aria-label="${esc(a.na)}を残す">残す</button>${okuSen(a)}`}<a href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(a.na)}を別の画面で開く">開く</a></div></article>`).join('')+'<p class="kara" id="kara" hidden>まだ残していません。「残す」を押すと、ここに集まります。</p>';
 const FUDA=new Map($$('.a',men).map(x=>[x.dataset.n,x]));
 
 function kae(img,src,okure){ // 絵を入れかえる。次の絵が読めてから、重ねて消す
@@ -169,7 +215,7 @@ function kaku(kae_){
   const nk=new Set(st.nk); let jun=[...AN];
   if(st.narabi==='ten')jun.sort((a,b)=>(b.ten?.g??0)-(a.ten?.g??0));
   let miru=0;
-  jun.forEach((a,i)=>{ const x=FUDA.get(a.n), on=nk.has(a.n); x.style.order=i; x.classList.toggle('nk',on); const b=$('.nokosu',x); if(b)b.setAttribute('aria-pressed',on);
+  jun.forEach((a,i)=>{ const x=FUDA.get(a.n), on=nk.has(a.n); x.style.order=i; x.classList.toggle('nk',on); const b=$('.nokosu',x); if(b)b.setAttribute('aria-pressed',on); const kn=KAN.find(([k])=>st.kan[k]===a.n), ba=$('.na b',x); if(ba){ if(kn)ba.dataset.kan=kn[1]; else delete ba.dataset.kan; }
     const miseru=st.hyoji==='zen'||on||a.n==='now'; x.hidden=!miseru; if(miseru&&a.n!=='now')miru++; if(kae_)kae($('img',x),e(a.n),Math.min(i,12)*26); });
   $('#kara').hidden=miru>0; $('#kara').style.order=99; $('#kazu').textContent=st.nk.length||'';
   $('#soko').classList.toggle('aru',st.nk.length>0);
@@ -179,6 +225,7 @@ function kaku(kae_){
 }
 $('#kiri').addEventListener('change',ev=>{const{name,value}=ev.target; st[name]=value; kaku(name==='page'||name==='vp')});
 $('#kiri').addEventListener('submit',ev=>ev.preventDefault());
+men.addEventListener('change',ev=>{ const x=ev.target; if(x.dataset.oku&&x.value){ oku(x.value,x.dataset.oku); x.value=''; } });
 men.addEventListener('click',ev=>{ const x=ev.target.closest('.a'); if(!x)return; if(ev.target.closest('.nokosu'))nokosu(x.dataset.n); else if(ev.target.closest('.e'))hiraku(x.dataset.n); });
 function nokosu(n){ st.nk=st.nk.includes(n)?st.nk.filter(m=>m!==n):[...st.nk,n]; kaku(); }
 $('#dake').onclick=()=>{ st.hyoji=st.hyoji==='nk'?'zen':'nk'; const r=$(`input[name=hyoji][value=${st.hyoji}]`); r.checked=true; kaku(); scrollTo({top:0,behavior:sizuka.matches?'auto':'smooth'}); };
@@ -190,7 +237,7 @@ const wake=a=>a.san?`<section class="wake" aria-label="コンセプトと理由"
 async function tomeru(){ const l=live; live=null; try{await l?.remove?.()}catch(e){} }
 function hiraku(n){ modoru=modoru||document.activeElement; ima=n; tomeru(); const a=AN.find(x=>x.n===n), nk=st.nk.includes(n), ugoku=!!a.slug;
   if(!ugoku&&miru==='ugoku')miru='top';
-  oo.innerHTML=`<div class="atama"><h2 id="ooDai">${a.n==='now'?'':`<b>${a.n}</b>`}${esc((a.kaki||'')+a.na)}</h2>${a.n==='now'?'':`<button type="button" class="bt" data-d="nokosu" aria-pressed="${nk}">${nk?'残した':'残す'}</button>`}<a class="bt" href="${esc(a.url)}" target="_blank" rel="noopener">別の画面で開く</a><button type="button" class="bt" data-d="mae" aria-label="前の案">←</button><button type="button" class="bt" data-d="tsugi" aria-label="次の案">→</button><button type="button" class="bt shu" data-d="tojiru">閉じる</button></div>
+  oo.innerHTML=`<div class="atama"><h2 id="ooDai">${a.n==='now'?'':`<b>${a.n}</b>`}${esc((a.kaki||'')+a.na)}</h2>${a.n==='now'?'':`<button type="button" class="bt" data-d="nokosu" aria-pressed="${nk}">${nk?'残した':'残す'}</button>${okuSen(a)}`}<a class="bt" href="${esc(a.url)}" target="_blank" rel="noopener">別の画面で開く</a><button type="button" class="bt" data-d="mae" aria-label="前の案">←</button><button type="button" class="bt" data-d="tsugi" aria-label="次の案">→</button><button type="button" class="bt shu" data-d="tojiru">閉じる</button></div>
 <form class="eran" aria-label="見るもの"><fieldset><legend class="vh">見るもの</legend><div class="seg">${[...(ugoku?[['ugoku','動かす']]:[]),...PAGE].map(([v,t])=>`<label><input type="radio" name="miru" value="${v}"${miru===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>${seg('vp','画面',VP,'oo')}</form>
 <div class="oku"><div><div class="dai${st.vp==='sp'?' sp':''}" id="dai"></div>${wake(a)}</div><div class="soba">${a.ten?`<h3>採点 ${ten(a.ten.g)}</h3>${bou(a)}<p class="chu">縦の細い線は、いまのサイトの点。</p>`:''}${a.yoi?`<h3>良い所</h3><p>${esc(a.yoi)}</p>`:''}${a.yowai?`<h3>弱い所</h3><p>${esc(a.yowai)}</p>`:''}</div></div>`;
   if(!oo.open)oo.showModal(); oo.scrollTop=0; egaku(a);
@@ -208,6 +255,7 @@ oo.addEventListener('submit',ev=>ev.preventDefault());
 oo.addEventListener('keydown',ev=>{ if(!ima||ev.target.matches('input,select'))return; if(ev.key==='ArrowLeft')ugoku(-1); if(ev.key==='ArrowRight')ugoku(1); });
 oo.addEventListener('close',()=>{ tomeru(); oo.innerHTML=''; ima=null; futa=null; modoru?.focus?.(); modoru=null; });
 oo.addEventListener('change',ev=>{ const t=ev.target;
+  if(t.dataset.oku){ if(t.value){ oku(t.value,t.dataset.oku); $('option',t).textContent=na(t.value,KAN)+'に置いた'; t.value=''; } return; }
   if(t.name==='miru'){miru=t.value;egaku(AN.find(a=>a.n===ima))}
   if(t.name==='oovp'||t.name==='oopage'){ const k=t.name.slice(2); st[k]=t.value; $(`#kiri input[name=${k}][value=${t.value}]`).checked=true; kaku(true); futa?narabu():egaku(AN.find(a=>a.n===ima)); }
   if(t.matches('select')){ futa[+t.dataset.i]=t.value; narabu(); $(`select[data-i="${t.dataset.i}"]`,oo).focus(); }
@@ -221,7 +269,7 @@ function narabu(){ const kouho=[...st.nk,...AN.map(a=>a.n).filter(n=>!st.nk.incl
 <div class="nara">${futa.map((n,i)=>{const a=AN.find(x=>x.n===n);return `<div><label class="vh" for="sel${i}">${i?'右':'左'}に置く案</label><select id="sel${i}" data-i="${i}">${kouho.map(m=>{const b=AN.find(x=>x.n===m);return `<option value="${m}"${m===n?' selected':''}>${m==='now'?'':m+'　'}${esc(b.na)}</option>`}).join('')}</select><div class="dai${st.vp==='sp'?' sp':''}"><img ${ookii(n,st.page)} alt="${esc(a.na)}"></div>${bou(a)}${a.yoi?`<h3>良い所</h3><p>${esc(a.yoi)}</p>`:''}<a class="bt" href="${esc(a.url)}" target="_blank" rel="noopener">開く</a></div>`}).join('')}</div>`;
   if(!oo.open)oo.showModal();
 }
-kaku();
+tateru(); kaku();
 }
 </script>
 </body>

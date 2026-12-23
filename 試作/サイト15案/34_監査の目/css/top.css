@@ -2,7 +2,7 @@
 [data-p=index] .a{--e-ji:#F3F2EF}
 html:not([data-okutta],[data-menyu]) .a-soudan{--bo:#F3F2EF;--bo-ji:#0B0B0C}
 html:not([data-okutta],[data-menyu]) .a :focus-visible,.t-hero :focus-visible{outline-color:#F3F2EF}
-.t-hero{--e-men:#0B0B0C;--e-ji:#F3F2EF;--usu:#B8B6B2;--bo:#F3F2EF;--bo-ji:#0B0B0C;--u:clamp(.8px,min(100vw/1440,100svh/900),1.25px);--me:calc(var(--u)*620);
+.t-hero{--e-men:#0B0B0C;--e-ji:#F3F2EF;--usu:#B8B6B2;--bo:#F3F2EF;--bo-ji:#0B0B0C;--u:clamp(.62px,min(100vw/1440,100svh/900),1.25px);--me:calc(var(--u)*620);
   grid-template:". ." 1fr "dai e" auto "shita e" auto ". ." 1fr "chu chu" auto/minmax(0,1fr) auto;align-content:stretch;gap:0 calc(var(--u)*48);padding:calc(var(--a) + 8px) var(--x) 24px}
 .t-dai{grid-area:dai;line-height:1.12}
 .t-kaki{font-size:calc(var(--u)*46);line-height:1.36}
@@ -36,8 +36,8 @@ html:not([data-okutta],[data-menyu]) .a :focus-visible,.t-hero :focus-visible{ou
 @keyframes e-deru{to{opacity:1}}
 
 /* 縦の画面：文、「目」、頼めること、の順 */
-@media(max-width:1152px){
-.t-hero{--me:min(76.8vw,54svh);grid-template:"dai" auto "e" auto "shita" auto "chu" auto/minmax(0,1fr);align-content:start;padding:calc(var(--a) + 12px) var(--x) 28px}
+@media(max-width:900px),(max-width:1152px) and (orientation:portrait){
+.t-hero{--me:clamp(250px,44svh,76.8vw);grid-template:"dai" auto "e" auto "shita" auto "chu" auto/minmax(0,1fr);align-content:start;padding:calc(var(--a) + 12px) var(--x) 28px}
 .t-mei{font-size:.8125rem}.t-kaki{font-size:clamp(1.375rem,6vw,2.75rem);line-height:1.4}.t-copy{font-size:min(16vw,7rem)}
 .e-me{margin:20px auto 10px}.e-k{font-size:max(12px,var(--me)*.0242)}.e-m{font-size:calc(var(--me)*.0467)}
 .t-shita{margin-top:0}.t-nani{font-size:.875rem}.t-nani ul{gap:0 min(3vw,28px);font-size:clamp(.8438rem,3.85vw,1.25rem)}.t-soba{font-size:.9375rem}
@@ -48,8 +48,8 @@ html:not([data-okutta],[data-menyu]) .a :focus-visible,.t-hero :focus-visible{ou
 #works>h2{margin-bottom:22px}
 .t-waza{border-top:1px solid var(--sumi);grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 48px;padding:26px 0 clamp(60px,7.4vw,112px)}
 .t-waza h3{font:var(--omo) clamp(2rem,3.9vw,3.5rem)/1.2 var(--h);letter-spacing:var(--tsume)}
-.t-waza .t-ue{display:grid;align-items:center;min-height:clamp(112px,11.4vw,176px);padding:20px clamp(20px,2.6vw,40px);background:#0B0B0C;color:#F3F2EF;font-size:clamp(1.25rem,2.15vw,1.9375rem);line-height:1.5}
+.t-waza .t-ue{display:grid;align-items:center;min-height:clamp(112px,11.4vw,176px);padding:20px clamp(20px,2.6vw,40px);background:#0B0B0C;color:#F3F2EF;font-size:clamp(1.375rem,2.15vw,1.9375rem);line-height:1.5;word-break:keep-all}
 .t-waza dl{display:block;margin:26px 0 14px;font-size:1rem}
 .t-waza dl>div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:0 20px;padding:13px 0;border-top:1px solid var(--sen)}.t-waza dl>div:last-child{border-bottom:1px solid var(--sen)}
-.t-waza dt{font-size:.875rem;line-height:inherit}
+.t-waza dt{font-size:.875rem;line-height:inherit}.t-kotowari .nb{display:inline-block}
 @media(max-width:820px){.t-waza{grid-template-columns:minmax(0,1fr)}.t-waza dl>div{grid-template-columns:6em minmax(0,1fr)}}

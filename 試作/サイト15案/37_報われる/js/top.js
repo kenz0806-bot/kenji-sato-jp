@@ -33,12 +33,13 @@
     for (const x of [0, h.width]) for (const y of [0, h.height]) r0 = Math.max(r0, Math.hypot(Math.max(0, Math.abs(x - ox - 414 * f) - 200 * f), Math.max(0, oy - 1340 * f - y, y - oy)));
     r0 *= 1.03;
   };
-  const egaku = (r, s) => {                                           // r＝縁のゆるみ（画素）、s＝丸さ
-    const g = r / f, z = scrollY; let d = '', c = '', a = '';
+  const egaku = (r, s, o) => {                                        // r＝縁のゆるみ（画素）、s＝丸さ、o＝帯へのそろい方（1で、まっすぐな帯）
+    const g = r / f, z = scrollY, hidari = 198 - g, migi = 630 + g; let d = '', c = '', a = '';
     for (let i = 0; i < N; i++) { const q = ten[i]; X[i] = q[0] + (q[2] - q[0]) * s; Y[i] = q[1] + (q[3] - q[1]) * s; }
     for (let i = 0; i < N; i++) {
       const p = i ? i - 1 : N - 1, n = i < N - 1 ? i + 1 : 0, ax = X[i] - X[p], ay = Y[i] - Y[p], bx = X[n] - X[i], by = Y[n] - Y[i], al = Math.hypot(ax, ay) || 1, bl = Math.hypot(bx, by) || 1, tx = ax / al + bx / bl, ty = ay / al + by / bl, tl = Math.hypot(tx, ty) || 1;
-      const x = X[i] - ty / tl * g, y = Y[i] + tx / tl * g, m = i ? 'L' : 'M', px = (ox + x * f).toFixed(2), py = oy + y * f;
+      let x = X[i] - ty / tl * g; x += (Math.min(migi, Math.max(hidari, x)) - x) * o;
+      const y = Y[i] + tx / tl * g, m = i ? 'L' : 'M', px = (ox + x * f).toFixed(2), py = oy + y * f;
       d += m + x.toFixed(1) + ' ' + y.toFixed(1); c += m + px + ' ' + py.toFixed(2); if (z) a += m + px + ' ' + (py - z).toFixed(2);
     }
     P.setAttribute('d', d + 'Z'); U.style.clipPath = `path("${c}Z")`; A2.style.clipPath = `path("${z ? a : c}Z")`;
@@ -49,7 +50,7 @@
   const koma = () => {
     const t = (performance.now() - T0) / 1000, n = KAI.reduce((v, k) => v + kyu((t - k) / .2), 0), s = t > 1.36 ? Math.exp((1.36 - t) / .2) : 1;
     if (s < .0028) { P.setAttribute('d', SHIMARI); H.style.removeProperty('--yori'); U.remove(); A2.remove(); removeEventListener('resize', hakaru); return owaru(); }
-    H.style.setProperty('--yori', (3 - n + s).toFixed(4)); egaku(r0 * 4 ** -n * s, s); requestAnimationFrame(koma);
+    H.style.setProperty('--yori', (3 - n + s).toFixed(4)); egaku(r0 * 4 ** -n * s, s, n < 1 ? 1 : n < 2 ? 1 - .65 * (n - 1) : .35 * (3 - n)); requestAnimationFrame(koma);
   };
   const hajime = () => { H.append(U); A.after(A2); hakaru(); addEventListener('resize', hakaru); R.dataset.t = 'ugoku'; T0 = performance.now(); koma(); };
   const mieru = () => document.hidden ? document.addEventListener('visibilitychange', mieru, { once: true }) : hajime();

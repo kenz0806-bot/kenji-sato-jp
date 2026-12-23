@@ -185,3 +185,4 @@ input[type="range"]::-moz-range-thumb{width:28px;height:28px;background:var(--ai
 .a-ran:focus-visible{outline:3px solid var(--ai);outline-offset:-3px}
 .y-nw{white-space:nowrap}
 @media (max-width:900px){.m [role="status"]{word-break:auto-phrase}}
+@media(max-width:480px){.y-nw{white-space:normal}}   /* せまい画面では折り返す */
