@@ -763,6 +763,8 @@ main .document-pair a>span:last-child {grid-column:2;word-break:keep-all}
   footer .ft .rt {grid-template-columns:1fr 1fr 1.4fr 1fr;padding-left:0}
   footer .legal {display:grid;grid-template-columns:var(--page-columns) auto;column-gap:var(--between)}
   footer .ft .col:not(:nth-child(3)) a {white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+  footer .ft .rt .col>a {white-space:nowrap}
+  footer .ft .rt .col>a wbr {display:none}
 }
 
 /* 記事の最後は、本文から同じ行頭で相談に進む。 */
