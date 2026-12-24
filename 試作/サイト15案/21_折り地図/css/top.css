@@ -6,13 +6,13 @@ main.t { isolation: isolate; overflow-x: clip }
 .js.hira .maku { height: auto }
 .butai { position: relative; min-height: 100vh; min-height: 100svh; background: radial-gradient(120% 130% at 20% 6%, #78283f 0, var(--enji) 48%, var(--enji-fuka) 100%) }
 .js:not(.hira) .butai { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip }
-.butai::before { content: ""; position: absolute; inset: 0; background: rgba(30, 2, 11, .5); opacity: var(--kura, 0) }
 .js[data-p=index]:not(.makuato):not(.hira) .atama { background: none; box-shadow: none } .js[data-p=index]:not(.makuato):not(.hira) .atama::after { opacity: 0 }
 .maku::after { content: ""; position: absolute; z-index: 7; left: 0; right: 0; bottom: -1px; height: calc(var(--nana) * var(--w)); background: var(--kami); -webkit-mask: var(--zig-ue) var(--hashi) 0 / calc(2 * var(--w)) 100% repeat-x; mask: var(--zig-ue) var(--hashi) 0 / calc(2 * var(--w)) 100% repeat-x; pointer-events: none }
 .butai .ori-cv { z-index: 2 }
 .maku-mon { position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 620px; display: grid; grid-template-columns: minmax(0, 1fr) repeat(12, var(--w)) minmax(0, 1fr); grid-template-rows: auto 1fr auto; padding: calc(var(--atama) + 5.5vh) 0 max(40px, 5.6vh) }
 .maku-dai { grid-column: 2 / -2; grid-row: 1; font-weight: 200 }
 .maku-ko { display: block; font-size: clamp(18px, 1.75vw, 30px); font-weight: 300; line-height: 1.5; color: #f6e9ed }
+.maku-ga { font-weight: 300 }
 .maku-oo { display: block; font-size: min(11.6vw, 21.5vh, 196px); line-height: 1.16; margin: .1em 0 0 -.05em; letter-spacing: -.01em; white-space: nowrap }
 .maku-oo .nb { display: table }
 .maku-hidari { grid-column: 2 / span 5; grid-row: 3; align-self: end }
@@ -72,7 +72,7 @@ html[data-p=index] :is(.atama-nav, .atama-menyu) { transition: transform var(--c
 .t-hoka ul { grid-column: span 8; columns: 2; column-gap: calc(.5 * var(--w)); border-top: 1px solid var(--sen) }
 .t-hoka li { break-inside: avoid; border-bottom: 1px solid var(--sen) } .t-hoka li a { display: block; padding: 14px 0; line-height: 1.6 }
 .t-hoka .t-iku { grid-column: 5 / span 8; margin-top: 14px }
-.t-kimeru { font-size: clamp(27px, 3.4vw, 54px); font-weight: 200; line-height: 1.5; font-feature-settings: "palt"; margin-top: calc(var(--w) * .8) }
+.t-kimeru { font-size: clamp(17px, 1.4vw, 22px); font-weight: 400; line-height: 1.9; font-feature-settings: "palt"; margin-top: calc(var(--w) * .5) }
 /* 成果物：それぞれのページの、本物の包み */
 /* 帯の上下の縁も、折り目の通りに山と谷でつながる */
 .t-samples, .t-auditor { isolation: isolate } .t-samples::before, .t-auditor::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--nana) * var(--w) * -1) 0; background: var(--obi); -webkit-mask: var(--zig-ue) var(--hashi) 0 / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, var(--zig-shita) var(--hashi) 100% / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, linear-gradient(#000, #000) 0 50% / 100% calc(100% - 2 * var(--nana) * var(--w) + 3px) no-repeat; mask: var(--zig-ue) var(--hashi) 0 / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, var(--zig-shita) var(--hashi) 100% / calc(2 * var(--w)) calc(var(--nana) * var(--w)) repeat-x, linear-gradient(#000, #000) 0 50% / 100% calc(100% - 2 * var(--nana) * var(--w) + 3px) no-repeat }
@@ -91,10 +91,10 @@ html[data-p=index] :is(.atama-nav, .atama-menyu) { transition: transform var(--c
 .t-osu { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px } .t-ato { color: var(--ura); font-size: 15px }
 
 /* 売り方の文：見出しは大きく細く、文はその下に静かに。差は、大きさと余白だけでつける */
-.t-oo { font-size: clamp(28px, 2.7vw, 44px); font-weight: 200; line-height: 1.42; font-feature-settings: "palt" }
-.t-nani, .t-sasoi { font-size: 17px; line-height: 2; margin-top: 14px } .t-men .t-nani { font-size: 16px; line-height: 1.9; margin-bottom: 26px }
-.t-hito .t-oo, .t-contact > .t-oo { margin-top: 26px } .t-sasoi { max-width: 38em } .t-sasoi p + p { margin-top: .4em }
-.t-contact > .t-yoin { font-size: clamp(30px, 3.9vw, 62px); font-weight: 200; line-height: 1.4; font-feature-settings: "palt"; margin-top: calc(var(--w) * .8 + 36px) }
+.t-oo { font-size: clamp(28px, 2.7vw, 44px); font-weight: 300; line-height: 1.42; font-feature-settings: "palt" }
+.t-nani, .t-sasoi { font-size: 17px; line-height: 2; margin-top: 14px } :is(.t-samples, .t-contact) h2 { font-weight: 300 } .t-men .t-nani { font-size: 16px; line-height: 1.9; margin-bottom: 26px }
+.t-hito .t-oo, .t-contact > .t-oo { margin-top: 26px } .t-hito .t-oo { color: var(--sumi) } .t-sasoi { max-width: 38em } .t-sasoi p + p { margin-top: .4em }
+.t-contact > .t-yoin { font-size: clamp(30px, 3.9vw, 62px); font-weight: 300; color: #fff; line-height: 1.4; font-feature-settings: "palt"; margin-top: calc(var(--w) * .8 + 36px) }
 .t-kosoe { grid-column: 1 / -1; font-size: 13px; font-weight: 400; line-height: 1.7; color: var(--sumi2); margin-top: 14px }
 .t-reis { margin-top: calc(var(--w) * .4 + 12px) }
 /* 成果物の例：臙脂の机に、白い紙が2枚 */

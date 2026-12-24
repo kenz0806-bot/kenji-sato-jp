@@ -140,7 +140,7 @@ vec3 heya(vec2 q, vec2 s, vec4 a, vec4 b, float W, float pm, float kyo, ivec2 id
   float L = a.x, E = a.y, H = uKabeP.w, T = fract(b.z) * 1.25; // T＝手元の灯り
   vec4 b0 = texelFetch(uHeya, ivec2(0, gyo), 0), b1 = texelFetch(uHeya, ivec2(1, gyo), 0), b2 = texelFetch(uHeya, ivec2(2, gyo), 0), b3 = texelFetch(uHeya, ivec2(3, gyo), 0);
   float D = b0.x; int nb = int(b0.y), ni = int(b0.z), tomo = int(b0.w);
-  vec3 iro = mix(vec3(.80, .93, 1.10), vec3(1.10, .985, .80), b.x);
+  vec3 iro = mix(vec3(1.10, .98, .78), vec3(1.23, .99, .61), b.x);
   vec3 ro = vec3(q, 0.), rd = vec3(s, 1.); rd.x += abs(rd.x) < 1e-4 ? 1e-4 : 0.; rd.y += abs(rd.y) < 1e-4 ? 1e-4 : 0.;
   // 壁・天井・床・突き当たり
   float t = D; vec3 n = vec3(0., 0., -1.); float tx = ((rd.x > 0. ? W : -W) - ro.x) / rd.x, ty = ((rd.y > 0. ? H : 0.) - ro.y) / rd.y;
@@ -210,18 +210,18 @@ vec3 ten(vec2 px){
   vec4 a = texelFetch(uMado, ic, 0), b = texelFetch(uMado, ic + ivec2(0, uKazu.y), 0);
   if (uKabeP.z < -.5) return heya(m, s, a, b, uYoko, pm, uCam.w / mp, id);
   // 外壁：石の肌、階ごとの目地、窓からもれる光
-  vec2 nu = g / vec2(uKazu); float hk0 = px.y < 0. || uSora.x > -1e4 ? 1. : smoothstep(0., 110., px.y) * smoothstep(0., 110., uKu.w - px.y) * smoothstep(0., 190., w.x - uHaji.x) * smoothstep(0., 190., uHaji.y - w.x), ni = texture(uNiji, nu).r * hk0, nt = texture(uNiji, nu + vec2(0., .5) / vec2(uKazu)).r * hk0; // 場面の上下の端では、もれ光を消して隣とつなぐ
+  vec2 nu = g / vec2(uKazu); float hk0 = uSora.x > -1e4 ? 1. : smoothstep(0., 110., px.y) * smoothstep(0., 110., uKu.w - px.y) * smoothstep(0., 190., w.x - uHaji.x) * smoothstep(0., 190., uHaji.y - w.x), ni = texture(uNiji, nu).r * hk0, nt = texture(uNiji, nu + vec2(0., .5) / vec2(uKazu)).r * hk0; // 場面の上下の端では、もれ光を消して隣とつなぐ
   bool soto = uSora.x > -1e4; // 空の見える棟と、壁だけの場面
   float hada = soto ? .88 + .24 * mura(w * mp * .02 + 40.) : .93 + .14 * mura3(w / mp * 2.3 + 9.); hada *= .93 + .14 * mura(w * uCam.z * uBai * .7); vec3 kb = ishi * hada;
   if (soto) { kb *= 1. - .30 * ou(abs(m.y - (uAna.z + .30)) - .012, pm * 1.5); kb *= 1. + .55 * ou(abs(m.y - uAna.z - .035) - .03, pm); } // 横の帯の上端に細い光
   if (soto) kb *= 1. + 1.1 * ou(abs(w.y - uSora.x - .8) - .8, 1. / (uCam.z * uBai)); // 屋上の縁
-  kb += vec3(.62, .78, 1.) * (ni * .030 + nt * .012) * uHikari.y * hada;
-  vec2 dd = vec2(abs(m.x) - ox, max(uAna.y - m.y, m.y - uAna.z)); float fuchi = length(max(dd, 0.)), nokoru = float(ic.y * uKazu.x + ic.x) == uDake.x ? 1. : 1. - uDake.y; if (naka || !soto) kb += vec3(.70, .86, 1.) * nokoru * akaru(m.x, a.x) * uHikari.y * (soto ? .15 * exp(-fuchi * 8.) : .10 * exp(-fuchi * 13.) + .026 * exp(-fuchi * 2.2) * smoothstep(-uKabeP.y, uAna.y, m.y) * smoothstep(kai - uKabeP.y, uAna.z, m.y));
+  kb += vec3(1., .82, .58) * (ni * .030 + nt * .012) * uHikari.y * hada;
+  vec2 dd = vec2(abs(m.x) - ox, max(uAna.y - m.y, m.y - uAna.z)); float fuchi = length(max(dd, 0.)), nokoru = float(ic.y * uKazu.x + ic.x) == uDake.x ? 1. : 1. - uDake.y; if (naka || !soto) kb += vec3(1., .84, .61) * nokoru * akaru(m.x, a.x) * uHikari.y * (soto ? .15 * exp(-fuchi * 8.) : .10 * exp(-fuchi * 13.) + .026 * exp(-fuchi * 2.2) * smoothstep(-uKabeP.y, uAna.y, m.y) * smoothstep(kai - uKabeP.y, uAna.z, m.y));
   if (!naka) return kb;
   float ana = ou(dd.x, pm) * ou(dd.y, pm) * nokoru; if (ana < .002) return kb;
   // 窓の奥まり（抱き）：部屋の光を受ける
-  float r = uAna.w, L = akaru(m.x, a.x), T = fract(b.z) * 1.25; vec2 m2 = m + s * r; vec3 c, hi = mix(vec3(.80, .93, 1.10), vec3(1.10, .985, .80), b.x);
-  float tx = s.x > 0. ? (ox - m.x) / s.x : s.x < 0. ? (-ox - m.x) / s.x : 1e3, ty = s.y > 0. ? (uAna.z - m.y) / s.y : s.y < 0. ? (uAna.y - m.y) / s.y : 1e3, td = min(tx, ty);
+  float r = uAna.w, L = akaru(m.x, a.x), T = fract(b.z) * 1.25; vec2 m2 = m + s * r; vec3 c, hi = mix(vec3(1.10, .98, .78), vec3(1.23, .99, .61), b.x);
+  float tx = s.x > 0. ? (ox - m.x) / s.x : s.x < 0. ? (-ox - m.x) / s.x : 1e3, ty = s.y > 0. ? (uAna.z - m.y) / s.y : s.y < 0. ? (uAna.y - m.y) / s.y : 1e3, td = max(min(tx, ty), 0.);
   if (td < r) { float k = td / r; bool yo = tx < ty; c = ishi * .62 + (vec3(.34, .40, .47) * hi * L + vec3(.20, .15, .09) * T * .5) * uHikari.x * (yo ? .30 : s.y > 0. ? .20 : .46) * (.25 + .75 * k * k); }
   else {
     // 窓枠と縦桟
@@ -235,12 +235,15 @@ vec3 ten(vec2 px){
   return mix(kb, c, ana);
 }
 // 夜気ににじむ光（窓のまわりがうすく明るむ）
-vec3 niji(vec2 px){ vec2 w = uCam.xy + (px - uKu.zw * .5) / uCam.z, u = (w - uMasu.xy) / uMasu.zw / vec2(uKazu); float so = max(max(-u.x, u.x - 1.), max(-u.y, u.y - 1.)); return vec3(.42, .66, 1.) * texture(uNiji, clamp(u, vec2(0.), vec2(1.))).g * .5 * exp(-max(so, 0.) * 14.) * uHikari.y; }
+vec3 niji(vec2 px){ vec2 w = uCam.xy + (px - uKu.zw * .5) / uCam.z, u = (w - uMasu.xy) / uMasu.zw / vec2(uKazu); float so = max(max(-u.x, u.x - 1.), max(-u.y, u.y - 1.)); return vec3(.98, .74, .46) * texture(uNiji, clamp(u, vec2(0.), vec2(1.))).g * .5 * exp(-max(so, 0.) * 14.) * uHikari.y; }
 
 vec3 iroai(vec3 c){ c *= 1.18; c = c * (2.51 * c + .03) / (c * (2.43 * c + .59) + .14); c = clamp(c, 0., 1.); return mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c)); }
 
+// 明るい所ほど、電球の色に寄せる
+vec3 denkyu(vec3 c){ return c * mix(vec3(1.), vec3(1.035, .985, .87), smoothstep(.20, .60, dot(c, vec3(.3, .59, .11)))); }
+
 void main(){
   vec2 px = vec2(gl_FragCoord.x, uMen.y - gl_FragCoord.y) / uBai - uKu.xy; vec3 c = vec3(0.);
-  for (int k = 0; k < uSs * uSs; k++) { vec2 j = (vec2(k % uSs, k / uSs) + .5) / float(uSs) - .5; vec2 q = px + j / uBai; vec3 v = ten(q) + (uSora.x > -1e4 ? niji(q) * .042 : vec3(0.)); v *= mix(1., 1. - uKurai.w, smoothstep(uKurai.x - uKurai.z, uKurai.x, q.y) * smoothstep(uKurai.y + uKurai.z, uKurai.y, q.y)); c += iroai(v); }
+  for (int k = 0; k < uSs * uSs; k++) { vec2 j = (vec2(k % uSs, k / uSs) + .5) / float(uSs) - .5; vec2 q = px + j / uBai; vec3 v = ten(q) + (uSora.x > -1e4 ? niji(q) * .042 : vec3(0.)); v *= mix(1., 1. - uKurai.w, smoothstep(uKurai.x - uKurai.z, uKurai.x, q.y) * smoothstep(uKurai.y + uKurai.z, uKurai.y, q.y)); c += denkyu(iroai(v)); }
   c /= float(uSs * uSs); c += (ha(ivec2(gl_FragCoord.xy), 99) - .5) / 255. * 1.6; deru = vec4(c, 1.);
 }`;

@@ -7,7 +7,7 @@
   --hashira: calc(var(--r) * 8); --aida: calc(var(--r) * 2); --hon: calc(var(--r) * 21);
   --a0: #e4ecea; --a1: #cde2dc; --a2: #93c3b9; --a3: #1f7a70; --a4: #146a61; --a5: #0b4f4a; --a6: #083b38; --a7: #062725;      /* 翡翠の濃淡。幕は、いつも a5 */
   --shiro: #f4f7f6; --kami: #fff; --nuki: #f4faf8; --sumi: #101615; --usuzumi: #55605d; --sen: #c9d2cf; --ai: var(--a4); --machigai: #9b2c1f;
-  --bou: #101615; --yuka: #070a0a; --yuka-ji: #a9b6b2; --kg: 3 23 21;      /* 太い罫、磨いた黒い床、床の上の淡い字、影の色 */
+  --bou: #101615; --yuka: #062725; --yuka-ji: #a9b6b2; --kg: 3 23 21;      /* 太い罫、磨いた黒い床、床の上の淡い字、影の色 */
   --koi: var(--a5); --koi-ji: var(--nuki); --mieru: var(--koi); --mieru-ji: var(--koi-ji); --iki: var(--a5); --iki-ji: var(--nuki); --hida: 17; --kohida: 5; --akari: 8px; --gyosu: 1; --ji: 6;
   --min: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; --futo: 600;
   --gyo: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
@@ -126,15 +126,16 @@ html:not([data-p="index"]) .kami > .yomi { display: block; position: absolute; z
 }
 
 /* ───── 足：磨いた黒い床。上の端に、幕のすそからもれた光が1本 */
-.ashi { position: relative; padding: calc(var(--r) * 5) var(--m) calc(var(--r) * 2); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: calc(var(--r) * 2) var(--r); font-size: 15px; background: radial-gradient(76% 176px at 50% 0, rgb(214 240 233 / .26), transparent), var(--yuka); color: var(--nuki); }
-.ashi::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--akari); background: #fff; box-shadow: 0 0 26px 3px rgb(228 255 247 / .5); }
+.ashi { --yuka: var(--a7); --hi: clamp(72px, 12.5svh, 144px); position: relative; padding: calc(var(--hi) + var(--r) * 5) var(--m) calc(var(--r) * 1.5); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: calc(var(--r) * 1.5) var(--r); font-size: 15px; background: linear-gradient(#fff, #d6e7e2 var(--hi), #f4fffb var(--hi), #bcd6cf calc(var(--hi) + 18px), #4a7d74 calc(var(--hi) + 56px), #14463f calc(var(--hi) + 108px), var(--yuka) calc(var(--hi) + 220px)); color: var(--nuki); }
+/* 「次のページ」の幕のすそ：足の光が、ひだの形に食い込む */
+.js main:has(> .d-tsugi:last-child) ~ .ashi::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: clamp(6px, .9vw, 13px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 13' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 13V5C8 9 16 12 30 12 52 12 62 1 80 1 88 1 94 2 100 5V13z'/%3E%3C/svg%3E") 0 100% / calc(100% / 37) 100%; pointer-events: none; }
 .ashi p, .ashi li { position: static; top: auto; font-size: 15px; line-height: var(--r); } .ashi .a-yago { font: var(--futo) 26px / var(--r) var(--min); margin-bottom: var(--r); } .ashi .a-shuhi { max-width: calc(var(--r) * 15); margin-top: calc(var(--k) * 2); color: var(--yuka-ji); font-size: 14px; line-height: 24px; text-wrap: pretty; word-break: auto-phrase; }
 .a-saki { display: flex; gap: calc(var(--r) * 3); } .ashi li :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; } .ashi :is(.a-hito, .a-so) a { min-height: 44px; align-content: center; }
-.ashi .a-copy { grid-column: 1 / -1; margin-top: var(--r); font: var(--futo) clamp(22px, 100cqw / 24, 48px) / 1.5 var(--min); } .ashi { container-type: inline-size; } .ashi .a-c { grid-column: 1 / -1; font-size: 13px; color: var(--yuka-ji); }
+.ashi .a-copy { grid-column: 1 / -1; margin-top: 0; font: var(--futo) clamp(22px, 100cqw / 24, 48px) / 1.5 var(--min); } .ashi { container-type: inline-size; } .ashi .a-c { grid-column: 1 / -1; font-size: 13px; color: var(--yuka-ji); }
 .ashi a, .a-tome { background: linear-gradient(currentColor, currentColor) 0 calc(50% + 13px) / 0 1px no-repeat; transition: background-size .32s var(--yuru), color .24s; } .a-hito a, .a-so a { display: inline-block; padding: 6px 0; margin: -6px 0; background-size: 100% 1px; background-position: 0 calc(100% - 6px); }
 @media (hover: hover) { .ashi a:hover, .a-tome:hover { background-size: 100% 1px; color: #fff; } }
 .ashi :focus-visible { outline-color: var(--a2); } .a-tome[data-tometa] { font-weight: 700; } .a-tome[data-tometa]::before { content: ""; width: 8px; height: 16px; margin-right: 8px; background: var(--a2); } html:not(.js) .a-tome { display: none; }
-@media (max-width: 767px) { .ashi { display: block; padding-top: calc(var(--r) * 3); } .a-saki { margin: calc(var(--r) * 1.5) 0; gap: calc(var(--r) * 1.5); } .ashi .a-yago { font-size: 22px; margin-bottom: calc(var(--k) * 2); } .ashi .a-copy { margin: calc(var(--r) * 2) 0 var(--r); font-size: 25px; } }
+@media (max-width: 767px) { .ashi { display: block; padding-top: calc(var(--hi) + var(--r) * 4); } .a-saki { margin: calc(var(--r) * 1.5) 0; gap: calc(var(--r) * 1.5); } .ashi .a-yago { font-size: 22px; margin-bottom: calc(var(--k) * 2); } .ashi .a-copy { margin: calc(var(--r) * 2) 0 var(--r); font-size: 25px; } }
 /* ───── 下層の骨格：余白 m ｜ 柱 8行（いまの位置・目次）｜ 間 2行 ｜ 本文 ｜ 余白 m。文は、本文の左端の1本にそろう */
 main.m { display: grid; grid-template-columns: var(--m) var(--hashira) var(--aida) minmax(0, 1fr) var(--m); container-type: inline-size; }
 main.m > * { grid-column: 4; min-width: 0; }

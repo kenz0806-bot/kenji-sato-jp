@@ -71,7 +71,7 @@ export function maku({ W, Z, cx, cy, G, ten = 0 }) {
   // 触れたとき：その場で小さく跳ねて、また乗る
   M.haneru = t => {
     const a = .09, b = a + .3, v = .075, s = t - b - v * .5; let h;
-    if (t < a) h = noru(.45 * yuru(t / a)); else if (t < b) { const u = (t - a) / (b - a); h = { x: X3, y: YO + FUKA * lerp(.45, -.2, u) - 4 * .12 * Z * u * (1 - u), o: 2 - .42 * Math.sin(Math.PI * u), r: 0, sx: 1, sy: 1 + .04 * Math.sin(Math.PI * u) }; } else h = noru(t < b + v ? lerp(-.2, .62, 1 - (1 - (t - b) / v) ** 2) / .62 : bane(t - b - v, 9, 20), .62);
+    if (t < a) h = noru(.45 * yuru(t / a)); else if (t < b) { const u = (t - a) / (b - a); h = { x: X3, y: YO + FUKA * lerp(.45, -.2, u) - 4 * .08 * Z * u * (1 - u), o: 2 - .42 * Math.sin(Math.PI * u), r: 0, sx: 1, sy: 1 + .04 * Math.sin(Math.PI * u) }; } else h = noru(t < b + v ? lerp(-.2, .62, 1 - (1 - (t - b) / v) ** 2) / .62 : bane(t - b - v, 9, 20), .62);
     const u = han((t - a) / (b - a)), nobi = t > a && t < b ? .16 * Math.sin(Math.PI * u) : 0;
     return { iru: t > b + .8, d: sen(sugata(h.o), { ...h, k }), kabe: W, shita: shita(1 - nobi, t < a ? -1 : s, .6).map((q, i) => t < a ? [SHITA[i][1][0], 949 - (949 - SHITA[i][1][1]) * (1 - .04 * yuru(t / a)), SHITA[i][1][2], 949 - (949 - SHITA[i][1][3]) * (1 - .04 * yuru(t / a))] : q), moji: (x, n = 0) => nami(x, n, t - b, .17) };
   };

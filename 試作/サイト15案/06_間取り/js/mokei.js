@@ -8,7 +8,7 @@ import { tatemono } from '../tatemono.js';
 const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t, shizuka = t => 1 - (1 - clamp(t)) ** 3.6, yawara = t => (t = clamp(t), t * t * (3 - 2 * t));
 // 色は kihon.css の変数から読む（変数を替えれば、模型も替わる）。変数は #rrggbb か #rgb で書いておく
 const V = (n, k) => { const v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(), m = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(v); return m ? '#' + m[1] + m[1] + m[2] + m[2] + m[3] + m[3] : /^#[0-9a-f]{6}$/i.test(v) ? v : k; };
-const RAD = Math.PI / 180, H = 1.24, HI = { hougaku: 26.06, takasa: 37.72 }, IRO = { yuka: V('--ji', '#f4f5f3'), sumi: V('--sumi', '#17181b'), kabe: V('--iro-kabe', '#ffffff'), tobira: V('--ao', '#0a4ea0') };
+const RAD = Math.PI / 180, H = 1.24, HI = { hougaku: 26.06, takasa: 37.72 }, IRO = { yuka: V('--ji', '#f4f5f3'), sumi: V('--iro-kiri', '#1b2f55'), kabe: V('--iro-kabe', '#ffffff'), tobira: V('--ao', '#0a4ea0') };
 const sen = s => { const n = parseInt(s.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255].map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); };
 const YUKA = sen(V('--iro-yuka', '#fbfcfb')), AKARI = sen(V('--iro-hikari', '#ffffff')), KABE = sen(IRO.kabe);
 

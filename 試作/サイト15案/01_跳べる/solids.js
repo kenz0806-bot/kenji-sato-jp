@@ -2,8 +2,8 @@
 import { ATSUMI, FUCHI, TAKASA, WA, TEN, NARASU, SANKAKU, KURASA } from './glyphs.js';
 
 const kaku = (T, s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
-export const EM = 9 / 1000;                                      // 1字の高さは 9行ぶん
-export const TAKE = TAKASA * EM, ATSU = ATSUMI * EM;             // 「会社」の高さと厚み（行）
+export let EM, TAKE, ATSU;                                       // 1字の高さは 9行ぶん。「会社」の高さと厚み（行）
+export const ookisa = k => { EM = 9 / 1000 * k; TAKE = TAKASA * EM; ATSU = ATSUMI * EM; }; ookisa(1);
 const masume = [2.5, 1];                                         // 1マスの幅と奥行き（行）
 
 /* 輪郭から、壁・面取り・正面の三角を作る。2字を別々に返す */
@@ -79,7 +79,7 @@ void main(){ vec3 c = vec3(uJ.x, uJ.y, 0.), p = aP - c; p *= vec3(uJ.z, uR.w, uJ
   vec3 q = vec3(uJ.x, 0., 0.) + m * p; mat3 g = ry(uR.y) * rx(-uR.x); vW = g * q + uO; vN = g * (m * aN); vL = aP; vA = aA; gl_Position = uP * vec4(vW, 1.); }`;
 const KAI_F = `#version 300 es
 precision highp float; in vec3 vN, vW, vL; in float vA; out vec4 o; uniform vec3 uE, uB; uniform vec2 uHan; uniform float uQ, uD, uTat, uUtsu; ${SEN}
-const vec3 KAGE = vec3(.0012, .040, .215), HIKARI = vec3(.0080, .160, .640);
+const vec3 KAGE = vec3(.0010, .0240, .1330), HIKARI = vec3(.0046, .0800, .3500);
 float hako(vec3 r, vec3 c, vec2 h, float b){ vec3 d = normalize(c), x = normalize(cross(vec3(0.,1.,0.), d)), y = cross(d, x); float z = dot(r, d); if (z <= 0.) return 0.; vec2 p = abs(vec2(dot(r, x), dot(r, y)) / z) - h; return (1. - smoothstep(-b, b, p.x)) * (1. - smoothstep(-b, b, p.y)); }
 void main(){
   vec3 N = normalize(vN), V = normalize(uE - vW), R = reflect(-V, N); float nv = max(dot(N, V), 0.), h = clamp((vW.y - uB.y) / 8.5, 0., 1.);
@@ -93,8 +93,8 @@ void main(){
   float F = .07 + .5 * pow(1. - nv, 5.), sora = hako(R, vec3(-.5, .9, .35), vec2(.75, .42), .35) * .9 + hako(R, vec3(-1., .35, .3), vec2(.3, .8), .3) * .5 + .16;
   float obi = exp(-pow((R.y + .10) / .075, 2.)) * (.75 + .5 * smoothstep(.2, -.5, R.x));   // 床の果ての、明るい帯
   if (R.y < -.01 && uUtsu > 0.) { float t = (uB.y - vW.y) / R.y; vec2 p = vW.xz + R.xz * t, g = vec2((p.x + uHan.x) / ${masume[0].toFixed(1)}, p.y + uHan.y), a = ito2(g, vec2(1.4) * uQ); float usu = exp(-t * .07); sora = mix(.2, 1. - max(a.x, a.y) * .4, usu * uUtsu * .8); }
-  c += mix(vec3(.06, .40, 1.), vec3(.30, .66, 1.), smoothstep(.08, .4, F)) * (sora + obi * 1.5) * F * mix(.25, 1., A);
-  c += vec3(.32, .60, 1.) * pow(max(dot(N, normalize(normalize(l) + V)), 0.), 50.) * mix(.05, .46, smoothstep(.004, .05, length(fwidth(N)))) * mix(.4, 1., A);   // 角だけを走る、細い光
+  c += mix(vec3(.06, .40, 1.), vec3(.30, .66, 1.), smoothstep(.08, .4, F)) * (sora + obi * 1.5) * F * mix(.25, 1., A) * .4;
+  c += vec3(.15, .30, .55) * pow(max(dot(N, normalize(normalize(l) + V)), 0.), 50.) * mix(.05, .46, smoothstep(.004, .05, length(fwidth(N)))) * mix(.4, 1., A);   // 角だけを走る、細い光
   o = vec4(pow(clamp(c, 0., 1.), vec3(1. / 2.2)), 1.); }`;
 
 /* 影の元。形を床に倒して、3段にぼかす */

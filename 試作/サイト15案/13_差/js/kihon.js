@@ -60,7 +60,7 @@
     var l = $('link[rel="icon"]'), mae = 0; if (!l || !KS.yomi) return;
     KS.yomi(function (y) {
       var n = Math.round(y.wariai * 8); if (n === mae) return; mae = n; var x = 5 * n / 8, t = 2 * n / 8, r = function (a, b, w, h, c) { return '<rect x="' + a + '" y="' + b + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>'; };
-      l.href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">' + r(0, 0, 36, 36, '#17191d') + r(3 + x, 4 + t, 20, 24, '#6da895') + r(13 - x, 8 - t, 20, 24, '#aa7087') + r(13 - x, 8 - t, 10 + 2 * x, 20 + 2 * t, '#fdfdfd') + '</svg>');
+      l.href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">' + r(0, 0, 36, 36, '#1f2f58') + r(3 + x, 4 + t, 20, 24, '#78d5cf') + r(13 - x, 8 - t, 20, 24, '#f7a3b4') + r(13 - x, 8 - t, 10 + 2 * x, 20 + 2 * t, '#fdfdfd') + '</svg>');
     });
   }
 

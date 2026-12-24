@@ -2,7 +2,7 @@
 import { sora, takasa, keta, okisa, mononoNa } from './sora.mjs';
 import { saimon } from './saimon.mjs';
 export const an = {
-  no: '33', na: '天から', dai: '神頼みは、いらない。', mie: '紙の白に藍墨の線だけで刷られた空。厚い雲が割れ、光の中を、代表の佐藤さん本人が大真面目な顔でゆっくり降りてくる。',
+  no: '33', na: '天から', dai: '神頼みは、いらない。', mie: '紙の白に藍墨の線だけで刷られた空。厚い雲が割れ、光の中を、代表の佐藤さん本人がおだやかな顔でゆっくり降りてくる。',
   themeColor: '#FAFAF7', bg: '#FAFAF7', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Old+Standard+TT&family=Shippori+Mincho+B1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/ten.js', 'js/kihon.js'],

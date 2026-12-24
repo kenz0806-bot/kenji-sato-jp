@@ -2,7 +2,7 @@
 import { COPY } from './kotoba.mjs';
 export const an = {
   no: '07', na: '見通しが、立つ', dai: COPY,
-  mie: '上半分はくもった窓ガラスで、題は指で書いた跡になり、線の中だけ、街と山並みが見える。手でぬぐうと澄み、本文は日の当たる白い壁で読む。',
+  mie: '最初の画面はくもった窓ガラスで、題は指で書いた跡になり、ふいた所から、青い空や街が見える。手でぬぐうと澄み、本文は日の当たる白い壁で読む。',
   themeColor: '#cfd8df', bg: '#e7ebee', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Kurenaido&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],

@@ -56,7 +56,7 @@
     // s：h いまの高さ、x(w) 左の端、yuka 立っている床、utsuri 上の面の映りこみ 0〜1、akari 明るさ 0〜1、be 彫りの濃さ（省くと高さから）
     S.egaku = s => {
       saigo = s; if (!A) return; const h = s.h, w = A / h, a = S.wariai(h), y = s.yuka - h, x = s.x(w), cx = x + w / 2; S.h = h;
-      const usu = .13 + .87 * Math.pow(a, 1.25), hag = 1 - ss(.02, .62, a), be = s.be ?? Math.pow(1 - ss(.003, .337, a), 1.7), utsuri = s.utsuri ?? 1;
+      const usu = .065 + .935 * Math.pow(a, 1.25), hag = 1 - ss(.02, .62, a), be = s.be ?? Math.pow(1 - ss(.003, .337, a), 1.7), utsuri = s.utsuri ?? 1;
       const fuku = (o.taru || 0) * Math.sin(Math.PI * (1 - a)), n = fuku > .0006 ? F.gyou : 1, R = []; let kk = 0, yy = y;
       const b = i => fuku * (1 - ((i + .5) / n * 2 - 1) ** 2);
       for (let i = 0; i < n; i++) kk += 1 / (1 + b(i)); kk /= n;
@@ -71,7 +71,7 @@
         g.globalAlpha = hag; if (ita) { g.imageSmoothingQuality = 'medium'; g.drawImage(ita, xl - B, y, xr - xl + 2 * B, h); } else { g.fillStyle = '#CDD3D9'; g.fillRect(xl - B, y, xr - xl + 2 * B, h); }
         if (s.akari) { g.globalAlpha = s.akari * hag; g.fillStyle = '#fff'; g.fillRect(xl - B, y, xr - xl + 2 * B, h); }
         const f = (y0, y1, c, al) => { const t = g.createLinearGradient(0, y0, 0, y1); t.addColorStop(0, `rgba(${c},${al})`); t.addColorStop(.35, `rgba(${c},${al * .34})`); t.addColorStop(1, `rgba(${c},0)`); g.globalAlpha = 1; g.fillStyle = t; g.fillRect(xl - B, Math.min(y0, y1), xr - xl + 2 * B, Math.abs(y1 - y0)); };
-        f(y, y + h1 * .30, '240,138,144', .62 * hag * utsuri); f(y + h, y + h - h1 * .17, '104,114,125', .5 * hag);
+        f(y, y + h1 * .30, '255,255,255', .5 * hag * utsuri); f(y + h, y + h - h1 * .17, '104,114,125', .24 * hag);
       }
       g.imageSmoothingEnabled = true; g.imageSmoothingQuality = s.shizuka ? 'high' : 'medium';
       const e = (im, al) => { if (al < .004) return; g.globalAlpha = al; const hh = im.height / n; R.forEach((r, i) => { const t = Math.round(r[1] * bai) / bai, u = Math.round((r[1] + r[3]) * bai) / bai; g.drawImage(im, 0, i * hh, im.width, hh, r[0], t, r[2], u - t); }); };

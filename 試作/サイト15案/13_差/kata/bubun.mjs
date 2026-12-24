@@ -2,8 +2,8 @@
 import { tsuzuki } from './kotoba.mjs';
 export const an = {
   no: '13', na: '差', dai: tsuzuki,
-  mie: '暗い展示室の壁に、緑と紅紫の2つの光が映っている。重なった所はまっ白な面になり、合わない所だけに色が残る。',
-  themeColor: '#17191d', bg: '#17191d', colorScheme: 'light',
+  mie: '濃い紺の面に、青緑と紅の2つの光が映っている。重なった所は白い面になり、合わない所だけに色が残る。',
+  themeColor: '#1f2f58', bg: '#1f2f58', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],
 };

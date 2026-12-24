@@ -178,7 +178,7 @@ ${hk(p, { n: 3, hitotsu: 13, kazoe: 13, bai: 13, haba: 5, cls: 'hk-tate hk-tt', 
   contact(p, H) {
     const w = n => HG.suuji(String(n), n * 12, 120, 17).d, s = p.sections.find(x => !x.id && x.title), f = p.sections.find(x => x.id === 'form') || p.sections[0], h = sagasu(s, b => b.type === 'person');
     return `<header class="d-atama gk gk-kaku"><div class="d-men midori">${H.michi(p)}${na(p, H)}${H.block(p.hero.lead.find(b => b.role === 'lead'))}
-<div class="kk" aria-hidden="true"><svg class="kk-su" style="--w:30" viewBox="0 0 360 120"><path d="${w(30)}"/></svg><svg class="kk-su kk-su2" style="--w:60" viewBox="0 0 720 120"><path d="${w(60)}"/></svg></div>${hk(p, { haba: 3, n: 60, futoi: [30], fuda: '30〜60分', nsp: 30, cls: 'kk-hg' })}${H.block(p.hero.lead.find(b => b.type === 'note'))}</div></header>
+<div class="kk" aria-hidden="true"><svg class="kk-su" viewBox="0 0 360 120"><path d="${w(30)}"/></svg></div>${hk(p, { haba: 3, n: 60, futoi: [30], fuda: '30〜60分', nsp: 30, cls: 'kk-hg' })}${H.block(p.hero.lead.find(b => b.type === 'note'))}</div></header>
 <div class="kk-hon"><section${H.at({ class: 's kk-form', id: 'form', 'data-setsu': true, 'aria-label': 'ご相談フォーム' })}>${H.mado(f.ids)}${H.blocks(f.blocks)}</section>
 <aside class="kk-yoko" aria-labelledby="kk-y"><h2 class="b-h" id="kk-y">${H.dai(s.title, s.kire)}</h2>${H.blocks(s.blocks.filter(x => x !== h))}${H.block(h)}</aside></div>
 <script src="js/gyoumu-kaku.js" defer></script>`;
@@ -241,7 +241,7 @@ const NOZOKU = /^(type|id|ids|href|src|rel|target|level|lang|mime|role|only|fold
 const jisuu = x => x == null ? 0 : typeof x === 'string' ? x.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '&').replace(/\s/g, '').length : typeof x !== 'object' ? 0 : Array.isArray(x) ? x.reduce((n, y) => n + jisuu(y), 0) : Object.entries(x).reduce((n, [k, v]) => NOZOKU.test(k) ? n : n + jisuu(v), 0);
 const mitsukeru = (x, id) => { if (!x || typeof x !== 'object') return null; if (x.id === id || L(x.ids).includes(id)) return x; for (const v of Object.values(x)) { const r = mitsukeru(v, id); if (r) return r; } return null; };
 const yomuNaga = (href, H) => { const m = /^([a-z0-9-]+)\.html(?:#(.+))?$/.exec(href), q = m && m[1] !== 'contact' && H.P[m[1]]; if (!q) return 0; const x = m[2] ? mitsukeru(q.sections, m[2]) : null; return Math.max(1, Math.round((x ? jisuu(x) : q.jisuu) / 150)); };
-const yn = n => `<span class="yn" style="--n:${n}"><b>${n < 3 ? n * 15 + '秒' : `約${Math.max(1, Math.round(n / 4))}分`}</b></span>`;
+const yn = n => `<span class="yn" style="--n:${n}"><b>${n < 3 ? n * 15 + '秒' : `約${Math.max(1, Math.round(n / 4))}分`}で読める</b></span>`;
 const tasuYn = (h, H) => h.replace(/(<a href="([^"]+)"[^>]*>)(<span class="s-dai">[\s\S]*?<\/span>)(?=<span class="s-soe"|<\/a>)/g, (m, a, href, d) => { const n = yomuNaga(href, H); return n ? a + d + yn(n) : m; });
 const YS = '<p class="yn-setsu">巻尺の長さは、読み終わるまでの時間の目安です。</p>';
 const kanren = (p, H) => tasuYn(H.kanren(p).replace('class="d-kanren"', 'class="d-kanren y2 hiroi"').replace('</h2>', '</h2>' + YS), H);

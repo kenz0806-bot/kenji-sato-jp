@@ -22,11 +22,17 @@ button{cursor:pointer}
 .heki{height:calc(100vh - var(--ue));height:calc(100svh - var(--ue));cursor:default}
 .midashi{padding:0 var(--fuchi)}
 h1{font-weight:900;font-size:inherit}
-.js .midashi{display:grid;grid-template-columns:var(--soe,64%) 1fr;align-items:end;pointer-events:none}
+.js .midashi{display:grid;grid-template-columns:var(--soe,calc((100vw - 2*var(--fuchi))*2/3 + 48px)) 1fr;align-items:end;pointer-events:none}
 .js h1{display:contents}
 .mei{display:block;font-size:17px;line-height:1.75;font-weight:700;grid-column:1;grid-row:1;margin-bottom:8px}
 .kaki{font-size:clamp(28px,2.5vw,52px);line-height:1;grid-column:1;grid-row:2}
 .tsu{display:block;grid-column:1/3;grid-row:3;margin:20px 0}
+/* 書体が届く前から、題はあとと同じ場所・同じ高さ。届いたら、その場でふくらむ */
+.js .heki{position:relative}
+.js .tsu{font-size:calc((100vw - 2*var(--fuchi))*.1386);line-height:.93;white-space:nowrap;transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.9,.25,1)}
+.js .midashi .keireki{font-size:max(15px,calc((100vw - 2*var(--fuchi))*.0125));line-height:.93}
+.js:not(.yoi) .tsu{transform:scale(.4)}
+.js:not(.yoi) .midashi:not(.obi){position:absolute;left:0;right:0;bottom:22%;bottom:round(down,calc((100svh - var(--ue))*.22),14px)}
 .lead,.kyoto{font-size:17px;line-height:1.75;grid-column:2;grid-row:1}
 .kyoto{white-space:nowrap}
 .lead{font-weight:700;max-width:21em}
@@ -49,6 +55,9 @@ h1{font-weight:900;font-size:inherit}
 .annai{grid-column:1/3;grid-row:7;padding:12px 0 10px;font-weight:700;font-size:clamp(15px,1.04vw,20px);line-height:1.6}
 html:not(.js) .annai{display:none}
 @media (min-width:700px){.mijikai .annai{padding:5px 0;line-height:1.34}.mijikai .keireki{padding:8px 0 12px}.mijikai .tsu{margin:18px 0}.mijikai .sanbon{height:calc(clamp(42px,6.2vh,80px)*3)}}
+/* 背の低い画面：余白を先に詰め、題は残りの高さに収まる大きさにする（main.js の組み方と同じ計算） */
+@media (min-width:700px) and (max-height:846px),(min-width:1366px) and (max-height:880px),(min-width:1536px) and (max-height:930px),(min-width:1800px) and (max-height:1060px){.annai{padding:5px 0;line-height:1.34}.js .midashi .keireki{padding:8px 0 12px}.js .tsu{margin:18px 0}.sanbon{height:calc(clamp(42px,6.2vh,80px)*3)}}
+@media (min-width:1024px){.js .tsu{--h:calc(100svh - var(--ue));font-size:clamp(64px,calc((var(--h) - round(down,calc(var(--h)*.22),14px) - 103px - clamp(28px,2.5vw,52px) - clamp(24px,2.2vw,42px)*1.4 - clamp(17px,1.46vw,28px)*1.7 - max(15px,1.125vw)*.93 - clamp(42px,6.2vh,80px)*3 - clamp(15px,1.04vw,20px)*1.34)/.93),calc((100vw - 2*var(--fuchi))*.1386))}}
 .heki.oseru{cursor:pointer}
 @media (min-width:1024px){
   .js .lead{grid-row:1/4;align-self:end;margin-bottom:58px}
@@ -139,7 +148,7 @@ section{position:relative}
 .hoka h3{font-weight:700;font-size:16px;line-height:58px}
 .hoka li{padding:13px 0;border-top:1px solid var(--usui);font-weight:700;font-size:19px;line-height:31px}
 .hoka li a{display:inline-block;padding:7px 0;margin:-7px 0}
-.kimeru{grid-column:1/3;margin-top:24vh}
+.kimeru{grid-column:2;margin-top:28px;font-weight:700;font-size:17px;line-height:1.8}
 
 /* 成果物の例：見本の日程と工程を、そのまま線にしたもの */
 #samples{padding:26vh var(--fuchi) 0}
@@ -193,18 +202,19 @@ section{position:relative}
 #flow .saki{margin-top:30px}
 
 /* 代表 */
-#about{padding:30vh var(--fuchi) 0}
+#about{padding:30vh var(--fuchi) 16vh}
 #about>.uri2{width:50%;margin:32px 0 14vh 50%;font-size:18px}
-#about .waku{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto}
+#about .waku{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto}
 #about>.ji{top:30vh;margin-top:8px}
 .hito{display:contents}
 .mei{grid-area:1/1;font-size:17px;line-height:1}
 .mei b{font-weight:900;font-size:46px}
-.shikaku{grid-area:2/1;font-size:17px;padding-top:14px}
-.reki{grid-area:1/2/3/3;font-weight:900;font-size:24px;line-height:1.75;margin-top:-6px;text-wrap:balance}
-.hito .saki{grid-area:3/2;margin-top:12px}
-#about img{grid-area:4/1;display:block;width:min(100% - var(--fuchi),max(540px,31.25vw));height:auto;margin-top:12vh}
-.hito .ooki{grid-area:4/2;align-self:end;margin-bottom:44px}
+#about .mei{grid-area:2/1;order:1;margin-top:28px}
+.shikaku{grid-area:3/1;font-size:17px;padding-top:14px}
+.reki{grid-area:2/2/4/3;font-weight:900;font-size:24px;line-height:1.75;margin-top:22px;text-wrap:balance}
+.hito .saki{grid-area:4/2;margin-top:12px}
+#about img{grid-area:1/1;display:block;width:min(100% - var(--fuchi),max(480px,31.25vw));height:auto}
+.hito .ooki{grid-area:1/2;align-self:end}
 
 /* 社外監査役 */
 #auditor{background:var(--sumi);color:#fff;min-height:calc(100svh - var(--ue));padding:22vh var(--fuchi) 36px;display:flex;flex-direction:column}
@@ -251,7 +261,7 @@ section{position:relative}
 .setsumei{font-size:16px;line-height:1.75;padding-top:12px}
 .q-shirase{grid-column:1;grid-row:2;font-weight:700;font-size:15px;min-height:1.8em}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .tsu{transform:none!important;font-weight:900!important}}
 @media (min-width:1700px){
   :root{--ue:72px}
   body,.saki a,.na2 a,.hoka h3,.kakuu,.hajime p,.setsumei,.ji,.na3,.k-utsusu,.k-modoru,.k-saki,.tobira button{font-size:19px!important}
@@ -276,6 +286,19 @@ section{position:relative}
   .kaki{display:block}
   .mei{font-size:16px}
   .tsu{margin:14px 0 16px}
+  .js .tsu{font-size:calc((100vw - 2*var(--fuchi))*.2079)}
+  .js .midashi .kaki{font-size:calc((100vw - 2*var(--fuchi))*.1227);line-height:.93;white-space:nowrap}
+  /* 書体が届く前から、仕上がりと同じ大きさ・同じ字詰めの1行。動くのは字の太さだけ */
+  .js:not(.yoi) #top{overflow-x:clip}
+  .js .tsu{transition:font-weight .3s linear}
+  .js:not(.yoi) .tsu{transform:none;font-weight:500}
+  .js h1 wbr{display:none}.js h1 .nb{position:relative;top:-.05em}
+  .js .kaki .nb{letter-spacing:-.02em}.js .kaki .nb:last-child{letter-spacing:-.033em;margin-right:-.62em}
+  .js .tsu .nb{margin:0 -.44em 0 -.03em}.js .tsu .nb:last-child{letter-spacing:-.04em;margin:0 -.6em 0 0}
+  .js .midashi .keireki{display:none}
+  /* 書体が届く前の置き場所。下からそろえ、入り切らない低い画面では、頭の帯のすぐ下から置く */
+  .js:not(.yoi) .midashi:not(.obi){top:0;bottom:17%;bottom:round(down,calc((100svh - var(--ue))*.17),14px);display:flex;flex-direction:column;align-items:stretch}
+  .js:not(.yoi) .midashi:not(.obi)>*{flex:none;order:0}.js:not(.yoi) .midashi:not(.obi)>h1{margin-top:auto}
   .soba>b{font-size:min(19px,4.85vw)}
   .soba>span{font-size:15px;line-height:1.65}
   .lead,.kyoto{font-size:15px;line-height:1.65}
@@ -287,6 +310,7 @@ section{position:relative}
   .sanbon b{display:block;font-size:17px}
   .sanbon a>span{display:block;font-size:14px;line-height:1.55}
   .mijikai .sanbon a>span{display:none}
+  @media (max-height:839px){.sanbon a>span{display:none}}
   .keireki{padding:16px var(--fuchi) 0;font-size:14px;line-height:1.7}
   .annai{padding:6px 0 4px;font-size:14px;line-height:20px}
   .dan input{width:112px;font-size:16px}
@@ -320,7 +344,7 @@ section{position:relative}
   .tate .uri{margin-bottom:4px}
   .hoka{display:block;padding-top:18vh}
   .hoka li{font-size:17px}
-  .kimeru{margin-top:18vh}
+  .kimeru{margin-top:22px;font-size:15px}
   #samples{padding-top:20vh}
   .kakuu{font-size:15px;margin-bottom:18px}
   .zu{height:300px;margin-top:58px}
@@ -338,14 +362,15 @@ section{position:relative}
   #flow li:nth-child(3){padding-left:18px}
   #flow li+li h3{font-size:18px}
   #flow li+li p{font-size:16px;line-height:1.75}
-  #about{padding-top:20vh}
+  #about{padding-top:20vh;padding-bottom:14vh}
   #about>.uri2{width:auto;margin:18px 0 52px}
   #about .waku{display:flex;flex-direction:column}
   #hajimaru{padding-top:14vh}
   #hajimaru .uri2{margin:18px 0 26px}
   #yoin{padding-top:6vh}
-  #about img{order:9;width:calc(100% + var(--fuchi)*2);max-width:none;margin:52px calc(var(--fuchi)*-1) 0}
+  #about img{order:0;width:calc(100% + var(--fuchi)*2);max-width:none;margin:0 calc(var(--fuchi)*-1)}
   .mei{order:1;font-size:15px}
+  #about .mei{margin-top:24px}
   .mei b{font-size:36px}
   .shikaku{order:2;font-size:15px;padding-top:10px}
   .reki{order:3;font-size:19px;margin:18px 0 0}

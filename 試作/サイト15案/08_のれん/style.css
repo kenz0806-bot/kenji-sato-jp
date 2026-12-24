@@ -29,7 +29,7 @@ p, h1, h2, h3, h4, dt, dd, label, .iku, .kuwashiku, .tsuzuki a, .hoka .t, .rei >
   font-size: var(--s); line-height: calc(var(--g) * var(--r)); position: relative; top: var(--zure);
   line-break: strict; text-wrap: pretty;
 }
-h1, h2, h3, h4, dd, .rei > a, #notes li > a, .kotoba, .soto, .kimeru, .mei { --h: .4325; font-family: var(--min); font-weight: var(--futo); font-feature-settings: "palt"; text-wrap: balance; }
+h1, h2, h3, h4, dd, .rei > a, #notes li > a, .kotoba, .soto, .mei { --h: .4325; font-family: var(--min); font-weight: var(--futo); font-feature-settings: "palt"; text-wrap: balance; }
 main p, .saisho span { word-break: auto-phrase; }
 @media (max-width: 767px) { p, label, .iku, .kuwashiku, .tsuzuki a, .hoka .t, .mochikaeri button, .mochikaeri a { --s: 16px; } }
 
@@ -63,7 +63,7 @@ main p, .saisho span { word-break: auto-phrase; }
 
 /* ───── 幕の場面。.tome の中に、奥の舞台 → 舞台の上の本文 → 布と床（main.js が canvas を入れる） → 幕の上の字、の順に重ねる
    --y0 幕のすそ、--y1 床の始まり（場面の高さに対する％）。布も、この2つを読む。読み進むほど、すその光を広くする */
-main, footer { position: relative; z-index: 1; }
+main { position: relative; z-index: 2; } footer { position: relative; z-index: 1; }
 .ba { position: relative; --naga: .6; }
 .ba, .shiroi { --y0: 71.5; --y1: 84; } #kessan { --y0: 71; --y1: 85; } #tousei { --y0: 70; --y1: 86; } #joujou { --y0: 69; --y1: 87; }
 @media (max-height: 799px) { #top, #kessan { --y0: 76; --y1: 88; } #tousei { --y0: 75.5; --y1: 88.5; } #joujou { --y0: 75; --y1: 89; } }
@@ -77,6 +77,10 @@ main, footer { position: relative; z-index: 1; }
 .maku-ji::before { z-index: -1; top: 0; height: calc(var(--y0) * 1%); background: var(--maku); background-blend-mode: normal, hard-light; }
 .maku-ji::after { z-index: -2; bottom: 0; top: calc(var(--y0) * 1%); --sk: calc((var(--y1) - var(--y0)) / (100 - var(--y0)) * 100%); --e: linear-gradient(#fff, var(--a0) var(--sk), #f4fffb var(--sk), #bcd3cc calc(var(--sk) + 18%), #24403a calc(var(--sk) + 36%), var(--yuka) 97%); background: var(--e); }
 .ugoku .tome > :is(.maku-ji, .butai-ji) { position: absolute; inset: 0; }
+/* 舞台の上の文は、幕のすその高さに立つ。幕が上がると、次の場面が床まで来る */
+.ugoku .tome > .butai-ji { display: flex; flex-direction: column; align-items: flex-start; padding-bottom: calc((100 - var(--y0)) * 1svh + var(--r)); } .ugoku .butai-ji > :first-child { margin-top: auto; }
+.ugoku :is(#works, #q, .rei-oki) { position: relative; margin-top: -13svh; } .ugoku #q { padding-top: calc(var(--r) * 3); } .ugoku .rei-oki { padding-top: calc(var(--r) * 2.5); }
+@media (max-height: 799px) { .ugoku :is(#works, #q, .rei-oki) { margin-top: -9svh; } }
 .aru > .maku-ji::before, .aru > .maku-ji::after { display: none; } .aru .utsu { color: transparent; }
 .utsu, .utsu .nb { font-feature-settings: normal; letter-spacing: 0; }
 :is(.maku-ji, .kyaku) :is(.iku, .tsuzuki a, .gyo-h a):hover { color: #fff !important; }
@@ -84,13 +88,14 @@ main, footer { position: relative; z-index: 1; }
 .uri { --s: 19px; line-height: 34px; max-width: 37em; word-break: auto-phrase; }
 .shimau { opacity: 0; visibility: hidden; }
 
-/* 1. 最初の画面 */
+/* 1. 最初の画面。説明文の後ろだけ、ひだの明暗の差を弱める（css の幕の分。布は maku.js の nagi） */
+#top .maku-ji::before { --n: rgb(14 69 63 / .6); --n0: rgb(14 69 63 / 0); --bun: 260px; background: linear-gradient(to top, var(--n0), var(--n) 80px, var(--n) var(--bun), var(--n0) calc(var(--bun) + 150px)), var(--maku); background-blend-mode: normal, normal, hard-light; }
+@media (max-width: 767px) { #top .maku-ji::before { --bun: 320px; } }
 #top h1 { --s: min(calc((100vw - var(--m) * 2) / 10.2), 17svh); --zure: 0px; font-weight: var(--futo); line-height: 1.22; }
 .h1a, .h1b { display: block; } .h1a { font-size: .37em; line-height: 1.6; }
 .soba { --s: 20px; line-height: 36px; max-width: 39em; margin-top: calc(var(--k) * 3); word-break: auto-phrase; }
 .doma { display: flex; justify-content: space-between; align-items: end; gap: 0 var(--r); margin-top: calc(var(--k) * 4); } .doma-b { display: flex; gap: calc(var(--r) * 1.5); } .doma .kyo { --s: 15px; }
 .keireki .mei { --s: 22px; } .keireki .reki { --s: 34px; --g: 2; max-width: calc(var(--r) * 28); margin-top: var(--r); }
-@media (min-width: 768px) and (max-height: 500px) { #top .maku-ji { padding-top: 62px; } #top h1 { --s: 12.5svh; } #top .soba { --s: 15px; line-height: 25px; margin-top: 8px; } #top .doma { margin-top: 10px; } #top .doma .lead { line-height: 24px; } }   /* 低い画面：文を、幕のすその上に収める */
 
 /* 2. 業務。幕の上に「いま」、上がると「目指す状態」 */
 .fuda { --s: 20px; padding: calc(var(--r) * 2) var(--m); }
@@ -103,7 +108,7 @@ main, footer { position: relative; z-index: 1; }
 @media (max-width: 767px) {
   .maku-ji, .butai-ji { padding-top: max(76px, 10.5svh); } .uri { --s: 16px; line-height: 28px; }
   #top h1 { --s: min(calc((100vw - var(--m) * 2) / 6.1), 9.4svh); } #top .h1b .nb { display: block; } .h1a { font-size: .43em; }
-  .soba { --s: 16px; line-height: 27px; margin-top: calc(var(--k) * 2); } .doma { display: block; margin-top: calc(var(--k) * 2); } .doma .lead { line-height: 26px; } .doma-b { gap: calc(var(--k) * 3); } .doma-b .iku { --s: 15px; }
+  .soba { --s: 16px; line-height: 27px; margin-top: calc(var(--k) * 2); } .doma { display: block; margin-top: calc(var(--k) * 2); } .doma .lead { line-height: 26px; } .doma-b { gap: min(5.4vw, 21px); } .doma-b .iku { --s: min(15px, (100vw - var(--m) * 2) / 20.5); }
   .keireki .mei { --s: 20px; } .keireki .reki { --s: 21px; --g: 1.5; }
   .gyo-h { --s: 20px; } .gyomu .uri-h { --s: min(calc((100vw - var(--m) * 2) / 9.2), 6svh); } .gyomu .uri-h .nb { display: block; } .gyomu .ima { margin-top: var(--r); } .gyomu .ima dd { --s: 21px; --g: 1.25; } .gyomu .ninau { display: block; } .gyomu .ninau dd { --s: 17px; } .gyomu .mezasu dd { --s: calc((100vw - var(--m) * 2) / 9.2); }
 }
@@ -145,13 +150,11 @@ html:not(.js) .hizuke, html:not(.js) .yottsu, html:not(.js) .mochikaeri button, 
 .kabe { padding: calc(var(--r) * 7) var(--m); }
 .kabe > h2, .kabe > h3 { --s: 24px; }
 /* そのほかの支援：罫線の引かれた一覧 */
-.hoka { display: grid; grid-template-columns: calc(var(--r) * 13) 1fr; }
+.hoka { display: grid; grid-template-columns: calc(var(--r) * 13) 1fr; } .kabe.hoka { padding-bottom: var(--r); }
 .hoka > h3 { grid-row: 1; line-height: calc(var(--r) * 2); --g: 2; } .hoka ul, .hoka > a { grid-column: 2; }
 .hoka li { position: relative; padding-top: var(--r); } .hoka li::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + var(--k)); height: 1px; background: var(--sen); } .hoka .t { --s: 20px; display: block; } .hoka .t a { display: inline-block; padding: calc(var(--r) * .5) 0; margin: calc(var(--r) * -.5) 0; text-decoration: underline 1px; text-underline-offset: var(--k); transition: color .32s; } .hoka .t .nb { text-decoration: inherit; }
 @media (hover: hover) { .hoka .t a:hover { text-decoration-thickness: 3px; color: var(--ai); } }
 .hoka .kuwashiku { justify-self: start; margin-top: calc(var(--r) * 2); }
-/* 会計処理を決めるのは、貴社です。：1行だけの間 */
-.kimeru { --s: min(80px, (100vw - var(--m) * 2) / 15.8); --g: 4; padding-top: calc(var(--r) * 5); padding-bottom: calc(var(--r) * 6); }
 /* 進め方：右へ、下へ */
 #flow ol { margin-top: calc(var(--r) * 3); }
 #flow li { width: calc(var(--r) * 17); margin-bottom: calc(var(--r) * 3); }
@@ -162,7 +165,7 @@ html:not(.js) .hizuke, html:not(.js) .yottsu, html:not(.js) .mochikaeri button, 
 .kakuu { color: var(--usuzumi); --s: 14px; }
 .rei { margin-top: calc(var(--r) * 3); display: flex; flex-direction: column-reverse; align-items: flex-start; }
 .rei p { --s: 64px; --g: 3; --h: .4325; font-family: var(--min); font-weight: var(--futo); font-feature-settings: "palt"; }
-.rei + .rei { align-items: flex-end; } .rei > a { --s: 18px; --g: 2; --h: .436; display: inline-block; font-family: var(--gyo); font-weight: 700; font-feature-settings: normal; }
+.rei + .rei { align-items: flex-end; } @media (min-width: 768px) { #samples { padding-bottom: calc(var(--r) * 3.5); } #about { padding-top: calc(var(--r) * 3.5); } } .rei > a { --s: 18px; --g: 2; --h: .436; display: inline-block; font-family: var(--gyo); font-weight: 700; font-feature-settings: normal; }
 /* 代表 */
 #about { display: grid; grid-template-columns: calc(var(--r) * 15) 1fr; column-gap: calc(var(--r) * 3); }
 #about h2 { grid-column: 1 / -1; margin-bottom: calc(var(--r) * 2); }
@@ -189,7 +192,6 @@ html:not(.js) .hizuke, html:not(.js) .yottsu, html:not(.js) .mochikaeri button, 
 @media (max-width: 767px) {
   .kabe { padding: calc(var(--r) * 6) var(--m); }
   .hoka { display: block; } .hoka > h3 { --g: 1; } .hoka ul { margin-top: calc(var(--r) * 2); } .hoka .t { --s: 17px; }
-  .kimeru { --s: min(54px, (100vw - var(--m) * 2) / 6.1); --g: 3; padding-top: calc(var(--r) * 4); padding-bottom: calc(var(--r) * 5); }
   #flow li, #flow li:nth-child(n) { width: auto; margin-left: 0; } #flow h3 { --s: 32px; }
   .rei p { --s: 36px; --g: 2; }
   #about { display: block; } #about img { width: calc(var(--r) * 9); height: calc(var(--r) * 12); } .kotoba { --s: 36px; writing-mode: horizontal-tb; height: auto; line-height: calc(var(--r) * 2); margin: calc(var(--r) * 3) 0; } .kotoba .nb { display: inline-block; }
@@ -199,7 +201,7 @@ html:not(.js) .hizuke, html:not(.js) .yottsu, html:not(.js) .mochikaeri button, 
 
 /* 代表：なぜ、この人か */
 .naze { grid-column: 1 / -1; margin-bottom: calc(var(--r) * 4); } .naze h3 { --s: min(calc((100vw - var(--m) * 2) / 11.6), 104px); } .naze .uri { margin-top: calc(var(--k) * 3); max-width: 40em; }
-.kansa { --s: 14px; grid-column: 2; margin-top: var(--r); color: var(--usuzumi); }
+.kansa { grid-column: 2; margin-top: var(--r); }
 @media (min-width: 768px) {
   .kotoba { --s: min(3.1vw, 46px); writing-mode: horizontal-tb; height: auto; line-height: 1.75; align-self: end; justify-self: start; } .kotoba .nb { display: inline-block; }
   #notes { display: block; } #notes ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--r); margin: calc(var(--r) * 2) 0; background: none; } #notes li { writing-mode: horizontal-tb; height: auto; padding-top: calc(var(--k) * 2); border-top: 3px solid var(--bou); } #notes li > a { --s: min(2.2vw, 30px); line-height: 1.5; } #notes li p { margin: var(--k) 0 0; padding: 0; }
@@ -223,11 +225,11 @@ html:not(.js) .onsha { display: none; }
 .tobira { display: block; height: calc(var(--r) * 3); font-size: 20px; font-weight: 700; line-height: calc(var(--r) * 3); text-align: center; color: #fff; background: var(--a5); transition: background .32s; } .tobira:active { background: var(--sumi); }
 @media (hover: hover) { .tobira:hover { background: var(--a3); } }
 .hanashi { margin: 0 var(--m); padding: var(--r) 0 calc(var(--r) * 5); border-top: 1px solid var(--sen); display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--r) * 13); column-gap: calc(var(--r) * 2); } .hanashi h3 { --s: 26px; } .hanashi .mae { grid-column: 1; margin-top: calc(var(--k) * 2); } .hanashi .jikan { grid-area: 1 / 2; } .hanashi .hen { grid-area: 2 / 2; } .hanashi .kuwashiku { grid-column: 2; justify-self: start; }
-/* いちばん下：下りた幕。すぐ下は、すその光と床（足） */
-.yoin { --hidasu: 29; top: 0; padding: calc(var(--r) * 4) var(--m) calc(var(--r) * 3.5); background: var(--maku); background-blend-mode: normal, hard-light; color: var(--nuki); font-family: var(--min); font-weight: var(--futo); --s: min(calc((100vw - var(--m) * 2) / 16.4), 76px); line-height: 1.4; }
+/* いちばん下：最初の画面と同じだけ、床からすそを離した幕。すぐ下は、すその光と床（足） */
+.yoin { --hidasu: 19; --y0: 100; --y1: 132; top: 0; padding: calc(var(--r) * 4) var(--m) calc(var(--r) * 3.5); background: var(--maku); background-blend-mode: normal, hard-light; color: var(--nuki); font-family: var(--min); font-weight: var(--futo); --s: min(calc((100vw - var(--m) * 2) / 16.4), 76px); line-height: 1.4; } .yoin .nb { position: relative; z-index: 3; } .yoin .maku-e { height: calc(100% + var(--r) * 2); } .yoin.aru { background: none; }
 @media (max-width: 767px) {
   .hajime { display: block; padding-top: calc(var(--r) * 3); } .hajime h2 { --s: min(calc((100vw - var(--m) * 2) / 8.2), 46px); } .hajime .uri { margin: calc(var(--k) * 2) 0 var(--r); } .hanashi { display: block; } .hanashi h3 { --s: min(24px, (100vw - var(--m) * 2) / 15.2); } .hanashi .mae { margin: calc(var(--k) * 2) 0; } .hanashi .hen { margin-bottom: var(--k); }
-  .onsha { grid-template-columns: 1fr; } .shiroi { --hidasu: 9; } .yoin { --hidasu: 11; --s: min(calc((100vw - var(--m) * 2) / 8.2), 46px); padding-top: calc(var(--r) * 3); padding-bottom: calc(var(--r) * 2.5); } .ba { --hidasu: 7; }
+  .onsha { grid-template-columns: 1fr; } .shiroi { --hidasu: 9; } .yoin { --hidasu: 7; --s: min(calc((100vw - var(--m) * 2) / 8.2), 46px); padding-top: calc(var(--r) * 3); padding-bottom: calc(var(--r) * 2.5); } .ba { --hidasu: 7; }
 }
 
 /* ───── 動かない版：同じ幕を css の絵で見せ、その下に舞台の本文を続ける */
@@ -245,5 +247,10 @@ html:not(.ugoku) .butai-ji { padding: calc(var(--r) * 3) var(--m) calc(var(--r) 
 .t-rei-saki a { position: relative; display: grid; grid-template-columns: 16px 5em minmax(0, 1fr); gap: 0 16px; align-items: center; min-height: 48px; padding: 8px 0; font-size: 16px; line-height: 24px; &::before { content: ""; align-self: stretch; margin: 0; background: linear-gradient(var(--bou), var(--bou)) 0 0 / 100% 3px no-repeat, url(img/ori.webp) 0 0 / 191px, var(--iki, var(--a4)); background-blend-mode: normal, var(--iki-om, hard-light); transition: transform .32s var(--yuru); transform-origin: 0 50%; } & .s-fuda { font-size: 14px; color: var(--usuzumi); } & .s-dai { font-weight: 700; } }
 .t-rei-soudan a { display: inline-block; font-weight: 700; background: linear-gradient(var(--ai), var(--ai)) 0 100% / 100% 1px no-repeat; }
 @media (hover: hover) { .t-rei:not([open]) > summary:hover::before { transform: scaleY(.86); } .t-rei-saki a:hover::before { transform: scaleX(1.5); } .t-rei-saki a:hover { color: var(--ai); } }
-/* 低い画面：幕の後ろの文が、すその下からのぞかないように */
-@media (min-width: 768px) and (max-height: 500px) { #top .butai-ji { padding-top: 62px; } #top .keireki .reki { --s: 22px; --g: 1.5; margin-top: 8px; } }
+/* 低い画面：文を、幕のすその上に収める。幕の後ろの文も、すその下からのぞかせない */
+@media (min-width: 768px) and (max-height: 679px) { .ugoku .gyomu .maku-ji { padding-top: 13svh; } .gyomu .uri-h { --s: min(calc((100vw - var(--m) * 2) / 16.4), 9.4svh); } .gyomu .ima { margin-top: var(--r); } }
+@media (orientation: landscape) and (max-height: 500px) { #top, #kessan, #tousei, #joujou { --y0: 86; --y1: 93; } #top :is(.maku-ji, .butai-ji) { padding-top: 62px; } #top h1 { --s: 12.5svh; } #top .h1b .nb, .gyomu .uri-h .nb { display: inline-block; } #top .soba { --s: 15px; line-height: 24px; margin-top: 6px; }
+  #top .doma { display: flex; gap: 0 16px; margin-top: 8px; } #top .doma .lead { --s: min(15px, 2.2vw); line-height: 23px; } #top .doma .kyo { line-height: 23px; } #top .keireki .reki { --s: 22px; --g: 1.5; margin-top: 8px; }
+  .ugoku .gyomu :is(.maku-ji, .butai-ji) { padding-top: 62px; } .gyomu .ninau { display: flex; margin-bottom: 8px; } .gyomu .mezasu dd, #tousei .mezasu dd { --s: 9svh; } .gyomu .kuwashiku { --g: 1.25; margin-top: 0; } .gyomu .uri-h { --s: min(calc((100vw - var(--m) * 2) / 19.4), 12svh); margin: 18px 0 4px; } .gyomu .uri { --s: 15px; line-height: 25px; } .gyomu .ima { margin-top: 8px; } .gyomu .ima dd { --s: 20px; --g: 1; } }
+@media (max-width: 767px) and (max-height: 639px) and (orientation: portrait) { #top, #kessan, #tousei, #joujou { --y0: 86; --y1: 93; } .ugoku .ba .maku-ji { padding-top: 66px; } #top h1 { --s: min(calc((100vw - var(--m) * 2) / 6.1), 8svh); }
+  #top .soba { --s: 15px; line-height: 24px; margin-top: 8px; } #top .doma { margin-top: 8px; } #top .doma .lead { --s: min(15px, (100vw - var(--m) * 2) / 18.6); line-height: 24px; } #top .doma .kyo { line-height: 24px; } .gyomu .uri { --s: 15px; line-height: 25px; } .gyomu .ima { margin-top: 14px; } }

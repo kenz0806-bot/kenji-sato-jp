@@ -13,12 +13,12 @@
   /* 白い面：9本のたて糸を、細い白い糸がすき間なく覆った所。縁の近くだけ目が見えて、字のある所では平らな白になる */
   --shiro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='8' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3ClinearGradient id='v' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23fcfdfe'/%3E%3Cstop offset='.82' stop-color='%23e2e7ee'/%3E%3Cstop offset='1' stop-color='%23b9c1ce'/%3E%3C/linearGradient%3E%3ClinearGradient id='h'%3E%3Cstop stop-color='%23465070' stop-opacity='.5'/%3E%3Cstop offset='.13' stop-color='%23465070' stop-opacity='0'/%3E%3Cstop offset='.85' stop-color='%23465070' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23465070' stop-opacity='.55'/%3E%3C/linearGradient%3E%3Cpath fill='%23a7b0c0' d='M0 0h200v8H0z'/%3E%3Cg id='m'%3E%3Cpath d='M-3 4C4 .2 14 .1 50 .1S96 .2 103 4C96 7.8 86 7.9 50 7.9S4 7.8-3 4Z' fill='url(%23v)'/%3E%3Cpath d='M-3 4C4 .2 14 .1 50 .1S96 .2 103 4C96 7.8 86 7.9 50 7.9S4 7.8-3 4Z' fill='url(%23h)'/%3E%3C/g%3E%3Cuse href='%23m' x='100' y='-4'/%3E%3Cuse href='%23m' x='100' y='4'/%3E%3C/svg%3E");
   --k0: rgba(252, 253, 254, 0); --f: 40px; --g0: 22px;
-  --nh: 1.5;                                                       /* 頭の布の高さ（糸の間隔いくつ分）。ページごとに計算した値が入る */
+  --nh: .9;                                                        /* 頭の布の高さ（糸の間隔いくつ分）。節の段があるページには、計算した値が入る */
   --tate: var(--e) 0 0 / calc(var(--W) / 2) auto repeat-y, var(--e) calc(var(--W) / 2) calc(var(--ma) * -2.6) / calc(var(--W) / 2) auto repeat-y,
     linear-gradient(90deg, rgba(18, 22, 40, .03), rgba(18, 22, 40, 0) 9%, rgba(18, 22, 40, 0) 79%, rgba(18, 22, 40, .20) 82%, rgba(18, 22, 40, .08) 91%, rgba(18, 22, 40, .03)) 0 0 / var(--ma) 100% repeat-x, var(--oku);
 }
 @media (max-width: 359px) { .s-midashi { font-size: calc(var(--ji) * 1.62) !important } }
-@media (min-width: 700px) { :root { --f: 54px; --g0: 40px; --me: calc(var(--ma) / 6); --dan: .6875rem; --hon: 10; --kw: 11; --atama0: max(72px, 4.5rem); --dai: calc(var(--W) * .062); --e: url(../img/ito.avif) } }
+@media (min-width: 700px) { :root { --nh: .13; --f: 54px; --g0: 40px; --me: calc(var(--ma) / 6); --dan: .6875rem; --hon: 10; --kw: 11; --atama0: max(72px, 4.5rem); --dai: calc(var(--W) * .062); --e: url(../img/ito.avif) } }
 @media (min-width: 860px) { :root { --hon: 8; --hi: 1.5; --kw: 10; --dai: calc(var(--W) * .054) } }
 @media (min-width: 1024px) { :root { --ji: 1.0625rem; --hon: 7; --hi: 2.5; --kw: 9; --dai: calc(var(--W) * .046) } }
 @media (min-width: 1200px) { :root { --hon: 6; --me: calc(var(--ma) / 12) } }
@@ -38,7 +38,7 @@ strong { font-weight: 600 }
 button, input, textarea { font: inherit; color: inherit; border-radius: 0 }
 button { background: none; border: 0; padding: 0; cursor: pointer }
 ::selection { background: var(--ito3); color: var(--sumi) }
-img[src*="profile"] { filter: grayscale(1) contrast(1.04) brightness(1.04) }
+
 :focus-visible { outline: 2px solid var(--ito2); outline-offset: 4px }
 [hidden] { display: none !important }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0 }
@@ -118,6 +118,9 @@ html[data-soudan] .a .a-soudan:not([aria-current]) { opacity: 0; visibility: hid
 .d-lead > :first-child { margin-top: 0 !important }
 /* 字の布：太いたて糸が細くほどけた所に、字が織り上がる（js/jinuno.js。面は kata/hone.mjs の jinuno()） */
 .j { z-index: 1; width: var(--W); height: calc(var(--ma) * var(--js)); overflow: hidden } .d-hon > .j { left: calc(var(--ma) * var(--hi) * -1); margin-top: calc(var(--dan) * 12) } .j-bun { padding-top: calc(var(--dan) * 2); font: 400 calc(var(--ji) * 1.16)/1.6 var(--m) } .j-bun span { display: block; margin-bottom: calc(var(--dan) * .25); font: 400 .875rem/1.6 var(--g); color: var(--sumi2) } @media (min-width: 700px) { .j { height: calc(var(--ma) * var(--jh)) } } .j::before, .j::after { content: ""; position: absolute; left: 0; width: var(--W); pointer-events: none } .j::before { top: 0; height: 46px; background: var(--fuchi) } .j::after { bottom: 0; height: 9px; background: linear-gradient(rgba(18, 22, 40, 0), rgba(18, 22, 40, .26)) }
+/* お問い合わせ：書く所まで、すぐに届くように詰める */
+[data-shurui="soudan"] { & .d-atama { padding-top: calc(var(--atama0) + var(--dan) * 2.5); padding-bottom: calc(var(--ma) * (var(--nh) + .62) + var(--dan) * 4.75) } & .d-lead { margin-top: calc(var(--dan) * 2) } & .d-mokuji { padding-top: calc(var(--dan) * 3) } & .d-hon > .s2:first-child { padding-top: calc(var(--dan) * 5.75) } & .d-hon > .s2:first-child > .k-ito, & .d-hon > .o { top: calc(var(--dan) * 3) } & .d-hon > .s2:first-child::before { top: calc(var(--dan) * 3) }
+  & .d-hon > .o { display: none } & .d-hon > .s2 > .k-ito { clip-path: none } }
 /* 目次 */
 .d-mokuji { position: relative; padding: calc(var(--dan) * 6) var(--x1) 0 calc(var(--ma) * var(--hi)) } .d-mokuji ol { max-width: calc(var(--ma) * var(--hon)); display: grid; grid-template-columns: 1fr }
 .d-mokuji li a { display: flex; align-items: center; min-height: 48px; padding: 6px 0; line-height: calc(var(--dan) * 2.2); background: linear-gradient(var(--ito), var(--ito)) 100% 100% / 0 2px no-repeat, linear-gradient(var(--usu), var(--usu)) 0 100% / 100% 1px no-repeat; transition: background-size .36s var(--su) }
@@ -128,8 +131,8 @@ html[data-soudan] .a .a-soudan:not([aria-current]) { opacity: 0; visibility: hid
 /* ── 本文 ──────────────────────────────────────── */
 .d-hon, .d-kanren, .d-cta { position: relative; padding: 0 var(--x1) 0 calc(var(--ma) * var(--hi)) }
 .s { position: relative } .s2 { padding-top: calc(var(--dan) * 12) } .s2::before, .k-ito { content: ""; position: absolute; left: calc(var(--ma) * var(--hi) * -1); top: calc(var(--dan) * 6); width: var(--W); height: 19px; pointer-events: none;   /* 節の切れ目：12本のたて糸に留められた、よこ糸1本 */
-} .s2::before { background: linear-gradient(90deg, rgba(0, 0, 0, 0) calc(50% - .75px), var(--sumi) 0 calc(50% + .75px), rgba(0, 0, 0, 0) 0) 0 0 / var(--ma) 100% repeat-x, linear-gradient(var(--ito), var(--ito)) 0 50% / 100% 3px no-repeat }
-.s2:has(> .k-ito)::before { content: none } .k-ito { overflow: visible } .k-ito svg { width: 100%; height: 100%; max-width: none; overflow: visible } .k-ito path { vector-effect: non-scaling-stroke; fill: none; stroke: var(--sumi); stroke-width: 1.5px } .k-ito .y { stroke: var(--ito); stroke-width: 3px }
+} .s2::before { background: linear-gradient(var(--ito), var(--ito)) 0 50% / 100% 1px no-repeat }
+.s2:has(> .k-ito)::before { content: none } .k-ito { overflow: visible; background: linear-gradient(var(--ito), var(--ito)) 0 50% / 100% 1px no-repeat } .k-ito svg { display: none; width: 100%; height: 100%; max-width: none; overflow: visible } .k-ito path { vector-effect: non-scaling-stroke; fill: none; stroke: var(--sumi); stroke-width: 1.5px } .k-ito .y { stroke: var(--ito); stroke-width: 3px }
 .s2:first-child { padding-top: calc(var(--dan) * 12) } .s3 { padding-top: calc(var(--dan) * 6) }
 .s-midashi { font: 300 calc(var(--ji) * 1.9)/1.42 var(--m); font-feature-settings: "palt"; letter-spacing: -.005em; text-wrap: balance; max-width: min(calc(var(--ma) * var(--hon)), 20em); scroll-margin-top: calc(var(--atama) + var(--dan) * 3) } .s2 > .s-naka, .d-kanren > * + * { margin-top: calc(var(--dan) * 4) }
 .s3 > .s-midashi { font-size: calc(var(--ji) * 1.38); line-height: 1.55; font-weight: 400 } .s3 > .s-naka { margin-top: calc(var(--dan) * 2) }
@@ -247,7 +250,7 @@ input[type="search"], .f-hako :is(input, textarea), .ran { width: 100%; min-heig
 ::view-transition-old(root) { animation: none; mix-blend-mode: normal } ::view-transition-new(root) { animation: orikomi .48s var(--su) both; mix-blend-mode: normal } ::view-transition-image-pair(root) { isolation: auto }
 
 /* 左の帯：読んだ分だけ、段が入る */
-.o { overflow: clip; position: absolute; left: calc(var(--x1) - 42px); top: calc(var(--dan) * 6); bottom: 0; width: 84px; display: none } .o canvas { position: sticky; top: calc(48px + var(--dan) * 3); width: 84px; cursor: pointer } @media (min-width: 1200px) { .o { display: block } .d-hon:has(> .o) .k-ito { clip-path: inset(-4px 0 -4px calc(var(--x1) + 50px)) } }
+.o { overflow: clip; position: absolute; left: calc(var(--x1) - 42px); top: calc(var(--dan) * 6); bottom: 0; width: 84px; display: none } .o canvas { opacity: .5; position: sticky; top: calc(48px + var(--dan) * 3); width: 84px; cursor: pointer } @media (min-width: 1200px) { .o { display: block } .d-hon:has(> .o) .k-ito { clip-path: inset(-4px 0 -4px calc(var(--x1) + 50px)) } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after, ::view-transition-new(root), ::view-transition-old(root) { animation: none !important; transition: none !important } details::details-content { transition: none !important } }
 html[data-ugoki="tomeru"] *, html[data-ugoki="tomeru"] *::before, html[data-ugoki="tomeru"] *::after { animation: none !important; transition: none !important } html[data-ugoki="tomeru"] details::details-content { transition: none !important } html[data-ugoki="tomeru"]::view-transition-new(root) { animation: none; mask: none }

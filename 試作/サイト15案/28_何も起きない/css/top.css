@@ -1,25 +1,14 @@
 /* 最初の画面：画面の高さのちょうど半分に、水面。題の足・机の奥・水面が、1本にそろう */
-.t-hero{--q:min(.069444vw,.111111svh);--gx:calc(var(--x0) - 66*var(--q));display:block;height:100svh;min-height:600px;padding:0;color:#DDE8EE;background:#0E1114}
+.t-hero{--q:min(.069444vw,.111111svh);--gx:calc(var(--x0) - 66*var(--q));display:block;height:100svh;min-height:600px;padding:0;color:#EAF2F8;background:#142C55}
 .t-e{overflow:hidden;background:
-  radial-gradient(ellipse calc(330*var(--q)) calc(78*var(--q)) at calc(var(--gx) + 564*var(--q)) calc(var(--mizu) + 288*var(--q)),rgba(196,212,220,.26),rgba(196,212,220,0)),
-  radial-gradient(ellipse calc(760*var(--q)) calc(210*var(--q)) at calc(var(--gx) + 900*var(--q)) calc(var(--mizu) + 205*var(--q)),rgba(120,140,152,.20),rgba(120,140,152,0)),
-  linear-gradient(#0E1114 0,#0E1114 34svh,#151B1F var(--mizu),#0A0D0F var(--mizu),#141A1E calc(var(--mizu) + 7svh),#36434B calc(var(--mizu) + 24svh),#29333A calc(var(--mizu) + 31svh),#151B1F calc(var(--mizu) + 42svh),#0E1114 100svh)}
+  radial-gradient(ellipse calc(330*var(--q)) calc(78*var(--q)) at calc(var(--gx) + 564*var(--q)) calc(var(--mizu) + 288*var(--q)),rgba(150,196,232,.20),rgba(150,196,232,0)),
+  radial-gradient(ellipse calc(760*var(--q)) calc(210*var(--q)) at calc(var(--gx) + 900*var(--q)) calc(var(--mizu) + 205*var(--q)),rgba(110,158,204,.18),rgba(110,158,204,0)),
+  linear-gradient(#142C55 0,#142C55 64px,#1B3B6C 26svh,#3F70A6 var(--mizu),#1D3D6B var(--mizu),#264B7C calc(var(--mizu) + 8svh),#38629A calc(var(--mizu) + 26svh),#2E5585 100svh)}
 .m,.k{position:absolute;left:calc(var(--gx) + var(--x)*var(--q));top:calc(var(--mizu) + var(--y)*var(--q));width:calc(var(--w)*var(--q));height:calc(var(--h)*var(--q));background-repeat:no-repeat;background-position:calc(var(--u)*-1*var(--q)) calc(var(--v)*-1*var(--q))}
-.m-denwa{--x:935;--y:1.5;--w:526.5;--h:183.5;--u:255.5;--v:256}.k-denwa{--x:824;--y:141;--w:708;--h:230;--u:642;--v:302}:is(.m-denwa,.k-denwa){--j:9.4;--r:1.2deg}
-.m-taba{--x:-140;--y:25.5;--w:572.5;--h:243.5;--u:388.5;--v:4}.k-taba{--x:-140;--y:173;--w:732;--h:278;--u:12;--v:12}:is(.m-taba,.k-taba){--j:0;--r:0deg}
-.m-dentaku{--x:693.5;--y:13.5;--w:247.5;--h:184;--u:4;--v:256}.k-dentaku{--x:567;--y:187;--w:558;--h:264;--u:756;--v:12}:is(.m-dentaku,.k-dentaku){--j:48.3;--r:-5deg}
-.m-sasshi{--x:1222;--y:0;--w:380.5;--h:248;--u:4;--v:4}.k-sasshi{--x:1062;--y:191;--w:618;--h:260;--u:12;--v:302}:is(.m-sasshi,.k-sasshi){--j:26.9;--r:-3deg}
-.m-zemu1{--x:1127;--y:149.5;--w:112.5;--h:32.5;--u:111.5;--v:587}.k-zemu1{--x:1061;--y:259;--w:250;--h:54;--u:970;--v:792}:is(.m-zemu1,.k-zemu1){--j:95.6;--r:-20deg}
-.m-hochi{--x:932.5;--y:148.5;--w:250.5;--h:100.5;--u:696.5;--v:444}.k-hochi{--x:828;--y:257;--w:450;--h:176;--u:12;--v:792}:is(.m-hochi,.k-hochi){--j:27.9;--r:-6deg}
-.m-fusen{--x:3;--y:62;--w:249;--h:134;--u:272;--v:444}.k-fusen{--x:-67;--y:211.5;--w:410;--h:204;--u:540;--v:574}:is(.m-fusen,.k-fusen){--j:70;--r:-8deg}
-.m-keshi{--x:699;--y:143.5;--w:167.5;--h:114;--u:525;--v:444}.k-keshi{--x:621;--y:261;--w:318;--h:184;--u:1318;--v:574}:is(.m-keshi,.k-keshi){--j:41.7;--r:10deg}
-.m-wkuri2{--x:262;--y:4;--w:112;--h:152;--u:786;--v:256}.k-wkuri2{--x:150.5;--y:221;--w:344;--h:200;--u:962;--v:574}:is(.m-wkuri2,.k-wkuri2){--j:100.8;--r:13deg}
-.m-zemu2{--x:859;--y:214.5;--w:103.5;--h:42.5;--u:4;--v:587}.k-zemu2{--x:801;--y:281;--w:228;--h:110;--u:730;--v:792}:is(.m-zemu2,.k-zemu2){--j:42.8;--r:16deg}
-.m-pen2{--x:110;--y:36;--w:264;--h:139;--u:4;--v:444}.k-pen2{--x:-56;--y:167;--w:516;--h:206;--u:12;--v:574}:is(.m-pen2,.k-pen2){--j:72.5;--r:8deg}
-.m-zemu3{--x:296;--y:128;--w:100;--h:65.5;--u:951;--v:444}.k-zemu3{--x:236.5;--y:223.5;--w:244;--h:154;--u:474;--v:792}:is(.m-zemu3,.k-zemu3){--j:47;--r:14deg}
+.m-dentaku{--x:693.5;--y:13.5;--w:247.5;--h:184;--u:4;--v:256}.k-dentaku{--x:567;--y:187;--w:558;--h:264;--u:756;--v:12}:is(.m-dentaku,.k-dentaku){--j:48.3;--r:0deg}
+.m-keshi{--x:699;--y:143.5;--w:167.5;--h:114;--u:525;--v:444}.k-keshi{--x:621;--y:261;--w:318;--h:184;--u:1318;--v:574}:is(.m-keshi,.k-keshi){--j:41.7;--r:0deg}
 .m{background-image:url(../img/mono.webp);background-size:calc(1080*var(--q)) auto}.k{background-image:url(../img/kage.webp);background-size:calc(1800*var(--q)) auto}
 .t-koppu{position:absolute;left:calc(var(--gx) + 422.7*var(--q));top:calc(var(--mizu) - 81.7*var(--q));width:calc(282.4*var(--q));max-width:none;height:auto}
-.t-men{position:absolute;left:calc(var(--gx) + 448*var(--q));top:calc(var(--mizu) - 12*var(--q));width:calc(232*var(--q));height:calc(14*var(--q));max-width:none}
 
 /* 物は、机の上に静かに置いてある */
 .t-e .m{transform:translateY(calc(var(--j)*var(--q))) rotate(var(--r))}
@@ -45,15 +34,15 @@
 .t-nani>p:first-child{grid-area:setsu;align-self:end}
 .t-nani>p:nth-of-type(2){grid-area:keireki;align-self:end}
 .t-nani>.t-osu{grid-area:osu;margin-top:max(8px,14*var(--q));gap:0 26px;font-size:.9375rem}
-.t-osu .bo{min-height:52px;padding:12px 28px;background:#DDE8EE;color:#0E1114;font-size:1rem}
+.t-osu .bo{min-height:52px;padding:12px 28px;background:#EAF2F8;color:#142C55;font-size:1rem}
 .t-osu .bo2{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline 1px;text-underline-offset:.4em}
-.t-hero :focus-visible{outline-color:#DDE8EE}
+.t-hero :focus-visible{outline-color:#EAF2F8}
 @media(min-width:821px) and (max-height:800px){.t-soba{line-height:1.7}.t-osu .bo{min-height:46px;padding-block:9px}}
 @media(max-width:1080px) and (min-width:821px){.t-nani>p:nth-of-type(2) .nb{display:inline}}
 
-/* 縦の画面：言葉は水面の上に2行。器の左右に、束と小物 */
+/* 縦の画面：言葉は水面の上に2行。器の右に、電卓と消しゴム */
 @media(max-width:820px){
-.t-hero{--q:min(.1539vw,.0711svh);--gx:calc(47vw - 564*var(--q));--ji:min(22.56vw,12.35svh);height:auto;min-height:100svh;padding:calc(var(--mizu) + 293*var(--q) + 10px) var(--x0) 28px}
+.t-hero{--q:min(.1539vw,.0711svh);--gx:calc(37vw - 564*var(--q));--ji:min(22.56vw,12.35svh);height:auto;min-height:100svh;padding:calc(var(--mizu) + 293*var(--q) + 10px) var(--x0) 28px}
 .t-mei{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .t-kaki{font-size:calc(var(--ji)*.4);top:calc(var(--mizu) - var(--ji)*2.76 - 1.058em)}
 .t-copy{font-size:var(--ji)}
@@ -65,13 +54,13 @@
 .t-nani>.t-osu{order:3;margin-top:6px}
 .t-nani>p:nth-of-type(2){order:4;align-self:start;margin-top:10px;font-size:13.5px;line-height:1.7}
 .t-nani>p:first-child{order:5;font-size:13.5px;line-height:1.7;padding-top:8px}
-.m-dentaku{--x:698;--y:15.5}.k-dentaku{--x:571.5;--y:189}:is(.m-hochi,.k-hochi){display:none}:is(.m-sasshi,.k-sasshi){display:none}.m-keshi{--x:696;--y:150}.k-keshi{--x:618;--y:267.5}.m-zemu1{--x:772;--y:168}.k-zemu1{--x:706;--y:277.5}:is(.m-zemu2,.k-zemu2){display:none}:is(.m-fusen,.k-fusen){display:none}.m-pen2{--x:160;--y:52}.k-pen2{--x:-6;--y:183}.m-wkuri2{--x:292;--y:8}.k-wkuri2{--x:180.5;--y:225}.m-zemu3{--x:264;--y:148}.k-zemu3{--x:204.5;--y:243.5}.m-taba{--x:-105;--y:25.5}.k-taba{--x:-105;--y:173}:is(.m-denwa,.k-denwa){display:none}
+.m-dentaku{--x:698;--y:15.5}.k-dentaku{--x:571.5;--y:189}.m-keshi{--x:696;--y:150}.k-keshi{--x:618;--y:267.5}
 }
 
 /* 業務3つ：1本の水面が、3つの器を通って、画面の端から端まで続く */
 #works{--ma:clamp(28px,3.4vw,60px)}
 #works .t-waza{position:relative;border-top:0;padding:0 0 clamp(56px,6vw,88px);display:grid;grid-template-columns:86px minmax(0,1fr);gap:0 20px}
-#works .t-waza::before{content:"";position:absolute;left:0;top:0;width:86px;height:156px;border:2px solid var(--sumi);border-top:0;border-radius:0 0 12px 12px;background:linear-gradient(#A9BFCA,#DDE8ED) 0 100%/100% 114px no-repeat}
+#works .t-waza::before{content:"";position:absolute;left:0;top:0;width:86px;height:156px;border:2px solid var(--sumi);border-top:0;border-radius:0 0 12px 12px;background:linear-gradient(#90BEDD,#CBE2F1) 0 100%/100% 114px no-repeat}
 #works .t-waza::after{content:"";position:absolute;left:calc(var(--x)*-1);right:calc(var(--x)*-1);top:40px;height:2px;background:var(--sumi)}
 #works .t-waza>div{display:contents}
 #works .t-waza h3{grid-column:2;height:41px;display:flex;align-items:flex-end;padding-bottom:6px;font-size:1.0625rem;line-height:1.3}

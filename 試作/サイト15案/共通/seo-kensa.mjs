@@ -11,6 +11,7 @@ import zlib from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as Y from './yomitori.mjs';
+import { iikae } from './iikae.mjs';
 
 const KOKO = path.dirname(fileURLToPath(import.meta.url)), SITE = 'https://www.kenji-sato.jp/';
 const opt = process.argv.slice(2), arg = k => (opt.find(o => o.startsWith(`--${k}=`)) || '').slice(k.length + 3), dirArg = opt.find(o => !o.startsWith('--'));
@@ -19,7 +20,7 @@ const t0 = Date.now(), DIR = path.resolve(dirArg), MOTO = path.resolve(arg('moto
 const yomu = f => fs.readFileSync(f, 'utf8'), aru = f => fs.existsSync(f), { tsume, bun, sagasu, hitotsu, cls } = Y;
 const PG = fs.readdirSync(MOTO).filter(f => /^[a-z0-9-]+\.html$/.test(f) && !/^google[0-9a-f]+\.html$/.test(f)).map(f => f.slice(0, -5)).sort((a, b) => (b === 'index') - (a === 'index') || a.localeCompare(b));
 const MIRU = arg('page') ? arg('page').split(',') : PG;
-const TOI = JSON.parse(yomu(path.join(KOKO, 'naiyou/toi.json')));      // 検索される問いと、答えの文（192問）
+const TOI = JSON.parse(iikae(yomu(path.join(KOKO, 'naiyou/toi.json'))));      // 検索される問いと、答えの文（192問）
 const CHIKAI = 50;                                                       // 「見出しのすぐ下」＝見出しの終わりから、答えの始まりまでが50字以内
 
 // ── 1ページを読む ──────────────────────────────

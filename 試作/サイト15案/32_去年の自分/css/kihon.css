@@ -1,8 +1,8 @@
 /* 全ページの土台。色と書体は、この上の10行だけで決まる */
 :root{
-  color-scheme:light;--ji:#E9EDE6;--sumi:#1B1C14;--sumi2:#4F5140;--sen:#C6CDC1;--men:#FFFFFF;
-  --iro:#232517;--iro-ji:#EBE5CC;--sashi:#9E1237;--sashi-ji:#FFFFFF;--ashi:#232517;--ashi-ji:#EBE5CC;
-  --e-men:#E9EDE6;--e-ji:#1B1C14;
+  color-scheme:light;--ji:#F7F3EA;--sumi:#161D33;--sumi2:#4B5061;--sen:#DAD2C4;--men:#FFFFFF;
+  --iro:#17233F;--iro-ji:#FFF1C9;--sashi:#2B4C96;--sashi-ji:#FFFFFF;--ashi:#17233F;--ashi-ji:#FFF1C9;
+  --e-men:#F7F3EA;--e-ji:#161D33;
   --h:"Noto Sans JP","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;--f:"Noto Sans JP","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;--su:"Public Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;--omo:700;--tsume:-.01em;
   --x:clamp(20px,5.6vw,112px);--a:68px;--kan:cubic-bezier(.2,.75,.2,1)
 }
@@ -95,8 +95,10 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
 @media print{.a,.n,.d-mokuji,.d-tsugi,.z-retsu,.skip{display:none!important}.d-atama{background:none!important;color:#000;min-height:0}body{font-size:10.5pt;color:#000;background:#fff}details::details-content{content-visibility:visible;height:auto}}
 
 /* この案だけ */
-:root{--moyou:linear-gradient(90deg,transparent calc(100% - var(--x)),#E9EDE6 0),radial-gradient(ellipse 62% 105% at 30% 104%,#45442F 0,#3A3A29 38%,rgba(35,37,23,0) 74%)}
-.d-atama,.d-tsugi a:hover{--sumi2:#CFCBB0}.d-atama .k-dai{color:inherit}
+:root{--ak:clamp(52px,7vw,96px);--moyou:radial-gradient(ellipse max(46vw,290px) calc(1.25*var(--ak)) at 68% calc(100% + .55*var(--ak)),#FFF0BC 0,#FFE59E 45%,#FBD681 87%,#D3AA78 94%,#7A6B82 101%,#3A4068 108%,#1E2A4E 116%,rgba(23,35,63,0) 130%)}
+.d-atama,.d-tsugi a:hover{--sumi2:#E6DDC3}.d-atama .k-dai{color:inherit}
+/* 暗い面の上では、選んだ所の枠を字と同じ色に */
+:is(.d-atama,.n,.z,.t-soudan) :focus-visible{outline-color:currentColor}
 /* 頭：道しるべ・題・書き手・図のあいだを、いつも空ける */
 .d-atama{padding-top:clamp(86px,7vw,104px)}
 .d-atama>:is(.b-hito,.b-zu){margin-top:clamp(26px,2.6vw,40px)}
@@ -166,3 +168,5 @@ a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::
 @media (max-width:560px){.b-dl>div{grid-template-columns:6.5em minmax(0,1fr)}.b-dl dt{font-size:.9375rem;line-height:2.145}}
 /* 名がカードごとに付いている並びでは、列の合わない見出しの行を見せない */
 .b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 代表ノートの本棚の色 */
+.hd,.hd-te{--hd-nuno0:#17233F!important;--hd-ni0:#17233F!important;--hd-nuno1:#FFE59E!important;--hd-ni1:#FFE59E!important;--hd-haku0:#F8F5EE!important;--hd-haku1:#17233F!important;--hd-haku2:#F8F5EE!important;--hd-sasshi:#FBF9F4!important;--hd-sasshiji:#161D33!important;--hd-tana:#DDD6CA!important;--hd-heri:#17233F!important;--hd-fuda:#F8F5EE!important;--hd-soto:#161D33!important;--hd-soto2:#F8F5EE!important;--hd-kami:#F8F5EE!important;--hd-koguchi:#ECE7DC!important;--hd-ji:#161D33!important;--hd-ji2:#4B5061!important;--hd-tsunagi:#17233F!important;--hd-osu:#17233F!important;--hd-osuji:#F8F5EE!important;--hd-mikaeshi:#FFE59E!important;--hd-hana0:#17233F!important;--hd-hana1:#F8F5EE!important;--hd-maku:rgb(16 24 46/.93)!important;--hd-kg:12 16 34!important}

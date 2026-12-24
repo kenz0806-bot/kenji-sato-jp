@@ -8,7 +8,7 @@ const KOKO = path.dirname(fileURLToPath(import.meta.url)); createRequire(import.
 export const M = globalThis.MICHI;
 export const JI = JSON.parse(fs.readFileSync(path.join(KOKO, 'jikata.json'), 'utf8'));   // 字の形（Noto Sans JP 900）。足りない字は kata/jikata.py で足す
 // 路面に寝かせる語。そのページの本文に、本当にある2〜5字だけ
-export const GO = { services: '決算', 'closing-improvement': '同じ手順', 'consolidated-closing': 'たどれる', 'jsox-ipo': '統制', 'ipo-preparation': '逆算', 'internal-audit': '計画', 'lease-accounting': '契約', 'outside-cfo': '判断', 'fraud-investigation': '事実', aup: '手続', ai: '確かめる', online: '全国', osaka: '大阪', contact: '一文', about: '助かった', profile: '約9年', office: '京都', candidate: '監査役', auditor: '独立', 'outside-auditor': '就任', journal: '代表', 'close-faster': '受領日', 'closing-outsourcing': '受け渡し', 'consolidation-package': '金額', 'intercompany-balances': '残高差', 'subsidiary-closing': '順番', 'accounting-changes-2027': '4月', 'jsox-guide': '評価範囲', 'jsox-outsourcing': '責任', 'ipo-audit-prep': '監査証明', 'ipo-internal-control': '流れ', 'sample-closing': '期限', 'sample-jsox': '課題', news: '更新', sitemap: '一覧', 404: '' };
+export const GO = { services: '決算', 'closing-improvement': '同じ手順', 'consolidated-closing': 'たどれる', 'jsox-ipo': '統制', 'ipo-preparation': '逆算', 'internal-audit': '計画', 'lease-accounting': '契約', 'outside-cfo': '判断', 'fraud-investigation': '事実', aup: '手続', ai: '確かめる', online: '全国', osaka: '大阪', contact: '相談', about: '助かった', profile: '約9年', office: '京都', candidate: '監査役', auditor: '独立', 'outside-auditor': '就任', journal: '代表', 'close-faster': '受領日', 'closing-outsourcing': '受け渡し', 'consolidation-package': '金額', 'intercompany-balances': '残高差', 'subsidiary-closing': '順番', 'accounting-changes-2027': '4月', 'jsox-guide': '評価範囲', 'jsox-outsourcing': '責任', 'ipo-audit-prep': '監査証明', 'ipo-internal-control': '流れ', 'sample-closing': '期限', 'sample-jsox': '課題', news: '更新', sitemap: '一覧', 404: '' };
 const NAGAME = { gyoumu: 'unten', soudan: 'unten', nashi: 'unten', note: 'ue', 'note-ichiran': 'ue', 'gyoumu-ichiran': 'ue', shirase: 'ue', chizu: 'ue', mihon: 'temoto', hito: 'hito', kansayaku: 'tou', jimusho: 'ue' };
 const KOBETSU = { about: 'hito', candidate: 'hito', 'jsox-ipo': 'ue' };
 export const nagame = p => KOBETSU[p.name] || NAGAME[p.shurui] || 'ue';
@@ -66,7 +66,7 @@ export function kosu() {
   for (let i = 0; i < 9; i++) o.push({ k: 's', p: [[16 + i * 2.6, 8.4], [16 + i * 2.6, 9 + (i + 2) * 1.05]], w: 1.2, c: 'shiro' });                                   // 長さのちがう車線
   return o;
 }
-// ── 塔の上から。車に乗らず、コースの外から、全体を見る。桜色は出さない ──
+// ── 塔の上から。車に乗らず、コースの外から、全体を見る。橙は出さない ──
 export function tou(o) {
   const tsukuru = (w, h, f, cx, cy, u, x, y, z) => { const me = M.tou(w, h, { takasa: z, utsu: u, f, cx, cy, x, y }), H = [{ k: 'm', p: [[-300, -60], [-300, 400], [300, 400], [300, -60]], c: 'url(#g-michi)' }, ...kosu()]; if (o.ji) H.push({ k: 'j', t: o.ji, x: 14, y: 36, w: 27, tate: 1, c: 'ji' }); if (o.hoka) H.push(...o.hoka(me)); return { me, hyou: H.filter(e => !o.nozoku || !o.nozoku(e)) }; };
   return { nagame: 'tou', m: o.m, pc: tsukuru(1440, 440, 900, 720, 210, 36, 0, -42, 52), sp: tsukuru(390, 340, 330, 195, 160, 44, 4, -34, 56) };

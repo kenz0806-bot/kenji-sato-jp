@@ -29,7 +29,7 @@
 .k-oku{margin-top:calc(7*var(--m))}
 /* 写真と、紙の四隅の線 */
 .t1-e{position:relative;padding:var(--m)}
-.t1-e img{width:100%;filter:grayscale(1) contrast(1.04) brightness(1.06)}
+.t1-e img{width:100%}
 .kado4{position:absolute;inset:0;pointer-events:none;--s:linear-gradient(var(--sumi) 0 0);--n:calc(2.5*var(--m));--a:var(--u_5);--z:calc(100% - var(--a));background:var(--s) 0 var(--a)/var(--n) 1px,var(--s) var(--a) 0/1px var(--n),var(--s) 100% var(--a)/var(--n) 1px,var(--s) var(--z) 0/1px var(--n),var(--s) 0 var(--z)/var(--n) 1px,var(--s) var(--a) 100%/1px var(--n),var(--s) 100% var(--z)/var(--n) 1px,var(--s) var(--z) 100%/1px var(--n);background-repeat:no-repeat;animation:.7s var(--kan) .1s both au}
 /* ── 2. 本文 ── */
 .d-hon{max-width:none}

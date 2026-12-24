@@ -98,13 +98,13 @@ void main(){
   float mura = 1. + (sen.b - .5) * .26 + (hada.b - .5) * .08 + (hada2.a - .5) * .10; vec3 al = iro * mura;
   if (!ura && v_shu < .5) { vec4 t = texture(u_suri, v_uv.xy); al = mix(al, t.rgb / max(t.a, .001) * (1. + (sen.b - .5) * .16), t.a * u_koi); }
   if (v_shu > 1.5) sora = 1.;
-  if (v_shu > .5 && v_shu < 1.5) al = mix(u_ji, u_omote, .42);                 // 小口：紙の芯の色
+  if (v_shu > .5 && v_shu < 1.5) al = mix(u_ji, u_omote, mix(.86, .42, u_sure));                 // 小口：紙の芯の色
   al = mix(al, u_ji * (1. + (sen.b - .5) * .3), sure * u_sure); al *= 1. - suji;
   // 光：左の奥の窓と、部屋ぜんたいの明かり。平らな面を正面から見ると、ちょうど紙の色になる
   float nl = max(dot(N, u_hi), 0.) / u_hi.z, nt = u_suke * max(-dot(NN, u_hi), 0.) / u_hi.z, sha = v_shu > .5 && v_shu < 1.5 ? 1. : hikari(v_p, nt > 0. ? -NN : NN);
   const float KD = .60, KA = .40; vec3 hiE = vec3(1.018, 1., .974), soE = (vec3(1.) - KD * hiE) / KA;
   float ue = .5 + .5 * N.z; vec3 kan = mix(u_omote * 1.25 + .05 + .16 * u_suke, soE, ue) * mix(sora, 1., .22 * u_suke);
-  vec3 E = KD * (nl + nt * vec3(1., .60, .64)) * sha * hiE + KA * kan + teri; if (v_shu > 1.5) E = mix(E, vec3(1.), .55);       // 折り返した角は薄く、裏からも光を通す
+  vec3 E = KD * (nl + nt * vec3(1., .84, .92)) * sha * hiE + KA * kan + teri; if (v_shu > 1.5) E = mix(E, vec3(1.), .55);       // 折り返した角は薄く、裏からも光を通す
   vec3 h = normalize(u_hi + V); float nh = max(dot(N, h), 0.), F = .035 + .5 * pow(1. - max(dot(N, V), 0.), 5.);
   float tsuya = F * pow(nh, 22.) * .85 * sha * step(0., nl) + F * .022 * ue * sora;
   vec3 c = al * E + tsuya;

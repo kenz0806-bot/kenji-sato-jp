@@ -13,7 +13,7 @@
   d.addEventListener('ks:ugoki', function (x) { if (!x.detail && KIHON.toi) KIHON.toi.osameru(); });
   // 題の横の小さな印も、答えが出るまでは「？」
   var shirushi = $('link[rel="icon"]'); if (shirushi && KIHON.toi && !KIHON.toi.owatta) {
-    var moto = shirushi.href; shirushi.href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#E9ECEE"/><g fill="none" stroke="#0E1113" stroke-linecap="round" stroke-width="9.5"><path d="M21 24.5C21 17 26 13 32 13s11.500 4 11.500 10.500c0 8-11 8.500-11 18"/><path d="M32.300 53v.1"/></g></svg>');
+    var moto = shirushi.href; shirushi.href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#E9ECEE"/><g fill="none" stroke="#0a2b64" stroke-linecap="round" stroke-width="9.5"><path d="M21 24.5C21 17 26 13 32 13s11.500 4 11.500 10.500c0 8-11 8.500-11 18"/><path d="M32.300 53v.1"/></g></svg>');
     toiEl.addEventListener('toi:owari', function () { shirushi.href = moto; }, { once: true });
   }
 

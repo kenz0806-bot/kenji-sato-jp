@@ -4,7 +4,7 @@ import { TSUGI } from './kotoba.mjs';
 
 export const an = {
   no: '05', na: '話が早い', dai: TSUGI,
-  mie: '白い紙に、幅いっぱいの太いゴシックの題と、細い藍の線の束。触れた線が太い藍の帯になり、相談の文が読める。',
+  mie: '白い紙に、大きな太いゴシックの題と、細い藍の線の束。押した線が太い藍の帯になり、相談の文が読める。',
   themeColor: '#ffffff', bg: '#ffffff', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],

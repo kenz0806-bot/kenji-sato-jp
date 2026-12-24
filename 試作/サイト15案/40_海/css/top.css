@@ -5,12 +5,11 @@
 .t-umi{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
 [data-umi=machi] .t-umi{transition:none}[data-umi=ari] .t-umi{opacity:1}[data-umi=ari] .t-copy{color:transparent}
 /* 絵の用意ができるまで、題は待つ。用意できないときは、そのまま字が出る */
-@media(prefers-reduced-motion:no-preference){.js:not([data-ugoki=tomeru]):not([data-umi]) .t-copy{animation:t-machi 2.6s step-end both}}@keyframes t-machi{from{color:transparent}}
+@media(prefers-reduced-motion:no-preference){.js:not([data-ugoki=tomeru]):not([data-umi]) .t-copy{animation:t-machi 2s step-end both}.js[data-umi=ari]:not([data-ugoki=tomeru]) .t-copy{animation:t-kieru 1.5s .15s ease-in both}}@keyframes t-machi{from{color:rgb(255 255 255/.3)}}@keyframes t-kieru{from{color:rgb(255 255 255/.3)}}
 
 /* 下の場面の航跡 */
 #main{position:relative;isolation:isolate}.t-kouro{position:absolute;left:0;z-index:-1;overflow:hidden;pointer-events:none}
-.t-kouro path{fill:none}.t-kouro .k-yotei{stroke:var(--sen);stroke-width:1.25}.t-kouro .k-ato{stroke:var(--sumi);stroke-width:2.25;stroke-linecap:round}.t-kouro .k-fune,.t-kouro .k-fune path{fill:var(--sumi)}.t-kouro .k-fune .k-ni{fill:var(--ji);opacity:.24}
-@media(max-width:820px){.t-kouro .k-ato{stroke-width:1.75}}
+.t-kouro path{fill:none}.t-kouro .k-yotei{stroke:var(--sen);stroke-width:1.25}.t-kouro .k-ato{stroke:#3B93A3;stroke-width:1.5;stroke-linecap:round}.t-kouro path.k-fune,.t-kouro .k-fune path{fill:#fff;stroke:var(--sashi);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}.t-kouro .k-fune .k-ni{fill:#BFDCE2;stroke:none}
 
 /* 海の上で押すもの */
 .t-osu .bo,[data-p=index]:not([data-okutta],[data-menyu]) .a .bo{--bo:var(--e-ji);--bo-ji:var(--e-men)}:is(.t-osu,.t-soudan) .bo:hover,[data-p=index]:not([data-okutta],[data-menyu]) .a .bo:hover{background:#fff;color:var(--sashi)}
@@ -35,3 +34,7 @@
 @media(max-width:560px){@supports (word-break:auto-phrase){#works .t-waza:nth-of-type(3) .t-ue{word-break:normal}}.t-yoin{text-wrap:balance;word-break:auto-phrase}}
 /* 文節で折れないブラウザでは、題を読点の後で折る */
 @supports not (word-break:auto-phrase){:is(.t-ue,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}.t-soudan .t-ue{max-width:13em}@media(max-width:560px){#auditor .t-ue{font-size:min(1.875rem,7vw)}.t-soudan .t-ue{max-width:none;font-size:min(1.875rem,6.2vw)}}}
+/* 題のすぐ下の1行 */
+.t-hero{grid-template-rows:auto 1fr auto;align-content:stretch}.t-saki{align-self:start;font-size:clamp(1.25rem,2vw,1.875rem);font-weight:700;line-height:1.5}
+@media(min-width:821px){.t-copy .nb+.nb{margin-left:-.34em}}
+[data-p=index] #q::placeholder{opacity:.88}

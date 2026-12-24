@@ -54,7 +54,7 @@ a[data-yonda]:not(.tobira):not(.d-tsugi a)::before{opacity:.55}
 .ka{--ka-bai:1;background-color:var(--kami);overflow:hidden}
 @media (max-width:760px){.ka{--ka-bai:.625}}
 .ka-e{position:absolute;left:0;top:0;width:100%;height:100%;transform:rotate(.001deg);object-fit:none;object-position:0 0;pointer-events:none}
-.ka-e{visibility:hidden}.tatta .ka-e{object-fit:fill;visibility:visible}
+.ka-e{visibility:hidden}.tatta .ka-e{object-fit:fill;visibility:visible;transition:opacity .6s}.ka-e.matsu{opacity:0;transition:none!important}
 .go{display:block;flex:none;width:calc(var(--w)*var(--e));height:calc(var(--t)*var(--e));max-width:none;overflow:visible}
 .men svg{--ka-u:color-mix(in srgb,var(--kami) calc(35% + 50%*var(--koi)),#fff);--ka-f:color-mix(in srgb,var(--kami) calc(60%*var(--koi)),#fff);--ka-s:color-mix(in srgb,#5E6B82 calc(62% - 62%*var(--koi)),rgba(0,0,0,calc(.55*var(--koi))))}
 .men svg [data-h]{fill:var(--ka-u)}
@@ -393,8 +393,8 @@ main:has(>.d-tsugi:last-child)~.z{margin-top:0;padding-top:40px}
 @keyframes ka-kieru{to{opacity:0}}
 @keyframes ka-okiru{from{opacity:0}}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after,::details-content{transition-duration:.01ms!important}@view-transition{navigation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
-html[data-ks-tomari] *{transition-duration:.01ms!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::details-content{transition:none!important}@view-transition{navigation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+html[data-ks-tomari] *{transition:none!important}
 @media (forced-colors:active){.ka{display:none}.men svg:has([data-h]){filter:none;visibility:visible!important}.men svg [data-h]{fill:CanvasText}.tobira,.f-okuru{border:2px solid ButtonText}input,textarea{border:1px solid FieldText}.b-ul>li::before,.t>summary::after{forced-color-adjust:none;background-color:CanvasText}}
 
 /* ---- 印刷：影だけを刷り、字は手元の白のまま ---- */

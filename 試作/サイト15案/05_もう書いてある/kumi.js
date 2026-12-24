@@ -146,7 +146,8 @@ export function gyoWo(g, kumi, shirushi, kasoru = -1) {
 // 折る所を決めてある文を、入れ物の幅いっぱいに組む。高さが jogen を超えるときは、文節の並び bun から折り直す（なければ、その分だけ小さくする）
 export function hameru(e, gyo, jogen = Infinity, ma = 10, bun = null) {
   const c = getComputedStyle(e), W = e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), g = hakaru(gyo);
-  const kumi = W => kumu(g, W, { mato: 1, gyosu: gyo.length, saidai: Infinity, ma }), k = kumi(W);
+  const kumi = (W, saidai = Infinity) => kumu(g, W, { mato: 1, gyosu: gyo.length, saidai, ma });
+  let k = kumi(W); if ('soroe' in e.dataset) k = kumi(W, Math.min(...k.gyo.map(r => r.ji)));      // data-soroe：どの行も、同じ大きさに
   if (k.H <= jogen) return gyoWo(g, k);
   if (bun) { const h = hakaru(bun), l = kumu(h, W, { mato: jogen * 0.96, jogen, saidai: Infinity, ma }); if (l.H <= jogen * 1.02) return gyoWo(h, l); }
   return gyoWo(g, kumi(W * jogen / k.H));

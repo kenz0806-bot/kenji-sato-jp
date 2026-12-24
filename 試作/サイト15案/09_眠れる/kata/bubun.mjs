@@ -2,7 +2,7 @@
 import { KAKI, TSUZUKI } from './kotoba.mjs';
 export const an = {
   no: '09', na: '眠れる', dai: KAKI + TSUZUKI,
-  mie: '夜のビルの壁に窓が1つ灯っていて、題はその明かりの中にある。送ると明るい部屋に入って本文を読み、読み終わると部屋の明かりが落ちて、次の窓が点く。',
+  mie: 'トップは、夜のビルに窓の明かりで書いた題。ほかのページは、灯った窓の中に題があり、送ると明るい部屋に入って本文を読み、読み終わると明かりが落ちて、次の窓が点く。',
   themeColor: '#0a1427', bg: '#0a1427', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500&family=Zen+Old+Mincho:wght@400;600&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],

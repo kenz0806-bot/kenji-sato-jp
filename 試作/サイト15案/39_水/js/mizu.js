@@ -71,8 +71,8 @@ void main(){vec2 u=gl_FragCoord.xy/n,d=1./n;float s=texture(Q,u).x,b=min(min(tex
   o=vec4(s,min(y,1.),0.,1.);}`;
   // 見える絵
   const MIERU = A + UZU + NAMERAKA + `
-uniform sampler2D M,C,B,I,T,Q;uniform vec2 W,N,L,O,kata;uniform vec4 D[4],E[4];uniform float A[4];uniform float H,bai,K,shiro,kage,sasu,tera,machi,nijimi,ima;uniform int ns;out vec4 o;
-const vec3 ISHI=vec3(.872,.888,.866),SUMI=vec3(.0036,.020,.027),KASUMI=vec3(.90,.925,.915),SORA=vec3(.712,.818,.826),HI=vec3(.322,.254,.224);
+uniform sampler2D M,C,B,I,T,Q;uniform vec2 W,N,L,O,kata;uniform vec4 D[4],E[4];uniform float A[4];uniform float H,bai,K,shiro,kage,sasu,tera,machi,nijimi,ima;uniform vec4 hi1,hi2,yo[2];uniform int ns;out vec4 o;
+const vec3 ISHI=vec3(.815,.905,.955),SUMI=vec3(.0036,.018,.034),KASUMI=vec3(.90,.93,.95),SORA=vec3(.665,.825,.905),HI=vec3(.165,.150,.140);
 float zara(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,H-gl_FragCoord.y)/bai,u=(p-O)/L+.5/N;
@@ -86,11 +86,14 @@ void main(){
   }
   vec2 bu=b/W;float bk=nijimi+ni*2.;
   vec4 e=texture(B,bu,bk),tk=texture(T,bu);
-  float mi=smoothstep(0.,1.,(q.x+machi-tk.r*42.5)*.9),ao=mi>0.?texture(B,bu,bk+(1.-mi)*3.4).b*mi:0.;
-  float su=clamp(e.r+e.g*smoothstep(0.,.2,ima-tk.g*6.375)+ao*.97,0.,1.);
+  float mi=mix(.52,1.,smoothstep(0.,1.,(q.x+machi-tk.r*42.5)*.9)),ao=texture(B,bu,bk+(1.-mi)*3.4).b*mi;
+  float su=clamp(e.r+e.g*mix(.32,1.,smoothstep(0.,.2,ima-tk.g*6.375))+ao*.97,0.,1.);
   float tb=texture(I,b*.0052).x,ishi=(tb-.5)*.055+(texture(I,b*.00061+.37).y-.5)*.05-smoothstep(.70,.86,texture(I,b*.0031+.21).x)*.055;ka*=1.-tk.b*.30;
   vec2 cg=(g*K*.16+.6)/W;
   vec3 c=vec3(texture(C,bu-cg).x,texture(C,bu).x,texture(C,bu+cg).x);c=c/(1.+max(c-1.,0.)*.10);
+  // 小さい字と表のうしろは、光の筋を弱める（明るさの平均は変えない）
+  float ya=0.;for(int i=0;i<2;i++){vec2 d=max(abs(p-yo[i].xy)-yo[i].zw,0.);ya=max(ya,1.-smoothstep(0.,64.,length(d)));}
+  float td=dot(p,hi1.xy);c=mix(c,vec3(smoothstep(hi1.z-hi2.x,hi1.z+hi2.x,td)*(1.-smoothstep(hi1.w-hi2.x,hi1.w+hi2.x,td))*.95),ya*.6);
   vec3 so=SORA*(1.+clamp(dot(g,vec2(.30,.40)),-.32,.32))*ka,h=so+HI*c*kage*ka;
   vec3 l=mix(ISHI*(1.+ishi),SUMI,su)*h+(so*.012+HI*c*.075)*sasu;
   l=mix(l,KASUMI*(so+HI*(.5+.5*c)*kage),clamp(shiro+ni*(.05+.16*texture(I,b*.0011).y),0.,.078));   // 白くなっても、字と地の差は 4.5 を割らない
@@ -151,7 +154,7 @@ void main(){
   const SC = 256, HI = [15, 22], kyuu = [];
   const m = {
     gl, ns: 0, D: new Float32Array(16), E: new Float32Array(16), A: new Float32Array(4), Y: new Float32Array(32),
-    i: { K: 21, ami: [215, 16, 26], yure: .05, kage: 1, sasu: 1, hi1: [.88, .475, 700, 1240], hi2: [9, 1010, 7, 1], shiro: 0, tera: 1, machi: 0, nijimi: -.65, ima: 9, hayasa: .16, he: [1.15, 15], kata: [0, 0] },
+    i: { K: 21, ami: [215, 16, 26], yure: .05, kage: 1, sasu: 1, hi1: [.88, .475, 700, 1240], hi2: [9, 1010, 7, 1], shiro: 0, tera: 1, machi: 0, nijimi: -.65, ima: 9, yo: new Float32Array(8), hayasa: .16, he: [1.15, 15], kata: [0, 0] },
     ookisa(w, h, b, tn = 1, sosou = false) {
       kesu(); W = w; H = h; tani = tn; canvas.width = Math.round(w * b); canvas.height = Math.round(h * b);
       const amari = 110 * tani; N = w >= h ? [512, 256] : [256, 512]; if (sosou) N = N.map(x => x / 2);
@@ -196,7 +199,7 @@ void main(){
     egaku() {
       gl.bindFramebuffer(gl.FRAMEBUFFER, FC); gl.viewport(0, 0, cn[0], cn[1]); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
       tsukau(shiki.ami, { M: R, Y: m.Y, N, G0: me.G0, G: me.G, L, O, W: [W, H], hi: HI.map(x => x * tani), K: m.i.ami.map(x => x * tani), hi1: m.i.hi1, hi2: m.i.hi2, st: me.st, m: cn[0] / W * cn[1] / H }); gl.bindVertexArray(awa); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, me.bf); gl.drawElements(gl.TRIANGLES, me.kazu, gl.UNSIGNED_INT, 0); gl.disable(gl.BLEND);
-      const q = m.i; tsukau(shiki.mieru, { M: R, Y: m.Y, C, B, I: hada, T, Q: QT[qi], W: [W, H], N, L, O, H: canvas.height, bai: canvas.width / W, K: q.K * tani, shiro: q.shiro, kage: q.kage, sasu: q.sasu, tera: q.tera, machi: tame + q.machi, nijimi: q.nijimi, ima: q.ima, kata: q.kata, ns: m.ns, D: m.D, E: m.E, A: m.A });
+      const q = m.i; tsukau(shiki.mieru, { M: R, Y: m.Y, C, B, I: hada, T, Q: QT[qi], W: [W, H], N, L, O, H: canvas.height, bai: canvas.width / W, K: q.K * tani, shiro: q.shiro, kage: q.kage, sasu: q.sasu, tera: q.tera, machi: tame + q.machi, nijimi: q.nijimi, ima: q.ima, kata: q.kata, hi1: q.hi1, hi2: q.hi2, yo: q.yo, ns: m.ns, D: m.D, E: m.E, A: m.A });
       nuru(null, [canvas.width, canvas.height]);
     },
     bai(b) { canvas.width = Math.round(W * b); canvas.height = Math.round(H * b); },

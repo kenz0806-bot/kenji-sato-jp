@@ -2,7 +2,7 @@
 // 全体の高さは、はじめから取ってある（下の文は1画素も動かない）
 //
 //   const e = dai(canvas, { ji: DAI, iro: { sumi, ki } });       // 字の輪郭（hekimen-ji.js の DAI。上の行と下の行）
-//   e.resize(幅, 高さ, 1行の高さ)      e.hajimeru(すぐに)      e.tojiru(true / false)      あいだを閉じる・開く
+//   e.resize(幅, 高さ, 1行の高さ, 左の余白, 字の幅)      e.hajimeru(すぐに)      e.tojiru(true / false)      あいだを閉じる・開く
 //   e.fureru(x, 広さ)                触れた所のまわりだけ、行が押されて薄くなる。広さ 0 で戻る
 //   e.tick(dt)                       進めて描く。まだ動いていれば true
 //   e.kata(x)                        x の所の [上の行の上, 上の行の下, 下の行の上, 下の行の下]
@@ -14,11 +14,11 @@ const hiraki = s => s <= 0 ? 0 : 1 - Math.exp(-ZETA * OMEGA * s) * (Math.cos(OD 
 
 export function dai(canvas, o) {
   const ctx = canvas.getContext('2d'), R = o.ji.map(j => yomu(j.ten)), iro = o.iro, Q = [0, 1, 2, 3].map(() => new Float64Array(N + 2)), te = { x: 0, xt: 0, a: 0, at: 0 };
-  let W = 0, T = 0, H = 0, G = 0, dpr = 1, t = -1, q = 1, qv = 0, qt = 1, kaki = true;
+  let W = 0, T = 0, H = 0, G = 0, Y = 0, B = 0, dpr = 1, t = -1, q = 1, qv = 0, qt = 1, kaki = true;
 
   // x の所の、4本の線
   function sen(x) {
-    const u = Math.abs(x / W - .5), p = t > OWARI ? 1 : hiraki(t - HAJIMARI - u * ZURE), more = t > OWARI || t < .06 ? 0 : 8 * hasami((t - .06) / .24, 0, 1) * Math.exp(-.5 * (u / .2) ** 2) * (1 - Math.min(1, p * 3));
+    const u = Math.abs(x - Y - B / 2) / W, p = t > OWARI ? 1 : hiraki(t - HAJIMARI - u * ZURE), more = t > OWARI || t < .06 ? 0 : 8 * hasami((t - .06) / .24, 0, 1) * Math.exp(-.5 * (u / .2) ** 2) * (1 - Math.min(1, p * 3));
     const h = HOSOI + (H - HOSOI) * p + (1 - q) * p * G / 2, g = G * p * q + more, b = Math.min(h * .5, te.a > .05 ? te.a * Math.exp(-.5 * ((x - te.x) / (W * .05 + 46)) ** 2) : 0);
     return [T / 2 - g / 2 - h, T / 2 - g / 2 - b, T / 2 + g / 2 + b, T / 2 + g / 2 + h];
   }
@@ -29,7 +29,7 @@ export function dai(canvas, o) {
     narabe(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, T); ctx.fillStyle = iro.sumi; ctx.beginPath();
     R.forEach((r, j) => {
       const ue = Q[j * 2], st = Q[j * 2 + 1]; let aru = false;
-      for (let k = 0; k < r.n; k++) { const x = r.x[k] * W, a = yomi(ue, x), th = yomi(st, x) - a, p = .5 + th * .012, y = a + p + r.v[k] * (th - 2 * p); if (r.f[k]) { if (aru) ctx.closePath(); ctx.moveTo(x, y); aru = true; } else ctx.lineTo(x, y); }
+      for (let k = 0; k < r.n; k++) { const x = Y + r.x[k] * B, a = yomi(ue, x), th = yomi(st, x) - a, p = .5 + th * .012, y = a + p + r.v[k] * (th - 2 * p); if (r.f[k]) { if (aru) ctx.closePath(); ctx.moveTo(x, y); aru = true; } else ctx.lineTo(x, y); }
       if (aru) ctx.closePath();
     });
     ctx.fill(); const mx = Q[2][N >> 1] - Q[1][N >> 1]; if (mx < .4 && te.a < .4) return;
@@ -40,7 +40,7 @@ export function dai(canvas, o) {
 
   return {
     get T() { return T; }, get hajimeta() { return t >= 0; }, get hiraita() { return t > HAJIMARI + .5; },
-    resize(w, tt, h) { W = w; T = tt; H = h; G = T - 2 * H; dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(W * dpr); canvas.height = Math.round(T * dpr); canvas.style.width = W + 'px'; canvas.style.height = T + 'px'; kaki = true; egaku(); },
+    resize(w, tt, h, yo, jh) { W = w; T = tt; H = h; Y = yo || 0; B = jh || W - 2 * Y; G = T - 2 * H; dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(W * dpr); canvas.height = Math.round(T * dpr); canvas.style.width = W + 'px'; canvas.style.height = T + 'px'; kaki = true; egaku(); },
     hajimeru(sugu) { if (t < 0) t = sugu ? OWARI + 1 : 0; else if (sugu) t = OWARI + 1; kaki = true; },
     tojiru(b, sugu) { qt = b ? 0 : 1; if (sugu) { q = qt; qv = 0; } kaki = true; },
     fureru(x, a) { if (a) { if (te.a < .5) te.x = x; te.xt = x; } te.at = a; kaki = true; },

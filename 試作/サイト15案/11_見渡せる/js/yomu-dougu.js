@@ -22,7 +22,7 @@
   var KU = ['資料の受領待ち', '業務の集中', '作業時間', '完成後の修正'];
   var KAERU = ['届かないと次の作業が始まらない資料から、受領日を早めます。', '期末の前に行える作業を前倒しし、残りの日程と分担を見直します。', '転記の多い数値から、集計表を一つにまとめます。', '期末に持ち越す判断を一覧にし、期末前に決めます。'];
   D['close-faster'] = {
-    dai: 'どこで作業が止まったかを、日付で見る', soe: '日付は架空の例です。前回の決算で、締め切りが気になった資料の日付に書きかえてください。',
+    dai: 'どこで作業が止まったかを、日付で見る', soe: '日付は説明用の例です。前回の決算で、締め切りが気になった資料の日付に書きかえてください。',
     hajime: function () { return { a: '2026-04-13', b: '2026-04-13', c: '2026-04-15', d: '2026-04-16', e: '2026-04-16' }; },
     ire: function (s) { return ran('a', '受領予定日', 'date', s.a) + ran('b', '受領日', 'date', s.b) + ran('c', '着手日', 'date', s.c) + ran('d', '完成日', 'date', s.d) + ran('e', '確定した日', 'date', s.e); },
     dasu: function (s) {
@@ -87,7 +87,7 @@
   // ── 子会社：規模の順に、3つの事情を重ねる ────────────────────
   var CHO = [15, 13, 11, 9.5, 8.5, 7.5, 6.5, 5.5], JIJO = ['人やシステムが変わった会社', '経理担当者が一人の会社', '長期間、評価範囲外の会社'], KAI = 'ABCDEFGH'.split('');
   D['subsidiary-closing'] = {
-    dai: '規模の順に、3つの事情を重ねる', soe: '8社の、架空の例です。円の大きさが会社の規模です。会社を選び、当てはまる事情に印を付けてください。',
+    dai: '規模の順に、3つの事情を重ねる', soe: '8社の、説明用の例です。円の大きさが会社の規模です。会社を選び、当てはまる事情に印を付けてください。',
     hajime: function () { return { ima: '7', s: '000,000,000,000,000,000,000,010', c0: false, c1: true, c2: false }; },
     ire: function (s) { return '<div class="ds-kai" role="group" aria-label="会社を選ぶ">' + KAI.map(function (k, i) { return '<button type="button" data-osu="' + i + '" aria-pressed="' + (String(i) === s.ima) + '"><i class="maru" style="--d:' + CHO[i] + '" aria-hidden="true"></i>' + k + '社</button>'; }).join('') + '</div><input type="hidden" name="ima" value="' + s.ima + '"><input type="hidden" name="s" value="' + s.s + '"><fieldset><legend><span data-ima>' + KAI[+s.ima] + '社</span>に当てはまる事情</legend><div class="do-era">' + JIJO.map(function (j, i) { return shi('c' + i, j, s['c' + i]); }).join('') + '</div></fieldset>'; },
     osu: function (b, ire) { var i = b.getAttribute('data-osu'), q = function (n) { return ire.querySelector('[name=' + n + ']'); }, s = q('s').value.split(',')[+i]; q('ima').value = i; for (var j = 0; j < 3; j++) q('c' + j).checked = s[j] === '1'; },
@@ -117,7 +117,7 @@
 
   // ── J-SOX対応：是正が終わる日と、期末日・提出日 ─────────────────
   D['jsox-guide'] = {
-    dai: '是正が終わる日を動かして、期末日とくらべる', soe: '日付は架空の例です。開示すべき重要な不備が見つかった場合を考えます。',
+    dai: '是正が終わる日を動かして、期末日とくらべる', soe: '日付は説明用の例です。開示すべき重要な不備が見つかった場合を考えます。',
     hajime: function () { return { k: '2027-03-31', t: '2027-06-17', n: '-31' }; },
     ire: function (s) { return ran('k', '期末日', 'date', s.k) + ran('t', '内部統制報告書の提出日', 'date', s.t) + '<div class="do-ran do-hiro"><label for="do-n">是正が終わる日 <output class="j24" for="do-n">' + wa(hi(s.k) + +s.n) + '</output></label><input id="do-n" name="n" type="range" min="-120" max="100" step="1" value="' + s.n + '" aria-valuetext="' + wa(hi(s.k) + +s.n) + '"></div>'; },
     ato: function (ire, r) { ire.querySelector('output').textContent = r.o; ire.querySelector('[type=range]').setAttribute('aria-valuetext', r.o); },

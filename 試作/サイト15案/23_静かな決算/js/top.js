@@ -1,4 +1,4 @@
-/* トップだけの動き：最初の画面の見せ場と、静けさを切る・戻すボタン */
+/* トップだけの動き：最初の画面の見せ場と、騒がしさを見る・静けさに戻すボタン */
 (function () {
   'use strict';
   var W = window, D = document, R = D.documentElement, KS = W.KS || {}, q = function (s, e) { return (e || D).querySelector(s); }, Q = function (s, e) { return [].slice.call((e || D).querySelectorAll(s)); };
@@ -16,23 +16,23 @@
   // 字だけが細る（0.7秒）
   function hosoru(kara) { if (tomeru) tomeru(); pita(); if (!ugoki()) { futosa(200); return; } tomeru = Zara.ugokasu(function (t) { futosa(Math.round(kara - (kara - 200) * hosoku(t / .7))); if (t >= .7) { futosa(200); tomeru = null; return false; } }); }
 
-  // 見せ場：逆の1枚が寄る → 残り1行で息を止める → 合った1コマで、無地
+  // 見せ場：止まった粒が半秒でうすれて、無地になる。字は、それを追って細る
   function hajimaru() {
-    if (!menAru()) { owari(); return; } z = 96; men.zure(96); futosa(700); shirushi(true); var atta = false;
+    if (!menAru()) { owari(); return; } z = 96; men.zure(96); futosa(700); shirushi(true);
     tomeru = Zara.ugokasu(function (t) {
-      var n = Zara.yoru(t); if (!atta) { z = n; men.zure(n); if (n === 0) { atta = true; pita(); shirushi(); } else { furueru(t, 1); return; } }
-      futosa(Math.round(700 - 500 * hosoku((t - 1.16) / .7))); if (t >= 1.86) { futosa(200); tomeru = null; try { localStorage.setItem('ks23-mita', '1'); } catch (e) {} return false; }
+      if (z) { if (t < .5) el.style.opacity = 1 - t / .5; else { z = 0; men.zure(0); el.style.opacity = ''; shirushi(); } }
+      futosa(Math.round(700 - 500 * hosoku(Math.max(0, t - .3) / .8))); if (t >= 1.1) { futosa(200); tomeru = null; try { localStorage.setItem('ks23-mita', '1'); } catch (e) {} return false; }
     });
   }
   function owari() { z = 0; futosa(200); pita(); shirushi(); if (men) men.zure(0); }
 
-  // スイッチ：入なら1行ずらして鳴らす。切なら、1コマで静か
+  // スイッチ：入なら粒を出して鳴らす。切なら、1コマで静か
   function kaeru(n) {
-    if (n === z) return; var mae = z; z = n; if (!menAru()) return; if (tomeru) { tomeru(); tomeru = null; } men.zure(n); shirushi();
+    if (n === z) return; var mae = z; z = n; if (!menAru()) return; if (tomeru) { tomeru(); tomeru = null; } el.style.opacity = ''; men.zure(n); shirushi();
     if (n === 0) { hosoru(mae ? 700 : 200); return; } futosa(700); pita(); if (!ugoki()) return;
     tomeru = Zara.ugokasu(function (t) { if (t >= 1.2) { futosa(700); pita(); tomeru = null; return false; } furueru(t, 1); });
   }
-  if (sw) sw.addEventListener('click', function () { kaeru(z ? 0 : 1); });
+  if (sw) sw.addEventListener('click', function () { kaeru(z ? 0 : 96); });
 
   W.Shizuka = { hajimaru: hajimaru, kaeru: kaeru, owari: owari, get z() { return z; }, get men() { return men; } };
   // 自動で鳴るのは、その人の最初の1回だけ

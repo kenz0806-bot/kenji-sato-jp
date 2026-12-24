@@ -2,7 +2,7 @@
    光 → 頭 → 本文の版 → くり返し使う組み立て → 終わり → スマホ
    ページごとの絵は css/yomu-e.css、図と道具は css/yomu-zu.css、見本と一覧は css/yomu-hoka.css */
 /* 色は、土台の変数から作る。線は、壁の上（--hs）と、光の上（--hk）で、濃さだけを変える */
-:root { --vh: 100vh; --akari: var(--ji); --sen-sa: color-mix(in srgb, var(--ji-shiro) 60%, black); --beni-usu: #d4b7c2; --shirushi-gk: color-mix(in srgb, var(--midori-sen) 45%, var(--sumi)); --shirushi-mk: color-mix(in srgb, var(--beni-sen) 45%, var(--sumi)); --hs3: color-mix(in srgb, var(--ji-shiro) 30%, transparent); --hs5: color-mix(in srgb, var(--ji-shiro) 50%, transparent); --hs8: color-mix(in srgb, var(--ji-shiro) 80%, transparent); --m: max(48px, calc((100% - 18 * var(--r)) / 2)); --mv: max(48px, calc((100vw - 18 * var(--r)) / 2)); }
+:root { --vh: 100vh; --akari: var(--ji); --sen-sa: color-mix(in srgb, var(--ji-shiro) 60%, black); --beni-usu: #fbd0d8; --shirushi-gk: color-mix(in srgb, var(--midori-sen) 45%, var(--sumi)); --shirushi-mk: color-mix(in srgb, var(--beni-sen) 45%, var(--sumi)); --hs3: color-mix(in srgb, var(--ji-shiro) 30%, transparent); --hs5: color-mix(in srgb, var(--ji-shiro) 50%, transparent); --hs8: color-mix(in srgb, var(--ji-shiro) 80%, transparent); --m: max(48px, calc((100% - 18 * var(--r)) / 2)); --mv: max(48px, calc((100vw - 18 * var(--r)) / 2)); }
 @supports (height: 100svh) { :root { --vh: 100svh; } }
 main.m { padding-top: 0; word-break: auto-phrase; overflow-x: clip; }
 h-n { white-space: nowrap; }
@@ -15,21 +15,19 @@ summary { text-wrap: balance; } .k-soe { text-wrap: pretty; } .b-shutten { text-
 .y-sagasu details:not([open])::details-content { visibility: visible; }
 
 /* ───────── 光 ─────────
-   凹凸の絵は壁に止めたまま、光だけが動く。遠い側のふちほど、ぼける。まわりの壁には、明かりがうっすらこぼれる（::before） */
+   光だけが動く。遠い側のふちほど、ぼける。まわりの壁には、明かりがわずかにこぼれる（::before） */
 .hk {
-  --x: 0px; --y: 0px; --dx: 0px; --dy: 0px; --bl: 2px; --br: 5px; --bt: 2.5px; --bb: 3.5px; --hc: var(--hi-g); --ko: 110px; --kk: 22%;
+  --x: 0px; --y: 0px; --dx: 0px; --dy: 0px; --bl: 2px; --br: 5px; --bt: 2.5px; --bb: 3.5px; --hc: var(--hi-g); --ko: 90px; --kk: 6%;
   position: absolute; z-index: -1; pointer-events: none; left: calc(var(--m) + var(--x)); top: var(--y); width: var(--w, auto); height: var(--h, auto);
   mix-blend-mode: plus-lighter; transform: translate(var(--dx), var(--dy));
 }
 .hk::before { content: ""; position: absolute; inset: 7px; border-radius: inherit; box-shadow: 0 0 var(--ko) color-mix(in srgb, var(--hc) var(--kk), transparent); }
 .hk::after {
   content: ""; position: absolute; inset: 0; background-blend-mode: multiply; background-color: var(--hc);
-  background-image: url(../img/hidari.webp), radial-gradient(130% 130% at 38% 34%, transparent 46%, rgb(0 0 0 / .09));
-  background-size: 640px, 100% 100%; background-position: calc(0px - var(--mv) - var(--x) - var(--dx)) calc(0px - var(--y) - var(--dy)), 0 0;
   -webkit-mask: linear-gradient(90deg, transparent, #000 var(--bl), #000 calc(100% - var(--br)), transparent), linear-gradient(transparent, #000 var(--bt), #000 calc(100% - var(--bb)), transparent); -webkit-mask-composite: source-in;
   mask: linear-gradient(90deg, transparent, #000 var(--bl), #000 calc(100% - var(--br)), transparent), linear-gradient(transparent, #000 var(--bt), #000 calc(100% - var(--bb)), transparent); mask-composite: intersect;
 }
-.hk.m { --bl: 5px; --br: 2px; --hc: var(--hi-m); } .hk.m::after { background-image: url(../img/migi.webp), radial-gradient(130% 130% at 62% 34%, transparent 46%, rgb(0 0 0 / .09)); }
+.hk.m { --bl: 5px; --br: 2px; --hc: var(--hi-m); }
 .hk.maru { border-radius: 50%; } .hk.maru::after { -webkit-mask: radial-gradient(closest-side, #000 calc(100% - 4px), transparent); mask: radial-gradient(closest-side, #000 calc(100% - 4px), transparent); }
 .ya, .y-ba { --hi-g: var(--hi-g-dai); --hi-m: var(--hi-m-dai); }
 /* 光の上の字は墨、壁の上の字は白 */
@@ -102,10 +100,10 @@ summary { text-wrap: balance; } .k-soe { text-wrap: pretty; } .b-shutten { text-
 @media (min-width: 1000px) { .yr-e > li:is(:only-child, :nth-child(5):last-child), .yr-e > li:is(:only-child, :nth-child(5):last-child) > a { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-auto-rows: max-content; align-content: center; row-gap: 6px; } .yr-e > li:is(:only-child, :nth-child(5):last-child) > a > * { grid-column: 2 / -1; justify-self: start; margin-top: 0; } .yr-e > li:is(:only-child, :nth-child(5):last-child) > a > .ye { grid-column: 1; grid-row: 1 / span 4; justify-self: stretch; } } .yr-e > li > a:hover { box-shadow: none; }
 .yr-t { display: block; margin-top: 12px; font-size: 18px; line-height: 1.6; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .3em; text-decoration-thickness: 1px; transition: text-decoration-color .2s; } a:hover > .yr-t { text-decoration-color: currentColor; }
 /* 小さな映し絵 */
-.ye { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; isolation: isolate; background: url(../img/kabe.webp) 0 0 / 640px, var(--kabe-ji); background-blend-mode: multiply; }
+.ye { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; isolation: isolate; background: var(--kabe-ji); background-blend-mode: multiply; }
 .ye svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; mix-blend-mode: plus-lighter; transition: transform .64s var(--kasanaru); }
 .ye path.g { fill: var(--hi-g); } .ye path.m { fill: var(--hi-m); }
-.ye::after { content: ""; position: absolute; inset: 0; background: url(../img/kabe.webp) 0 0 / 640px; mix-blend-mode: multiply; opacity: .55; }
+.ye::after { content: ""; position: absolute; inset: 0; display: none; }
 a:active .ye svg { transition-duration: .1s; }
 @media (hover: hover) { a:hover .ye svg { transform: translateX(-4%); } a:hover .ye svg + svg { transform: translateX(4%); } }
 

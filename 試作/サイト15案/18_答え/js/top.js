@@ -24,9 +24,10 @@
   var TOJIRU = michi([[0, 0], [.36, .05], [.72, .17], [1, .34], [1.14, .56], [1.25, .78], [1.36, .92], [1.56, 1]]), HIRAKU = michi([[0, 1], [.12, .985], [.32, .86], [.54, .5], [.74, .17], [.98, 0]]);
 
   // ── 物1つ ────────────────────────────────
-  var zenbu = [];
+  var zenbu = [], KOMA = HIROI ? 35 : 47;
+  function awase(t) { return Math.round(hasami(t || 0, 0, 1) * KOMA) / KOMA; }      // 止まる進みは、いつも1枚の絵にちょうど重ねる（間で止まると、点が2つに見える）
   function Mono(el, t, o) {      // o：立っているあいだ、席より右に寄っている量（枠の幅に対して）。丸まりながら、左へ滑って着く
-    var s = this, c = d.createElement('canvas'), te = d.createElement('span'); te.className = 'mo-te'; s.el = el; s.c = c; s.te = te; s.t = s.m = t || 0; s.tv = s.y = s.v = s.th = s.w = s.x = 0; s.yuka = 0; s.yoko = 0; s.zure = o || 0; s.kata = 90; s.nebari = 19; s.nagare = null; s.sei = false;
+    var s = this, c = d.createElement('canvas'), te = d.createElement('span'); te.className = 'mo-te'; s.el = el; s.c = c; s.te = te; s.t = s.m = awase(t); s.tv = s.y = s.v = s.th = s.w = s.x = 0; s.yuka = 0; s.yoko = 0; s.zure = o || 0; s.kata = 90; s.nebari = 19; s.nagare = null; s.sei = false;
     s.e = new U.Mono(c, { na: 'index', t: s.t, ookii: HIROI });
     s.yonda = s.e.yonda.then(function () { el.append(c, te); s.aru = true; s.hakaru(); s.okeru(); el.setAttribute('data-aru', ''); U.okosu(); return s; });
     te.addEventListener('pointerdown', function (e) { if (e.button) return; s.shizuka(false); s.e.fureru(e); s.tsutsuku(); });      // 触れた所に、指の跡。つつくと、わずかに揺れる
@@ -35,8 +36,8 @@
   Mono.prototype.hakaru = function () { this.u = this.el.offsetWidth; this.om = 1.7 * 2 * Math.PI * Math.sqrt(KIJUN / Math.max(40, this.u)); this.Y = this.y = this.taka(); };
   Mono.prototype.taka = function () { return this.yuka + (YUKA - ashi(this.t)) * this.u; };      // 足が床に着く高さ
   Mono.prototype.kaku = function () { this.e.susumeru(this.t); var q = hasami((this.t - .5) / .4, 0, 1); this.x = this.th * WA * this.u + this.zure * this.u * (1 - q * q * (3 - 2 * q)); this.el.style.transform = 'translate(' + (this.yoko + this.x).toFixed(2) + 'px,' + this.y.toFixed(2) + 'px) rotate(' + this.th.toFixed(5) + 'rad)'; };
-  Mono.prototype.okeru = function (t) { var s = this; if (t !== undefined) s.t = s.m = t; s.nagare = null; s.tv = s.v = s.th = s.w = 0; s.Y = s.y = s.taka(); s.kaku(); s.shizuka(true); };      // 動かさずに、その姿で置く
-  Mono.prototype.ni = function (t, yowaku) { this.m = hasami(t, 0, 1); this.kata = yowaku ? 30 : 90; this.nebari = yowaku ? 11 : 19; this.nagare = null; this.shizuka(false); U.okosu(); };
+  Mono.prototype.okeru = function (t) { var s = this; if (t !== undefined) s.t = s.m = awase(t); s.nagare = null; s.tv = s.v = s.th = s.w = 0; s.Y = s.y = s.taka(); s.kaku(); s.shizuka(true); };      // 動かさずに、その姿で置く
+  Mono.prototype.ni = function (t, yowaku) { this.m = awase(t); this.kata = yowaku ? 30 : 90; this.nebari = yowaku ? 11 : 19; this.nagare = null; this.shizuka(false); U.okosu(); };
   Mono.prototype.nagasu = function (f, o) { o = o || {}; this.nagare = { f: f, k: f.gyaku(this.t), h: 1 / hasami(Math.sqrt(this.u / KIJUN), .7, 1.05), tochuu: o.tochuu, owari: o.owari }; this.utta = f.saki < .6; this.shizuka(false); U.okosu(); };
   Mono.prototype.shizuka = function (on) { on = !!on && this.t > .9995; if (on !== this.sei) { this.sei = on; this.el.toggleAttribute('data-sei', on); } };
   Mono.prototype.tsutsuku = function () { if (this.t > .9 && !this.nagare && ugoki()) this.w -= .022 * this.om; U.okosu(); };
@@ -88,7 +89,7 @@
   function osamaru() { if (oo) { oo.okeru(1); } joutai('owari'); shirushi(true); }
   // 題の横の小さな印も、答えが出るまでは「？」
   var inn = $('link[rel="icon"]'), moto = inn && inn.href;
-  function shirushi(maru) { if (!inn) return; inn.href = maru ? moto : 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#E9ECEE"/><g fill="none" stroke="#0E1113" stroke-linecap="round" stroke-width="9.5"><path d="M21 24.5C21 17 26 13 32 13s11.500 4 11.500 10.500c0 8-11 8.500-11 18"/><path d="M32.300 53v.1"/></g></svg>'); }
+  function shirushi(maru) { if (!inn) return; inn.href = maru ? moto : 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#E9ECEE"/><g fill="none" stroke="#0a2b64" stroke-linecap="round" stroke-width="9.5"><path d="M21 24.5C21 17 26 13 32 13s11.500 4 11.500 10.500c0 8-11 8.500-11 18"/><path d="M32.300 53v.1"/></g></svg>'); }
 
   if (t1) {
     var oomono = $('.mo-oo', t1);
@@ -97,7 +98,7 @@
     var hajimeru = function () {
       oo = new Mono(oomono, jotai === 'owari' ? 1 : 0, .075); var te = oo.te;
       oo.chakuchi = function () { joutai('owari'); shirushi(true); };
-      new Oshi(oo, $('.t1-ji', t1), function () { return HIROI ? oo.u * .012 : 99; });
+      new Oshi(oo, $('.t1-ji', t1), function () { return HIROI ? oo.u * .06 : 99; });
       U.kakeru(function (dt) {
         if (!oo.aru) return false;
         oomono.toggleAttribute('data-tatsu', jotai === 'matsu' && oo.t < .0006 && !oo.e.ato.length && Math.abs(oo.y - oo.taka()) < .3);      // じっと立っているあいだは、細かい静止の絵
@@ -166,13 +167,12 @@
       function hakaru() { var a = ta.getBoundingClientRect(), b = za.getBoundingClientRect(), u = m.u || m.el.offsetWidth; dx = a.left - b.left - u * .15 - m.el.offsetLeft; dy = a.bottom - b.bottom; }
       m.yonda.then(function () { hakaru(); if (ugoki()) { m.yoko = dx; m.yuka = dy; m.okeru(0); } else m.okeru(1); w.setAttribute('data-aru', ''); });
       m.hakaraseru = function () { hakaru(); if (m.tatsu !== false && ugoki()) { m.yoko = dx; m.yuka = dy; } };
-      m.chakuchi = function () { w.setAttribute('data-owari', ''); }; new Oshi(m, dai, function () { return m.u * .03; });
+      m.chakuchi = function () { w.setAttribute('data-owari', ''); }; new Oshi(m, dai, function () { return m.u * .15; });
       matsu.push({ el: dai, m: m, line: .7, sugu: function () { w.setAttribute('data-owari', ''); m.tatsu = false; m.yoko = m.yuka = 0; m.okeru(1); }, hajime: function () {
         m.tatsu = false; m.muki = dx < 0 ? -1 : 1; m.nagasu(TOJIRU, { tochuu: function (s) { if (s.t < .5) return false; s.yuka = 0; s.Y = s.taka(); s.hako = { a: dx, k: 0, T: Math.sqrt(2 * Math.max(10, -dy) / OCHI) * 1.04 }; return true; } });
       } });
     });
-    // 「貴社です」は問いでないので、はじめから閉じた輪。進め方は、立った姿・丸まりかけ・閉じた輪で置く
-    var km = $('.mo-kime'); if (km) new Mono(km, 1);
+    // 進め方は、立った姿・丸まりかけ・閉じた輪で置く
     $$('.mo-fl').forEach(function (el, i) { new Mono(el, i / 2); });
     if (dougu) dougu.tsukuru(); if (owari) owari.tsukuru();
     Promise.all(zenbu.map(function (m) { return m.yonda; })).then(kuru, function () { }); KS.yomi(kuru);

@@ -19,6 +19,10 @@
     ran.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(dasu, 140); });
   }
 
+  // ── 頭：塗った面を過ぎたら、本文の地の色に ──
+  const nuri = $('.t1-obi, .o'), atama = $('.a');
+  if (nuri && atama) new IntersectionObserver(x => R.toggleAttribute('data-sugita', !x[0].isIntersecting && x[0].boundingClientRect.bottom < innerHeight / 2), { rootMargin: `-${atama.offsetHeight + 8}px 0px 0px` }).observe(nuri);
+
   // ── 束：本文の縮刷。読んだぶんだけ、右の小さな帯が下りて、残りの長さが見える ──
   const hon = $('[data-yomu]'), taba = $('.taba');
   if (hon && N) {

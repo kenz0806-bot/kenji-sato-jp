@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { men, obi, iroCss } from './men.mjs';
 import * as KO from './kotoba.mjs';
 export const an = {
-  no: '14', na: '助かる', dai: KO.kaki + KO.tsuzuki, mie: '何もない真っ白な画面に、低い灯りが倒れ、色を使わない大きな字が、影だけで立って見える。触れると、灯りがついてくる。',
+  no: '14', na: '助かる', dai: KO.kaki + KO.tsuzuki, mie: '真っ白な画面に、低い灯りが倒れ、色を使わない大きな字が、影だけで立って見える。触れると、灯りがついてくる。',
   themeColor: '#EEF1F5', bg: '#EEF1F5', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=Murecho:wght@400;500;600;700&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kami.js', 'js/kihon.js'],

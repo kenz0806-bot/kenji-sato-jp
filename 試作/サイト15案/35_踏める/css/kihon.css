@@ -1,7 +1,7 @@
 /* 全ページの土台。色・字・寸法・部品。決まりの全文は kata/kimari.md
    余白は4段だけ（--m1〜--m4）。時間は0.2秒の倍数だけ。緩急は --tomaru の1つだけ（一定の強さでブレーキを踏んで止まる曲線） */
 :root{
-  --michi:#B4DCCB;--michi2:#C3E3D5;--michi3:#DDF0E7;--sora:#F4FBF7;--sora2:#E4F4EC;--men:#F7FCF9;--ji:#0E2B26;--ji2:#2C4F47;--sakura:#F4A9BC;--shiro:#FFF;
+  --michi:#B4DCCB;--michi2:#C3E3D5;--michi3:#DDF0E7;--sora:#F4FBF7;--sora2:#E4F4EC;--men:#F7FCF9;--ji:#0E2B26;--ji2:#2C4F47;--sakura:#FFC983;--shiro:#FFF;
   --ban:#0E2B26;--ban2:#1B3E37;--ban-ji:#F4FBF7;--ban-ji2:#A9CFC0;--usu:#BCDCCF;
   --go:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;--su:"Overpass","Noto Sans JP",sans-serif;
   --f1:54px;--f2:36px;--f3:26px;--f4:20px;--f5:17px;--f6:15px;--f7:14px;
@@ -23,7 +23,7 @@ button,input,textarea,select{font:inherit;color:inherit;border-radius:0}button{c
 .z :focus-visible,.r-ban :focus-visible{outline-color:var(--shiro);box-shadow:0 0 0 3px var(--ji)}
 .skip{position:fixed;left:20px;top:-80px;z-index:90;padding:12px 26px;background:var(--shiro);color:var(--ji);font-weight:700;border:2px solid var(--ji)}.skip:focus{top:12px}
 
-/* ── リンク ── 下線は緑黒。触れると、桜色の帯が左から伸びる。読んだ所は、下線の左の端に短い跡 */
+/* ── リンク ── 下線は緑黒。触れると、橙の帯が左から伸びる。読んだ所は、下線の左の端に短い跡 */
 a{color:inherit;text-decoration:none}
 :is(.d-hon,.d-lead,.d-cta,.d-atama,.t-rei-naka,.m-top) :is(p,li,dd,td,figcaption,.b-chu,.b-shutten) a:not([class]):not(:has(.s-dai)),.f-mail a,.f-todoita a,.f-shirase a,.d-chosha a,.link{
   background:linear-gradient(var(--sakura),var(--sakura)) 0 calc(100% - 2px)/0 .5em no-repeat,linear-gradient(var(--ji),var(--ji)) 0 100%/100% 2px no-repeat;padding-bottom:1px;transition:background-size var(--hayaku) var(--tomaru)}
@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}
 a[data-soto]:not(:has(.s-dai))::after,a[data-soto] .s-dai::after{content:"";display:inline-block;width:.86em;height:.7em;margin:0 .1em 0 .3em;background:linear-gradient(var(--ji),var(--ji)) 50% 0/2px 100% no-repeat,linear-gradient(var(--ji),var(--ji)) 100% 50%/64% 3px no-repeat}
 a[data-pdf]:not(:has(.s-dai))::after,a[data-pdf] .s-dai::after{content:"PDF";display:inline-block;margin-left:.45em;padding:1px 6px 0;background:var(--ji);color:var(--shiro);font:700 13px/1.4 var(--su);vertical-align:.12em}
 
-/* ── ボタン ── 桜色は、お問い合わせだけ。触れると、下に白い停止線が引かれる。押すと3px沈む */
+/* ── ボタン ── 橙は、お問い合わせだけ。触れると、下に白い停止線が引かれる。押すと3px沈む */
 .bo,.f-okuru{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 30px;background:var(--sakura);border:2px solid var(--ji);color:var(--ji);font-weight:700;font-size:var(--f5);line-height:1.4;text-align:center;border-radius:2px;transition:transform var(--hayaku) var(--tomaru)}
 .bo::after,.f-okuru::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-12px;height:6px;background:var(--shiro);border:1.5px solid var(--ji);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--hayaku) var(--tomaru)}
 .bo:is(:hover,:focus-visible)::after,.f-okuru:is(:hover,:focus-visible)::after{transform:none}.bo:active,.f-okuru:active{transform:translateY(3px)}
@@ -88,7 +88,7 @@ html[data-menyu] .n{visibility:visible;opacity:1;transition-delay:0s}html[data-m
 .d-label,.d-en,.s-en{font:400 var(--f6)/1.5 var(--su);letter-spacing:.01em;color:var(--ji2)}.d-label{margin-bottom:6px}.d-en{margin-top:10px}
 .d-dai{font-size:var(--f1);font-weight:900;line-height:1.24;letter-spacing:-.005em}.d-soe{font-size:var(--f4);font-weight:700;line-height:1.6;margin-top:12px}.d-dai2{font-size:var(--f3);font-weight:700;line-height:1.5;margin-top:10px}
 .d-shita{display:grid;grid-template-columns:160px minmax(0,680px) 240px;justify-content:space-between;max-width:1440px;margin:auto;padding:var(--m2) var(--hashi) 0;background:none}
-.d-atama:has(.d-shita){background:linear-gradient(var(--sora),var(--sora2) 300px,var(--men) 300px)}.d-shita>*{grid-column:2}
+.d-atama:has(.d-shita){background:var(--men)}.d-atama:has(.d-shita) .d-kao{border-image:linear-gradient(var(--sora),var(--sora2)) fill 0//0 100vw}.d-shita>*{grid-column:2}
 .d-lead{font-size:var(--f4);line-height:1.95;font-weight:400}.d-lead>p+p,.d-lead>*+*{margin-top:1em}.d-lead>p:first-child{font-weight:700}
 .d-shita>.b-hito,.d-hi{margin-top:var(--m1);font-size:var(--f6)}.d-shita>.b-hito .h-e img{width:60px;height:80px}.d-shita>.b-zu{margin-top:var(--m2)}
 
@@ -256,3 +256,6 @@ a[data-pdf]:has(>.s-fuda) .s-dai::after{content:none}
 /* 名がカードごとに付いている並びでは、列の合わない見出しの行を見せない */
 .b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tou-dai .nb{display:inline-block}
+.koe{display:none!important}
+/* 代表ノートの本棚の色 */
+.hd,.hd-te{--hd-nuno1:#FFC983!important;--hd-ni1:#FFC983!important;--hd-mikaeshi:#FFC983!important}

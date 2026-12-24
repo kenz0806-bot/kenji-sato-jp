@@ -8,7 +8,7 @@ const T = {
   'subsidiary-closing': ['#DBEAEC', '小規模'], 'accounting-changes-2027': ['#E0E6F2', '2027'], 'jsox-guide': ['#DDEAE3', '当たり前|のこと'], 'jsox-outsourcing': ['#E3EDE3', '経営者|です'],
   'ipo-audit-prep': ['#F2E4EA', '直前|2期分', 1], 'ipo-internal-control': ['#F3E3E5', 'いまの|流れ'], 'sample-closing': ['#DBE8F0', '逆算'], 'sample-jsox': ['#DEEDE9', '優先度'],
   about: ['#C7CBD1', '足さない'], office: ['#C9CFD3', '40449'], journal: ['#D5DDDD', 'そんな|とき'], profile: ['#DBDAE1', '約9年'], sitemap: ['#D9DDE3', 'すべて'], news: ['#E3E1DA', '12.21'], 404: ['#E5E9EF', ''],
-  contact: ['#EEF1F5', '一文でも'], auditor: ['#1B1D22', '独立', 1], candidate: ['#1D2925', '伝え|続ける', 1], 'outside-auditor': ['#2C2329', '就任前', 1], index: ['#EEF1F5', '助かる。'],
+  contact: ['#EEF1F5', 'ひと言でも'], auditor: ['#1B1D22', '独立', 1], candidate: ['#1D2925', '伝え|続ける', 1], 'outside-auditor': ['#2C2329', '就任前', 1], index: ['#EEF1F5', '助かる。'],
 };
 const kagayaki = h => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
 /* 面の値。p は書き出しの道具のページ */
@@ -21,7 +21,7 @@ export const men = p => {
 export const obi = (p, { e = '', soe = '', okori = 'hito' } = {}) => {
   const m = men(p);
   return `<div class="men men-a${m.tate ? ' men-tate' : ''}" style="--w1:${m.haba.toFixed(3)};--w2:${m.habaSp.toFixed(3)};--n:${m.tate ? m.kudari.length : 1}">
-<div class="ka" data-ka="ba" data-me="${m.me}" data-okori="${okori}"${m.migi ? ' data-muki="migi"' : ''}></div>
+<div class="ka" data-ka="ba" data-me="${m.me}" data-okori="${okori}"${m.migi ? ' data-muki="migi"' : ''}${m.iro === T.index[0] ? ' data-fuchi="0 0 40 0"' : ''}></div>
 ${m.moji ? `<div class="men-go" aria-hidden="true">${(m.tate ? m.kudari : [m.moji]).map(x => go(x, { h: m.uki })).join('')}</div>` : ''}${e}${soe ? `<p class="men-soe">${soe}</p>` : ''}
 </div>`;
 };

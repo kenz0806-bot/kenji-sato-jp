@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buhinKyotsu, setsu as setsu0, toi, kotae, dai1, seki, urushi, e, wa, mokuji, owari, maegaki, iki, shimekukuri, toikake, URUSHI_NASHI } from './bubun.mjs';
+import { buhinKyotsu, setsu as setsu0, toi, toiBun, kotae, kuttsukeru, dai1, seki, urushi, e, wa, mokuji, owari, maegaki, iki, shimekukuri, toikake, URUSHI_NASHI } from './bubun.mjs';
 import * as KOTOBA from './kotoba.mjs';
 
 export const css = ['css/gyoumu.css'], js = ['js/gyoumu.js'];
@@ -135,7 +135,7 @@ ${mokuji(p, H)}
 <div class="d-hon g-rireki" data-yomu>${p.sections.filter(s => s !== s8).map(s => H.setsu(p, s)).join('\n')}</div>
 ${tsuzuki(p, H)}`; },
   // 左に問いと黒い物、右に欄。最初の画面から書ける
-  contact: (p, H, K) => { const f = p.sections.find(s => s.id === 'form'), n = p.hero.lead.find(b => b.type === 'note'); return `<div class="g-kaku">${K.atama(p, H).replace(' data-toi=', ' data-kaku data-toi=').replace(/<span class="a-seki"[\s\S]*?<\/picture><\/span>/, '').replace(/<span class="vh">。<\/span>((?:<\/span>)*)<\/p><\/div>/, `。$1</p><p class="g-hiyou">${H.nb(n.html)}</p><p class="g-nokori" aria-hidden="true"></p></div>`).replace(/<div class="u"[\s\S]*?<\/div>/, `<div class="g-fuwa" aria-hidden="true"><picture><source srcset="img/toi-${e(p)}.avif" type="image/avif"><img src="img/toi.webp" alt="" width="720" height="1000" decoding="async"></picture></div>`)}<div class="d-hon g-ran" data-yomu>${H.setsu(p, f)}</div></div>
+  contact: (p, H, K) => { const f = p.sections.find(s => s.id === 'form'), n = p.hero.lead.find(b => b.type === 'note'); return `<div class="g-kaku">${K.atama(p, H).replace(' data-toi=', ' data-kaku data-toi=').replace(/(<p class="q">[\s\S]*?<\/span><\/span>)<span class="bun">[\s\S]*?(?=<\/p>)/, '$1').replace(/<span class="a-seki"[\s\S]*?<\/picture><\/span>/, '').replace(/<span class="vh">。<\/span>((?:<\/span>)*)<\/p><\/div>/, `。$1</p><p class="g-hiyou">${H.nb(n.html + KOTOBA.himitsu)}</p><p class="g-nokori" aria-hidden="true"></p></div>`).replace(/<div class="u"[\s\S]*?<\/div>/, `<div class="g-fuwa" aria-hidden="true"><picture><source srcset="img/toi-${e(p)}.avif" type="image/avif"><img src="img/toi.webp" alt="" width="720" height="1000" decoding="async"></picture></div>`)}<div class="d-hon g-ran" data-yomu>${H.setsu(p, f)}</div></div>
 ${mokuji(p, H)}
 <div class="d-hon g-ato">${p.sections.filter(s => s !== f).map(s => H.setsu(p, s)).join('\n')}</div>
 ${tsuzuki(p, H)}
@@ -193,7 +193,7 @@ ${kekka([['wakaru', '分かること', '2つの案は、同じ数字です。'],
 <p class="g-dg-soe">N-2期とN-1期が、監査証明が必要な2期です。${hiku('jsox-ipo', '申請期の2期前')}</p>`, p),
 
   // 3つの日を動かして、提出日を決める
-  'consolidated-closing': (p, H) => hako(H, 'teishutsu', ['提出日は、いつにできるか。', ['提出日は、', 'いつにできるか。']], '3つの日を動かしてください。架空のB社の、4月の日程です。',
+  'consolidated-closing': (p, H) => hako(H, 'teishutsu', ['提出日は、いつにできるでしょう。', ['提出日は、', 'いつにできるでしょう。']], '3つの日を動かしてください。架空のB社の、4月の日程です。',
     `<div class="g-hizuke">${[['a', '子会社で、内訳がそろう日', 13], ['b', '連結パッケージの提出日', 13], ['c', '親会社が、照合を始める日', 15]].map(([k, t, v]) => `<div class="g-hi-gyou" data-g="${k}"><label for="hi-${k}">${t}</label><input type="range" id="hi-${k}" min="1" max="30" step="1" value="${v}" style="--v:${v}"><output for="hi-${k}">4月${v}日</output></div>`).join('')}</div>
 ${kekka([['haba', '提出日にできる幅', '4月13日から、15日まで。'], ['matsu', '親会社で待つ日数', '2日。'], ['tanomu', '子会社への依頼文', '連結パッケージは、4月13日までにご提出ください。']])}`, p),
 
@@ -248,7 +248,7 @@ const nagasa = s => { const n = [...moji(s)].length; return n <= 20 ? 's' : n <=
 const atama = (p, H) => {
   const o = (ATAMA[p.name] || (() => ({})))(p, H), nashi = URUSHI_NASHI.has(p.name), h = p.hensyu;
   const q = o.q ?? toi(p, H, nashi), a = o.a ?? (nashi || o.seki === 'zu' ? kotae(p, H, '').replace(/<span class="vh">。<\/span>((?:<\/span>)*)$/, '。$1') : kotae(p, H, seki(p, true)));
-  return `<header class="d-atama h1gamen g-h${o.c ? ' ' + o.c : ''}" data-h="${p.name}"${nashi ? ' data-urushi="nashi"' : ` data-toi="${e(p)}"`}${o.matsu ? ` data-matsu="${o.matsu}"` : ''} data-nagasa="${nagasa(h.saisho_no_toi)}" data-kotae="${kotaeN(p)}">
+  return `<header class="d-atama h1gamen g-h${o.c ? ' ' + o.c : ''}" data-h="${p.name}"${nashi ? ' data-urushi="nashi"' : ` data-toi="${e(p)}"`}${o.matsu ? ` data-matsu="${o.matsu}"` : ''} data-nagasa="${nagasa(toiBun(p))}" data-kotae="${kotaeN(p)}">
 ${o.zu && o.alt ? `<div class="g-e" role="img" aria-label="${o.alt}">${o.zu}</div>\n` : ''}${o.mae ? `<div class="h-shita">${o.shita}</div>` : ''}<div class="h-ue">${H.michi(p)}${dai1(p, H)}${SOE[p.name] ? `<p class="g-soe1">${H.nb(SOE[p.name])}</p>` : ''}${o.ue || ''}</div>${o.saki || ''}
 <div class="qa"><p class="q">${q}</p>${o.aida || ''}<p class="a">${a}</p></div>
 ${o.zu && !o.alt ? `<div class="g-e">${o.zu}</div>` : ''}${o.shita && !o.mae ? `<div class="h-shita">${o.shita}</div>` : ''}${nashi || o.u === false ? '' : urushi(p)}</header>`;
@@ -260,9 +260,9 @@ const SUGATA = {
   'closing-improvement': { nagare: 'kaidan', dan: 'nokoru' }, 'jsox-ipo': { nagare: 'retsu', dan: 'futari' }, 'ipo-preparation': { nagare: 'yoko', dan: 'koyomi' }, 'consolidated-closing': { nagare: 'retsu', dan: 'toi' },
   'internal-audit': { nagare: 'yoko', dan: 'futari' }, 'lease-accounting': { nagare: 'kaidan', dan: 'nokoru' }, 'outside-cfo': { nagare: 'retsu', dan: 'toki' }, 'fraud-investigation': { nagare: 'shizuka', dan: 'shizuka' }, aup: { nagare: 'yoko', dan: 'kasane' }, ai: { nagare: 'kaidan' },
 };
-// だれが決めるか。本文の1文を大きく組み、このページでいちばん大きな「。」で閉じる
+// だれが決めるか。本文の大きさの1文を、小さな「。」で閉じる
 const KIMERU = [/^会計処理は会社が決め、開示書類は会社が作成します。監査証明は、監査人が行います。$/, /^会計処理を決め、監査法人に説明するのは会社です。$/, /^評価範囲を決め、評価の結論を出すのは経営者です。$/, /^投資や採用を決めるのは貴社です。当事務所は判断に使う資料を整えます。$/, /^資料だけでは分からない点や、まだ言葉にしにくい疑問もお聞きし、どこまで伺うかを一緒に決めます。$/, /^どこまで伺うかはご相談のうえで決めます。$/, /^着手前に、貴社と分担を決めます。$/, /^実際の見方は、金融機関によって異なります。$/].slice(0, 7);
-const kimeru = (b, H) => { const [x, ...y] = b.html.split(/(?<=。)/); return `<div class="g-kimeru"${[...moji(x)].length > 34 ? ' data-nagai' : ''}><p${H.at({ id: b.id })}><span class="g-ki-omo">${H.nb(x.replace(/。$/, ''))}<span class="vh">。</span></span>${y.length ? `<span class="g-ki-soe">${y.join('')}</span>` : ''}</p><i class="maru g-ki-maru" aria-hidden="true"></i></div>`; };
+const kimeru = (b, H) => { const [x, ...y] = b.html.split(/(?<=。)/); return `<p${H.at({ class: 'g-kimeru', id: b.id })}>${kuttsukeru(H.nb(x.replace(/。$/, '')), '<span class="vh">。</span><i class="tsubu" data-toji aria-hidden="true"></i>')}${y.length ? `<span class="g-ki-soe">${y.join('')}</span>` : ''}</p>`; };
 
 const iro = i => L(i.io).map(o => `<span class="d-io${/残る|確かめること/.test(o.k) ? ' d-nokoru' : ''}"><small>${o.k}</small><span>${o.v}</span></span>`).join('');
 // 支援の一覧。問い（本文の1行）を外へ出し、手元に残るものを大きく見せる。説明はたたむ

@@ -28,7 +28,7 @@
 .n-mae { left: calc((var(--m) - var(--c)) * var(--u)); width: calc((var(--c) - var(--m) - .04) * var(--u)) }
 /* 左の空いた面：題と、決算月 */
 .n-te { position: absolute; left: calc(var(--u) * .08); top: calc(2 * var(--v)); width: calc(3.9 * var(--u)); height: calc(3 * var(--v)) }
-.n-te h2 { position: absolute; top: calc(var(--v) * .5 - var(--u) * .32); font-size: calc(var(--u) * .5); font-weight: 200; line-height: calc(var(--u) * .64) }
+.n-te h2 { position: absolute; top: calc(var(--v) * .5 - var(--u) * .32); font-size: calc(var(--u) * .5); font-weight: 300; line-height: calc(var(--u) * .64) }
 .n-erabu { position: absolute; top: calc(var(--v) * 1.5 - var(--u) * .3); left: 0; display: flex; align-items: center; gap: calc(var(--u) * .16); min-height: calc(var(--u) * .6) }
 .n-ban { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 calc(var(--u) * .34) 0 calc(var(--u) * .14); border-bottom: 1px solid #fff; font-size: calc(var(--u) * .3); font-weight: 300; line-height: 1.2 }
 .n-ban::after { content: ""; position: absolute; right: 0; bottom: 0; width: 13px; height: 13px; background: linear-gradient(135deg, #fff, var(--ura) 34%, #cfb3bc 50%, transparent 50.5%) }
@@ -60,6 +60,7 @@
   .n-utsusu { top: auto; bottom: calc((var(--v) - 44px) / 2); left: auto; right: 46px; font-size: 15px }
   .n-rei { display: none }
 }
+@media screen and (max-width: 699px) { .n-soe { display: grid; align-content: center; height: var(--v); line-height: 1.4 } .n-soe .nb { display: block } }
 /* 印刷：A4横の1枚。線のとおりに折ると、角を1か所引くだけでひらく（実線＝山、破線＝谷） */
 @media print {
   .nittei { --haba: 297mm; --tate: 1.69697; --n-koi: #471226; --n-usu: #641d35; --n-sen: #b98a99; --u: 24.75mm; --v: 42mm; width: 297mm; height: 209.6mm; color: #471226; visibility: visible !important; page: nittei; break-before: page; break-after: page; overflow: clip; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: none }

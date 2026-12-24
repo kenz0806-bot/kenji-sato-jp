@@ -1,6 +1,6 @@
 // 全ページ共通の、頭・メニュー・足。文は正本（H.K）から取る
 export const an = {
-  no: '35', na: '踏める', dai: 'アクセルを、踏める。', mie: '運転席から見た、ミント色の広いコース。書きかけの文の終わり「踏める。」が道の先から迫り、足もとの白い線でぴたりと止まる。下層は同じコースを、空や運転席から見た絵。道の長さも線の数も、そのページの中身から決まる。',
+  no: '35', na: '踏める', dai: 'アクセルを、踏める。', mie: '運転席から見た、ミント色の広いコース。書きかけの文の終わり「踏める。」が道の先から近づき、足もとの白い線で静かに止まる。下層は同じコースを、空や運転席から見た絵。道の長さも線の数も、そのページの中身から決まる。',
   themeColor: '#F4FBF7', bg: '#F7FCF9', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Overpass:wght@400;700&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/michi.js', 'js/kihon.js'],

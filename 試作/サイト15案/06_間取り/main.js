@@ -6,25 +6,22 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, KS = window.KS, ugoki = () => !!KS && KS.ugoki(), SITE = 'https://www.kenji-sato.jp/';
 
 // ---------------------------------------------------------------- 最初の画面
-const top = $('#top'), cv = $('#ita'), hb = $('.h-b'), hc = $('.h-c'), iu = [$('.h-hi'), $('.h-mi')], ma = $('.ma'), TO = $$('.ma > .to');
+const top = $('#top'), cv = $('#ita'), hb = $('.h-b'), hc = $('.h-c'), ma = $('.ma'), TO = $$('.ma > .to');
 let kaki = null, M = null, m = {}, t = 0, owari = false, raf = 0, zen = 0, osoi = 0;
-const hiraku = kankyu(.3, .02, .1, 1);
+const hiraku = kankyu(.3, .02, .1, 1), HASAMI = .965;                              // 板にはさまれているあいだの、言葉の幅
 /** できあがりの壁を、css で置いた四角から読む。画面の形が変わっても、同じ式で建つ */
 function hakaru() {
-  const o = top.getBoundingClientRect(), u = parseFloat(getComputedStyle($('.n-l', ma)).width) / (innerWidth < 900 ? 11 : 32), th = parseFloat(getComputedStyle($('.n1', ma), '::after').height), x = o.width / 2;
-  const R = $$('.kb', ma).map(e => { const r = e.getBoundingClientRect(), hashira = e.matches('.p-l, .p-r'), q = { x0: r.left - o.left, y0: r.top - o.top, x1: r.right - o.left, y1: r.bottom - o.top + (hashira ? 30 * u : 0), hashira, kado: e.matches('.kado') }; q.hidari = (q.x0 + q.x1) / 2 < x; return q; });
-  const naga = e => { const f = e.style.transform; e.style.transform = 'none'; const r = e.getBoundingClientRect(); e.style.transform = f; return { a: r.left - o.left, b: r.right - o.left, y: r.top - o.top + r.height / 2 }; }, b = naga($('.nb', hb)), I = iu.map(naga);
-  const han = (b.b - b.a) / 2; m = { u: th / CE / 48, m0: th, x: (b.a + b.b) / 2, han, xe: han * .885 + 8 * (th / CE / 48), y: b.y, I, h: o.height, y0: R.find(r => r.hashira).y0 };
-  M = kumitate(R, m.u, R.find(r => r.hashira).x1 - R.find(r => r.hashira).x0); kaki.awaseru();
+  const o = top.getBoundingClientRect(), hosoi = innerWidth < 900, u = parseFloat(getComputedStyle($('.n-l', ma)).width) / (hosoi ? 9 : 26), th = parseFloat(getComputedStyle($('.n1', ma), '::after').height), h = th / CE;
+  const R = $$('.kb', ma).filter(e => e.offsetWidth).map(e => { const r = e.getBoundingClientRect(), hashira = e.matches('.p-l, .p-r'); return { x0: r.left - o.left, y0: r.top - o.top, x1: r.right - o.left, y1: r.bottom - o.top + (hashira ? 30 * u : 0), hashira, kado: e.matches('.kado') }; });
+  const b = $('.nb', hb).getBoundingClientRect(), x = (b.left + b.right) / 2 - o.left;
+  m = { m0: th, x }; M = kumitate(R, { x, xe: b.width / 2 * HASAMI + h / 6, ue: R.find(r => hosoi ? !r.hashira && r.y1 - r.y0 > r.x1 - r.x0 : r.hashira).y0, h }); kaki.awaseru();
 }
 function maku() {                                                                 // t 秒の画面
-  const d = M.ita(t, m.x, m.xe), h = M.hodoke(t), tau = Math.max(0, t - T.hanasu), s0 = clamp((m.xe - 3 * m.u - 5 * m.u) / m.han, .5, 1);
-  kaki.kaku(M.kabe(t, m.x, m.xe, m.y), m.m0, { x0: m.x - d, x1: m.x + d, y: m.y0, k: clamp((m.han * 1.7 - d) / (m.han * .8)) * (1 - h) });
-  const s = tau ? 1 - (1 - s0) * Math.exp(-6.5 * tau) * Math.cos(8 * tau) : clamp((d - 5 * m.u) / m.han, .5, 1); hb.style.transform = hc.style.transform = `scaleX(${s.toFixed(4)})`; hb.style.transformOrigin = `${m.x - m.I0}px 50%`;
-  const pad = 14 * m.u; iu[0].style.transform = `translateX(${(Math.max(0, m.x - d + pad - m.I[0].a) * (1 - h)).toFixed(2)}px)`; iu[1].style.transform = `translateX(${(Math.min(0, m.x + d - pad - m.I[1].b) * (1 - h)).toFixed(2)}px)`;
+  const tau = t - T.hanasu, s = 1 - (1 - HASAMI) * (tau > 0 ? Math.exp(-6.5 * tau) * Math.cos(8 * tau) : clamp(t / .16));
+  kaki.kaku(M(t), m.m0); for (const e of [hb, hc]) { e.style.transform = `scaleX(${s.toFixed(4)})`; e.style.transformOrigin = `${m.x - m.I0}px 50%`; }
   TO.forEach((e, i) => { const k = (t - T.hanasu - .5 - i * .1) / .78; e.style.visibility = k > 0 ? 'visible' : 'hidden'; e.style.setProperty('--k', hiraku(clamp(k)).toFixed(4)); });
 }
-function oeru() { owari = true; t = T.owari; ne.classList.add('owari'); for (const e of [hb, hc, ...iu]) e.style.transform = ''; TO.forEach(e => e.removeAttribute('style')); }
+function oeru() { owari = true; t = T.owari; ne.classList.add('owari'); for (const e of [hb, hc]) e.style.transform = ''; TO.forEach(e => e.removeAttribute('style')); }
 function susumu(dt) {
   if (owari) return false;
   t += dt; if (t >= T.owari) { oeru(); return false; } maku(); return true;

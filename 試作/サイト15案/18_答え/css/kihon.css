@@ -3,7 +3,7 @@
   /* 色 */
   --ji:#E9ECEE;--ji-usui:#F7F9FA;--ji-koi:#DDE2E5;--ji-kage:#A9B3BA;      /* 地／書く欄／足・メニュー・表の行／図の面 */
   --kuro:#0E1113;--sumi:#4B545B;--hai:#737D84;                            /* 字と物／補足／細い線 */
-  --kage:27 36 43;                                                       /* 影（rgb(var(--kage)/濃さ) で使う） */
+  --kage:22 36 62;                                                       /* 影（rgb(var(--kage)/濃さ) で使う） */
   --wara:var(--ji);--wara-usui:var(--ji-usui);--wara-koi:var(--ji-koi);--wara-kage:var(--ji-kage);--urushi:var(--kuro);--tame:var(--kuro);--fuchi:var(--kuro);      /* 前の名前。同じ値を指すだけ */
   /* 書体。--min は24px以上の題と、問いと答え。--go は本文と小さな見出し */
   --min:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
@@ -77,9 +77,9 @@ main a[data-yonda]:not(.d-tsugi a):not(.b-urushi)::after{content:"\2060";padding
 .t[data-hira] .t-toi::after,.t[data-hira] .k-dai::after,.tsubu-hira{background-position:63.636% 0;transition:background-position .3s steps(4)}      /* 問いでない所は、少し開いた輪から */
 details[open]>summary .t-toi::after,details[open]>summary .t-toi>.k-dai::after,.tsubu[data-toji]{background-position:100% 0!important}
 
-/* ── 押すもの。磨いた黒に、窓の光が1本 ─────────── */
+/* ── 押すもの。磨いた藍に、窓の光が1本 ─────────── */
 .b-urushi,.f-okuru{--sen:none;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:.7em 2.1em .74em;border-radius:999px;color:#F7F9FA;text-decoration:none;font:700 var(--k)/1.3 var(--go);letter-spacing:.06em;
-  background:linear-gradient(97deg,#fff0 6%,#ffffff1f 7%,#ffffffd6 34%,#ffffff2b 60%,#fff0 61%) 1.5em 7px/62% 3px no-repeat,linear-gradient(#1b1f22,#0b0d0f 30%,#0b0d0f 74%,#262c30);
+  background:linear-gradient(97deg,#fff0 6%,#ffffff1f 7%,#ffffffd6 34%,#ffffff2b 60%,#fff0 61%) 1.5em 7px/62% 3px no-repeat,linear-gradient(#143a78,#0a2b64 30%,#0a2b64 74%,#1a478e);
   box-shadow:0 10px 16px -8px rgb(var(--kage)/.55),0 3px 5px -1px rgb(var(--kage)/.42);transition:box-shadow var(--fureru),transform var(--fureru),background-position .5s var(--utsuri)}
 @media(hover:hover){.b-urushi:hover,.f-okuru:hover{color:#fff;background-position:2.6em 7px,0 0;transform:translateY(-1px);box-shadow:0 14px 20px -9px rgb(var(--kage)/.60),0 4px 6px -1px rgb(var(--kage)/.42)}}
 .b-urushi:active,.f-okuru:active{color:#fff;transform:translateY(2px);box-shadow:0 3px 5px -3px rgb(var(--kage)/.65),0 1px 2px rgb(var(--kage)/.50)}
@@ -107,6 +107,7 @@ html[data-kaiteiru]:not([data-menyu]) .atama,html[data-kaiteiru] .d-mokuji{opaci
 .d-mokuji a[data-owatta] .wa{--w:100!important}
 @media(min-width:901px){
   .d-mokuji{position:fixed;z-index:30;right:14px;top:50%;transform:translateY(-50%);margin:0}
+  .d-mokuji:not(:has(li+li)){display:none}      /* 項目が1つだけのページには、出さない */
   .d-mokuji ol{display:grid;justify-items:end}
   .d-mokuji a{position:relative;width:44px;height:44px;justify-content:center}
   .d-mokuji a>span{position:absolute;right:42px;white-space:nowrap;padding:.3em .9em .34em 1.1em;font:700 15px/1.5 var(--go);background:var(--ji);border-radius:999px;opacity:0;transform:translateX(8px);pointer-events:none;transition:opacity var(--fureru),transform var(--fureru)}
@@ -588,3 +589,4 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
 .h-reki:has(time){white-space:nowrap}
 /* 前に「PDF」の札がある行は、後ろの札を出さない */
 a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}
+.f-soe,.f-mail p,.d-lead p,.b-chu{word-break:auto-phrase;text-wrap:pretty}

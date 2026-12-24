@@ -6,7 +6,7 @@
 
   /* ── 最初の画面：2つの光。1行ずつ寄って、合った行は白くなる。残った2本は、理由が分かった順に白くなる ── */
   var hikari = $('#hikari'), ba = $('#top'), sp = matchMedia('(max-width: 999px)'), sa = $('.sa', hikari), hajimete = true, narabi = false, michi = 0;
-  /* data-dan：まだ説明できない差（18 → 6 → 0。0 になったら、題の「合う。」も1つに重なる）。付いていない間は、2枚がずれている */
+  /* data-dan：まだ説明できない差（18 → 6 → 0）。付いていない間は、2枚がずれている。付いたら、題の「合う。」も1つに重なる */
   function dan(n) { [hikari, ba].forEach(function (e) { if (n === null) e.removeAttribute('data-dan'); else e.setAttribute('data-dan', n); }); }
   function kazu(n) { sa.firstElementChild.textContent = n ? 'まだ説明できない差' : '説明できない差'; $('b', sa).textContent = n; }
   function mieru(k) { if (!sp.matches) return true; var r = $('.G .' + k, hikari).getBoundingClientRect(); return r.top < innerHeight - 24 && r.bottom > 70; }      // スマホでは、その行が見えてから進む（待つのは1秒半まで）
@@ -14,17 +14,17 @@
     var ban = ++michi, t = 0, i = 0; kazu(18); dan(18);
     K.koma(function (dt, hon) {
       if (ban !== michi) return false; t += Math.min(hon, .5);
-      if (i === 0 && t > .85 * k && (mieru('a') || t > 1.5)) { dan(6); i = 1; t = 0; }
-      else if (i === 1 && t > .74) { kazu(6); i = 2; t = 0; }
-      else if (i === 2 && t > .75 * k && (mieru('b') || t > 1.5)) { dan(0); i = 3; t = 0; }
-      else if (i === 3 && t > .74) { kazu(0); hajimete = false; return false; }
+      if (i === 0 && t > .45 * k && (mieru('a') || t > 1.5)) { dan(6); i = 1; t = 0; }
+      else if (i === 1 && t > .5) { kazu(6); i = 2; t = 0; }
+      else if (i === 2 && t > .45 * k && (mieru('b') || t > 1.5)) { dan(0); i = 3; t = 0; }
+      else if (i === 3 && t > .5) { kazu(0); hajimete = false; return false; }
     });
   }
   function kimeru() {                                             // 2枚が合ったか、離れたか
     var au = hikari.hasAttribute('data-kasanatta') && !narabi; if (au === hikari.hasAttribute('data-dan')) return;
     if (!au) { michi++; dan(null); } else if (KS.ugoki() && !hikari.hasAttribute('data-sugu')) tadoru(hajimete ? 1 : .5); else { kazu(0); dan(0); }
   }
-  var U = K.utsushi(hikari, { tataku: false, saisho: KS.ugoki() ? 1 : 0, muki: 1, haba: function () { return sp.matches ? 48 : $('.t-han').clientWidth / 18 * 4; }, bane: { kata: 34, buru: 10.4 }, kawatta: kimeru });
+  var U = K.utsushi(hikari, { tataku: false, saisho: KS.ugoki() ? 1 : 0, muki: 1, haba: function () { return sp.matches ? 24 : $('.t-han').clientWidth / 18 * 2; }, bane: { kata: 34, buru: 10.4 }, kawatta: kimeru });
   d.addEventListener('ks:ugoki', function (e) { if (!e.detail) { michi++; narabi = false; U.ni(0); kazu(0); dan(0); } });
   /* 残った帯か、その理由に触れると、光が文の下まで届く */
   if (matchMedia('(hover: hover)').matches) {
@@ -39,16 +39,16 @@
   function narabe() {
     narabi = true; hikari.setAttribute('data-narabu', ''); U.ni(0); void hikari.offsetWidth; hikari.setAttribute('data-yose', ''); var t = 0, osoi = 0;
     K.koma(function (dt, hon) {
-      if (!narabi) return false; t += Math.min(hon, .8); osoi += hon > .3 ? 1 : 0; if (t < 1.56 && osoi < 3) return; narabi = false; if (osoi > 2) hikari.setAttribute('data-sugu', '');      // コマが飛ぶ機械では、途中でやめて、合った姿を出す
+      if (!narabi) return false; t += Math.min(hon, .8); osoi += hon > .3 ? 1 : 0; if (t < .95 && osoi < 3) return; narabi = false; hikari.removeAttribute('data-hajime'); if (osoi > 2) hikari.setAttribute('data-sugu', '');      // コマが飛ぶ機械では、途中でやめて、合った姿を出す
       hikari.removeAttribute('data-narabu'); hikari.removeAttribute('data-yose'); kimeru(); return false;
     });
   }
   function hajimari() {
     if (d.hidden) { d.addEventListener('visibilitychange', hajimari, { once: true }); return; }      // 裏のタブで開かれたら、見られるまで待つ
     if (!KS.ugoki()) return; if (scrollY > innerHeight * .8) { hikari.setAttribute('data-sugu', ''); U.ni(0); return; }
-    var osoi = 0, t = 0; K.koma(function (dt, hon) {
-      osoi += hon > .7 ? 2 : hon > .25 ? 1 : 0; if (osoi > 1 && !hikari.hasAttribute('data-tsukami')) { hikari.setAttribute('data-sugu', ''); U.ni(0); return false; }      // 1コマに時間がかかる機械では、待たせずに、合った姿をすぐ出す
-      t += Math.min(hon, .4); if (t < .85) return; if (!hikari.hasAttribute('data-tsukami') && U.ima() > .98) narabe(); return false;
+    var osoi = 0, t = 0; hikari.setAttribute('data-hajime', ''); K.koma(function (dt, hon) {
+      osoi += hon > .7 ? 2 : hon > .25 ? 1 : 0; if (osoi > 1 && !hikari.hasAttribute('data-tsukami')) { hikari.removeAttribute('data-hajime'); hikari.setAttribute('data-sugu', ''); U.ni(0); return false; }      // 1コマに時間がかかる機械では、待たせずに、合った姿をすぐ出す
+      t += Math.min(hon, .4); if (t < .3) return; if (!hikari.hasAttribute('data-tsukami') && U.ima() > .98) narabe(); else hikari.removeAttribute('data-hajime'); return false;
     });
   }
 

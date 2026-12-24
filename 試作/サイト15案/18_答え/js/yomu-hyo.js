@@ -13,7 +13,7 @@
       R[n].hito.split('、').forEach(function (h) { h = h.replace(/\d社$/, ''); if (hito.indexOf(h) < 0) hito.push(h); });
     });
     hito.forEach(function (h) { var o = d.createElement('option'); o.value = o.textContent = h; T.appendChild(o); });
-    function bun(t) { $('#hy-b').textContent = t; $('#hy-bun').textContent = t === hyo0 ? '決算日程表の例（架空のB社、3月決算）を見ています。' + OWARI : t + OWARI; }
+    function bun(t) { $('#hy-b').textContent = t; $('#hy-bun').textContent = t === hyo0 ? '決算日程表の例（説明用のB社、3月決算）を見ています。' + OWARI : t + OWARI; }
     function tomosu(n) {
       var ato = {}, f = function (k) { R[k].saki.forEach(function (s) { if (!ato[s] && R[s]) { ato[s] = 1; f(s); } }); }; if (n) f(n); var S = Object.keys(ato).map(Number).sort(function (a, b) { return a - b; });
       Object.keys(R).forEach(function (k) { var r = R[k]; r.r.toggleAttribute('data-hi', !!ato[k]); r.r.toggleAttribute('data-moto', +k === n); $('.hy-no', r.r).setAttribute('aria-pressed', +k === n); }); mo.hidden = !n; if (n) S.forEach(function (s) { KS.hiraku(R[s].r); });

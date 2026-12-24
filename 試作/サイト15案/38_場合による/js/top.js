@@ -1,17 +1,10 @@
 /* 最初の画面の動き */
 (() => {
   'use strict';
-  const D = document, R = D.documentElement, E = D.querySelector('.t-hero'), ten = D.querySelector('.t-ten'), mado = D.querySelector('.t-mado');
-
-  /* 点の字の点を、地の点にそろえる */
-  const soroe = () => {
-    const c = getComputedStyle(E), kx = parseFloat(c.gridTemplateColumns), ky = parseFloat(c.gridTemplateRows), e = E.getBoundingClientRect(), r = ten.getBoundingClientRect(), a = x => ((x % 4) + 4) % 4 + 'px';
-    ten.style.setProperty('--mx', a(kx - 2 - (r.left - e.left))); ten.style.setProperty('--my', a(ky - (r.top - e.top)));
-  };
-  addEventListener('resize', soroe, { passive: true });
+  const D = document, R = D.documentElement, E = D.querySelector('.t-hero'), mado = D.querySelector('.t-mado');
 
   /* 開いたあと、白と黒の境目が寄って止まる */
-  const NAGASA = 900, owaru = () => { R.dataset.tsuita = ''; E.style.removeProperty('--zx'); E.style.removeProperty('--zy'); soroe(); window.__ready = true; };
+  const NAGASA = 900, owaru = () => { R.dataset.tsuita = ''; E.style.removeProperty('--zx'); E.style.removeProperty('--zy'); window.__ready = true; };
   const tomeru = () => matchMedia('(prefers-reduced-motion: reduce)').matches || R.hasAttribute('data-ks-tomeru') || R.dataset.ugoki === 'tomeru';
   if (tomeru()) owaru();
   else {
@@ -21,8 +14,8 @@
       const a = (1 - Math.max(0, t)) ** 4; E.style.setProperty('--zx', `calc(var(--zx0)*${a})`); E.style.setProperty('--zy', `calc(var(--zy0)*${a})`);
       requestAnimationFrame(koma);
     };
-    const ji = D.fonts ? D.fonts.load('700 100px "IBM Plex Sans JP"', D.querySelector('.t-dai').textContent).catch(() => 0) : 0;
-    Promise.race([ji, new Promise(r => setTimeout(r, 600))]).then(() => { soroe(); t0 = performance.now(); requestAnimationFrame(koma); });
+    const ji = D.fonts ? D.fonts.load('700 100px Midashi', D.querySelector('.t-dai').textContent).catch(() => 0) : 0;
+    Promise.race([ji, new Promise(r => setTimeout(r, 600))]).then(() => { t0 = performance.now(); requestAnimationFrame(koma); });
   }
 
   /* 窓の問い */

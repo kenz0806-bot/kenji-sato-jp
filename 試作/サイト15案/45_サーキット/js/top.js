@@ -180,7 +180,7 @@ void main(){ float s=vQ.x,x=vQ.y,y=vQ.z,d=abs(s-uMe.z),fs=fwidth(s),L=max(uL,fs*
     biru: [TATSU + `layout(location=0) in vec4 a; layout(location=1) in vec4 b; uniform float uKoko; out vec4 vQ; out float vZ;
 void main(){ int v=gl_VertexID%6,f=gl_VertexID/6; vec2 c=vec2(v==1||v==2||v==4,v==2||v==4||v==5); float g=${SYUU}.*ceil((uKoko-a.y)/${SYUU}.),s=g+(f==0?mix(a.x,a.y,c.x):f==1?a.x:a.y),x=f==0?a.z:mix(a.z,a.w,c.x);
   vec3 m=me(basho(vec3(s,x,c.y*b.x)),1.); vZ=m.z; vQ=vec4(f==0?s:x,c.y*b.x,f==0?1.:.55,b.y); gl_Position=utsusu(m); }`,
-    ATAMA + `in vec4 vQ; in float vZ; out vec4 o; void main(){ float y=vQ.y,kai=smoothstep(.0,.12,abs(fract((y-.2)/3.4)-.5)); vec3 c=vec3(.0026,.0032,.0048)*(.7+.6*vQ.w)*(.86+.14*kai)*vQ.z; c+=vec3(.0075,.008,.009)*exp(-y/3.6)*vQ.z; o=vec4(mix(vec3(.0068,.0088,.0135),c,exp(-vZ/210.)),0.); }`],
+    ATAMA + `in vec4 vQ; in float vZ; out vec4 o; void main(){ float y=vQ.y,kai=smoothstep(.0,.12,abs(fract((y-.2)/3.4)-.5)); vec3 c=vec3(.0068,.0080,.0108)*(.7+.6*vQ.w)*(.86+.14*kai)*vQ.z; c+=vec3(.0075,.008,.009)*exp(-y/3.6)*vQ.z; o=vec4(mix(vec3(.0068,.0088,.0135),c,exp(-vZ/210.)),0.); }`],
     sora: [`#version 300 es
 void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); gl_Position=vec4(p,.9999,1.); }`,
     ATAMA + `uniform vec4 uV,uQ1; uniform vec2 uR; out vec4 o;
@@ -215,9 +215,13 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y),d=p-uMi.xy; float p
   if(w>.004){ c=vec3(0); float j=ha(p); for(int i=0;i<18;i++){ vec2 q=uMi.xy+d*(1.-.13*w*(float(i)+j)/18.); c+=texture(uA,vec2(q.x,uR.y-q.y)/uR).rgb; } c*=(1.-.5*w)/18.; } else c=t0.rgb;
   if(k>0.){ vec2 q=p-uKg.xy+uKg.zw; q.y=2.*uKg.w-q.y; c=mix(c,texture(uK,q/vec2(textureSize(uK,0))).rgb,k); }
   c+=texture(uB,vU).rgb*.36*(1.-.6*k)*(1.-.5*w);
-  vec2 g=(p-uR*vec2(.5,.45))/uR; c*=mix(1.-.45*smoothstep(.25,.75,dot(g,g)*2.2),1.,k); c*=1.-.82*smoothstep(uSh.x,uSh.y,p.y)*(1.-k);
+  vec2 g=(p-uR*vec2(.5,.45))/uR; c*=mix(1.-.45*smoothstep(.25,.75,dot(g,g)*2.2),1.,k); float sh=smoothstep(uSh.x,uSh.y,p.y)*(1.-k); c*=1.-.82*sh;
   c=1.-exp(-c*uSh.z*mix(1.,1.25,k)); float m=0.; for(int i=0;i<uJn;i++){ vec2 q=max(max(uJi[i].xy-p,p-uJi[i].zw),0.); m=max(m,1.-smoothstep(0.,uSh.w,length(q))); } m*=1.-k; float y=max(c.r,max(c.g,c.b)); c*=mix(1.,.115*(1.-exp(-y/.115))/max(y,1e-4),m);
-  c=pow(max(c*1.03-.0016,0.),vec3(.4545)); c=mix(c,c*c*(3.-2.*c),.22); c+=(ha(p+fract(uKo.z)*61.)-.5)*.02; o=vec4(c,1.); }`]
+  // 題の行は、横いっぱいに光を弱める
+  if(uJn>0){ float t=uJi[0].w-uJi[0].y; y=max(c.r,max(c.g,c.b)); c*=mix(1.,.55/(1.+3.4*y),smoothstep(uJi[0].y-t*.5,uJi[0].y,p.y)*(1.-smoothstep(uJi[0].w,uJi[0].w+t*.35,p.y))*(1.-k)); }
+  c=pow(max(c*1.03-.0016,0.),vec3(.4545)); c=mix(c,c*c*(3.-2.*c),.22);
+  // 下の段の地は、夜明け前の紺
+  c=1.-(1.-c)*(1.-vec3(.071,.106,.173)*sh); c+=(ha(p+fract(uKo.z)*61.)-.5)*.02; o=vec4(c,1.); }`]
   };
   SH.awase[0] = SH.chiisaku[0];
 
@@ -261,7 +265,7 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y),d=p-uMi.xy; float p
     let n = 0; const j = Z.ji, tasu = (e, x = 6, y = 4) => { if (!e || n > 9) return; const b = e.getBoundingClientRect(); if (!b.width) return; j[n * 4] = (b.left - r.left - x) * d; j[n * 4 + 1] = (b.top - r.top - y) * d; j[n * 4 + 2] = (b.right - r.left + x) * d; j[n * 4 + 3] = (b.bottom - r.top + y) * d; n++; };
     if (!nuki) { tasu(dai, 10, -fs * .06); tasu($('.t-kaki')); tasu($('.t-mei')); if (!kakure) { tasu($('.t-soba')); tasu($('.t-nani')); tasu($('.t-sumi')); } if (n < 10) { const a = $('.a'); const b = a && a.getBoundingClientRect(); j[n * 4] = -99; j[n * 4 + 1] = -99; j[n * 4 + 2] = w * d + 99; j[n * 4 + 3] = (b ? b.height - 8 : 56) * d; n++; } if (kekka && !kekka.hidden) tasu(kekka); }
     Z.dai = [(t.left - r.left) * d, Z.cy * d, t.width * d, t.height * d]; const kagi = [t.width, t.height, fs, D.fonts ? D.fonts.status : ''].join(); if (gl && kagi !== Z.kagi) { Z.kagi = kagi; daiE(); }
-    Z.jn = n; const sh = shita ? shita.getBoundingClientRect().top - r.top : h; Z.shT = nuki ? [h * 9, h * 10] : kakure ? [h * .8, h * 1.25] : [sh - h * .1, sh + 70]; if (!Z.sh || tomari || nuki || dankai === 'hajime') Z.sh = Z.shT;
+    Z.jn = n; const sh = shita ? shita.getBoundingClientRect().top - r.top : h; Z.shT = nuki ? [h * 9, h * 10] : kakure ? [h * .8, h * 1.25] : [sh - h * .1, sh + 70]; if (!Z.sh || tomari || nuki || !nagare || dankai === 'hajime') Z.sh = Z.shT;
     if (gl && (cw !== W || ch !== H || d !== dpr)) { W = cv.width = cw; H = cv.height = ch; dpr = d; cv.style.width = w + 'px'; cv.style.height = h + 'px'; men0(W, H); atarashii = true; }
   }
 
@@ -269,7 +273,7 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y),d=p-uMi.xy; float p
   const SUMI = 90, itaS = n => n * 60 - 14, itaX = n => (n & 1 ? 1 : -1) * 10.7;
   function sekai(kagami, hiroku, sen) {   // 前、または鏡の中
     const moto = floor(J.s / SYUU) * SYUU, L0 = J.s - maeS(kagami ? .03 : ROKOU), a = meDe(J.s - L0), b = meDe(J.s), pi = kagami ? PI : 0; let h0 = a.h, h1 = b.h; if (kagami) { h0 = a.m; h1 = b.m; }
-    const yo = lim(J.v / JUNKOU, 0, 1.5), y = kagami ? 1.12 : ME, K = { uC: C, uCd: [i0 * DS - moto, DS], uP0: [a.X, y, a.Z, a.s - moto], uP1: [b.X, y, b.Z, b.s - moto], uQ0: [h0 + pi, 0, kagami ? 0 : J.kata, 0], uQ1: [h1 + pi, 0, kagami ? 0 : J.kata, 0], uV: kagami ? [kagami.w * (hiroku || 2.5), kagami.w / 2, kagami.h * (sen || .64), -1] : [Z.f * dpr, Z.cx * dpr, Z.cy * dpr, 1], uR: kagami ? [kagami.w, kagami.h] : [W, H], uY: kagami ? [0, 0] : [.0045 * yo, .0011 * yo], uL: L0, uMe: [J.yoko, y, J.s - moto, kagami ? -1 : 1], uAka: aka, uMon: [max(1.2, J.mon - J.s), Z.mon[1], Z.mon[2], 0] };
+    const yo = lim(J.v / JUNKOU, 0, 1.5), y = kagami ? 1.12 : ME, K = { uC: C, uCd: [i0 * DS - moto, DS], uP0: [a.X, y, a.Z, a.s - moto], uP1: [b.X, y, b.Z, b.s - moto], uQ0: [h0 + pi, 0, kagami ? 0 : J.kata, 0], uQ1: [h1 + pi, 0, kagami ? 0 : J.kata, 0], uV: kagami ? [kagami.w * (hiroku || 2.5), kagami.w / 2, kagami.h * (sen || .64), -1] : [Z.f * dpr, Z.cx * dpr, Z.cy * dpr, 1], uR: kagami ? [kagami.w, kagami.h] : [W, H], uY: kagami ? [0, 0] : [.0045 * yo, .0011 * yo], uL: L0, uMe: [J.yoko, y, J.s - moto, kagami ? -1 : 1], uAka: aka.map(x => x * .07), uMon: [max(1.2, J.mon - J.s), Z.mon[1], Z.mon[2], 0] };
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.bindVertexArray(B.kara); ire('sora', K); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true);
     const hani = kagami ? [3, -158] : [-3, 430]; ire('men', K, { uHani: hani, uWaku: J.waku - moto, uKage: kagami ? 0 : 1, uKind: 0, uMen: [-6.05, 0, 6.05, 0], uJ: 3, uD: kagami || nuki ? [0, 0, 1, 0] : Z.dai }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 194);
     for (const g of [1, -1]) { ire('men', { uKind: 1, uMen: [g * 6, 0, g * 6, .9] }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 194); }
@@ -309,7 +313,7 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y),d=p-uMi.xy; float p
     susumu(dt);
   }
   function hyouji() {
-    tama.forEach((x, i) => x.style.setProperty('--a', aka[i].toFixed(3)));
+    tama.forEach((x, i) => x.style.setProperty('--hi', aka[i].toFixed(3)));
     if (akari) { const z = J.mon - J.s; akari.style.transform = abs(z - 14) > .02 ? `scale(${(14 / max(z, .6)).toFixed(4)})` : ''; akari.style.visibility = z < 2.2 ? 'hidden' : ''; }
     if (dan) dan.style.setProperty('--kg', J.kg.toFixed(3));
   }
@@ -337,17 +341,17 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y),d=p-uMi.xy; float p
   const muke = x => { const w = min(Z.w * .42, 520), u = (x - Z.left - Z.cx) / w; J.kaji = lim(abs(u) < .07 ? 0 : (u - Math.sign(u) * .07) / .93, -1, 1); };
   const chikai = (x, y) => { const s = shita.getBoundingClientRect(); return y < 84 || y > s.top - 26 && (x < s.left + 440 || x > s.right - 580); };   // 字のそば
   const tamesi = () => dankai === 'tomosu' || dankai === 'osu' || dankai === 'modoru' || dankai === 'hayai';
-  hero.addEventListener('pointermove', e => { if (tamesi() || tomari) return; if (e.pointerType === 'mouse' || yubi === e.pointerId) muke(e.clientX); if (osuTeko) usuku(!chikai(e.clientX, e.clientY)); }, { passive: true });
+  hero.addEventListener('pointermove', e => { if (tamesi() || tomari) return; const c = !osuTeko && chikai(e.clientX, e.clientY); if (c) J.kaji = 0; else if (e.pointerType === 'mouse' || yubi === e.pointerId) { muke(e.clientX); fureru(); } if (osuTeko) usuku(!chikai(e.clientX, e.clientY)); }, { passive: true });
   hero.addEventListener('pointerleave', () => { if (!yubi && !tamesi()) J.kaji = 0; });
   addEventListener('pointerdown', e => {
     if (!gl || tomari || e.button > 0) return; const naka = hero.contains(e.target);
     if (dankai === 'tomosu' || dankai === 'osu') { if (naka && !e.target.closest('.a')) { e.preventDefault(); oshita(e.timeStamp); } return; }
     if (!naka || e.target.closest(JI) || tamesi()) return; if (!kekka.hidden) kesu();
-    if (e.pointerType !== 'mouse') { yubi = e.pointerId; muke(e.clientX); } osuTeko = true; J.osuM = 1; usuku(!chikai(e.clientX, e.clientY) || e.pointerType !== 'mouse');
+    if (e.pointerType !== 'mouse') { yubi = e.pointerId; muke(e.clientX); } osuTeko = true; J.osuM = 1; fureru(); usuku(!chikai(e.clientX, e.clientY) || e.pointerType !== 'mouse');
   });
-  const hanasu = e => { if (e && yubi && e.pointerId === yubi) { yubi = 0; if (!tamesi()) J.kaji = 0; } if (!osuTeko) return; osuTeko = false; J.osuM = 0; usuku(false); };
-  addEventListener('pointerup', hanasu); addEventListener('pointercancel', hanasu); addEventListener('blur', () => { kii.clear(); kaeru(); hanasu(); });
-  const kaeru = () => { if (tamesi()) return; const s = (kii.has('ArrowRight') ? 1 : 0) - (kii.has('ArrowLeft') ? 1 : 0); J.kaji = s * .85; const on = kii.has(' ') || kii.has('ArrowUp'); if (on !== osuTeko) { osuTeko = on; J.osuM = on ? 1 : 0; usuku(on); } };
+  const hanasu = e => { if (e && yubi && e.pointerId === yubi) { yubi = 0; if (!tamesi()) J.kaji = 0; } if (!osuTeko) return; osuTeko = false; J.osuM = 0; fureru(); usuku(false); };
+  addEventListener('pointerup', hanasu); addEventListener('pointercancel', hanasu); addEventListener('blur', () => { if (kii.size) { kii.clear(); kaeru(); } hanasu(); });
+  const kaeru = () => { if (tamesi()) return; const s = (kii.has('ArrowRight') ? 1 : 0) - (kii.has('ArrowLeft') ? 1 : 0); J.kaji = s * .85; fureru(); const on = kii.has(' ') || kii.has('ArrowUp'); if (on !== osuTeko) { osuTeko = on; J.osuM = on ? 1 : 0; usuku(on); } };
   addEventListener('keydown', e => {
     if (!gl || tomari || e.ctrlKey || e.metaKey || e.altKey || !mieru || scrollY > innerHeight * .35 || R.hasAttribute('data-menyu') || e.target.closest && e.target.closest('input,textarea,select')) return;
     if (dankai === 'tomosu' || dankai === 'osu' || dankai === 'modoru') { if (e.key === 'Escape') { kesu(); hashiridasu(); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat && dankai !== 'modoru') oshita(e.timeStamp); } return; }
@@ -356,20 +360,23 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y),d=p-uMi.xy; float p
   addEventListener('keyup', e => { if (kii.delete(e.key)) kaeru(); });
   D.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.t-mou'); if (b) { e.preventDefault(); yarinaosu(); } });
   if (kagami) {
-    const furu = on => { if (tomari || J.kg < .5 && on) return; if (dan.hasAttribute('data-furu') === on) return; dan.toggleAttribute('data-furu', on); J.kfM = on ? 1 : 0; };
+    const furu = on => { if (tomari || J.kg < .5 && on) return; if (dan.hasAttribute('data-furu') === on) return; dan.toggleAttribute('data-furu', on); J.kfM = on ? 1 : 0; fureru(); };
     kagami.addEventListener('pointerenter', e => e.pointerType === 'mouse' && furu(true)); kagami.addEventListener('pointerleave', e => e.pointerType === 'mouse' && furu(false)); kagami.addEventListener('focus', () => kagami.matches(':focus-visible') && furu(true)); kagami.addEventListener('blur', () => furu(false));
     kagami.addEventListener('click', e => { if (e.pointerType && e.pointerType !== 'mouse') furu(!dan.hasAttribute('data-furu')); });
   }
 
   // ── まわす・止める ─────────────────────────────
-  let raf = 0, mae = 0, mieru = true, osoi = 0, oo = null, kemuri = 0;
+  let raf = 0, mae = 0, mieru = true, osoi = 0, oo = null, kemuri = 0, nagare = 1, fureta = 0;
+  const fureru = () => { fureta = performance.now(); mawasu(); };
+  const ugoku = n => !mieru || dankai !== 'hashiru' || keika < 2.6 || osuTeko || kii.size || J.kfM || n - fureta < 700;   // 走りだして3秒ほどで、線が伸びきった1枚に。触るあいだだけ、また流れる
   const mawasu = () => { if (!raf && gl && !tomari && !D.hidden && (mieru || oo && oo.mieru)) { mae = 0; raf = requestAnimationFrame(koma); } };
   function koma(n) {
     raf = 0; if (tomari || D.hidden || !mieru && !(oo && oo.mieru)) return; raf = requestAnimationFrame(koma); if (R.hasAttribute('data-menyu')) { mae = 0; return; }
     let dt = mae ? (n - mae) / 1000 : 1 / 60; mae = n; if (dt > 1.2) dt = 1 / 60; else if (dt < 0) dt = 0;
+    nagare = mieru ? lim(nagare + (ugoku(n) ? dt / .3 : -dt / .9), 0, 1) : 1; if (!nagare && !atarashii) { cancelAnimationFrame(raf); raf = 0; return; }
     if (dankai === 'osu') { if (!kieta) kieta = n; if (keika > 3 && !ittaka) { ittaka = true; dasu('<p class="t-moji">いつでも、どうぞ。</p>'); } }
     if (dankai === 'tomosu' && keika + dt >= 5 + machiJ) { dankai = 'osu'; keika = tsuita = kieta = 0; aka.fill(0); hyouji(); atarashii = true; return; }   // 灯りを消す絵を先に出し、照り返しは次のコマで
-    const a0 = aka[0] + aka[1] + aka[2] + aka[3] + aka[4]; for (let r = dt; r > 0;) { const d = min(r, 1 / 60); kizami(d); r -= d; }
+    const a0 = aka[0] + aka[1] + aka[2] + aka[3] + aka[4]; for (let r = dt * nagare * nagare * (3 - 2 * nagare); r > 0;) { const d = min(r, 1 / 60); kizami(d); r -= d; }
     if (!mieru) { oo.egaku(); return; } hyouji();
     if (J.v > 0 || !J.tomaru || atarashii || J.kg > .002 || abs(aka[0] + aka[1] + aka[2] + aka[3] + aka[4] - a0) > .0005 || abs(J.hanaV) > 1e-4) { atarashii = false; egaku(); }
     // 重い機械では、絵の細かさを落とす
@@ -379,7 +386,7 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y),d=p-uMi.xy; float p
     tomari = true; hero.setAttribute('data-tomari', ''); cancelAnimationFrame(raf); raf = 0; hanasu(); hero.removeAttribute('data-tamesu'); shita.inert = false; kekka.hidden = true; J.osuM = J.kaji = J.kfM = 0; dan.removeAttribute('data-furu'); tsuita = 0;
     if (dankai !== 'hashiru' || J.v < JUNKOU * .98 || J.kg < .97) { J.tomaru = false; dankai = 'hashiru'; keika = 9; J.kgM = 1; for (let i = 0; i < 380; i++) kizami(1 / 100); } hyouji(); hakaru(); egaku();
   }
-  addEventListener('resize', () => { hakaru(); atarashii = true; if (tomari) egaku(); }); D.addEventListener('visibilitychange', mawasu);
+  addEventListener('resize', () => { hakaru(); atarashii = true; if (tomari) egaku(); else mawasu(); }); D.addEventListener('visibilitychange', mawasu);
   new IntersectionObserver(l => { mieru = l[l.length - 1].isIntersecting; if (mieru && J.tomeru < 17 && !tomari) hashiridasu(); if (!mieru) { hanasu(); if (tamesi()) { kesu(); hashiridasu(); } } atarashii = true; mawasu(); }, { threshold: 0 }).observe(hero);
   D.addEventListener('ks:ugoki', e => { if (!gl) return; if (e.detail) { tomari = false; hero.removeAttribute('data-tomari'); hashiridasu(); mawasu(); } else tomeru(); if (oo) oo.egaku(); });
 
@@ -397,7 +404,7 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y),d=p-uMi.xy; float p
   jumbi().then(ok => {
     if (!ok) throw new Error('webgl2');
     if (!Q.has('koma')) cv.className = 't-deru'; cv.addEventListener('webglcontextlost', () => { cancelAnimationFrame(raf); gl = null; tomari = true; hero.setAttribute('data-tomari', ''); cv.remove(); R.setAttribute('data-gl', 'nai'); });
-    oki.appendChild(cv); nuki = Q.has('nuki'); nuki0 = Q.has('hana0'); hakaru(); if (D.fonts) D.fonts.ready.then(() => { hakaru(); atarashii = true; if (tomari) egaku(); });
+    oki.appendChild(cv); nuki = Q.has('nuki'); nuki0 = Q.has('hana0'); hakaru(); if (D.fonts) D.fonts.ready.then(() => { hakaru(); atarashii = true; if (tomari) egaku(); else mawasu(); });
     if (Q.has('koma')) { const T = +Q.get('koma'); let u = 0; while (u < T) { const dt = min(1 / 120, T - u); if (u > 3) { J.osuM = +Q.get('osu') || 0; J.kaji = +Q.get('kaji') || 0; } kizami(dt); u += dt; } tomari = true; hyouji(); egaku(); (B.moji || Promise.resolve()).then(() => { hakaru(); hyouji(); egaku(); window.__ready = true; }); return; }
     window.__ready = true; if (KS.ugoki()) mawasu(); else tomeru();
   }).catch(() => { gl = null; R.setAttribute('data-gl', 'nai'); window.__ready = true; });

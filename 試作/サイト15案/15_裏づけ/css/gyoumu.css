@@ -1359,3 +1359,4 @@ main a::after,.soto::after{content:none!important}
 }
 /* Firefox では、業務の表の文が1字だけ次の行に残るので、行の長さをそろえて折る */
 @supports not (text-wrap:pretty){@media (max-width:760px){.shi-iku>span>span{text-wrap:balance}}}
+[data-p=contact] .obi-shita .toi{display:none}

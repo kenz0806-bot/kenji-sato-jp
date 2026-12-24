@@ -30,7 +30,7 @@
   }
   function awaseru() {
     var r = hako.getBoundingClientRect(); L = Math.round(r.width); cv.style.width = (L + 60) + 'px'; KU = Q('li', hako).map(function (l) { var b = l.getBoundingClientRect(); return [b.left - r.left, Math.min(L, b.right - r.left)]; });
-    if (s) s.atai(function (z, T) { if (z.hito) { KY = Math.min(L, (W.innerWidth < 720 ? .2 : .41) * T); z.hito.kyori = KY / T; } }); var i = s ? s.ichi() : null; kaku(i ? -i.nokori : 0, i ? i.t : undefined);
+    if (s) s.atai(function (z, T) { if (z.hito) { KY = Math.max(0, Math.min(L, .13 * T, (z.hito.y + z.hito.h * .06) * T - z.ue - 6)); z.hito.kyori = KY / T; } }); var i = s ? s.ichi() : null; kaku(i ? -i.nokori : 0, i ? i.t : undefined);
   }
   if (wa && cv && hako) { awaseru(); if (s) s.koma = function (i) { kaku(-i.nokori, i.t); }; if (D.fonts && D.fonts.ready) D.fonts.ready.then(awaseru); W.addEventListener('resize', awaseru); }
   if (s) { s.deki.then(function () { W.__ready = true; }, function () { W.__ready = true; }); W.addEventListener('scroll', function () { if (W.scrollY < W.innerHeight * 2) s.okuru(W.scrollY); }, { passive: true }); } else W.__ready = true;
@@ -43,7 +43,7 @@
     function susumu(dt) { var ug = 0; G.forEach(function (o) { var t = me(o), k = Math.max(1, Math.ceil(dt / .01)), d = dt / k; if (o.x === t && o.k === t) return; while (k--) { o.v += ((t - o.x) * 26 - o.v * 9.8) * d; o.x += o.v * d; } if (Math.abs(t - o.x) < .0012 && Math.abs(o.v) < .01) { o.x = t; o.v = 0; } else ug = 1; egaku(o); }); return ug; }
     function koma(now) { raf = 0; if (W.__manual) return; var dt = Math.min(.05, (now - mae) / 1000); mae = now; if (susumu(dt)) raf = requestAnimationFrame(koma); }
     function ugokasu() { if (!ugoki()) { G.forEach(function (o) { o.x = me(o); o.v = 0; egaku(o); }); return; } if (!raf && !W.__manual) { mae = performance.now(); raf = requestAnimationFrame(koma); } }
-    function moji() { var N = G.filter(function (o) { return !me(o); }).map(function (o) { return o.b.getAttribute('data-na'); }); fu.style.setProperty('--n', G.length - N.length); dai.textContent = N.length ? 'まだ確かめていないこと' : '確かめた跡'; bun.textContent = N.length ? N.join('、') : '5つとも、残っています。'; a.setAttribute('data-okuru', N.length ? 'まだ確かめていないのは、' + N.join('、') + 'です。' : ''); }
+    function moji() { var N = G.filter(function (o) { return !me(o); }).map(function (o) { return o.b.getAttribute('data-na'); }); fu.style.setProperty('--n', G.length - N.length); dai.textContent = N.length ? 'これから確かめること' : '確かめた跡'; bun.textContent = N.length ? N.join('、') : '5つとも、残っています。'; a.setAttribute('data-okuru', N.length ? 'これから確かめることは、' + N.join('、') + 'です。' : ''); }
     function basho() { G.forEach(function (o) { o.L = Math.round(o.b.getBoundingClientRect().width); o.c.style.width = (o.L + 60) + 'px'; egaku(o); }); }
     G.forEach(function (o) { o.x = me(o); o.b.addEventListener('click', function () { o.b.setAttribute('aria-pressed', String(!me(o))); moji(); ugokasu(); }); }); moji(); basho(); if (D.fonts && D.fonts.ready) D.fonts.ready.then(basho); if (W.ResizeObserver) new ResizeObserver(basho).observe(td); else W.addEventListener('resize', basho);
     D.addEventListener('ks:ugoki', ugokasu); var t0 = W.__tick; W.__tick = function (dt, k) { if (t0) t0(dt, k); for (var i = 0; i < (k || 1); i++) susumu(dt); };

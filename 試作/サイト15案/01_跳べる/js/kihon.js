@@ -252,7 +252,7 @@
     yoseru(); if (d.fonts && d.fonts.ready) d.fonts.ready.then(yoseru);
     var na = $('[data-noru]'); if (na) { var it = TOBU.ito(na, { shizumi: semai() ? 6 : 12 }); if (window.IntersectionObserver && !TOP) new IntersectionObserver(function (l, ob) { if (l[0].isIntersecting) { ob.disconnect(); it.hazumu(); } }, { threshold: 1 }).observe(na); }
     if (TOP) return;
-    /* 頭の高さと、朱の1か所（お問い合わせが画面の中にある間は、頭の朱を引っこめる） */
+    /* 頭の高さと、相談へ押す所の1か所（お問い合わせが画面の中にある間は、頭のボタンを引っこめる） */
     var ue = null; function okuru() { var y = scrollY > 24; if (y !== ue) { ue = y; root.classList.toggle('okutta', y); } } addEventListener('scroll', okuru, { passive: true }); okuru();
     var shuL = $$('.d-cta,#askForm,.r-acts a[href^="contact.html"],[data-shu]'), aru = [];
     if (shuL.length && window.IntersectionObserver) { var io = new IntersectionObserver(function (l) { l.forEach(function (e) { var i = aru.indexOf(e.target); if (e.isIntersecting && i < 0) aru.push(e.target); if (!e.isIntersecting && i >= 0) aru.splice(i, 1); }); root.classList.toggle('toi-aru', !!aru.length); }); shuL.forEach(function (e) { io.observe(e); }); }

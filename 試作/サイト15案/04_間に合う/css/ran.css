@@ -6,7 +6,7 @@
 .f-ran label::before { content: ""; flex: none; width: 10px; height: 18px; background: var(--ten); }
 .f-ran:focus-within label::before { background: var(--ten-ao); }
 .f-ran:has([aria-invalid="false"]:not(:placeholder-shown)) label::before { background: var(--ten-han); box-shadow: inset 0 0 0 1.5px var(--sumi); }
-.f-hissu, .f-nini { padding: 0 .6em; font: 700 13px/22px var(--jp); } .f-hissu { color: var(--shiro); background: var(--fuda); } .f-nini { background: var(--rangai); }
+.f-hissu, .f-nini { padding: 0 .6em; font: 700 13px/22px var(--jp); } .f-hissu { color: var(--shiro); background: var(--fuda-ko); } .f-nini { background: var(--rangai); }
 .m .f-soe { font-size: 15px; line-height: 25px; color: var(--usu); } .m .f-soe + .f-soe { margin-top: 2px; }
 .f-hako { margin-top: 8px; }
 .f-hako :is(input, textarea, select) { display: block; width: 100%; min-height: 54px; padding: 12px 14px; font-size: 17px; line-height: 30px; background: var(--rangai); box-shadow: inset 0 -2px var(--sumi); transition: background .15s; }

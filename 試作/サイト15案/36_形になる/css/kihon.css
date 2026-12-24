@@ -1,8 +1,8 @@
 /* 全ページの土台。色と書体は、この上の10行だけで決まる */
 :root{
-  color-scheme:light;--ji:#F0F5FE;--sumi:#3A140A;--sumi2:#7A4738;--sen:#C4D6F2;--men:#FFFFFF;
-  --iro:#752A16;--iro-ji:#EAF2FF;--sashi:#752A16;--sashi-ji:#FFFFFF;--ashi:#752A16;--ashi-ji:#EAF2FF;
-  --e-men:#A8CBFE;--e-ji:#5E1F0F;
+  color-scheme:light;--ji:#F0F5FE;--sumi:#2E160D;--sumi2:#6A4A3D;--sen:#C4D6F2;--men:#FFFFFF;
+  --iro:#4F2D1E;--iro-ji:#F4F8FF;--sashi:#4F2D1E;--sashi-ji:#FFFFFF;--ashi:#4F2D1E;--ashi-ji:#F4F8FF;
+  --e-men:#A8CBFE;--e-ji:#2E160D;
   --h:"LINE Seed JP","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;--f:"LINE Seed JP","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;--su:Jost,"LINE Seed JP","Noto Sans CJK JP",sans-serif;--omo:800;--tsume:0;
   --x:clamp(20px,5.6vw,112px);--a:68px;--kan:cubic-bezier(.2,.75,.2,1)
 }
@@ -95,8 +95,10 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
 @media print{.a,.n,.d-mokuji,.d-tsugi,.z-retsu,.skip{display:none!important}.d-atama{background:none!important;color:#000;min-height:0}body{font-size:10.5pt;color:#000;background:#fff}details::details-content{content-visibility:visible;height:auto}}
 
 /* この案だけ */
-:root{--kf:clamp(4px,1.1vw,16px);--moyou:linear-gradient(#A8CBFE,#A8CBFE) 0 0/26% var(--kf) no-repeat,linear-gradient(#A8CBFE,#A8CBFE) 0 0/calc(var(--kf)*2) 62% no-repeat,linear-gradient(#A8CBFE,#A8CBFE) 100% 100%/26% var(--kf) no-repeat,linear-gradient(#A8CBFE,#A8CBFE) 100% 100%/calc(var(--kf)*2) 62% no-repeat}
-:is(.d-atama,.n,.z,.t-soudan){--sashi:#A8CBFE;--sashi-ji:#752A16}.d-atama{--sumi:var(--iro-ji);--sumi2:var(--iro-ji);--bo-ji:var(--iro)}
+:root{--waku:#A8CBFE;--kf:clamp(4px,1.1vw,16px);--moyou:linear-gradient(var(--waku),var(--waku)) 0 0/26% var(--kf) no-repeat,linear-gradient(var(--waku),var(--waku)) 0 0/calc(var(--kf)*2) 62% no-repeat,linear-gradient(var(--waku),var(--waku)) 100% 100%/26% var(--kf) no-repeat,linear-gradient(var(--waku),var(--waku)) 100% 100%/calc(var(--kf)*2) 62% no-repeat}
+:is(.d-atama,.n,.z,.t-soudan){--sashi:#A8CBFE;--sashi-ji:#4F2D1E}.d-atama{--sumi:var(--iro-ji);--sumi2:var(--iro-ji);--bo-ji:var(--iro)}
+/* お問い合わせは、水色の地に、茶の縁 */
+html[data-p=contact]{--waku:#4F2D1E}[data-p=contact] .d-atama{--iro:#A8CBFE;--iro-ji:#2E160D;--sashi:#4F2D1E;--sashi-ji:#fff}
 .d-atama{padding-top:66px}@media(max-width:560px){.d-atama{padding-top:92px}}
 /* 頭：道しるべ・題・書き手・図のあいだを、いつも空ける */
 .d-atama{padding-top:clamp(86px,7vw,104px)}
@@ -167,3 +169,5 @@ a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::
 @media (max-width:560px){.b-dl>div{grid-template-columns:6.5em minmax(0,1fr)}.b-dl dt{font-size:.9375rem;line-height:2.145}}
 /* 名がカードごとに付いている並びでは、列の合わない見出しの行を見せない */
 .b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 代表ノートの本棚の色 */
+.hd,.hd-te{--hd-nuno0:#4F2D1E!important;--hd-ni0:#4F2D1E!important;--hd-haku1:#4F2D1E!important;--hd-haku2:#4F2D1E!important;--hd-sasshiji:#2E160D!important;--hd-heri:#4F2D1E!important;--hd-soto:#2E160D!important;--hd-ji:#2E160D!important;--hd-ji2:#6A4A3D!important;--hd-tsunagi:#4F2D1E!important;--hd-osu:#4F2D1E!important;--hd-hana0:#4F2D1E!important;--hd-himo:#4F2D1E!important;--hd-maku:rgb(40 22 14/.93)!important;--hd-kg:36 18 10!important}

@@ -136,10 +136,10 @@ void main(){
     if(mod(j,2.)>.5)v=D-v;
     float r0=h(vec2(floor(u/13.)+x*31.,j*7.+x));wd=x>4.5?21.:r0>.52?13.:6.5;float i=floor(u/wd);vec2 id=vec2(i+x*57.+wd,j*3.+x);float r=h(id),dp=mix(14.,20.7,h(id+3.));
     float fu=(u/wd-i)*wd,em=min(min(fu,wd-fu),min(v,dp-v)),yane=smoothstep(.30,.30+2.*p,em);
-    float y=.0030+.0085*r*r+.0025*z(w*.9);y+=(.0045+.006*r)*obi(em,.32,.62,p);
-    vec2 tc=vec2(wd*(.36+.28*h(id+5.)),dp*(.60+.18*h(id+6.))),tr=vec2(1.1+.9*h(id+7.),1.5+1.3*h(id+8.));float to=max(abs(fu-tc.x)-tr.x,abs(v-tc.y)-tr.y),tk=max(abs(fu-tc.x-.8)-tr.x,abs(v-tc.y-.8)-tr.y),aru=step(.38,h(id+11.));
-    y*=1.-.6*aru*(1.-smoothstep(0.,2.*p,tk));y=mix(y,.0085+.008*r,aru*(1.-smoothstep(-p,p,to)));
-    float ki=step(.45,h(id+12.))*step(abs(fu-wd*(.3+.4*h(id+13.))),.42)*step(abs(v-dp*.27),dp*.16)*step(abs(fract(v/1.55)-.5),.29);y+=.0065*ki;
+    float y=.036+.034*r*r+.009*z(w*.9);y+=(.012+.014*r)*obi(em,.32,.62,p);
+    vec2 tc=vec2(wd*(.36+.28*h(id+5.)),dp*(.60+.18*h(id+6.))),tr=vec2(1.1+.9*h(id+7.),1.5+1.3*h(id+8.));float to=max(abs(fu-tc.x)-tr.x,abs(v-tc.y)-tr.y),tk=max(abs(fu-tc.x-.8)-tr.x,abs(v-tc.y-.8)-tr.y),aru=step(.74,h(id+11.));
+    y*=1.-.35*aru*(1.-smoothstep(0.,2.*p,tk));y=mix(y,.066+.020*r,aru*(1.-smoothstep(-p,p,to)));
+    float ki=step(.45,h(id+12.))*step(abs(fu-wd*(.3+.4*h(id+13.))),.42)*step(abs(v-dp*.27),dp*.16)*step(abs(fract(v/1.55)-.5),.29);y+=.014*ki;
     c=vec3(y*.95,y*.99,y*1.10)*yane*(.35+.65*toi);
     c+=vec3(.90,.95,1.)*E*yane*(.016*exp(-b*.9)+.045*exp(-b*b*5.));
     c+=vec3(1.,.97,.92)*.12*step(.955,h(id+31.))*step(abs(fu-wd*.5),.8)*step(abs(v-dp*.45),.55)*kesu*toi;
@@ -148,7 +148,7 @@ void main(){
     c+=vec3(1.,.965,.90)*.050*ten*exp(b*.95)*(1.-exp(b*9.));
   }
   if(hoka>.5)c*=usu;c+=vec3(.95,.975,1.)*(mono*2.2+niji*.13);
-  c=c/(1.+c*.55);c=pow(max(c,0.),vec3(1./2.2));c+=(h(q+7.)-.5)/200.;o=vec4(max(c,vec3(.036,.040,.047)),1.);}`;
+  c=c/(1.+c*.55);c=pow(max(c,0.),vec3(1./2.2));c+=(h(q+7.)-.5)/200.;o=vec4(max(c,vec3(.088,.093,.104)),1.);}`;
   const yoru = (cv, w, h, O, k, G, keshi) => {
     const c = D.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true }); if (!g) return false;
     const pr = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'], [g.FRAGMENT_SHADER, FS]]) { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) { console.warn(g.getShaderInfoLog(x)); return false; } g.attachShader(pr, x); }
@@ -263,11 +263,11 @@ void main(){
   const fuda = (el, q, ue) => { el.textContent = '時速' + Math.round(q.v * 3.6) + 'km'; el.style.left = q.x + '%'; el.style.top = q.y + '%'; el.classList.toggle('kd-ue', ue); };
   const kekka = () => {
     egaku(); okuKuruma([]); kaku($('.kd-hyou .kd-mijikai'), mijikai); kaku($('.kd-hyou .kd-hayai'), hayai); const h = hayasa(hayai, '.kd-g2');
-    if (R) { $('.kd-anata').hidden = false; kaku($('.kd-anata'), R); const a = hayasa(R, '.kd-g1'); fuda($('.kd-s1'), a, a.v > h.v); fuda($('.kd-s2'), h, a.v <= h.v); yomu.textContent = `あなたの線、${Math.round(R.nagasa)}メートル、${R.jikan.toFixed(2)}秒。いちばん速い線、${Math.round(hayai.nagasa)}メートル、${hayai.jikan.toFixed(2)}秒。`; } else { graf.querySelector('.kd-g1').removeAttribute('d'); $('.kd-s1').textContent = ''; fuda($('.kd-s2'), h, true); }
+    if (R) { $('.kd-anata').hidden = false; kaku($('.kd-anata'), R); const a = hayasa(R, '.kd-g1'); fuda($('.kd-s1'), a, a.v > h.v); fuda($('.kd-s2'), h, a.v <= h.v); yomu.textContent = `いま引いた線、${Math.round(R.nagasa)}メートル、${R.jikan.toFixed(2)}秒。いちばん速い線、${Math.round(hayai.nagasa)}メートル、${hayai.jikan.toFixed(2)}秒。`; } else { graf.querySelector('.kd-g1').removeAttribute('d'); $('.kd-s1').textContent = ''; fuda($('.kd-s2'), h, true); }
     const m = KS && +KS.toki('hannou'), st = $('.kd-start'); if (m > 40 && m < 5000) { st.textContent = `さっきのスタートは、${(m / 1000).toFixed(3)}秒。`; st.hidden = false; }
     if (botan) $('[data-mou]').focus({ preventScroll: true });
   };
-  const nazoru = s => { nazotta = s; const f = R => { const S = R.P; let a = 0, b = S.length - 1; while (b - a > 1) { const c = a + b >> 1; K.gyaku(...S[c])[0] <= s ? a = c : b = c; } return itiji(R, R.t[a]); }, h = f(hayai), a = R && f(R); okuKuruma(a ? [[h, true], [a, false]] : [[h, true]]); graf.style.setProperty('--s', s / K.L); graf.setAttribute('aria-valuenow', Math.round(s)); graf.setAttribute('aria-valuetext', `入口から${Math.round(s)}メートル。` + (a ? `あなたの線、時速${Math.round(a.v * 3.6)}キロ。` : '') + `いちばん速い線、時速${Math.round(h.v * 3.6)}キロ。`); };
+  const nazoru = s => { nazotta = s; const f = R => { const S = R.P; let a = 0, b = S.length - 1; while (b - a > 1) { const c = a + b >> 1; K.gyaku(...S[c])[0] <= s ? a = c : b = c; } return itiji(R, R.t[a]); }, h = f(hayai), a = R && f(R); okuKuruma(a ? [[h, true], [a, false]] : [[h, true]]); graf.style.setProperty('--s', s / K.L); graf.setAttribute('aria-valuenow', Math.round(s)); graf.setAttribute('aria-valuetext', `入口から${Math.round(s)}メートル。` + (a ? `いま引いた線、時速${Math.round(a.v * 3.6)}キロ。` : '') + `いちばん速い線、時速${Math.round(h.v * 3.6)}キロ。`); };
   graf.addEventListener('pointermove', e => { const r = graf.getBoundingClientRect(); graf.classList.add('kd-n1'); nazoru(Math.max(0, Math.min(K.L, (e.clientX - r.left) / r.width * K.L))); });
   graf.addEventListener('pointerleave', () => { graf.classList.remove('kd-n1'); nazotta = null; okuKuruma([]); });
   graf.addEventListener('keydown', e => { const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[e.key]; if (!d) return; e.preventDefault(); graf.classList.add('kd-n1'); nazoru(Math.max(0, Math.min(K.L, (nazotta === null ? (d > 0 ? 0 : K.L) : nazotta) + d))); });
@@ -286,7 +286,7 @@ void main(){
     const kaku = (t, X, Y, F, iro) => { x.font = F; x.fillStyle = iro; x.fillText(t, X, Y); return x.measureText(t).width; };
     const [ia1, ib1] = r.jikan.toFixed(2).split('.'), iro = R ? '#F4F5F6' : '#C58BE6', F1 = `400 200px ${suji}`; x.letterSpacing = '-8px'; let l = kaku(ia1, 424, 900, F1, iro) - 14; l += kaku('.', 424 + l, 900, F1, iro) - 66; l += kaku(ib1, 424 + l, 900, F1, iro); x.letterSpacing = '0px'; kaku('秒', 424 + l + 16, 900, `700 56px ${ji}`, R ? '#F4F5F6' : '#C58BE6'); if (R) kaku(`いちばん速い線　${hayai.jikan.toFixed(2)}秒`, 434, 966, `500 32px ${ji}`, '#C58BE6');
     kaku('佐藤健司がいれば、', 434, 1194, `700 40px ${ji}`, '#F4F5F6'); x.letterSpacing = '-3px'; kaku('前だけ、', 430, 1296, `800 88px ${ji}`, '#FFFFFF'); kaku('見ていられる。', 430, 1400, `800 88px ${ji}`, '#FFFFFF'); x.letterSpacing = '0px'; x.textAlign = 'right'; kaku(hiduke(), 1140, 1452, `500 26px ${ji}`, '#C9CDD4');
-    const im = dai.querySelector('img'); im.alt = `夜の直角の角を、真上から見た絵。${R ? `あなたの線、${Math.round(R.nagasa)}メートル、${R.jikan.toFixed(2)}秒。` : ''}いちばん速い線、${hayai.jikan.toFixed(2)}秒。佐藤健司がいれば、前だけ、見ていられる。${hiduke()}`; im.src = c.toDataURL('image/jpeg', .92); dai.showModal();
+    const im = dai.querySelector('img'); im.alt = `夜の直角の角を、真上から見た絵。${R ? `いま引いた線、${Math.round(R.nagasa)}メートル、${R.jikan.toFixed(2)}秒。` : ''}いちばん速い線、${hayai.jikan.toFixed(2)}秒。佐藤健司がいれば、前だけ、見ていられる。${hiduke()}`; im.src = c.toDataURL('image/jpeg', .92); dai.showModal();
   });
   dai.addEventListener('click', e => { if (e.target === dai) dai.close(); });
 

@@ -207,16 +207,16 @@
   // 曲がった線の、通る点。mage は、ふくらみ（px）
   EN.kyoku = function (p, q, mage, n) { var T = [], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, cx = (p[0] + q[0]) / 2 - dy / l * mage, cy = (p[1] + q[1]) / 2 + dx / l * mage; n = n || 24; for (var i = 0; i <= n; i++) { var t = i / n, a = (1 - t) * (1 - t), b = 2 * t * (1 - t), c = t * t; T.push([a * p[0] + b * cx + c * q[0], a * p[1] + b * cy + c * q[1]]); } return T; };
 
-  // ── 区画に分けた面。通った所にだけ絵を置き、通り過ぎた区画は絵だけ残して粉の地図を手放す ──
+  // ── 区画に分けた面。通った所にだけ絵を置き、通り過ぎた区画は絵だけ残して粉の地図を手放す（戻って来たら、地図だけ作り直して続きを描く） ──
   function men(oya, o, Q, V) {
     var f = o.futosa, c = moto(oya), gx = Math.round(c[0] + scrollX), gy = Math.round(c[1] + scrollY), M = {}, r = tane(o.tane + 'r'), sou = d.createElement('span'); sou.className = 'sen-sou' + (o.cls ? ' ' + o.cls : ''); sou.setAttribute('aria-hidden', 'true'); oya.appendChild(sou);
-    function ku(a, e) { var k = a + ',' + e, t = M[k]; if (t) return t; var cv = d.createElement('canvas'), sen = new Sen({ w: Q, h: V, dpr: 2, x0: gx + a * Q, y0: gy + e * V, me: o.me }); cv.width = sen.W; cv.height = sen.H; cv.className = 'sen'; cv.style.cssText = 'left:' + a * Q + 'px;top:' + e * V + 'px;width:' + Q + 'px;height:' + V + 'px'; sou.appendChild(cv); return M[k] = { s: sen, g: cv.getContext('2d') }; }
+    function ku(a, e) { var k = a + ',' + e, t = M[k]; if (t && t.s) return t; var sen = new Sen({ w: Q, h: V, dpr: 2, x0: gx + a * Q, y0: gy + e * V, me: o.me }); if (t) { t.s = sen; return t; } var cv = d.createElement('canvas'); cv.width = sen.W; cv.height = sen.H; cv.className = 'sen'; cv.style.cssText = 'left:' + a * Q + 'px;top:' + e * V + 'px;width:' + Q + 'px;height:' + V + 'px'; sou.appendChild(cv); return M[k] = { s: sen, g: cv.getContext('2d') }; }
     return { sou: sou, kaku: function (A, i, j) {
       while (i < j) {                                       // 区画の境目をまたぐ所は、両方に描く
         var a = Math.floor(A.X[i] / Q), e = Math.floor(A.Y[i] / V), k = i; while (k < j && Math.floor(A.X[k] / Q) === a && Math.floor(A.Y[k] / V) === e) k++;
         [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (z) {
           var ta = a + z[0], te = e + z[1], ok = !z[0] && !z[1]; for (var n = i; n < k && !ok; n += 3) { var u = A.X[n], v = A.Y[n], R = f * .7; ok = u + R > ta * Q && u - R < (ta + 1) * Q && v + R > te * V && v - R < (te + 1) * V; } if (!ok) return;
-          var t = ku(ta, te); if (!t.s) return; t.i = k; var dx = ta * Q, dy = te * V, of = NS(0, i - 2), yy;
+          var t = ku(ta, te); t.i = k; var dx = ta * Q, dy = te * V, of = NS(0, i - 2), yy;
           EN.susumu(t.s, { X: A.X.slice(of, k + 2).map(function (q) { return q - dx; }), Y: A.Y.slice(of, k + 2).map(function (q) { return q - dy; }), P: A.P.slice(of, k + 2), S: A.S.slice(of, k + 2), n: Math.min(A.n + 1, k + 2) - of - 1, f: f, dt: A.dt }, i - of, k - of, o, z[0] || z[1] ? function () { return 1; } : r);
           if ((yy = t.s.yogore)) { var im = t.g.createImageData(yy[2] - yy[0] + 1, yy[3] - yy[1] + 1); t.s.nuru(yy[0], yy[1], yy[2], yy[3], im.data); t.g.putImageData(im, yy[0], yy[1]); t.s.yogore = null; }
         });
@@ -316,7 +316,7 @@
   // 止まっている題を詰める。字の並びと改行は変えない
   EN.tsumeru = function (el) {
     if (el.__tsume) return; el.__tsume = true; EN.fonto(getComputedStyle(el)); var w = d.createTreeWalker(el, 4), T = [], t, i; while ((t = w.nextNode())) if (t.nodeValue.trim() && !t.parentElement.closest('.vh,.nashi,small')) T.push(t);
-    T.forEach(function (t, n) { var s = t.nodeValue, f = d.createDocumentFragment(), e; for (i = 0; i < s.length; i++) { var c = s[i], q = s[i + 1] || (T[n + 1] ? T[n + 1].nodeValue[0] : ''); e = d.createElement('span'); e.textContent = c; var m = (q ? EN.tsume(c, q) : 0) + (HANBUN.test(c) ? .5 : 0); if (MAE.test(c)) e.style.marginLeft = '-.5em'; if (m) e.style.letterSpacing = -m.toFixed(3) + 'em'; f.appendChild(e); } t.replaceWith(f); });
+    T.forEach(function (t, n) { var s = t.nodeValue, f = d.createDocumentFragment(), e; for (i = 0; i < s.length; i++) { var c = s[i], q = s[i + 1] || (T[n + 1] ? T[n + 1].nodeValue[0] : ''); e = d.createElement('span'); e.textContent = c; var m = (q ? EN.tsume(c, q) : 0) + (HANBUN.test(c) ? .5 : 0); if (MAE.test(c)) e.style.marginLeft = '-.5em'; e.style.letterSpacing = -m.toFixed(3) + 'em'; f.appendChild(e); } t.replaceWith(f); });
   };
   EN.nagasa = function (s) { var w = 0; for (var i = 0; i < s.length; i++) w += katachi(s[i]).a - (i ? EN.tsume(s[i - 1], s[i]) : 0); return w; };
 

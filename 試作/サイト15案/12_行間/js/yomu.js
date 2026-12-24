@@ -47,7 +47,7 @@
   }
   Kabe.prototype.hakaru = function () {
     var sp = hosoi(), K = this, n = this.t.length, mx = 0, W = this.el.clientWidth; if (!W) return; this.sp = sp; this.W = W; this.el.classList.remove('ugoku', 'aki');
-    this.t.forEach(function (x) { x.jibun = true; x.t.open = true; x.a.style.height = ''; x.full = x.o.offsetHeight; mx = Math.max(mx, x.full); var ko = $$('.w-ko,.w-sub', x.s).reduce(function (a, e) { return a + e.offsetHeight; }, 0), dan = $$('.g', x.s).filter(function (g) { return g.getClientRects().length; }).map(function (g) { return g.viewBox.baseVal.height / 100; })[0] || 1; x.dan = dan; x.tojiru = (sp ? 40 : 58) * dan + (dan > 1 ? 0 : 6) + ko; x.min = 44; });
+    this.t.forEach(function (x) { x.jibun = true; x.t.open = true; x.a.style.height = ''; x.full = x.o.offsetHeight; mx = Math.max(mx, x.full); var ko = $$('.w-ko,.w-sub', x.s).reduce(function (a, e) { return a + e.offsetHeight; }, 0), dan = $$('.g', x.s).filter(function (g) { return g.getClientRects().length; }).map(function (g) { return g.viewBox.baseVal.height / 142; })[0] || 1; x.dan = dan; x.tojiru = (sp ? 40 : 58) * dan + (dan > 1 ? 0 : 6) + ko; x.min = 44; });
     var sm = 0, s0 = 0; this.t.forEach(function (x) { sm += x.min; s0 += x.tojiru; }); var iru = mx + sm + 46, T = Math.min(Math.max(s0, iru), s0 * (sp ? 1.7 : 5)); this.T = T; this.s0 = s0; this.oku();
     setTimeout(function () { K.el.classList.add('ugoku'); }, 30);
   };

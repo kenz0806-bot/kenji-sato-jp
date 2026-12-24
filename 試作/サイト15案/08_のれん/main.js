@@ -6,10 +6,12 @@ const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), semai = () => in
 
 // ───────────────────────── 幕。すそと床の位置は、css の --y0 と --y1 から読む
 const tsukuru = (e, o = {}) => ({ e, tome: $('.tome', e) || e, ji: $('.maku-ji', e), m: null, z: 0, ...o });
-const KYAKU = tsukuru($('.tooku'), { hitori: true, waku: true }), OWARI = tsukuru($('.shiroi'), { hitori: true });
-const BA = [...$$('.ba').map(e => tsukuru(e, { machi: e.id === 'top' ? .06 : .2 })), KYAKU, OWARI];
+const KYAKU = tsukuru($('.tooku'), { hitori: true, waku: true }), OWARI = tsukuru($('.shiroi'), { hitori: true }), SHIME = tsukuru($('.yoin'), { hitori: true });
+const BA = [...$$('.ba').map(e => tsukuru(e, { machi: e.id === 'top' ? .06 : .2 })), KYAKU, OWARI, SHIME];
 const sun = b => { const c = getComputedStyle(b.tome), h = b.tome.clientHeight; b.y1 = h * c.getPropertyValue('--y1') / 100; b.suso = h * c.getPropertyValue('--y0') / 100; };
-const hako = b => (w, h) => { sun(b); const x = b.waku, c = getComputedStyle(b.tome), haji = k => w * c.getPropertyValue(k) / 100, x0 = x ? haji('--x0') : -70, x1 = x ? haji('--x1') : w + 70; return { x0, x1, y0: x ? h * .08 : -8, y1: b.y1, aki: b.y1 - b.suso, ex: (x0 + x1) / 2, ey: b.y1 * .4, D: 1500, hi: [x0 + (x1 - x0) * .36, b.y1 * .46, (x1 - x0) * .78, b.y1 * 1.05], kabe: x ? [x0 + 5, x1 - 5] : null, tsuyosa: .62, hiki: x ? .4 : .16, yugami: .2, kurasa: 2.2 }; };
+const nagi = b => { if (b.e.id !== 'top') return null; const y = b.tome.getBoundingClientRect().top; return [$('.soba', b.e).getBoundingClientRect().top - y, $('.doma', b.e).getBoundingClientRect().bottom - y, .62]; };      // 説明文のある高さ
+const yukaIro = e => getComputedStyle(e).getPropertyValue('--yuka').match(/[\da-f]{2}/gi).map(v => (parseInt(v, 16) / 255) ** 2.2);
+const hako = b => (w, h) => { sun(b); const x = b.waku, c = getComputedStyle(b.tome), haji = k => w * c.getPropertyValue(k) / 100, x0 = x ? haji('--x0') : -70, x1 = x ? haji('--x1') : w + 70; return { x0, x1, y0: x ? h * .08 : -8, y1: b.y1, aki: b.y1 - b.suso, ex: (x0 + x1) / 2, ey: b.y1 * .4, D: 1500, hi: [x0 + (x1 - x0) * .36, b.y1 * .46, (x1 - x0) * .78, b.y1 * 1.05], kabe: x ? [x0 + 5, x1 - 5] : null, tsuyosa: .62, hiki: x ? .4 : .16, yugami: 0, kieru: b.hitori ? 0 : 90, kurasa: 2.2, nagi: nagi(b), yukaIro: x ? yukaIro(b.e) : null }; };
 function utsusu(b, x, cv) { // 大きな字を、幕に写す（位置と大きさは、css で組んだ字から測る）
   const c = cv.getBoundingClientRect(); if (b.ji) for (const s of $$('.utsu .nb', b.ji)) {
     const f = getComputedStyle(s), r = document.createRange(); r.selectNodeContents(s); const q = r.getBoundingClientRect(); x.font = `${f.fontWeight} ${f.fontSize} ${f.fontFamily}`;
@@ -17,13 +19,14 @@ function utsusu(b, x, cv) { // 大きな字を、幕に写す（位置と大き�
   }
 }
 const suso = b => b.m?.S ? b.m.S.y1 - b.m.G.sukima * (b.m.S.y1 - b.m.S.y0) : b.suso - b.z;      // いま見えている、幕のすその高さ
-const kiru = b => { // 幕の上の字は、いまのすそより下には出さない
-  if (!b.ji || b.hitori) return; const y = suso(b);
-  b.ji.style.clipPath = b.z > 1 || b.m?.G.age > 1 ? `inset(0 0 ${Math.max(0, b.tome.clientHeight - y).toFixed(1)}px)` : '';
+const kiru = b => { // 幕の上の字は、すそが来る前に消える
+  if (!b.ji || b.hitori) return; const y = suso(b), z = b.m ? b.m.G.age : b.z, k = clamp(z / 80), s = b.ji.style;
+  s.clipPath = z > 1 && !b.m ? `inset(0 0 ${Math.max(0, b.tome.clientHeight - y).toFixed(1)}px)` : '';
+  s.webkitMaskImage = z > 1 && b.m ? `linear-gradient(#000 ${(y - 108 * k).toFixed(1)}px, #0000 ${(y - 18 * k).toFixed(1)}px)` : '';
 };
 function orosu(b) { // css の幕を、布に掛けかえる
   if (b.m || b.dame) return; const cv = document.createElement('canvas'), s = semai(); cv.className = 'maku-e'; cv.setAttribute('aria-hidden', 'true'); b.tome.append(cv);
-  const m = maku(cv, { N: b === KYAKU ? 11 : b === OWARI ? (s ? 9 : 29) : s ? 7 : 19, muki: 1, yuka: 'kuro', bai: 1.5, kaze: .017, te: s ? 70 : 120, tane: 31 + BA.indexOf(b) * 12, hako: hako(b), kaku: x => utsusu(b, x, cv), mai: () => { kiru(b); obiIro(); }, kieta: () => { b.m = null; b.dame = true; cv.remove(); b.tome.classList.remove('aru'); } });
+  const m = maku(cv, { N: b === KYAKU ? 11 : b === OWARI ? (s ? 9 : 29) : s ? 7 : 19, muki: 1, yuka: b === SHIME ? null : 'kuro', bai: 1.5, kaze: .017, te: s ? 70 : 120, tane: 31 + BA.indexOf(b) * 12, hako: hako(b), kaku: x => utsusu(b, x, cv), mai: () => { kiru(b); obiIro(); }, kieta: () => { b.m = null; b.dame = true; cv.remove(); b.tome.classList.remove('aru'); } });
   if (!m) { cv.remove(); b.dame = true; sun(b); return; } b.m = m; b.cv = cv; b.tome.classList.add('aru');
 }
 
@@ -36,9 +39,9 @@ function obiIro() { // 帯の地と字の色を、下にある物に合わせる
 function okuri() { // 送った分だけ、幕を上げる
   if (!D.classList.contains('ugoku')) return; const V = innerHeight;
   for (const b of BA) {
-    const r = b.e.getBoundingClientRect(), t = b.tome === b.e ? r : b.tome.getBoundingClientRect(); if (r.top > V * 1.4 || r.bottom < -V * .4) continue; orosu(b);
+    const r = b.e.getBoundingClientRect(), t = b.tome === b.e ? r : b.tome.getBoundingClientRect(); if (r.top > V * 1.4 || r.bottom < -V * .4) continue; const hatsu = !b.m; orosu(b);
     if (b === OWARI) b.z = !na && t.top < V * .5 ? b.suso * .6 : 0; else if (!b.hitori) b.z = clamp((-r.top / Math.max(1, r.height - t.height) - b.machi) / (.84 - b.machi)) * (b.suso + 56);
-    if (b.m) { const u = clamp(b.z / b.suso); b.m.G.hiro = b.waku ? .4 : .16 + .84 * u * u; b.m.ageru(b.z); } else kiru(b);
+    if (b.m) { const u = clamp(b.z / b.suso); b.m.G.hiro = b.waku ? .4 : .16 + .84 * u * u; b.m.ageru(b.z, hatsu); } else kiru(b);
   }
   obiIro(); toguchi.classList.toggle('shimau', tobira.getBoundingClientRect().top < V);
 }
@@ -105,7 +108,7 @@ async function hajimeru() {
   if (!yoi()) return tomeru(); D.classList.add('ugoku'); okuri0(); const ji = $$('.utsu').map(e => e.textContent).join('');
   await Promise.race([document.fonts?.load(`600 80px ${MIN}`, ji).catch(() => {}), new Promise(r => setTimeout(r, 2500))]); if (!yoi()) return; okuri(); document.fonts?.ready.then(() => BA.forEach(b => b.m?.kakinaosu()));
 }
-function tomeru() { for (const b of BA) { b.m?.dispose(); b.cv?.remove(); b.m = b.cv = null; b.z = 0; b.tome.classList.remove('aru'); if (b.ji) b.ji.style.clipPath = ''; } D.classList.remove('ugoku'); obi.classList.remove('yoru', 'kabe-ue'); }
+function tomeru() { for (const b of BA) { b.m?.dispose(); b.cv?.remove(); b.m = b.cv = null; b.z = 0; b.tome.classList.remove('aru'); if (b.ji) b.ji.style.clipPath = b.ji.style.webkitMaskImage = ''; } D.classList.remove('ugoku'); obi.classList.remove('yoru', 'kabe-ue'); }
 const okuri0 = () => { const t = $('#top').getBoundingClientRect(); obi.classList.toggle('yoru', t.bottom > 60 && t.top > -60); obi.classList.toggle('kabe-ue', !(t.bottom > 60)); };
 document.addEventListener('ks:ugoki', e => { e.detail ? hajimeru() : tomeru(); });
 let raf = 0, haba = innerWidth; addEventListener('scroll', () => { raf ||= requestAnimationFrame(() => { raf = 0; okuri(); }); }, { passive: true });

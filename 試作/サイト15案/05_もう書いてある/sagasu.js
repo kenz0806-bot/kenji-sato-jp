@@ -60,6 +60,7 @@ export function tsukuru(list) {
       let s = atari(w, false);
       for (const [a, b] of iikae) if (a.some(x => g.includes(x) || (g.length > 1 && x.startsWith(g)))) { for (const i of atari(b, true)) s.add(i); w = w.concat(b); }
       if (!s.size && g.length > 3) for (const [a, b] of iikae) if (a.some(x => [...x].length > 1 && g.includes(x.slice(0, 2)) && !/^[ぁ-ん]/.test(x))) { for (const i of atari(b, true)) s.add(i); w = w.concat(b); }
+      if (!s.size) { const m = g.replace(/(では|には|とは|から|が|を|に|は|の|で|と|も|へ|や)$/, ''); if (m !== g && m.length > 1) { w = [m]; s = atari(w, false); } }
       ban = ban ? ban.filter(i => s.has(i)) : [...s].sort((a, b) => a - b);
       for (const x of w) kotoba.add(x);
     }

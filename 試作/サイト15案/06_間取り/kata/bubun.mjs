@@ -7,7 +7,7 @@ const KOKO = new URL('../', import.meta.url);
 
 export const an = {
   no: '06', na: '間取り', dai: DAI,
-  mie: '澄んだ白の地に、朝の日が入る白い建築模型と、墨の平面図。どのページの頭にも、そのページの節を部屋にした間取り図があり、部屋を押すと、その節へ行けます。',
+  mie: '澄んだ白の地に、朝の日が入る白い建築模型と、濃い紺の平面図。業務や記事のページには、そのページの節を部屋にした間取り図があり、部屋を押すと、その節へ行けます。',
   // 地の色は、kihon.css の --ji が正（ここの値は、css が届かないときの控え。themeColor だけは、値を直に書く）
   // bg には、頭に置く1行も入れる：本文を読み終えてから描き始める（ページの切り替わりで、次の部屋が空のまま見えないように）
   themeColor: '#f4f5f3', bg: 'var(--ji, #f4f5f3)}</style>\n<link rel="expect" href="#ie" blocking="render">\n<style>:root{', colorScheme: 'light',

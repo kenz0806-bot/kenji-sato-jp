@@ -41,7 +41,7 @@ main svg{display:block;overflow:visible}
 .hashiru{position:absolute;z-index:1;left:0;top:0;width:100%;height:100%;fill:var(--hito);pointer-events:none}
 /* 人が脇に立っているあいだ（.mae）、席へ走るあいだ（.kuru）、跳ねているあいだ（.hane） */
 .yami{display:none}
-:is(.mae,.kuru) .yami{display:block;position:fixed;z-index:60;inset:0;background:#fff;mix-blend-mode:difference;pointer-events:none;will-change:transform}
+:is(.mae,.kuru) .yami{display:block;position:fixed;z-index:60;inset:0;background:#e4e3df;mix-blend-mode:difference;pointer-events:none;will-change:transform}
 .mae .yami{transform:translateX(calc(100% - var(--pad) - var(--z)*.985))}
 .mae :is(.hitori,.waki){display:inline}
 .mae .h-kao .shi,:is(.mae,.kuru,.hane) .h-kao .ya{display:none}
@@ -58,10 +58,9 @@ main .uri-soe{max-width:36em;margin-top:var(--m1);line-height:1.9}
 .k-chui,.d-chu{font-size:var(--s1);line-height:1.7;color:var(--hai)}
 
 /* ── 壁 ── */
-.kabe{--f:calc((64vw - var(--pad))/5.66);display:flex;align-items:flex-end;min-height:100svh;background:linear-gradient(90deg,var(--shiro) 64vw,var(--kuro) 64vw)}
-.kabe h2{width:100%;padding:0 0 calc(var(--m3) - var(--f)*.2) var(--pad);font-weight:900;font-size:var(--f);line-height:1.28;letter-spacing:-.02em;font-feature-settings:"palt";color:transparent;background:linear-gradient(90deg,var(--kuro) 64vw,var(--shiro) 64vw);-webkit-background-clip:text;background-clip:text}
+.kabe{--f:calc((64vw - var(--pad))/5.66);display:flex;align-items:flex-end;min-height:100svh}
+.kabe h2{width:100%;padding:0 0 calc(var(--m3) - var(--f)*.2) var(--pad);font-weight:900;font-size:var(--f);line-height:1.28;letter-spacing:-.02em;font-feature-settings:"palt"}
 .kabe h2>span{display:block;white-space:nowrap}
-.kabe .mji{color:var(--kuro)}
 
 /* ── 業務：左に人が立ち、字が下から来る ── */
 .michi{--e:min(100svh - 190px,46vw);--t:calc((100svh - var(--e)*.95)/2 + 22px);position:relative;padding-top:var(--m4)}
@@ -71,13 +70,17 @@ main .uri-soe{max-width:36em;margin-top:var(--m1);line-height:1.9}
 .tabibito{display:none;position:sticky;top:var(--t);width:var(--e);height:calc(var(--e)*.95)}
 .aruku .tabibito{display:block}
 .tabibito svg,.gi-ji svg{width:var(--e);height:var(--e)}
-.tabibito svg{fill:var(--hito)}
+.tabibito svg{position:absolute;left:0;top:0;fill:var(--hito)}
+.tabibito .tj{fill:var(--kuro);clip-path:inset(100% -5% -5%);transition:clip-path .3s var(--sut)}   /* 次の字は下で待ち、済んだ字は上へ去る */
+.tabibito .tj.sumi{clip-path:inset(-5% -5% 100%)}
+.tabibito .tj.ima{clip-path:inset(-5%)}
 #works .mi{height:calc(var(--e)*.5);margin-left:calc(var(--pad) + var(--e) + var(--m3))}
 .gi{position:relative;display:grid;grid-template-columns:var(--e) minmax(0,1fr);gap:0 var(--m3);padding:0 var(--pad);margin-bottom:22svh}
 .gi-ji{position:sticky;top:var(--t);height:calc(var(--e)*.95)}
 .gi-ji svg{fill:var(--kuro)}
 .j-hito{fill:var(--hito)}
 .aruku .j-hito{fill:var(--kuro);visibility:hidden}
+@media screen and (min-width:760px){.aruku .gi-ji svg{visibility:hidden}}
 .gi-bun{min-height:calc(var(--e)*.95 + 20svh);padding-top:calc(var(--e)*.02)}
 .gi h3,.hoka h3{font-weight:900;font-size:var(--s5);line-height:1.5;letter-spacing:-.02em;font-feature-settings:"palt"}
 :is(.gi,.hoka) h3 a{display:inline-flex;align-items:center;gap:.5em;min-height:44px;text-decoration:none}
@@ -90,11 +93,11 @@ main .uri-soe{max-width:36em;margin-top:var(--m1);line-height:1.9}
 .gi .saki dd{font-weight:900;font-size:var(--s5);line-height:1.4;letter-spacing:-.02em;font-feature-settings:"palt"}
 /* 人のいない間の、ほかの画 */
 .j-kaku path{transform-box:view-box;transition:transform var(--t3) var(--bane) calc(var(--i)*.028s)}
-.aruku .gi:not(.tatta) .j-4fe1 path{transform:translateX(var(--x))}
+:is(.aruku .gi:not(.tatta),.tj:not(.ima)) .j-4fe1 path{transform:translateX(var(--x))}
 .j-50cd{transform-box:view-box;transform-origin:640px 972px;transition:transform var(--t3) var(--bane)}
-.aruku .gi:not(.tatta) .j-50cd{transform:rotate(4.5deg)}
+:is(.aruku .gi:not(.tatta),.tj:not(.ima)) .j-50cd{transform:rotate(4.5deg)}
 .j-4f38 path:first-child{transform-origin:636px 746px}
-.aruku .gi:not(.tatta) .j-4f38 path:first-child{transform:translateY(0) scaleY(.785)}
+:is(.aruku .gi:not(.tatta),.tj:not(.ima)) .j-4f38 path:first-child{transform:translateY(0) scaleY(.785)}
 
 .t-rei{margin-top:var(--m2);border-top:1px solid var(--sen);border-bottom:1px solid var(--sen)}
 .t-rei>summary{position:relative;list-style:none;cursor:pointer;padding:15px 44px 15px 0;line-height:1.7}
@@ -121,14 +124,14 @@ main .uri-soe{max-width:36em;margin-top:var(--m1);line-height:1.9}
 .hoka{padding:0 var(--pad) var(--m4) calc(var(--pad) + var(--e)*.36 + var(--m3))}
 .hoka .b-saki{margin-top:var(--m1)}
 .hoka .b-saki a{min-height:62px;padding-block:13px}
-.kimeru{margin-top:var(--m2)!important;font-weight:900;font-size:var(--s5);line-height:1.5;letter-spacing:-.02em;font-feature-settings:"palt"}
+.kimeru{margin-top:var(--m2)!important;font-weight:700;font-size:18px;line-height:1.8;letter-spacing:0;font-feature-settings:"palt"}
 
 /* ── 代表 ── */
 .daihyo{position:relative;display:grid;grid-template-columns:calc(var(--e)*.7125) minmax(0,1fr);gap:0 var(--m3);padding:0 var(--pad) var(--m4)}
 .daihyo img{position:relative;z-index:3;grid-column:1;grid-row:1/3;width:100%;height:calc(var(--e)*.95);object-fit:cover}
 .daihyo .mi,.d-bun{grid-column:2}
 .d-koto{margin-top:var(--m2)!important;font-weight:900;font-size:var(--s5);line-height:1.4;letter-spacing:-.02em;font-feature-settings:"palt"}
-.d-na{margin-top:var(--m2)!important;font-weight:900;font-size:var(--s5);line-height:1.5}
+.d-na{--mm:var(--kuro);margin-top:var(--m2)!important;font-weight:900;font-size:var(--s5);line-height:1.5}
 .d-na small{margin-left:1em;font-size:var(--s1);font-weight:400}
 .d-reki{margin-top:var(--m0)!important;font-weight:700}
 .d-chu{margin-top:var(--m0)!important}
@@ -216,9 +219,7 @@ main .uri-soe{max-width:36em;margin-top:var(--m1);line-height:1.9}
   .h-keireki{font-size:var(--s1);line-height:1.8}
   .h-yaku{display:none}
 
-  .kabe{--f:calc((100vw - var(--pad)*2)/8.05);min-height:0;padding-top:var(--m4);background:var(--kuro)}
-  .kabe h2{color:var(--shiro);background:none}
-  .kabe .mji{color:var(--shiro)}
+  .kabe{--f:calc((100vw - var(--pad)*2)/8.05);min-height:0;padding-top:var(--m4)}
 
   .michi{--e:calc(100vw - var(--pad)*2);padding-top:var(--m3)}
   .aruku .tabibito{display:none}

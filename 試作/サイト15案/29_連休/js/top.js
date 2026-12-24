@@ -13,17 +13,19 @@ in vec2 p;void main(){gl_Position=vec4(p,0,1);}`;
   const F = `#version 300 es
 precision highp float;
 uniform vec4 uP;            // 水の所：左・上・幅・高さ
-uniform vec3 uS;            // 日陰：左の縁・下の縁、目地の太さ
+uniform vec2 uS;            // 日陰の左の縁、目地の太さ
+uniform vec3 uW;            // 小さな字の所：日付の行の高さ、本文の上端・右端
 uniform float uY,uK,uC,uZ;  // 画面の高さ、タイル1枚、1マス、着いた深さ
 uniform float uF,uT,uA;     // 水の縁、水の時計、水面の揺れ
 uniform float uD[5];        // 1日ごとの床の深さ
 uniform sampler2D uJ;       // 底の字
 out vec4 o;
 const vec3 YUKA=vec3(.9686,.9569,.9490),MEJI=vec3(.941,.918,.902),KAGE=vec3(.9412,.8471,.8078),KON=vec3(.043,.165,.22);
+const float USUI=.2;      // 床が下りる前の、底の字の濃さ
 float ra(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float fuka(float i){return i<0.||i>4.?0.:uD[int(i)];}
 vec3 iro(float z){return exp(-vec3(.4526,.0767,.0083)*z/uZ);}
-float sen(vec2 q,float k){vec2 g=abs(fract((q-uS.z*.5)/k+.5)-.5)*k;return 1.-smoothstep(uS.z*.5-.35,uS.z*.5+.65,min(g.x,g.y));}
+float sen(vec2 q,float k){vec2 g=abs(fract((q-uS.y*.5)/k+.5)-.5)*k;return 1.-smoothstep(uS.y*.5-.35,uS.y*.5+.65,min(g.x,g.y));}
 // 水面の傾きと曲がり
 void nami(vec2 u,out vec2 g,out vec3 h){
   g=vec2(0);h=vec3(0);
@@ -41,10 +43,13 @@ float ami(vec2 u,float b){
 }
 vec3 yuka(vec2 a,vec2 p){
   vec2 t=floor(a/uK),m=a-t*uK;
-  vec3 c=mix(YUKA*(1.+.018*(ra(t)-.5)),MEJI,step(min(m.x,m.y),uS.z));
-  c*=mix(vec3(1),KAGE/YUKA,smoothstep(-1.5,1.5,p.x-uS.x)*(1.-smoothstep(-1.5,1.5,p.y-uS.y)));
+  // 小さな字のうしろは、目地を引かない
+  float n=max(smoothstep(-uW.x-uK*.5,-uW.x,a.y)*step(a.y,0.),smoothstep(uW.y,uW.y+uK*.6,a.y)*(1.-smoothstep(uW.z-uK*.5,uW.z,a.x)));
+  vec3 c=mix(YUKA*(1.+.018*(ra(t)-.5)*(1.-n)),MEJI,step(min(m.x,m.y),uS.y)*(1.-n));
+  c*=mix(vec3(1),KAGE/YUKA,smoothstep(-1.5,1.5,p.x-uS.x));
   vec2 q=max(-a,a-uP.zw);float d=max(q.x,q.y),e=min(fuka(clamp(floor(a.x/uC),0.,4.))/(uZ*.16),1.);
-  if(d>0.){c=mix(c,c*vec3(.80,.94,.97),.22*e*exp(-d/(uC*.13)));c=mix(c,vec3(.55,.66,.70),e*(1.-smoothstep(uS.z*1.2,uS.z*1.2+1.,d)));}
+  if(d<0.&&a.y<uC)c=mix(c,KON,USUI*texture(uJ,a/vec2(uC*5.,uC)).a);
+  if(d>0.){c=mix(c,c*vec3(.80,.94,.97),.22*e*exp(-d/(uC*.13)));c=mix(c,vec3(.55,.66,.70),e*(1.-smoothstep(uS.y*1.2,uS.y*1.2+1.,d)));}
   return c;
 }
 vec3 naka(vec2 a){
@@ -57,15 +62,15 @@ vec3 naka(vec2 a){
   if(x<z){float n=i+sign(v.x),d=fuka(n);if(d<x){z=x;men=1.;}else{z=d;i=n;}}
   float y=((v.y<0.?0.:uP.w)-b.y)/v.y;if(y<z){z=y;men=2.;}
   vec2 q=b+v*z;
-  vec3 c=YUKA,k;float s=1.,j;
+  vec3 c=YUKA,k;float s=1.,j,t=0.;
   if(men<.5){
     // 右の、少し手前からの低い日。となりの床と壁が影を落とす
-    float r=(uC*(i+1.)-q.x-g.x*uC*.06)/.8,m=1.2+uS.z*.6+r*.03;
+    float r=(uC*(i+1.)-q.x-g.x*uC*.06)/.8,m=1.2+uS.y*.6+r*.03;
     s=1.-smoothstep(-m,m,z-r-fuka(i+1.));s*=1.-smoothstep(-m,m,z-(uP.w-q.y)/.2);
     j=sen(q,uK);c*=1.+.03*(ra(floor(q/uK))-.5);
     float l=mix(.863,.935+.085*min(ami((q+vec2(.8,.2)*z)/uC,.36*z/uZ),3.4),s);
     // 底の字と、コースの線
-    float t=q.y<uC?texture(uJ,q/vec2(uC*5.,uC)).a:0.,e=uP.w-uC*.62,x0=abs(q.x-(i+.5)*uC);
+    t=(q.y<uC?texture(uJ,q/vec2(uC*5.,uC)).a:0.)*mix(USUI,1.,smoothstep(0.,uZ*.5,z));float e=uP.w-uC*.62,x0=abs(q.x-(i+.5)*uC);
     float n=e-uC*1.36>uC*.3?smoothstep(.8,-.8,max(x0-uC*.036,max(uC*1.36-q.y,q.y-e))):0.;
     n=max(n,e-uC*1.36>uC*.3?smoothstep(.8,-.8,max(x0-uC*.2,max(e-uC*.072-q.y,q.y-e))):0.);
     k=mix(mix(mix(c,c*vec3(.84,.90,.92),j),vec3(.10,.40,.50),n*.9),KON,t)*l*iro(z);k+=vec3(.012,.035,.04)*z/uZ;
@@ -74,7 +79,7 @@ vec3 naka(vec2 a){
     s=men<1.5?(v.x>0.?.78:1.03):(v.y>0.?.84:.98);k=mix(c,c*vec3(.86,.91,.93),j)*s*iro(z);
   }
   // 水がまだ来ていない所は、乾いたタイル。目地から先に濡れる
-  vec3 n=mix(c,MEJI,j)*(men<.5?mix(.90,1.,s):s*.98);n=mix(n,vec3(.62,.87,.93),.75*j*smoothstep(0.,uK*2.,f+uC*.24));
+  vec3 n=mix(mix(c,MEJI,j)*(men<.5?mix(.90,1.,s):s*.98),KON,t*.9);n=mix(n,vec3(.62,.87,.93),.75*j*smoothstep(0.,uK*2.,f+uC*.24));
   return mix(n,k,w)+.10*exp(-f*f/(uK*uK*.10));
 }
 void main(){
@@ -86,7 +91,7 @@ void main(){
   for (const [t, s] of [[gl.VERTEX_SHADER, V], [gl.FRAGMENT_SHADER, F]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(x)); gl.attachShader(P, x); }
   gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return nashi();
   gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const ap = gl.getAttribLocation(P, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; for (const n of ['uP', 'uS', 'uY', 'uK', 'uC', 'uZ', 'uF', 'uT', 'uA', 'uD', 'uJ']) U[n] = gl.getUniformLocation(P, n);
+  const U = {}; for (const n of ['uP', 'uS', 'uW', 'uY', 'uK', 'uC', 'uZ', 'uF', 'uT', 'uA', 'uD', 'uJ']) U[n] = gl.getUniformLocation(P, n);
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
 
   // 置き場所は、画面の組み方（CSS）から測る
@@ -98,7 +103,7 @@ void main(){
     const x = Math.round((i.left - h.left) * r), y = Math.round((i.top - h.top) * r), K = k * r; C = c * r; Z = C * .9375;
     const nagasa = t ? Math.floor(i.height / k + .02) * K : i.height * r + C * 2;
     gl.uniform4f(U.uP, x, y, C * 5, nagasa); gl.uniform1f(U.uY, T); gl.uniform1f(U.uK, K); gl.uniform1f(U.uC, C); gl.uniform1f(U.uZ, Z);
-    gl.uniform3f(U.uS, x + C * 5 + (t ? 4 * r : K), t ? y + nagasa + K * 2 : 1e6, Math.max(1, Math.round(r * .75)));
+    gl.uniform2f(U.uS, t ? W - 8 * r : x + C * 5 + Math.max(K * 6, 68 * r), Math.max(1, Math.round(r * .75))); gl.uniform3f(U.uW, K * (t ? 3 : 5), t ? nagasa + K * .4 : C, t ? 1e6 : 0);
     // 底の字。床の字と同じ大きさ・同じ高さ
     const j = D.createElement('canvas'), q = j.getContext('2d'), s = getComputedStyle(mizu); j.width = Math.ceil(C * 5); j.height = Math.ceil(C);
     q.font = `${s.fontWeight} ${parseFloat(s.fontSize) * r}px ${s.fontFamily}`; q.textAlign = 'center'; const m = q.measureText('連'), oy = C / 2 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;

@@ -5,8 +5,8 @@ import { DAI } from './kotoba.mjs';
 
 export const an = {
   no: '10', na: 'しゃべる数字', dai: DAI,
-  mie: '原色の地に、太い墨の線で描いた、仕事場の機械が1台（電卓・レジ・スマートフォン・改札・値札の液晶など）。窓の数字が、押すと言葉に変わる。',
-  themeColor: '#FFE04A', colorScheme: 'light',
+  mie: '原色の地に、太い墨の線で描いた、仕事場の機械（電卓・レジ・スマートフォン・改札・値札の液晶など）。窓の数字が、ひとりでに言葉に変わる。',
+  themeColor: '#FFEC98', colorScheme: 'light',   // --lemon-a と同じ
   bg: '#FFFDF7}</style>\n<link rel="expect" href="#menyu" blocking="render">\n<style>:root{',   // ページが替わるとき、本文がそろってから1枚目を描く
   fonts: ['https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=M+PLUS+1p:wght@400;500;800&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],

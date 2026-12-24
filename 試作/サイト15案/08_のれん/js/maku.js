@@ -2,7 +2,8 @@
 //
 //   import { maku } from './js/maku.js';
 //   const m = maku(canvas, { N: 37, wari: 18, hako: (w, h) => ({ x0, x1, y0, y1, aki, ex, ey, D }), kaku: (ctx, w, h) => { …字を白で描く… }, yuka: 'kuro' });
-//   hako の tsuyosa 布の明るさ　hiki すそからもれる光の量（G.hiro で、床だけ広げる）　yugami 字のゆがみ　kurasa 床の暗さ
+//   hako の tsuyosa 布の明るさ　hiki すそからもれる光の量（G.hiro で、床だけ広げる）　yugami 字のゆがみ　kieru すその上で字が消えていく幅　kurasa 床の暗さ
+//             nagi [上の端, 下の端, 強さ] この高さの間だけ、ひだの明暗の差を弱める（小さな字の後ろ）　yukaIro 床の色（2.2乗した値）
 //   if (!m) …　WebGL2 が使えない。呼ぶ側で、css の幕を見せたままにする
 //   m.hiraku(0〜1) 幕を横へ寄せる　m.ageru(px) 幕を上げる　o.kaze 舞台のゆるい風（0 なら無風）　m.te(x, y) 触る（canvas の中の座標。m.te(null) で離す）　m.kehai() 幕の向こうを、だれかが通る
 //   m.tick(dt, n) 手で進める　m.resize()　m.kakinaosu() 字を描き直す　m.dispose()
@@ -61,7 +62,7 @@ void main(){
   gl_Position=vec4(g.x/uW.x*2.-1.,1.-g.y/uW.y*2.,-w.y/6000.,1.);
 }`;
 const FS = ATAMA + `in vec4 vT;in vec3 vP;in vec4 vA;in vec2 vJ;flat in float vI;out vec4 o;
-uniform sampler2D uQ,uJ,uG,uN;uniform vec2 uW;uniform vec4 uL;uniform vec3 uI;uniform float uA,uT,uX,uHi;
+uniform sampler2D uQ,uJ,uG,uN;uniform vec2 uW;uniform vec4 uL;uniform vec3 uI,uO;uniform float uA,uT,uX,uE,uHi;
 void main(){
   float t=vT.x,z=vT.y,th=vT.z*sin(6.2831853*t);
   vec3 n=texture(uN,vec2(vI*.1137+t*.034,vP.y*.00016+vI*.071)).rgb-.5,m=texture(uN,vec2(vI*.317+t*.62,vP.y*.0009)).rgb-.5;
@@ -73,15 +74,16 @@ void main(){
   vec3 K=A*(a*2.35*f+b*.30+q.x*.26)*I+A*vec3(.35,1.25,1.05)*q.z*1.15*I;
   vec3 H=normalize(L+vec3(0,0,1));float p=max(dot(N,H),0.),e=1.-clamp(N.z,0.,1.);
   K+=vec3(.30,.62,.56)*(pow(p,42.)*.085*f+pow(p,9.)*.030)*q.y*I+vec3(.10,.34,.30)*pow(e,2.4)*(.10+.5*q.y)*q.x*.34*I;
+  K=mix(K,vec3(.0102,.140,.124)*I,uO.z*smoothstep(uO.x-150.,uO.x,vJ.y)*(1.-smoothstep(uO.y,uO.y+90.,vJ.y)));
   float u=G.y/(G.y+7.)*exp(-vT.w/(13.+G.y*.85))+G.z/(G.z+70.)*.55*exp(-vT.w/(70.+G.z*1.1));
   K+=(A*7.+vec3(.030,.060,.054))*u*(.34+.66*clamp(N.y*.6+.62,0.,1.))*(.35+.65*q.x)*1.5*uI.z;
   K=1.-exp(-K*1.12);
-  float j=texture(uJ,(vJ+vec2(vP.z*.085+N.x*1.1,-vP.z*.05)*uX)/uW).r*uA;
-  K=mix(K,vec3(.90,.985,.955)*(.50+.30*clamp(a*1.5+b*.3,0.,1.)+.20*q.x),j);
+  float j=texture(uJ,(vJ+vec2(vP.z*.085+N.x*1.1,-vP.z*.05)*uX)/uW).r*uA;if(uE>0.)j*=smoothstep(.2*uE,1.2*uE,vT.w);
+  K=mix(K,vec3(.90,.985,.955)*(.75+.15*clamp(a*1.5+b*.3,0.,1.)+.10*q.x),j);
   K=pow(K,vec3(.4545));K+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;o=vec4(K,1.);
 }`;
 const VY = ATAMA + `layout(location=0) in vec2 a;uniform vec2 uW;uniform float uY;out vec2 p;void main(){p=vec2(a.x*uW.x,mix(uY-2.,uW.y,a.y));gl_Position=vec4(p.x/uW.x*2.-1.,1.-p.y/uW.y*2.,.5,1.);}`;
-const FY = ATAMA + `in vec2 p;out vec4 o;uniform sampler2D uF,uG;uniform vec2 uW;uniform float uY,uZ,uU,uHi,uKu;uniform vec3 uI;
+const FY = ATAMA + `in vec2 p;out vec4 o;uniform sampler2D uF,uG;uniform vec2 uW;uniform float uY,uZ,uU,uHi,uKu;uniform vec3 uI,uJi;
 void main(){
   float d=max(p.y-uY,0.),x=p.x/uW.x;vec4 G=texture(uG,vec2(x,.5))*uHi;vec2 v=vec2(x,1.-p.y/uW.y);
   float l=clamp(log2(1.+d*.055),0.,4.2),w=(2.+d*.10)/uW.y;vec4 R=vec4(0);
@@ -92,7 +94,7 @@ void main(){
   float J=1.-(1.-a)*(1.-b)*(1.-c)*(1.-e*smoothstep(0.,1.,G.z/(G.z+d*.6)));J=clamp(J*uI.z,0.,1.);
   if(uZ<.5){                                                       // 磨いた黒い床
     vec3 S=pow(R.rgb/max(R.a,.001),vec3(2.2))*R.a*mix(.62,.20,clamp(d/(uW.y-uY+1.),0.,1.));
-    vec3 K=vec3(.0021,.0032,.0031)+S*uI.x;float t=pow(1.-pow(1.-J,1.9),uKu);K=mix(K,vec3(.905,.930,.921)*mix(vec3(1.),mix(vec3(.55,1.,.9),vec3(1.),t),min(uKu-1.,1.)),t);
+    vec3 K=uJi+S*uI.x;float t=pow(1.-pow(1.-J,1.9),uKu);K=mix(K,vec3(.905,.930,.921)*mix(vec3(1.),mix(vec3(.55,1.,.9),vec3(1.),t),min(uKu-1.,1.)),t);
     K=pow(K,vec3(.4545))+(h-.5)/200.;o=vec4(K,1.)*smoothstep(0.,1.,p.y-uY+1.);
   }else{                                                           // 明るい床に、幕がうすく映る
     float k=R.a*(.40*exp(-d/uU)+.10*exp(-d/(uU*2.6)))*(1.-smoothstep(uW.y-uY-26.,uW.y-uY,d)),g=(1.-smoothstep(G.x*.7,G.x*1.3+3.,d))*step(.01,R.a+.02);
@@ -184,10 +186,10 @@ export function maku(cv, o) {
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tS); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, M, C, gl.RGBA, gl.FLOAT, J); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tK); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tQ); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tJ); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tG); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, HB, 1, gl.RGBA, gl.FLOAT, sukima); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, tN);
     const m = pm.u, y = py.u, hi = S.hi || [S.x0 + (S.x1 - S.x0) * .42, S.y0 + (S.y1 - S.y0) * .62, (S.x1 - S.x0) * .62, (S.y1 - S.y0) * .95], I = [G.akarusa * (S.tsuyosa || 1), S.soto_ ?? .42, G.mukou];
-    const nuno = r => { gl.useProgram(pm.p); gl.bindVertexArray(va); gl.uniform1i(m.uS, 0); gl.uniform1i(m.uK, 1); gl.uniform1i(m.uQ, 2); gl.uniform1i(m.uJ, 3); gl.uniform1i(m.uG, 4); gl.uniform1i(m.uN, 5); gl.uniform4f(m.uC, S.ex, S.ey, S.D, 0); gl.uniform2f(m.uW, G.w, G.h); gl.uniform1f(m.uM, M - 1); gl.uniform1f(m.uY, S.y1); gl.uniform1f(m.uH, S.y1 - S.aki - S.y0); gl.uniform1i(m.uB, B); gl.uniform1i(m.uR, r); gl.uniform4f(m.uL, ...hi); gl.uniform3f(m.uI, ...I); gl.uniform1f(m.uA, G.jiA); gl.uniform1f(m.uX, S.yugami ?? 1); gl.uniform1f(m.uHi, S.hiki ? S.hiki * S.aki0 / S.aki : 1); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.drawElementsInstanced(gl.TRIANGLES, KX * KY * 6, gl.UNSIGNED_SHORT, 0, N); };
+    const nuno = r => { gl.useProgram(pm.p); gl.bindVertexArray(va); gl.uniform1i(m.uS, 0); gl.uniform1i(m.uK, 1); gl.uniform1i(m.uQ, 2); gl.uniform1i(m.uJ, 3); gl.uniform1i(m.uG, 4); gl.uniform1i(m.uN, 5); gl.uniform4f(m.uC, S.ex, S.ey, S.D, 0); gl.uniform2f(m.uW, G.w, G.h); gl.uniform1f(m.uM, M - 1); gl.uniform1f(m.uY, S.y1); gl.uniform1f(m.uH, S.y1 - S.aki - S.y0); gl.uniform1i(m.uB, B); gl.uniform1i(m.uR, r); gl.uniform4f(m.uL, ...hi); gl.uniform3f(m.uI, ...I); gl.uniform3f(m.uO, ...(S.nagi || [0, 0, 0])); gl.uniform1f(m.uA, G.jiA); gl.uniform1f(m.uX, S.yugami ?? 1); gl.uniform1f(m.uE, S.kieru || 0); gl.uniform1f(m.uHi, S.hiki ? S.hiki * S.aki0 / S.aki : 1); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.drawElementsInstanced(gl.TRIANGLES, KX * KY * 6, gl.UNSIGNED_SHORT, 0, N); };
     if (o.yuka) { gl.activeTexture(gl.TEXTURE6); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, G.fw, G.fh); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); nuno(1); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, tF); gl.generateMipmap(gl.TEXTURE_2D); }
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (o.yuka) { gl.useProgram(py.p); gl.bindVertexArray(vy); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(y.uF, 6); gl.uniform1i(y.uG, 4); gl.uniform2f(y.uW, G.w, G.h); gl.uniform1f(y.uY, S.y1); gl.uniform1f(y.uZ, o.yuka === 'kuro' ? 0 : 1); gl.uniform1f(y.uU, S.utsuri || 30); gl.uniform1f(y.uHi, G.hiro ?? S.hiki ?? 1); gl.uniform1f(y.uKu, S.kurasa || 1); gl.uniform3f(y.uI, ...I); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    if (o.yuka) { gl.useProgram(py.p); gl.bindVertexArray(vy); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(y.uF, 6); gl.uniform1i(y.uG, 4); gl.uniform2f(y.uW, G.w, G.h); gl.uniform1f(y.uY, S.y1); gl.uniform1f(y.uZ, o.yuka === 'kuro' ? 0 : 1); gl.uniform1f(y.uU, S.utsuri || 30); gl.uniform1f(y.uHi, G.hiro ?? S.hiki ?? 1); gl.uniform1f(y.uKu, S.kurasa || 1); gl.uniform3f(y.uI, ...I); gl.uniform3f(y.uJi, ...(S.yukaIro || [.0021, .0032, .0031])); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
     nuno(0); gl.bindVertexArray(null);
   }
   function kakinaosu() {

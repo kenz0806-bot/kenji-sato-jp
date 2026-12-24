@@ -17,7 +17,7 @@
     ima = M.ima(); K = M.ki(y, m, +ketsu.value, ima); okuru.value = y; okuru.setAttribute('aria-valuetext', y + '年');
     const L = []; for (let a = K.hajime; a < K.kon; a += 12) { const ey = floor(a / 12), em = a % 12 + 1, t = M.reiji(ey, em, M.matsujitsu(ey, em)) + HI; L.push([t, houkou(t)]); }
     saki = { t0: K.kara, th: houkou(K.owari + HI), ten: L, na: `${K.kon % 12 + 1}月${M.nihon(K.owari)[2]}日` }; if (!ue) ue = { t0: saki.t0, th: saki.th, koi: 1 };
-    const b = x => `<b>${x}</b>`, nok = `あと${b(K.nokori)}日`; kiBun.innerHTML = `<span class="nb">いま第${b(K.ki)}期。</span><span class="nb">今期の終わりまで、</span><span class="nb">${nok}${K.nokori ? '・' : '。'}</span>${K.nokori ? `<span class="nb">およそ${manOku(M.michinori(K.kyou, K.owari))}。</span>` : ''}`;
+    const b = x => `<b>${x}</b>`, z = K.kon - 12, zy = floor(z / 12), zm = z % 12 + 1, h0 = z >= K.hajime ? M.reiji(zy, zm, M.matsujitsu(zy, zm)) + HI : K.kara, mi = K.kyou > h0 ? manOku(M.michinori(h0, K.kyou)) : 'km'; kiBun.innerHTML = `<span class="nb">いま第${b(K.ki)}期。</span>${mi === 'km' ? '' : `<span class="nb">今期は、ここまで</span><span class="nb">およそ${mi}。</span>`}`;
     yomi.textContent = (K.shuu ? `太陽を、${K.shuu}周。` : 'いま、1周目。') + kiBun.textContent; return true;
   }
   let dashita = '', haba = [-1, 0]; const kotaeru = n => { const h = n ? `<span class="shuu-m">太陽を、</span><span class="nb"><b>${n}</b>周。</span>` : '<span class="shuu-m">いま、</span><span class="nb"><b>1</b>周目。</span>'; if (h === dashita) return; kotae.innerHTML = dashita = h; const b = kotae.querySelector('b'); if (K.shuu !== haba[0]) { kotae.classList.toggle('mitsu', K.shuu > 99); b.textContent = K.shuu || 1; haba = [K.shuu, b.offsetWidth]; b.textContent = n || 1; } b.style.minWidth = haba[1] + 'px'; };
@@ -33,14 +33,14 @@
     const d = min(2.3 * futo, max(.8 * futo, aida * .2)); for (const [t, th] of o.ten || []) if (t <= o.tt) { const r = rr(t); F.ten(x, o.x + r * Math.cos(th), o.y - r * Math.sin(th), d, o.tenKoi); }
     F.nijimi(x, o.x, o.y, 9 * futo, .6); F.ten(x, o.x, o.y, 1.7 * futo, 1);
     const [X, Y] = P2(o.tt, rr(o.tt)); x.globalCompositeOperation = 'destination-out'; F.ten(x, X, Y, 7 * futo, 1); x.globalCompositeOperation = 'lighter'; F.nijimi(x, X, Y, 17 * futo, .55, F.AO); x.globalCompositeOperation = 'source-over'; F.ten(x, X, Y, 3.9 * futo, 1, F.AO);
-    x.globalAlpha = .82 * o.koi; x.fillStyle = F.SHIRO; x.font = `400 ${o.ji || 12}px "Zen Kaku Gothic New","Noto Sans CJK JP",sans-serif`; const c = Math.cos(o.th), s = Math.sin(o.th), lw = x.measureText(o.na).width, g = 8 * futo; x.textBaseline = 'middle'; x.fillText(o.na, o.x + (R * 1.05 + g) * c - lw * (1 - c) / 2, o.y - (R * 1.05 + g) * s); x.globalCompositeOperation = 'lighter';
+    x.globalAlpha = o.koi; x.fillStyle = '#D9DDE3'; x.font = `500 ${o.ji || 13}px "Zen Kaku Gothic New","Noto Sans CJK JP",sans-serif`; const c = Math.cos(o.th), s = Math.sin(o.th), lw = x.measureText(o.na).width, g = 8 * futo; x.textBaseline = 'middle'; x.fillText(o.na, o.x + (R * 1.05 + g) * c - lw * (1 - c) / 2, o.y - (R * 1.05 + g) * s); x.globalCompositeOperation = 'lighter';
   }
   const yuru = u => { u = min(1, max(0, u)); return 1 - (1 - u ** 1.7) ** 3; };
   function egaku(n) {
     raf = 0; if (!hyou) tsukuru(); const u = KS.ugoki() && hajime ? (n - hajime) / NAGASA : 1, d = KS.ugoki() ? .16 : 1;
     // 選び直すと、線がほどけて、巻き直る
     ue.t0 += (saki.t0 - ue.t0) * d; if (Math.abs(saki.t0 - ue.t0) < 2 * HI) ue.t0 = saki.t0; const dt = mod(saki.th - ue.th + PI, 2 * PI) - PI; ue.th += dt * d; if (Math.abs(dt) < .002) ue.th = saki.th; const ugoku = ue.t0 !== saki.t0 || ue.th !== saki.th; ue.koi += ((ugoku ? 0 : 1) - ue.koi) * (d === 1 ? 1 : .2);
-    const tt = ue.t0 + (ima - ue.t0) * yuru(u); e.fuku(); uzu(e.x, { x: cx, y: cy, R: Rr, t0: ue.t0, t1: ima, tt, th: ue.th, na: saki.na, ten: saki.ten, tenKoi: .95 * ue.koi, koi: u < 1 ? min(1, u * 3) : 1, ji: W < 500 ? 11 : 12 });
+    const tt = ue.t0 + (ima - ue.t0) * yuru(u); e.fuku(); uzu(e.x, { x: cx, y: cy, R: Rr, t0: ue.t0, t1: ima, tt, th: ue.th, na: saki.na, ten: saki.ten, tenKoi: .95 * ue.koi, koi: u < 1 ? min(1, u * 3) : 1, ji: W < 500 ? 12 : 13 });
     kotaeru(u >= 1 && !ugoku ? K.shuu : floor((tt - ue.t0) / SHUU)); if (u < 1 || ugoku || ue.koi < .99) mawasu(); else kakiowari = true;
   }
   const mawasu = () => { if (!raf && mieta && !D.hidden) raf = requestAnimationFrame(egaku); };

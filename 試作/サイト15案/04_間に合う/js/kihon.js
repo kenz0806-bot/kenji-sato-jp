@@ -31,7 +31,7 @@
     if (v) { KS.shimau('tsuki', +v); shiraseru('ks:tsuki', +v); }
     var t = +KS.dasu('tsuki'); return t >= 1 && t <= 12 ? t : 3;
   };
-  function kiNaka(k, K) { return '<span class="ki-m">次の' + k.shu + '</span><span class="ki-n">' + k.na + '</span><time class="ki-d" datetime="' + K.iso(k.hi) + '">' + K.bun(k.hi).m + '月' + K.bun(k.hi).d + '日（' + K.YOBI[K.bun(k.hi).w] + '）</time>' + (k.kyujitsu ? '<span class="ki-y">休日<i>に当たります</i></span>' : '') + '<span class="ki-a">あと<b>' + k.ato + '</b>日</span>'; }
+  function kiNaka(k, K) { return '<span class="ki-m">次の' + k.shu + '</span><span class="ki-n">' + k.na + '</span><time class="ki-d" datetime="' + K.iso(k.hi) + '">' + K.bun(k.hi).m + '月' + K.bun(k.hi).d + '日（' + K.YOBI[K.bun(k.hi).w] + '）</time>' + (k.kyujitsu ? '<span class="ki-y">休日<i>に当たります</i></span>' : '') + (koko === 'contact' ? '' : '<span class="ki-a">' + (k.ato ? 'まだ<b>' + k.ato + '</b>日' : 'きょう') + '</span>'); }
   function kigenWoOku() {
     var L = $$('[data-kigen]'), at = $('.d-atama'), hy = $('.hy'), na = $('.hy-na');
     if (koko === 'index' || !hy) return;

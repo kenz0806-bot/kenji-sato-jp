@@ -153,13 +153,14 @@ o=vec4(.5+(r-d)/8.);}`;
   const GV = ATAMA + `layout(location=0)in vec2 q;void main(){gl_Position=vec4(q,0,1);}`;
   const GF = ATAMA + `uniform sampler2D ton,sen,fuka;uniform vec2 res;uniform float a,ami,oku,toki;uniform vec4 mado,shu,shw,aki;uniform vec2 nobi;uniform vec3 mizu;uniform int suke;out vec4 o;
 float ten(vec2 p,float d){if(d<.02)return 0.;vec2 c=p/a,f=fract(c)-.5,g=fract(c+.5)-.5;float r=min(length(f),length(g))*a,R=a*(d<.785?sqrt(d/6.28318):mix(.35355,.56,(d-.785)/.215));return clamp(R-r+.5,0.,1.);}
+float tn(vec2 p,float d,float g){return d>.9?ten(p,d*g):d>.6?.2*g:ten(p,d*g)*.45;}
 float cv(float v,float h,float e){return clamp((v-.5)*h-e+.5,0.,1.);}
 float shuchu(vec2 p){if(shu.w<=0.||(p.x>aki.x&&p.y>aki.y&&p.x<aki.z&&p.y<aki.w))return 0.;vec2 d=(p-shu.xy)*vec2(1.,shw.x);float r=length(d),n=shw.y,th=(atan(d.y,d.x)/6.283185+.5)*n,c=0.;float sr=length(p-shu.xy);
 for(float i=0.;i<2.;i++){float q=th+i*.5,k=mod(floor(q),n)+i*977.;if(hs(k)<shw.w)continue;float f=fract(q)-.5+(hs(k*2.3)-.5)*.5,u=shu.z*(1.+1.5*hs(k*3.1)*hs(k*5.3))*mix(3.4,1.,shu.w),w=shw.z*(.35+.9*hs(k*7.7))*smoothstep(u,u+shu.z*2.6,r),D=abs(f)/n*6.283185*sr;if(r>u)c=max(c,clamp(w*.5-D+.5,0.,1.)*min(1.,w*1.6));}return c;}
 void main(){vec2 p=gl_FragCoord.xy;ivec2 i=ivec2(p);vec4 t=texelFetch(ton,i,0),s=texelFetch(sen,i,0);float k=0.;
 if(mado.w>0.){vec2 d=p-mado.xy;float nq=dot(nobi,nobi);if(nq>1e-6)d-=nobi*dot(d,nobi)/nq*(1.-1./(1.+sqrt(nq)));float th=atan(d.y,d.x);k=(1.-smoothstep(mado.z*.62,mado.z,length(d)*(1.+.035*sin(th*3.+toki*.7)+.02*sin(th*7.-toki*.5))))*mado.w;}
 float m=1.-k,q=1.;if(ami<1.)q=smoothstep(0.,.02,ami*1.7-(p.x/res.x*.35+(1.-p.y/res.y)*.65)-.02);
-float g=m*m*q;if(aki.z>aki.x)g*=smoothstep(-24.,0.,max(max(aki.x-p.x,p.x-aki.z),max(aki.y-p.y,p.y-aki.w)));float y=mix(ten(p,t.r*g),ten(p,t.g*g),t.b);y=max(y,t.a*smoothstep(.35,1.,m)*q);y=max(y,shuchu(p)*m*(1.-step(.5,t.a)));
+float g=m*m*q;if(aki.z>aki.x)g*=smoothstep(-24.,0.,max(max(aki.x-p.x,p.x-aki.z),max(aki.y-p.y,p.y-aki.w)));float y=mix(tn(p,t.r,g),tn(p,t.g,g),t.b);y=max(y,t.a*smoothstep(.35,1.,m)*q);y=max(y,shuchu(p)*m*(1.-step(.5,t.a)));
 float e=k*4.6;y*=1.-cv(s.a,12.,k*9.);y*=1.-cv(s.b,8.,e)*q;y=max(y,cv(s.r,8.,e));
 vec3 c=mix(vec3(1),vec3(.0431,.0431,.051),y);c*=mix(vec3(1),mizu,clamp(s.g*1.15,0.,1.)*k);
 float al=1.;if(suke==1){float z=texelFetch(fuka,i,0).r;al=max(z<1.?1.:0.,y);}o=vec4(c*al,al);}`;

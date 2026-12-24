@@ -197,6 +197,8 @@ html:is([data-p=about],[data-shurui=hito]):not(.kabe-ni) .kamoi{color:#fff}
 .kamoi[data-pc="2"]~.m{--dai:min(8.33vw,160px)}
 .kamoi[data-pc="3"]~.m{--dai:min(6.25vw,120px)}
 .kamoi[data-pc="4"]~.m{--dai:min(5vw,96px)}
+/* お問い合わせの題は、活字で */
+html[data-p="contact"] .d-atama>.d-dai{font-family:var(--kaku);font-weight:700;font-feature-settings:"palt";letter-spacing:-.02em;-webkit-text-stroke:0;font-size:calc(var(--dai)*.86);padding-bottom:.34em}
 /* 壁の上：導入・書いた人・図 */
 .d-lead{grid-column:2/span 8!important;grid-row:6;padding-top:60px}
 .d-lead>p{max-width:var(--bun);margin-bottom:15px}

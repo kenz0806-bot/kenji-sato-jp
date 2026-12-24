@@ -72,7 +72,7 @@ export const KATACHI = {
   pointer: sasu,
   none: [],
 };
-// ページと形。並びはメニューの順。x・y は置き場所の手直し（列・頭の高さの割合）、k は大きさの倍率、sx sy sk はスマホ
+// ページと形。並びはメニューの順。メニューの小さな絵に使う
 export const PAGE = {
   services: ['context-menu'], 'closing-improvement': ['progress'], 'jsox-ipo': ['crosshair'], 'ipo-preparation': ['zoom-out'], 'consolidated-closing': ['all-scroll'], 'internal-audit': ['help'], 'lease-accounting': ['alias'], 'outside-cfo': ['zoom-in'], 'fraud-investigation': ['col-resize'], aup: ['cell'], ai: ['auto'], online: ['nesw-resize'], osaka: ['sw-resize'],
   journal: ['vertical-text'], 'close-faster': ['wait'], 'closing-outsourcing': ['no-drop'], 'consolidation-package': ['ns-resize'], 'intercompany-balances': ['move'], 'subsidiary-closing': ['n-resize'], 'accounting-changes-2027': ['e-resize'], 'jsox-guide': ['nwse-resize'], 'jsox-outsourcing': ['not-allowed'], 'ipo-audit-prep': ['w-resize'], 'ipo-internal-control': ['s-resize'], 'sample-closing': ['grab'], 'sample-jsox': ['grabbing'],

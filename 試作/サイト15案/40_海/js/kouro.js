@@ -8,7 +8,7 @@
   const svg = el('svg', { class: 't-kouro', 'aria-hidden': 'true', focusable: 'false' }, main);
   const yotei = el('path', { class: 'k-yotei' }, svg), ato = el('path', { class: 'k-ato' }, svg), ko = el('path', { class: 'k-fune' }, svg), oo = el('g', { class: 'k-fune' }, svg);
   el('path', { d: 'M-100-11.1Q-99-13.95-88-15H38C66-15 86-7.8 100 0C86 7.8 66 15 38 15H-88Q-99 13.95-100 11.1Z' }, oo);
-  { let d = '', x = 65.5; for (let i = 0; i < 12; i++) { if (i === 9) x = -60.4; d += `M${x - 9.6} -11.4H${x - .4}V11.4H${x - 9.6}Z`; x -= 10 + (i % 3 === 2 ? 3.4 : 1.6); } el('path', { class: 'k-ni', d: d + 'M-54 -13.4H-44V13.4H-54Z' }, oo); }
+  el('path', { class: 'k-ni', d: 'M-54 -13.4H-44V13.4H-54Z' }, oo);
   ko.setAttribute('d', 'M-15-3.7Q-14.8-4.3-13-4.3H2C9-4.3 13.4-2.4 15 0C13.4 2.4 9 4.3 2 4.3H-13Q-14.8 4.3-15 3.7Z');
 
   let W = 0, H = 0, L = 0, ten = [], zen = 0, hyou = [], ima = -1, mokuhyou = 0, haya = 0, y0 = 0, naraberu = [0, 1], hanareru = [1, 2], raf = 0, mae = 0, todoita = false, yobu = null;

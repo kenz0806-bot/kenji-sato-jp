@@ -10,6 +10,7 @@
            { kata: true, el, futa: 要素, hikui: 52 }], kata＝見出し。中身は el のまま。閉じると futa（高さ hikui）に替わる
      shotai: '"Zen Kaku Gothic New"', fuchi: 28,      書体と、左右の余白
      soto: 60,                                        壁の外で、同じ画面に見えているものの高さ（固定の上端など）
+     yusen: [3, 17, …],                               ふだん出しておく線（大事な順）。入る数だけ出し、ほかは、しぼり込んだときに出る
      kawatta(k) {}, okiru() {} });                    焦点が替わった／コマ送りを始めてほしい
    kabe.resize();             大きさや書体が決まったら呼ぶ
    kabe.tick(秒);             毎コマ呼ぶ。動いているあいだ true を返す
@@ -27,10 +28,11 @@ const TE = {                 // 手触りを決める数
   tsutawari: 13,             // 何本離れると、その遅れが効いてくるか
   nokori: 0.2,               // 止まり際に、ゆっくり詰める分の割合
   shizumu: 0.06,             // その、ゆっくりの長さ（秒）
-  chikai: 0.6,              // となりほど太い、その減り方
   osu: 0.07,                 // 押しているあいだ、どれだけ縮むか
 };
 const KOMAKA = 1 / 240;      // 進める刻み（秒）
+const AIDA = 14, honsu = (V, semai) => Math.floor(V * (semai ? 0.17 : 0.22) / AIDA);      // ふだんの線の間隔と、高さ V の壁に出しておく本数
+const jun = L => [...new Set(L)].sort((a, b) => a - b);
 const hasami = (v, a, b) => v < a ? a : v > b ? b : v;
 const nameraka = (v, a, b) => { v = hasami((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 const rgb = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
@@ -43,8 +45,8 @@ const CSS = `.kabe{position:relative;overflow:hidden}.kabe>canvas{position:absol
 .gyo{display:block;position:relative;top:-.05em;white-space:nowrap;letter-spacing:0;font-kerning:none}`;
 
 export class Kabe {
-  constructor(el, { obi, shotai = 'sans-serif', futosa = 900, fuchi = 28, soto = 0, ugoki = true, hajimeni, okiru = () => {}, kawatta = () => {} }) {
-    Object.assign(this, { el, shotai, futosa, fuchi, soto, ugoki, hajimeni, okiru, kawatta });
+  constructor(el, { obi, shotai = 'sans-serif', futosa = 900, fuchi = 28, soto = 0, yusen, ugoki = true, hajimeni, okiru = () => {}, kawatta = () => {} }) {
+    Object.assign(this, { el, shotai, futosa, fuchi, soto, yusen, ugoki, hajimeni, okiru, kawatta });
     if (!document.getElementById('kabe-css')) { const s = document.createElement('style'); s.id = 'kabe-css'; s.textContent = CSS; document.head.prepend(s); }
     el.classList.add('kabe');
     this.cv = document.createElement('canvas'); this.cv.setAttribute('aria-hidden', 'true'); el.prepend(this.cv);
@@ -85,7 +87,9 @@ export class Kabe {
     shotaiWo(`${this.futosa} 100px ${this.shotai}`);
     const uchi = this.uchi = W - this.fuchi * 2;
     this.Hh = Math.round((V + this.soto) / 2);                    // 開いた文の高さ。残り全部の合計と、同じにする
-    this.pitch = px(V * (semai ? 0.0026 : 0.0034)); this.kei = px(V * 0.0012);          // ふだんの線の間隔と、罫線の太さ。どれも同じ
+    this.pitch = AIDA; this.kei = px(V * 0.0012);                 // ふだんの線の間隔と、罫線の太さ。どれも同じ
+    if (this.yusen) this.tsune = jun([...this.obi.keys()].filter(k => this.obi[k].kata).concat(this.yusen.slice(0, honsu(V, semai))));
+    if (!this.shibori) { this.sen = [...this.tsune]; this.vis = this.sen.filter(k => !this.obi[k].kata); this.dasu(this.mato); }
     this.ma = semai ? 7 : hasami(W * 0.0085, 9, 16);              // 行と行のあいだ
     this.yohaku = semai ? 20 : hasami(V * 0.045, 24, 48);         // 開いた文の、上下の余白
     this.obi.forEach((o, k) => {
@@ -215,7 +219,12 @@ export class Kabe {
     if (this.aita >= 0 || !['yubi', 'nashi'].includes(this.nyu)) return;
     if (this.shibori) { this.nyu = 'nashi'; this.narabi = this.narabu; this.narase(this.mato); } else this.iku(0, 'nashi');
   }
-  iku(k, nyu = 'kii') { this.nami = null; this.nyu = nyu; this.narabi = false; this.narase(k); }
+  dasu(k) {                                                       // ふだんは出さない線を、出しておく
+    if (this.sen.includes(k)) return;
+    this.tsune = jun([...this.tsune, k]); this.sen = jun([...this.sen, k]);
+    if (!this.shibori) this.vis = this.sen.filter(k => !this.obi[k].kata);
+  }
+  iku(k, nyu = 'kii') { this.dasu(k); this.nami = null; this.nyu = nyu; this.narabi = false; this.narase(k); }
   kii(d) { this.iku(this.midashi ? this.vis[0] : this.vis[hasami(this.vis.indexOf(this.mato) + d, 0, this.vis.length - 1)]); }
   okuri(p) {                                                      // 画面の送りに合わせる。p は 0（はじめ）から 1（おわり）
     if (this.aita >= 0 || !this.vis.length || (this.nami && p <= 0)) return;
@@ -239,7 +248,8 @@ export class Kabe {
   nokosu(list, kumiDake = false) {
     this.shibori = !!list;
     this.vis = list ? [...list] : this.tsune.filter(k => !this.obi[k].kata);
-    this.sen = [...new Set([...this.tsune, ...this.vis])].sort((a, b) => a - b);
+    this.sen = jun([...this.tsune, ...this.vis]);
+    if (!list && !this.sen.includes(this.mato)) { if (this.obi[this.mato].kakusu) this.mato = 0; else this.dasu(this.mato); }      // 開いていた文は、そのまま残す
     const n = this.vis.length;
     this.narabu = !!list && n > 0 && this.Hh / n >= (this.semai ? 60 : 58);       // 残りが少なければ、全部を開いて並べる
     this.obi.forEach(o => { if (o.shirushiKaeta) { o.dom = o.shirushiKaeta = false; } });
@@ -274,7 +284,7 @@ export class Kabe {
       t[N - 1] = aki - f * (n - kata - vis.length);
     } else {                                                      // 1本が開いている：開いた文に半分、残り全部で半分
       const H = Hh * (1 - TE.osu * this.o), i = sen.indexOf(m), aki = V - y0 - H, ue = i - kata, shita = n - 1 - i;      // ue・shita：上と下にある線の数
-      const lo = Math.max(1, Math.floor(aki / Math.max(1, ue + shita) * 0.62 * this.dpr)) / this.dpr;                      // 遠い線の太さ。上も下も同じ
+      const lo = Math.min(this.pitch, Math.max(1, Math.floor(aki / Math.max(1, ue + shita) * 0.62 * this.dpr)) / this.dpr);      // 遠い線の太さ。上も下も同じ
       const amaru = Math.max(0, aki - lo * (ue + shita)), wake = 0.5 + 0.5 * (Math.min(1, ue / 5) - Math.min(1, shita / 5));
       let top = lo * ue + amaru * wake;                           // 残りは、開いた文の上と下に、同じだけ分ける（端では、ある側に寄せる）
       if (this.nyu === 'yubi') {                                  // カーソルは、いつも開いた文の中
@@ -292,33 +302,26 @@ export class Kabe {
     for (let k = 0; k < N; k++) { M[k] = y; y += t[k]; if (k === this.aita) y += this.menH; }
     M[N] = V;
   }
-  // 片側に並ぶ c 本の線へ、高さ U を配る。近いほど太く、遠くても細い線として残す。返り値は、使い切れなかった分
+  // 片側に並ぶ c 本の線へ、高さ U を配る。近い線から1本ずつ、文が読める太さにし、残りは細い線のまま。返り値は、使い切れなかった分
   kubaru(i0, d, c, U, hoso, tsukaikiru) {
     const { t, S, shibori, vis, sen } = this;
     if (c <= 0) return U;
-    const lo = Math.min(hoso, U / c), ue = k => shibori && !vis.includes(k) ? lo : Math.max(lo, S[k]);   // しぼり込み中、当たらない線は細いまま
-    let nokori = U - lo * c;
-    for (let q = 0, i = i0; q < c; q++, i += d) t[sen[i]] = lo;
-    for (let kai = 0; kai < 6 && nokori > 0.01; kai++) {
-      let w = 0, r = 1;
-      for (let q = 0, i = i0; q < c; q++, i += d) if (t[sen[i]] < ue(sen[i]) - 0.01) { w += r; r *= TE.chikai; }
-      if (!w) break;
-      const wake = nokori; r = 1;
-      for (let q = 0, i = i0; q < c; q++, i += d) {
-        const k = sen[i], aki = ue(k) - t[k];
-        if (aki <= 0.01) continue;
-        const a = Math.min(aki, wake * r / w); r *= TE.chikai;
-        t[k] += a; nokori -= a;
-      }
+    const lo = Math.min(hoso, U / c), futoi = [], zenbu = [];
+    let nokori = U - lo * c, mada = true;
+    for (let q = 0, i = i0; q < c; q++, i += d) {
+      const k = sen[i], a = shibori && !vis.includes(k) ? 0 : Math.max(0, S[k] - lo);      // しぼり込み中、当たらない線は細いまま
+      t[k] = lo; zenbu.push(k);
+      if (!mada || !a) continue;
+      if (a > nokori) mada = false; else { t[k] += a; nokori -= a; futoi.push(k); }
     }
-    if (nokori > 0.01 && (tsukaikiru || !this.obi[0].kata)) { for (let q = 0, i = i0; q < c; q++, i += d) t[sen[i]] += nokori / c; return 0; }
+    if (nokori > 0.01 && (tsukaikiru || !this.obi[0].kata)) { const L = futoi.length ? futoi : zenbu; for (const k of L) t[k] += nokori / L.length; return 0; }
     return Math.max(0, nokori);
   }
   namiWo() {                                                      // 幕開けの波。上の線から下へ伝わり、だんだん小さくなって消える。高さは、ほかの線から少しずつ借りるので、見出しと3本の帯は動かない
     const { t, sen } = this, p = (this.nami.t - 0.42) / 1.35;
     if (p >= 1) { this.nami = null; return; }
     if (p <= 0) return;
-    const n = sen.length - 1, A = Math.sin(Math.min(1, p / 0.14) * Math.PI / 2) * (1 - p) ** 1.5 * Math.min(this.V * 0.2, (this.pitch - 1.3) * n), g = 1 + (sen.length - 1) * 0.62 * (1 - (1 - p) ** 1.8);
+    const n = sen.length - 1, A = Math.sin(Math.min(1, p / 0.14) * Math.PI / 2) * (1 - p) ** 1.5 * Math.min(this.V * 0.2, (this.pitch - 9) * n), g = 1 + (sen.length - 1) * 0.62 * (1 - (1 - p) ** 1.8);
     let w = 0;
     for (let i = 1; i < sen.length; i++) w += 0.64 ** Math.abs(i - g);
     for (let i = 1; i < sen.length; i++) t[sen[i]] += A * 0.64 ** Math.abs(i - g) / w - A / n;
@@ -385,7 +388,7 @@ export class Kabe {
       if (hk <= 0.05 || o.shiro) { aoi[k] = 0; continue; }
       if (me) z = a + hk;
       if (tomatta) { a = maru(a); z = maru(z); }
-      const hiraki = this.narabi ? this.vis.includes(k) : k === this.mato, to = hiraki ? 1 : nameraka(hk, S[k] * 1.2, S[k] * 2);
+      const hiraki = this.narabi ? this.vis.includes(k) : k === this.mato, to = hiraki ? 1 : nameraka(hk, S[k] * 1.2 + 24, S[k] * 2 + 24);
       if (Math.abs(to - aoi[k]) < 0.01) aoi[k] = to; else { aoi[k] += (to - aoi[k]) * nureru; ugoku = true; }
       const nuri = aoi[k], shiro = nuri > 0.5 ? 1 : 0;
       if (nuri) { cx.globalAlpha = 1; cx.fillStyle = mazeru(SHIRO, o.ji, nuri); cx.fillRect(0, a, W, z - a); }
@@ -402,17 +405,18 @@ export class Kabe {
       if (hk < 1) continue;
       let n = 1;                                                  // その高さにちょうどよい行数で組んだ姿を選ぶ
       if (hk > o.naka[1].T * 1.5) for (let q = 5; q > 1; q--) { const c = this.nakaWo(k, q); if (c && c.T < H * 0.8 && hk > c.T * (q === 2 && this.semai ? 0.5 : kagen)) { n = q; break; } }
-      const T = o.naka[n].T, sen = n > 1 ? 0 : 1 - nameraka(hk, 5, 12);          // 細いうちは、ただの罫線。太るにつれて、文になる
-      if (sen < 1) {
+      const T = o.naka[n].T, p = this.pitch * 1.05, q = Math.max(p + 1, Math.min(this.pitch * 1.9, S[k] * 0.95)), h = (p + q) / 2;
+      const moji = n > 1 ? 1 : nameraka(hk, h, q), sen = n > 1 ? 0 : 1 - nameraka(hk, p, h);      // 細いうちは、ただの罫線。線が消えてから、文になる
+      if (moji) {
         const he = Math.min(z - a, T * (1.08 + 0.7 * haya)), ya = a + (z - a - he) / 2, px = he * dpr;
-        const e = px > 26 && (this.e.has(k * 32 + n * 2 + shiro) || this.tsukutta < 1) ? this.eKara(k, n, shiro) : null;
-        cx.globalAlpha = 1 - sen;
+        const e = px > 26 && (!this.ugoki || this.e.has(k * 32 + n * 2 + shiro) || this.tsukutta < 1) ? this.eKara(k, n, shiro) : null;
+        cx.globalAlpha = moji;
         if (e) cx.drawImage(e.c, 0, ya, W, he);
         else { const s = px <= 6.5 ? [43, 6] : px <= 13.5 ? [28, 13] : [0, 26]; cx.drawImage(this.ea, 0, 51 * k + s[0], this.ew, s[1], 0, ya, W, he); }
       }
       if (sen) {
         const y = a + (z - a - this.kei) / 2;
-        cx.globalAlpha = sen * Math.min(1, hk / (this.kei * 2.6)); cx.fillStyle = shiro ? o.moji : o.iro;      // 詰まるほど、薄く
+        cx.globalAlpha = sen * Math.min(1, hk / (this.kei * 2.6)) * .4; cx.fillStyle = shiro ? o.moji : o.iro;
         cx.fillRect(this.fuchi, tomatta ? maru(y) : y, this.uchi, this.kei);
       }
       cx.globalAlpha = 1;

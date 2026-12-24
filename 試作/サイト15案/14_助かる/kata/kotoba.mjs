@@ -9,7 +9,7 @@ export const kessan = '直しが入っても、あわてない。', kessanSoe = 
 export const tousei = 'ゼロから、作り直さない。', touseiSoe = '3点セットは、いまの書類を土台に、足りない所だけを補います。評価の進め方と、不備の直し方の案も一緒に。';
 export const joujou = '上場したあとも、続けられる。', joujouSoe = '月次決算と開示の資料を、社内で作り続けられる様式と手順に。担当・期限・進捗は1つの表で見えます。';
 export const naze = '助かったあとに、根拠が残る。', nazeSoe = 'PwC Japan有限責任監査法人に約9年。上場企業の監査を、統括主査として担当しました。作るのはたたき台、決めるのは貴社。判断の根拠まで、会社に残します。';
-export const hajimari = '専門の言葉でなくて、構いません。', hajimariSoe = 'ふだんの言葉で、いま困っていることを一行だけ。初回のご相談に、費用はいただいておりません。', hajimariOsu = 'ふだんの言葉で相談する';
+export const hajimari = '言葉は、整えなくて大丈夫です。', hajimariSoe = 'ふだんの言葉で、いま困っていることを一行だけ。初回のご相談に、費用はいただいておりません。', hajimariOsu = 'ふだんの言葉で相談する';
 export const yoin = 'その一言が、いちばんうれしい。';
 export const kenin = '当事務所が決算の作業を受け持つ業務については、J-SOXの評価も内部監査もお引き受けしません。';   // 正本の文（業務3つのそばに小さく）
 export const shoumei = '監査証明は行いません。';

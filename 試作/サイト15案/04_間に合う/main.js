@@ -53,18 +53,18 @@ const suriNaosu = () => { for (const b of bans) { b.suriNaosu(); b.tick(0); } ok
 
 // ---------- 1. 札の壁：9枚×5段。左上が1枚目、右下が最後。スマホでは縦書きになり、右上が1枚目、左下が最後 ----------
 const kabe = $('#kabe'), dan = $$('[data-n]', kabe), HYOJI = dan.map(e => e.textContent), MAI = dan.length * 9;
-const kb = { machi: -1, tatta: 9, osu: false, kura: 0.18 };                                // machi：片づけるまでの間（秒）、kura：影の明るさ
-const HIKARI = () => ({ kaku: 45, dan: tateKabe.matches ? [-0.3, -0.05, 0.6, 0.7] : [0.06, 0.2, 0.68, 0.77], kura: kb.kura });
-const KABE = { ita: 'kuro', hikari: HIKARI, iro: { ji4: ['#4d5159', '#2f3137', '#212328', '#383a41'], ao4: ['#1a6fd6', '#0d59b4', '#0a4a99', '#0d57b0'] } };       // 光を受ける所が明るく見えるように、地を1段上げる
+const kb = { machi: -1, tatta: 9, osu: false };                                             // machi：片づけるまでの間（秒）
+const KABE = { ita: 'kuro', iro: { ji4: ['#4a5b82', '#3a4a6e', '#324163', '#415277'], ao4: ['#1a6fd6', '#0d59b4', '#0a4a99', '#0d57b0'] } };       // 壁の札は、地を1段明るくする
 const kabeBan = tateru(kabe, KABE);
-const jun = (j, i) => (tateKabe.matches ? j * 9 + 8 - i : (8 - i) * dan.length + j);            // 右の端が0番。左の端の、題の1文字目が最後
+const jun = (j, i) => (tateKabe.matches ? j * 9 + 8 - i : (8 - i) * dan.length + dan.length - 1 - j);            // 右の端が0番。左の端の、題の1文字目が最後
 const EN = '"Inter Tight","Helvetica Neue",Arial,sans-serif', JP = 'Murecho,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif';
 
-// 暦の札。日付と曜日。見本の日程がある日は、青い札に仕事の名前を添える
-function koyomi(n, shigoto, hajime) {
+// 暦の札。日付と曜日。見本の日程がある日は、青い札に仕事の名前を添える。usui：日付だけを薄く刷る
+function koyomi(n, shigoto, hajime, usui) {
   const { m, d, w } = bun(n), yasu = yasumi(n) && !shigoto;
-  return { na: iso(n) + (shigoto || ''), ao: !!shigoto, suru(c, W, H) {
-    const p = kabeBan.d, hiroi = W > 104 * p, fs = Math.min(H * 0.45, W * 0.5), s = Math.min(14 * p, W * 0.17), x = W * 0.075;
+  return { na: iso(n) + (shigoto || '') + (usui ? '薄' : ''), ao: !!shigoto, suru(c, W, H) {
+    const p = kabeBan.d, hiroi = W > 104 * p, fs = Math.min(H * (tateKabe.matches ? 0.62 : 0.45), W * 0.5), s = Math.min(14 * p, W * 0.17), x = W * 0.075;
+    if (usui) { c.globalAlpha = 0.05; c.textAlign = 'center'; c.font = `700 ${fs}px ${EN}`; c.fillText(d, W / 2, H / 2 + fs * 0.363); return; }
     const g = shigoto && hiroi ? ([...shigoto].length > 8 ? shigoto.match(/^(.+?[のにを])(.+)$/).slice(1) : [shigoto]) : [];
     const ue = g.length ? H * 0.965 - s * 0.2 - (g.length - 1) * s * 1.12 - s * 1.05 : H;       // 仕事の名の上の端。低い画面では、数字をその上へ寄せる
     c.globalAlpha = yasu ? 0.3 : 1; c.textAlign = 'center'; c.font = `700 ${fs}px ${EN}`; c.fillText(d, W / 2, Math.min(H / 2 + fs * 0.363, ue));
@@ -77,14 +77,14 @@ function koyomi(n, shigoto, hajime) {
     }
   } };
 }
-let koyomiF = [];
+let koyomiF = [], nokoriF = [];               // 暦の札と、片づいたあとの札（題の字と、薄く残る日付）
 function koyomiKumu() {                       // 選んだ決算月の暦を、壁に並べる
   const { kimatsu, eki } = teisha(state.tsuki, today), s = new Map(eki.map(e => [e.hi, e.na]));
   koyomiF = dan.map((_, j) => Array.from({ length: 9 }, (_, i) => koyomi(kimatsu + j * 9 + i + 1, s.get(kimatsu + j * 9 + i + 1), !j && !i)));
+  nokoriF = dan.map((_, j) => Array.from({ length: 9 }, (_, i) => [...HYOJI[j]][i] || koyomi(kimatsu + j * 9 + i + 1, '', false, true)));
 }
-const akarusa = v => { kb.kura = v; kabeBan.hikaru(); };                                   // 動いた札から順に、新しい光になる
-const hirogeru = sugu => { akarusa(0.62); dan.forEach((e, j) => kabeBan.kaeru(e, koyomiF[j], { sugu, michi: [], okure: i => 0.5 * jun(j, i) / MAI })); kb.tatta = 0; };
-const katazuke = () => { akarusa(0.18); dan.forEach((e, j) => kabeBan.kaeru(e, HYOJI[j], { michi: [], okure: i => 0.8 * Math.pow(jun(j, i) / MAI, 1.3) })); };     // 始まりは速く、終わりはゆっくり
+const hirogeru = sugu => { dan.forEach((e, j) => kabeBan.kaeru(e, koyomiF[j], { sugu, michi: [], okure: i => 0.5 * jun(j, i) / MAI })); kb.tatta = 0; };
+const katazuke = () => { dan.forEach((e, j) => kabeBan.kaeru(e, nokoriF[j], { michi: [], okure: i => 0.8 * Math.pow(jun(j, i) / MAI, 1.3) })); };     // 始まりは速く、終わりはゆっくり
 hataraki.push(dt => {
   kb.tatta += dt; if (kb.machi < 0 || kb.osu) return kb.osu && kb.tatta < 1.2;
   kb.machi -= dt; if (kb.machi < 0) katazuke(); return true;
@@ -94,7 +94,7 @@ if (!herasu) {                                // 壁を押すと札が出そろ�
   const fureru = () => { tok = 0; kb.osu = true; kb.machi = -1; hirogeru(); okosu(); };
   const owaru = () => { kb.osu = false; kb.machi = Math.max(0.15, 1.25 - kb.tatta); okosu(); };
   kabe.addEventListener('pointerdown', e => {
-    if (e.button) return; const r = kabe.getBoundingClientRect(); kabeBan.osu(e.clientX - r.left, e.clientY - r.top); id = e.pointerId; okosu();
+    if (e.button) return; const r = kabe.getBoundingClientRect(); kabeBan.osu(e.clientX - r.left, e.clientY - r.top); id = e.pointerId; okosu(); if (tateKabe.matches) return;
     if (e.pointerType === 'mouse') { kabe.setPointerCapture(id); fureru(); } else tok = setTimeout(fureru, 150);       // 指は、送る動きかどうかを見てから
   });
   const agaru = e => { if (e.pointerId !== id) return; id = null; kabeBan.hanasu(); if (tok) { clearTimeout(tok); if (e.type === 'pointerup') { fureru(); owaru(); } tok = 0; } else if (kb.osu) owaru(); okosu(); };
@@ -113,14 +113,15 @@ function gyouwoTsukuru() {
   jikoku.innerHTML = [0, 1, 2, 3, 4].map(i => `<tr role="row">
     <th role="rowheader" scope="row" class="c-iki"><span data-n="1" data-shu="iki"></span></th>
     <td role="cell" class="c-hi"><time><span data-n="2" data-shu="su"></span><i>月</i><span data-n="2" data-shu="su"></span><i>日</i><span data-n="1" data-shu="yobi"></span></time></td><td role="cell" class="c-bi"></td>
-    <td role="cell" class="c-ato"><i>あと</i><span data-n="3" data-shu="${i ? 'su' : 'ato'}"></span><i>日</i></td></tr>`).join('');
+    <td role="cell" class="c-ato"><i>まだ</i><span data-n="3" data-shu="${i ? 'su' : 'ato'}"></span><i>日</i></td></tr>`).join('');
   hyoBan = tateru($('.jikoku'), {}); $('.hassha').dataset.kyou = wa(today) + ' 現在';                     // 印刷したときの、数えはじめの日
 }
 function hassha(opt = {}) {                   // 決算月に合わせて、期限の行を入れ替える。下の行の、右の札から決まる
   const k = kigen(state.tsuki, today);
   $$('tr', jikoku).forEach((tr, i) => {
     const x = k[i], { m, d, w } = bun(x.hi), [iki, tsu, hi, yo, ato] = $$('[data-n]', tr), o = (4 - i) * 0.035, f = (el, t, okure, e, o2) => fuda(hyoBan, el, t, { e, okure: o + okure, dan: [4, 6], ...o2, ...opt });
-    f(ato, String(x.ato), 0); f(yo, `（${YOBI[w]}）`, 0.04); f(hi, String(d), 0.07); f(tsu, String(m), 0.11); f(iki, `${x.na}（${x.shu}）`, 0.15, ikiF(x), { michi: IKI.filter(y => y.na !== x.na).slice(0, 3).map(y => [ikiF(y)]) });
+    const g = $('.c-ato', tr).children; [g[0].textContent, g[2].textContent] = x.ato ? ['まだ', '日'] : ['', ''];
+    f(ato, x.ato ? String(x.ato) : 'きょう', 0); f(yo, `（${YOBI[w]}）`, 0.04); f(hi, String(d), 0.07); f(tsu, String(m), 0.11); f(iki, `${x.na}（${x.shu}）`, 0.15, ikiF(x), { michi: IKI.filter(y => y.na !== x.na).slice(0, 3).map(y => [ikiF(y)]) });
     $('time', tr).dateTime = iso(x.hi);
     $('.c-bi', tr).innerHTML = x.kyujitsu ? '<span class="nb">休日に</span><span class="nb">当たります</span>' : '';
   });
@@ -132,8 +133,8 @@ function kimeru(t) {                          // 決算月を決める。ペー�
   const l = r.closest('.tsuki-l'), s = r.parentElement;
   if (l.scrollWidth > l.clientWidth + 4) l.scrollTo({ left: s.offsetLeft - l.offsetLeft - (l.clientWidth - s.offsetWidth) / 2, behavior: herasu ? 'auto' : 'smooth' });
   const k = hassha(); teishaKaku(); koyomiKumu();
-  if (!herasu && kabeBan.mieru) { hirogeru(); kb.machi = 8; }
-  $('#oshirase').textContent = `${t}月決算。次は${k[0].na}の${k[0].shu}、${wa(k[0].hi)}、あと${k[0].ato}日です。${k[0].kyujitsu ? '休日に当たります。' : ''}`;
+  if (!herasu && kabeBan.mieru && !tateKabe.matches) { hirogeru(); kb.machi = 8; } else dan.forEach((e, j) => kabeBan.kaeru(e, nokoriF[j], { sugu: true }));          // 縦の壁は札が細く、仕事の名前が入らないので出さない
+  $('#oshirase').textContent = `${t}月決算。次は${k[0].na}の${k[0].shu}、${wa(k[0].hi)}、${k[0].ato ? `まだ${k[0].ato}日あります` : 'きょうです'}。${k[0].kyujitsu ? '休日に当たります。' : ''}`;
   okosu();
 }
 for (const r of $$('[name=tsuki]')) r.addEventListener('change', () => kimeru(+r.value));
@@ -213,56 +214,37 @@ function teishaHajime() {
 for (const b of $$('[data-okuri]')) b.addEventListener('click', () => kimeru((state.tsuki - 1 + +b.dataset.okuri + 12) % 12 + 1));
 $('#utsusu-nittei').addEventListener('click', () => utsusu(nittei.eki.map(e => `${wa(e.hi)}　${e.na}`).join('\n'), $('#utsushita-nittei')));
 
-// ---------- 3. 駅名標：縦に送った量を、停車のある曲線で横の位置に写す ----------
+// ---------- 3. 駅名標：送った量で、見せる1枚が決まる。看板は1枚ごとに、ぴたりと停まる ----------
 const senro = $('#senro'), mado = $('#mado'), retsu = $('#retsu'), kanban = $$('.eki', retsu), rz = $$('.rosenzu a'), NK = kanban.length - 1;
-const rs = { W: 1, G: 0, H: 1, tomaru: 0, hashiru: 1, y0: 0, x: null, v: 0, nobi: 1, nv: 0, mieru: false, i: -1, kurai: 0, sy: -1, hima: 0, muki: 1, L: null };
-const kukan = () => rs.tomaru + rs.hashiru;                                               // 停車1つと、次の駅までの走り1つ
+const rs = { W: 1, G: 0, H: 1, kukan: 1, y0: 0, x: null, v: 0, mieru: false, i: -1 };       // G：看板と看板の間、kukan：1枚を見せておく、縦の長さ
 function ekiHakaru() {
-  rs.W = mado.clientWidth; rs.H = mado.clientHeight; rs.G = rs.W * (sumaho.matches ? 0.8 : 0.55); rs.tomaru = rs.H * 0.46; rs.hashiru = rs.H * 0.62;
+  rs.W = mado.clientWidth; rs.H = mado.clientHeight; rs.G = rs.W * (sumaho.matches ? 0.5 : 0.3); rs.kukan = rs.H * 0.62;
   for (const k of $$('.hashira', retsu)) k.style.width = rs.G + 'px';
-  senro.style.height = rs.H + rs.tomaru * (NK + 1) + rs.hashiru * NK + 'px';
+  senro.style.height = rs.H + rs.kukan * (NK + 1) + 'px';
   rs.y0 = senro.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(mado).top);
 }
-function ichi(S) {                            // 送った量から、いま何番目の駅にいるか（走っている間は小数）
-  if (S < 0) { const u = clamp(1 + S / (rs.H * 0.9), 0, 1); return -0.62 * (1 - u) ** 2; }      // 1枚目は、画面に入りながら到着する
-  const k = Math.min(NK, Math.floor(S / kukan())), u = k === NK ? 0 : clamp((S - k * kukan() - rs.tomaru) / rs.hashiru, 0, 1);
-  return k + (u < 0.36 ? u * u / 0.36 : 1 - (1 - u) ** 2 / 0.64);                          // 短く加速して、長く減速する
-}
+const ichi = S => clamp(Math.floor(S / rs.kukan), 0, NK);                                 // 送った量から、いま見せる看板
 function ekiSusumu(dt) {
   if (!rs.mieru) return false;
-  const P = rs.W + rs.G; let q = ichi(scrollY - rs.y0);
-  if (scrollY !== rs.sy) { const m = Math.sign(scrollY - rs.sy) || 1; if (m !== rs.muki) rs.L = null; rs.muki = m; rs.sy = scrollY; rs.hima = 0; } else rs.hima += dt;
-  const tochuu = q % 1 !== 0;
-  if (!tochuu) rs.L = null; else if (rs.hima > 0.2 && rs.L === null) rs.L = q < 0 ? 0 : rs.muki > 0 ? Math.ceil(q) : Math.floor(q);      // 送るのをやめても、次の駅までは走りきる
-  if (rs.L !== null) q = rs.muki > 0 ? Math.max(q, rs.L) : Math.min(q, rs.L);
-  const X = q * P; if (rs.x === null) rs.x = X;
-  const d = X - rs.x;
-  if (rs.L !== null) {                       // 自分で走る電車。一定の強さでブレーキをかけ、ぴたりと停まる
-    const a = P * 2.7, V = Math.sign(d) * Math.min(P * 2.2, Math.sqrt(2 * a * Math.abs(d))); rs.v += clamp(V - rs.v, -a * 1.6 * dt, a * 1.6 * dt);
-  } else rs.v += (225 * d - 30 * rs.v) * dt;
-  rs.x += rs.v * dt;
-  if (Math.abs(X - rs.x) < 0.5 && Math.abs(rs.v) < (rs.L !== null ? 90 : 14)) { rs.x = X; rs.v = 0; }     // 停車。ここから1pxも動かない
-  const hayasa = Math.abs(rs.v) / rs.W, N = 1 + Math.min(0.24, hayasa * 0.036);            // 速いほど横に伸び、停まると締まる
-  rs.nv += ((N - rs.nobi) * 300 - rs.nv * 17) * dt; rs.nobi += rs.nv * dt;
-  if (!rs.v && Math.abs(rs.nobi - 1) < 0.0004 && Math.abs(rs.nv) < 0.006) { rs.nobi = 1; rs.nv = 0; }
-  const n = rs.nobi; retsu.style.transform = n === 1 ? `translate3d(${rs.x}px,0,0)` : `translate3d(${(rs.x * n + rs.W / 2 * (n - 1)).toFixed(2)}px,0,0) scaleX(${n.toFixed(4)})`;
-  const kurai = Math.min(0.34, hayasa * 0.11); rs.kurai += (kurai - rs.kurai) * Math.min(1, dt * (kurai > rs.kurai ? 14 : 7)); if (rs.kurai < 0.003 && !kurai) rs.kurai = 0;
-  rs.kage.style.opacity = rs.kurai.toFixed(3);                                               // 走るあいだは暗く、停まると看板の灯りがともる
+  const P = rs.W + rs.G, X = ichi(scrollY - rs.y0) * P; if (rs.x === null) rs.x = X;
+  const d = X - rs.x, a = P * 7.5, V = Math.sign(d) * Math.min(P * 3.4, Math.sqrt(2 * a * Math.abs(d)));      // 一定の強さでブレーキをかけ、ぴたりと停まる
+  rs.v += clamp(V - rs.v, -a * 1.6 * dt, a * 1.6 * dt); rs.x += rs.v * dt;
+  if (Math.abs(X - rs.x) < 0.5 && Math.abs(rs.v) < P * 0.1) { rs.x = X; rs.v = 0; }
+  retsu.style.transform = `translate3d(${rs.v ? rs.x.toFixed(2) : rs.x}px,0,0)`;
   const p = clamp(rs.x / P, 0, NK), i = Math.round(p); rs.suji.style.transform = `scaleX(${(p / NK).toFixed(4)})`;
   if (i !== rs.i) { rs.i = i; rz.forEach((a, j) => { if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); a.classList.toggle('kita', j < i); }); }
-  return rs.v !== 0 || rs.nobi !== 1 || rs.kurai !== 0 || (tochuu && rs.L === null);
+  return rs.v !== 0;
 }
 if (!herasu) {
-  kanban.forEach((k, i) => { if (i) k.insertAdjacentHTML('beforebegin', `<div class="hashira" aria-hidden="true">${(sumaho.matches ? [50] : [20, 50, 80]).map(x => `<span style="left:${x}%">${$('h3', k).textContent}</span>`).join('')}</div>`); });
+  kanban.forEach((k, i) => { if (i) k.insertAdjacentHTML('beforebegin', `<div class="hashira" aria-hidden="true"><span style="left:50%">${$('h3', k).textContent}</span></div>`); });
   $('.rosenzu ul').insertAdjacentHTML('beforeend', '<li class="suji" aria-hidden="true"></li>'); rs.suji = $('.suji');
-  $('.tonneru').insertAdjacentHTML('beforeend', '<span class="kurayami" aria-hidden="true"></span>'); rs.kage = $('.kurayami');
   hataraki.push(ekiSusumu);
   miru(senro, m => { rs.mieru = m; okosu(); });
-  new ResizeObserver(() => { const q = rs.x === null ? 0 : Math.round(clamp(rs.x / (rs.W + rs.G), 0, NK)), S = scrollY - rs.y0, naka = S > 0 && S < rs.tomaru * (NK + 1) + rs.hashiru * NK; ekiHakaru(); if (naka && rs.x !== null) { rs.x = q * (rs.W + rs.G); rs.v = 0; } okosu(); }).observe(mado);
+  new ResizeObserver(() => { const q = rs.x === null ? 0 : Math.round(clamp(rs.x / (rs.W + rs.G), 0, NK)), S = scrollY - rs.y0, naka = S > 0 && S < rs.kukan * (NK + 1); ekiHakaru(); if (naka && rs.x !== null) { rs.x = q * (rs.W + rs.G); rs.v = 0; } okosu(); }).observe(mado);
   addEventListener('scroll', () => { if (rs.mieru) okosu(); }, { passive: true });
-  const iku = (i, behavior) => { ekiHakaru(); scrollTo({ top: rs.y0 + i * kukan() + rs.tomaru * 0.4, behavior }); };
+  const iku = (i, behavior) => { ekiHakaru(); scrollTo({ top: rs.y0 + (i + 0.3) * rs.kukan, behavior }); };
   rz.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); iku(i, 'smooth'); }));
-  retsu.addEventListener('focusin', e => { const i = kanban.findIndex(k => k.contains(e.target)); if (i >= 0 && Math.round(ichi(scrollY - rs.y0)) !== i) iku(i, 'auto'); });
+  retsu.addEventListener('focusin', e => { const i = kanban.findIndex(k => k.contains(e.target)); if (i >= 0 && ichi(scrollY - rs.y0) !== i) iku(i, 'auto'); });
 }
 
 // そのほかの支援：本線が下から延びてきて、通りすぎた所から枝が出る
@@ -348,18 +330,21 @@ $('#utsusu-soudan').addEventListener('click', () => utsusu($('#soudan-b').textCo
 function kawaruHajime() {
   const p = $('#kawaru'), e = $('[data-n]', p), ban = tateru(p), ok = { michi: [], kanarazu: true };
   if (herasu) return;
-  const t = { machi: -1 }, tasukaru = () => ban.kaeru(e, '助かった', { ...ok, okure: i => (3 - i) * 0.3 });
-  ban.kaeru(e, '困りごと', { sugu: true });
+  const t = { machi: -1 }, tasukaru = () => ban.kaeru(e, '助かった', { ...ok, okure: i => (3 - i) * 0.12 });
   hataraki.push(dt => { if (t.machi < 0 || !ban.mieru) return false; t.machi -= dt; if (t.machi < 0) tasukaru(); return true; });
-  miru(p, (m, o) => { if (m) { o.disconnect(); t.machi = 1.2; okosu(); } }, '0px 0px -30% 0px');
+  if (sumaho.matches) {                       // 顔より先に札が見える画面では、顔が入る前に返し終える
+    ban.kaeru(e, '困りごと', { sugu: true });
+    miru(p, (m, o) => { if (m) { o.disconnect(); t.machi = 0.2; okosu(); } }, '0px 0px -3% 0px');
+    miru($('.daihyo img'), (m, o) => { if (m) { o.disconnect(); if (t.machi > 0) t.machi = 0.001; okosu(); } });
+  }
   p.addEventListener('pointerdown', ev => { if (ev.button) return; const r = p.getBoundingClientRect(); ban.osu(ev.clientX - r.left, ev.clientY - r.top); okosu(); });      // 押すと、もう一度
-  p.addEventListener('pointerup', () => { ban.hanasu(); ban.kaeru(e, '困りごと', { ...ok, okure: i => (3 - i) * 0.05 }); t.machi = 1.2; okosu(); });
+  p.addEventListener('pointerup', () => { ban.hanasu(); ban.kaeru(e, '困りごと', { ...ok, okure: i => (3 - i) * 0.05 }); t.machi = 0.7; okosu(); });
   p.addEventListener('pointercancel', () => { ban.hanasu(); okosu(); });
 }
 
 // ---------- 6. 最後の壁：書いた言葉が、札で掲示される ----------
-const dan2 = $$('#kabe2 [data-n]'), q = $('#q'), utsusuQ = $('#utsusu-q'), KARA = dan2.map(e => e.textContent), akari = { kura: 0.18, saki: 0.18 },
-  kabeBan2 = tateru($('#kabe2'), { ...KABE, hikari: () => ({ kaku: tateKabe.matches ? -45 : 45, dan: tateKabe.matches ? [-0.3, -0.05, 0.7, 0.8] : [-0.3, -0.05, 0.79, 0.88], kura: akari.kura }) });
+const dan2 = $$('#kabe2 [data-n]'), q = $('#q'), utsusuQ = $('#utsusu-q'), KARA = dan2.map(e => e.textContent), akari = { kura: 0.8, saki: 0.8 },
+  kabeBan2 = tateru($('#kabe2'), { ...KABE, hikari: () => ({ kaku: tateKabe.matches ? -45 : 45, dan: [-0.3, -0.05, 0.5, 1.1], kura: akari.kura }) });
 hataraki.push(dt => {                         // 書き始めると、壁のすみまで灯りが届く
   const d = akari.saki - akari.kura; if (!d || !kabeBan2.mieru) return false;
   akari.kura = Math.abs(d) < 0.006 ? akari.saki : akari.kura + d * Math.min(1, dt * 5); kabeBan2.hikaru(); kabeBan2.zenbu = true; return true;
@@ -373,7 +358,7 @@ function keijiSuru(opt = {}) {                // 終わりの字から先に決�
   const t = state.hitokoto.trim(), g = t ? wakeru(t) : KARA.map(x => [...x]);
   dan2.forEach((e, j) => { const r = (g[j] || []).map(c => (c === '　' || c === ' ' ? '' : c)); e.textContent = (g[j] || []).join(''); while (r.length < 9) r.push(''); kabeBan2.kaeru(e, r, { michi: opt.michi || [], okure: i => 0.35 * Math.pow(jun(j, i) / MAI, 1.2), ...opt, sugu: opt.sugu || herasu || !kabeBan2.mieru }); });
   if (!kabeBan2.mieru) kabeBan2.tick(0);
-  utsusuQ.hidden = !t; akari.saki = t ? 0.86 : 0.18; if (herasu) { akari.kura = akari.saki; kabeBan2.hikaru(); kabeBan2.zenbu = true; kabeBan2.tick(0); } okosu();
+  utsusuQ.hidden = !t; akari.saki = t ? 1 : 0.8; if (herasu) { akari.kura = akari.saki; kabeBan2.hikaru(); kabeBan2.zenbu = true; kabeBan2.tick(0); } okosu();
 }
 function kakareta() {                         // 変換が確定した字から、札を回す
   if (state.hitokoto === q.value) return; state.hitokoto = q.value; keijiSuru();
@@ -422,8 +407,8 @@ async function maku() {
   await Promise.race([Promise.all([document.fonts.load('800 20px Murecho', ji), document.fonts.load('700 20px Murecho', ji), document.fonts.load('700 20px "Inter Tight"', '0123456789')]).catch(() => 0), matsu(900)]);
   for (const b of bans) b.suriNaosu();
   kabeBan.cv.style.opacity = ''; if (!herasu) kabeBan.cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });      // 灯りがともる
-  if (herasu || tateKabe.matches) { dan.forEach((e, j) => kabeBan.kaeru(e, HYOJI[j], { sugu: true })); for (const b of bans) b.tick(0); okosu(); }      // 縦に長い画面では、はじめから題だけ
-  else { hirogeru(true); for (const b of bans) b.tick(0); kb.machi = 1.6; okosu(); }          // 暦で埋まった壁が、最後の札から片づいていく
+  if (herasu || tateKabe.matches) { dan.forEach((e, j) => kabeBan.kaeru(e, nokoriF[j], { sugu: true })); for (const b of bans) b.tick(0); okosu(); }      // 縦に長い画面では、はじめから題だけ
+  else { hirogeru(true); for (const b of bans) b.tick(0); kb.machi = 0.8; okosu(); }          // 暦で埋まった壁が、最後の札から片づいていく
   document.fonts.ready.then(suriNaosu); jiTasu(document.body.textContent).then(m => { if (m) suriNaosu(); });
 }
 

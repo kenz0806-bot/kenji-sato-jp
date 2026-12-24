@@ -74,5 +74,5 @@
       h += '<li style="--k:' + k + '"' + (L.length ? '' : ' class="kara"') + '>' + (L.length ? L.map(function (s) { return '<p' + (s.yasumi ? ' class="yasumi"' : '') + '><time datetime="' + iso(s.hi) + '">' + hiE(s.hi) + '</time><span class="n-na">' + s.na + '</span>' + (s.yasumi ? '<i class="n-ten" aria-hidden="true"></i>' + YA : '') + '</p>'; }).join('') : '<p><span class="n-aida">' + a.m + '月' + a.d + '日〜' + (a.m === b.m ? '' : b.m + '月') + b.d + '日</span></p>') + '</li>';
     } return h + '</ol>' + rei(d);
   };
-  ORI.nitteiBun = function (d) { var b = bun(d.kimatsu); return '決算の日程（' + b.m + '月決算・期末は' + b.y + '年' + hiE(d.kimatsu) + '）\n見本（架空の会社）と同じ日数で進めた場合\n\n' + DAN.map(function (na, j) { return '【' + na + '】\n' + d.sagyo.filter(function (s) { return s.dan === j; }).map(function (s) { return (s.toki || hiE(s.hi)) + '　' + s.na + (s.yasumi ? '（休日に当たります）' : ''); }).join('\n'); }).join('\n\n'); };
+  ORI.nitteiBun = function (d) { var b = bun(d.kimatsu); return '決算の日程（' + b.m + '月決算・期末は' + b.y + '年' + hiE(d.kimatsu) + '）\n見本（説明用の会社）と同じ日数で進めた場合\n\n' + DAN.map(function (na, j) { return '【' + na + '】\n' + d.sagyo.filter(function (s) { return s.dan === j; }).map(function (s) { return (s.toki || hiE(s.hi)) + '　' + s.na + (s.yasumi ? '（休日に当たります）' : ''); }).join('\n'); }).join('\n\n'); };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const D = document, R = D.documentElement, hero = D.querySelector('.t-hero'), kagi = hero ? hero.querySelectorAll('.t-kagi') : [];
-  const UTSU = 900, HIRAKU = 34;
+  const UTSU = 900, HIRAKU = 250;
   const ugoku = () => !matchMedia('(prefers-reduced-motion:reduce)').matches && R.dataset.ugoki !== 'tomeru' && !R.hasAttribute('data-ks-tomeru');
   let ura = null, haka = [], ban = 0;
   window.__maku = true;
@@ -18,9 +18,9 @@
   const wa = ([x, y, ax, ay, lx, ly], fx, fy) => `M${x} ${y}L${lx} ${y}L${lx} ${ay}Q${(lx + ax) / 2} ${ay + 2 * fy} ${ax} ${ay}Q${ax + 2 * fx} ${(ay + ly) / 2} ${ax} ${ly}L${x} ${ly}Z`;
   const katachi = (t, OWARI) => {
     const { W, H, ax, ay, lx, ly } = hakaru(), r = hero.getBoundingClientRect(), [k, m] = [...kagi].map(e => { const q = e.getBoundingClientRect(); return [q.left - r.left, q.top - r.top, q.right - r.left, q.bottom - r.top]; });
-    const f = (k[2] - k[0]) * .38, p = Math.min(1, t / HIRAKU), u = Math.max(0, t - HIRAKU);
-    const e = p < 1 ? 0 : 14 * Math.exp(-u / 60) * Math.cos(u / 40), s = 12 * Math.exp(-u / 480) * (1 - Math.min(1, Math.max(0, (t - OWARI + 380) / 360))), h = p < 1 ? 0 : s * Math.sin(u * .047), v = p < 1 ? 0 : s * Math.sin(u * .064);
-    const mae = [k[0], k[1], k[0] + f, k[1] + f, k[2], k[3]], ato = [m[2], m[3], m[2] - f, m[3] - f, m[0], m[1]], saki = [0, 0, ax + e, ay + e, lx + e, ly + e];
+    const f = (k[2] - k[0]) * .38, q = Math.min(1, t / HIRAKU), p = q * q * (3 - 2 * q), u = Math.max(0, t - HIRAKU);
+    const s = 6 * Math.exp(-u / 200) * (1 - Math.min(1, Math.max(0, (t - OWARI + 240) / 220))), h = s * Math.sin(u * .018), v = s * Math.sin(u * .024);
+    const mae = [k[0], k[1], k[0] + f, k[1] + f, k[2], k[3]], ato = [m[2], m[3], m[2] - f, m[3] - f, m[0], m[1]], saki = [0, 0, ax, ay, lx, ly];
     const a = saki.map((z, i) => mae[i] + (z - mae[i]) * p), b = saki.map((z, i) => ato[i] + ((i % 2 ? H : W) - z - ato[i]) * p);
     return wa(a, v, h) + wa(b, -v, -h);
   };

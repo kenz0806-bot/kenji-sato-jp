@@ -1,7 +1,6 @@
 /* 2つの矢印。形は1つだけで、緑は黒の左右の裏返し。値を渡すと、場所・大きさ・傾き・幅が変わる。
    YA.ten(x, y, u, {ura, kaku, haba})  7つの点。x,y＝指す点、u＝大きさ（19.1u が矢印の高さ）、ura＝裏返し、kaku＝傾き（度）、haba＝幅（1〜0。0で縦の棒）
    YA.poly(点)                          clip-path に入れる字
-   YA.michi(d, u, x, y)                 katachi.mjs の形（u単位の d）を、画素の path に直す。題の色の切り替えに使う
    YA.futari({...})                     離れて立つ→合う→寄る→2つの面→縮む。トップだけが使う
    YA.tonari                            となりの緑の矢印。iku(要素) hanareru() modoru() */
 (function () {
@@ -13,16 +12,11 @@
     return KATA.map(function (p) { var X = s * (p[0] * h + (p[0] ? b : 0)) * u, Y = p[1] * u; return [x + X * c - Y * n, y + X * n + Y * c]; });
   };
   YA.poly = function (t) { return 'polygon(' + t.map(function (p) { return p[0].toFixed(2) + 'px ' + p[1].toFixed(2) + 'px'; }).join(',') + ')'; };
-  YA.michi = function (e, u, x, y) {
-    var f = function (v) { return +v.toFixed(2); };
-    return e.replace(/([MLAZ])([^MLAZ]*)/g, function (m, k, r) { var n = r.trim() ? r.trim().split(/[\s,]+/).map(Number) : []; if (k === 'Z') return 'Z'; if (k === 'A') return 'A' + [f(n[0] * u), f(n[1] * u), n[2], n[3], n[4], f(n[5] * u + x), f(n[6] * u + y)].join(' '); return k + f(n[0] * u + x) + ' ' + f(n[1] * u + y); });
-  };
   YA.e = function (ura, cls) { return '<svg class="ya ' + (ura ? 'ya-m' : 'ya-k') + (cls ? ' ' + cls : '') + '" viewBox="' + (ura ? '-12 0 12 19.1' : '0 0 12 19.1') + '" aria-hidden="true" focusable="false"><path d="M' + KATA.map(function (p) { return (ura ? -p[0] : p[0]) + ' ' + p[1]; }).join('L') + 'Z"/></svg>'; };
   // 速さの型。hairu＝先に一気に、あとは静かに　te＝人の手の動き
   var hairu = YA.hairu = function (t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return 1 - Math.pow(1 - t, 3); }, te = YA.te = function (t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * t * (10 + t * (6 * t - 15)); };
   // ゆっくり動き出して、長く静かに止まる曲線（4つの値は、CSS の cubic-bezier と同じ）
   YA.kyoku = function (a, b, c, e) { function v(p, q, s) { var r = 1 - s; return 3 * r * r * s * p + 3 * r * s * s * q + s * s * s; } return function (x) { if (x <= 0) return 0; if (x >= 1) return 1; var l = 0, h = 1, m = x; for (var i = 0; i < 18; i++) { m = (l + h) / 2; if (v(a, c, m) < x) l = m; else h = m; } return v(b, e, m); }; };
-  YA.jikan = function (kyori, haba) { return (0.18 + 0.16 * Math.log2(kyori / Math.max(12, haba || 24) + 1)) * 1000; };   // 遠いほど、的が小さいほど、長くかかる
   var ugoki = function () { return window.KS ? KS.ugoki() : !matchMedia('(prefers-reduced-motion:reduce)').matches; };
   YA.ugoki = ugoki;
 
@@ -46,16 +40,16 @@
     function naru(s) { if (sugata === s) return; sugata = s; root.setAttribute('data-futari', s); men.hidden = s === 'shiro'; if (o.kawatta) o.kawatta(s); }
     function koko() { return Z.tate ? { x: Z.g * 0 + W * .5, y: Z.g, u: 5, a: 90 } : { x: Z.g, y: Z.ty, u: Z.s / 19.1, a: 0 }; }
     function hiku(v) { root.style.setProperty('--sen', v.toFixed(4)); }
-    // はじめ：離れて立つ→黒が先に着く→0.4秒あとに緑→止まる→寄る→線
+    // はじめ：黒は、合う場所に立っている→緑が着く→止まる→寄る→線
     function hajime(T) {
-      var K = koko(), u = K.u, A, B;
-      if (Z.tate) { A = { x: W * .74, y: Z.g * .52, u: u, a: 90 }; B = { x: W * .34, y: Z.g + (H - Z.g) * .72, u: u, a: 90 }; }
-      else { A = { x: Z.g * .31, y: H * .8, u: u, a: 0 }; B = { x: Z.g + (W - Z.g) * .7, y: Z.y0 * .74, u: u, a: 0 }; }
-      var k = te((T - 80) / 420), n = te((T - 430) / 470), ko = function (P, v, s) { var c = 1 - v, cx = (P.x + K.x) / 2 + s * Math.abs(P.y - K.y) * .28, cy = (P.y + K.y) / 2 + s * Math.abs(P.x - K.x) * .16; return { x: c * c * P.x + 2 * c * v * cx + v * v * K.x, y: c * c * P.y + 2 * c * v * cy + v * v * K.y, u: u, a: K.a }; };
-      if (T < 1000) kaku(ko(A, n, 1), ko(B, k, -1));
-      else { var z = hairu((T - 1000) / 620); kaku(aida(K, MEN(), z)); }
-      hiku(hairu((T - 1700) / 300));
-      if (T >= 2000) { kaku(MEN()); hiku(1); naru('men'); }
+      var K = koko(), u = K.u, A;
+      if (Z.tate) { A = { x: W * .74, y: Z.g * .52, u: u, a: 90 }; }
+      else { A = { x: Z.g * .31, y: H * .8, u: u, a: 0 }; }
+      var n = te((T - 80) / 520), ko = function (P, v, s) { var c = 1 - v, cx = (P.x + K.x) / 2 + s * Math.abs(P.y - K.y) * .28, cy = (P.y + K.y) / 2 + s * Math.abs(P.x - K.x) * .16; return { x: c * c * P.x + 2 * c * v * cx + v * v * K.x, y: c * c * P.y + 2 * c * v * cy + v * v * K.y, u: u, a: K.a }; };
+      if (T < 640) kaku(ko(A, n, 1), K);
+      else { var z = hairu((T - 640) / 620); kaku(aida(K, MEN(), z)); }
+      hiku(hairu((T - 1340) / 300));
+      if (T >= 1640) { kaku(MEN()); hiku(1); naru('men'); }
     }
     function mato() { var e; if (mado.x !== null) return { x: mado.x, y: mado.y + scrollY, u: YA.TE, a: 0 }; e = Z.te; return { x: e[0], y: e[1] + (e[3] ? scrollY : 0), u: e[2], a: 0 }; }
     // 縮む：黒が先に手元へ。緑は、少しあとから追いついて、同じ1点を指す
@@ -66,8 +60,8 @@
       kaku(f(T - OKURE), f(T)); if (T >= NAGASA + OKURE + 90) { naru('shiro'); if (o.tsuita) o.tsuita(B.x, B.y, mado.x !== null); }
     }
     function hirogaru(T) { var k = hairu(T / 900); kaku(aida(moto, MEN(), k)); if (T >= 900) naru('men'); }
-    // 送りに合わせて縮む（スマホ）。280px ぶんで、頭の印に入る
-    function okuri() { var p = Math.min(1, Math.max(0, scrollY / 280)), e = Z.te, B = { x: e[0], y: e[1] + scrollY, u: e[2], a: 0 }; if (p >= 1) { if (sugata !== 'shiro') naru('shiro'); return; } men.hidden = false; if (p <= 0) { kaku(MEN()); naru('men'); return; } naru('okuri'); var k = p * p * (3 - 2 * p); kaku(aida(MEN(), B, k)); }
+    // スマホ：縮めずに、送りにまかせて流れる。最初の画面を過ぎたら、しまう
+    function okuri() { if (scrollY >= H) { naru('shiro'); return; } if (sugata !== 'men' || !S) kaku(MEN()); naru('men'); }
     function tick(dt, n) { n = n || 1; while (n--) { if (owari) return; t += dt; if (sugata === 'hajime') hajime(t); else if (sugata === 'chijimu') chijimu(t); else if (sugata === 'hirogaru') hirogaru(t); } }
     function mawasu(now) {
       raf = 0; if (owari) return; var dt = mae ? now - mae : 16; mae = now; if (++kazu > 3 && dt > 24) osoi++; if (osoi >= 3 && sugata === 'hajime') { hiku(1); kaku(MEN()); naru('men'); return; }
@@ -87,20 +81,19 @@
     return F;
   };
 
-  /* ── となりの緑の矢印 ── 先に行って待つ。読む人が止まって0.3秒たつと、1回だけ動く。本文の上には乗らない */
+  /* ── となりの緑の矢印 ── 読む人が止まって0.3秒たつと、行き先の左の余白に立つ。動くのは、その余白の中だけで短く1回。字の上は通らない */
   YA.tonari = (function () {
-    var e = null, x = 0, y = 0, raf = 0, A = null, saki = null, hanare = false, machi = 0;
+    var e = null, saki = null, hanare = false;
     function tsukuru() { if (e) return e; e = d.createElement('div'); e.className = 'tonari'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = YA.e(true); d.body.appendChild(e); return e; }
-    function oku(X, Y) { x = X; y = Y; tsukuru().style.transform = 'translate(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px)'; }
-    function mawasu(now) { raf = 0; if (!A) return; if (!A.t) A.t = now; var k = te((now - A.t) / A.L); oku(A.x + (A.X - A.x) * k, A.y + (A.Y - A.y) * k + Math.sin(k * Math.PI) * A.s); if (k < 1) raf = requestAnimationFrame(mawasu); else { A = null; e.removeAttribute('data-ugoku'); if (saki) saki.setAttribute('data-sashita', ''); } }
-    function basho(el) { var r = el.getClientRects()[0] || el.getBoundingClientRect(), u = innerWidth < 700 ? 6 : 12, n = parseFloat(getComputedStyle(el).fontSize) || 17; return [r.left + scrollX - u, r.top + scrollY + r.height / 2 - n * .18, r.height]; }
-    var T = {
-      e: tsukuru, oku: function (X, Y) { tsukuru().setAttribute('data-deta', ''); oku(X, Y); },
-      iku: function (el) { if (!el || hanare) return; if (saki === el && !A) return; var p = basho(el); if (p[0] < 8) return; if (saki) saki.removeAttribute('data-sashita'); saki = el; var hajimete = !e || !e.hasAttribute('data-deta'); tsukuru(); if (hajimete || !ugoki()) { e.setAttribute('data-deta', ''); oku(p[0], p[1]); el.setAttribute('data-sashita', ''); return; } var L = Math.hypot(p[0] - x, p[1] - y); if (L > innerHeight * 1.6) { oku(p[0], p[1] > y ? scrollY - 30 : scrollY + innerHeight + 10); L = Math.hypot(p[0] - x, p[1] - y); } e.setAttribute('data-ugoku', ''); A = { x: x, y: y, X: p[0], Y: p[1], L: YA.jikan(L, p[2]), s: Math.min(24, L * .06), t: 0 }; if (!raf) raf = requestAnimationFrame(mawasu); },
-      naosu: function () { if (saki && !A && !hanare) { var p = basho(saki); oku(p[0], p[1]); } },
+    function oku(x, y) { tsukuru().setAttribute('data-deta', ''); e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }
+    function basho(el) { var r = el.getClientRects()[0] || el.getBoundingClientRect(), u = innerWidth < 700 ? 6 : 8, n = parseFloat(getComputedStyle(el).fontSize) || 17; return [r.left + scrollX - u, r.top + scrollY + r.height / 2 - n * .18]; }
+    return {
+      oku: oku,
+      iku: function (el) { if (!el || hanare) return; var p = basho(el), onaji = saki === el; if (p[0] < 8) return; saki = el; oku(p[0], p[1]); if (!onaji && ugoki() && e.animate) e.firstChild.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.45,0,.2,1)' }); },
+      naosu: function () { if (saki && !hanare) { var p = basho(saki); oku(p[0], p[1]); } },
+      shimau: function () { if (e && !saki) e.removeAttribute('data-deta'); },   // 手元に出たまま、行き先が無いとき
       hanareru: function () { hanare = true; tsukuru().setAttribute('data-hanare', ''); }, modoru: function () { hanare = false; tsukuru().removeAttribute('data-hanare'); saki = null; },
-      hanare: function () { return hanare; }, saki: function () { return saki; }, dispose: function () { cancelAnimationFrame(raf); clearTimeout(machi); if (e) e.remove(); e = null; }
+      hanare: function () { return hanare; }
     };
-    return T;
   })();
 })();

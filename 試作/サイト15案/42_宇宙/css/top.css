@@ -6,14 +6,15 @@
 .t-hero :is(.t-mei,.t-kaki,.t-shita){position:relative}.t-kaki{width:max-content}
 .maru{display:inline-block;position:relative;width:0;color:transparent;white-space:nowrap;-webkit-user-select:none;user-select:none}
 .wa{position:absolute;left:.11em;top:calc(var(--soko,.946em) - var(--wa)/2);width:var(--wa);height:var(--wa);border-radius:50%;pointer-events:none}
-.t-hero .t-shita{display:block;width:fit-content;max-width:calc(var(--dai)*5.36)}.t-soba{max-width:35.6em;word-break:auto-phrase}.t-nani{margin-top:16px}.t-nani .nb{display:inline-block}.t-nani,.t-soba,.t-mei,.t-kaki{cursor:auto}
+.t-hero .t-shita{display:block;width:fit-content;max-width:calc(var(--dai)*5.36)}.t-soba{max-width:37.4em;word-break:auto-phrase}.t-nani{margin-top:16px}.t-nani .nb{display:inline-block}.t-nani,.t-soba,.t-mei,.t-kaki{cursor:auto}
 .t-hero .bo{background:var(--e-ji);color:var(--e-men)}.t-hero .bo:hover{background:#fff;color:#000}
 .t-e canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 /* 絵が無いときの輪と、まん中の光 */
 html:not(.js) .wa,.e-nashi .wa{border:1px solid rgba(242,243,245,.56);background:radial-gradient(circle,#F2F3F5 0 2px,rgba(242,243,245,.3) 3px,transparent 16px)}
+.t-soba,.t-nani>p:not(.t-osu),.t-sumi,.t-te{color:var(--ko-ji);font-weight:500}
 /* すみの文と、手もと */
 .t-sumi,.t-te{position:absolute;font-size:.8125rem;line-height:1.7}
-.t-sumi{top:calc(var(--a) + 24px);left:calc(100% - var(--x) - 17.2em);white-space:nowrap;pointer-events:none}.t-sumi span{display:block}.t-sumi b{font:400 1em/1 var(--su);font-feature-settings:"tnum";letter-spacing:.01em;margin:0 .12em;font-weight:300;font-size:1.06em}
+.t-sumi{top:calc(var(--a) + 24px);left:calc(100% - var(--x) - 13.8em);white-space:nowrap;pointer-events:none}.t-sumi span{display:block}.t-sumi b{font:400 1em/1 var(--su);font-feature-settings:"tnum";letter-spacing:.01em;margin:0 .12em;font-weight:500;font-size:1.06em}
 .t-te{right:var(--x);top:calc(var(--py,0)*1px + var(--pr,0)*.94px);text-align:right;opacity:0;transition:opacity .9s}.t-te[data-on]{opacity:1}:is(html:not(.js),.e-nashi) :is(.t-te,.t-sumi){display:none}html:not(.js)[data-p=index] .a{background:var(--e-men)}
 .t-te button{min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.45em;transition:text-decoration-thickness .2s}.t-te button:hover{text-decoration-thickness:2px}.t-kazu{min-height:1.7em;display:flex;gap:0 .9em;justify-content:flex-end;align-items:center}.t-kazu button{min-height:32px}.t-kazu .nb{display:inline-block}
 .t-hero :focus-visible,.t-soudan :focus-visible,.n :focus-visible,.z :focus-visible,html[data-p=index]:not([data-menyu]):is(:not([data-okutta]),[data-kuro]) .a :focus-visible{outline-color:#9CC7FF}

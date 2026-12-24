@@ -2,7 +2,7 @@
 :root{--sumi-sen:2.5px;--ma:10px;--ser:"Shippori Antique","Noto Sans JP","Noto Sans CJK JP",sans-serif}
 .t-hero{--k:min(9.7vw,15.6svh,188px);display:grid;grid-template:"dai koma" 1fr "dai shita" auto/minmax(0,1fr) clamp(396px,30vw,560px);gap:20px 40px;min-height:max(100svh,640px);padding:calc(var(--a) + 14px) 24px 24px var(--x);align-content:stretch;touch-action:pan-y}
 .t-e canvas,.t-e .oo,.t-e img{position:absolute;inset:0;width:100%;height:100%}.t-e img{object-fit:cover;object-position:50% 45%}
-.t-e i{position:absolute;left:0;top:0;background:var(--sumi);transform-origin:0 0;will-change:transform}
+.t-e{mask:linear-gradient(transparent var(--a),#000 calc(var(--a) + 36px))}.t-e i{position:absolute;left:0;top:0;background:var(--sumi);transform-origin:0 0;will-change:transform}
 .t-dai{grid-area:dai;position:relative;z-index:2;pointer-events:none}
 .t-mei{font-size:.875rem;line-height:1.7;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff}
 .t-kaki{display:inline-block;width:fit-content;font-size:calc(var(--k)*.262);line-height:1.4;padding:.24em .5em .28em .62em;margin-top:4px;background:#fff;border:var(--sumi-sen) solid var(--sumi)}
@@ -50,7 +50,7 @@ html:not(.js) .a{background:var(--ji)}
 .p-fomu{display:grid;gap:18px;margin-top:30px}.p-fomu label{margin-bottom:-8px;font-size:.9375rem;line-height:1.6}.p-fomu textarea{display:block;width:100%;min-height:62px;field-sizing:content;padding:14px 4px 10px;border:0;border-bottom:3px solid var(--sumi);background:none;font:400 clamp(1rem,1.4vw,1.25rem)/1.7 var(--ser);resize:none;overflow:hidden;word-break:auto-phrase}.p-era{display:flex;gap:var(--ma)}.p-era button{min-height:48px;padding:6px 20px;border:var(--sumi-sen) solid var(--sumi);font-weight:700;background:#fff}.p-era button[aria-pressed=true]{background:var(--sumi);color:#fff}.p-fomu .t-chuu{font-size:.8125rem;line-height:1.8}
 .p-kami{position:relative;aspect-ratio:1200/1700;background:#fff;outline:1px solid var(--sen)}.p-kami :is(img,canvas){position:absolute;inset:0;width:100%;height:100%}html:not(.js) .p-fomu,[data-shizuka] .p-fomu{display:none}
 /* だれか */
-#about{padding-top:clamp(96px,13vw,200px)}.t-hito{margin-top:clamp(40px,5vw,72px);grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(32px,6vw,96px)}.t-hito .t-sha{max-width:420px;border:4px solid var(--sumi)}
+#about{padding-top:clamp(96px,13vw,200px)}.t-hito{margin-top:clamp(40px,5vw,72px);grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(32px,6vw,96px)}.t-hito .t-sha{max-width:420px}
 /* 読めるもの */
 .t-futatsu{gap:var(--ma)}.t-futatsu a{border:var(--sumi-sen) solid var(--sumi);padding:22px 24px}.t-futatsu a:hover{background:var(--sumi);color:#fff}.t-junban li{border-top:3px solid var(--sumi)}
 /* 相談と、終わり */

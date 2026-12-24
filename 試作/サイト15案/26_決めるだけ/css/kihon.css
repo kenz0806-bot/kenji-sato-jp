@@ -168,3 +168,4 @@ a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::
 /* 題の終わりの字を、黄色いキーの飾りに重ねない */
 @media (min-width:900px){.d-atama>.d-dai{max-width:calc(100% - 215px)}}
 @media (max-width:560px){.d-atama::before{inset:-30px 0 30px}}
+.d-atama .b-chu{color:var(--sumi)}

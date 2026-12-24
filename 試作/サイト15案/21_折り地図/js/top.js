@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var W = window, D = document, H = D.documentElement, KS = W.KS, ORI = W.ORI, $ = function (s) { return D.querySelector(s); };
-  var maku = $('.maku'), butai = $('.butai'), mon = $('.maku-mon'), kami = $('#nittei'), tsu = $('.maku-tsumami'), ba = $('.maku-tsutsumi'), e = $('.n-e'), erabu = $('#kessan'), ji = $('.n-ban-ji'), S = null, R = 1, d = null, okuri = false, haba = 0, tameshi = null;
+  var maku = $('.maku'), butai = $('.butai'), mon = $('.maku-mon'), kami = $('#nittei'), tsu = $('.maku-tsumami'), ba = $('.maku-tsutsumi'), e = $('.n-e'), erabu = $('#kessan'), ji = $('.n-ban-ji'), S = null, R = 1, d = null, okuri = false, haba = 0;
 
   /* ---- 刷る：決算月が決まれば、12か月と、すべての日付が決まる ---- */
   function semai() { return innerWidth < 1200; }
@@ -40,35 +40,34 @@
   function yarinaosu() { var y = scrollY; H.classList.toggle('hira', !KS.ugoki()); if (KS.ugoki() && !S) location.reload(); else if (S) { S.hakaru(); scrollTo(0, y); } }
   var yomu = function () { var g = getComputedStyle(kami), v = function (n) { return g.getPropertyValue(n).trim(); }; return { retsu: +v('--retsu'), dan: +v('--dan'), muki: v('--muki'), atsu: sha === 4 ? undefined : atsu() }; };
   S = ORI.hiraku({
-    butai: butai, tsutsumi: ba, kami: kami, tsumami: tsu, iro: ORI.IRO, kata: yomu, hayasa: 4.2,
+    butai: butai, tsutsumi: ba, kami: kami, tsumami: tsu, iro: Object.assign({ suke: .85 }, ORI.IRO), kata: yomu, hayasa: 4.2,
+    // ひらく途中の横長の紙は、月が進むほど上がる向きに。縦長の紙は、まっすぐに近づける。字は平らになってから濃く、白い折り目は、ひらくほど地の色へ
+    mawasu: function (p, k) { var m = k.oku(p).M[0], a = Math.atan2(m[1], m[0]) * 180 / Math.PI; return k.yoko ? -.7 * (90 + a) * ORI.nameraka(.1, .4, p) : (15 * (1 - ORI.nameraka(.6, 1, p)) - a) * ORI.nameraka(.03, .2, p); },
+    koi: function (p) { return ORI.lerp(innerWidth < innerHeight ? ORI.lerp(.1, .72, ORI.nameraka(.08, .34, p)) : .1, 1, ORI.nameraka(.92, .998, p)); }, sure: function (p) { return ORI.lerp(1, .2, ORI.nameraka(.01, .16, p)); },
     kawatta: function (p) {
       if (okuri) scrollTo(0, Math.round(p * R));
       // 紙が、文字の上へひろがる。覆われた文字は、もう触れない
-      var o = 1 - ORI.nameraka(.16, .5, Math.max(p, scrollY / R)); mon.style.opacity = o; mon.style.visibility = o <= 0 ? 'hidden' : ''; H.classList.toggle('susunda', p > .4); tsu.style.setProperty('--fuda', Math.max(0, 1 - p / .03).toFixed(2)); butai.style.setProperty('--kura', ORI.nameraka(.1, .8, p).toFixed(3));
+      var o = 1 - ORI.nameraka(.16, .5, Math.max(p, scrollY / R)); mon.style.opacity = o; mon.style.visibility = o <= 0 ? 'hidden' : ''; H.classList.toggle('susunda', p > .4); tsu.style.setProperty('--fuda', Math.max(0, 1 - p / .03).toFixed(2));
     },
     owatta: function (p) { okuri = false; fuda(); },
-    shin: { hiita: function (p) { tameshi = null; okuri = false; scrollTo(0, Math.round(p * R)); }, hanashita: function (a) { okuru(a ? 1 : 0, 5); }, oshita: function () { if (S.p < .5) okuru(1); }, oku: function (p) { okuru(p, 8); } }
+    shin: { hiita: function (p) { okuri = false; scrollTo(0, Math.round(p * R)); }, hanashita: function (a) { okuru(a ? 1 : 0, 5); }, oshita: function () { if (S.p < .5) okuru(1); }, oku: function (p) { okuru(p, 8); } }
   });
   if (!S) { hira(); return; }
-  function okuru(p, w) { tameshi = null; okuri = true; S.mokuhyou(p, w || (p ? 3.6 : 4.6)); tsu.setAttribute('aria-expanded', String(p > .5)); }
-  function kaeru() { tameshi = null; okuri = false; }
+  function okuru(p, w) { okuri = true; S.mokuhyou(p, w || (p ? 3.6 : 4.6)); tsu.setAttribute('aria-expanded', String(p > .5)); }
+  function kaeru() { okuri = false; }
   ['wheel', 'touchstart'].forEach(function (n) { addEventListener(n, function (x) { if (!x.target.closest || !x.target.closest('.tsumami')) kaeru(); }, { passive: true }); });
   addEventListener('keydown', function (x) { if (/^(Page|Arrow|Home|End| )/.test(x.key) && x.target !== tsu) kaeru(); });
-  addEventListener('scroll', function () { if (okuri || tsu.classList.contains('nigiri')) return; if (scrollY > 2) tameshi = null; if (!tameshi) S.mokuhyou(ORI.hasami(scrollY / R, 0, 1), 9.5); }, { passive: true });
+  addEventListener('scroll', function () { if (okuri || tsu.classList.contains('nigiri')) return; S.mokuhyou(ORI.hasami(scrollY / R, 0, 1), 9.5); }, { passive: true });
   function hakaru() { R = innerHeight * 1.2; tsu.classList.add('ugoku'); if (S.hakaru() !== false) fuda(); ba.style.visibility = 'hidden'; }
   addEventListener('resize', function () { if (innerWidth === haba && semai()) return; var a = semai() !== (haba < 1200); haba = innerWidth; if (a) suru(); hakaru(); S.suru(); });
   // 幕のあいだは、頭の帯を敷かない（紙が主役）。紙が上へ動き始めたら、字が重ならないように、すぐ敷く
   var owari = null; function obi() { var a = maku.getBoundingClientRect().bottom < innerHeight - 1; if (a !== owari) { owari = a; H.classList.toggle('makuato', a); } } addEventListener('scroll', obi, { passive: true }); obi();
   if ('IntersectionObserver' in W) new IntersectionObserver(function (E) { S.miseru(E[0].isIntersecting); }).observe(butai);
 
-  /* ---- 幕開け：角がひとりでに少し引かれて、また静かにたたまれる（引けることが、見て分かる）。触ったら、すぐ譲る ---- */
+  /* ---- 幕開け：包みは、たたんだまま待つ。送る・引く・押すで、はじめてひらく ---- */
   (D.fonts && D.fonts.ready ? Promise.race([D.fonts.ready, new Promise(function (y) { setTimeout(y, 900); })]) : Promise.resolve()).then(function () {
-    haba = innerWidth; hakaru(); if (scrollY > 4) { S.oku(ORI.hasami(scrollY / R, 0, 1)); return; } S.kaku(true); if (!W.__manual) makuake();
+    haba = innerWidth; hakaru(); if (scrollY > 4) { S.oku(ORI.hasami(scrollY / R, 0, 1)); return; } S.kaku(true);
   });
-  function makuake() {
-    tameshi = { t: 0, n: 0 }; ORI.ugokasu(function (dt) { var m = tameshi; if (!m) return false; m.t += dt; if (m.n === 0 && m.t > .12) { m.n = 1; S.mokuhyou(.07, 4.2); } if (m.n === 1 && m.t > .86) { m.n = 2; S.mokuhyou(0, 4.4); } if (m.t > 2.4) { tameshi = null; return false; } });
-  }
-  W.addEventListener('pointerdown', function () { if (tameshi) { tameshi = null; if (scrollY < 4 && !tsu.classList.contains('nigiri')) S.mokuhyou(0, 5); } }, true);
   D.addEventListener('ks:ugoki', yarinaosu);
-  W.__oru = { S: S, okuru: okuru, makuake: makuake, R: function () { return R; } }; W.__ready = true;
+  W.__oru = { S: S, okuru: okuru, R: function () { return R; } }; W.__ready = true;
 })();

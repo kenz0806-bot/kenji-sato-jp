@@ -3,21 +3,21 @@
 
 /* ───────── 光 ─────────
    壁の上に直に置く。親に z-index・transform・opacity・filter を付けない。
-   ふちのぼけは、光の来る側が細く、遠い側が太い。壁の凹凸は --bx --by で壁に合わせてある（js/gyoumu.js） */
+   ふちのぼけは、光の来る側が細く、遠い側が太い */
 .hk {
   position: absolute; margin: 0 !important; z-index: -1; pointer-events: none; inset: var(--ue, 0px) var(--migi, 0px) var(--shita, 0px) var(--hida, 0px);
   --pl: 3px; --pr: 13px; --pt: 4px; --pb: 8px;
-  mix-blend-mode: screen; mix-blend-mode: plus-lighter; box-shadow: 0 0 var(--ko, 100px) rgb(91 153 128 / .2);      /* まわりの壁へこぼれる明かり */
+  mix-blend-mode: screen; mix-blend-mode: plus-lighter; box-shadow: 0 0 var(--ko, 100px) rgb(120 213 207 / .05);      /* まわりの壁へこぼれる明かり */
 }
 .hk::before {
   content: ""; position: absolute; inset: 0;
-  background: radial-gradient(130% 190% at 0 0, #fff 30%, #f3f3f3), url(../img/hidari.webp) var(--bx, 0) var(--by, 0) / 640px, var(--hi-g-dai); background-blend-mode: multiply;
+  background: var(--hi-g-dai); background-blend-mode: multiply;
   --mk: linear-gradient(90deg, #0000001a calc(var(--pl) * .2), #00000080 calc(var(--pl) * .5), #000000e6 calc(var(--pl) * .78), #000 var(--pl), #000 calc(100% - var(--pr)), #000000e6 calc(100% - var(--pr) * .78), #00000080 calc(100% - var(--pr) * .5), #0000001a calc(100% - var(--pr) * .2)), linear-gradient(#0000001a, #00000080 calc(var(--pt) * .5), #000 var(--pt), #000 calc(100% - var(--pb)), #00000080 calc(100% - var(--pb) * .5), #0000001a);
   -webkit-mask: var(--mk); mask: var(--mk); -webkit-mask-composite: source-in; mask-composite: intersect;
 }
-.hk.m { --pl: 13px; --pr: 3px; box-shadow: 0 0 var(--ko, 100px) rgb(156 93 112 / .2); } .hk.m::before { background-image: radial-gradient(130% 190% at 100% 0, #fff 30%, #f3f3f3), url(../img/migi.webp); background-color: var(--hi-m-dai); }
+.hk.m { --pl: 13px; --pr: 3px; box-shadow: 0 0 var(--ko, 100px) rgb(247 163 180 / .05); } .hk.m::before { background-color: var(--hi-m-dai); }
 /* 光の中の字は墨 */
-.sumi, .kaidan a { --ji: var(--sumi); --ji2: var(--sumi2); --sen: var(--sen-iro); --waku: var(--sumi); --shirushi-g: #17513f; --shirushi-m: #6b2340; color: var(--ji); }
+.sumi, .kaidan a { --ji: var(--sumi); --ji2: var(--sumi2); --sen: var(--sen-iro); --waku: var(--sumi); --shirushi-g: #0f5a58; --shirushi-m: #8a2340; color: var(--ji); }
 
 /* 開いたとき：2つの光は、はじめから壁にある。左右にずれた所から寄って合う。字は動かず、最初の1コマから光の中で読める */
 @keyframes kuru-g { from { translate: calc(var(--kuru, var(--r)) * -1) 0; } }
@@ -114,7 +114,7 @@ h-n { white-space: nowrap; }      /* 途中で折らない所の印（書き出�
 .a[open] > summary > .hk.g { right: 0; } .a[open] > summary > .hk.m { left: 0; }
 .a > summary > .a-n { transition: color .2s .06s; } .a[open] > summary { --ji2: var(--hai); --waku: var(--sumi); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); } .a[open] > summary > .a-n { color: var(--sumi); }
 .a[open] > summary::before, .a[open] > summary::after { mix-blend-mode: multiply; }
-.a-naka { --ji: var(--sumi); --ji2: var(--hai); --sen: var(--sen-shiro); --waku: var(--sumi); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); color: var(--ji); background: var(--shiro) url(../img/shiro.webp) 0 0 / 640px; padding: 24px calc(var(--r) * 4.5) 54px !important; }
+.a-naka { --ji: var(--sumi); --ji2: var(--hai); --sen: var(--sen-shiro); --waku: var(--sumi); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); color: var(--ji); background: var(--shiro); padding: 24px calc(var(--r) * 4.5) 54px !important; }
 .a-naka > .r-toi { font-size: clamp(20px, 1.8vw, 25px); line-height: 1.6; }
 .dk-mae { padding-bottom: 60px; font-size: 18px; } .dk-mae > * { max-width: 720px; }
 .dk-ato { margin-top: 48px; padding: 60px calc(var(--r) * 4.5) 66px; } .dk-ato > .b-id:first-child + .b-dl, .dk-ato > :is(.b-dl, .b-toi):first-child { border-top: 0; margin-top: 0; } .hon .b-kubari { border-bottom: 1px solid var(--sen); }
@@ -139,7 +139,7 @@ h-n { white-space: nowrap; }      /* 途中で折らない所の印（書き出�
 .toi summary::before, .toi summary::after { right: 24px; top: 41px; mix-blend-mode: normal; }
 @media (hover: hover) { .toi summary:hover > .hk.g { transform: scaleX(.022); } .toi summary:hover > .hk.m { transform: scaleX(.022); } }
 .toi [open] > summary { color: var(--sumi); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); --waku: var(--sumi); } .toi [open] > summary > .hk { transform: none; } .toi [open] > summary::before, .toi [open] > summary::after { mix-blend-mode: multiply; }
-.toi .t-naka { --ji: var(--sumi); --ji2: var(--hai); --sen: var(--sen-shiro); --waku: var(--sumi); color: var(--ji); margin-inline: -24px; padding: 14px 60px 36px 24px; background: var(--shiro) url(../img/shiro.webp) 0 0 / 640px; }
+.toi .t-naka { --ji: var(--sumi); --ji2: var(--hai); --sen: var(--sen-shiro); --waku: var(--sumi); color: var(--ji); margin-inline: -24px; padding: 14px 60px 36px 24px; background: var(--shiro); }
 
 /* ───────── 人 ───────── */
 .hi { display: flex; align-items: flex-end; gap: 18px; margin-top: 36px; font-size: 15px; line-height: 1.7; } .hi img { display: block; width: 108px; height: auto; } .hi p { display: grid; margin: 0; } .hi p a { font-size: 18px; min-height: 44px; display: inline-flex; align-items: center; text-decoration-color: var(--sen); } .hi p > span:first-child { font-size: 14px; }
@@ -194,7 +194,7 @@ a[data-pdf] > .owari { padding-right: 50px; } a[data-pdf] > .owari::after { cont
   /* 分担：題を上に、2つの光を左右に */
   .a-kashira { font-size: 15px; } .a-kashira span { display: block; } .a-kashira span + span { text-align: right; } .a-kashira b { display: block; font-size: 17px; } .a-kashira small { font-size: 14px; } .awase li { margin-top: 14px; } .a-kumi, .awase li:first-child .a-kumi { text-align: left; margin: 12px 0 0; padding: 6px 0 0; }
   .a > summary, .a-summary { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 0; } .a > summary > .a-n, .a-summary > .a-n { grid-column: 1 / -1; grid-row: 1; width: 100%; text-align: left; padding: 10px 40px 8px 2px; } .a-n strong { font-size: 19px; } .a-g .nb, .a-m .nb { white-space: normal; } .a > summary > .a-g, .a > summary > .a-m, .a-summary > .a-g, .a-summary > .a-m { grid-row: 2; padding: 12px 14px 14px; font-size: 15px; } .a-summary > .a-m, .a > summary > .a-m { grid-column: 2; } .a > summary > .a-g, .a-summary > .a-g { grid-column: 1; }
-  .a > summary, .a-summary { --t: 0px; } .a > summary > .hk.g, .a > summary > .hk.m, .a-summary > .hk.g, .a-summary > .hk.m { grid-row: 2; position: relative; inset: auto; height: 100%; } .a .hk.g { grid-column: 1; margin-right: 4px !important; width: calc(100% - 3px); } .a .hk.m { grid-column: 2; margin-left: 3px !important; width: calc(100% - 3px); } .a[open] > summary > .hk { grid-column: 1 / -1; width: 100%; margin: 0 !important; right: auto; left: auto; } .a[open] > summary > .a-n { color: var(--ji); --ji: var(--ji-shiro); --ji2: var(--hai-kabe); } .a > summary::before, .a > summary::after { left: auto; right: 6px; bottom: auto; top: 26px; mix-blend-mode: normal !important; --shirushi-g: #83c7ae; --shirushi-m: #d68fab; }
+  .a > summary, .a-summary { --t: 0px; } .a > summary > .hk.g, .a > summary > .hk.m, .a-summary > .hk.g, .a-summary > .hk.m { grid-row: 2; position: relative; inset: auto; height: 100%; } .a .hk.g { grid-column: 1; margin-right: 4px !important; width: calc(100% - 3px); } .a .hk.m { grid-column: 2; margin-left: 3px !important; width: calc(100% - 3px); } .a[open] > summary > .hk { grid-column: 1 / -1; width: 100%; margin: 0 !important; right: auto; left: auto; } .a[open] > summary > .a-n { color: var(--ji); --ji: var(--ji-shiro); --ji2: var(--hai-kabe); } .a > summary::before, .a > summary::after { left: auto; right: 6px; bottom: auto; top: 26px; mix-blend-mode: normal !important; --shirushi-g: #86e0da; --shirushi-m: #fbb0bf; }
   .a-naka { padding: 12px 18px 30px !important; } .hyoumen { margin: 84px 10px 0; padding: 42px 20px 48px; } .dk-ato { margin: 30px -10px 0; padding: 42px 20px 46px; } .dk-mae { padding-bottom: 30px; font-size: 16px; }
 
   .bm-gyo .gyo { min-height: 64px; font-size: 19px; } .hiro .bm-gyo, .hk-gyo { columns: 1; } .gyo { margin-inline: -10px; padding-inline: 10px; } .toi summary { margin-inline: -10px; padding: 21px 44px 20px 10px; font-size: 18px; } .toi summary::before, .toi summary::after { right: 10px; top: 35px; } .toi .t-naka { margin-inline: -10px; padding: 10px 14px 28px 10px; }

@@ -1,11 +1,11 @@
-// 頭・メニュー・足と、下層の頭に立つ大きな形。全部のページに同じ決まりで入る（共通/kakidashi.mjs が呼ぶ）
+// 頭・メニュー・足。全部のページに同じ決まりで入る（共通/kakidashi.mjs が呼ぶ）
 import { readFileSync, writeFileSync } from 'node:fs';
 import * as T from './kotoba.mjs';
-import { KATACHI, PAGE, d as michi, chiisai, hani } from './katachi.mjs';
+import { PAGE, chiisai } from './katachi.mjs';
 
 export const an = {
   no: '27', na: '二つの矢印', dai: T.tsuduki,
-  mie: '白い面に、巨大な緑の形と、太い黒の題。縁の線どおりに、題の色が白と黒に切り替わる。',
+  mie: '緑と黒の2つの矢印が文の同じ1点で合い、広がって画面を2つに割る。縁の線どおりに、題の色が切り替わる。',
   themeColor: '#ffffff', colorScheme: 'light',
   bg: '#fff}</style>\n<link rel="preload" href="moji/midashi.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="expect" href="#menyu" blocking="render">\n<style>html{background:#fff',
   fonts: ['https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;700&family=Schibsted+Grotesk:wght@700&display=swap'],
@@ -19,19 +19,9 @@ T.uri.gyoumu.forEach((g, i) => { KOTOBA['g' + (i + 1)] = g[2].join(''); KOTOBA['
 try { const f = new URL('../index.html', import.meta.url), t = readFileSync(f, 'utf8'), u = t.replace(/<!--k:(\w+)-->[\s\S]*?<!--\/k-->/g, (m, k) => KOTOBA[k] === undefined ? m : `<!--k:${k}-->${KOTOBA[k]}<!--/k-->`); if (u !== t) writeFileSync(f, u); } catch (e) { /* index.html がまだ無いとき */ }
 
 const NAV = [['services', '業務内容'], ['about', '事務所について'], ['journal', '代表ノート'], ['auditor', '社外監査役']];
-const N = x => +x.toFixed(4);
 // 事務所の印。先端の合った2つの矢印
 export const SHIRUSHI = '<svg class="shirushi" viewBox="-12 0 24 19.1" aria-hidden="true" focusable="false"><path class="s-m" d="M0 0L0 17L-3.9 13.3L-6.3 19.1L-9 18L-6.6 12.2L-12 12Z"/><path class="s-k" d="M0 0L0 17L3.9 13.3L6.3 19.1L9 18L6.6 12.2L12 12Z"/></svg>';
 
-// 下層の頭に立つ大きな形。高さ＝画面の高さ×2.0×√(字数÷いちばん多いページの字数)、先端の列＝節の数、高さは上から36%
-const JI = { contact: 1254 }, TOKUBETSU = {};
-export function ookii(p, H, o = {}) {
-  const na = (PAGE[p.name] || ['none'])[0]; if (!KATACHI[na] || !KATACHI[na].length) return '';
-  const max = Math.max(...Object.values(H.P).filter(q => q.shurui !== 'top' && q.name !== 'contact').map(q => q.jisuu)), ji = JI[p.name] || p.jisuu, h = hani(na), takasa = Math.max(h[3] - h[1], (h[2] - h[0]) * .62);
-  const k = 2 * Math.sqrt(ji / max) / takasa, t = { ...(PAGE[p.name][1] || {}), ...o };
-  const L = 62, moto = KATACHI[na].flatMap(q => q.p || [[q.c[0] - q.R, q.c[1] - q.R], [q.c[0] + q.R, q.c[1] + q.R]]), X = moto.map(a => a[0]), Y = moto.map(a => a[1]), c = v => Math.max(-L, Math.min(L, v)), x = c(Math.min(...X)), y = c(Math.min(...Y)), w = c(Math.max(...X)) - x, hh = c(Math.max(...Y)) - y;
-  return `<div class="ookii" aria-hidden="true" data-katachi="${na}" style="--n:${t.n ?? p.sections.length};--uk:${N(k * (t.k || 1))};--bx:${N(x)};--by:${N(y)};--bw:${N(w)};--bh:${N(hh)}${t.y ? `;--ky:${t.y}` : ''}${t.sn !== undefined ? `;--sn:${t.sn}` : ''}"><svg viewBox="${N(x)} ${N(y)} ${N(w)} ${N(hh)}" focusable="false"><path d="${michi(KATACHI[na])}"/></svg></div>`;
-}
 // そのページの形を、小さく。一覧・メニュー・次のページに使う
 export const ko = (n, cls = 'ko') => n === '404' || !PAGE[n] || PAGE[n][0] === 'none' ? '' : chiisai(PAGE[n][0], cls);
 
@@ -45,8 +35,7 @@ ${NAV.map(([n, t]) => `<li>${H.link(n, `<span>${t}</span>`, { at: { 'aria-curren
 </ul></nav>
 <a class="ten-menyu" href="#menyu" role="button" aria-expanded="false" aria-controls="menyu"><span class="tm-sen" aria-hidden="true"><i></i><i></i></span><span class="tm-a">メニュー</span><span class="tm-b">閉じる</span></a>
 <a class="tobira" href="contact.html#form" data-p="contact"${p.name === 'contact' ? ' aria-current="page"' : ''}><span><span class="nb">お問い</span><span class="nb">合わせ</span></span></a>
-</header>
-${top ? '<div class="men" id="men" aria-hidden="true"></div>' : ookii(p, H)}`;
+</header>${top ? '\n<div class="men" id="men" aria-hidden="true"></div>' : ''}`;
 }
 
 export function menyu(p, H) {

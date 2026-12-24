@@ -1,6 +1,6 @@
 // トップの動き。沈んだ深さと、跳んだ高さは、いつも同じ長さ
 import { Ami, Noru, G, sokudo, egaku } from './net.js';
-import { butai, TAKE, ATSU } from './solids.js';
+import { butai, ookisa, TAKE, ATSU } from './solids.js';
 
 const d = document, root = d.documentElement, $ = (s, o = d) => o.querySelector(s), $$ = (s, o = d) => [...o.querySelectorAll(s)];
 const KS = window.KS || { ugoki: () => !matchMedia('(prefers-reduced-motion: reduce)').matches }, yuke = () => KS.ugoki();
@@ -38,18 +38,18 @@ const basho = (() => {
   };
 })();
 
-/* ─────────── 最初の1枚：会社が網に落ちて、同じだけ跳ぶ ─────────── */
+/* ─────────── 最初の1枚：会社が網に落ちて、同じだけ跳んで、宙で止まる ─────────── */
 const sora = (() => {
   const canvas = $('#sky'), sorE = $('#sora'), bot = $('#kaisha'), dai = $('.dai'), soba = $('.soba'), shita = $('.shita'), verb = $('#kotae .ln:last-child'); if (!canvas) return null;
-  let B = null, ami, kai = [], W, H, u, q, han, xc, sx, sy, mu, my, T, jikan = 0, hajimari = true, m = 0, mm = 0, mieru = true, yubi = null, osoi = 0, tonda = false, FUKASA = 6;   // 幕開けで沈む深さ（＝跳ぶ高さ）。跳んでも、上の一文に届かない深さまで
-  const FU = 11 * DO, S = 1.5;                                     // 見おろす角、重みの沈み
+  let B = null, ami, kai = [], W, H, u, q, han, xc, sx, sy, mu, my, T, jikan = 0, hajimari = true, m = 0, mm = 0, mieru = true, yubi = null, osoi = 0, tonda = false, UKI = 3.4, UKI2 = 3.4;   // 沈む深さ（＝跳んで止まる高さ）。上の一文に届かない所まで。UKI2 は、見上げた時の高さ
+  const FU = 11 * DO, S = 1.5;                                     // 見おろす角、置き場所の底（平らな網から下へ）
   function hiroge() {
-    W = root.clientWidth; H = canvas.clientHeight || takai(); const r = bot.getBoundingClientRect(), y = r.top + scrollY; if (!r.width) return; u = r.width / 17.6; sx = r.left + r.width / 2; const yn = y + r.height - S * u; FUKASA = hasami((r.top - soba.getBoundingClientRect().bottom - 10) / (.99 * u) - S - .15, 2.4, 6);
+    W = root.clientWidth; H = canvas.clientHeight || takai(); bot.style.transform = ''; const r = bot.getBoundingClientRect(), y = r.top + scrollY; if (!r.width) return; const ko = kazu('--ko'); u = r.width / 17.6 / ko; sx = r.left + r.width / 2; const yn = y + r.height - S * u; UKI = hasami((r.top - soba.getBoundingClientRect().bottom - (tate() ? 12 + (1 - ko) * 8.5 * u : 24)) / (.98 * u) - S, 1.2, kazu('--uki')); bot.style.transform = `translateY(${(-(UKI + S) * .98 * u).toFixed(1)}px)`;
     const h2 = tate() ? { w: 30, d: 20, m: .5 } : { w: 40, d: 20, m: .5 }; xc = tate() ? (sx - W / 2) / u : (sx - W / 2) / u;
     q = q || Math.min(2, devicePixelRatio || 1);
-    if (!B || !han || han.w !== h2.w) { if (B && han.w !== h2.w) { osamaru(); return; } han = h2; ami = new Ami(han.w, han.d, han.m); try { B = B || butai(canvas, han); } catch (e) { console.error(e); B = null; } if (!B) return; kai = B.ji.map((j, i) => new Noru({ s: S, i, x: xc + j.x, z: 0, hw: j.hw, hd: ATSU / 2, vy: 0, ro: 0, rv: 0 })); ami.oshi = kai; moji(); }
-    kai.forEach((k, i) => { k.x = xc + B.ji[i].x; }); T = [xc, TAKE / 2 - S, 0]; sy = yn - T[1] * u * Math.cos(FU); B.hiroge(W, H, q);
-    const mT = $('.m1').getBoundingClientRect().top - $('#message').getBoundingClientRect().top - 20; mu = Math.min(tate() ? W / 22 : u * .92, (mT - kazu('--bar') - 16) / 10.2); my = Math.min(H * (tate() ? .33 : .285), mT - 5.6 * mu);   // 見上げるとき、言葉の上に収まる大きさと高さ
+    if (!B || !han || han.w !== h2.w) { if (B && han.w !== h2.w) { osamaru(); return; } han = h2; ookisa(ko); ami = new Ami(han.w, han.d, han.m); try { B = B || butai(canvas, han); } catch (e) { console.error(e); B = null; } if (!B) return; kai = B.ji.map((j, i) => new Noru({ s: -UKI, tome: true, i, x: xc + j.x, z: 0, hw: j.hw, hd: ATSU / 2, vy: 0, ro: 0, rv: 0 })); ami.oshi = kai; moji(); }
+    kai.forEach((k, i) => { k.x = xc + B.ji[i].x; k.s = -UKI; if (k.jou === 'yasumi') k.y = UKI; }); T = [xc, 2.74, 0]; sy = yn - T[1] * u * Math.cos(FU); B.hiroge(W, H, q);
+    const mT = $('.m1').getBoundingClientRect().top - $('#message').getBoundingClientRect().top - 20; const aki = mT - kazu('--bar') - 26, mu0 = tate() ? W / 22 : u * .92; UKI2 = hasami(aki / mu0 - TAKE - 2.7, Math.min(1.5, UKI), UKI); const zen = UKI2 + TAKE + 2.7; mu = Math.min(mu0, aki / zen); my = mT - (aki - zen * mu) / 2 - (2.7 + T[1] * .97) * mu;   // 見上げるとき、会社も網も、言葉の上に収まる大きさと高さ
   }
   /* シートの上の数字。どれも、このサイトに出てくる数 */
   function moji() {
@@ -57,20 +57,20 @@ const sora = (() => {
     const kz = '40449 2027 30 60 9 22 45 3 6 12 2026 4 31 24 17 80 64 13 21 44 51 28 41 8 90 14'.split(' '); let i = 0, s = 11; for (let n = 0; n < 200 && i < kz.length; n++) { s = (s * 73 + 41) % 1009; const cx = s % (han.w / 2.5), cz = (s * 7) % han.d; x.fillText(kz[i], (cx + 1) * 2.5 * k - k * .3, (cz + .54) * k); i++; }
     B.moji(c);
   }
-  function osamaru() { root.classList.remove('mada'); for (const k of kai) { k.y = -S; k.v = 0; k.on = true; k.jou = 'yasumi'; k.ro = k.rv = 0; } ami.shizumeru(120); ami.men(B.H); hajimari = false; jikan = 9; }
-  function otosu() { root.classList.add('mada'); ami.h.fill(0); ami.v.fill(0); jikan = 0; hajimari = true; kai.forEach((k, i) => { k.otosu(7 + i * .5); k.hazumu = FUKASA; k.ro = k.rv = 0; }); hataraku(ippo); }
+  function osamaru() { root.classList.remove('mada'); for (const k of kai) { k.y = UKI; k.v = 0; k.on = true; k.jou = 'yasumi'; k.ro = k.rv = 0; } ami.shizumeru(120); ami.men(B.H); hajimari = false; jikan = 9; }
+  function otosu() { root.classList.add('mada'); ami.h.fill(0); ami.v.fill(0); jikan = 0; hajimari = true; kai.forEach((k, i) => { k.otosu(7 + i * .5); k.hazumu = UKI; k.ro = k.rv = 0; }); hataraku(ippo); }
   function ippo(dt, ms) {
     if (!B || !root.classList.contains('tatsu')) return false; jikan += dt; let ugoku = hajimari;
     if (ms) { osoi = ms > 24 ? osoi + 1 : Math.max(0, osoi - 1); if (osoi > 14) { osoi = 0; if (q > 1) { q = Math.max(1, q * .75); B.hiroge(W, H, q); } else if (ms > 50) { root.classList.remove('tatsu'); return false; } } }
     for (const k of kai) {
       if (k.susumu(dt)) ugoku = true; k.vy = k.v;
-      const ko = k.on ? Math.atan((ami.takasa(k.x + k.hw, 0) - ami.takasa(k.x - k.hw, 0)) / (k.hw * 2)) * .55 : 0; k.rv += ((ko - k.ro) * 260 - k.rv * 17) * dt; k.ro += k.rv * dt;
+      const ko = k.on && k.y < 0 ? Math.atan((ami.takasa(k.x + k.hw, 0) - ami.takasa(k.x - k.hw, 0)) / (k.hw * 2)) * .55 : 0; k.rv += ((ko - k.ro) * 260 - k.rv * 17) * dt; k.ro += k.rv * dt;
       const ho = k.jou === 'kuu' ? 1 + hasami(Math.abs(k.v) * .0016, 0, .05) : 1 - hasami(-k.y - S, 0, 6) * .007; k.no = mazeru(k.no || 1, ho, Math.min(1, dt * 26));
     }
     if (ami.susumu(dt) > .2) ugoku = true;
     const ima = kai[0].jou === 'kuu' && kai[0].v > 0; if (ima && !tonda && m < .02 && yuke()) haneru(verb, sx - 9 * u, 1.1 * u); tonda = ima;   // 「会社」が網を離れると、「跳べる。」も跳ぶ
     if (Math.abs(m - mm) > .0004) { mm += (m - mm) * Math.min(1, dt * 14); ugoku = true; } else mm = m;
-    if (hajimari && jikan >= 2.2) { hajimari = false; root.classList.remove('mada'); }   // 受けとめてから、一文の墨が濃くなる
+    if (hajimari && jikan >= 1.7) { hajimari = false; root.classList.remove('mada'); }   // 受けとめてから、一文の墨が濃くなる
     if (yubi) ugoku = true; if (egakuka) { ami.men(B.H); egaku1(true); } return ugoku && mieru;
   }
   /* 文字の置いてある所。はじめはシートのマス目に合わせて、きっちり空ける */
@@ -82,17 +82,17 @@ const sora = (() => {
   }
   function egaku1(h) {
     const a = hajimari ? nameraka((jikan - .42) / .92) : 1, ne = hajimari ? 1 - nameraka((jikan - .92) / .56) : 0, p = nameraka(mm), fu = mazeru(mazeru(90 * DO, FU, a), -14 * DO, p);
-    const sup = TAKE / 2 * Math.cos(ne * Math.PI / 2) + ATSU / 2 * Math.sin(ne * Math.PI / 2), y = (kai[0].y + kai[1].y) / 2, uu = mazeru(u, mu, p);
+    const sup = TAKE / 2 * Math.cos(ne * Math.PI / 2) + ATSU / 2 * Math.sin(ne * Math.PI / 2), sage = (UKI - UKI2) * p, y = (kai[0].y + kai[1].y) / 2 - sage, uu = mazeru(u, mu, p);
     const oi = hajimari ? Math.max(0, -y) * .45 * Math.cos(fu) * u * (1 - nameraka((jikan - 1) / .5)) : 0;   // 沈むものを、目で少しだけ追う
     B.kaku({ u: uu, sx: mazeru(sx, W * (tate() ? .5 : .6), p), sy: mazeru(sy - oi, my, p), T, fu, D: 48, h, B: [xc, y, 0], neru: ne,
-      kai: kai.map((k, i) => ({ x: xc, y: k.y + sup, z: 0, ro: k.ro, ne: ne * Math.PI / 2, yaw: -.21 * (1 - ne) * (1 - p * .4), no: k.no || 1 })),
-      futo: [mazeru(1, 1.1, a), mazeru(1, 1.2, a)], koi: [mazeru(.24, .72, a), mazeru(.24, .4, a), .46 * a], kazu: .8 * (1 - nameraka((jikan - .5) / .5)) * (hajimari ? 1 : 0), fuchi: 3 * hasami((a - .62) / .3), waku: hasami((a - .62) / .3), tumami: hasami((a - .98) / .02), zen: 1, soto: hajimari ? .48 * (1 - nameraka((jikan - .45) / .5)) : 0, oku: a, kage: .3, utsu: 1, yawa: 1 + 40 * hasami(a * 6), ana: hajimari ? aketoku(a) : [] });
+      kai: kai.map((k, i) => ({ x: xc, y: k.y - sage + sup, z: 0, ro: k.ro, ne: ne * Math.PI / 2, yaw: .06 * (1 - ne), no: k.no || 1 })),
+      futo: [mazeru(1, 1.1, a), mazeru(1, 1.2, a)], koi: [mazeru(.24, .72, a), mazeru(.24, .4, a), .46 * a], kazu: .8 * (1 - nameraka((jikan - .5) / .5)) * (hajimari ? 1 : 0), fuchi: 3 * hasami((a - .62) / .3), waku: hasami((a - .62) / .3), tumami: hasami((a - .98) / .02), zen: 1, soto: hajimari ? .48 * (1 - nameraka((jikan - .45) / .5)) : 0, oku: a, kage: .26, utsu: 1, yawa: 1 + 40 * hasami(a * 6), ana: hajimari ? aketoku(a) : [] });
   }
   /* 押すと指についてくる。離すと、沈んだだけ跳ぶ */
-  function oshi(e) { const OSU = Math.min(3, FUKASA); if (!yuke() || !B || hajimari) return; yubi = { t: 0 }; if (bot.setPointerCapture && e.pointerId !== undefined) bot.setPointerCapture(e.pointerId); const px = e.clientX || sx; for (const b of kai) if (b.jou !== 'kuu') b.osu(OSU * (1 - .22 * hasami(Math.abs(px - (sx + (b.x - xc) * u)) / (9 * u)))); hataraku(ippo); }
-  function hanasu() { if (!yubi) return; yubi = null; for (const b of kai) if (b.jou === 'osu') b.hanasu(Math.min(3, FUKASA)); hataraku(ippo); }
+  function oshi(e) { if (!yuke() || !B || hajimari) return; yubi = { t: 0 }; if (bot.setPointerCapture && e.pointerId !== undefined) bot.setPointerCapture(e.pointerId); const px = e.clientX || sx; for (const b of kai) if (b.jou !== 'kuu') b.osu(UKI * (1 - .22 * hasami(Math.abs(px - (sx + (b.x - xc) * u)) / (9 * u)))); hataraku(ippo); }
+  function hanasu() { if (!yubi) return; yubi = null; for (const b of kai) if (b.jou === 'osu') b.hanasu(UKI); hataraku(ippo); }
   bot.addEventListener('pointerdown', e => { if (!e.button) oshi(e); });
-  if (matchMedia('(hover:hover)').matches) for (const [n, s] of [['pointerenter', 2], ['pointerleave', S]]) bot.addEventListener(n, () => { if (!B || !yuke() || hajimari) return; for (const b of kai) { b.s = s; if (b.jou === 'yasumi') b.jou = 'uke'; } hataraku(ippo); });
+  if (matchMedia('(hover:hover)').matches) for (const [n, s] of [['pointerenter', .5], ['pointerleave', 0]]) bot.addEventListener(n, () => { if (!B || !yuke() || hajimari) return; for (const b of kai) { b.s = s - UKI; if (b.jou === 'yasumi') b.jou = 'uke'; } hataraku(ippo); });
   for (const n of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur']) bot.addEventListener(n, hanasu); bot.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); oshi({}); } }); bot.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') hanasu(); }); bot.addEventListener('contextmenu', e => e.preventDefault());
   /* 触れた言葉の、ちょうど上の網がくぼむ。網の上を指で通っても、少しくぼむ */
   const kubo = { x: 0, z: 5, r: 2, f: 0 }; function kubomu(x, z, f) { if (!B || !yuke() || hajimari) return; kubo.x = hasami(x, -han.w / 2 + 2, han.w / 2 - 2); kubo.z = hasami(z, -han.d / 2 + 2, han.d / 2 - 2); kubo.f = f; ami.yubi = [kubo]; hataraku(ippo); }
@@ -119,19 +119,19 @@ class Nose {
     this.b = new Noru({ s: this.ne, z: 0, hd: 2, vy: 0 }); this.b.y = -this.ne; this.hakaru();
     if (window.IntersectionObserver) new IntersectionObserver(l => { const e = l[l.length - 1]; this.mieru = e.isIntersecting; if (this.mieru) hataraku(this.ima); else if (this.ochiru && e.boundingClientRect.top > takai() * .9) this.machi(); }).observe(c);
   }
-  get fuka() { return semaku() ? this.semai : this.hiroi; }                                        // 沈む深さ（＝跳ぶ高さ）。単位は行
+  get fuka() { return semaku() ? this.semai : Math.min(this.hiroi, Math.max(1.2, this.aki - .25)); }   // 沈む深さ（＝跳ぶ高さ）。単位は行。上の見出しに届かない所まで
   /* 置き場所をはかる。平らな網のいちばん手前の線が、箱の底 */
   hakaru() {
     const { oya, hako, c } = this; hako.style.transform = ''; const p = oya.getBoundingClientRect(), r = hako.getBoundingClientRect(); this.W = root.clientWidth; const u = this.u = parseFloat(getComputedStyle(oya).getPropertyValue('--gyo')) || 32, q = Math.min(2, devicePixelRatio || 1);
-    this.y0 = r.bottom - p.top - 1.5; const ue = this.kami * u; c.style.top = this.y0 - ue + 'px'; this.H = ue + this.shimo * u; c.style.height = this.H + 'px'; c.width = Math.round(this.W * q); c.height = Math.round(this.H * q); this.x.setTransform(q, 0, 0, q, 0, 0);
+    this.aki = this.midashi && !semaku() ? (r.top - this.midashi.getBoundingClientRect().bottom) / u : 99; this.y0 = r.bottom - p.top - 1.5; const ue = this.kami * u; c.style.top = this.y0 - ue + 'px'; this.H = ue + this.shimo * u; c.style.height = this.H + 'px'; c.width = Math.round(this.W * q); c.height = Math.round(this.H * q); this.x.setTransform(q, 0, 0, q, 0, 0);
     const w = Math.ceil((this.W / u + 12) / 5) * 5; if (!this.a || this.a.w !== w) { this.a = new Ami(w, 16, .5); this.a.oshi = [this.b]; } this.b.x = (r.left + r.width / 2 - this.W / 2) / u; this.b.hw = r.width / u / 2 - .3;
     this.o = { W: this.W, H: this.H, u, y0: ue, cx: this.W / 2, fu: 13 * DO, D: 46, kiri: 1, futo: this.futo, P: null }; if (this.b.jou === 'yasumi') this.shizuka(); else this.kaku();
   }
   shizuka() { this.b.jou = 'yasumi'; this.b.on = true; this.b.y = -this.b.s; this.oya.classList.remove('mada'); this.a.shizumeru(90, 72, 190); this.kaku(); }
   kaku() { const dy = -this.b.y * this.u; this.hako.style.transform = Math.abs(dy) > .05 ? `translateY(${dy.toFixed(2)}px)` : ''; egaku(this.x, this.a, this.o); }
   /* 見える所に来るまで、上で待つ */
-  machi() { this.sumi = false; if (!yuke()) return; const b = this.b; b.jou = 'machi'; b.on = false; b.v = 0; b.y = this.fuka; this.a.h.fill(0); this.a.v.fill(0); this.oya.classList.add('mada'); this.kaku(); }
-  otosu() { this.sumi = true; const b = this.b, f = this.fuka; if (!yuke()) return this.shizuka(); if (b.jou === 'machi') { b.otosu(f); b.hazumu = f; } else b.shizumu(f); b.tameru = .6; this.tobasu = !!this.ue; hataraku(this.ima); }
+  machi() { this.sumi = false; if (!yuke()) return; const b = this.b; b.jou = 'machi'; b.on = false; b.v = 0; b.y = Math.min(this.fuka, Math.max(.6, this.aki - .85)); this.a.h.fill(0); this.a.v.fill(0); this.oya.classList.add('mada'); this.kaku(); }
+  otosu() { this.sumi = true; const b = this.b, f = this.fuka; if (!yuke()) return this.shizuka(); if (b.jou === 'machi') { b.otosu(b.y); b.hazumu = f; } else b.shizumu(f); b.tameru = .6; this.tobasu = !!this.ue; hataraku(this.ima); }
   koma(dt) {
     const b = this.b, a = b.jou !== 'machi' && b.susumu(dt); b.vy = b.v; if (this.tobasu && b.jou === 'kuu' && b.v > 0) { this.tobasu = false; this.oya.classList.remove('mada'); haneru(this.ue, b.x * this.u + this.W / 2, 1.5 * this.u); }
     const v = this.a.susumu(dt, 72, 190), tsuzuku = (a || v > .2) && this.mieru; if (egakuka || !tsuzuku) this.kaku(); return tsuzuku;
@@ -149,7 +149,7 @@ function haneru(el, cx, k) {
 
 const nose = [];
 function norukata() {
-  for (const w of $$('.work')) nose.push(new Nose(w, $('.ima', w), $('.ato', w), { ochiru: true }));
+  for (const w of $$('.work')) nose.push(new Nose(w, $('.ima', w), $('.ato', w), { ochiru: true, midashi: $('h3 a', w) }));
   const f = $('#ask'), o = $('.owari'); if (o) nose.push(new Nose(o, $('p', o), null, { ochiru: true, hiroi: 1.5, semai: 1.5, kami: 2.4, shimo: 3, futo: 2 }));
   if (f) nose.push(otoiawase.n = new Nose($('#contact'), $('.ima', f), $('#contact h2')));
   if (!window.IntersectionObserver) return;

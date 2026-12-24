@@ -1,4 +1,4 @@
-/* 頭の帯の色（全ページ）と、トップの業務3つ・お問い合わせ・いちばん下の動き */
+/* トップの業務3つ・お問い合わせ・いちばん下の動き */
 (() => {
   'use strict';
   const D = document, R = D.documentElement, KS = window.KS || {}, $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
@@ -9,28 +9,6 @@
   const narabi = () => { let T = []; return { ato: (ms, f) => T.push(setTimeout(f, ms)), tomeru: () => { T.forEach(clearTimeout); T = []; } }; };
 
   addEventListener('pageswap', e => { if (e.viewTransition && !ugoki()) e.viewTransition.skipTransition(); });
-
-  // ── 頭の帯の色 ──
-  const a = $('.a');
-  if (a) {
-    const BA = $$('[data-men],.t-hero,#ishi,.d-cta,.d-tsugi a,.z'), top = R.dataset.p === 'index'; let mae = '', machi = 0;
-    const akarui = m => [.2126, .7152, .0722].reduce((s, k, i) => { const x = parseInt(m.slice(1 + i * 2, 3 + i * 2), 16) / 255; return s + k * (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); }, 0);
-    const iro = e => {
-      const s = getComputedStyle(e), v = n => s.getPropertyValue(n).trim();
-      if (e.matches('.d-atama')) return null;
-      if (e.matches('.t-hero')) return [v('--e-men'), v('--e-ji'), '#2A3C9C', '#FFF'];
-      if (e.id === 'ishi') { const K = window.KSishi, r = $('input[name=i-tsuki]:checked', e), t = K && r && K.TSUKI[r.value], m = t ? K.SHU[t.s[0]].c : '#2A3C9C'; return [v('--men'), v('--jii'), m, akarui(m) > .19 ? '#121A33' : '#FFF']; }
-      if (e.matches('.z')) return [v('--ashi'), v('--ashi-ji'), v('--iro'), v('--iro-ji')];
-      if (e.matches('.d-cta,.d-tsugi a')) return [v('--iro'), v('--iro-ji'), v('--i2'), v('--i2-ji')];
-      return top ? [v('--m'), v('--j'), v('--o'), v('--oj')] : [v('--ji'), v('--sumi'), v('--iro'), v('--iro-ji')];
-    };
-    const miru = () => {
-      machi = 0; const y = a.offsetHeight + 1, w = innerWidth * .8; let e = null; for (const b of BA) { const r = b.getBoundingClientRect(); if (r.top <= y && r.bottom > y && r.width > w) e = b; }
-      const c = e && iro(e), k = String(c); if (k === mae) return; mae = k; ['--am', '--aj', '--ao', '--ao-ji'].forEach((n, i) => c ? a.style.setProperty(n, c[i]) : a.style.removeProperty(n));
-    };
-    const yobu = () => { machi ||= requestAnimationFrame(miru); };
-    addEventListener('scroll', yobu, { passive: true }); addEventListener('resize', yobu); D.addEventListener('ishi:kawatta', () => setTimeout(yobu, 60)); miru();
-  }
 
   // ── 1　数字と、根拠 ──
   const k1 = $('#k1');
@@ -85,6 +63,10 @@
     const lab = ([r, g, b]) => { const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b); return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s]; };
     const css = ([L, A, B]) => { const l = (L + .3963377774 * A + .2158037573 * B) ** 3, m = (L - .1055613458 * A - .0638541728 * B) ** 3, s = (L - .0894841775 * A - 1.291485548 * B) ** 3; return 'rgb(' + [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s].map(x => { x = Math.min(1, Math.max(0, x)); return Math.round(255 * (x <= .0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - .055)); }) + ')'; };
     const irome = v => { const w = v.map(x => x * x); return lab([0, 1, 2].map(k => Math.exp(w[0] * IRO[0][k] + w[1] * IRO[1][k] + w[2] * IRO[2][k]))); };
+    // 明るさを d だけ動かす。淡い面も濃い面も、色はあざやかなまま
+    const terasu = ([l, a, b], d) => { const L = Math.min(.76, Math.max(l * .68, l + d)), k = L > l ? ((1 - L) / (1 - l)) ** .25 : Math.sqrt(L / l); return css([L, a * k - Math.max(0, L - l) * b * .5, b * k]); };
+    // 奥の面が、光を返す強さ
+    const kaesu = f => { const x = Math.min(1, Math.max(0, (f - .2) / .7)); return .1 * f + .18 * x * x * (3 - 2 * x); };
     // 四角どうしの重なりを切り出す
     const kiru = (P, Q) => { let s = 0; Q.forEach((p, i) => { const q = Q[(i + 1) % Q.length]; s += p[0] * q[1] - q[0] * p[1]; }); s = Math.sign(s); for (let i = 0; i < Q.length && P.length; i++) { const p = Q[i], q = Q[(i + 1) % Q.length], g = x => s * ((q[0] - p[0]) * (x[1] - p[1]) - (q[1] - p[1]) * (x[0] - p[0])), O = []; P.forEach((x, j) => { const y = P[(j + 1) % P.length], a = g(x), b = g(y); if (a >= 0) O.push(x); if (a * b < 0) { const t = a / (a - b); O.push([x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t]); } }); P = O; } return P; };
     const HIKARI = hoko([-.55, -.72, .5]), URA = hoko([.62, .5, -.6]); let H = 0, Wd = 0, bai = 1;
@@ -95,8 +77,8 @@
       N.forEach((n, i) => { let x = 0, y = 0, z = 0; MEN[i].forEach(v => { const r = mawasu(q, v); x += r[0]; y += r[1]; z += r[2]; }); const m = MEN[i].length; (-n[0] * x / m - n[1] * y / m + n[2] * (5.6 - z / m) > 0 ? mae : ushiro).push(i); });
       for (const i of mae) {
         const n = N[i], k = 1 / 1.62, cs = n[2], tz = Math.sqrt(1 - k * k * (1 - cs * cs)), t = [(k * cs - tz) * n[0], (k * cs - tz) * n[1], -k + (k * cs - tz) * n[2]], base = irome(hoko(mawasu(modosu, t))), ue = ten(n, HIKARI), dx = t[0] / -t[2] * S * .78, dy = t[1] / -t[2] * S * .78;
-        nuru(P[i], css([base[0] + .1 * ue, base[1], base[2]]));
-        for (const j of ushiro) { const f = ten(N[j], URA), l = base[0] + .1 * ue + (f > 0 ? .12 : .2) * f - .015, u = f > 0 ? 1 + .22 * f : 1 + .06 * f; nuru(kiru(P[j].map(p => [p[0] - dx, p[1] - dy]), P[i]), css([l, base[1] * u, base[2] * u])); }
+        nuru(P[i], terasu(base, .22 * ue - .2));
+        for (const j of ushiro) nuru(kiru(P[j].map(p => [p[0] - dx, p[1] - dy]), P[i]), terasu(base, .22 * ue - .2 + kaesu(ten(N[j], URA))));
       }
     };
     const hankei = () => Math.min(Wd * .41, H * .445);
@@ -130,7 +112,7 @@
   // ── お問い合わせの欄 ──
   const ran = $('#q'), obi = $('#so-obi');
   if (ran && obi) {
-    const IRO = [[/\s/, 'transparent'], [/[\u3041-\u309F]/, '#F490A8'], [/[\u30A0-\u30FF\uFF66-\uFF9F]/, '#6CC6BF'], [/[\u3400-\u9FFF々〆]/, '#EC7A26'], [/[0-9０-９]/, '#F4C02A'], [/./, '#FBFAF8']]; let mae = [];
+    const IRO = [[/\s/, 'transparent'], [/[\u3041-\u309F]/, '#F490A8'], [/[\u30A0-\u30FF\uFF66-\uFF9F]/, '#6CC6BF'], [/[\u3400-\u9FFF々〆]/, '#E68A4C'], [/[0-9０-９]/, '#F7D36A'], [/./, '#FBFAF8']]; let mae = [];
     const kawaru = () => {
       const n = [...ran.value]; let i = 0, j = 0; while (i < mae.length && i < n.length && mae[i] === n[i]) i++; while (j < mae.length - i && j < n.length - i && mae[mae.length - 1 - j] === n[n.length - 1 - j]) j++;
       [...obi.children].slice(i, mae.length - j).forEach(e => e.remove()); const mukou = obi.children[i] || null; n.slice(i, n.length - j).forEach((m, k) => { const e = tsukuru('i'); e.style.cssText = `--c:${IRO.find(r => r[0].test(m))[1]};animation-delay:${Math.min(k, 24) * 26}ms`; obi.insertBefore(e, mukou); }); mae = n;

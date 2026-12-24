@@ -41,7 +41,7 @@ in vec2 uv;out vec4 o;const float KS=.74;uniform sampler2D uKumo,uUmi;uniform ve
 float ne(float x,float s){float i=floor(x),f=x-i;f=f*f*f*(f*(f*6.-15.)+10.);return mix(ran(vec2(i,s)),ran(vec2(i+1.,s)),f);}
 // 尾根の高さ：大きなうねりに、木の並びのこまかいぎざぎざを重ねる
 float one(float x,float s,float f,float ko){x*=f;return ne(x,s)*.52+ne(x*2.13+4.,s+1.)*.27+ne(x*4.7+9.,s+2.)*.13+ne(x*11.3,s+3.)*.055+(ne(x*ko,s+4.)*.6+ne(x*ko*2.3,s+5.)*.4)*.026;}
-vec2 kumo(vec2 u){vec2 e=vec2(u.x,clamp(u.y,.003,.997)*.5);return vec2(texture(uKumo,e).r,texture(uKumo,e+vec2(0,.5)).r);}
+vec2 kumo(vec2 u){vec2 e=vec2(u.x,clamp(u.y,.006,.994)*.5),k=e+vec2(0,.5),d=vec2(.0017,.0015),f=vec2(d.x,-d.y);return vec2(texture(uKumo,e).r,(texture(uKumo,k+d).r+texture(uKumo,k-d).r+texture(uKumo,k+f).r+texture(uKumo,k-f).r)*.25);}
 void main(){
  vec2 q=uMie.xy+vec2(uv.x,1.-uv.y)*uMie.zw;q.y-=uUe*1.15;float x=q.x*1.6,y=q.y;
  // 空：天頂は濃い青、地平に向かって明るくかすむ
@@ -53,8 +53,8 @@ void main(){
   vec2 u=vec2(q.x/(.885*KS)+uToki/${TOKEI.meguri}.,(yk-.8*(1.-KS))/(.8*KS));vec2 w=(vec2(muraf(q*5.),muraf(q*5.+40.))-.5)*.011;
   float a=fract(uToki*${TOKEI.tsuki}./${TOKEI.meguri}.),b=fract(a+.5),k=abs(a*2.-1.);
   vec2 s=mix(kumo(u+w*(a-.5)),kumo(u+w*(b-.5)),k);
-  float ak=0.;if(uAke.z>uAke.x){vec2 v=vec2(uv.x,1.-uv.y),h=max(max(uAke.xy-v,v-uAke.zw),0.);h.x*=uAsp;ak=1.-smoothstep(-.02,.30,length(h));} // 字の後ろは、雲をよける
-  float l=s.x*s.x,ks=ak*1.55-(s.x-.62)*1.1-(muraf(q*13.)-.5)*.55,al=smoothstep(.02,.97,s.y)*(1.-smoothstep(.52,.74,ks));
+  float ak=0.;if(uAke.z>uAke.x){vec2 v=vec2(uv.x,1.-uv.y),h=max(max(uAke.xy-v,v-uAke.zw),0.);h.x*=uAsp;float hl=length(h);ak=1.-smoothstep(-.02,.34,hl+(muraf(q*3.4+9.)-.44)*.46*smoothstep(0.,.12,hl));} // 字の後ろは、雲をよける
+  float l=s.x*s.x,ks=ak*1.55-(s.x-.62)*1.1-(muraf(q*13.)-.5)*.55,al=smoothstep(.02,.97,s.y)*(1.-smoothstep(.34,.86,ks));
   vec3 kc=mix(vec3(.225,.345,.545),vec3(1.06,1.05,1.03),smoothstep(.22,.86,l))*mix(.70,1.04,smoothstep(.1,.95,l));
   kc=mix(kc,vec3(.70,.80,.90),smoothstep(.55,.80,y)*.35);c=mix(c,mix(c*.35+vec3(.26,.44,.62),kc,smoothstep(.05,.62,al)),al);}
  c=mix(c,vec3(.78,.86,.92),smoothstep(.70,.86,y)*.30*uKasumi);
@@ -127,7 +127,7 @@ void main(){
 /* 重ねて、1枚の窓にする */
 const FS_AWASE = KYOTSU + `
 in vec2 uv;out vec4 o;
-uniform sampler2D uS,uW,uT,uK,uB,uJ;uniform vec2 uR,uVp,uOki;uniform vec4 uIro,uKi,uSui,uAme,uHare;uniform float uJi,uTs,uKoi,uNa,uUsui,uAto,uMura,uYure,uAwa,uChi;
+uniform sampler2D uS,uW,uT,uK,uB,uJ;uniform vec2 uR,uVp,uOki;uniform vec4 uIro,uKi,uSui,uAme,uHare;uniform float uJi,uTs,uKoi,uNa,uUsui,uAto,uMura,uYure,uAwa,uChi;uniform vec2 uSoko;
 vec2 Q(vec2 p){return (p+uOki)/uVp;} // ガラスの上の位置 → 景色の中の位置
 vec3 kei(vec2 q,float l){return textureLod(uK,vec2(clamp(q.x,.002,.998),1.-clamp(q.y,.002,.998)),l).rgb;}
 // なめらかに拡大する
@@ -143,7 +143,7 @@ vec3 mizu(vec2 q,vec2 n,float l,float lod){
 float tamari(float d,float x){float h=2.6+4.2*mura(vec2(x*.019,7.))*mura(vec2(x*.007,17.))+2.2*mura(vec2(x*.10,9.));return exp(-pow((d-h*1.1)/h,2.))*(.30+.95*mura(vec2(x*.043,2.)));}
 void main(){
  vec2 p=vec2(uv.x,1.-uv.y)*uR,q=Q(p);vec4 s=texture(uS,uv);float g=s.g,we=s.b;
- float mu=muraf(p*.0085+3.),f=pow(s.r,mix(.50,2.3,smoothstep(.18,.80,mu)))*uNa; // 戻り方は場所で違い、同じ時に戻り切る
+ float mu=muraf(p*.0085+3.),f=pow(s.r,mix(.50,2.3,smoothstep(.18,.80,mu)))*step(.001,uNa),usu=uNa; // 戻り方は場所で違い、同じ時に戻り切る
  // 水切り：上から下へ、1本の線でぬぐう
  float yl=uSui.x+(p.x/uR.x-.5)*uSui.y+(mura(vec2(p.x*.012,3.))-.5)*5.,ds=p.y-yl;
  if(uSui.z>.5){
@@ -154,6 +154,7 @@ void main(){
  if(uAme.z>0.){float c=uR.x/uAme.y,i=floor(p.x/c),x=(fract(p.x/c)-.5)*c,na=smoothstep(0.,1.,(uAme.x-p.y)/uAme.z),w=mix(uAme.w,c*.56,na*na*(3.-2.*na));
   float cl=(1.-smoothstep(w-1.2,w+1.2,abs(x)+(mura(vec2(p.y*.05,i))-.5)*2.4*(1.-na)))*step(p.y,uAme.x);f*=1.-cl;we=max(we,cl*.7*exp((p.y-uAme.x)*.006));g*=1.-cl;}
  if(uHare.z>0.){float d=length((p-uHare.xy)*vec2(1.,1.12))+(mu-.5)*uHare.w*1.6;f*=smoothstep(uHare.z-uHare.w,uHare.z+uHare.w,d);g*=smoothstep(uHare.z-uHare.w*.6,uHare.z+uHare.w,d);}
+ if(uSoko.y>0.)usu*=1.-smoothstep(uSoko.x,uSoko.y,p.y+(mu-.5)*160.); // 下のほうは、晴れている
  float ue=mura(vec2(p.x*.021,p.y*.0016))*.5+muraf(p*.0052)*.8; // くもりのむら（縦の流れ＋大きなむら）
  // 指の字：線の中だけ、くもりがない
  vec2 yr=((vec2(mura(p*.045),mura(p*.045+30.))-.5)*4.2+(vec2(mura(p*.15+9.),mura(p*.15+50.))-.5)*1.9+(vec2(mura(p*.5),mura(p*.5+20.))-.5)*.8)*uYure/uR;
@@ -169,18 +170,18 @@ void main(){
  float jr=smoothstep(.10,.42,jb)*(1.-smoothstep(.52,.80,jb))*f*(.12+.88*smoothstep(-.1,.95,sh))*smoothstep(.34,.70,mura(p*.055+2.)*.6+mura(p*.15)*.4);
  // 澄んだ所：うすい水の膜でゆがむ
  vec2 wa=vec2(mura(vec2(p.x*.10,p.y*.012))-.5,mura(vec2(p.x*.02,p.y*.05)+9.)-.5)*(we*(1.-f1))*3.2/uVp;
- vec3 su=kei(q+wa,.3+f1*4.5);su=mix(su,vec3(.86,.94,1.),ji*f*uUsui*(j.r>.01?1.-min(j.b/j.r,1.):1.)*(.62+.76*(mura(p*vec2(.05,.016))*.6+mura(p*vec2(.35,.06))*.4)));
+ vec3 su=kei(q+wa,.3+f1*4.5*usu);su=mix(su,vec3(.86,.94,1.),ji*f*uUsui*(j.r>.01?1.-min(j.b/j.r,1.):1.)*(.62+.76*(mura(p*vec2(.05,.016))*.6+mura(p*vec2(.35,.06))*.4)));
  if(uAto*ji>0.){vec2 y=vec2(8./uR.x,0.);float w=max(f,max(textureLod(uS,uv+y,0.).r,textureLod(uS,uv-y,0.).r));su=mix(su,vec3(.985,.993,1.),ji*(1.-smoothstep(.10,.66,w))*uAto);} // ぬぐわれた所に残る、字の白い跡（しずくの細い通り道では出さない）
  // くもり：にじんだ光＋散った光
- vec3 bo=name(q);float hi=dot(bo,vec3(.2126,.7152,.0722));vec3 ku=mix(bo,vec3(hi),uIro.w)*uKi.x+uIro.rgb*uKi.y;ku*=1.-uMura*.5+uMura*ue;ku*=1.-uChi*.38*smoothstep(.40,.92,p.y/uR.y); // 窓の下のほうは、腰壁の陰
+ vec3 bo=name(q);float hi=dot(bo,vec3(.2126,.7152,.0722));vec3 ku=mix(bo,vec3(hi),uIro.w)*uKi.x+uIro.rgb*uKi.y;ku*=1.-uMura*.5+uMura*ue;ku*=1.-uChi*.24*smoothstep(.40,.92,p.y/uR.y); // 窓の下のほうは、腰壁の陰
  ku*=1.+uKi.z*ka*(n.y*.50+1.05*(t.a-.58));
  // 大きく育った、透きとおった粒
  vec2 pg=p*mat2(.8,.6,-.6,.8);vec4 t2=texture(uT,pg/(uTs*2.3)+.31);vec2 n2=(t2.rg*2.-1.)*mat2(.8,-.6,.6,.8);float ta=.985-.10*uKi.w*q.y*q.y-.05*mu;
  float k2=smoothstep(.06,.26,t2.b)*smoothstep(ta,ta+.02,t2.a)*step(.01,uKi.w);
  vec3 tb=mizu(q,n2,length(n2),3.2);ku=mix(ku,mix(ku*.90,tb,.30),k2*.75);
- float mk=smoothstep(.02,.62,f1+(t.b*.5-.25)*.5*smoothstep(0.,.3,f1));vec3 c=mix(su,ku,mk*uKoi);
+ float mk=smoothstep(.02,.62,f1+(t.b*.5-.25)*.5*smoothstep(0.,.3,f1))*usu;vec3 c=mix(su,ku,mk*uKoi);
  // 澄んだ所に残る粒
- float ma=step(.965-.075*we,t2.a)*smoothstep(.12,.34,t2.b)*(1.-mk)*step(.02,we)*(1.-ji);c=mix(c,tb,ma*.42);
+ float ma=step(.965-.075*we,t2.a)*smoothstep(.12,.34,t2.b)*(1.-mk)*step(.02,we)*(1.-ji)*step(.01,uKi.w);c=mix(c,tb,ma*.42);
  // 縁の水
  vec2 N=gd*1.9;float Nl=min(length(N),1.),co=smoothstep(.10,.42,g);if(co>0.){N*=min(1.,1./max(length(N),.001));c=mix(c,mix(kei(q-N*.10,2.),mizu(q,N,Nl,2.2),.55),co*.9);}
  vec2 J=jd*2.6;float Jl=min(length(J),1.);if(jr>.01)c=mix(c,mix(kei(q-J*.08,2.),mizu(q,J*min(1.,1./max(length(J),.001)),Jl,2.2),.5),jr*.85);
@@ -219,7 +220,8 @@ export function mado(host, opt = {}) {
     koi: .985, tsubu: 126, mie: [.60, .50, 1], // くもりの濃さ・粒の大きさ・景色の切り取り（横の中心・縦の中心・寄り）
     sui: null, ame: null, ue: 0, hare: null, // 水切り [y, 傾き]／雨 [先頭の y, 本数, 粒の太さ, 細る長さ]／雲の上へ 0〜1／1点から澄む [x, y, 半径, ぼけ]
     ake: null, fuka: 0, kasumi: 1, usui: 0, ato: 0, mura: .24, yure: 1, awa: 0, umitaka: 0, // 雲をよける所 [左, 上, 右, 下]（画面に対する割合）・空の深さ・地平のかすみ・指の字に残るうすいくもり・ぬぐった所に残る字の跡（白）・くもりのむら・字の縁のふるえ・水の粒を淡く（映す景色の下の限り）・雲の海を上げる
-    chi: 0, // 向こうの地上を、umi の絵（街と低い山）で出す
+    chi: 0, machi: '', // 向こうの地上を、街と低い山の絵で出す（machi が空なら umi の絵）
+    soko: null, // 下から晴れている所 [薄れはじめる y, 澄みきる y]
     koshi: null, nokoru: 0, // 格子 [x, y, 幅, 高さ, 桟, 列の数]と、くもりを戻さない窓（左上から数えた番号を2進で）
     bairitsu: 1.5, saidai: 2.4e6, toki: 0,
     matsu: false, ushinau: null // 組み立てを待ってから返す／描けなくなったときに呼ぶ
@@ -272,7 +274,7 @@ export function mado(host, opt = {}) {
   let yogore = true; // yogore：描き直しが要る
   let W = 0, H = 0, D = 1, S = [], WT, K, B1, B2, JT, VW = 0, VH = 0;
   let toki = O.toki, keOld = -99, kumoT = 0, mizuT = 0, nureT = 0, sen = [], mae = null, ji = 0, oki = [0, 0], fude = null;
-  const e = { kumo: 0, umi: 0 };
+  const e = { kumo: 0, umi: 0, machi: 0 };
   const eNoMen = (src, k, wrap) => { // 雲の絵を読みこむ
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     const y = !src ? null : eYomu(src).then(i => {
@@ -280,7 +282,7 @@ export function mado(host, opt = {}) {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); e[k] = 1; keOld = -99; });
     return [t, y];
   };
-  const [KUMO, y1] = eNoMen(O.sora, 'kumo', true), [UMI, y2] = eNoMen(O.umi, 'umi', false), yomi = Promise.all([y1, y2, new Promise(ok => { const f = () => kumiagari() || shinda ? ok() : setTimeout(f, 30); setTimeout(f); })]);
+  const [KUMO, y1] = eNoMen(O.sora, 'kumo', true), [UMI, y2] = eNoMen(O.umi, 'umi', false), [MACHI, y3] = eNoMen(O.machi, 'machi', false), yomi = Promise.all([y1, y2, y3, new Promise(ok => { const f = () => kumiagari() || shinda ? ok() : setTimeout(f, 30); setTimeout(f); })]);
 
   /* 大きさ */
   function resize(force) {
@@ -316,12 +318,12 @@ export function mado(host, opt = {}) {
   const hiku = (x0, y0, x1, y1, haba, tsuyo = 1, tane = 0) => sen.push([x0, y0, x1, y1, haba, tsuyo, tane, 0]); // 決まった道筋を1本
   const iki = (x, y, haba = 120, koi = 1) => { sen.push([x, y, x + .01, y, haba, koi, Math.random() * 40, 2]); for (let i = G.length; i--;) if (Math.hypot(G[i].x - x, G[i].y - y) < haba * .8) G.splice(i, 1); };
  // ぬぐった両側へ押し出された水が、粒になって残る。ぬぐった所にあった粒は消える
-  const onaji = (x, y) => { const k = O.koshi; return Math.floor((x - k[0]) / k[2]) + 99 * Math.floor((y - k[1]) / k[3]); };
   function fuchi([x0, y0, x1, y1, r]) {
     const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy); if (l < .5) return; const ux = dx / l, uy = dy / l;
     for (let i = G.length; i--;) { const d = G[i], q = nerai((d.x - x0) * ux + (d.y - y0) * uy, 0, l), ex = d.x - x0 - ux * q, ey = d.y - y0 - uy * q; if (ex * ex + ey * ey < r * r * .92) G.splice(i, 1); }
+    if (O.koshi) return; // 格子窓には、粒を残さない
     for (const s of [-1, 1]) for (let n = l / 9; n > 0; n--) if (Math.random() < n) {
-      const q = Math.random() * l, w = r * (1.02 + Math.random() * .10) + 1, shita = ux * s > .2 ? 1 : 0; if (O.koshi && onaji(x0, y0) !== onaji(x0 + ux * q - uy * s * w, y0 + uy * q + ux * s * w)) continue;
+      const q = Math.random() * l, w = r * (1.02 + Math.random() * .10) + 1, shita = ux * s > .2 ? 1 : 0;
       if (Math.random() < .46 + .3 * shita) shizuku(x0 + ux * q - uy * s * w, y0 + uy * q + ux * s * w, 1 + Math.pow(Math.random(), 2.2) * (2.4 + 3.8 * shita) * Math.min(1, r / 34));
     }
   }
@@ -376,7 +378,7 @@ export function mado(host, opt = {}) {
     if (!egaku) return false;
  // 景色：雲はゆっくりなので、1秒に10回だけ描く
     if (toki - keOld > .1) {
-      keOld = toki; tsukau('keshiki', { uKumo: KUMO, uUmi: UMI }); gl.uniform4fv(u('keshiki', 'uMie'), mieru()); gl.uniform1f(u('keshiki', 'uToki'), toki); gl.uniform1f(u('keshiki', 'uUe'), O.ue); gl.uniform1f(u('keshiki', 'uFuka'), O.fuka); gl.uniform1f(u('keshiki', 'uKasumi'), O.kasumi); gl.uniform1f(u('keshiki', 'uUmi1'), O.umitaka); gl.uniform1f(u('keshiki', 'uChi'), O.chi); gl.uniform4fv(u('keshiki', 'uAke'), O.ake || [0, 0, 0, 0]); gl.uniform1f(u('keshiki', 'uAsp'), VW / VH); gl.uniform2f(u('keshiki', 'uAru'), e.kumo, e.umi);
+      const machi = O.machi && O.chi; keOld = toki; tsukau('keshiki', { uKumo: KUMO, uUmi: machi ? MACHI : UMI }); gl.uniform4fv(u('keshiki', 'uMie'), mieru()); gl.uniform1f(u('keshiki', 'uToki'), toki); gl.uniform1f(u('keshiki', 'uUe'), O.ue); gl.uniform1f(u('keshiki', 'uFuka'), O.fuka); gl.uniform1f(u('keshiki', 'uKasumi'), O.kasumi); gl.uniform1f(u('keshiki', 'uUmi1'), O.umitaka); gl.uniform1f(u('keshiki', 'uChi'), O.chi); gl.uniform4fv(u('keshiki', 'uAke'), O.ake || [0, 0, 0, 0]); gl.uniform1f(u('keshiki', 'uAsp'), VW / VH); gl.uniform2f(u('keshiki', 'uAru'), e.kumo, machi ? e.machi : e.umi);
       nuru(K); mipmap(K); const lod = Math.log2(K.w / 96);
       tsukau('boke', { uT: K }); gl.uniform1f(u('boke', 'uLod'), lod); gl.uniform2f(u('boke', 'uD'), 1.5 / B1.w, 0); nuru(B1);
       tsukau('boke', { uT: B1 }); gl.uniform1f(u('boke', 'uLod'), 0); gl.uniform2f(u('boke', 'uD'), 0, 1.5 / B1.h); nuru(B2); yogore = true;
@@ -388,7 +390,7 @@ export function mado(host, opt = {}) {
     if (n) { gl.useProgram(P.shizuku); gl.uniform2f(u('shizuku', 'uR'), W, H); gl.bindVertexArray(vao[1]); gl.bindBuffer(gl.ARRAY_BUFFER, ib); gl.bufferSubData(gl.ARRAY_BUFFER, 0, id, 0, n * 8); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); gl.disable(gl.BLEND); }
     const k = 'awase'; tsukau(k, { uS: S[0], uW: WT, uT: TSUBU, uK: K, uB: B2, uJ: JT });
     gl.uniform2f(u(k, 'uR'), W, H); gl.uniform2f(u(k, 'uVp'), VW, VH); gl.uniform2f(u(k, 'uOki'), oki[0], oki[1]); gl.uniform4f(u(k, 'uIro'), ...O.iro, O.kusumi); gl.uniform4f(u(k, 'uKi'), O.hikari, O.chiri, O.kime, O.tama);
-    gl.uniform1f(u(k, 'uJi'), ji); gl.uniform1f(u(k, 'uKoi'), O.koi); gl.uniform1f(u(k, 'uTs'), O.tsubu); gl.uniform1f(u(k, 'uNa'), O.na); gl.uniform1f(u(k, 'uUsui'), O.usui); gl.uniform1f(u(k, 'uAto'), O.ato); gl.uniform1f(u(k, 'uMura'), O.mura); gl.uniform1f(u(k, 'uYure'), O.yure); gl.uniform1f(u(k, 'uAwa'), O.awa); gl.uniform1f(u(k, 'uChi'), O.chi);
+    gl.uniform1f(u(k, 'uJi'), ji); gl.uniform1f(u(k, 'uKoi'), O.koi); gl.uniform1f(u(k, 'uTs'), O.tsubu); gl.uniform1f(u(k, 'uNa'), O.na); gl.uniform1f(u(k, 'uUsui'), O.usui); gl.uniform1f(u(k, 'uAto'), O.ato); gl.uniform1f(u(k, 'uMura'), O.mura); gl.uniform1f(u(k, 'uYure'), O.yure); gl.uniform1f(u(k, 'uAwa'), O.awa); gl.uniform1f(u(k, 'uChi'), O.chi); gl.uniform2f(u(k, 'uSoko'), ...(O.soko || [0, 0]));
     gl.uniform4f(u(k, 'uSui'), O.sui ? O.sui[0] : 0, O.sui ? O.sui[1] : 0, O.sui ? 1 : 0, 0); gl.uniform4f(u(k, 'uAme'), O.ame ? O.ame[0] : 0, O.ame ? O.ame[1] : 25, O.ame ? O.ame[3] || H * .42 : 0, O.ame ? O.ame[2] : 6);
     gl.uniform4f(u(k, 'uHare'), ...(O.hare || [0, 0, 0, 1])); nuru(null); if (cv.style.visibility) cv.style.visibility = ''; return true;
   }

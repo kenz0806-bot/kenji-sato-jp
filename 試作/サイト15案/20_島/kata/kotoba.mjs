@@ -4,6 +4,6 @@ export const atama = {
   'closing-improvement': '次が待っている資料から、早める。',
   'jsox-ipo': '全部を、同じ重さで見ない。',
   'ipo-preparation': '一覧の、いちばん上を決める。',
-  'contact': '順番は、お話のあとで付けます。',
+  'contact': '何から始めるかは、お話のあとで。',
   'about': '判断できる形に、組み直す人。',
 };

@@ -5,7 +5,6 @@
 :root{
   --shiro:#fff; --ai:#0A4EA0; --ai2:#083F83; --sumi:#0f1726; --sumi2:#46536a;
   --sen:#dbe2ec; --sen2:#c9d2df; --men1:#F4F7FB; --men2:#E8EEF6; --men3:#D1DEED;
-  --shu:#c4302b; --shu2:#a82621;                    /* 朱は、お問い合わせの1か所だけ */
   --g:32px;                                         /* 1行。上下の間は、すべてこの倍数 */
   --m3:calc(var(--g)*3); --m6:calc(var(--g)*6); --m12:calc(var(--g)*12);
   --j-1:14.3px; --j0:17px; --j1:20.2px; --j3:28.6px; --j6:min(48px,3.4vw); --j12:136px;   /* 4段で2倍。12段で8倍 */
@@ -535,9 +534,9 @@ p.r-take::before{content:"";position:absolute;left:0;top:12px;width:8px;height:8
 .d-cta .b-saki{border:0}
 .b-saki.r-cta{border:0}
 .b-saki.r-cta>li>a{grid-template-columns:minmax(0,1fr) var(--m6);gap:0 var(--g);min-height:var(--m6);padding:0;border:0;border-block:1px solid var(--sumi);color:var(--sumi);align-content:stretch;transition:color var(--t3)}
-.b-saki.r-cta>li>a::after{grid-row:1;align-self:stretch;width:auto;height:auto;background:var(--shu) var(--tobi-s) 50%/72px 43px no-repeat;transition:background-color var(--t3)}
+.b-saki.r-cta>li>a::after{grid-row:1;align-self:stretch;width:auto;height:auto;background:var(--ai) var(--tobi-s) 50%/72px 43px no-repeat;transition:background-color var(--t3)}
 .r-cta .s-dai{align-self:center;font-weight:900;font-size:var(--j6);line-height:1.3;letter-spacing:-.015em}
-@media (hover:hover){.b-saki.r-cta>li>a:hover::after{background-color:var(--shu2);animation:shizumi12 .8s var(--shizuka)}}
+@media (hover:hover){.b-saki.r-cta>li>a:hover::after{background-color:var(--ai2);animation:shizumi12 .8s var(--shizuka)}}
 @media (max-width:600px){.b-saki.r-cta>li>a{grid-template-columns:minmax(0,1fr) 88px;gap:0 16px;min-height:128px}.r-cta .s-dai{font-size:min(var(--j6),6.2vw)}.b-saki.r-cta>li>a::after{background-size:44px 26px}}
 .d-tsugi{padding:var(--m3) 0 0!important}
 .d-tsugi a{display:grid;grid-template-columns:17fr 1fr 22fr;align-items:baseline;padding:var(--g) 0;border-top:1px solid var(--sumi);color:var(--sumi);text-decoration:none;position:relative}
@@ -585,9 +584,9 @@ p.r-take::before{content:"";position:absolute;left:0;top:12px;width:8px;height:8
 .f-shirase{font-weight:700}
 .f-shirase:not(:empty){padding-bottom:16px!important}
 .f-soko{display:grid;gap:16px;justify-items:start}
-.f-okuru{min-height:72px;padding:0 48px;border:0;border-radius:0;background:var(--shu);color:#fff;font:900 var(--j1)/1.4 var(--wa);cursor:pointer;transition:background var(--t3)}
+.f-okuru{min-height:72px;padding:0 48px;border:0;border-radius:0;background:var(--ai);color:#fff;font:900 var(--j1)/1.4 var(--wa);cursor:pointer;transition:background var(--t3)}
 .f-okuru:active{animation:shizumi6 .4s var(--shizuka)}
-@media (hover:hover){.f-okuru:hover{background:var(--shu2)}}
+@media (hover:hover){.f-okuru:hover{background:var(--ai2)}}
 .f-todoita{border:3px solid var(--ai);padding:calc(var(--g)*1.5)!important;position:relative}
 .f-todoita::after{content:"";position:absolute;right:-7px;bottom:-7px;width:12px;height:12px;background:var(--ai);border:2px solid #fff}
 .f-todoita>*+*{margin-top:16px}

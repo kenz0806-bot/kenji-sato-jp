@@ -1,4 +1,4 @@
-/* トップの最初の画面。離れて立つ2つの矢印→文の継ぎ目で合う→寄って、2つの面→読む人が動くと、手元へ縮む */
+/* トップの最初の画面。離れて立つ2つの矢印→文の継ぎ目で合う→寄って、2つの面→読む人が動くと、手元へ縮む（スマホは縮めず、送りにまかせて流れる） */
 (function () {
   'use strict';
   var d = document, root = d.documentElement, men = d.getElementById('men'), hero = d.getElementById('top'), F = null, hajimari = 0, px = null, py = null, idou = 0, mukae = false;
@@ -16,14 +16,14 @@
     if (!YA.ugoki()) { root.setAttribute('data-men', ''); window.__ready = true; return; }              // 止まった2面のまま。面は、送りにまかせて流れていく
     F = YA.futari({ men: men, utsusu: [$('#ten'), $('.m-top')], hakaru: hakaru,
       kawatta: function (s) { if (s === 'men') window.__ready = true; if (s === 'shiro') { d.dispatchEvent(new CustomEvent('ks27:shiro')); } },
-      tsuita: function (x, y, mausu) { if (mausu) { YA.tonari.oku(x, y); setTimeout(KI.tonari, 500); } }
+      tsuita: function (x, y, mausu) { if (mausu) { YA.tonari.oku(x, y); setTimeout(function () { YA.tonari.shimau(); KI.tonari(); }, 500); } }
     });
     F.hajimeru(sugu); root.removeAttribute('data-men'); hajimari = performance.now() - (sugu ? 2000 : 0); window.__F = F;
     window.__tick = function (dt, n) { n = n || 1; while (n--) F.tick(dt); };
     var ue = function () { return scrollY < innerHeight * .5; };
     addEventListener('mousemove', function (e) {
       var x = e.clientX, y = e.clientY; if (px === null) { px = x; py = y; F.mado(x, y); return; } idou += Math.hypot(x - px, y - py); px = x; py = y; F.mado(x, y);
-      if (F.sugata() === 'men' && !KI.sumaho() && idou > 12 && performance.now() - hajimari > 2150) F.chijimeru(x, y); if (F.sugata() !== 'men') idou = 0;
+      if (F.sugata() === 'men' && !KI.sumaho() && idou > 12 && performance.now() - hajimari > 1790) F.chijimeru(x, y); if (F.sugata() !== 'men') idou = 0;
       if (mukae && F.sugata() === 'shiro' && ue()) mukae = false;
     }, { passive: true });
     addEventListener('scroll', function () { if (KI.sumaho()) { if (F.sugata() === 'hajime' && scrollY > 4) F.chijimeru(); F.okuri(); return; } if (scrollY > 6 && /hajime|men/.test(F.sugata())) F.chijimeru(px === null ? undefined : px, py === null ? undefined : py); }, { passive: true });

@@ -1,7 +1,9 @@
 /* 数字の穴を、底まで下りる */
+/* トップの黒は藍がかった灰、白は灰青。わずかに透かすのは、重ねた面の分だけ、後ろの立体が黒く抜けることがあるため */
+html[data-p="index"]{--kuro:rgba(17,19,26,.996);--yuka:rgba(198,205,217,.996);--sen:#a2abba}
 :root{
   color-scheme:dark;
-  --black:#050506; --white:#fff; --blue:#0a4ea0; --ink:#14161b;
+  --black:#11131a; --white:#fff; --blue:#0a4ea0; --ink:#14161b;
   --go:"Zen Kaku Gothic New","Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif;
   --mi:"Kaisei Tokumin","Yu Mincho","Hiragino Mincho ProN",serif;
   --bo:"Bodoni Moda","Didot","Bodoni 72",serif;
@@ -11,7 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 html{background:var(--black);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--black);color:var(--fg);font:500 17px/1.8 var(--go);font-feature-settings:"palt";overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
-body[data-tone=light]{--fg:#14161b;--sub:#434852;--line:rgba(11,12,15,.32)}
+body[data-tone=light]{--fg:#14161b;--sub:#2a2f39;--line:rgba(11,12,15,.42)}
 body[data-tone=blue]{--sub:#c9dbf3;--line:rgba(255,255,255,.42)}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
 a{color:inherit}
@@ -23,6 +25,10 @@ b{font-weight:inherit}
 /* 立体の用意ができるまでは、黒い舞台のまま待つ */
 .wait .floor:not(#top) .text,.wait .fallnum,.wait .fallnote{opacity:0}   /* 頭と最初の画面の文は、待たせずに出す */
 .wait #top{padding-bottom:clamp(26px,5.6vh,60px)}
+/* 待つ間の、止まった数字。立体の始まりの1コマと同じ絵を、同じ枠（main.js の frames[0]）に収め、用意ができたら重ねて消す */
+.machi{position:absolute;left:0;right:calc(130px - var(--m));top:calc(100% + clamp(26px,5.6vh,60px) + 134px - 100svh);bottom:calc(100% + 3vh);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+.wait .machi{opacity:1;visibility:visible;transition:none}
+.machi img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* 舞台 */
 #stage{position:fixed;inset:0;width:100%;height:100%;display:none;background:var(--black)}
@@ -61,7 +67,7 @@ b{font-weight:inherit}
 /* 各階：素の状態は、普通に縦へ読める配置 */
 .floor{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px var(--m) 90px;overflow:clip}
 .floor[data-tone=dark]{background:var(--black);color:#fff;--sub:#aeb4be;--line:rgba(255,255,255,.3)}
-.floor[data-tone=light]{background:#eef0f3;color:var(--ink);--sub:#4a4f59;--line:rgba(11,12,15,.32)}
+.floor[data-tone=light]{background:#a9b2c2;color:var(--ink);--sub:#2a2f39;--line:rgba(11,12,15,.42)}
 .floor[data-tone=blue]{background:var(--blue);color:#fff;--sub:#c9dbf3;--line:rgba(255,255,255,.42)}
 .still{position:absolute;inset:0;width:100%;height:100%}
 .contact>:not(.still){position:relative}
@@ -86,7 +92,7 @@ html:not(.is3d) .at{position:absolute}   /* 静かな配置では、上端は最
 #f2 .q{margin-bottom:0}
 .chui{font-size:14px;line-height:1.6;color:var(--sub)}
 /* 下りるごとに、まわりの黒が明るくなる */
-#f2{background:#1c1f25}#f4{background:#31353d;--sub:#d2d6dd;--line:rgba(255,255,255,.42)}
+#f2{background:#262a35}#f4{background:#373d4a;--sub:#d2d6dd;--line:rgba(255,255,255,.42)}
 .is3d #f2,.is3d #f4{background:none}
 .floor .q span,.floor h1 .ans span,.who span,.goal span,.say span,.nm small span,#surface h2 span,.auditor .q span{display:inline-block}
 .floor .q b,.floor dd b{font:900 1.08em/1 var(--bo);letter-spacing:.005em;padding-right:.04em}
@@ -102,8 +108,6 @@ dd{font-size:16px;line-height:1.6}
 /* 地上（最初の画面） */
 #top{align-items:flex-end}
 #top .text{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,min(410px,30vw));gap:20px 48px;align-items:end}
-#top .text::before{content:"";position:absolute;inset:-7vh calc(-1*var(--m)) -64px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(5,5,6,.84) 34%);opacity:0;transition:opacity 1s}
-.is3d:not(.opened) #top .text::before{opacity:1}   /* 数字が走り抜ける間も、文が読めるように */
 h1{font:700 1em/1.3 var(--mi)}
 h1 .mei{display:block;font:500 clamp(15px,1.25vw,19px)/2 var(--go)}
 h1 .lead{display:block;font-size:clamp(20px,2.3vw,35px);letter-spacing:.01em}
@@ -150,7 +154,7 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
 .is3d .person .text{right:clamp(110px,9vw,150px);width:auto}
 
 /* 地上から先：白い紙の読み物 */
-.paper{position:relative;z-index:16;background:rgba(255,255,255,.996);color:var(--ink);--sub:#4a4f59;--line:rgba(11,12,15,.2);padding:0 var(--m)}
+.paper{position:relative;z-index:16;background:var(--yuka);color:var(--ink);--sub:#3a3f4a;--line:rgba(11,12,15,.28);padding:0 var(--m)}
 .paper>section{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,8.8fr);gap:0 40px;padding:clamp(72px,10vw,150px) 0 0;max-width:1320px;margin-inline:auto}
 .paper h2{font:700 18px/1.6 var(--go)}
 .paper h2+*{grid-column:2}
@@ -185,7 +189,7 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
 .contact h2{font:700 clamp(30px,4.1vw,62px)/1.36 var(--mi);letter-spacing:-.015em}
 .contact form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end;max-width:1180px}
 .contact label{grid-column:1/-1;font:700 clamp(20px,2.2vw,32px)/1.5 var(--mi)}
-.contact input{font:700 clamp(18px,2vw,28px)/1.4 var(--mi);color:#fff;background:rgba(5,5,6,.62);border:0;border-bottom:2px solid #fff;border-radius:0;height:68px;padding:0 4px;width:100%}
+.contact input{font:700 clamp(18px,2vw,28px)/1.4 var(--mi);color:#fff;background:rgba(10,12,18,.5);border:0;border-bottom:2px solid #fff;border-radius:0;height:68px;padding:0 4px;width:100%}
 .contact input::placeholder{color:#a4abb6;opacity:1}
 .contact input:focus{outline:0;border-bottom-width:4px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:68px;padding:0 34px;background:#fff;color:var(--ink);font-weight:700;font-size:17px;text-decoration:none;transition:background .25s,color .25s}
@@ -193,7 +197,7 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
 #askmemo{font-size:15px;color:var(--sub);max-width:46em;margin-top:-41vh}
 #askmemo .chui{display:block;margin-top:.7em}
 /* いちばん下の、白い床 */
-.yuka{position:relative;z-index:16;background:#fff;color:var(--ink);padding:clamp(96px,12vw,180px) var(--m) clamp(104px,13vw,196px)}
+.yuka{position:relative;z-index:16;background:var(--yuka);color:var(--ink);padding:clamp(96px,12vw,180px) var(--m) clamp(104px,13vw,196px)}
 .yuka>div{max-width:1320px;margin-inline:auto}
 .yuka p{font:700 clamp(27px,4.1vw,62px)/1.38 var(--mi);letter-spacing:-.015em}
 .yuka .hei{font-size:clamp(60px,8vw,140px);line-height:1.15;letter-spacing:-.03em;margin:0 0 .22em -.05em}
@@ -227,6 +231,7 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
   .who .soba{font-size:15px;line-height:1.65;margin-bottom:.5em}
   .who .nani,.who .meta{font-size:14px;line-height:1.55;margin-top:0}
   .wait #top{padding-bottom:66px}
+  .machi{right:auto;width:calc(100vw - var(--m)*2);top:calc(100% + 178px - 100svh);bottom:calc(100% + 46px)}
   .is3d .floor .text{top:auto;bottom:62px;translate:none;right:var(--m);width:auto;max-width:560px;transform-origin:0 100%}
   .is3d #top .text,.is3d #surface .text{bottom:66px}
   .person .text{grid-template-columns:minmax(112px,34%) minmax(0,1fr);gap:0 18px;width:min(620px,100%)}
@@ -267,6 +272,7 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
   .who .meta{display:none}
   h1 .ans{font-size:12vw;line-height:1.1}
   #top .text{gap:8px}
+  .machi{bottom:calc(100% + 18px)}
   .person h2{font-size:min(8.4vw,54px);line-height:1.22}
   .person :is(.naze .bun,.cv){font-size:14px;line-height:1.5}
   .person .naze .dai{margin:0 0 .1em}
@@ -281,6 +287,7 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
 @media(max-aspect-ratio:5/4) and (max-height:600px){.is3d .floor .text{zoom:.84}}
 /* 横置きのタブレット・小さめの窓：経歴の欄に幅を残す */
 @media(min-aspect-ratio:5/4) and (max-width:1240px){
+  .who .meta{font-size:14px}
   .person .text{grid-template-columns:max-content auto minmax(0,1fr);gap:0 28px}
   .person img{max-height:41vh}
   .person .say{font-size:18px}
@@ -311,6 +318,7 @@ h1 .ans{display:block;font-size:clamp(44px,5.2vw,94px);line-height:1.16;margin:.
   #surface h2{font-size:clamp(25px,3.5vw,44px)}
   #surface h2 span{display:block;white-space:nowrap}
   .is3d .floor .text{top:57%}
+  .machi{top:calc(100% + clamp(26px,5.6vh,60px) + 102px - 100svh)}
   #labels>span:first-child,#top>.lab:first-of-type{margin-top:14px}   /* 数字の名の札を、頭の下へ */
   .floor .text>.more{position:absolute;right:0;top:-10px;margin:0}
   .floor .text>.more span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

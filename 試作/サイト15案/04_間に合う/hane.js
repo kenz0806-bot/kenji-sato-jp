@@ -17,8 +17,8 @@ const PI = Math.PI;
 const LY = Math.SQRT1_2, LZ = Math.SQRT1_2; // 光の向き（斜め上、45度の手前から）
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
-// 札の字、「あと」の数字（明るくした青は黒の上だけ）、札の地（上半分の上と下、下半分の上と下）、青い札の地
-const IRO = { ji: '#f3f4f1', ato: '#6fb1ff', ji4: ['#303237', '#1e1f23', '#17181b', '#232529'], ao4: ['#0f5cba', '#0a4ea0', '#083f82', '#0a4b9b'] };
+// 札の字、残り日数の数字、札の地（上半分の上と下、下半分の上と下）、青い札の地
+const IRO = { ji: '#f3f4f1', ato: '#d3dae7', ji4: ['#3a4967', '#293652', '#222e48', '#2e3b5a'], ao4: ['#0f5cba', '#0a4ea0', '#083f82', '#0a4b9b'] };
 const JP = 'Murecho,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif';
 const EN = `"Inter Tight","Helvetica Neue",Arial,${JP}`;
 
@@ -26,7 +26,7 @@ const EN = `"Inter Tight","Helvetica Neue",Arial,${JP}`;
 const SHURUI = {
   ji:   { font: s => `800 ${s}px ${JP}`, naka: 0.38 },     // 和文
   su:   { font: s => `700 ${s}px ${EN}`, naka: 0.363 },    // 数字
-  ato:  { font: s => `700 ${s}px ${EN}`, naka: 0.363 },    // 「あと」の数字
+  ato:  { font: s => `700 ${s}px ${EN}`, naka: 0.363 },    // 残り日数の数字
   yobi: { font: s => `700 ${s}px ${JP}`, naka: 0.38 },     // 曜日
   iki:  { font: s => `800 ${s}px ${JP}`, naka: 0.38 },     // 1枚に刷る言葉（行き先など）
   tsuki: { font: s => `700 ${s}px ${EN}`, naka: 0.37 },    // 何月（日めくり）
@@ -68,7 +68,8 @@ class Kata {
     this.kon = ph > 70 ? 3 : 2;
     this.fx = this.gx + Math.max(1, Math.round(pw * 0.012));
     this.fw = pw - this.fx * 2;
-    this.s = Math.max(1, Math.round(ph * 0.0072));           // 真ん中の継ぎ目
+    this.chiisai = ph < 34 * d;                              // 小さい札には、継ぎ目を描かない
+    this.s = this.chiisai ? 0 : Math.max(1, Math.round(ph * 0.0072));           // 真ん中の継ぎ目
     const top = this.gy + this.ko * this.kon + 1;
     let fh = ph - top * 2; if ((fh - this.s) % 2) fh -= 1;
     this.fy = top; this.fh = fh; this.hh = (fh - this.s) / 2;
@@ -129,7 +130,7 @@ class Kata {
     else if (ch && ch !== '　') {
       const n = [...ch].length;
       let fs = Math.min(fw * 0.94, fh * 0.92);
-      if (shu === 'su' || shu === 'ato') fs = Math.min(fh * 0.88, fw * 1.42);
+      if (shu === 'su' || shu === 'ato') fs = Math.min(fh * 0.88, fw * (/\d/.test(ch) ? 1.42 : 0.94));
       if (shu === 'yobi') {                  // 狭い札では、かっこを外して曜日を大きく
         const semai = fw < 26 * (window.devicePixelRatio || 1);
         fs = semai ? Math.min(fw * 0.9, fh * 0.62) : Math.min(fw * 0.56, fh * 0.62); ch = semai ? ch.slice(1, 2) : ch.replace('（', '(').replace('）', ')');
@@ -143,8 +144,9 @@ class Kata {
     g = c.createLinearGradient(0, 0, 0, hh);
     if (U) {
       g.addColorStop(0, 'rgba(0,0,0,.42)'); g.addColorStop(0.07, 'rgba(0,0,0,.14)'); g.addColorStop(0.2, 'rgba(0,0,0,0)');
-      g.addColorStop(0.8, 'rgba(0,0,0,.02)'); g.addColorStop(0.97, 'rgba(0,0,0,.14)'); g.addColorStop(1, 'rgba(0,0,0,.34)');
-    } else {
+      if (!this.chiisai) { g.addColorStop(0.8, 'rgba(0,0,0,.02)'); g.addColorStop(0.97, 'rgba(0,0,0,.14)'); g.addColorStop(1, 'rgba(0,0,0,.34)'); }
+    } else if (this.chiisai) g.addColorStop(0, 'rgba(0,0,0,0)'), g.addColorStop(1, 'rgba(0,0,0,.16)');
+    else {
       g.addColorStop(0, 'rgba(0,0,0,.42)'); g.addColorStop(0.05, 'rgba(0,0,0,.25)'); g.addColorStop(0.3, 'rgba(0,0,0,.14)');
       g.addColorStop(0.85, 'rgba(0,0,0,.06)'); g.addColorStop(1, 'rgba(0,0,0,.16)');
     }
@@ -156,7 +158,7 @@ class Kata {
     }
     // 厚みの上面が光を受ける
     c.fillStyle = U ? 'rgba(255,255,255,.17)' : 'rgba(255,255,255,.22)';
-    if (U) c.fillRect(0, 0, fw, Math.max(1, this.tau * 0.35)); else c.fillRect(this.nw, 0, fw - this.nw * 2, Math.max(1, this.tau * 0.4));
+    if (U) c.fillRect(0, 0, fw, Math.max(1, this.tau * 0.35)); else if (!this.chiisai) c.fillRect(this.nw, 0, fw - this.nw * 2, Math.max(1, this.tau * 0.4));
     return t;
   }
   // 縦書きの字。句読点は右上へ寄せ、のばす音とかっこは寝かせる
@@ -173,21 +175,21 @@ class Kata {
   oku(c, x, y) {
     const { pw, ph, gx, gy, fx, fy, fw, fh, hh, s, ko, kon, r, nw, nh } = this;
     const wx = x + gx, wy = y + gy, ww = pw - gx * 2, wh = ph - gy * 2, R = r + 2;
-    c.fillStyle = '#020203'; maru(c, wx, wy, ww, wh, R); c.fill();
+    c.fillStyle = '#0b1122'; maru(c, wx, wy, ww, wh, R); c.fill();
     let g = c.createLinearGradient(0, wy, 0, wy + wh);        // 窓の下の縁だけ、上からの光を受ける
     g.addColorStop(0, 'rgba(0,0,0,.9)'); g.addColorStop(0.5, 'rgba(255,255,255,.03)'); g.addColorStop(1, 'rgba(255,255,255,.18)');
     c.strokeStyle = g; c.lineWidth = Math.max(1, ph * 0.005); maru(c, wx - 0.5, wy - 0.5, ww + 1, wh + 1, R); c.stroke();
     for (let i = kon; i >= 1; i--) {
       const v = [0, 46, 32, 22][i], u = [0, 30, 22, 15][i], ins = Math.max(0, Math.round(i * fw * 0.004));
-      c.fillStyle = `rgb(${v},${v + 1},${v + 4})`; maru(c, x + fx + ins, y + fy - ko * i, fw - ins * 2, hh * 0.6, r); c.fill();
+      c.fillStyle = `rgb(${v},${v + 9},${v + 30})`; maru(c, x + fx + ins, y + fy - ko * i, fw - ins * 2, hh * 0.6, r); c.fill();
       c.fillStyle = `rgba(255,255,255,${0.12 / i})`; c.fillRect(x + fx + ins + r, y + fy - ko * i, fw - ins * 2 - r * 2, 1);
-      c.fillStyle = `rgb(${u},${u + 1},${u + 3})`; maru(c, x + fx + ins, y + fy + fh - hh * 0.6 + ko * i, fw - ins * 2, hh * 0.6, r); c.fill();
+      c.fillStyle = `rgb(${u},${u + 8},${u + 26})`; maru(c, x + fx + ins, y + fy + fh - hh * 0.6 + ko * i, fw - ins * 2, hh * 0.6, r); c.fill();
       c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(x + fx + ins + r, y + fy + fh + ko * (i - 1), fw - ins * 2 - r * 2, 1);
     }
-    c.fillStyle = '#030304'; c.fillRect(x + fx, y + fy + r, fw, fh - r * 2);
+    c.fillStyle = '#0b1122'; c.fillRect(x + fx, y + fy + r, fw, fh - r * 2);
     const ah = nh * 1.25 + s, ay = y + fy + hh + s / 2 - ah / 2, aw = nw + Math.max(1, pw * 0.012);     // 軸
     g = c.createLinearGradient(0, ay, 0, ay + ah);
-    g.addColorStop(0, '#0c0d0e'); g.addColorStop(0.3, '#7d838a'); g.addColorStop(0.45, '#4a4e54'); g.addColorStop(1, '#0a0a0b');
+    g.addColorStop(0, '#0d1424'); g.addColorStop(0.3, '#7d879a'); g.addColorStop(0.45, '#4a546a'); g.addColorStop(1, '#0c1322');
     c.fillStyle = g; c.fillRect(x + fx - (aw - nw), ay, aw, ah); c.fillRect(x + fx + fw - nw, ay, aw, ah);
   }
   // 角度 th まで倒れた羽根。90°までは前の字の上半分、過ぎると次の字の下半分
@@ -461,14 +463,14 @@ class Ban {
 // 板の地
 const JI = {
   nashi() {},
-  waku(c, W, H, d) { c.fillStyle = '#17181b'; maru(c, 0, 0, W, H, 3 * d); c.fill(); },      // 白い看板の上に置く、小さな枠
+  waku(c, W, H, d) { c.fillStyle = '#1d2842'; maru(c, 0, 0, W, H, 3 * d); c.fill(); },      // 白い看板の上に置く、小さな枠
   kuro(c, W, H, d, el, R) {                   // 黒い板。上からの光がゆるく落ち、[data-mizo] の上に細い溝がある
     const g = c.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#17181b'); g.addColorStop(0.35, '#111215'); g.addColorStop(1, '#0c0d0f');
+    g.addColorStop(0, '#1d2842'); g.addColorStop(0.35, '#19233c'); g.addColorStop(1, '#17213b');
     c.fillStyle = g; c.fillRect(0, 0, W, H); kosuru(c, W, H, 0.05);
     for (const m of el.querySelectorAll('[data-mizo]')) {
       const y = Math.round((m.getBoundingClientRect().top - R.top) * d), t = Math.max(1, Math.round(d));
-      c.fillStyle = '#050506'; c.fillRect(0, y - t, W, t); c.fillStyle = 'rgba(255,255,255,.09)'; c.fillRect(0, y, W, t);
+      c.fillStyle = '#0b1122'; c.fillRect(0, y - t, W, t); c.fillStyle = 'rgba(255,255,255,.09)'; c.fillRect(0, y, W, t);
     }
   },
 };

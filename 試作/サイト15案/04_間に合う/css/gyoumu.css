@@ -35,7 +35,7 @@ html[data-ugoki="tomeru"] .e *, html[data-ugoki="tomeru"] .e *::before, html[dat
 
 /* 押して進む所を載せる、黒い標（ご相談の場面） */
 .kuroi::before { content: none; } .s2.kuroi { padding-top: 0; }
-.ku { --sumi: var(--shiro); --usu: var(--hai); --ao: var(--akari); margin: 0 calc(var(--yoko) * -1); padding: calc(var(--tan) * 9) var(--yoko); color: var(--shiro); background-color: #101113; background-color: var(--ita); }
+.ku { --sumi: var(--shiro); --usu: var(--hai); --ao: var(--akari); margin: 0 calc(var(--yoko) * -1); padding: calc(var(--tan) * 9) var(--yoko); color: var(--shiro); background-color: #17213b; background-color: var(--ita); }
 .ku .r-tip::before { background: linear-gradient(transparent 8px, var(--ita) 0 10px, transparent 0), var(--akari) !important; } .ku .r-tip { font-size: 15px; font-weight: 500; color: var(--hai); }
 .ku .b-saki { margin-top: calc(var(--tan) * 5); border-top: 1px solid var(--mizo); } .ku .b-saki > li, .ku .b-saki > li:last-child { border-bottom: 1px solid var(--mizo); }
 .m .ku .b-saki > li > a { min-height: 72px; padding: 14px 0; color: var(--shiro); background: linear-gradient(var(--ao-2), var(--ao-2)) 0 0 / 0 100% no-repeat; transition: background-size .35s var(--tsuku); } .ku .s-dai { font-size: 18px; line-height: 30px; }

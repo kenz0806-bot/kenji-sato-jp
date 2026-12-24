@@ -15,7 +15,7 @@ export const ATAMA = {
   'closing-improvement': 'どこで|待っていたか、|見える。',
   'jsox-ipo': 'なぜ|そこを見るのか、|言える。',
   'ipo-preparation': 'まだのことに、|日付をつける。',
-  contact: '「わからない」と、|書いてください。',
+  contact: '「わからない」の、|ひと言から。',
   about: 'わからないことに、|名前をつける。',
 };
 export const nb = s => s.split('|').map(x => `<span class="nb">${x}</span>`).join('');

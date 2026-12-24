@@ -8,7 +8,7 @@ const KAMI = JSON.parse(fs.readFileSync(HERE + '/kami.json', 'utf8'));
 
 export const an = {
   no: '11', na: '見渡せる', dai: TSUZUKI,
-  mie: '白い空間に全ページが白い紙として浮かび、1枚だけ黒い紙がお問い合わせ。見る場所が合うと、ばらばらの紙が1枚にそろう。',
+  mie: '白い空間に全ページが白い紙として浮かび、1枚だけ藍色の紙がお問い合わせ。見る場所が合うと、ばらばらの紙が1枚にそろう。',
   themeColor: '#eef0f6', bg: '#eef0f6', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Zen+Kaku+Gothic+Antique:wght@400;500&display=swap'],
   css: ['css/kire.css', 'css/kihon.css'], js: ['js/kyotsu.js', 'js/kami.js', 'js/kihon.js'],

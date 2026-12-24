@@ -35,25 +35,12 @@
   var ko = q('#copyOffice'), st = q('#officeStatus');
   if (ko && KS.utsusu) { ko.hidden = false; ko.addEventListener('click', function () { var c = q('link[rel=canonical]'), u = c ? c.href : location.href.split('#')[0]; KS.utsusu(u).then(function () { st.textContent = 'コピーしました：' + u; }, function () { st.textContent = 'コピーできませんでした。' + u; }); }); }
 
-  // お問い合わせ：もつれた1本の線が、書いた分だけほどける。線の長さは、いつも同じ
+  // お問い合わせ：欄の上の線が、書いた分だけ濃くなる
   var form = q('#askForm');
   if (form && KS.fomu) (function () {
-    var ran = q('[data-ran=message]', form), hako = q('.f-hako', ran), s = D.createElementNS(SVG, 'svg'), p = D.createElementNS(SVG, 'path'), e = D.createElementNS(SVG, 'circle'); s.setAttribute('class', 'hodoke'); s.setAttribute('aria-hidden', 'true'); e.setAttribute('r', '4'); s.appendChild(p); s.appendChild(e); ran.insertBefore(s, hako);
-    var L = 0, P = [], C = [], t = .02, to = .02, raf = 0, mae = 0, Y = 62;
-    function tama() {                                               // 長さ L の線を、小さく丸めておく
-      L = Math.max(200, ran.clientWidth - 6); P = [[24, 0]]; C = [0]; var a = 0, i = 0; while (C[C.length - 1] < L && i < 4000) { i++; a += .17 + .13 * Math.sin(i * .11) + .08 * Math.sin(i * .37 + 1); var r = 19 + 8 * Math.sin(i * .071 + 2) + 3 * Math.sin(i * .23), x = Math.cos(a) * r + 5 * Math.sin(i * .043), y = Math.sin(a) * r * .84, o = P[P.length - 1]; P.push([x, y]); C.push(C[C.length - 1] + Math.hypot(x - o[0], y - o[1])); }
-    }
-    function ten(u) { var i = 1; while (i < C.length - 1 && C[i] < u) i++; var k = (u - C[i - 1]) / (C[i] - C[i - 1] || 1); return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * k, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * k, i]; }
-    function egaku() {
-      var x = t * L, u = x, cx = x + 30, cy = 32, k, i; for (i = 0; i < 4; i++) { k = ten(Math.min(L, u)); u = x + Math.hypot(cx + k[0] - x, cy + k[1] - Y); }
-      if (u >= L) { p.setAttribute('d', 'M0 ' + Y + 'H' + L.toFixed(1)); e.setAttribute('cx', L); e.setAttribute('cy', Y); return; }
-      var d = 'M0 ' + Y + 'H' + x.toFixed(1), o = ten(u); d += 'L' + (cx + o[0]).toFixed(1) + ' ' + (cy + o[1]).toFixed(1); for (i = o[2]; i < P.length; i += 2) d += 'L' + (cx + P[i][0]).toFixed(1) + ' ' + (cy + P[i][1]).toFixed(1); p.setAttribute('d', d); o = P[P.length - 1]; e.setAttribute('cx', cx + o[0]); e.setAttribute('cy', cy + o[1]);
-    }
-    function koma(n) { raf = 0; var dt = Math.min(.05, (n - mae) / 1000 || .016); mae = n; t += (to - t) * (1 - Math.exp(-dt * 4.2)); if (Math.abs(to - t) < .0008) t = to; egaku(); if (t !== to) raf = requestAnimationFrame(koma); }
-    function he(x) { to = x; if (!ugoki()) { t = to; egaku(); return; } if (!raf) { mae = performance.now(); raf = requestAnimationFrame(koma); } }
-    tama(); egaku(); if (W.ResizeObserver) new ResizeObserver(function () { if (Math.abs(ran.clientWidth - 6 - L) > 1) { tama(); egaku(); } }).observe(ran);
+    var ran = q('[data-ran=message]', form), s = D.createElement('i'); s.className = 'nobiru'; s.setAttribute('aria-hidden', 'true'); ran.insertBefore(s, q('.f-hako', ran));
     KS.fomu(form, {
-      kawatta: function (x) { he(!x.nagasa ? .02 : x.sorotta ? 1 : .10 + .80 * (1 - Math.exp(-x.nagasa / 75))); },
+      kawatta: function (x) { s.style.setProperty('--n', !x.nagasa ? 0 : x.sorotta ? 1 : (.10 + .80 * (1 - Math.exp(-x.nagasa / 75))).toFixed(3)); },
       okutta: function () { R.setAttribute('data-todoita', ''); }
     });
   })();

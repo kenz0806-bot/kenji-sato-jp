@@ -1,5 +1,5 @@
 // 3つの案を、本館・別館・離れとして、1つのサイトに組む。案の中身は変えない（写しに札を足すだけ）。
-//   node 共通/kan/kumitate.mjs <本館> <別館> <離れ> <出す場所>      例： node 共通/kan/kumitate.mjs 15 14 10 /tmp/kan
+//   node 共通/kan/kumitate.mjs <本館> <別館> <離れ> <出す場所>      例： node 共通/kan/kumitate.mjs 15 20 33 /tmp/kan
 // 出る形：本館は直下（いまの住所のまま）、別館は bekkan/、離れは hanare/。どのページからも、同じページの別の館へ移れる。
 import fs from 'node:fs';
 import path from 'node:path';

@@ -11,14 +11,14 @@
 
   // ── 道具：言いかけのひと言から ───────────────────────────
   var KIGAKARI = [
-    ['決算・開示支援', '在庫の評価額の根拠', '在庫の評価額は/分かるが、/その根拠が/残っていない。', ['close-faster', 'closing-policy', '期末前に検討すること', '代表ノート　決算早期化の進め方'], ['sample-closing', 'inventory', '在庫の評価額の根拠（架空のB社）', '見本　決算スケジュール表'], ['closing-improvement', 'position-paper', '会計処理の根拠を文書に残す', '業務内容　決算・開示支援'], 'ask-close-stock', '在庫の評価額について、見積りの根拠や承認の際に確かめたことを、どこまで記録に残せばよいでしょうか。'],
-    ['決算・開示支援', '親会社への報告日程', '親会社に提出する/連結決算の資料が、/期限に間に合いません。', ['close-faster', 's1', '遅れの原因を4つに分ける', '代表ノート　決算早期化の進め方'], ['sample-closing', 's3', '決算日程表（架空のB社）', '見本　決算スケジュール表'], ['closing-improvement', 's3', 'ご用意いただくものと、お手元に残るもの', '業務内容　決算・開示支援'], 'ask-close-4', '親会社に提出する連結決算の資料が、期限に間に合いません。どこで時間がかかっているか、一緒に整理していただけますか。'],
+    ['決算・開示支援', '在庫の評価額の根拠', '在庫の評価額は/分かるが、/その根拠が/残っていない。', ['close-faster', 'closing-policy', '期末前に検討すること', '代表ノート　決算早期化の進め方'], ['sample-closing', 'inventory', '在庫の評価額の根拠（説明用のB社）', '見本　決算スケジュール表'], ['closing-improvement', 'position-paper', '会計処理の根拠を文書に残す', '業務内容　決算・開示支援'], 'ask-close-stock', '在庫の評価額について、見積りの根拠や承認の際に確かめたことを、どこまで記録に残せばよいでしょうか。'],
+    ['決算・開示支援', '親会社への報告日程', '親会社に提出する/連結決算の資料が、/期限に間に合いません。', ['close-faster', 's1', '遅れの原因を4つに分ける', '代表ノート　決算早期化の進め方'], ['sample-closing', 's3', '決算日程表（説明用のB社）', '見本　決算スケジュール表'], ['closing-improvement', 's3', 'ご用意いただくものと、お手元に残るもの', '業務内容　決算・開示支援'], 'ask-close-4', '親会社に提出する連結決算の資料が、期限に間に合いません。どこで時間がかかっているか、一緒に整理していただけますか。'],
     ['決算・開示支援', '親子会社の残高照合', '親会社と子会社の/残高が合いません。', ['intercompany-balances', 's1', '社内の照合と親子会社間の照合を分ける', '代表ノート　連結決算で、親会社と子会社の残高が合わないとき'], ['subsidiary-closing', 's2', '子会社と一緒に決算の5項目を確かめる', '代表ノート　子会社の決算と内部統制は、どこから確かめるか'], ['consolidated-closing', 's2', 'ご用意いただくものと、お手元に残るもの', '業務内容　連結決算の支援'], 'ask-group-balance', '親会社と子会社の残高が合いません。どこで差が出たのかを追うには、まず何と何を照らし合わせればよいでしょうか。'],
-    ['内部統制・J-SOX', '不備の是正', '監査で不備を/指摘された。/手順を変える/必要があるか。', ['jsox-guide', 'remediation', '期末までに是正した不備の扱い', '代表ノート　J-SOX対応の進め方'], ['sample-jsox', 's4', '改善の工程表（架空のA社）', '見本　現状診断の成果物（J-SOX）'], ['jsox-ipo', 'remediation', '不備の評価と是正の進め方', '業務内容　内部統制・J-SOX'], 'ask-jsox-4', '内部統制の不備を指摘されました。原因を確かめてから、是正後の確認まで、期末に向けてどう日程を組めばよいでしょうか。'],
-    ['内部統制・J-SOX', '上場後初めての内部統制評価', '上場後、/初めての/内部統制評価です。', ['jsox-guide', 's3', '現状を確かめ、評価と報告を進める', '代表ノート　J-SOX対応の進め方'], ['sample-jsox', 's3', '課題の一覧（架空のA社）', '見本　現状診断の成果物（J-SOX）'], ['jsox-ipo', 's3', 'J-SOX対応の6段階と分担', '業務内容　内部統制・J-SOX'], 'ask-jsox-6', '上場後、初めての内部統制評価です。年間の日程と担当を決めるところからご相談できますか。'],
+    ['内部統制・J-SOX', '不備の是正', '監査で不備を/指摘された。/手順を変える/必要があるか。', ['jsox-guide', 'remediation', '期末までに是正した不備の扱い', '代表ノート　J-SOX対応の進め方'], ['sample-jsox', 's4', '改善の工程表（説明用のA社）', '見本　現状診断の成果物（J-SOX）'], ['jsox-ipo', 'remediation', '不備の評価と是正の進め方', '業務内容　内部統制・J-SOX'], 'ask-jsox-4', '内部統制の不備を指摘されました。原因を確かめてから、是正後の確認まで、期末に向けてどう日程を組めばよいでしょうか。'],
+    ['内部統制・J-SOX', '上場後初めての内部統制評価', '上場後、/初めての/内部統制評価です。', ['jsox-guide', 's3', '現状を確かめ、評価と報告を進める', '代表ノート　J-SOX対応の進め方'], ['sample-jsox', 's3', '課題の一覧（説明用のA社）', '見本　現状診断の成果物（J-SOX）'], ['jsox-ipo', 's3', 'J-SOX対応の6段階と分担', '業務内容　内部統制・J-SOX'], 'ask-jsox-6', '上場後、初めての内部統制評価です。年間の日程と担当を決めるところからご相談できますか。'],
     ['内部統制・J-SOX', '評価手順の見直し', 'J-SOXの評価に/かかる負担を/減らしたいです。', ['jsox-guide', 's5', '文書を作る前に重要なリスクを絞る', '代表ノート　J-SOX対応の進め方'], ['jsox-outsourcing', 's2', '委託前に決めることと、委託後に確かめること', '代表ノート　J-SOXの評価を、外部に委託するとき'], ['jsox-ipo', 's1', '基準を満たし、手順を複雑にしない', '業務内容　内部統制・J-SOX'], 'ask-jsox-2', 'J-SOXの評価にかかる負担を減らしたいです。必要な確認を続けながら、どの手順を見直せるでしょうか。'],
-    ['IPO準備支援', '上場に向けた体制の確認', '上場を決める前に、/今の体制で足りるか/知りたい。', ['ipo-audit-prep', 's5', '上場を決める前の確認', '代表ノート　上場準備で、監査を受ける前に'], ['sample-closing', 's3', '決算の分担（架空のB社）', '見本　決算スケジュール表'], ['ipo-preparation', 's6', '現状診断の流れと成果物', '業務内容　IPO準備支援'], 'ask-ipo-2', '上場を検討しています。今の体制で何が足りないか、どのように確かめればよいでしょうか。'],
-    ['IPO準備支援', 'ショートレビューの指摘への対応', '上場準備で、/ショートレビューの/指摘のうち、/どれから手をつけるか/迷っています。', ['ipo-audit-prep', 's1', 'ショートレビューは課題の洗い出し、会計監査は意見の表明', '代表ノート　上場準備で、監査を受ける前に'], ['sample-jsox', 's3', '課題の一覧（架空のA社）', '見本　現状診断の成果物（J-SOX）'], ['ipo-preparation', 's1', '会計処理と開示の論点を早めに整理する', '業務内容　IPO準備支援'], 'ask-ipo-1', '上場準備で、ショートレビューの指摘のうち、どれから手をつけるか迷っています。期限と今の体制を踏まえて、進める順番を相談できますか。'],
+    ['IPO準備支援', '上場に向けた体制の確認', '上場を決める前に、/今の体制で足りるか/知りたい。', ['ipo-audit-prep', 's5', '上場を決める前の確認', '代表ノート　上場準備で、監査を受ける前に'], ['sample-closing', 's3', '決算の分担（説明用のB社）', '見本　決算スケジュール表'], ['ipo-preparation', 's6', '現状診断の流れと成果物', '業務内容　IPO準備支援'], 'ask-ipo-2', '上場を検討しています。今の体制で何が足りないか、どのように確かめればよいでしょうか。'],
+    ['IPO準備支援', 'ショートレビューの指摘への対応', '上場準備で、/ショートレビューの/指摘のうち、/どれから手をつけるか/迷っています。', ['ipo-audit-prep', 's1', 'ショートレビューは課題の洗い出し、会計監査は意見の表明', '代表ノート　上場準備で、監査を受ける前に'], ['sample-jsox', 's3', '課題の一覧（説明用のA社）', '見本　現状診断の成果物（J-SOX）'], ['ipo-preparation', 's1', '会計処理と開示の論点を早めに整理する', '業務内容　IPO準備支援'], 'ask-ipo-1', '上場準備で、ショートレビューの指摘のうち、どれから手をつけるか迷っています。期限と今の体制を踏まえて、進める順番を相談できますか。'],
     ['IPO準備支援', '上場準備の内部統制', '上場準備で/内部統制を整えるとき、/どの取引から/見直すか。', ['ipo-internal-control', 's1', '取引の流れと承認の記録を確かめる', '代表ノート　上場準備の内部統制は、どこから始めるか'], ['jsox-guide', 's4', '評価範囲は財務報告への影響で決める', '代表ノート　J-SOX対応の進め方'], ['ipo-preparation', 's4', 'ご用意いただくものと、お手元に残るもの', '業務内容　IPO準備支援'], 'ask-ipo-controls', '上場準備で内部統制を整えるとき、どの取引から見直し、どんな記録を残しておく必要がありますか。'],
   ];
   var KIRE = [2, 2, 1, 2, 2, 2, 1, 2, 2], JUN = ['最初に読む', '次に確かめる', '手元に残す'], eranda = 0;
@@ -51,7 +51,7 @@
   var cv = $('#sora'), G = null, W = 0, H = 0, M = 0, f = 1500, tate = false, Q, A, Z, saigo = 0, hashiri = 1, bai = 1, L = [], waku = [], na = {}, sy = 0, kukan = [238 / 255, 240 / 255, 246 / 255];
   var menA = $('[data-men="a"]'), menZ = $('[data-men="z"]'), ue = $('#top'), taba = $('[data-taba]'), dai;
   var YONDA = {}, kaeri = null; function yonda() { var Y = KS.yonda(); YONDA = {}; [].forEach.call(Y, function (n) { YONDA[n] = n !== 'contact' && n !== 'index'; }); }
-  var KM = { yoko: 0, tate: 0, vy: 0, vt: 0, my: 0, mt: 0 }, maku = { t: 0, naga: 2.1, owari: false, tomaru: 0 }, tsuka = null, hov = null, oshi = null, ZU = {};
+  var KM = { yoko: 0, tate: 0, vy: 0, vt: 0, my: 0, mt: 0 }, maku = { t: 0, naga: 2, owari: false, tomaru: 0 }, fude = 1, tsuka = null, hov = null, oshi = null, ZU = {};
   function rnd(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h += 0x6D2B79F5; var t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
   Object.keys(K.k).forEach(function (n) { if (n === 'contact') return; var r = rnd('kami' + n), s = { n: n, k: K.k[n], r: [r(), r(), r(), r(), r(), r()], w: {}, lift: 0, naka: 0, F: [] }; na[n] = s; L.push(s); });
@@ -92,12 +92,11 @@
       s.F.forEach(function (F) {
         var D = 2.3 + r() * .6, g = A.s * 1.9 / D, w = q[2] * g, h = q[3] * g, m = F.e.hasAttribute('data-kami') && !F.taba, X, Y;
         for (var c = 0; c < 14; c++) { X = tate ? W * (.66 + r() * .24) : clamp(F.x + F.w * (.2 + r() * .6 + c * .03), W * .2, W * .92); Y = F.y - H * (.46 - r() * .22); if (!T.some(function (b) { return b[0] < X + w / 2 && b[2] > X - w / 2 && b[1] < Y + h / 2 + H * .1 && b[3] > Y - h / 2 - H * .1; })) break; }
-        var v = uku(X, Y, D, w, h, katamuki(r, 44), katamuki(r, 26), m ? .4 : 1); if (c > 13) v.sumi = 0; s.V.push(v);   // 空いた所が見つからない紙は、白いまま待つ（字のそばに、字のかけらを置かない）
+        var v = uku(X, Y, D, w, h, katamuki(r, 44), katamuki(r, 26), m ? .4 : 1); s.V.push(v);
       });
       if (!s.F.length) jiyu.push(s);
       var D = 3 + r() * 2, g = A.s * 1.5 / D; s.V.push(uku(W * (.04 + r() * .92), Z.c + H * (r() - .5) * 1.4, D, q[2] * g, q[3] * g, katamuki(r, 50), katamuki(r, 34), 1));
     });
-    var hs = HASHI[tate ? 'tate' : 'yoko'].split(' '); L.forEach(function (s) { if (hs.indexOf(s.n) >= 0) s.V.forEach(function (v) { v.sumi = 0; }); });
     var ue2 = tate && waku.length ? waku[0].y - H * .1 : Z.y - H * 1.7; jiyu.sort(function (a, b) { return a.k[2] - b.k[2]; });
     for (var y = H * 1.02, i = 0, t = 0; y < ue2 && t < 90; t++) {
       var s = jiyu[i % jiyu.length], q = s.k[mi], r = rnd('slot' + t), D = 1.6 + r() * 1.5, g = A.s * (tate ? 3 : 1.7 + r() * .8) / D, w = q[2] * g, h = q[3] * g, best = null;
@@ -105,17 +104,15 @@
         var X = W * (.03 + .94 * r()), dan = (D - 1) * H * .42 + h / 2, l = X - w / 2, m = X + w / 2; if (T.some(function (b) { return b[0] < m && b[2] > l && b[1] < y + dan && b[3] > y - dan; })) continue;
         var u = waku.reduce(function (a, b) { return a + (b.x < m && b.x + b.w > l && b.y < y + H * .3 && b.y + b.h > y - H * .3 ? Math.min(m, b.x + b.w) - Math.max(l, b.x) : 0); }, 0) / w; if (!best || u < best[1]) best = [X, u];
       }
-      if (best && best[1] < .62) { var v = uku(best[0], y, D, w, h, katamuki(r, 46), katamuki(r, 28), .2 + (D - 1.6) * .22); if (best[1] > .02 || hs.indexOf(s.n) >= 0) v.sumi = 0; s.V.push(v); i++; }
+      if (best && best[1] < .62) { var v = uku(best[0], y, D, w, h, katamuki(r, 46), katamuki(r, 28), .2 + (D - 1.6) * .22); s.V.push(v); i++; }
       y += H * (y < H * 1.5 ? .13 : .36 + .2 * r());
     }
   }
-  // 字が、ほんの端だけの紙。離れて浮くときは白いまま
-  var HASHI = { yoko: 'ipo-preparation lease-accounting consolidation-package intercompany-balances jsox-ipo', tate: 'lease-accounting consolidation-package intercompany-balances closing-improvement' };
   function katamuki(r, m) { var v = r() * 2 - 1; return (v < 0 ? -1 : 1) * (m * .35 + Math.abs(v) * m * .65); }
   // 画面の (X,Y) に、遠さ D・見かけの大きさ w×h で浮く、傾いた紙。Y は、画面の中央に来たときの文書の高さ
   function uku(X, Y, D, w, h, yoko, tt, kiri) {
     var a = Math.tan(yoko * Math.PI / 180) * f, b = Math.tan(tt * Math.PI / 180) / Math.cos(yoko * Math.PI / 180) * f, ex = W / 2 + (X - W / 2) * D + a * D, ey = Y + b * D;
-    return { Y: Y, x: ex - a - w / 2, y: ey - b - h / 2, w: w, h: h, d: D, yoko: yoko, tate: tt, ex: ex, ey: ey, kiri: kiri, sumi: yawa(ramp(w, 64, 130)) };   // 小さく見える紙は、白いまま（点々の汚れに見せない）
+    return { Y: Y, x: ex - a - w / 2, y: ey - b - h / 2, w: w, h: h, d: D, yoko: yoko, tate: tt, ex: ex, ey: ey, kiri: kiri, sumi: 0 };   // 待つ紙は、いつも白い
   }
   function matteiru(s, now) {                          // いま一番近い待ち場所
     var a = null, b = null, x, y; s.V.forEach(function (v) { var t = Math.abs(v.Y - now); if (!a || t < x) { b = a; y = x; a = v; x = t; } else if (!b || t < y) { b = v; y = t; } });
@@ -134,12 +131,12 @@
       var w = q[2] * A.s, h = q[3] * A.s, cx = A.x + q[0] * A.s + w / 2, cy = A.y + q[1] * A.s + h / 2, hx = cx - W / 2, hy = cy - H / 2, ax = hx / A.w, ay = hy / A.h, am = Math.max(Math.abs(ax), Math.abs(ay), .02);
       if (s.sugi === undefined) { var lo = 0, hi = 1.1; for (var b = 0; b < 18; b++) { var m = (lo + hi) / 2; if (susumu(m) < dd) lo = m; else hi = m; } s.sugi = lo; }
       var v = yawa(ramp(n, .03, s.sugi * .94)), px = ax / am * (w * dd / 2 + W * (.05 + r[1] * .07)), py = ay / am * (h * dd / 2 + H * (.07 + r[2] * .08)), oki = sy - H * .15 * (1 - Math.exp(-sy / (H * .15)));
-      P = { x: W / 2 + mix(hx, px / dd, v) - w / 2, y: H / 2 + mix(hy, py / dd, v) - h / 2 + oki, w: w, h: h, d: dd, yoko: q[4], tate: q[5], ex: W / 2, ey: H / 2 + oki, dz: f * u, kb: A.s, ox: 0, oy: 0, sumi: 1, kiri: Math.min(1, .035 * Math.max(0, dd - .8) + yawa(ramp(n, .9, 1.08))), yuka: 0, taka: 1 };
+      P = { x: W / 2 + mix(hx, px / dd, v) - w / 2, y: H / 2 + mix(hy, py / dd, v) - h / 2 + oki, w: w, h: h, d: dd, yoko: q[4], tate: q[5], ex: W / 2, ey: H / 2 + oki, dz: f * u, kb: A.s, ox: 0, oy: 0, sumi: fude * (1 - yawa(ramp(n, .04, .3))), kiri: Math.min(1, .035 * Math.max(0, dd - .8) + yawa(ramp(n, .9, 1.08))), yuka: 0, taka: 1 };
       if (s.lift > .001 || s.naka > .001) teni(P, s);
     } else P.kiri = mix(1, P.kiri, yawa(ramp(n, s.sugi || 0, (s.sugi || 0) + .22)));
     // 最後の面
     var j = clamp((dd - .55) / 2.5, 0, 1), wz = oso(ramp(sy, Z.sy - H * (1.25 - .3 * j), Z.sy - H * (.42 - .22 * j))); wz = s.wz = dt === null ? wz : ou(s.wz === undefined ? wz : s.wz, wz, dt, 9);
-    if (wz > 0) { var df = now - Z.c, zn = df > 0 ? 1e6 : H * .16, ey = now - (Math.abs(df) > zn ? (df < 0 ? -1 : 1) * (Math.abs(df) - zn) : 0); mazeru(P, { x: Z.x + q[0] * Z.s, y: Z.y + q[1] * Z.s, w: q[2] * Z.s, h: q[3] * Z.s, d: dd, yoko: q[4], tate: q[5], ex: W / 2, ey: ey, dz: 0, kb: Z.s, ox: 0, oy: 0, sumi: 1, kiri: .035 * Math.max(0, dd - .8), yuka: 0, taka: 1 }, wz); }
+    if (wz > 0) { var df = now - Z.c, zn = df > 0 ? 1e6 : H * .16, ey = now - (Math.abs(df) > zn ? (df < 0 ? -1 : 1) * (Math.abs(df) - zn) : 0); mazeru(P, { x: Z.x + q[0] * Z.s, y: Z.y + q[1] * Z.s, w: q[2] * Z.s, h: q[3] * Z.s, d: dd, yoko: q[4], tate: q[5], ex: W / 2, ey: ey, dz: 0, kb: Z.s, ox: 0, oy: 0, sumi: .06 + .94 * yawa(ramp(sy, Z.sy - H * .32, Z.sy - H * .15)), kiri: .035 * Math.max(0, dd - .8), yuka: 0, taka: 1 }, wz); }
     }
     // 枠
     for (var i = 0; i < s.F.length; i++) {
@@ -174,15 +171,15 @@
     if (tsuzuki && !window.__manual) { jikan.push(aida); if (jikan.length >= 9) { jikan.sort(function (a, b) { return a - b; }); var na = jikan[4]; if (na > 30 && bai > .4) bai *= na > 60 ? .62 : .8; jikan = []; } } else jikan = [];
     komakasa(window.__manual ? 1 : bai);
     sy = scrollY; var me = { x: W / 2, y: sy + H / 2, f: f, yoko: 0, tate: 0, cx: A.x + A.w / 2, cy: A.y + A.h / 2, cz: -f * .32 }, z = 0;
-    // 幕開け：そろった面から始まり、目が横へ出て、弧を描いて、そろう場所へ戻る
-    if (!maku.owari) { maku.t = Math.min(1, maku.t + (window.__manual || !tsuzuki ? dt : Math.min(.25, aida / 1000)) / maku.naga); var p = maku.t, u = p < .1 ? 0 : p < .32 ? yawa((p - .1) / .22) : 1 - KH.suitsuku((p - .32) / .68), fu = tate ? -44 : -56; KM.yoko = fu * u; KM.tate = p < .32 ? 14.76 * u * u : 17.1 * Math.sin(u * 2.1); z = u; if (maku.t >= 1) { maku.owari = true; maku.tomaru = .2; KM.yoko = KM.tate = 0; } }
+    // 幕開け：散らばった白い紙が、弧を描いて集まる。字は、そろうにつれて濃くなる
+    if (!maku.owari) { maku.t = Math.min(1, maku.t + (window.__manual || !tsuzuki ? dt : Math.min(.25, aida / 1000)) / maku.naga); var u = 1 - KH.suitsuku(Math.pow(maku.t, 1.6)); KM.yoko = (tate ? -44 : -56) * u; KM.tate = 17.1 * Math.sin(u * 2.1); z = u; if (maku.t >= 1) { maku.owari = true; maku.tomaru = .2; KM.yoko = KM.tate = 0; } }
     else if (maku.tomaru > 0) { maku.tomaru -= dt; KM.my = KM.mt = 0; }
     else kaeru(dt);
     var sh = 1 - yawa(ramp(sy, H * .06, H * .5)), zz = sy > Z.sy - H * .5 ? yawa(ramp(sy, Z.sy - H * .4, Z.sy - H * .1)) : 0; if (zz) { me.cx = Z.x + Z.w / 2; me.cy = Z.c; } me.yoko = KM.yoko * Math.max(sh, zz); me.tate = KM.tate * Math.max(sh, zz);
     var on = 0; L.forEach(function (s) { s.F.forEach(function (F) { if (F.matsu > 0) { F.matsu -= dt; on = 1; } }); var l = hov === s.n && sh > .5 ? 1 : 0, k = hov && hov !== s.n && KAN && KAN[hov] && KAN[hov].indexOf(s.n) >= 0 && KAN[hov].indexOf(s.n) < 4 ? 1 : 0; s.lift = ou(s.lift, l, dt, 11); s.naka = ou(s.naka, k, dt, 10); if (s.lift !== l || s.naka !== k) on = 1; });
     if (kaeri) { kaeri.t = Math.min(1, kaeri.t + (window.__manual || !tsuzuki ? dt : Math.min(.2, aida / 1000)) / .95); on = 1; if (kaeri.t >= 1) kaeri = null; }
     if (oshi) { oshi.t = Math.min(1, oshi.t + dt / .42); on = 1; if (oshi.t >= 1 && !oshi.itta) { oshi.itta = true; location.href = oshi.href; } }
-    var V = L.map(function (s) { return sugata(s, me, dt); });
+    fude = maku.owari ? 1 : yawa(ramp(maku.t, .66, .95)); var V = L.map(function (s) { return sugata(s, me, dt); });
     cv.style.transform = 'translate3d(0,' + (sy - M) + 'px,0) rotate(.001deg)';
     var e = { W: W, H: H + 2 * M, X: 0, Y: sy - M, me: me, L: V, hikari: [me.x - f * KG[4], me.y - f * KG[5], f * 1.02], kukan: kukan, moji: Q, kage: KG }; G.kaku(e);
     daiMiru();
@@ -247,7 +244,7 @@
   }
   function iku(n, href) { fureru(null); oshi = { n: n, t: 0, href: href }; okosu(); setTimeout(function () { if (oshi && !oshi.itta) { oshi.itta = true; location.href = href; } }, 900); }
 
-  // ── お問い合わせ：黒い紙が、空いている1か所へ収まる ────────────────
+  // ── お問い合わせ：藍の紙が、空いている1か所へ収まる ────────────────
   function toi() {
     var k = $('[data-skami]'), q = $('#q'), a = $('[data-hamaru]'), fm = $('[data-hitokoto]'), ana = $('[data-ana]'); if (!k) return; var ima = false;
     function hamaru() {

@@ -33,7 +33,7 @@
   .t1-hito{margin-bottom:var(--d1)}
 }
 .oi{display:inline-block;font-style:normal}      /* 押された拍子に動く、題の1字 */
-.mo-oo{--u:var(--u1);left:calc(.455em - var(--u)*.29236);view-transition-name:maru}      /* 輪は、最後の字の右下のふくらみに、すき間 .075 字まで寄せる */
+.mo-oo{--u:var(--u1);left:calc(.76em - var(--u)*.29236);view-transition-name:maru}      /* 輪は、最後の字に触れない所へ、.38 字あけて置く */
 .mo-oo .mo-te{cursor:pointer}
 .js .mo-oo:not([data-sei]) .mo-s{opacity:0}
 .js .mo-oo:not([data-sei]):not([data-aru]) .mo-q{opacity:1;transform:translate(7.5%,-25.647%)}      /* 立っているときは、丸まったときより .3562 枠ぶん高く、.075 枠ぶん右 */
@@ -98,8 +98,8 @@ html:not(.js) .w-tatsu::before,html[data-ugoki=tomeru] .w-tatsu::before{content:
 .js .w-toi{transition:color .9s}
 .js .w:not([data-owari]) .w-toi{color:var(--kuro)}
 .w-dai{margin-top:var(--d5);font:700 calc(var(--k)*3.3636)/1.42 var(--min);letter-spacing:.02em;font-feature-settings:"palt";text-wrap:balance}
-.za-w{width:calc(.57em + var(--d5)/2)}
-.mo-w{--u:calc(var(--d5)/.71944);left:calc(.57em - var(--u)*.47222)}
+.za-w{width:calc(.26em + var(--d5))}
+.mo-w{--u:calc(var(--d5)/.71944);left:calc(.26em + var(--d5)/2 - var(--u)*.47222)}
 .w-dl{display:grid;gap:.75em;margin-top:var(--d3)}
 .w-dl>div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:0 var(--d1);align-items:baseline}
 .w-dl dt{font:700 var(--ko)/1.7 var(--go);letter-spacing:.04em;color:var(--sumi)}
@@ -113,9 +113,9 @@ html:not(.js) .w-tatsu::before,html[data-ugoki=tomeru] .w-tatsu::before{content:
 .wh-na a{display:inline-block;min-height:44px;padding:.35em 0;line-height:1.7}
 
 /* ── 決めるのは ── */
-.kime{--j:min(4.72vw,var(--d5));margin:var(--d8) var(--yoko) 0;padding-top:calc(var(--d9)*.62);font:700 var(--j)/1.4 var(--min);letter-spacing:.02em;font-feature-settings:"palt";white-space:nowrap}
-.kime .gyo{display:inline}
-.mo-kime{--u:min(26.3vw,calc(var(--d9)/.71944));left:calc(1.555em - var(--u)*.47222)}
+.kime{margin:var(--d4) var(--yoko) 0 var(--hidari);font:700 calc(var(--k)*1.1892)/1.8 var(--go);letter-spacing:.03em}
+.kime .gyo{display:inline-block}
+.mo-kime{--u:1.3em;left:calc(.6em - var(--u)*.47222)}
 
 /* ── 成果物の例 ── */
 .sm .ba-naka>p:first-child{color:var(--sumi)}
@@ -155,7 +155,7 @@ html:not(.js) .fl-dan li:nth-child(2) .mo-fl{background:url(../img/ren-index.avi
 html:not(.js) .fl-dan li:nth-child(2) .mo-fl picture{display:none}
 
 /* ── 終わり。最初の画面と同じ版面で、続きは読む人が書く ── */
-.ow{--ji:min(7.3vw,13svh);--u1:min(56svh,35vw);padding:0 var(--yoko) var(--d5)}
+.ow{--ji:min(7.3vw,13svh);--u1:min(28svh,17.5vw);padding:0 var(--yoko) var(--d5)}
 .ow-ue{display:grid;gap:.6em;justify-items:start}
 .ow-dai{font-size:var(--d4);line-height:1.4;letter-spacing:.02em}
 .ow-oku{margin-top:var(--d2);display:flex;flex-wrap:wrap;align-items:center;gap:var(--d2) var(--d3)}
@@ -177,7 +177,7 @@ html:not(.js) .ow-soko,html:not(.js) .kt-utsusu{display:none}
 .yoin{margin:var(--d6) var(--yoko) var(--d5);font:700 var(--d4)/1.5 var(--min);letter-spacing:.02em;font-feature-settings:"palt"}
 
 @media(max-width:900px){
-  .t1{--ji:min(11.9vw,7.4svh);--u1:min(calc((100vw - 46px - var(--ji)*4.02)/.71944),43svh);display:flex;flex-direction:column;justify-content:space-between;gap:var(--d2);min-height:calc(100svh - 6px);padding:calc(var(--atama) + 10px) var(--yoko) var(--d3)}
+  .t1{--ji:min(11.9vw,7.4svh);--u1:min(calc((100vw - 64px - var(--ji)*4.02)/.71944),43svh);display:flex;flex-direction:column;justify-content:space-between;gap:var(--d2);min-height:calc(100svh - 6px);padding:calc(var(--atama) + 10px) var(--yoko) var(--d3)}
   .t1-toi{order:1;font-size:min(7.1vw,calc(var(--k)*1.6818));min-height:2.8em;margin-top:clamp(0px,(100svh - 640px)*.12,48px)}
   .t1-dai{order:2;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(var(--u1)*1.1345 + 4px)}
   .t1-jim{font-size:13.5px;margin-bottom:.2em}
@@ -186,7 +186,7 @@ html:not(.js) .ow-soko,html:not(.js) .kt-utsusu{display:none}
   .t1-ji>.nb{display:block}
   .g2{display:inline}
   .g3{display:inline-block}
-  .mo-oo{left:calc(.36em + 6px - var(--u)*.1125)}      /* 2行の題では、上の行の「、」のすぐ右 */
+  .mo-oo{left:calc(.36em + 18px - var(--u)*.1125)}      /* 2行の題では、上の行の「、」の右 */
   .t1-hito{order:3;max-width:none;margin:0;font-size:15px;line-height:1.75}
   .t1-koto{order:4;align-self:stretch;margin-top:0}
   .t1-gyou{font-size:min(5.8vw,var(--d2));line-height:44px}
@@ -209,14 +209,12 @@ html:not(.js) .ow-soko,html:not(.js) .kt-utsusu{display:none}
   .w-na{font-size:var(--d2)}
   .w-toi{font-size:calc(var(--k)*1.4142)}
   .w-dai{font-size:var(--d3);line-height:1.5;margin-top:var(--d4)}
-  .w-tatsu,.mo-w{--u:calc(var(--d4)/.71944)}
-  .za-w{width:calc(.57em + var(--d4)/2)}
+  .w-tatsu,.mo-w{--u:calc(var(--d4)*.8/.71944)}
+  .mo-w{left:calc(.24em + var(--d4)*.4 - var(--u)*.47222)}
+  .za-w{width:calc(.24em + var(--d4)*.8)}
   .w-dl{margin-top:var(--d3)}
   .w-dl>div{grid-template-columns:5.4em minmax(0,1fr)}
-  .kime{--j:8.1vw;margin-top:var(--d6);padding:0 0 var(--d4);line-height:1.45}
-  .kime .gyo{display:block}
-  .kime .gyo+.gyo{margin-top:88px;font-size:14.2vw;line-height:1}
-  .mo-kime{--u:calc(var(--d7)/.71944);left:calc(.1em - var(--u)*.113 - 4px)}
+  .kime{margin:var(--d3) var(--yoko) 0}
   .sm-hi li,.sm-tsuki li{grid-template-columns:16px 5.2em minmax(0,1fr);gap:0 .6em}
   .fuchi rect{rx:27px}
   .hi-e{width:66vw;margin-bottom:var(--d3)}
@@ -228,12 +226,14 @@ html:not(.js) .ow-soko,html:not(.js) .kt-utsusu{display:none}
   .fl-dan h3{padding-top:0}
   .fl-dan .za{position:absolute;left:0;top:112px}
   .mo-fl{--u:98px}
-  .ow{--ji:min(12.9vw,7.4svh);--u1:min(56vw,34svh);padding-bottom:var(--d4)}
+  .ow{--ji:min(12.9vw,7.4svh);--u1:min(28vw,17svh);padding-bottom:var(--d4)}
   .ow-dai{font-size:calc(var(--k)*1.6818)}
   .yoin{font-size:min(6.6vw,var(--d3));margin-block:var(--d5) var(--d4)}
   .ow-kaku{margin-top:var(--d5)}
   .ow-ran{width:100%}
   .ow-kaku label{font-size:min(5.6vw,calc(var(--ji)*.45))}
+  .ow-kaku[data-naga="1"] textarea{font-size:min(5.7vw,calc(var(--ji)*.5946));padding-inline:.8em}
+  .ow-kaku textarea:placeholder-shown{font-size:min(10.2vw,var(--ji))}
   .za-ow{right:calc(var(--u1)*.8);bottom:auto;top:calc(100% + var(--u1)*1.16 + 12px)}
   .ow-soko{margin-top:10px;min-height:calc(var(--u1)*1.2);padding-right:calc(var(--u1)*.7)}      /* 欄のすぐ下、黒い物の左 */
 }
@@ -250,7 +250,7 @@ html:not(.js) .ow-soko,html:not(.js) .kt-utsusu{display:none}
   .mo canvas,.mo-te,.mo-q{display:none!important}
   .mo .mo-s{opacity:1!important}
   .mo:not(.mo-fl){transform:none!important}
-  .t1{--ji:41pt;--u1:74mm;display:block;position:relative;min-height:0;height:252mm;padding:0;break-after:page;overflow:visible}
+  .t1{--ji:41pt;--u1:70mm;display:block;position:relative;min-height:0;height:252mm;padding:0;break-after:page;overflow:visible}
   .t1-toi{padding-top:12mm;margin:0;font-size:21pt;color:#000!important;min-height:0}
   .t1-hito{margin:6mm 0 0;font-size:12pt}
   .w-atama{position:static;gap:1.5mm;margin-bottom:5mm}
@@ -266,7 +266,7 @@ html:not(.js) .ow-soko,html:not(.js) .kt-utsusu{display:none}
   .t1-na{font-size:17pt}
   .t1-ji{font-size:41pt;margin-left:0}
   .t1-ji>.nb{display:inline-block}
-  .mo-oo{left:calc(.455em - var(--u)*.29236)}
+  .mo-oo{left:calc(.92em - var(--u)*.29236)}
   .ba,.kt,.w,.hi{display:block;padding:0}
   .ba,.kt,.wk,.hi,.fl,.ow{margin-top:12mm;padding:0}
   .w{padding:0 0 9mm;break-inside:avoid}
@@ -275,7 +275,7 @@ html:not(.js) .ow-soko,html:not(.js) .kt-utsusu{display:none}
   .w-tatsu{--u:9mm}
   .w-tatsu::before{content:"";position:absolute;left:calc(var(--u)*-.13);top:calc(var(--u)*-1.3085 + .055em);width:var(--u);height:calc(var(--u)*25/18);background:url(../img/toi-index.avif) center/100% 100% no-repeat}
   .w-dai{font-size:21pt;margin-top:7mm}
-  .mo-w{--u:calc(9mm/.71944)}
+  .mo-w{--u:calc(9mm/.71944);left:calc(.26em + 4.5mm - var(--u)*.47222)}
   .w-dl{margin-top:4mm;gap:1mm}
   .kt{break-inside:avoid;break-after:page}
   .kt-erabu,.kt-soko,.ow-soko,.kt-soe,.sm-1 svg{display:none!important}
@@ -285,9 +285,7 @@ html:not(.js) .ow-soko,html:not(.js) .kt-utsusu{display:none}
   .kt-gyo textarea{font-size:12pt;min-height:14mm;border-radius:7mm}
   .kt .fuchi rect{rx:7mm}
   textarea::placeholder{color:transparent!important}
-  .kime{font-size:21pt;padding-top:42mm;margin:0;break-inside:avoid}
-  .kime .gyo,.kime .gyo+.gyo{display:inline;font-size:inherit;margin:0}
-  .mo-kime{--u:58mm;left:calc(1.555em - var(--u)*.47222)}
+  .kime{font-size:12pt;margin:7mm 0 0;break-inside:avoid}
   .sm-1{break-inside:avoid}
   .hi{break-inside:avoid}
   .hi-e{width:46mm;margin-bottom:6mm}

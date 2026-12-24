@@ -26,9 +26,10 @@
 - 文言は `骨組み30.html` に合わせる。不正の階は1つにまとめ、業務の中では同じ大きさの1行に。
 - 書き出しは、短い「佐藤健司がいれば、」に決まった（設計書の★）。題のそばの小さな1行「佐藤健司公認会計士事務所」（`h1 .mei`）を、外さない。見出しは index.html では直さず、`kata/kotoba.mjs` を直して `node kata/kotoba.mjs`。いまの大きさは、言葉を入れ替えただけの仮の組み。舞台に合わせて組み直す。
 - `three.module.min.js` は 691KB。トップの目安 450KB を超えている。使う所だけにするか、読む順を後ろにする。
-- 共有の絵 `img/ogp.png` も、`kata/kotoba.mjs` の言葉で撮ってある。言葉が変わったら、`/tmp/claude-0/s/952170867617/scratchpad/work/02/` で `node ogp3.js`（順番待ちを通す）→ `python3 -I ogp-oku.py ima`。
+- 共有の絵 `img/ogp.png` も、`kata/kotoba.mjs` の言葉で撮ってある。言葉が変わったら、`（作業場）/work/02/` で `node ogp3.js`（順番待ちを通す）→ `python3 -I ogp-oku.py ima`。
 - トップの紙（印刷）は `css/kihon.css` の `@media print` が、画面に貼りつく文を上から順に並べ直している。階の名（`.floor .text` など）を変えたら、紙も見る。
 - 足の「動きを止める」は、トップでも効く（階ごとの1枚の絵に入れ替わり、足の所へ戻る）。`main.js` の `still` を消さない。
+- 立体ができるまでの止まった数字 `img/suji.webp`（PC）と `img/suji-sp.webp`（スマホと縦のタブレット）は、立体の始まりの1コマを、壁を描かずに透明の地で書き出し、`main.js` の `frames[0]` の枠で切った物。数字の形・明るさ・`frames[0]` を変えたら、この2枚と `style.css` の `.machi` もそろえる。
 
 ## 業務の側へ
 - services：3つの主な支援だけを大きく。不正調査・不正対応は「そのほか」の並びの中の、同じ大きさの1行。

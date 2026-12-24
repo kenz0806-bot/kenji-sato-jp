@@ -125,9 +125,9 @@ function kaku(g, F, me, o = {}) {
   /* 字の側面。くぐる穴の壁には、奥の光がすこし返る */
   for (const r of F.wa) if (r !== K) kabe(r, B * .5, D, 3, (q, k) => IRO.yoko[q][k]);
   const ne = 4 + Math.round((o.dan || 0) * 9); if (K) kabe(K, B * .5, D, ne, (q, k) => { const a = q / BIN * TAU, key = Math.max(0, Math.cos(a) * LX + Math.sin(a) * LY), t = (k + .5) / ne, v = 5 + 78 * Math.pow(key, 1.2) * (1 - t * (o.yami ? .7 : .3)) + (o.yami ? 0 : 62) * t * t * (.35 + key); return rgb(v, v * 1.02, v * 1.08); });
-  /* 前の面。磨いた黒に、斜めの光の帯がうつる */
+  /* 前の面。つやを抑えた灰青に、斜めの光がうすくうつる */
   g.beginPath(); for (const r of F.wa) michi(r, sB); const gx0 = X(-F.w * .1, sF), gx1 = X(F.w * 1.05, sF), gy0 = Y(F.h, sF), gy1 = Y(0, sF), ut = clamp((me.obi ?? .74), .12, .96);
-  const lg = g.createLinearGradient(gx0, gy0, gx1, gy1); lg.addColorStop(0, '#060709'); lg.addColorStop(clamp(ut - .34, .01, .9), '#08090b'); lg.addColorStop(clamp(ut - .07, .02, .95), '#1b1d23'); lg.addColorStop(ut, '#3f434e'); lg.addColorStop(clamp(ut + .12, .05, .98), '#2a2d35'); lg.addColorStop(1, '#0e0f13');
+  const lg = g.createLinearGradient(gx0, gy0, gx1, gy1); lg.addColorStop(0, '#565d71'); lg.addColorStop(clamp(ut - .34, .01, .9), '#5d6579'); lg.addColorStop(clamp(ut - .07, .02, .95), '#6b7389'); lg.addColorStop(ut, '#798198'); lg.addColorStop(clamp(ut + .12, .05, .98), '#727a90'); lg.addColorStop(1, '#626a7f');
   g.fillStyle = lg; g.fill('evenodd');
   /* 面取り。5つの帯で、稜線の光を細く立てる */
   for (const r of F.wa) {
@@ -144,7 +144,7 @@ function kaku(g, F, me, o = {}) {
 function kabee(F, w, h, z, f, cx, cy, ox, oy, o = {}) {
   const M = .22, q = Math.min(1, 720 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.ceil(w * q * (1 + M * 2)); c.height = Math.ceil(h * q * (1 + M * 2)); ox += w * M; oy += h * M; const g = c.getContext('2d'), s = f / (z + D) * q;
   const px = ((o.px ?? .5) + M) * w * q, py = ((o.py ?? .42) + M) * h * q, rr = Math.max(w, h) * q * .86, rg = g.createRadialGradient(px, py, 0, px, py, rr);
-  rg.addColorStop(0, '#24262d'); rg.addColorStop(.3, '#1c1e24'); rg.addColorStop(.62, '#101115'); rg.addColorStop(1, '#050506'); g.fillStyle = rg; g.fillRect(0, 0, c.width, c.height);
+  rg.addColorStop(0, '#2b303d'); rg.addColorStop(.3, '#232835'); rg.addColorStop(.62, '#181b25'); rg.addColorStop(1, '#11131a'); g.fillStyle = rg; g.fillRect(0, 0, c.width, c.height);
   const kage = (dx, dy, bl, al) => { g.save(); g.shadowColor = `rgba(0,0,0,${al})`; g.shadowBlur = bl * s; g.shadowOffsetX = 9000 + dx * s; g.shadowOffsetY = dy * s; g.fillStyle = '#000'; g.beginPath(); for (const r of F.wa) for (let i = 0; i < r.n; i++) { const p = r.c[i], x = (ox * q + (p[0] - cx) * s) - 9000, y = oy * q + (p[1] - cy) * s; i ? g.lineTo(x, y) : g.moveTo(x, y); if (i === r.n - 1) g.closePath(); } g.fill('evenodd'); g.restore(); };
   kage(120, 130, 190, .62); kage(46, 52, 70, .66); kage(12, 14, 22, .7);
   return { c, q, s0: f / (z + D), cx, cy, ox, oy };
@@ -206,10 +206,10 @@ function butai(el) {
   function egaku() {
     const m = me(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, cv.width, cv.height);
     if (m.z + D > 8) { const s = f / (m.z + D), r = s / ka.s0; g.drawImage(ka.c, m.ox + (ka.cx - m.cx) * s - ka.ox * r, m.oy + (ka.cy - m.cy) * s - ka.oy * r, ka.c.width / ka.q * r, ka.c.height / ka.q * r); }
-    if (m.z + D > 8) { const s = f / (m.z + D), r = s / ka.s0, x0 = m.ox + (ka.cx - m.cx) * s - ka.ox * r, y0 = m.oy + (ka.cy - m.cy) * s - ka.oy * r, x1 = x0 + ka.c.width / ka.q * r, y1 = y0 + ka.c.height / ka.q * r; g.fillStyle = '#050506'; if (x0 > 0) g.fillRect(0, 0, x0 + 1, cv.height); if (y0 > 0) g.fillRect(0, 0, cv.width, y0 + 1); if (x1 < cv.width) g.fillRect(x1 - 1, 0, cv.width, cv.height); if (y1 < cv.height) g.fillRect(0, y1 - 1, cv.width, cv.height); }
+    if (m.z + D > 8) { const s = f / (m.z + D), r = s / ka.s0, x0 = m.ox + (ka.cx - m.cx) * s - ka.ox * r, y0 = m.oy + (ka.cy - m.cy) * s - ka.oy * r, x1 = x0 + ka.c.width / ka.q * r, y1 = y0 + ka.c.height / ka.q * r; g.fillStyle = '#11131a'; if (x0 > 0) g.fillRect(0, 0, x0 + 1, cv.height); if (y0 > 0) g.fillRect(0, 0, cv.width, y0 + 1); if (x1 < cv.width) g.fillRect(x1 - 1, 0, cv.width, cv.height); if (y1 < cv.height) g.fillRect(0, y1 - 1, cv.width, cv.height); }
     kaku(g, F, m, { kage: yami ? 0 : 1 - nameraka(.45, .95, t), dan: nameraka(.08, .4, t), soko: yami ? '#000' : ugoku() ? '' : '#fff', yami });      // 動きを止めているときは、下の床が後ろに来ないので、底の白をここで塗る
     g.globalCompositeOperation = 'source-atop'; g.fillStyle = tsubuP ||= g.createPattern(tsubu(), 'repeat'); g.fillRect(0, 0, cv.width, cv.height);
-    if (akari < 1) { const e = 1 - Math.pow(1 - akari, 3), a = mix(-.5, 1.1, e) * cv.width, lg = g.createLinearGradient(a, 0, a + cv.width * .55, cv.height * .2); lg.addColorStop(0, 'rgba(5,5,6,0)'); lg.addColorStop(1, 'rgba(5,5,6,.94)'); g.fillStyle = lg; g.fillRect(0, 0, cv.width, cv.height); }
+    if (akari < 1) { const e = 1 - Math.pow(1 - akari, 3), a = mix(-.5, 1.1, e) * cv.width, lg = g.createLinearGradient(a, 0, a + cv.width * .55, cv.height * .2); lg.addColorStop(0, 'rgba(17,19,26,0)'); lg.addColorStop(1, 'rgba(17,19,26,.94)'); g.fillStyle = lg; g.fillRect(0, 0, cv.width, cv.height); }
     g.globalCompositeOperation = 'source-over';
   }
   function koma(now) {

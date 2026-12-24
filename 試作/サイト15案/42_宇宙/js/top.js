@@ -195,8 +195,8 @@
   orosu.addEventListener('click', () => { const n = M.ima(), L = tama.filter(o => o.shurui === 'mawaru'); noboru.length = 0; for (const o of L) { const p = o.basho((n - o.t) / 1000); tama.splice(tama.indexOf(o), 1); if (o.t <= n) hanatsu(...p, 0, 0, n, n - 9e3); } kazoeru(); shimau(); uchi.focus({ preventScroll: true }); });
 
   /* すみの1行 */
-  let kyou = 0; const nokori = () => { const k = M.ki(2000, 4, 3, M.ima()); if (k.kyou !== kyou) { kyou = k.kyou; sumi.innerHTML = `<span>3月決算なら、期末まであと<b>${k.nokori}</b>日。</span>`; } };
-  nokori(); setInterval(() => { if (!D.hidden) nokori(); }, 60000);
+  let tsuki = 0; const ikutsume = () => { const m = M.mod(M.nihon(M.ima())[1] - 4, 12) + 1; if (m !== tsuki) { tsuki = m; sumi.innerHTML = `<span>3月決算なら、いま<b>${m}</b>か月目。</span>`; } };
+  ikutsume(); setInterval(() => { if (!D.hidden) ikutsume(); }, 60000);
 
   /* はじめる */
   const mukashi = KS.dasu('tama'); hakaru();

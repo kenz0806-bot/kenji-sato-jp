@@ -1,8 +1,8 @@
 /* 全ページの土台。色と書体は、この上の10行だけで決まる */
 :root{
-  color-scheme:light;--ji:#FFFFFF;--sumi:#000000;--sumi2:#000000;--sen:#000000;--men:#FFFFFF;
-  --iro:#000000;--iro-ji:#FFFFFF;--sashi:#000000;--sashi-ji:#FFFFFF;--ashi:#000000;--ashi-ji:#FFFFFF;
-  --e-men:#FFFFFF;--e-ji:#000000;
+  color-scheme:light;--kuro:#0B1836;--kami:#F4F5F8;--ji:var(--kami);--sumi:#0B1836;--sumi2:#0B1836;--sen:#0B1836;--men:#FFFFFF;
+  --iro:#0B1836;--iro-ji:#FFFFFF;--sashi:#0B1836;--sashi-ji:#FFFFFF;--ashi:#0B1836;--ashi-ji:#FFFFFF;
+  --e-men:#FFFFFF;--e-ji:#0B1836;
   --h:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;--f:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;--su:"IBM Plex Mono","IBM Plex Sans JP","Noto Sans CJK JP",sans-serif;--omo:700;--tsume:0;
   --x:clamp(20px,5.6vw,112px);--a:68px;--kan:cubic-bezier(.2,.75,.2,1)
 }
@@ -96,12 +96,12 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
 @media print{.a,.n,.d-mokuji,.d-tsugi,.z-retsu,.skip{display:none!important}.d-atama{background:none!important;color:#000;min-height:0}body{font-size:10.5pt;color:#000;background:#fff}details::details-content{content-visibility:visible;height:auto}}
 
 /* この案だけ */
-:root{--moyou:linear-gradient(#fff 0 0) 100% 0/32% 42% no-repeat;--shashin:grayscale(1)}
+:root{--moyou:none;--shashin:none}
 @media(min-width:821px){:root{--x:clamp(20px,6.6667vw,128px)}}
 .d-atama{padding-top:84px}.d-michi ol{align-items:center}
-@media(max-width:560px){:root{--moyou:linear-gradient(#fff 0 0) 100% 0/36% 92px no-repeat}.d-michi ol{flex-wrap:nowrap}.d-michi li{white-space:nowrap}.d-michi li:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:560px){.d-michi ol{flex-wrap:nowrap}.d-michi li{white-space:nowrap}.d-michi li:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}}
 .d-atama{--sumi2:#C4C4C4}
-.d-atama>*{mix-blend-mode:difference}
+
 :is(.d-atama,.z,.n,.t-soudan) :focus-visible{outline-color:#fff}
 .n-sagasu{grid-template-columns:minmax(0,1fr)}.n-sagasu input{min-width:0;width:100%}
 /* 頭：道しるべ・題・書き手・図のあいだを、いつも空ける */
@@ -173,3 +173,5 @@ a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::
 @media (max-width:560px){.b-dl>div{grid-template-columns:6.5em minmax(0,1fr)}.b-dl dt{font-size:.9375rem;line-height:2.145}}
 /* 名がカードごとに付いている並びでは、列の合わない見出しの行を見せない */
 .b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 下層の頭：空きを詰める */
+.d-atama{min-height:min(46svh,440px)}@media(max-width:560px){.d-atama{min-height:0;padding-top:92px}}

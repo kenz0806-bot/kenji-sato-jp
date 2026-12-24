@@ -69,6 +69,7 @@
      kawatta(p, 状態)   ひらき具合が変わるたび
      mawasu(p) 机の上での回し方（度）。閉じた包みの表の字を、読む向きにそろえるとき
      itsumo()  true なら、たたんだままでも刷っておく（表紙に字があるとき）
+     koi(p), sure(p)  刷った字の濃さと、折り目の擦れの濃さ（0〜1。無ければ、いつも1）
      S.michi   関数を入れると、その間だけ {p, cx, cy, shaku, katamuki, kyori, koi, kage} のとおりに描く（ひらき具合 S.p と、角の button は動かさない）
      shin      進みを外で決めるとき（トップは、スクロールの位置が決める）{hiita(p), hanashita(先), oshita()} */
   ORI.hiraku = function (z) {
@@ -106,7 +107,7 @@
     S.suru = function () { surimachi = true; if (akete) return; ugokidasu(); };
     S.kaku = function (saigo) {
       if (!k) return; if (surimachi && (S.p > .004 || z.itsumo && z.itsumo())) { surimachi = false; g.suru(z.e || ORI.suri(KA)); }
-      var m = S.michi && S.michi(), p = m ? m.p : S.p, q = m || oki(Math.min(1, p)); q.o = oru(p); q.cx += zx.x; q.cy += zy.x; q.tsumami = m && m.tsumami !== undefined ? m.tsumami : uki.x; q.saigo = !!saigo; if (!m) q.koi = akete && !S.hakkiri ? 0 : 1; q.sure = yoko ? lerp(1, .46, nameraka(.7, 1, p)) : 1;       // 横長の面では、字が折り目をまたぐ。平らになるほど、擦れを薄くして字を立てる
+      var m = S.michi && S.michi(), p = m ? m.p : S.p, q = m || oki(Math.min(1, p)); q.o = oru(p); q.cx += zx.x; q.cy += zy.x; q.tsumami = m && m.tsumami !== undefined ? m.tsumami : uki.x; q.saigo = !!saigo; if (!m) q.koi = akete && !S.hakkiri ? 0 : z.koi ? z.koi(p) : 1; q.sure = (yoko ? lerp(1, .46, nameraka(.7, 1, p)) : 1) * (z.sure ? z.sure(p) : 1);       // 横長の面では、字が折り目をまたぐ。平らになるほど、擦れを薄くして字を立てる
       g.kaku(q); if (m) return;
       var C = g.gamen(g.saki), E = g.gamen(g.kadoTen); TL.forEach(function (e) { e.style.transform = 'translate(' + ((C[0] + E[0]) / 2 + (e._o ? e._o[0] : 0)).toFixed(1) + 'px,' + ((C[1] + E[1]) / 2 + (e._o ? e._o[1] : 0)).toFixed(1) + 'px)'; });
     };

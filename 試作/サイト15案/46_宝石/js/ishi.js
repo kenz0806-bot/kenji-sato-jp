@@ -24,11 +24,13 @@
   };
   for (const k in SHU) { const s = SHU[k]; s.a = iro(s.c).map(x => -Math.log(Math.max(x, .003))); s.l = iro(s.c); s.chi ||= 0; s.suki ||= 0; s.ko ||= 3.15; const m = s.a.map(x => Math.exp(-x * s.ko / .79)); s.ak = [k === 'ki' ? .68 : Math.min(.45, Math.max(k === 'daidai' ? .2 : .03, m[1] / m[0])), Math.min(.45, k === 'daidai' || k === 'ki' ? .004 : Math.max(k === 'kimidori' ? .004 : .30, m[2] / m[0]))]; }
   // ── 12か月：面の色・字の色・石5つ（流動資産・固定資産・流動負債・固定負債・純資産） ──
-  const KON = '#121A33', SHIRO = '#FFFFFF', T = (men, ji, s) => ({ men, ji, s: s.split(' ') });
+  const KON = '#0E1530', SHIRO = '#FFFFFF', T = (men, ji, s) => ({ men, ji, s: s.split(' ') });
+  // 光の来る向き。せまい画面では石が正方形に近いので、上から当てる
+  const HI = matchMedia('(max-width:700px)').matches ? [.45, -.89] : [.84, -.54];
   const TSUKI = [null,
-    T('#1E4E8C', SHIRO, 'aomidori midori ki momo daidai'), T('#F2C230', KON, 'midori aomidori momo daidai murasaki'), T('#EC7A26', KON, 'ao midori momo murasaki mizu'),
+    T('#1E4E8C', SHIRO, 'aomidori midori ki momo daidai'), T('#F6D46E', KON, 'midori aomidori momo daidai murasaki'), T('#E68A4C', KON, 'ao midori momo murasaki mizu'),
     T('#16264F', SHIRO, 'aomidori murasaki ki midori momo'), T('#F08FB0', KON, 'ao murasaki ki daidai midori'), T('#5B3A96', SHIRO, 'aomidori ao momo daidai chichi'),
-    T('#2A3C9C', SHIRO, 'momo murasaki daidai aomidori kimidori'), T('#0F6E58', SHIRO, 'ki daidai ao murasaki koimomo'), T('#F28A2C', KON, 'ki momo aomidori midori ao'),
+    T('#2A3C9C', SHIRO, 'momo murasaki daidai aomidori kimidori'), T('#0F6E58', SHIRO, 'ki daidai ao murasaki koimomo'), T('#E6A262', KON, 'ki momo aomidori midori ao'),
     T('#F4A9B8', KON, 'ki daidai ao murasaki aomidori'), T('#3E2F8F', SHIRO, 'mizu ao momo midori ki'), T('#6CC6BF', KON, 'ki daidai momo midori aomurasaki')];
 
   // ── 形 ──────────────────────────────────
@@ -155,7 +157,7 @@ void main(){
   const ZERO = [0, 0, 0, 0, 0, 0], ugoki = () => !KS.ugoki || KS.ugoki();
   class Kumi {
     constructor(hako, waku, o = {}) {
-      Object.assign(this, { hako, waku, o, t: o.tsuki || 3, v: { ...(o.wari || wari(REI)) }, ue: 0, zure: ZERO.map(() => [0, 0]), hi: [.84, -.54], hv: [0, 0], ht: [.84, -.54], obi: [-3, .2, 0], aka: 1, otosu: o.otosu ?? 1, nobi: 1, hiraki: 0, karui: 0, mie: true, shigoto: new Map(), osoi: 0, junbi: null });
+      Object.assign(this, { hako, waku, o, t: o.tsuki || 3, v: { ...(o.wari || wari(REI)) }, ue: 0, zure: ZERO.map(() => [0, 0]), hi: [...HI], hv: [0, 0], ht: [...HI], obi: [-3, .2, 0], aka: 1, otosu: o.otosu ?? 1, nobi: 1, hiraki: 0, karui: 0, mie: true, shigoto: new Map(), osoi: 0, junbi: null });
       this.z = this.zai(this.t); this.men = o.men || iro(TSUKI[this.t].men); this.men2 = null; this.cv = D.createElement('canvas'); this.cv.setAttribute('aria-hidden', 'true'); this.cv.className = 'k-cv'; hako.append(this.cv);
       try { this.R = tsukuru(this.cv); } catch (e) { this.R = null; } if (!this.R) this.hiraku(); this.junbi = this.R ? this.R.junbi.then(() => true, () => { this.R = null; this.hiraku(); return false; }) : Promise.resolve(false);
       this.cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!this.sutete) { this.R = null; this.hiraku(); this.egaku(true); } });
@@ -226,12 +228,12 @@ void main(){
   const oku = (el, w, t) => {
     if (typeof el === 'string') el = D.querySelector(el); if (!el || el.__ishi) return el && el.__ishi; const s = shimatta(); w = w ? wari(w) || s.w : s.w; t = TSUKI[t] ? +t : s.t;
     const waku = D.createElement('div'); waku.className = 'k-waku'; el.classList.add('k-oku'); el.append(waku); let b = el, c = ''; while (b) { c = getComputedStyle(b).backgroundColor; if (c && !/rgba\(.*, 0\)|transparent/.test(c)) break; b = b.parentElement; }
-    const m = (c.match(/[\d.]+/g) || [236, 122, 38]).slice(0, 3).map(x => lin(x / 255)); let K = null;
+    const m = (c.match(/[\d.]+/g) || [230, 138, 76]).slice(0, 3).map(x => lin(x / 255)); let K = null;
     const hajime = () => { if (K) return; K = el.__ishi = new Kumi(el, waku, { tsuki: t, wari: w, men: m, fuchi: 26 }); K.tsukiKaeru = n => { K.t = n; K.z = K.zai(n); K.egaku(true); }; if (ugoki()) { K.aka = .8; K.otosu = K.nobi = 0; let mita = false; new IntersectionObserver((e, o) => { if (mita || !e[e.length - 1].isIntersecting) return; mita = true; o.disconnect(); K.junbi.then(() => K.tooru()); }, { threshold: .6 }).observe(waku); } K.junbi.then(() => K.egaku(true)); };
     const io = new IntersectionObserver(e => { if (e[e.length - 1].isIntersecting) { io.disconnect(); hajime(); } }, { rootMargin: '600px' }); io.observe(el);
     D.addEventListener('ishi:kawatta', () => { const n = shimatta(); w = n.w; t = n.t; if (K) { K.v = { ...w }; K.r = null; K.z = K.zai(t); K.t = t; K.egaku(true); } });
     el.addEventListener('pointermove', e => { if (!K || !ugoki()) return; const r = waku.getBoundingClientRect(); K.hikari(kiru((e.clientX - r.left - r.width / 2) / (r.width * .7), -1.5, 1.5), kiru((e.clientY - r.top - r.height / 2) / (r.height * .7), -1.5, 1.5)); });
-    el.addEventListener('pointerleave', () => K && K.hikari(.84, -.54)); return el;
+    el.addEventListener('pointerleave', () => K && K.hikari(...HI)); return el;
   };
-  window.KSishi = { SHU, TSUKI, KON, SHIRO, ZEN, REI, iro, kakudo, dan, wari, shimatta, tsukuru, Kumi, oku, kiru, ugoki };
+  window.KSishi = { SHU, TSUKI, HI, KON, SHIRO, ZEN, REI, iro, kakudo, dan, wari, shimatta, tsukuru, Kumi, oku, kiru, ugoki };
 })();

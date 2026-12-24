@@ -126,6 +126,7 @@ main.m > .d-atama { grid-column: 1 / -1; position: relative; z-index: 0; color: 
 /* 社外監査役は、実務支援とは別の立場。頭も白い紙にして、はっきり違う場所だと分かるようにする */
 :is([data-shurui=kansayaku], [data-p=candidate]) .d-atama { --aji: var(--sumi); --aji2: var(--sumi2); --asen: var(--sen); color: var(--sumi); background-image: linear-gradient(var(--men), var(--men)) }
 :is([data-shurui=kansayaku], [data-p=candidate]) .d-atama::before { background: radial-gradient(120% 130% at 20% 6%, #fff 0, var(--men) 54%, #eadfe3 100%) }
+.d-atama .d-dai { font-weight: 300 } :is([data-shurui=kansayaku], [data-p=candidate]) .d-atama .d-dai { font-weight: 200 }
 :is([data-shurui=kansayaku], [data-p=candidate]) .d-atama :is(.d-dai, a) { color: var(--enji) }
 :is([data-shurui=kansayaku], [data-p=candidate]) .d-atama a { text-decoration-color: rgba(100, 29, 53, .34) }
 :is([data-shurui=kansayaku], [data-p=candidate]) .d-atama a.osu { background-color: var(--enji); color: #fff }

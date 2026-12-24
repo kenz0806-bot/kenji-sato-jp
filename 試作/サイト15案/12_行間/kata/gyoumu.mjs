@@ -275,7 +275,7 @@ ${rei}
 ${wana}
 <p class="f-shirase" id="askMsg" role="status" aria-live="polite"></p>
 </div>
-<div class="f-soko"><button class="f-okuru" type="submit" aria-describedby="askMsg replyTime"><span class="hr f-ok-gyo" data-hira data-dan="${T.dan(H, x.send, 5).join('|')}"><span class="hr-moto">${x.send}</span></span></button><p class="f-soe" id="replyTime">${x.reply}</p></div>
+<div class="f-soko"><button class="f-okuru" type="submit" aria-describedby="askMsg replyTime"><span class="f-ok-gyo"><span class="hr-moto">${x.send}</span></span></button><p class="f-soe" id="replyTime">${x.reply}</p></div>
 <p class="f-mamoru">${x.privacy}</p>
 </form>
 <div class="f-todoita" id="askDone" tabindex="-1" hidden><p class="hr ft-gyo ft-ue" aria-hidden="true"></p><div class="ft-naka">${x.done.map((s, i) => `<p${i ? '' : ' class="f-todoita-dai"'}>${s}</p>`).join('')}<p class="f-mihon">この見本からは、実際には送信されません。</p></div><p class="hr ft-gyo ft-shita" aria-hidden="true"></p></div>

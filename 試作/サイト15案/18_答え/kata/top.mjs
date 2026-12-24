@@ -170,7 +170,7 @@ ${w.dl.map(([a, b]) => `<div><dt>${a}</dt><dd>${n(b)}</dd></div>`).join('\n')}
 <div class="ow-kaku" id="tsuzuki">
 <p class="ow-chuui b-chu" id="owChuui">${n(K.chuui)}</p>
 <label for="q">${n(K.dare)}</label>
-<span class="ow-ran"><textarea id="q" aria-describedby="owChuui" rows="1" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="続きを書く"></textarea>${fuchi}${za('ow')}</span>
+<span class="ow-ran"><textarea id="q" aria-describedby="owChuui" rows="1" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="気がかりを書く"></textarea>${fuchi}${za('ow')}</span>
 <p class="ow-soko"><a href="contact.html#form" data-okuru-kara="#owBun"><span class="nb">この文で</span><span class="nb">お問い合わせへ進む</span></a><span id="owBun" hidden></span></p>
 </div>
 </section>

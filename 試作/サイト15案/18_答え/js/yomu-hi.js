@@ -19,7 +19,7 @@
       if (s >= 0) se.style.setProperty('--x', (X(v[s]) + X(v[s + 1])) / 2);
       var dd = NA.map(function (t, i) { return t + ' 4月' + v[i] + '日'; }).join('、');
       kai('hi-kekka', s < 0 ? '<p class="dg-dai">どこにも、日数がかかっていません。</p><p>もう1つ、締め切りが気になった資料で確かめます。</p>' : '<p class="dg-dai">いちばん長いのは、' + MA[s] + '。</p><p>' + BUN[s] + '</p>',
-        '資料1つの、5つの日を確かめました（架空の例から動かしたもの）。' + dd + '。' + MA.map(function (t, i) { return t + n[i] + '日'; }).join('、') + '。' + (s < 0 ? '' : 'いちばん長いのは「' + MA[s] + '」です。最初に変えること：' + BUN[s]) + OWARI);
+        '資料1つの、5つの日を確かめました（説明用の例から動かしたもの）。' + dd + '。' + MA.map(function (t, i) { return t + n[i] + '日'; }).join('、') + '。' + (s < 0 ? '' : 'いちばん長いのは「' + MA[s] + '」です。最初に変えること：' + BUN[s]) + OWARI);
     }
     function oku(i, t) { t = Math.max(8, Math.min(20, t)); if (t === v[i]) return; v[i] = t; var j; if (i) { for (j = i + 1; j < 5; j++) v[j] = Math.max(v[j], v[j - 1]); for (j = i - 1; j > 0; j--) v[j] = Math.min(v[j], v[j + 1]); } kaku(); }
     B.forEach(function (b, i) {

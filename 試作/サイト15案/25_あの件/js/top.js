@@ -20,24 +20,23 @@
   const nami = x => x <= 0 ? 0 : x >= 1 ? 1 : (1 - Math.cos(Math.PI * x)) / 2, SUGI = 3 / 262;
   // 落ちた深さ。0＝もとの行、1＝1行ぶん下
   const fukasa = t => {
-    if (t < .35) return 0;
-    if (t < .6) return ((t - .35) / .25) ** 2;
-    if (t < .74) { const x = (t - .6) / .14; return 1 + .03 * Math.sin(Math.PI * x) * (1 - x); }
-    if (t < 1.2) return 1;
-    if (t < 2.78) return 1 - (1 + SUGI) * nami(((t - 1.2) / 1.58) ** .9);
-    return -SUGI * (1 - nami((t - 2.78) / .22));
+    if (t < .3) return 0;
+    if (t < .8) return nami((t - .3) / .5);
+    if (t < .95) return 1;
+    if (t < 1.9) return 1 - (1 + SUGI) * nami(((t - .95) / .95) ** .9);
+    return -SUGI * (1 - nami((t - 1.9) / .2));
   };
-  // ふくらみ。4段を、0.36秒ずつ。2回目からは、はじめの0.3秒でもとの姿へ戻す
+  // ふくらみ。4段を、0.24秒ずつ。2回目からは、はじめの0.3秒でもとの姿へ戻す
   let kai = 0;
-  const fukurami = t => { if (kai > 1 && t < .3) return 8 * (1 - nami(t / .3)); const s = (t - 1.2) / .36; if (s <= 0) return 0; if (s >= 4) return 8; const n = Math.floor(s); return 2 * (n + nami((s - n) / .75)); };
+  const fukurami = t => { if (kai > 1 && t < .3) return 8 * (1 - nami(t / .3)); const s = (t - .95) / .24; if (s <= 0) return 0; if (s >= 4) return 8; const n = Math.floor(s); return 2 * (n + nami((s - n) / .75)); };
 
   let ugoki = false;
   const ugokasu = t0 => {
     if (ugoki) return; ugoki = true; kai++; let mae = -1; R.classList.add('ugokichuu');
     const koma = ima => {
-      const t = tomaru() ? 3 : Math.max(0, (ima - t0) / 1000), f = fukurami(t);
+      const t = tomaru() ? 2.1 : Math.max(0, (ima - t0) / 1000), f = fukurami(t);
       if (f !== mae) { kaku(mae = f); if (!cv.parentNode) { ken.append(cv); ken.classList.add('ugoku'); } }
-      if (t >= 3) { ugoki = false; owari(); return; }
+      if (t >= 2.1) { ugoki = false; owari(); return; }
       copy.style.setProperty('--d', fukasa(t).toFixed(5)); requestAnimationFrame(koma);
     };
     requestAnimationFrame(koma);
@@ -49,7 +48,7 @@
   Promise.all([e, ji]).then(async ([yometa]) => {
     if (!yometa) { owari(); return; }
     if (D.hidden) await new Promise(r => D.addEventListener('visibilitychange', r, { once: true }));
-    const ima = performance.now(); ugokasu(ima - Math.min(350, ima - T));
+    const ima = performance.now(); ugokasu(ima - Math.min(300, ima - T));
     ken.addEventListener('click', () => { if (!tomaru()) ugokasu(performance.now()); });
   }).catch(owari);
 })();

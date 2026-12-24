@@ -10,7 +10,7 @@ const L = x => x || [];
 
 export const an = {
   no: '18', na: '答え', dai: KOTOBA.dai,
-  mie: '澄んだ灰色の明るい部屋に、黒く艶のある大きな「？」が1つ。どのページも、1つの問いで始まる。',
+  mie: '澄んだ灰色の明るい部屋に、深い藍のガラスの大きな「？」が1つ。どのページも、1つの問いで始まる。',
   themeColor: '#E9ECEE', bg: '#E9ECEE', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/urushi.js', 'js/kihon.js'],
@@ -41,7 +41,7 @@ export const shimekukuri = html => jou(String(html)).replace(/([^<>]{10,})((?:<\
 // リンクだけの段落に印を付ける（1行ぜんぶを、押しやすい高さにする）
 export const iki = html => String(html).replace(/(<figure\b[^>]*?) role="group"/g, '$1').replace(/<(p|dd)((?: [^>]*)?)>(<a (?:(?!<\/a>|<(?:p|dd)[ >]).)*<\/a>。?)<\/\1>/gs, (m, tag, z, a) => /class="/.test(z) ? `<${tag}${z.replace('class="', 'class="b-iki ')}>${a}</${tag}>` : `<${tag} class="b-iki"${z}>${a}</${tag}>`);
 // 文の終わりの文節に、席や印をくっつける（行の頭に、印だけが落ちない）
-const kuttsukeru = (html, shirushi) => { const h = '<span class="nb">', i = html.lastIndexOf(h); return i >= 0 && html.endsWith('</span>') && !html.slice(i + h.length, -7).includes('<') ? `${html.slice(0, i)}<span class="nb a-owari">${html.slice(i + h.length, -7)}${shirushi}</span>` : html + shirushi; };
+export const kuttsukeru = (html, shirushi) => { const h = '<span class="nb">', i = html.lastIndexOf(h); return i >= 0 && html.endsWith('</span>') && !html.slice(i + h.length, -7).includes('<') ? `${html.slice(0, i)}<span class="nb a-owari">${html.slice(i + h.length, -7)}${shirushi}</span>` : html + shirushi; };
 
 // 小さな輪。w：閉じ具合（0〜100）
 export const wa = (w = 74) => `<svg class="wa" viewBox="0 0 20 20" width="18" height="18" style="--w:${w}" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" pathLength="100"/></svg>`;
@@ -60,12 +60,13 @@ export const urushi = p => `<div class="u" aria-hidden="true"><picture><source s
 // 答えの文の終わりの席。ここに「。」が収まる
 export const seki = (p, ookii) => `<span class="a-seki" data-seki aria-hidden="true"><picture><source srcset="img/wa-${maruE(p)}${ookii ? '' : '-s'}.avif" type="image/avif"><img src="img/wa.webp" alt="" width="${ookii ? 560 : 120}" height="${ookii ? 560 : 120}" decoding="async"></picture></span>`;
 
-const nagai = p => [...moji(p.hensyu.saisho_no_toi + p.hensyu.shuyaku)].length > 60 ? ' data-nagai' : '';      // 問いと答えが長いページ（スマホで「？」を少し小さくする）
+export const toiBun = p => KOTOBA.saisho[p.name] || p.hensyu.saisho_no_toi;
+const nagai = p => [...moji(toiBun(p) + p.hensyu.shuyaku)].length > 60 ? ' data-nagai' : '';      // 問いと答えが長いページ（スマホで「？」を少し小さくする）
 const nagasa = s => { const n = [...moji(s)].length; return n <= 20 ? 's' : n <= 38 ? 'm' : 'l'; };
 // 2つの文でできた問い・答えは、文ごとに行を改める
 const bun = (s, H, owari) => { const B = String(s).split(/(?<=。)(?=[^。])/); return B.map((b, i) => { const h = i < B.length - 1 ? H.nb(b) : owari(H.nb(b)); return B.length > 1 ? `<span class="bun">${h}</span>` : h; }).join(''); };
 const nagasaA = p => { const n = [...moji(p.hensyu.shuyaku)].length; return n <= 28 ? 's' : n <= 32 ? 'm' : n <= 44 ? 'l' : 'l3'; };      // 答えの長さ。l3 は3行に組む
-export const toi = (p, H, nokosu) => { const t = p.hensyu.saisho_no_toi, o = !nokosu && /[。？?]$/.test(t); return bun(o ? t.slice(0, -1) : t, H, h => h + (o ? `<span class="vh">${t.slice(-1)}</span>` : '')); };
+export const toi = (p, H, nokosu) => { const t = toiBun(p), o = !nokosu && /か[。？?]$/.test(t); return bun(o ? t.slice(0, -1) : t, H, h => h + (o ? `<span class="vh">${t.slice(-1)}</span>` : '')); };
 export const kotae = (p, H, s) => { const a = p.hensyu.shuyaku, o = /。$/.test(a); return bun(o ? a.slice(0, -1) : a, H, h => kuttsukeru(h, (o ? '<span class="vh">。</span>' : '') + s)); };
 
 // 題。英語が大きいページは、日本語のほうを題にする（英語は読み上げと検索のために残す）
@@ -77,8 +78,8 @@ const dai0 = (p, H) => { const h = p.hero; return h.enMain && h.h1 ? `<h1 class=
 // ima の中身を足すときは o.ue（題の下）・o.shita（答えの下）に HTML を渡す
 export const hajimari = (p, H, o = {}) => {
   const nashi = URUSHI_NASHI.has(p.name) || !p.hensyu;
-  if (nashi) return `<header class="d-atama h1gamen" data-urushi="nashi" data-nagasa="${p.hensyu ? nagasa(p.hensyu.saisho_no_toi) : 'm'}"${p.hensyu ? ` data-kotae="${nagasaA(p)}"` : ''}><div class="h-ue">${H.michi(p)}${dai1(p, H)}${o.ue || ''}</div>${p.hensyu ? `<div class="qa"><p class="q">${toi(p, H, true)}</p><p class="a">${bun(p.hensyu.shuyaku, H, h => h)}</p></div>` : ''}${o.shita ? `<div class="h-shita">${o.shita}</div>` : ''}${o.migi || ''}</header>`;
-  return `<header class="d-atama h1gamen" data-toi="${e(p)}" data-nagasa="${nagasa(p.hensyu.saisho_no_toi)}" data-kotae="${nagasaA(p)}"${nagai(p)}><div class="h-ue">${H.michi(p)}${dai1(p, H)}${o.ue || ''}</div><div class="qa"><p class="q">${toi(p, H)}</p><p class="a">${kotae(p, H, seki(p, true))}</p></div>${o.shita ? `<div class="h-shita">${o.shita}</div>` : ''}${urushi(p)}</header>`;
+  if (nashi) return `<header class="d-atama h1gamen" data-urushi="nashi" data-nagasa="${p.hensyu ? nagasa(toiBun(p)) : 'm'}"${p.hensyu ? ` data-kotae="${nagasaA(p)}"` : ''}><div class="h-ue">${H.michi(p)}${dai1(p, H)}${o.ue || ''}</div>${p.hensyu ? `<div class="qa"><p class="q">${toi(p, H, true)}</p><p class="a">${bun(p.hensyu.shuyaku, H, h => h)}</p></div>` : ''}${o.shita ? `<div class="h-shita">${o.shita}</div>` : ''}${o.migi || ''}</header>`;
+  return `<header class="d-atama h1gamen" data-toi="${e(p)}" data-nagasa="${nagasa(toiBun(p))}" data-kotae="${nagasaA(p)}"${nagai(p)}><div class="h-ue">${H.michi(p)}${dai1(p, H)}${o.ue || ''}</div><div class="qa"><p class="q">${toi(p, H)}</p><p class="a">${kotae(p, H, seki(p, true))}</p></div>${o.shita ? `<div class="h-shita">${o.shita}</div>` : ''}${urushi(p)}</header>`;
 };
 
 // 目次。広い画面では右の端の輪、スマホでは題のならび
@@ -103,7 +104,7 @@ export const buhinKyotsu = {
 // ── ページの終わり：大きな「。」と、次の問い ─────────────────
 export const owari = (p, H) => {
   const x = L([p.after.next])[0], q = x && H.saki(x.href).replace(/\.html.*$/, ''), kan = !x && !URUSHI_NASHI.has(p.name) ? H.kankei(p, 1)[0] : null, z = H.P[q] || kan;
-  const mon = z && z.hensyu ? `<span class="t-q">${H.nb(z.hensyu.saisho_no_toi)}</span>` : '';
+  const mon = z && z.hensyu ? `<span class="t-q">${H.nb(toiBun(z))}</span>` : '';
   const t = x ? H.tsugi(p).replace('>Next<', '><span class="vh">Next</span>次のページ<').replace('</a></p>', `${mon}</a></p>`) : kan ? `<p class="d-tsugi">${H.link(kan.name, `<span class="s-fuda">次のページ</span><strong class="s-dai">${H.nb(kan.mijikai)}</strong>${mon}`)}</p>` : '';
   return `<div class="owari"${URUSHI_NASHI.has(p.name) ? ' data-urushi="nashi"' : `><i class="maru maru-o" aria-hidden="true"${z ? '' : ' data-tomari'}></i`}>${t}</div>`;
 };
@@ -132,7 +133,7 @@ ${p.name === 'contact' ? '' : `<a class="a-ask" href="contact.html">${ask}</a>`}
 // ── メニュー：全ページの、題と問い ─────────────────────
 const REI = ['残高が合わない', '決算が遅い', '3点セット', 'リース', '社外監査役', '費用'];
 export const menyu = (p, H) => {
-  const ichi = (n, dai) => { const x = H.P[n]; return `<li>${H.link(n, `<span class="m-dai">${dai}</span>${x && x.hensyu ? `<span class="m-toi">${x.hensyu.saisho_no_toi}</span>` : ''}${tsubu}`, { ima: p.name })}</li>`; };
+  const ichi = (n, dai) => { const x = H.P[n]; return `<li>${H.link(n, `<span class="m-dai">${dai}</span>${x && x.hensyu ? `<span class="m-toi">${toiBun(x)}</span>` : ''}${tsubu}`, { ima: p.name })}</li>`; };
   return `<nav class="menyu" id="menyu" aria-label="メニュー">
 <form class="sagasu" id="sagasu" role="search" action="sitemap.html"><label for="sg-ran">困っていることの言葉で、ページを探す</label><input class="sg-ran" id="sg-ran" type="search" autocomplete="off" enterkeyhint="search" maxlength="60"><p class="sg-rei">${REI.map(t => `<button type="button">${t}</button>`).join('')}</p><div class="sg-kekka" id="sg-kekka" aria-live="polite"></div></form>
 <div class="m-zen">

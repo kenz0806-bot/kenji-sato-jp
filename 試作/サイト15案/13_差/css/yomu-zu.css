@@ -12,7 +12,7 @@
 .tq-hako { grid-column: han-a / han-z !important; margin-top: 48px; }
 .tq-ato { margin-top: 30px; } .tq-ato > .b-shutten + .b-saki { margin-top: 18px; }
 @media screen and (min-width: 1000px) { .y-tq .t-naka > p:first-of-type { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.85; letter-spacing: -.005em; } }
-.y-tq .t-naka { --ji: var(--sumi); --ji2: var(--hai); --sen: var(--sen-shiro); --waku: var(--sumi); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); color: var(--ji); background: var(--shiro) url(../img/shiro.webp) 0 0 / 640px; }
+.y-tq .t-naka { --ji: var(--sumi); --ji2: var(--hai); --sen: var(--sen-shiro); --waku: var(--sumi); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); color: var(--ji); background: var(--shiro); }
 .y-ba:not(.sumi) summary::before, .y-ba:not(.sumi) summary::after { mix-blend-mode: normal; } .y-tq summary { text-wrap: balance; }
 @keyframes awasete { from { transform: scaleX(1); } }
 .y-tq .k-dai { font-weight: 400; }
@@ -28,8 +28,8 @@
 .fu-l dd > * + * { margin-top: 12px; }
 .y-tn { align-items: center; }
 .tn-e { grid-column: han-a / men-a !important; position: relative; height: 330px; }
-.tn-k { position: absolute; left: calc(var(--n) * 54px); top: calc(var(--n) * 15px); width: 212px; height: 300px; background: url(../img/hidari.webp) 0 0 / 640px, var(--hi-g); background-blend-mode: multiply; mix-blend-mode: plus-lighter; z-index: -1; transition: translate .5s var(--kasanaru); }
-.tn-k.m { background-image: url(../img/migi.webp); background-color: var(--hi-m); }
+.tn-k { position: absolute; left: calc(var(--n) * 54px); top: calc(var(--n) * 15px); width: 212px; height: 300px; background: var(--hi-g); background-blend-mode: multiply; mix-blend-mode: plus-lighter; z-index: -1; transition: translate .5s var(--kasanaru); }
+.tn-k.m { background-color: var(--hi-m); }
 .tn-sen { position: absolute; left: 132px; top: 62px; width: 164px; height: calc(var(--kazu) * 11px); background: repeating-linear-gradient(var(--sumi) 0 1px, transparent 1px 11px); opacity: .75; }
 .tn-ji > * + * { margin-top: 18px; }
 .y-tn .s-midashi { margin-bottom: 0; }
@@ -41,7 +41,7 @@
 .dg-dai { font-size: clamp(26px, 2.8vw, 40px); line-height: 1.42; letter-spacing: -.015em; }
 .dg-atama { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 12px 36px; }
 .dg-soe { font-size: 17px; }
-.dg-kekka { position: relative; margin-top: 0; padding: 36px calc(var(--r) * 1.5) 30px; background: var(--shiro) url(../img/shiro.webp) 0 0 / 640px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 48px; align-items: end; }
+.dg-kekka { position: relative; margin-top: 0; padding: 36px calc(var(--r) * 1.5) 30px; background: var(--shiro); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 48px; align-items: end; }
 .dg-kekka::before, .dg-kekka::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14px; background: var(--midori); right: 100%; }
 .dg-kekka::after { right: auto; left: 100%; background: var(--beni); }
 .dg-bun > * + * { margin-top: 8px; }
@@ -114,7 +114,7 @@ html:not(.js) [data-utsusu] { display: none; }
 .jn4-no { font-size: 17px; }
 .d3 dl { margin: 0; } .d3 dt { font-weight: 400; } .d3 strong { font-weight: 400; } .d3 dd > * + * { margin-top: 12px; } .d3-k { display: block; font-size: 15px; margin-bottom: 4px; } .d3.taira > .hk.g { height: calc(100% - 36px); } .d3.taira > .hk.m { top: 36px; height: calc(100% - 36px); }
 .y-dan3 { padding-bottom: 54px; } .y-dan3 + .y-tq { padding-top: 42px; }
-.hl { position: relative; } .hl::before { content: ""; position: absolute; inset: 0; z-index: -1; mix-blend-mode: plus-lighter; box-shadow: 0 0 110px color-mix(in srgb, var(--hi-g) 22%, transparent); background: url(../img/hidari.webp) 0 0 / 640px, var(--hi-g); background-blend-mode: multiply; transition: translate .72s var(--kasanaru); } .hl.m::before { background-image: url(../img/migi.webp); background-color: var(--hi-m); box-shadow: 0 0 110px color-mix(in srgb, var(--hi-m) 22%, transparent); }
+.hl { position: relative; } .hl::before { content: ""; position: absolute; inset: 0; z-index: -1; mix-blend-mode: plus-lighter; box-shadow: 0 0 110px color-mix(in srgb, var(--hi-g) 6%, transparent); background: var(--hi-g); background-blend-mode: multiply; transition: translate .72s var(--kasanaru); } .hl.m::before { background-color: var(--hi-m); box-shadow: 0 0 110px color-mix(in srgb, var(--hi-m) 6%, transparent); }
 .js [data-awaseru] .hl.g.mada::before { translate: -28px 0; } .js [data-awaseru] .hl.m.mada::before { translate: 28px 0; }
 .y-retsu .re-l { grid-column: han-a / han-z; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 42px 48px; margin-top: 12px; } .re-l > div { border-top: 1.5px solid var(--ji); padding-top: 18px; font-size: 16px; } .re-l h3 { font-weight: 400; font-size: clamp(21px, 1.9vw, 27px); line-height: 1.5; } .re-l > div > * + * { margin-top: 10px; } .re-l .wk-soe { margin: 4px 0 0; }
 .yo-naka { margin-top: 36px; } .y-yoko.an .yo-hako > .hk.g { display: none; } .y-yoko.an .yo-hako > .hk.m { left: 0; --x: calc(0px - var(--mv)); top: 0; height: 100%; right: calc(var(--m) - 24px); } .y-yoko.an .yo-hako::after { content: ""; position: absolute; inset: 0 calc(var(--m) - 24px) 0 0; border: 1.5px dashed var(--hs8); border-left: 0; pointer-events: none; } .y-yoko.an .yo-l { padding: 36px 0 30px; }
@@ -205,7 +205,7 @@ html:not(.js) [data-utsusu] { display: none; }
   .y-tq .b-toi > details > summary { grid-column: 1; border-top: 1px solid var(--sen); padding: 17px 48px 16px 0; min-height: 66px; transition: color .16s, background-color .2s; }
   .y-tq .b-toi > details:last-child > summary { border-bottom: 1px solid var(--sen); }
   .y-tq .b-toi > details::details-content { grid-column: 2; grid-row: 1 / span 40; align-self: stretch; }
-  .y-tq .b-toi > details[open] > summary { --ji: var(--sumi); --ji2: var(--hai); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); color: var(--sumi); background: var(--shiro) url(../img/shiro.webp) 0 0 / 640px; border-color: transparent; margin-left: calc(var(--mv) * -1); padding-left: var(--mv); cursor: default; }
+  .y-tq .b-toi > details[open] > summary { --ji: var(--sumi); --ji2: var(--hai); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); color: var(--sumi); background: var(--shiro); border-color: transparent; margin-left: calc(var(--mv) * -1); padding-left: var(--mv); cursor: default; }
   .y-tq .b-toi > details[open] > summary::before, .y-tq .b-toi > details[open] > summary::after { opacity: 0; }
   .y-tq .t-naka { min-height: 420px; padding: 42px calc(var(--r) * 1.5) 54px; position: relative; overflow: clip; }
   .y-tq .t-naka::before, .y-tq .t-naka::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50.2%; left: 0; background: var(--midori); transform: scaleX(0); transform-origin: left; pointer-events: none; }

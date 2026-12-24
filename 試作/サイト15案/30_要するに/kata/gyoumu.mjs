@@ -4,5 +4,5 @@ export const css = ['css/gyoumu.css'], js = ['js/gyoumu.js'];
 export const buhin = {};
 export const page = (p, H) => {
   if (['about', 'profile', 'candidate'].includes(p.name)) return hitoNoPage(p, H);
-  return hone(p, H);
+  return hone(p, H, p.name === 'contact' ? { tabaNashi: true, bunDake: true } : {});
 };

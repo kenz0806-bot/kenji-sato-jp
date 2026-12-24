@@ -76,7 +76,7 @@
 | 名前 | 長さ | 使う所 |
 |---|---|---|
 | 刷る | 0.1〜1.5秒 | 天の1点から、線が外へ走る |
-| 割れる | 0.3〜3.1秒 | 雲が左右へ。動き出しは重く、止まり際は長い |
+| 割れる | 0.2〜2.4秒 | 雲が左右へ。動き出しは重く、止まり際は長い |
 | 降りる（本人） | 0.045/秒で一定 | 本人だけ。着いたら、足元の雲がふわりと沈んで受ける |
 | 降りる（物） | 1.3〜3.2秒 | 綱の先で揺れて止まる。揺れの幅は 0.015〜0.08 |
 | 昇る | 来た時と同じ速さ | 「ページの上へ」 |
@@ -99,10 +99,10 @@
 - `hito:{x, y, h, kyori, iro:1}` 本人。`iro:1` で、着いたあと色が差す（色の写真は `img/hito-iro.webp`）。腕の切れ目は、写真の高さの右68％・左83％から下に出る。そこから下は、手前の雲（`nori` と `oku`）か、画面の端で必ず隠す
 - `tate:1` 大きさの基準を、版の高さだけにする（お問い合わせで使用）。ふだんの基準 T は、版の高さと、幅の0.66の、小さいほう（スマホは高さ）
 - 手で呼ぶとき：`Sora.hajime(要素)`（`class="sora" data-sora='…'`）→ `s.noboru()` 昇ってまた降りる、`s.iro(0〜1)`、`s.kaeru({値})`、`s.jikan(秒)`、`s.owari()`
-**新しい物を焼く**：`/tmp/claude-0/s/952170867617/scratchpad/work/33/yaki_mono.py` に形を1つ足し、同じ所で `./hashiru.sh yaki_mono.py 名前`。形は箱・円柱・輪・ろくろの足し引き。いまある物：nittei tokei sagefuri akari hashigo hako3 kagi isu futou jabara juwaki kaban lantan tsutsumi3 hyou fuda kami wappa kusari warifu kassha itomaki himekuri shorui nimotsu hikidashi tsumiki hanko hyousatsu rupe sekifuda
-**JSなし・WebGLなしの絵**：`img/sora/<ページ名>.webp`。空の値を変えたら `narabu.sh timeout 60 node /tmp/claude-0/s/952170867617/scratchpad/work/33/yaku_sora.js ページ名,ページ名`
+**新しい物を焼く**：`（作業場）/work/33/yaki_mono.py` に形を1つ足し、同じ所で `./hashiru.sh yaki_mono.py 名前`。形は箱・円柱・輪・ろくろの足し引き。いまある物：nittei tokei sagefuri akari hashigo hako3 kagi isu futou jabara juwaki kaban lantan tsutsumi3 hyou fuda kami wappa kusari warifu kassha itomaki himekuri shorui nimotsu hikidashi tsumiki hanko hyousatsu rupe sekifuda
+**JSなし・WebGLなしの絵**：`img/sora/<ページ名>.webp`。空の値を変えたら `narabu.sh timeout 60 node （作業場）/work/33/yaku_sora.js ページ名,ページ名`
 **彩紋**：`kata/saimon.mjs` の `saimon(p, H, {class, w})`。`kata/kata.mjs` が、題の上（`div.d-sai`、PCだけ）に自動で1つ置く（お問い合わせと404は無し）。足にも同じ形が1つ。自分の型で題を組み直す時は、`<div class="d-sai">${saimon(p,H)}</div>` を自分で置けば、二重にならない。
-**共有の絵**：`img/ogp.png`。題や最初の画面の絵を変えたら `narabu.sh timeout 60 node /tmp/claude-0/s/952170867617/scratchpad/work/33/ogp.js` で焼き直す。
+**共有の絵**：`img/ogp.png`。題や最初の画面の絵を変えたら `narabu.sh timeout 60 node （作業場）/work/33/ogp.js` で焼き直す。
 
 ## 11. してはいけないこと
 - 円い光の輪・羽・十字架・鳥居・仏・合掌・王冠を描かない。「救う」「導く」「奇跡」「神」を足さない（「神頼み」はトップの題だけ）。
@@ -116,7 +116,7 @@
 
 ## 12. 書き出しと確かめ方
 - 書き出し：`node 試作/サイト15案/共通/kakidashi.mjs 試作/サイト15案/33_天から`（自分の側だけは `--gawa=top|gyoumu|yomu`、`--page=名前,名前`）
-- 1枚の中の時を進めて撮る：`narabu.sh timeout 60 node /tmp/claude-0/s/952170867617/scratchpad/work/33/matomete.js 出力名 "ページ.html:pc:秒:送り" …`（pc・hd・fhd・tab・sp・s。送りは px か 0〜1。5つめに1で、全体の長い絵）。`e/出力名-番号.png` に出る。`narabe.py 出力.jpg 列 幅 絵…` で1枚に並べる
+- 1枚の中の時を進めて撮る：`narabu.sh timeout 60 node （作業場）/work/33/matomete.js 出力名 "ページ.html:pc:秒:送り" …`（pc・hd・fhd・tab・sp・s。送りは px か 0〜1。5つめに1で、全体の長い絵）。`e/出力名-番号.png` に出る。`narabe.py 出力.jpg 列 幅 絵…` で1枚に並べる
 - 検査の入口：`window.__ready`、`window.__manual=true`（自動で動かさない）、`window.__tick(秒,回数)`、`window.__ito`（トップの線。ほどけた長さ・残り・全長）、`window.__koko`（目盛りの印の位置）
 - トップの題の言葉は `index.html` の `h1` の1か所だけにある（404・足・下層には置かない）。変えるのは、そこと共有の絵だけで済む
 - `img/sato-nuki.webp` は、色の写真の元。ページからは読まない（読むのは小さくした `img/hito-iro.webp`）

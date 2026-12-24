@@ -61,7 +61,7 @@
       var g = X.g, E = X.me, D = X.D, cp = X.cp, u = D[r], up = D[r - 1], dn = D[r + 1], iro = r > A.dan - 3 || r < 2 ? 2 : 1; g.fillStyle = '#12141b'; g.fillRect(k0 * cp, X.y0 + r * cp, (k1 - k0) * cp, cp);
       for (var k = k0; k < k1; k++) {
         var t = u[k], h = t ? (up && up[k] ? 0 : 1) + (dn && dn[k] ? 0 : 2) : (k && !u[k - 1] ? 0 : 1) + (k < A.zen - 1 && !u[k + 1] ? 0 : 2), n = t ? (k % E.N) * E.L + (r + k * 3) % E.L : (r % E.N) * E.L + (k + r * 3) % E.L, z = t ? 0 : iro;
-        var y = X.y0 + r * cp; if (h === 3) { g.fillStyle = t ? (iro === 2 ? '#3c22b8' : '#23262f') : '#aab2c1'; g.fillRect(k * cp, y, cp, cp); }        // 1目だけの留めは、となりの糸に半分かくれて沈む
+        var y = X.y0 + r * cp; if (h === 3) { g.fillStyle = t ? (iro === 2 ? '#33268f' : '#23262f') : '#aab2c1'; g.fillRect(k * cp, y, cp, cp); }        // 1目だけの留めは、となりの糸に半分かくれて沈む
         var o = h === 3 ? cp * (t ? .17 : .22) : -E.b; if (h === 3) g.globalAlpha = t ? .74 : .80; g.drawImage(E.E, n * E.w, (z * 4 + h) * E.w, E.w, E.w, k * cp + o, y + (h === 3 ? cp * .12 : -E.b), h === 3 ? cp - o * 2 : E.w, h === 3 ? cp * .76 : E.w); g.globalAlpha = 1;
       }
     }

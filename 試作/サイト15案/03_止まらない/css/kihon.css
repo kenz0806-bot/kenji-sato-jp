@@ -9,7 +9,7 @@
 /* ── 1 変数 ───────────────────────────────── */
 :root{
   color-scheme:light;
-  --kuro:#0a0a0b;--shiro:#fff;--hito:#dc1f26;--hai:#5c5c62;--hai2:#b4b4ba;--usu:#c9c9cd;
+  --kuro:#2a2b2f;--shiro:#fff;--hito:#c5402b;--hai:#5c5c62;--hai2:#b4b4ba;--usu:#c9c9cd;
   --ji:var(--kuro);--ji2:var(--hai);--chi:var(--shiro);--sen:var(--usu);              /* その場の、字・弱い字・地・細い線 */
   --s0:13px;--s1:14px;--s2:17px;--s3:20px;--s4:24px;--s5:34px;--s6:48px;--s7:68px;--s8:96px;--s9:136px;
   --m0:8px;--m1:17px;--m2:34px;--m3:68px;--m4:136px;--m5:272px;
@@ -20,11 +20,11 @@
   --ya:polygon(0 38%,72% 38%,72% 0,100% 50%,72% 100%,72% 62%,0 62%);                    /* 太い矢印（右） */
   --yas:polygon(38% 0,62% 0,62% 60%,100% 60%,50% 100%,0 60%,38% 60%);                    /* 太い矢印（下） */
   --nin:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 364 950'%3E%3Cpath d='M217 5l137 43q-32 85-76 172t-95.5 165t-106.5 136q-6-18-19.5-47t-29-58.5t-27.5-47.5q43-44 83.5-102t75-125t58.5-136ZM125 292l138-138v796h-138Z'/%3E%3C/svg%3E");
-  --shashin:grayscale(1) contrast(1.08) brightness(1.03);                             /* 写真は、全ページこの1つで */
+  --shashin:none;                             /* 写真は、全ページこの1つで */
   --x:50;--z:1;--dn:8;--seki:.62;--haba:.2;--hashi:1400;
   --zz:calc(min(100svh - var(--ue),64vw)*var(--z));--mi:45px;--te:120px;--tw:calc(var(--x)*1vw - var(--pad) - var(--m2));
 }
-[data-tone=kuro]{--ji:var(--shiro);--ji2:var(--hai2);--chi:var(--kuro);--sen:#4c4c52;background:var(--chi);color:var(--ji)}
+[data-tone=kuro]{--ji:var(--shiro);--ji2:var(--hai2);--chi:var(--kuro);--sen:#5b5c62;background:var(--chi);color:var(--ji)}
 
 /* ── 2 地の文 ──────────────────────────────── */
 *,::before,::after{box-sizing:border-box;min-width:0}
@@ -161,7 +161,7 @@ html:not(.js) :is([data-ks-tomeru],.o-m-kabe,.o-m-saga){display:none}
 html:not(.js) .o-menyu{padding:var(--m3) var(--pad)}
 
 /* ── 6 足 ─────────────────────────────────── */
-.o-ashi{position:relative;z-index:2;padding:var(--m4) var(--pad) var(--m2);font-size:var(--s1);line-height:1.9;view-transition-name:none}
+.o-ashi{position:relative;z-index:2;padding:var(--m4) var(--pad) var(--m2);background:var(--shiro);border-top:1px solid var(--usu);font-size:var(--s1);line-height:1.9;view-transition-name:none}
 .o-ashi :where(p,ul){margin:0;padding:0;list-style:none}
 .o-ashi a{color:inherit;text-underline-offset:.35em;text-decoration-thickness:1px;transition:text-decoration-thickness var(--t1)}
 .o-ashi a:hover{text-decoration-thickness:3px}
@@ -173,12 +173,12 @@ html:not(.js) .o-menyu{padding:var(--m3) var(--pad)}
 .o-a-an p{font-weight:900}
 .o-a-an a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;line-height:1.7}
 .o-a-an a:hover{text-decoration:underline;text-decoration-thickness:3px}
-.o-a-dai{display:grid;grid-template-columns:repeat(4,1fr);margin:var(--m3) 0 var(--m2)!important}
+.o-a-dai{--mm:currentColor;display:grid;grid-template-columns:repeat(4,1fr);margin:var(--m3) 0 var(--m2)!important}
 .o-a-dai .mj{width:100%;height:auto;aspect-ratio:1}
 .o-a-shita{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--m2)}
 .o-a-shita ul{display:flex;gap:0 var(--m2);margin-right:auto}
 .o-a-shita ul a{display:flex;align-items:center;min-height:44px}
-.o-a-chu{color:var(--hai2);font-size:var(--s0)}
+.o-a-chu{color:var(--hai);font-size:var(--s0)}
 .o-a-toi{display:none}
 @media (max-width:1024px){
   .o-ashi{padding-top:var(--m3)}
@@ -366,8 +366,8 @@ html:not(.js) .o-menyu{padding:var(--m3) var(--pad)}
 .m a[data-soto]:not(.b-saki a){padding-right:1.5em}
 .m a[data-pdf]:not(.b-saki a)::after{content:"PDF";position:absolute;right:1px;bottom:.18em;padding:0 5px;border:1px solid currentColor;font-size:var(--s0);font-weight:700;line-height:1.45}
 .m a[data-soto]:not(.b-saki a)::after{content:"";position:absolute;right:.12em;bottom:.56em;width:1.1em;height:.5em;background:currentColor;clip-path:var(--ya);rotate:-45deg}
-:is(.m p,.m dd,.m li:not(.b-saki>li),.m td)>a[data-yonda]{position:relative;padding-right:.6em}
-:is(.m p,.m dd,.m li:not(.b-saki>li),.m td)>a[data-yonda]::after{content:"";position:absolute;right:.06em;bottom:.36em;width:.32em;height:.82em;background:var(--hito);mask:var(--nin) 50%/contain no-repeat}   /* 読んだ印：人がいる */
+:is(.m p,.m dd,.m li:not(.b-saki>li,.d-michi li),.m td)>a[data-yonda]{position:relative;padding-right:.6em}
+:is(.m p,.m dd,.m li:not(.b-saki>li,.d-michi li),.m td)>a[data-yonda]::after{content:"";position:absolute;right:.06em;bottom:.36em;width:.32em;height:.82em;background:var(--hito);mask:var(--nin) 50%/contain no-repeat}   /* 読んだ印：人がいる */
 .b-saki:not(.r-ask,.r-acts,.r-cta) a[data-yonda] .s-dai::after,.o-m-ichi a[data-yonda]::after{content:"";display:inline-block;width:.32em;height:.82em;margin-left:.3em;background:var(--hito);mask:var(--nin) 50%/contain no-repeat;vertical-align:-.04em}
 /* リンクの並び：行ごと黒くなり、人が走ってくる */
 .b-saki>li{border-top:1px solid var(--sen)}
@@ -738,16 +738,16 @@ details:not([open])>:not(summary){opacity:0;transition:opacity 0s var(--t3)}
 @media (min-width:1025px){
   [data-p=contact]{--zz:min(23vw,56svh);--x:calc(4.6 - 1);--tw:58vw}
   [data-p=contact] .ichiji{position:fixed;height:auto;bottom:0;overflow:visible}
-  [data-p=contact] .ichiji svg{left:calc(var(--pad) - var(--zz)*.06);bottom:auto;top:calc((100svh - var(--ue) - var(--zz))*.42)}
+  [data-p=contact] .ichiji svg{left:calc(var(--pad) + var(--zz)*.1);bottom:auto;top:calc((100svh - var(--ue) - var(--zz))*.42)}
   .m-soudan .d-atama{grid-column:3;min-height:0;padding:calc(var(--ue) + var(--m2)) 0 0}
   .m-soudan .d-hon{padding-top:var(--m3)}
   [data-p=contact] .o-menyu,[data-p=contact] .o-ashi{z-index:49}
 }
-[data-p=contact] .ij-m{translate:1010px 0;animation:none!important;transition:translate .6s var(--sut)}
+[data-p=contact] .ij-m{translate:-125px 0;animation:none!important;transition:translate .6s var(--sut)}
 [data-p=contact] .ij-r path{animation:none!important}
 [data-p=contact].kaita .ij-m{translate:0}
 [data-p=contact] .ij-k{animation:none!important}
-@media (max-width:1024px){[data-p=contact]{--zs:min(66vw,38svh)}[data-p=contact] .ichiji svg{left:calc(var(--pad) - var(--zs)*.28)}[data-p=contact].kaita .ichiji svg{left:var(--pad)}[data-p=contact] .ichiji svg{transition:left .6s var(--sut)}}
+@media (max-width:1024px){[data-p=contact]{--zs:min(66vw,38svh)}[data-p=contact] .ichiji svg{left:calc(var(--pad) + var(--zs)*.1)}}
 /* 見つからない：人がいない。押すと戻る */
 [data-p="404"] .ij-m{translate:-3200px 0;animation:none!important}
 [data-p="404"] .ij-k{animation:none!important}

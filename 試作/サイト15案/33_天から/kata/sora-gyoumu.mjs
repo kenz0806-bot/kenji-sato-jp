@@ -16,7 +16,7 @@ const kasa = kei.map((_, i) => mono('nittei', keiW[i], +(keiY[i] + .05 * keiH[i]
 const ri = dan('lease-accounting'), riY = naraberu(ri.map(nagasa), .06, .36);
 const kagi = ri.map((_, i) => mono('kagi5', .235, riY[i], { x: +(.545 + i * .092).toFixed(3), k: [i * .2, 0, .2, 1], ay: .075, tsuna: 3, jikan: +(1.2 + riY[i] * 2).toFixed(2), okure: i * .12, yure: .05, shuuki: +(1.2 + riY[i] * 2.4).toFixed(2), isou: i * .9 }));
 // 社外CFO：支援の数だけの椅子が並び、空いている所へ1脚
-const cf = dan('outside-cfo').length, seki = []; { const n = cf + 1, aki = 4, h = .155; for (let i = 0; i < n; i++) { const x = +(.10 + i * h).toFixed(3); if (i !== aki) seki.push(mono('isu', .275, .565, { x, tsuna: 0, jikan: .01, kyori: 0, yure: 0, katamuki: 0, owari: .1 })); else seki.push(mono('isu', .275, .60, { x, ay: .10, tsuna: 4, jikan: 3.0, kyori: .8, okure: .5, yure: .03, shuuki: 2.4, katamuki: .5 })); } }
+const cf = dan('outside-cfo').length, seki = []; { const n = cf + 1, aki = 4, h = .155; for (let i = 0; i < n; i++) { const x = +(.10 + i * h).toFixed(3); if (i !== aki) seki.push(mono('isu', .275, .565, { x, tsuna: 0, jikan: .01, kyori: 0, yure: 0, katamuki: 0, owari: .1 })); else seki.push(mono('isu', .275, .60, { x, ay: .10, tsuna: 0, jikan: 3.0, kyori: .8, okure: .5, yure: .03, shuuki: 2.4, katamuki: .5 })); } }
 // 就任のご相談：確かめる項目の数だけの光が、まだ名前の無い席札へ集まる
 const ka = (hirou('outside-auditor', b => b.type === 'ul')[0] || { items: Array(7) }).items.length;
 const suji = Array.from({ length: ka }, (_, i) => { const c = .555 + i * (.40 / (ka - 1)), w = .011 + .004 * (i % 3); return [+(c - w).toFixed(4), +(c + w).toFixed(4), .008, .95]; });
@@ -43,7 +43,7 @@ export default {
     sp: { mono: kagi.map((k, i) => ({ ...k, x: +(.13 + i * .185).toFixed(3), y: +(k.y * .8 + .10).toFixed(3), w: .30 })) } },
   'outside-cfo': { x: .72, ten: [.72, -.55], kurasa: [.10, .50, .28], mono: seki, hikari: [[-1.6, .60, .05, 1, 1], [.685, .745, .02, .95], [.80, .83, .015, .7]], shiro: [.96, 1.0],
     kumo: [{ e: 'migi', x: 1.02, y: -.09, w: .60, usu: .1, ware: -.26, oku: .72 }, { e: 'umi', x: .5, y: .855, W: 1.10, mae: 1, oku: 1 }],
-    sp: { mono: [mono('isu', .46, .36, { x: .16, tsuna: 0, jikan: .01, kyori: 0, yure: 0, katamuki: 0, owari: .1 }), mono('isu', .46, .36, { x: .86, tsuna: 0, jikan: .01, kyori: 0, yure: 0, katamuki: 0, owari: .1 }), mono('isu', .46, .40, { x: .51, ay: .10, tsuna: 3, jikan: 3.0, kyori: .8, okure: .5, yure: .03, shuuki: 2.4, katamuki: .5 })], kumo: [{ e: 'migi', x: 1.02, w: .74, y: -.10, usu: .1, ware: -.2, oku: .72 }, { e: 'umi', x: .5, y: .84, W: 2.0, mae: 1, oku: 1 }] } },
+    sp: { mono: [mono('isu', .46, .36, { x: .16, tsuna: 0, jikan: .01, kyori: 0, yure: 0, katamuki: 0, owari: .1 }), mono('isu', .46, .36, { x: .86, tsuna: 0, jikan: .01, kyori: 0, yure: 0, katamuki: 0, owari: .1 }), mono('isu', .46, .40, { x: .51, ay: .10, tsuna: 0, jikan: 3.0, kyori: .8, okure: .5, yure: .03, shuuki: 2.4, katamuki: .5 })], kumo: [{ e: 'migi', x: 1.02, w: .74, y: -.10, usu: .1, ware: -.2, oku: .72 }, { e: 'umi', x: .5, y: .84, W: 2.0, mae: 1, oku: 1 }] } },
   'fraud-investigation': { x: .70, ten: [.90, -.9], kurasa: [.14, .54, .30], mono: [mono('lantan', .50, .19, { x: .735, ay: .06, jikan: 2.0, yure: .02 })],
     kumo: [{ e: 'nori', x: .73, y: .70, W: .60, oku: 1 }, { e: 'migi', x: 1.04, y: .04, w: .44, usu: .15, ware: -.26, oku: .72 }] },
   aup: { x: .72, ten: [.43, -1.1], kurasa: [.16, .66, .24], mono: [mono('futou', .98, .15, { x: .735, ay: .13, jikan: 1.6, yure: .03, xs: .58, ws: .92, ys: .20 })],
@@ -54,9 +54,9 @@ export default {
     kumo: [{ e: 'nori', x: .84, y: .78, W: .62, oku: 1 }] },
   osaka: { x: .745, ten: [.66, -.95], kurasa: [.14, .60, .28], mono: [mono('kaban', .90, .20, { x: .755, ay: .10, jikan: 1.9, yure: .02, xs: .58, ws: .86, ys: .24 })],
     kumo: [{ e: 'migi', x: 1.03, y: -.12, w: .58, usu: .1, ware: -.26, oku: .72 }, { e: 'umi', x: .92, y: .84, W: .92, oku: 1 }] },
-  about: { x: .735, hito: { x: .735, y: .125, h: 1.16, kyori: .27, iro: 1 }, sp: { hito: { x: .56, y: .13, h: 1.02 } },
+  about: { x: .735, hito: { x: .735, y: .125, h: 1.16, kyori: .14, iro: 1, hajime: 1 }, sp: { hito: { x: .56, y: .13, h: 1.02 } },
     kumo: [{ e: 'nori', x: .843, y: .705, w: 1.45, noru: 1 }, { e: 'oku', x: 1.075, y: .722, w: 1.23, mae: 1, ware: -.2, oku: 1.1 }] },
-  profile: { x: .27, ten: [.20, -.42], kurasa: [.10, .52, .34], hikari: [[.455, 2.6, .04, 1, 1], [.20, .345, .03, .9], [.03, .07, .02, .7]], hito: { x: .262, y: .135, h: 1.02, kyori: .27, iro: 1 }, sp: { hito: { x: .46, y: .13, h: 1.02 } },
+  profile: { x: .27, ten: [.20, -.42], kurasa: [.10, .52, .34], hikari: [[.455, 2.6, .04, 1, 1], [.11, .56, .04, 1], [-.03, .02, .02, .7]], hito: { x: .262, y: .135, h: 1.02, kyori: .14, iro: 1, hajime: 1 }, sp: { hito: { x: .46, y: .13, h: 1.02 } },
     kumo: [{ e: 'hidari', x: .02, y: -.08, w: .66, usu: .1, ware: .26, oku: .72 }, { e: 'nori', x: .345, y: .69, w: 1.16, noru: 1 }, { e: 'hidari', x: -.03, y: .70, w: 1.02, mae: 1, ware: .2, oku: 1.1 }] },
   office: { x: .84, ten: [.84, -1.7], kurasa: [.16, .66, .22], hikari: [[-1.2, .565, .04, 1, 1], [.70, .735, .016, .8], [.925, .955, .014, .85]], mono: [mono('hyousatsu', .43, -.115, { x: .845, ay: .03, tsuna: 0, jikan: 1.6, kyori: 1.2, yure: .008, xs: .74, ws: .40, ys: -.06 })],
     kumo: [{ e: 'nori', x: .69, y: .72, w: .46, oku: 1 }, { e: 'migi', x: 1.03, y: .52, w: .34, usu: .1, mae: 1, ware: -.1, oku: 1 }] },

@@ -27,7 +27,7 @@ a[data-soto]::after{content:"\2060↗";font-size:.8em;margin-left:.15em}a[data-p
 
 /* 押すもの */
 .bo,.f-okuru,.r-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 30px;background:var(--bo,var(--sumi));color:var(--bo-ji,var(--ji));font:700 1.0313rem/1.5 var(--h);transition:background .25s,color .25s,transform .25s var(--kan)}
-.a-soudan,.f-okuru,main .bo[data-p=contact]{--bo:var(--mura);--bo-ji:#fff}:is(.bo,.f-okuru,.r-cta a):hover{background:var(--sumi2);color:var(--ji)}:is(.a-soudan,.f-okuru,main .bo[data-p=contact]):hover{background:var(--mura-bo);color:#fff}:is(.bo,.f-okuru,.r-cta a):active{transform:scale(.98)}
+:is(.bo,.f-okuru,.r-cta a):hover{background:var(--sumi2);color:var(--ji)}:is(.bo,.f-okuru,.r-cta a):active{transform:scale(.98)}
 .bo2{display:inline-flex;align-items:center;min-height:54px;padding:0 4px;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.45em}.bo2:hover{text-decoration-thickness:3px}
 
 [data-ks-tomeru][data-tometa]{padding-inline:.7em;background:linear-gradient(#F5F5F6,#F5F5F6) 50% 50%/100% 2em no-repeat;color:#0E0F12;text-decoration:none}
@@ -94,8 +94,8 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 
 /* 下層の頭：夜の道の1枚。流れの向きは、ページの種類で変える */
 .d-atama{--sumi2:#BDC1CA;--obi:url(../img/a-obi-mae.webp);--moyou:linear-gradient(90deg,rgba(11,12,14,.95) 0,rgba(11,12,14,.82) 44%,rgba(11,12,14,.12) 82%,rgba(11,12,14,.1)),linear-gradient(0deg,rgba(11,12,14,.8),rgba(11,12,14,0) 60%),var(--obi) 78% 46%/cover no-repeat}
-:is([data-shurui=note],[data-shurui=note-ichiran],[data-shurui=mihon]) .d-atama{--obi:url(../img/a-obi-migi.webp)}:is([data-shurui=jimusho],[data-shurui=hito],[data-shurui=kansayaku],[data-shurui=shirase]) .d-atama{--obi:url(../img/a-obi-hidari.webp)}:is([data-shurui=soudan],[data-shurui=chizu],[data-shurui=nashi]) .d-atama{--obi:url(../img/a-obi-tomaru.webp)}
-@media(max-width:820px){.d-atama{--moyou:linear-gradient(0deg,rgba(11,12,14,.93),rgba(11,12,14,.86) 52%,rgba(11,12,14,.56)),var(--obi) 74% 40%/cover no-repeat;min-height:0}}
+:is([data-shurui=note],[data-shurui=note-ichiran],[data-shurui=mihon]) .d-atama{--obi:url(../img/a-obi-migi.webp)}:is([data-shurui=jimusho],[data-shurui=hito],[data-shurui=kansayaku],[data-shurui=shirase]) .d-atama{--obi:url(../img/a-obi-hidari.webp)}:is([data-shurui=soudan],[data-shurui=chizu],[data-shurui=nashi]) .d-atama{--sumi2:#DCE2EC;--obi:url(../img/a-obi-asa.webp);--moyou:linear-gradient(90deg,rgba(18,27,44,.88) 0,rgba(18,27,44,.7) 42%,rgba(18,27,44,.06) 76%,rgba(18,27,44,0)),linear-gradient(0deg,rgba(18,27,44,.62),rgba(18,27,44,0) 62%),var(--obi) 78% 46%/cover no-repeat}
+@media(max-width:820px){.d-atama{--moyou:linear-gradient(0deg,rgba(11,12,14,.93),rgba(11,12,14,.86) 52%,rgba(11,12,14,.56)),var(--obi) 74% 40%/cover no-repeat;min-height:0}:is([data-shurui=soudan],[data-shurui=chizu],[data-shurui=nashi]) .d-atama{--moyou:linear-gradient(0deg,rgba(18,27,44,.84),rgba(18,27,44,.66) 56%,rgba(18,27,44,.1)),var(--obi) 74% 40%/cover no-repeat}}
 
 @view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}

@@ -56,7 +56,7 @@
     if (Math.abs(dy) > 8) { h.classList.toggle('shita', dy > 0 && y > innerHeight * .5); y0 = y; }
     if (koko === 'index') return;
     var t = ue.offsetHeight * .6, k = kuroAtama && atama.getBoundingClientRect().bottom > t; if (!k) k = kuroi.some(function (s) { var r = s.getBoundingClientRect(); return r.top <= t && r.bottom > t; });
-    k = k ? 'kuro' : 'shiro'; if (h.getAttribute('data-ue') !== k) { h.setAttribute('data-ue', k); if (iro) iro.content = k === 'kuro' ? '#0a0a0b' : '#ffffff'; }     // 端末の枠の色も、壁に合わせる
+    k = k ? 'kuro' : 'shiro'; if (h.getAttribute('data-ue') !== k) { h.setAttribute('data-ue', k); if (iro) iro.content = k === 'kuro' ? '#2a2b2f' : '#ffffff'; }     // 端末の枠の色も、壁に合わせる
   }
   addEventListener('scroll', miru, { passive: true }); addEventListener('resize', function () { miru(); if (window.__seki) __seki(); }); miru();
   if (koko === 'index') setTimeout(function () { h.classList.add('o-deru'); }, 6000);                       // 最初の場面が進まない端末でも、頭は出す
@@ -166,7 +166,7 @@
 
   /* ── 題のしるし：そのページの1字。人がいないあいだは、しるしにも人がいない */
   var link = $('link[rel~="icon"]'), kaku = kakuAtama(), imaIru = null;
-  function shirushi(iru) { if (!link || !kaku || iru === imaIru) return; imaIru = iru; link.href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 1120 1120"><path fill="' + (kuroAtama ? '#0a0a0b' : '#fff') + '" d="M-60-60h1120v1120h-1120z"/><path fill="' + (kuroAtama ? '#fff' : '#0a0a0b') + '" d="' + kaku.r.join('') + '"/>' + (iru ? '<path fill="#dc1f26" d="' + kaku.m.join('') + '"/>' : '') + '</svg>'); }
+  function shirushi(iru) { if (!link || !kaku || iru === imaIru) return; imaIru = iru; link.href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 1120 1120"><path fill="' + (kuroAtama ? '#2a2b2f' : '#fff') + '" d="M-60-60h1120v1120h-1120z"/><path fill="' + (kuroAtama ? '#fff' : '#2a2b2f') + '" d="' + kaku.r.join('') + '"/>' + (iru ? '<path fill="#c5402b" d="' + kaku.m.join('') + '"/>' : '') + '</svg>'); }
   if (kaku) { shirushi(koko !== '404' && koko !== 'contact'); new MutationObserver(function () { var c = h.classList; shirushi(koko === '404' ? c.contains('modotta') : !c.contains('inai') && (koko !== 'contact' || c.contains('kaita') && !c.contains('okutteiru'))); }).observe(h, { attributes: true, attributeFilter: ['class'] }); }
 
   /* ── 見つからないページ：人がいない。字を押すと、走って戻る */

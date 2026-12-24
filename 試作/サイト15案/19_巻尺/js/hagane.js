@@ -142,18 +142,17 @@
     return k + (1 - k) * (1 - Math.pow(1 - u, Math.max(1, m / (1 - k))));
   };
 
-  /* ── 6. 鋼の光。反った白い面に、窓がひとつ映る ──────────────── */
-  var HYO = null, KIZAMI = 8;                                  // 角度（−90〜90度）→ 明るさの表。1度を8つに刻む
+  /* ── 6. 鋼の光。平たい白い帯に、淡い明るみがひとつ ────────────── */
+  var HYO = null, SORI = 22, KIZAMI = 8;                                  // 角度（−90〜90度）→ 明るさの表。1度を8つに刻む
   function sm(a, b, x) { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
   function hyo() {
     var n = 180 * KIZAMI + 1, t = { r: new Float32Array(n), g: new Float32Array(n), b: new Float32Array(n), teri: new Float32Array(n), kr: new Float32Array(n), kg: new Float32Array(n), kb: new Float32Array(n), kteri: new Float32Array(n) };
     for (var i = 0; i < n; i++) {
       var a = i / KIZAMI - 90, e = .55 + .33 * sm(-88, -2, a) + .055 * sm(20, 62, a) - .1 * sm(62, 90, a), mi = sm(-14, -86, a);   // 手前を向いた側には、緑の面がうすく映る
       t.r[i] = 249 * e - 20 * mi; t.g[i] = 253 * e - 2 * mi; t.b[i] = 246 * e - 12 * mi;
-      var mado = sm(9.6, 10.9, a) * sm(21.4, 20.1, a), nijimi = Math.exp(-Math.pow((a - 15.5) / (a < 15.5 ? 10 : 15), 2)), kabe = sm(-64, -57, a) * sm(-43, -50, a), fuchi = sm(66, 80, a) * sm(90, 86, a);
-      t.teri[i] = mado * .92 + nijimi * .34 + kabe * .26 + fuchi * .42;
-      var k = 138 + 62 * sm(-86, 30, a) + 34 * nijimi + 24 * kabe - 14 * mi - 16 * sm(50, 90, a);    // 塗っていない鋼の地
-      t.kr[i] = k * .965; t.kg[i] = k; t.kb[i] = k * .985; t.kteri[i] = mado * .9 + nijimi * .16 + kabe * .3 + fuchi * .3;
+      var nijimi = Math.exp(-Math.pow((a - 10) / 30, 2)), k = 150 + 40 * sm(-86, 30, a);    // k は塗っていない鋼の地
+      t.teri[i] = nijimi * .3;
+      t.kr[i] = k * .965; t.kg[i] = k; t.kb[i] = k * .985; t.kteri[i] = nijimi * .1;
     }
     return HYO = t;
   }
@@ -168,20 +167,18 @@
   function hikari(H, W, h, dpr) {
     var t = HYO || hyo(), hosoku = H.hosoku = H.ugoiteru ? 3 : dpr >= 2 ? 1.5 : 2, nu = Math.max(2, Math.ceil(W / hosoku) + 1), nv = Math.max(4, Math.round(h * (H.ugoiteru ? Math.min(1, dpr) : dpr)));
     var c = H.cShita, k = H.cTeri; if (c.width !== nu || c.height !== nv) { c.width = k.width = nu; c.height = k.height = nv; H.iShita = c.getContext('2d').createImageData(nu, nv); H.iTeri = k.getContext('2d').createImageData(nu, nv); }
-    var A = H.iShita.data, B = H.iTeri.data, sori = H.o.sori || 74, K = H.kuse, x0 = H.x0, u, v, i, q;
-    var MW = H.o.madoHaba || Math.max(900, G.innerWidth * .82), mo = G.innerWidth * (.46 + (K.mado - .5) * .12) - MW / 2;      // 窓の位置（部屋に固定。鋼が動いても動かない）
+    var A = H.iShita.data, B = H.iTeri.data, sori = H.o.sori || SORI, K = H.kuse, x0 = H.x0, u, v, i, q;
+    var MW = H.o.madoHaba || Math.max(900, G.innerWidth * .82), mo = G.innerWidth * (.46 + (K.mado - .5) * .12) - MW / 2;      // 明るみの位置（部屋に固定。鋼が動いても動かない）
     var osae = H.osae;
     for (u = 0; u < nu; u++) {
       var x = u * hosoku, hira = 0;
       for (i = 0; i < osae.length; i++) { var dd = (x - osae[i][0]) / osae[i][2]; if (dd > -3 && dd < 3) hira += osae[i][1] * Math.exp(-dd * dd); }
       if (hira > .92) hira = .92;
       var st = sori * (1 - hira), ne = (H.tate ? 4.2 : 0) + K.f(x - x0) + H.neru * (1 + .4 * Math.sin((x - x0) * .009));
-      var p = (x + H.heya - mo) / MW, san = sm(-.02, .015, p) * sm(1.02, .985, p);       // 窓のはしと、桟
-      san *= 1 - .86 * (sm(.318, .323, p) * sm(.337, .332, p) + sm(.658, .663, p) * sm(.677, .672, p));
-      var hen = .8 + .2 * Math.sin(p * 2.6 + .4), hd = san * hen, d2 = .14 + .86 * hd;
+      var p = (x + H.heya - mo) / MW, d2 = .3 + .7 * sm(-.3, .3, p) * sm(1.3, .7, p);
       for (v = 0; v < nv; v++) {
         var vv = (v + .5) / nv * 2 - 1, g = (vv * st + ne + 90) * KIZAMI | 0; g = g < 0 ? 0 : g > 1440 ? 1440 : g; q = (v * nu + u) * 4;
-        var w = t.teri[g]; w = w > .42 ? (w - .42) * hd + .42 * d2 : w * d2;
+        var w = t.teri[g] * d2;
         A[q] = t.r[g]; A[q + 1] = t.g[g]; A[q + 2] = t.b[g]; A[q + 3] = 255;
         B[q] = 255; B[q + 1] = 255; B[q + 2] = 252; B[q + 3] = w * 255;
       }
@@ -191,7 +188,7 @@
   // 塗っていない鋼の地。研いだ筋が、長い向きに通る
   function jigane(H, W, h, dpr) {
     var t = HYO || hyo(), nv = Math.max(4, Math.round(h * dpr)), c = H.cJi || (H.cJi = G.document.createElement('canvas')), nu = 64; if (c.width === nu && c.height === nv) return c;
-    c.width = nu; c.height = nv; var x = c.getContext('2d'), I = x.createImageData(nu, nv), D = I.data, sori = H.o.sori || 74, r = 7;
+    c.width = nu; c.height = nv; var x = c.getContext('2d'), I = x.createImageData(nu, nv), D = I.data, sori = H.o.sori || SORI, r = 7;
     for (var v = 0; v < nv; v++) { r = (r * 1103515245 + 12345) & 0x7fffffff; var suji = (r / 0x7fffffff - .5) * 11 + Math.sin(v * .37) * 2.2, vv = (v + .5) / nv * 2 - 1, g = (vv * sori + 90) * KIZAMI | 0; for (var u = 0; u < nu; u++) { var q = (v * nu + u) * 4, w = t.kteri[g] * 74, z = suji * (.8 + .2 * Math.sin(u * .3)); D[q] = t.kr[g] + w + z; D[q + 1] = t.kg[g] + w + z; D[q + 2] = t.kb[g] + w + z; D[q + 3] = 255; } }
     x.putImageData(I, 0, 0); return c;
   }
@@ -238,8 +235,7 @@
     var nw = this.cShita.width * this.hosoku;
     x.drawImage(this.cShita, 0, 0, nw, h);
     (o.ji || []).forEach(function (z) { var a = x0 + z[0] * hi, b = x0 + z[1] * hi; if (b - a < .2) return; x.save(); x.beginPath(); x.rect(a, 0, b - a, h); x.clip(); x.drawImage(jigane(self, L, h, dpr), 0, 0, L, h); x.fillStyle = 'rgba(8,20,15,.5)'; x.fillRect(a, 0, .5, h); x.fillStyle = 'rgba(8,20,15,.16)'; x.fillRect(a + .5, 0, 1.5, h); x.fillStyle = 'rgba(255,255,255,.75)'; x.fillRect(b - .5, 0, .5, h); x.restore(); });
-    this.sumi(x, x0);
-    x.drawImage(this.cTeri, 0, 0, nw, h); if (tate) this.sumi(x, x0, .6);   // 縦の鋼は、光の帯が数字の上を通る。下の刷りが透けて読めるように
+    x.drawImage(this.cTeri, 0, 0, nw, h); this.sumi(x, x0);
     x.fillStyle = 'rgba(255,255,255,.9)'; x.fillRect(0, 0, L, 1); x.fillStyle = 'rgba(18,34,27,.1)'; x.fillRect(0, 1, L, 1.5); x.fillStyle = 'rgba(18,34,27,.3)'; x.fillRect(0, h - 2.5, L, .5); x.fillStyle = '#c9d1ca'; x.fillRect(0, h - 2, L, 1.5); x.fillStyle = 'rgba(8,22,15,.75)'; x.fillRect(0, h - .5, L, .5);
     x.restore();
   };

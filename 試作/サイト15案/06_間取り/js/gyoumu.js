@@ -22,7 +22,7 @@
     if (!z.getBoundingClientRect().width || !z.getAttribute('data-tobira-zu')) return; var e = E(z), T = e.T; MA.eTobira = MA.eTobira || e;
     // 読み込んだら、扉が手前から順に1回ひらく
     var hiraki = T.map(function (o) { return o.t[5]; }); if (ugoku() && scrollY < 200) { T.forEach(function (o, i) { if (hiraki[i] > .02) { e.kaku(o, 0); setTimeout(function () { e.iku(o, hiraki[i], 1100); }, 260 + Math.min(i, 9) * 110); } }); }
-    T.forEach(function (o, i) { if (!o.g) return; o.g.addEventListener('pointerenter', function () { e.iku(o, hiraki[i] > .5 ? hiraki[i] - .3 : hiraki[i] + .4, 700); }); o.g.addEventListener('pointerleave', function () { e.iku(o, hiraki[i], 900); }); o.g.addEventListener('click', function () { hiraki[i] = hiraki[i] > .5 ? .06 : 1; e.iku(o, hiraki[i], 900); }); });
+    T.forEach(function (o, i) { if (!o.g) return; o.g.addEventListener('pointerenter', function () { e.iku(o, hiraki[i] > .7 ? hiraki[i] - .3 : Math.min(1, hiraki[i] + .4), 700); }); o.g.addEventListener('pointerleave', function () { e.iku(o, hiraki[i], 900); }); o.g.addEventListener('click', function () { hiraki[i] = hiraki[i] > .7 ? .06 : 1; e.iku(o, hiraki[i], 900); }); });
     $$('[data-y]', z).forEach(function (y, i) { var n = y.getAttribute('data-y'); if (n !== 'other' && !/^[a-z]+-[a-z]+$/.test(n)) return; y.setAttribute('data-heya', ''); var ni = T.slice(i * 2, i * 2 + 2); y.addEventListener('pointerenter', function () { ni.forEach(function (o) { e.iku(o, 1, 900); }); }); y.addEventListener('pointerleave', function () { ni.forEach(function (o) { e.iku(o, hiraki[T.indexOf(o)], 900); }); }); y.addEventListener('click', function () { location.href = n === 'other' ? '#other' : n + '.html'; }); });
   });
   // 案内図：重ねると部屋の名が出て、押すとその節へ

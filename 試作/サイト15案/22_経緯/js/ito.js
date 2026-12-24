@@ -1,5 +1,5 @@
 /* 織りの描画。window.ITO に入る。使い方は kata/kimari.md の「絵の核」。
-   糸の絵（img/ito.avif）は、つやのある合成繊維を1本ずつ計算して描いた6本。濃い灰（炭素）とすみれは、明るさから色を引いて作る。光は左上から。縦に継ぎ目なく続く。
+   糸の絵（img/ito.avif）は、太い撚り目だけを見せた、つやの少ない6本。紺とすみれは、明るさから色を引いて作る。光は左上から。縦に継ぎ目なく続く。
    たて糸はそのまま、よこ糸は縦と横を入れかえて使い、織り図のとおりに1目ずつ上下を重ねる。 */
 (function () {
   'use strict';
@@ -7,7 +7,7 @@
   var d = document, ITO = window.ITO = { HON: HON }, KOKO = (d.currentScript && d.currentScript.src || '').replace(/js\/ito\.js.*$/, '');
   // 糸の色。糸の絵の明るさ（0・.25・.5・.72・.88・1）を、この6色に置きかえる。shiro は絵のまま
   var HIKI = [[0, 82], [.25, 136], [.5, 197], [.72, 229], [.88, 245], [1, 255]], IRO = ITO.IRO = {
-    shiro: null, ko: null, sumi: ['#0a0b0f', '#16181e', '#2a2d36', '#464b57', '#808796', '#ced4e0'], sashi: ['#1e0e68', '#361eac', '#5234e8', '#6c50ff', '#9e8cff', '#e2dcff']
+    shiro: null, ko: null, sumi: ['#06172f', '#0c274b', '#164074', '#2c609e', '#6d98c8', '#cfe0f2'], sashi: ['#1a1150', '#2c2084', '#4334b0', '#5949c4', '#8a7ed8', '#d3cef0']
   };
   var HAKU = ITO.HAKU = .12;                                     // 1拍（秒）。動きの長さは 1・3・6 拍で決める
   function cvs(w, h) { var c = d.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
@@ -88,7 +88,7 @@
         G.addColorStop(i / M, v > 0 ? 'rgba(255,255,255,' + Math.min(.5, v).toFixed(3) + ')' : 'rgba(6,8,20,' + Math.min(.88, -v).toFixed(3) + ')');
       }
       g.fillStyle = G; g.fillRect(0, 0, W, th + 2);
-      for (var a = 0; a < HON; a++) if (!ue[a]) { var b = a; while (b + 1 < HON && !ue[b + 1]) b++; tsuya(g, ((a + b) / 2 + .47) * this.ma, th * .36, (b - a + 1) * this.ma * .50, th * .20, (iro === 'ko' ? .62 : .34) * u); a = b; }
+      for (var a = 0; a < HON; a++) if (!ue[a]) { var b = a; while (b + 1 < HON && !ue[b + 1]) b++; tsuya(g, ((a + b) / 2 + .47) * this.ma, th * .36, (b - a + 1) * this.ma * .50, th * .20, (iro === 'ko' ? .30 : .13) * u); a = b; }
       g.globalCompositeOperation = 'source-over';
     }
     return { c: c, th: th };
@@ -115,7 +115,7 @@
     t.globalCompositeOperation = 'source-atop'; var G = t.createLinearGradient(0, 0, 0, h), r = Math.min(.5, R / h), ka = function (a) { return 'rgba(12,15,32,' + a + ')'; };
     if (ueH) { G.addColorStop(0, ka(.60)); G.addColorStop(r * .30, ka(.30)); G.addColorStop(r * .75, ka(.06)); G.addColorStop(r * .98, ka(0)); } else G.addColorStop(0, ka(0));
     if (shitaH) { G.addColorStop(1 - r * .8, ka(.01)); G.addColorStop(1 - r * .30, ka(.18)); G.addColorStop(1, ka(.48)); } else G.addColorStop(1, ka(0));
-    t.fillStyle = G; t.fillRect(0, 0, wz, h); if (ueH && shitaH) tsuya(t, wz / 2 - dk * .16, h * .42, dk * .25, Math.min(h * .36, this.dan * .8), .85);
+    t.fillStyle = G; t.fillRect(0, 0, wz, h); if (ueH && shitaH) tsuya(t, wz / 2 - dk * .16, h * .42, dk * .25, Math.min(h * .36, this.dan * .8), .36);
     t.globalCompositeOperation = 'destination-out'; var b = this.dan * .11;                          // 端は、隣の段のよこ糸のふくらみに沿って隠れる
     if (ueH) { t.beginPath(); t.moveTo(0, -2); t.lineTo(0, 0); t.quadraticCurveTo(wz / 2, b * 2, wz, 0); t.lineTo(wz, -2); t.fill(); }
     if (shitaH) { t.beginPath(); t.moveTo(0, h + 4); t.lineTo(0, h); t.quadraticCurveTo(wz / 2, h - b * 2, wz, h); t.lineTo(wz, h + 4); t.fill(); }

@@ -12,7 +12,7 @@
   var FS = `#version 300 es
 precision highp float;precision highp int;precision highp sampler2D;
 uniform vec2 uR,uC,uAk,uAh,uAm;                              // 器・天の1点・版木1枚の大きさ（雲・人・物）
-uniform float uS,uT,uMa,uUe,uYk,uFr,uFw,uIro;                // 画素比・単位・線の間隔・版の上の端・基準の高さ・刷り進み・その幅・色
+uniform float uS,uT,uMa,uUe,uYk,uFr,uFw,uIro,uAwa;           // 画素比・単位・線の間隔・版の上の端・基準の高さ・刷り進み・その幅・色・空の線の濃さ
 uniform vec4 uKa,uPt,uShiro;                                 // 近くと遠くの濃さ・光の大きさ・種／触れている所／文字を置く白
 uniform int uNh,uNl;
 uniform vec4 uH[${NH}],uP[${NL}],uB[${NL}],uA[${NL}],uO[${NL}],uQ[${NL}];
@@ -35,7 +35,7 @@ void main(){
   float b=uC.x+d.x/max(d.y,1.)*(uYk-uC.y),bt=b/uT,sj=mura(bt,uKa.w);
   float hik=0.;for(int i=0;i<uNh;i++){vec4 h=uH[i];float j=b+sj*h.z*1.1;hik=max(hik,smoothstep(h.x-h.z,h.x+h.z,j)*smoothstep(h.y+h.z,h.y-h.z,j)*h.w);}
   float too=smoothstep(.21,1.,rr/uT),kage=mix(uKa.x,uKa.y,too)*(1.+.30*sj)*(1.-hik),r1=uKa.z*uT*(1.+.42*sj+.22*sin(bt*7.5+1.3+uKa.w));
-  float I=1.-kage*smoothstep(r1*.62,r1*1.9,rr),K=0.,A=0.,V=0.,E=0.,M=1.,HS=0.,ia=0.;vec2 iu=vec2(0.);
+  float I=1.-kage*smoothstep(r1*.62,r1*1.9,rr),K=0.,A=0.,V=0.,E=0.,M=.5,HS=0.,ia=0.;vec2 iu=vec2(0.);
   for(int i=0;i<uNl;i++){
     vec4 P=uP[i],B=uB[i],O=uO[i],Q=uQ[i];
     if(Q.x>0.){                                              // 綱。天の1点からの、まっすぐな1本
@@ -47,11 +47,11 @@ void main(){
     if(O.y<0.)u.x=1.-u.x;
     vec2 g=uA[i].xy+u*uA[i].zw;vec3 z;vec2 w;float a,bai=P.z/uA[i].z;
     if(O.x<.5){z=ika(tK,uAk,g);a=smoothstep(.35,.65,z.z);if(a<=0.)continue;w=(de(tK,uAk,g)-.5)*2.*O.w;}
-    else if(O.x<1.5){z=ika(tH,uAh,g);a=smoothstep(.3,.7,z.z);if(a<=0.)continue;w=(de(tH,uAh,g)-.5)*vec2(160.,320.)*P.w/1920.;}
+    else if(O.x<1.5){z=ika(tH,uAh,g);vec2 e2=vec2(0.,uAh.y),z2=2.*uAh;float q1=3.2;a=smoothstep(.16,.86,(z.z*2.+texture(tH,(g+vec2(q1,0.)+e2)/z2).r+texture(tH,(g-vec2(q1,0.)+e2)/z2).r+texture(tH,(g+vec2(0.,q1)+e2)/z2).r+texture(tH,(g-vec2(0.,q1)+e2)/z2).r)/6.);if(a<=0.)continue;w=(de(tH,uAh,g)-.5)*vec2(160.,320.)*P.w/1920.;}
     else{z=ika(tM,uAm,g);a=smoothstep(.35,.65,z.z);if(a<=0.)continue;w=(de(tM,uAm,g)-.5)*2.*O.w;}
     if(O.y<0.)w.x=-w.x;
     if(O.x<.5||O.x>1.5){z.y=sat(.5+(z.y-.5)*8.*bai*uS);float ne=1.-.20*smoothstep(.33,1.25,rr/uT);z.x=clamp(1.-(1.-z.x)*(2.-ne),.10,1.);z.x+=O.z*(1.-z.x);z.y*=1.-O.z*.75;}
-    else{ia=mix(ia,1.,a);iu=u;}
+    else{z.x+=O.z*(1.-z.x)*smoothstep(.2,.55,z.x);ia=mix(ia,1.,a);iu=u;}
     if(O.x<.5||O.x>1.5)ia*=1.-a;
     I=mix(I,z.x,a);K=mix(K,z.y,a);V=mix(V,w.x,a);E=mix(E,w.y,a);A=max(A,a);if(a>.5){M=Q.z;HS=Q.y;}
   }
@@ -66,7 +66,7 @@ void main(){
   float mc=uMa/sqrt(M)*1.12,v=abs((r+E)/mc-round((r+E)/mc))*2.,d2=smoothstep(.56,1.,dk)*.66*s1;s=max(s,sat((d2-v)*mc*.5*uS+.5)*step(.03,d2));
   float kf=smoothstep(0.,1.,(uFr*.86-rr)/uFw);K*=kf;A*=kf;
   float cf=ia>0.?smoothstep(0.,1.,(uIro*1.5-(1.-iu.y)*.5)/.5)*ia*(1.-ds):0.;
-  s=max(s,K);A=max(A,s);vec3 c=KAMI*(A-s)+SUMI*s;
+  s*=mix(uAwa,1.,sat(A));s=max(s,K);A=max(A,s);vec3 c=KAMI*(A-s)+SUMI*s;
   if(cf>0.){vec4 f=texture(tI,iu);c=mix(c,mix(KAMI,f.rgb,f.a)*A,cf);}
   o=vec4(c,A);
 }`;
@@ -91,7 +91,7 @@ void main(){
       var p = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); gl.attachShader(p, s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s)); });
       gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'link'); gl.useProgram(p);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      'uR uC uAk uAh uAm uS uT uMa uUe uYk uFr uFw uIro uKa uPt uShiro uNh uNl uH uP uB uA uO uQ tK tH tM tI'.split(' ').forEach(function (k) { U[k] = gl.getUniformLocation(p, k); });
+      'uR uC uAk uAh uAm uS uT uMa uUe uYk uFr uFw uIro uAwa uKa uPt uShiro uNh uNl uH uP uB uA uO uQ tK tH tM tI'.split(' ').forEach(function (k) { U[k] = gl.getUniformLocation(p, k); });
       ['tK', 'tH', 'tM', 'tI'].forEach(function (k, i) { gl.uniform1i(U[k], i); hame(k, i, null); });
     }
     function hame(k, i, im) {
@@ -102,7 +102,7 @@ void main(){
     }
     var am = [2, 2];
     function yomikomu() {
-      var m = z.mono && z.mono.length ? z.mono[0].e : null, L = []; if (z.kumo && z.kumo.length) L.push(e('kumo').then(function (i) { hame('tK', 0, i); }));
+      var m = z.mono && z.mono.length ? z.mono[0].e : null, L = []; if (z.hito && z.hito.hajime) iro = iroTo = z.hito.iro; if (z.kumo && z.kumo.length) L.push(e('kumo').then(function (i) { hame('tK', 0, i); }));
       if (z.hito) L.push(e(z.hito.e || 'hito').then(function (i) { hame('tH', 1, i); })); if (z.hito && z.hito.iro !== undefined) L.push(e('hito-iro').then(function (i) { hame('tI', 3, i); }));
       if (m) L.push(e('mono/' + m).then(function (i) { hame('tM', 2, i); am = [i.naturalWidth / 2, i.naturalHeight / 2]; }));
       return Promise.all(L);
@@ -117,16 +117,16 @@ void main(){
     }
 
     // ── 時刻 t の姿を、層の並びにする ──
-    var JI = { suru: [.1, 1.5], wareru: [.3, 3.1] };
+    var JI = { suru: [.1, 1.5], wareru: [.2, 2.4] };
     function sou(kind, bx, by, w, h, ax, ay, kaku, a, ura, usu, zure, tsuna, hs, M) {
       if (n >= NL) return; var i = n * 4; P[i] = bx; P[i + 1] = by; P[i + 2] = w; P[i + 3] = h; B[i] = ax; B[i + 1] = ay; B[i + 2] = Math.cos(kaku); B[i + 3] = Math.sin(kaku);
       A[i] = a[0]; A[i + 1] = a[1]; A[i + 2] = a[2]; A[i + 3] = a[3]; O[i] = kind; O[i + 1] = ura ? -1 : 1; O[i + 2] = usu || 0; O[i + 3] = zure; Q[i] = tsuna || 0; Q[i + 1] = hs; Q[i + 2] = M; n++;
     }
-    function orite(h) { return (h.kyori === undefined ? .32 : h.kyori) / HAYA; }
+    function orite(h) { return (h.okure || 0) + (h.kyori === undefined ? .32 : h.kyori) / HAYA; }
     function nokori() {                       // 着くまでの残り（px）
       var h = z.hito || z.noru; if (!h) return 0; var k = (h.kyori === undefined ? .32 : h.kyori) * T, j = orite(h), haya = HAYA * T;
       if (nob >= 0) { var u = nob * haya, zen = (h.y + h.h) * T + k; if (u < zen) return -u; return -Math.max(0, zen - (u - zen)); }
-      if (t < j) return -k * (1 - t / j); var q = t - j; return T * .011 * Math.exp(-2.6 * q) * Math.sin(5.6 * q);
+      if (t < j) return -Math.min(k, (j - t) * haya); var q = t - j; return T * .011 * Math.exp(-2.6 * q) * Math.sin(5.6 * q);
     }
     function kumitate() {
       n = 0; nh = 0; var C = [z.ten[0] * W, z.ten[1] * T], ware = omoi((t - JI.wareru[0]) / (JI.wareru[1] - JI.wareru[0])), no = nokori(), ma = S < 1.5 ? 1.5 : 2, hs = S < 1.5 ? 0 : 1;
@@ -137,7 +137,7 @@ void main(){
         sou(0, x, y, w, h, .5, 0, (k.kaku || 0) * (1 - ware), r, k.ura, k.usu, (k.zure || 16) * T / 900, 0, hs, 1);
       }
       (z.kumo || []).forEach(function (k) { if (!k.mae && !k.noru) kumo(k); });
-      var h = z.hito; if (h) { var hh = h.h * T, hw = hh * HITO.W / HITO.H; sou(1, h.x * W, h.y * T + no, hw, hh, .5, 0, 0, [0, 0, HITO.W, HITO.H], 0, 0, 0, 0, h.hs === undefined ? hs : h.hs, ma); }
+      var h = z.hito; if (h) { var hh = h.h * T, hw = hh * HITO.W / HITO.H; sou(1, h.x * W, h.y * T + no, hw, hh, .5, 0, 0, [0, 0, HITO.W, HITO.H], 0, h.usu, 0, 0, h.hs === undefined ? hs : h.hs, ma); }
       (z.kumo || []).forEach(function (k) { if (k.noru && !k.mae) kumo(k); });
       var noH = no;
       (z.mono || []).forEach(function (m, i) {
@@ -151,8 +151,8 @@ void main(){
       var yk = .75 * T; (z.hikari || []).forEach(function (h) { if (nh >= NH) return; var o = h[4] ? 1 : ware, na = (h[0] + h[1]) / 2 * W, hb = (h[1] - h[0]) / 2 * W * o; Hk.set([na - hb, na + hb, h[2] * T, (h[3] === undefined ? .86 : h[3]) * Math.min(1, o * 1.6)], nh * 4); nh++; });
       var rm = Math.hypot(Math.max(C[0], W - C[0]), H - C[1]) + C[1] + .18 * T, su = hayai((t - JI.suru[0]) / (JI.suru[1] - JI.suru[0])), fw = rm * .16;
       gl.uniform2f(U.uR, W, H); gl.uniform2f(U.uC, C[0], C[1]); gl.uniform2f(U.uAk, KUMO.W, KUMO.H); gl.uniform2f(U.uAh, HITO.W, HITO.H); gl.uniform2f(U.uAm, am[0], am[1]);
-      gl.uniform1f(U.uS, S); gl.uniform1f(U.uT, T); gl.uniform1f(U.uMa, (z.ma || (sp ? 4.4 : 5)) * Math.max(1, T / 1000)); gl.uniform1f(U.uUe, (z.ue || 0) - (z.kugi ? clamp(okuri, 0, 16) : 0)); gl.uniform1f(U.uYk, yk); gl.uniform1f(U.uFr, su >= 1 ? 1e6 : (rm * 1.9 + fw) * su); gl.uniform1f(U.uFw, fw); gl.uniform1f(U.uIro, iro);
-      var ku = z.kurasa || [.24, .80, .333], uk = 1; gl.uniform4f(U.uKa, ku[0] * uk, ku[1] * uk, ku[2], z.tane === undefined ? 3 : z.tane); gl.uniform4f(U.uPt, pt.x, pt.y, pt.z, .13 * T + 24);
+      gl.uniform1f(U.uS, S); gl.uniform1f(U.uT, T); gl.uniform1f(U.uMa, (z.ma || (sp ? 4.4 : 5)) * Math.max(1, T / 1000)); gl.uniform1f(U.uUe, (z.ue || 0) - (z.kugi ? clamp(okuri, 0, 16) : 0)); gl.uniform1f(U.uYk, yk); gl.uniform1f(U.uFr, su >= 1 ? 1e6 : (rm * 1.9 + fw) * su); gl.uniform1f(U.uFw, fw); gl.uniform1f(U.uIro, iro); gl.uniform1f(U.uAwa, z.awa === undefined ? .58 : z.awa);
+      var ku = z.kurasa || [.24, .80, .333], uk = .5; gl.uniform4f(U.uKa, ku[0] * uk, ku[1] * uk, ku[2], z.tane === undefined ? 3 : z.tane); gl.uniform4f(U.uPt, pt.x, pt.y, pt.z, .13 * T + 24);
       var s = z.shiro; gl.uniform4f(U.uShiro, s ? s[0] * H : 1e6, s ? s[1] * H : 1e6 + 1, s && s[2] !== undefined ? s[2] * W : -99, s && s[3] !== undefined ? s[3] * W : 1e6);
       gl.uniform1i(U.uNh, nh); gl.uniform1i(U.uNl, n); if (nh) gl.uniform4fv(U.uH, Hk); if (n) { gl.uniform4fv(U.uP, P); gl.uniform4fv(U.uB, B); gl.uniform4fv(U.uA, A); gl.uniform4fv(U.uO, O); gl.uniform4fv(U.uQ, Q); }
       return uk;
@@ -177,7 +177,7 @@ void main(){
     this.ichi = function () { return { W: W, H: H, T: T, S: S, nokori: nokori(), t: t, yoi: yoi }; }; this.atai = function (f) { f(z, T); W = 0; hakaru(); };
     this.owari = function () { ima = ima.filter(function (x) { return x !== self; }); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); cv.remove(); };
 
-    var ro = new ResizeObserver(function () { if (hakaru()) egaku(); }), io = new IntersectionObserver(function (L) { var m = L[L.length - 1].isIntersecting; if (m === mieru) return; mieru = m; if (!m) hanareta = performance.now(); else { if (hanareta && !manual()) t += (performance.now() - hanareta) / 1000; if (!shizuka()) ugokasu(); } }, { rootMargin: '80px' });
+    var ro = new ResizeObserver(function () { if (hakaru()) egaku(); }), io = new IntersectionObserver(function (L) { var m = L[L.length - 1].isIntersecting; if (m === mieru) return; mieru = m; if (!m) hanareta = performance.now(); else { if (hanareta && !manual()) t += (performance.now() - hanareta) / 1000; if (!shizuka()) ugokasu(); else if (yoi && !manual()) saigo(); } }, { rootMargin: '80px' });
     try { tsukuru(); } catch (x) { this.dame = true; if (window.console) console.warn('空：' + x.message); return; }
     el.insertBefore(cv, el.firstChild); hakaru(); ro.observe(el); io.observe(el); ima.push(this);
     cv.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); el.removeAttribute('data-sutta'); kiete = false; }); cv.addEventListener('webglcontextrestored', function () { tex = {}; tsukuru(); yomikomu().then(function () { t = 1e3; egaku(); }); });

@@ -3,8 +3,9 @@ import * as T from './tsumi.mjs';
 export const css = ['css/yomu.css'], js = ['js/yomu.js'];
 const L = x => x || [];
 
-// ── 平たい字。SVG の中で箱いっぱいに伸ばすので、行の高さを変えても、拡大しても崩れない ──
-const ji = (H, dan, c = '') => `<svg class="g${c && ' ' + c}" viewBox="0 0 1000 ${dan.length * 100}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${dan.map((t, i) => `<text x="-4" y="${i * 100 + 87}" textLength="1008" lengthAdjust="spacingAndGlyphs">${H.esc(t)}</text>`).join('')}</svg>`;
+// ── 太い字の行。SVG の中で組み、縦横の比を保ったまま、行の高さと幅に入る大きさになる ──
+const haba = s => [...s].reduce((a, c) => a + (/[A-Z&%]/.test(c) ? 78 : /[0-9a-z]/.test(c) ? 64 : /[ -~]/.test(c) ? 40 : 100), 0);
+const ji = (H, dan, c = '') => `<svg class="g${c && ' ' + c}" viewBox="0 0 ${Math.max(...dan.map(haba))} ${dan.length * 142}" preserveAspectRatio="xMinYMid" aria-hidden="true" focusable="false">${dan.map((t, i) => `<text y="${i * 142 + 108}">${H.esc(t)}</text>`).join('')}</svg>`;
 // pc / sp は1段の字数。広い画面と狭い画面で段の割り方を変える
 const futa = (H, s, pc = 99, sp = 99, kire) => {
   const w = n => n > 90 ? [H.text(s)] : T.dan(H, s, n, kire), a = w(pc), b = w(sp);

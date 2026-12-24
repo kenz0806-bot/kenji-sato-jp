@@ -31,10 +31,10 @@ a[data-pdf]::after{white-space:nowrap;flex:none}
 }
 /* 題の紙が横へ飛び出しても、画面の幅は変えない */
 html,body{overflow-x:clip}
-@media (max-width:1200px){.kuro{background:#181921}}
+@media (max-width:1200px){.kuro{background:var(--kuro)}}
 @media (min-width:761px) and (max-width:900px){.koko-kumi{display:none}}
 /* タブレット：読み始めたら、黒い紙を小さくして、文にかかる所を減らす */
-@media (min-width:761px) and (max-width:1200px){.chiisai .kuro{right:16px;bottom:16px;width:124px;padding:0 0 10px 13px}.chiisai .kuro b{font-size:16px}.chiisai .kuro-soe{display:none}}
+@media (min-width:761px) and (max-width:1200px){.chiisai .kuro{bottom:16px;padding:10px 14px 12px}.chiisai .kuro b{font-size:16px}}
 @media (max-width:760px){
   .d-michi li:last-child:not(:first-child){display:none}
   .d-mokuji ol{grid-template-columns:1fr 1fr;gap:0 16px}
@@ -188,8 +188,8 @@ html:not(.js) :is(.do-ire,.do-ato .bt,.js-dake){display:none}
   .m .d-atama{padding-top:0}
   .m .d-atama::after{--kb:.17;top:calc(var(--a6)*-1)}
   .m .d-dai{font-size:36px;margin-top:10px}
-  .kuro,.chiisai .kuro{width:auto;aspect-ratio:auto;right:16px;bottom:12px;padding:11px 18px 12px}
-  .kuro b,.chiisai .kuro b{font-size:16px}.kuro-soe{display:none}
+  .kuro,.chiisai .kuro{bottom:12px;padding:10px 16px 12px}
+  .kuro b,.chiisai .kuro b{font-size:16px}
 }
 
 /* ── 印刷 ── */

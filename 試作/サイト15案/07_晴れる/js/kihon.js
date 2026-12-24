@@ -207,17 +207,17 @@
   // MADO.omado(要素, {kata:'akarui'|'kiri'|'aki', dai:指の字にする見出し, sawaru:ぬぐえる範囲の要素, hitofuki:false か data-hitofuki="nashi" で最初のひと拭きなし, …mado.js の設定})
   async function omado(host, o = {}) {
     let M; try { M = await import('../mado.js'); } catch (e) { return null; }
-    const sp = () => innerWidth < 768, kata = o.kata || host.dataset.kata || 'akarui', { kata: _k, dai: _d, sawaru: _s, hitofuki: _h, ...hoka } = o, hito = _h !== false && host.dataset.hitofuki !== 'nashi';
-    const m = M.mado(host, { matsu: !!window.__manual, saidai: 2e6, ...KUMORI[kata], awa: hasamu(host.clientHeight / innerHeight * .7, .2, .6), ...mukou(html.dataset.p, sp(), host.clientHeight / innerHeight, kata), ushinau() { html.classList.remove('madoari'); }, ...hoka }); if (!m) return null;
+    const sp = () => innerWidth < 768, kata = o.kata || host.dataset.kata || 'akarui', { kata: _k, dai: _d, sawaru: _s, hitofuki: _h, ...hoka } = o, hito = _h !== false && host.dataset.hitofuki !== 'nashi', maru = _d === null && hito; let maruT = -1; // maru：題が活字の窓（お問い合わせ）。ひと拭きは、トップと同じ丸い形を、字の面に描く
+    const m = M.mado(host, { matsu: !!window.__manual, saidai: 2e6, ...KUMORI[kata], awa: hasamu(host.clientHeight / innerHeight * .7, .2, .6), ...mukou(html.dataset.p, sp(), host.clientHeight / innerHeight, kata), tama: 0, ato: 0, ushinau() { html.classList.remove('madoari'); }, ...hoka }); if (!m) return null;
     const dai = o.dai === undefined && kata !== 'aki' && kata !== 'kiri' ? $('.d-dai', host.closest('.d-atama') || d) : o.dai || null; let toki = 0, tsugi = 0, isogi = 0, tare = 0, tamari = 0, te = null, bun = '', bunG = null, bunT = 1, nami = null; const shigoto = [];
     const w = {
       m, host, mieru: true,
       // 題（と文）を窓に書く
-      kaku() { const a = dai ? nazoru(dai, host) : null; w.shita = a ? a.shita : []; m.kaku((c, W, H) => { if (a) a(c, bun && itsu(0)); if (bunG) bunG(c, W, H); }); m.ji = bun ? bunT : 1; w.ake(); },
+      kaku() { const a = dai ? nazoru(dai, host) : null; w.shita = a ? a.shita : []; w.ake(); m.kaku((c, W, H) => { if (a) a(c, bun && itsu(0)); if (bunG) bunG(c, W, H); if (maru) w.maruku(c, W, H); }); m.ji = bun ? bunT : maru ? maruT : 1; },
       // 字の後ろは、雲をよける
       ake() {
         const e = dai || $('.d-dai', host.parentNode); if (!e) return; const h = host.getBoundingClientRect(), r = e.getBoundingClientRect(), so = kata === 'aki' && $('.d-dai2,.d-en', host.parentNode), mg = Math.max(0, ...[...jiWaku(e), ...(so ? jiWaku(so) : [])].map(c => c.right));
-        w.T = [r.left - h.left, r.top - h.top, mg - h.left, r.bottom - h.top]; m.set({ yure: hasamu(parseFloat(getComputedStyle(e).fontSize) / 140, .42, 1), ake: kata === 'aki' ? [-.1, -.1, sp() ? 1.1 : (mg - h.left) / innerWidth + .04, sp() ? ((so || e).getBoundingClientRect().bottom - h.top) / innerHeight - .02 : 1.1] : bun ? [-.1, -.2, 1.1, 1.2] : [-.1, -.2, (mg - h.left) / innerWidth + .03, (r.bottom - h.top) / innerHeight + .01] });
+        w.T = [r.left - h.left, r.top - h.top, mg - h.left, r.bottom - h.top]; m.set({ yure: maru ? sp() ? .4 : .6 : hasamu(parseFloat(getComputedStyle(e).fontSize) / 140, .42, 1), ake: maru ? null : kata === 'aki' ? [-.1, -.1, sp() ? 1.1 : (mg - h.left) / innerWidth + .04, sp() ? ((so || e).getBoundingClientRect().bottom - h.top) / innerHeight - .02 : 1.1] : bun ? [-.1, -.2, 1.1, 1.2] : [-.1, -.2, (mg - h.left) / innerWidth + .03, (r.bottom - h.top) / innerHeight + .01] });
       },
       // 文を、指で書いたように出す（お問い合わせなど）。waku()＝[x, y, 幅, 高さ]。省くと、題の下の空いた所
       kakuBun(t, waku = () => { const h = host.getBoundingClientRect(), r = (dai || host.parentNode).getBoundingClientRect(), y = dai ? r.bottom - h.top + 6 : 0; return [r.left - h.left, y, m.W - (r.left - h.left) * 2, m.H - y - 24]; }) { const mk = [...bun]; bun = t; let i = 0; const a = [...t]; while (i < a.length && a[i] === mk[i]) i++; bunT = a.length ? Math.min(.999, i / a.length) : 1; bunG = t ? bunKaku(t, waku, sp()) : null; w.kaku(); isogi = 3; okosu(); },
@@ -226,10 +226,17 @@
       te(dt) { for (let k = shigoto.length; k--;) { const s = shigoto[k], P = s.p, L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const S = L[L.length - 1], at = u => { let i = 1; while (i < P.length - 1 && L[i] < u) i++; const f = (u - L[i - 1]) / Math.max(1, L[i] - L[i - 1]); return [0, 1, 2].map(k => naka(P[i - 1][k], P[i][k], f)); }; const e = t => 1 - Math.pow(1 - hasamu(t, 0, 1), 1.9), a = e(s.t / s.d) * S; s.t += dt; const b = e(s.t / s.d) * S, n = Math.max(1, Math.ceil((b - a) / 26)); let q = at(a); for (let i = 1; i <= n; i++) { const v = at(naka(a, b, i / n)); m.hiku(q[0], q[1], v[0], v[1], s.h * v[2], 1, s.tane); q = v; } if (s.t >= s.d) shigoto.splice(k, 1); } },
       // 1点から、窓ぜんたいが澄んでいく
       hareru(x, y) { if (!ugoki()) { m.modosu(0); return; } nami = { x, y, t: 0 }; isogi = 3; okosu(); },
+      // 丸い拭き跡：左の端を段ごとにずらした3本（狭い画面は2本）を、右の縁の外まで。題の字と、下の文は空ける
+      maruku(c, W, H) {
+        const S = sp(), T = w.T, h = host.getBoundingClientRect(), fs = parseFloat(getComputedStyle($('.d-dai', host.parentNode)).fontSize), so = $('.d-dai2', host.parentNode), b = T[1] + fs * 1.12, z = S ? so.getBoundingClientRect().top - h.top - 14 : H + 20, R = hasamu((z - b - fs * (S ? .3 : .26)) / 3.7, S ? 34 : 52, S ? 50 : 90), y = z - R, d = R * 1.7, migi = T[2] + fs * .3 + R;
+        const x = S ? W * .24 : Math.max(W * .42, Math.max(...jiWaku(so).map(r => r.right)) - h.left + 56 + R), L = S ? [[W * .42, y - d], [x, y]] : [[migi, y - d * 2], [y - d - R < b + 8 ? Math.max(migi, x) : x + W * .06, y - d], [x, y]]; c.save(); c.globalCompositeOperation = 'lighten';
+        L.forEach(([a, y], i) => { const n = Math.ceil((W + R - a) / 4); for (let j = 0; j <= n; j++) { const u = j / n; c.fillStyle = `rgb(255,${Math.round(255 * (1 - (i + (i % 2 ? 1 - u : u)) / L.length))},255)`; c.beginPath(); c.arc(a + (W + R - a) * u, y + R * (.12 * (1 - 2 * u) - .1 * Math.sin(Math.PI * u)), R * (1 + .05 * Math.sin(j * .035 + 1 + i * 2) + .025 * Math.sin(j * .11 + i)), 0, 7); c.fill(); } }); c.restore();
+      },
       // はじめのひと拭き：題を避けた広い所を、ひじを軸にした弧で、右へ左へ1〜3度。手の幅は、入りと抜きで細くなる
       hitofuki(sugu) {
-        w.ake(); const S = sp(), W = m.W, H = m.H, T = w.T || [0, H * .3, W * .5, H * .6], migi = !S && W - T[2] > W * .32, q = ran(tane(html.dataset.p) + 3), xa = W * (S ? .075 : migi ? T[2] / W + .05 : .40), R0 = S ? 40 : 74, x1 = W * (S ? 1.02 : .955) - R0, y0 = migi ? T[1] + (T[3] - T[1]) * .12 : T[3] + (S ? 18 : 15), so = $('.d-dai2,.d-en', host.parentNode), y1 = S && so ? so.getBoundingClientRect().top - host.getBoundingClientRect().top - 9 : H - (S ? 30 : 42), h = y1 - y0;
-        if (h < 48) return; const n = hasamu(Math.round(h / (S ? 82 : 108)), 1, 3), aida = h / n, R = Math.min(aida * .5, S ? 44 : 80), x0 = migi ? Math.max(xa, T[2] + R + 22) : xa, P = []; // 題の字に、手が掛からないように離す
+        if (maru) { m.ji = maruT = +!!sugu; isogi = Math.max(isogi, 1.5); okosu(); return; }
+        w.ake(); const S = sp(), W = m.W, H = m.H, T = w.T || [0, H * .3, W * .5, H * .6], migi = !!dai && !S && W - T[2] > W * .32, q = ran(tane(html.dataset.p) + 3), xa = W * (S ? .075 : migi ? T[2] / W + .05 : .40), R0 = S ? 40 : 74, x1 = W * (S ? 1.02 : .955) - R0, y0 = migi ? T[1] + (T[3] - T[1]) * .12 : T[3] + (S ? 18 : 15), so = $('.d-dai2,.d-en', host.parentNode), y1 = S && so ? so.getBoundingClientRect().top - host.getBoundingClientRect().top - 9 : H - (S ? 30 : 42), h = y1 - y0;
+        if (h < 48) return; const n = hasamu(Math.round(h / (S ? 82 : 108)), 1, 3), aida = h / n, R = Math.min(aida * .5, S ? 44 : 80), x0 = migi ? Math.max(xa, T[2] + R + 22) : dai || S || !so ? xa : Math.max(xa, Math.max(...jiWaku(so).map(c => c.right)) - host.getBoundingClientRect().left + R + 16), P = []; // 題の字に、手が掛からないように離す
         for (let i = 0; i < n; i++) { const a = x0 + (x1 - x0) * (i ? .05 + q() * .14 : 0), b = x1 - (x1 - x0) * (i ? .05 + q() * .22 : 0), y = y0 + aida * (i + .5), L = []; for (let j = 0; j <= 12; j++) { const u = j / 12; L.push([naka(a, b, u), y + aida * .12 * (1 - 2 * u) - Math.min(aida * .2, (b - a) * .035) * 4 * u * (1 - u), .74 + .26 * Math.sin(Math.PI * hasamu(u * 1.15, 0, 1))]); } P.push(...(i % 2 ? L.reverse() : L)); }
         w.nuguu(P.map(([x, y, f]) => [x / W, y / H, f]), R, TOKEI.nuguu, sugu);
         if (!sugu) tare = omoi ? 2.4 : 6; if (!sugu) [.24, .68].forEach((u, i) => m.shizuku(naka(x0, x1, u + q() * .1), y1 - aida * .5 + R * .96, .8, { made: ((S ? 2.6 : 3.4) + i) * (omoi ? .4 : 1), tomari: H * .97 })); // 下の縁に水がたまって、流れ出す
@@ -240,6 +247,7 @@
         const r = host.getBoundingClientRect(); w.mieru = r.bottom > -20 && r.top < innerHeight + 20; if (!w.mieru) { tamari = 0; return; }
         tamari += dt; toki += dt; const j = omoi ? Math.max(dt, jitsu) : dt; isogi -= j; tare -= j; if (egaku && !window.__manual && w.yasumu() > .004) return;
         const s = tamari; tamari = 0; if (shigoto.length) w.te(s);
+        if (maru && maruT >= 0 && maruT < 1) { maruT = Math.min(1, maruT + (window.__manual ? s : Math.max(s, Math.min(jitsu, .3))) / .9); m.ji = 1 - Math.pow(1 - maruT, 1.9); isogi = Math.max(isogi, .3); }
         if (bun && bunT < 1) { bunT = ugoki() ? Math.min(1, bunT + s / hasamu([...bun].length * .1, .4, 2.4)) : 1; m.ji = bunT; isogi = Math.max(isogi, .3); }
         if (nami) { nami.t += s; const e = 1 - Math.pow(1 - hasamu(nami.t / 1.5, 0, 1), 3); m.set({ hare: [nami.x, nami.y, naka(-60, Math.hypot(m.W, m.H) * 1.25, e), 110] }); isogi = .3; if (nami.t > 1.5) { nami = null; m.modosu(0); m.set({ hare: null }); } }
         const n = Math.floor(toki / TOKEI.shitatari); if (n > tsugi && kata === 'akarui' && ugoki()) { tsugi = n; m.shizuku(m.W * (.07 + .86 * (n * .618034 % 1)), m.H * .06, .8, { made: sp() ? 4.6 : 6 }); tare = omoi ? 2 : 6; }
@@ -363,7 +371,7 @@
     // スマホの窓口の札は、はじめは窓の桟に掛かっている（桟が画面の下に隠れるときは、右下に出す）
     if (O) { const saku = () => { const y = Math.round(O.getBoundingClientRect().bottom + scrollY); html.style.setProperty('--sill', y + 'px'); if (y > innerHeight - 9) html.classList.remove('saku'); }; html.classList.toggle('saku', scrollY < 60); saku(); addEventListener('resize', saku); d.fonts.ready.then(saku); }
     const owari = () => eJunbi.then(() => { window.__ready = true; });
-    if (O && O.dataset.jibun === undefined && !kyousei) omado(O, { kata: O.dataset.kata || (aki ? 'aki' : SHURUI === 'nashi' ? 'kiri' : 'akarui') }).then(owari, owari); else owari();
+    if (O && O.dataset.jibun === undefined && !kyousei) omado(O, { kata: O.dataset.kata || (aki ? 'aki' : SHURUI === 'nashi' ? 'kiri' : 'akarui'), dai: html.dataset.p === 'contact' ? null : undefined }).then(owari, owari); else owari();
     window.__tick = (dt = 1 / 60, n = 1) => { okutta(); for (let i = 0; i < n; i++) koma(dt, i === n - 1); };
   }
 })();

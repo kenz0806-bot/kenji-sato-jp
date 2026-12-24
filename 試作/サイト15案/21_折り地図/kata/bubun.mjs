@@ -7,7 +7,7 @@ import { KAKI, COPY } from './kotoba.mjs';
 
 export const an = {
   no: '21', na: '折り地図', dai: KAKI + COPY,
-  mie: '深い臙脂の面に、同じ色の紙が小さく折りたたまれて置いてあり、角が1つだけ浮いている。引くと、縦も横も一度にひらいて、大きな1枚になる。',
+  mie: '深い臙脂の面に、同じ色の紙が小さく折りたたまれて置いてあり、角が1つだけ浮いている。送るか引くと、縦も横も一度にひらいて、大きな1枚になる。',
   themeColor: '#641d35', colorScheme: 'light',
   // 地の色。後ろの link は、本文（#main）を読み終えるまで最初の1枚を描かせない印（ページの切り替わりで、白い紙だけが先に見えるのを防ぐ）
   bg: '#fdfcfc}</style>\n<link rel="expect" href="#ashi" blocking="render">\n<style>:root{',

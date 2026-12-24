@@ -13,7 +13,7 @@
   var FS = [
     'precision highp float;',
     'uniform vec2 uR,uS;uniform vec4 uC,uM,uJ,uD,uB,uV,uW;uniform sampler2D tJ,tT,tK;',
-    'const vec3 TE=' + iro('#A9D7C4') + ',NA=' + iro('#BFE2D3') + ',TO=' + iro('#DDF0E7') + ',HZ=' + iro('#E4F4EC') + ',UE=' + iro('#F6FCF9') + ',AO=' + iro('#8CC6B8') + ',SA=' + iro('#F4A9BC') + ',NU=' + iro('#EE8AA5') + ',JI=' + iro('#0E2B26') + ';',
+    'const vec3 TE=' + iro('#A9D7C4') + ',NA=' + iro('#BFE2D3') + ',TO=' + iro('#DDF0E7') + ',HZ=' + iro('#E4F4EC') + ',UE=' + iro('#F6FCF9') + ',AO=' + iro('#8CC6B8') + ',SA=' + iro('#FFC983') + ',JI=' + iro('#0E2B26') + ';',
     'float hako(float p,float a,float b,float w){return clamp((p-a)/w+.5,0.,1.)-clamp((p-b)/w+.5,0.,1.);}',
     // 画面の点 → 向き。うつむきの分だけ前へ倒す
     'vec3 muki(vec2 q){vec3 v=vec3((q.x-uC.z)/uC.x,1.,(uC.w-q.y)/uC.x);float c=cos(uM.y),s=sin(uM.y);return vec3(v.x,v.y*c+v.z*s,v.z*c-v.y*s);}',
@@ -27,17 +27,17 @@
     ' for(int i=0;i<8;i++){if(float(i)>=n)break;float o=((float(i)+.5)/n-.5)*bl;g+=texture2D(tT,(gp+vec2(0.,o))*.41).r;vec2 q=vec2((p.x-uJ.x)/uJ.y,(p.y+o-uJ.z)/uJ.w);j+=texture2D(tJ,q).r*step(0.,q.y)*step(q.y,1.)*step(0.,q.x)*step(q.x,1.);}',
     ' g=g/n-.5;j=j/n*uV.z;float mura=texture2D(tT,gp*.031).r-.5,naga=texture2D(tT,vec2(gp.x*.9,gp.y*.012)).r-.5;',
     ' float e=abs(p.x-uD.x),h=uD.y*.5;',
-    ' float su=1./(1.+wy*9.);c*=1.+g*mix(.42,.95,su)+mura*.30+naga*.16;c=mix(c,c*1.045+.012,clamp((e-h-.2)/w.x+.5,0.,1.));',
+    ' float su=1./(1.+wy*9.);c*=1.+g*mix(.14,.32,su)+mura*.10+naga*.06;c=mix(c,c*1.045+.012,clamp((e-h-.2)/w.x+.5,0.,1.));',
     ' float me=mod(gp.y,4.);c*=1.-.09*hako(me,2.,2.008,wy)*min(1.,.008/wy*40.);',             // 舗装の継ぎ目（4mおき）
     ' float michi=clamp((h-e)/w.x+.5,0.,1.);',
     ' float ob=clamp((uD.z*.5-e)/w.x+.5,0.,1.)*hako(p.y,-uD.w,0.,wy)*step(.001,uD.w);',
-    ' c=mix(c,SA*(1.+g*.62+mura*.12),ob*.95);',
+    ' c=mix(c,SA,ob);',
     ' float fu=hako(e,uD.z*.5-.005,uD.z*.5+.005,w.x)*hako(p.y,-uD.w,0.,wy)*step(.001,uD.w);c=mix(c,JI,fu*.92);',
     ' float s=max(0.,-p.y)/.1286,kk=floor(sqrt(s)+.5),yo=0.;for(int i=-1;i<2;i++){float q=kk+float(i);if(q>.5&&q<uV.w+.5)yo+=hako(p.y,-.1286*q*q-.05,-.1286*q*q+.05,wy);}',
     ' float si=min(1.,yo)*.96+hako(p.y,0.,.2977,wy)+hako(p.y,17.,17.3,wy)+hako(p.y,38.,38.3,wy)+hako(p.y,74.,74.3,wy);',
     ' si=max(min(1.,si)*michi,hako(e,h,h+.13,w.x));',
-    ' vec3 shi=vec3(1.)*(1.+g*.30);c=mix(c,shi,clamp(si,0.,1.)*(1.-.35*smoothstep(.24,.46,g)));',
-    ' c=mix(c,JI*(1.+g*1.5)+max(0.,g)*.012,j*(1.-.34*smoothstep(.27,.46,g)));',
+    ' c=mix(c,vec3(1.),clamp(si,0.,1.)*(1.-.12*smoothstep(.24,.46,g)));',
+    ' c=mix(c,JI*(1.+g*.5),j*(1.-.11*smoothstep(.27,.46,g)));',
     ' return mix(c,TO*.93,smoothstep(40.,300.,d)*.9);}',
     // ボンネットの面の高さ（m）。q＝(車のまん中からの左右, 目からの前後)
     'float men(vec2 q){float u=q.y-.9,s=abs(q.x)/uB.y,s2=s*s;float z=uB.x-.105*u-.074*u*u-2.4*pow(max(0.,u-.80),2.);z-=.024*s2+.115*s2*s2*s2;z+=.0030*exp(-sqrt(q.x*q.x+.00004)/.075);return z-uB.z*q.y;}',
@@ -48,12 +48,8 @@
     '  float t=.80,dt=.052,mn=9.,mt=1.9,hit=0.,a=0.;for(int i=0;i<30;i++){float f=1.2+dz*t-men(vec2(dx*t-uW.z,t));if(f<mn){mn=f;mt=t;}if(f<0.){hit=1.;break;}a=t;t+=dt;}',
     '  if(hit>.5){float b=t;for(int i=0;i<9;i++){t=(a+b)*.5;if(1.2+dz*t-men(vec2(dx*t-uW.z,t))<0.)b=t;else a=t;}}else{a=mt-dt;float b=mt+dt;for(int i=0;i<12;i++){float m1=a+(b-a)*.382,m2=a+(b-a)*.618;if(1.2+dz*m1-men(vec2(dx*m1-uW.z,m1))<1.2+dz*m2-men(vec2(dx*m2-uW.z,m2)))b=m2;else a=m1;}t=(a+b)*.5;mn=1.2+dz*t-men(vec2(dx*t-uW.z,t));if(mn<0.){b=t;a=mt-dt;for(int i=0;i<9;i++){t=(a+b)*.5;if(1.2+dz*t-men(vec2(dx*t-uW.z,t))<0.)b=t;else a=t;}}}',
     '  float cov=hit>.5?1.:clamp(.5-mn*uC.y/t/px.y+.5,0.,1.);if(cov>0.){vec2 r=vec2(dx*t-uW.z,t);float E=.0025;vec3 n=normalize(vec3(-A*(men(r+vec2(E,0.))-men(r-vec2(E,0.)))/(2.*E),-A*(men(r+vec2(0.,E))-men(r-vec2(0.,E)))/(2.*E),1.));',
-    '   vec3 v=normalize(vec3(dx,1.,dz*A)),f=reflect(v,n);float co=max(0.,-dot(v,n)),F=.05+.95*pow(1.-co,4.);F=min(F,.72);',
-    '   vec3 m;if(f.z<-.004){float z=A*men(r),l=z/-f.z;vec2 p=vec2(dx*t,t)+f.xy*l;m=romen(vec2(p.x,p.y-uM.z-uM.w),vec2(.02,.05)*(1.+l*.12),length(p));}else m=sora(f);',
-    '   float ao=.90+.10*n.z,fl=texture2D(tT,r*3.1).g-.5;vec3 nu=mix(NU,SA,.55)*ao*(1.+fl*.05);',
-    // 塗り分けの見切り（ボンネットとまわりの、細いすき間）
-    '   float mi=abs(abs(r.x)-uB.y*.80-.05*r.y);nu=mix(nu,nu*.42,1.-smoothstep(.0022,.0050+.8*px.x*t/uC.x,mi));',
-    '   float aka=dot(m,vec3(.25,.62,.13));vec3 utsuri=mix(vec3(aka),m,.22)*mix(vec3(1.),SA,.42)*1.18;vec3 k=nu*(1.-F*.78)+utsuri*F;k+=vec3(1.,.97,.98)*pow(max(0.,dot(f,normalize(vec3(-.42,.62,.66)))),90.)*.10;c=mix(c,k,cov);}}}',
+    '   vec3 v=normalize(vec3(dx,1.,dz*A));float co=max(0.,-dot(v,n)),F=.05+.95*pow(1.-co,4.);F=min(F,.72);',
+    '   vec3 k=mix(SA*(.90+.10*n.z),vec3(1.),F*.08);c=mix(c,k,cov);}}}',
     // 空から見る時の、小さな車（真上から焼いた絵）
     ' if(uW.w>.003&&d.z<-.02){float t=(H-.6*uC.y/uC.x)/-d.z;vec2 p=d.xy*t;vec2 s=vec2((p.y+2.6)/5.,.5-(p.x-uD.x)/2.2);if(s.x>0.&&s.x<1.&&s.y>0.&&s.y<1.){vec4 o=texture2D(tK,s);c=mix(c,pow(o.rgb/max(.001,o.a),vec3(2.2)),o.a*uW.w);}}',
     ' c=pow(clamp(c,0.,1.),vec3(1./2.2));c+=(fract(sin(dot(mod(gl_FragCoord.xy,256.),vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(c,1.);}'
@@ -103,7 +99,7 @@
     var tJ = null, bun = o.ji || '踏める。', em = okuri(bun);
     function moji(s) { // 路面の字の絵。横の線だけ、上下に少し太らせる
       bun = s || bun; em = okuri(bun); var w = matchMedia('(min-width:760px)').matches ? 4096 : 2048, mx = gl.getParameter(gl.MAX_TEXTURE_SIZE); if (w > mx) w = mx; var h = w / 4, c = D.createElement('canvas'), x = c.getContext('2d'); c.width = w; c.height = h;
-      x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.font = (o.shotai || '900 {px}px "Noto Sans JP",sans-serif').replace('{px}', h); x.scale(w / (em * h), 1);
+      x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.font = (o.shotai || '900 {px}px Midashi,"Noto Sans JP",sans-serif').replace('{px}', h); x.scale(w / (em * h), 1);
       var base = h * .88, X = 0; Array.prototype.forEach.call(bun, function (k) { [-1, 0, 1].forEach(function (d) { x.fillText(k, X, base + d * h * .005); }); X += (OKURI[k] || 1) * h; });
       if (tJ) gl.deleteTexture(tJ); tJ = e(0, c, gl.LUMINANCE, false); return S;
     }

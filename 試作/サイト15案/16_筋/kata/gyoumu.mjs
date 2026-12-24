@@ -18,7 +18,7 @@ const na = (p, H) => `<div class="k-na">${H.dai1(p)}<div class="d-lead">${H.lead
 const UGOKI = ['services', 'closing-improvement', 'jsox-ipo', 'ipo-preparation', 'consolidated-closing', 'lease-accounting', 'outside-cfo', 'ai', 'contact'];   // その場で用が足りる道具のあるページ
 let ima;
 // 頭に添える1行（設計書の「売り方の文（確定版）」。1字も変えない）
-const TOI = { 'closing-improvement': '増えたのは、どの取引で、いくら。', 'jsox-ipo': 'その承認は、だれが、何を見て。', 'ipo-preparation': 'この売上は、なぜ、その日。', contact: 'いちばん直したいのは、どこ。', about: '直すのは、人ではなく、仕組み。' };
+const TOI = { 'closing-improvement': '増えたのは、どの取引で、いくらでしょう。', 'jsox-ipo': 'その承認は、何を見て、されましたか。', 'ipo-preparation': 'この売上は、なぜ、その日でしょう。', contact: 'いちばん直したい所', about: '直すのは、人ではなく、仕組み。' };
 
 // ── ページごとの、最初の画面 ───────────────────────────
 const KAO = {
@@ -143,7 +143,7 @@ ${m ? `<p class="u3-m">${H.nb(m.html)}</p>` : ''}${iku(p, H)}` };
     return { html: `<ol class="w7">${D.map((t, k) => `<li style="--i:${k}"><span class="w7-n">${k + 1}</span><span class="w7-t">${t}</span>${k === 0 ? '<small>貴社と当事務所で</small>' : k === 3 ? '<small>ここから、貴社で</small>' : ''}</li>`).join('')}</ol>${na(p, H)}` };
   },
   // 書く紙
-  contact: (p, H) => ({ html: `${na(p, H)}<div class="kb" id="kb" hidden role="group" aria-label="書き出しの手がかり">${['いつのことか。', 'どの業務か。', '何に困っているか。'].map(t => `<button type="button">${t}</button>`).join('')}</div>` }),
+  contact: (p, H) => ({ html: `${na(p, H)}<div class="kb" id="kb" hidden role="group" aria-label="書き出しの手がかり">${['いつのこと', 'どの業務', '困っていること'].map(t => `<button type="button">${t}</button>`).join('')}</div>` }),
 };
 
 // 佐藤という活字が、作業によって、事務所の側と会社の側を行き来する。大阪は、あいだが狭い

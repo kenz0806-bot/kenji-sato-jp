@@ -66,11 +66,11 @@ vec3 n=normalize(vec3(-s,1)),V=normalize(vec3((.5-s0)*uR/uR.y*.86,1)),r=reflect(
 vec2 h2=normalize(HI.xy);float d=dot(-s,h2),da=dot(-a.xy-k.xy,h2),iti=dot(s0-.5,vec2(.62,-.78));
 // 深さの色
 float ao=clamp(.33+.70*iti+(mu-.5)*1.0+(mu2-.5)*.5,0.,1.);
-vec3 fuka=mix(vec3(.0009,.0088,.0215),vec3(.0016,.0385,.0640),ao);
+vec3 fuka=mix(vec3(.0024,.0270,.0560),vec3(.0042,.0680,.1040),ao);
 float asa=0.;for(int i=0;i<4;i++){if(uS[i].w<=0.)continue;vec2 pz=p+s*11.,e=(pz-uS[i].xy)/uS[i].z,o=vec2(float(i)*.37,float(i)*.71);float l=length(mat2(.92,.39,-.39,.92)*e*vec2(.70,1.24))+(texture(uM,r1*pz/1150.+o).b-.5)*2.3+(texture(uM,r2*pz/520.+o).b-.5)*1.5+(texture(uM,r1*pz/210.+o).b-.5)*.8;float z=smoothstep(1.25,-.35,l);asa=max(asa,uS[i].w*z*(.8+.7*(texture(uM,r2*pz/300.+o).b-.5)));}
-fuka=mix(fuka,mix(vec3(.0025,.056,.082),vec3(.010,.128,.146),clamp(asa,0.,1.)),clamp(asa*1.35,0.,.80));
+fuka=mix(fuka,mix(vec3(.0050,.086,.120),vec3(.012,.150,.170),clamp(asa,0.,1.)),clamp(asa*1.35,0.,.80));
 fuka=mix(fuka,vec3(.016,.205,.235),clamp(f.g*.60,0.,.68)*(.82+.5*(mu2-.5)));
-vec3 col=fuka*(1.+1.35*clamp(d*2.2,-.5,1.8))*(1.+clamp(aw.z*17.+dot(-aw.xy,h2)*3.4,-.42,.75));
+vec3 col=fuka*(1.+1.05*clamp(d*2.2,-.36,1.8))*(1.+clamp(aw.z*17.+dot(-aw.xy,h2)*3.4,-.42,.75));
 // 空の映り
 float F=.02+.98*pow(1.-max(dot(n,V),0.),5.),z=clamp(dot(r.xy,h2)*.92+.30,0.,1.);
 col+=mix(vec3(.012,.105,.215),vec3(.26,.74,1.02),z*z)*F*1.30;

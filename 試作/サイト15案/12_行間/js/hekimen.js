@@ -1,10 +1,9 @@
-// 壁の絵。左右いっぱいの極太の行が、すきまなく積み重なっている。行と行のあいだを1か所開くと、開いた分だけほかの行が平たくなる
-// （全体の高さは変わらない）。文字は輪郭の点から毎回描くので、開いた口の丸みに沿って、字そのものがたわむ。
+// 壁の、行間の絵。行と行のあいだを1か所開くと、開いた分だけほかの行が低くなる（全体の高さは変わらない）。
+// 帯は、開いた口の丸みのまま描く。行の字は、js/top.js がこの上に置く
 //
 //   import { hekimen } from './hekimen.js';
-//   import JI from './hekimen-ji.js';                          // 字の輪郭 [{ bun, haba, ten }]
-//   const h = hekimen(canvas, { ji: JI, iro: { sumi, ki } });
-//   h.resize(幅, 高さ, 太さ)      大きさが変わったとき。高さは壁の全部の高さで、開け閉めしても変わらない。太さは、開いている所の上の行の高さ
+//   const h = hekimen(canvas, { n: 行の数, iro: { ki } });
+//   h.resize(幅, 高さ, 太さ, 細さ)  大きさが変わったとき。高さは壁の全部の高さで、開け閉めしても変わらない。太さは、開いている所の上の行の高さ、細さは、ほかの行の高さ
 //   h.hiraku(j, 高さ, x)          j 行目の下を、x の所から左右へ開く（x は左からの px）。前に開いていた所は閉じる
 //   h.nozoku(j, 広さ, x)          j 行目の下を、x のまわりだけ少し開く（触れたとき）。広さ 0 で戻る
 //   h.hipparu(j, 広さ, x)         引っぱっているとき
@@ -15,7 +14,7 @@
 //   h.dispose()
 const A = {}; 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.split('').forEach((c, i) => { A[c.charCodeAt(0)] = i; });
 
-// 点の並びを読む。x 0〜1、v 0〜1（行の上〜下）、f 輪郭の始まり
+// 題の字の、点の並びを読む。x 0〜1、v 0〜1（行の上〜下）、f 輪郭の始まり
 export function yomu(ten) {
   const x = [], v = [], f = [];
   for (const q of ten.split('.')) for (let i = 0; i < q.length; i += 5) {
@@ -26,8 +25,7 @@ export function yomu(ten) {
 }
 
 export function hekimen(canvas, o) {
-  const ctx = canvas.getContext('2d'), n = o.ji.length, K = 49, iro = { sumi: '#141413', ki: '#fef263', ...o.iro };
-  const R = o.ji.map(j => yomu(j.ten)), F = Float64Array;
+  const ctx = canvas.getContext('2d'), n = o.n, K = 49, iro = o.iro, F = Float64Array;
   let W = 0, T = 0, dpr = 1, h0 = 0, hm = 0, hf = 0, ochita = true, kaki = true;
   const c = new F(n * K), v = new F(n * K), g = new F(n * K), P = new F(n + 1);
   const a = new F(n), av = new F(n), at = new F(n), X = new F(n), Xt = new F(n), s = new F(n).fill(5), sv = new F(n), st = new F(n).fill(5), G = new F(n).fill(200);   // 行間ごとの、開き・中心・広がり（対数）・開ききった高さ
@@ -36,10 +34,9 @@ export function hekimen(canvas, o) {
   let aki = -1, akiT = 0;
 
 
-  function resize(w, t, f) {
+  function resize(w, t, f, m) {
     const mae = T; W = w; T = t; hf = f || 0; dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = Math.round(W * dpr); canvas.height = Math.round(T * dpr); canvas.style.width = W + 'px'; canvas.style.height = T + 'px';
-    h0 = T / n; hm = Math.min(h0 * .4, W < 821 ? 17 : 15);
-    for (const r of R) { r.i = new Uint8Array(r.n); r.w = new Float32Array(r.n * 4); r.px = new Float32Array(r.n); for (let k = 0; k < r.n; k++) { const q = Math.min(K - 1.0001, r.x[k] * (K - 1)), i = Math.floor(q), u = q - i, u2 = u * u, u3 = u2 * u; r.i[k] = i; r.px[k] = r.x[k] * W; r.w.set([(-u3 + 2 * u2 - u) / 2, (3 * u3 - 5 * u2 + 2) / 2, (-3 * u3 + 4 * u2 + u) / 2, (u3 - u2) / 2], k * 4); } }
+    h0 = T / n; hm = Math.min(h0 * .8, m);
     for (let j = 0; j < n; j++) for (let k = 0; k < K; k++) c[j * K + k] = mae ? c[j * K + k] * T / mae : (j + 1) * h0;
     ochita = false; kaki = true; haba(); katachi(); egaku();
   }
@@ -86,24 +83,11 @@ export function hekimen(canvas, o) {
     for (let k = 0; k <= N; k++) { const x = W * k / N, u = tate(U[j], x) + tate(D[j], x), z = sita ? tate(sita, x) : T; if (u < y0) y0 = u; if (z > y1) y1 = z; if (z - u > mx) mx = z - u; ctx.lineTo(x, u); }
     ctx.lineTo(W + 60, tate(U[j], W) + tate(D[j], W)); ctx.lineTo(W + 60, ys(W)); for (let k = N; k >= 0; k--) ctx.lineTo(W * k / N, ys(W * k / N)); ctx.lineTo(-60, ys(0)); ctx.closePath();
     const t = Math.min(1, mx / 26); ctx.fillStyle = iro.ki;
-    ctx.globalCompositeOperation = 'source-atop'; ctx.fill();
-    ctx.globalCompositeOperation = 'destination-over'; ctx.fill(); niji(iro.ki, 12 + 13 * t, .2);      // 明かりは紙にだけにじむ。字は黒いまま
+    ctx.fill(); niji(iro.ki, 12 + 13 * t, .2);
   }
 
   function egaku() {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, T); ctx.fillStyle = iro.sumi; ctx.beginPath();
-    for (let j = 0; j < n; j++) {
-      const r = R[j], u = U[j], d = D[j], w = r.w; let owari = false;
-      for (let k = 0, m = 0; k < r.n; k++, m += 4) {
-        const i = r.i[k], w0 = w[m], w1 = w[m + 1], w2 = w[m + 2], w3 = w[m + 3];
-        const ue = w0 * u[i] + w1 * u[i + 1] + w2 * u[i + 2] + w3 * u[i + 3], th = w0 * d[i] + w1 * d[i + 1] + w2 * d[i + 2] + w3 * d[i + 3], p = .7 + th * .014, y = ue + p + r.v[k] * (th - 2 * p);
-        if (r.f[k]) { if (owari) ctx.closePath(); ctx.moveTo(r.px[k], y); owari = true; } else ctx.lineTo(r.px[k], y);
-      }
-      if (owari) ctx.closePath();
-    }
-    ctx.fill();
-    for (let j = 0; j < n; j++) if (a[j] > .25) obi(j);
-    ctx.globalCompositeOperation = 'source-over';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, T); for (let j = 0; j < n; j++) if (a[j] > .25) obi(j);
   }
 
   function hirogeru(j, x) { const k = a[j] < 1.5; if (x !== undefined) { Xt[j] = x; if (k) X[j] = x; } if (k) { s[j] = Math.log(70); sv[j] = 0; } }

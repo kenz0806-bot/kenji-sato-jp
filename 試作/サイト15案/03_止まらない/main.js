@@ -14,7 +14,7 @@ const mawasu = () => { if (iku || window.__manual || d.hidden) return; maeno = p
 window.__tick = (dt = 1 / 60, n = 1) => { cancelAnimationFrame(iku); iku = 0; for (let i = 0; i < n; i++) susumu(dt); };
 d.addEventListener('visibilitychange', () => { if (!d.hidden) mawasu(); });
 
-/* ── 最初の画面：脇に立っていた人が、走って字に乗る ── */
+/* ── 最初の画面：字に乗っている人が、ひとつ跳ねて座り直す ── */
 const ba = $('.hajime'), kao = $('.h-kao'), yami = $('.yami'), ko = $('.ko'), ya = $('.ya', kao), shi = $$('.shi rect', kao), moto = shi.map(r => ['x', 'y', 'width', 'height'].map(k => r.getAttribute(k)));
 let M = null, t = 0, naniga = '', hito = null, nami = null;
 const waku = (r, q) => { r.setAttribute('x', q[0].toFixed(1)); r.setAttribute('y', q[1].toFixed(1)); r.setAttribute('width', (q[2] - q[0]).toFixed(1)); r.setAttribute('height', (q[3] - q[1]).toFixed(1)); };
@@ -35,9 +35,11 @@ function kaku(E) {
   yami.style.transform = `translateX(${E.kabe.toFixed(1)}px)`;
   for (const l of nami.L) l.e.style.transform = `translate(${l.x.toFixed(2)}px,${(l.y + E.moji(l.m, l.n) * nami.em).toFixed(2)}px)`;
 }
+/* 黒い面は、大きな字の後ろだけ */
+function men() { const r = kao.getBoundingClientRect(); yami.style.clipPath = `inset(${Math.max(0, r.top - 12)}px 0 ${Math.max(0, innerHeight - r.bottom - 6)}px 0)`; }
 function hajimeru(nani) {
   if (!ugoku()) return owaru(); if (naniga) owaru();
-  hakaru(); hito = svg('hashiru'); ba.append(hito[0]); nami = kasaneru(); naniga = nani; t = 0;
+  hakaru(); men(); hito = svg('hashiru'); ba.append(hito[0]); nami = kasaneru(); naniga = nani; t = 0;
   C.remove('mae', 'inai'); C.add(nani); kaku((nani === 'hane' ? M.haneru : M)(0)); mawasu();
 }
 function owaru() {
@@ -47,7 +49,7 @@ function owaru() {
 shigoto.push(dt => { if (!naniga) return false; t += dt; const E = (naniga === 'hane' ? M.haneru : M)(t); if (E.iru) { owaru(); return false; } kaku(E); return true; });
 /* 長く押すと、人が席を離れて脇に立ち、字も画面も止まる。離すと、同じ人が席へ戻る。短く押すと、跳ねる */
 let oshi = 0, px = 0, py = 0, fureta = false;
-const hanareru = () => { oshi = 0; owaru(); C.add('mae', 'inai'); };
+const hanareru = () => { oshi = 0; owaru(); men(); C.add('mae', 'inai'); };
 const hanasu = () => { if (oshi) { clearTimeout(oshi); oshi = 0; if (fureta) hajimeru('hane'); } else if (C.contains('inai')) hajimeru('kuru'); fureta = false; };
 kao.addEventListener('pointerdown', e => { if (e.button || !ugoku() || naniga === 'kuru' || scrollY > innerHeight * .5) return; px = e.clientX; py = e.clientY; fureta = true; clearTimeout(oshi); oshi = setTimeout(hanareru, 260); });
 addEventListener('pointermove', e => { if (oshi && Math.hypot(e.clientX - px, e.clientY - py) > 12) { clearTimeout(oshi); oshi = 0; fureta = false; } }, { passive: true });
@@ -55,34 +57,29 @@ addEventListener('pointerup', hanasu); addEventListener('blur', () => { fureta =
 addEventListener('pointercancel', () => { fureta = false; hanasu(); });
 kao.addEventListener('contextmenu', e => { if (e.pointerType !== 'mouse' || C.contains('inai')) e.preventDefault(); });
 /* 途中で送ったり、キーを押したら、最後の姿へ */
-const tobasu = () => { if (naniga === 'kuru' || C.contains('mae')) { clearTimeout(oshi); oshi = 0; owaru(); } };
+const tobasu = () => { if (naniga || C.contains('mae')) { clearTimeout(oshi); oshi = 0; owaru(); } };
 addEventListener('scroll', () => { if (scrollY > 24) tobasu(); }, { passive: true }); d.addEventListener('keydown', e => { if (!/^(Shift|Control|Alt|Meta)$/.test(e.key)) tobasu(); });
 addEventListener('resize', () => { if (naniga) owaru(); }); addEventListener('pageshow', e => { if (e.persisted) owaru(); });
 
-/* ── 業務の壁：左に立つ人のところへ、字が下から来る ── */
+/* ── 業務の壁：左に立つ人のところへ、次の字が下から来る。節の境目で、一気に替わる ── */
 const tabi = $('.tabibito'), [tSvg, tHito] = svg('', '0 0 1000 1000'), GI = $$('.gi').map(el => ({ el, ji: $('.gi-ji', el), k: el.dataset.ji }));
-let ashi = 0, ima = 0, tMae = '', yMae = scrollY; tabi.append(tSvg);
-/* 送った所から、人の姿（どの字の人か・歩みの進み）を決める */
+const KAKU = GI.map(g => { const s = svg('tj', '0 0 1000 1000')[0]; s.replaceChildren($('.j-kaku', g.ji).cloneNode(true)); tabi.append(s); return s; });      // 人のとなりの、ほかの画
+let ima = -1, maeji = 0, utsuri = 1; tabi.append(tSvg);
 function semaiTokoro() {                                                        // 狭い画面：いま見ている字に、左から人が来る。通りすぎた字の人は、黒くなって残る
-  let i = -1; const V = innerHeight; GI.forEach((g, k) => { const r = g.ji.getBoundingClientRect(); if (r.top + r.height * .5 < V * .72) i = k; });
+  let i = -1; const V = innerHeight; GI.forEach((g, k) => { const r = g.ji.getBoundingClientRect(); if (r.top + r.height * .5 < V * .88) i = k; });
   GI.forEach((g, k) => { g.el.classList.toggle('tatta', k <= i); g.el.classList.toggle('satta', k < i); g.el.classList.toggle('ima', k === i); });
 }
-function tokoro() {
-  const T = tabi.getBoundingClientRect().top, H = tabi.offsetHeight, R = GI.map(g => g.ji.getBoundingClientRect().top - T); let i = -1; R.forEach((v, k) => { if (v < H * .05) i = k; });
-  GI.forEach((g, k) => { g.el.classList.toggle('tatta', R[k] < H * .05); g.el.classList.toggle('satta', R[k] < -1); });
-  if (i < 0) return { a: 'shin', b: 'shin', u: 0, aruku: 0 };
-  const a = GI[i].k, saru = Math.max(0, -R[i]), n = GI[i + 1]; if (!n) return { a, b: a, u: 0, aruku: han(saru / H, 0, .999) * 3 };
-  const u = saru / Math.max(1, saru + Math.max(0, R[i + 1])); return { a, b: n.k, u, aruku: u * 4 };
+function nanban() { const T = tabi.getBoundingClientRect().top, H = tabi.offsetHeight; let i = 0; GI.forEach((g, k) => { if (k && g.ji.getBoundingClientRect().top - T < H * .5) i = k; }); return i; }
+function hitoKaku() {                                                           // 前の字の人から、いまの字の人へ
+  const a = GI[maeji].k, b = GI[ima].k, A = ATAMA[a], B = ATAMA[b], e = utsuri * utsuri * (3 - 2 * utsuri), s = Math.sin(e * Math.PI);
+  tHito.setAttribute('d', sen(sugata(.25 * s, a, b, e), { x: lerp(A[0], B[0], e), y: lerp(A[1], B[1], e) - 24 * s, k: 1 }));
 }
 shigoto.push(dt => {
   if (!C.contains('aruku')) return false; if (innerWidth < 760) { semaiTokoro(); return false; }
   const b = tabi.getBoundingClientRect(); if (b.bottom < -innerHeight || b.top > innerHeight * 2) return false;
-  const p = tokoro(), y = scrollY, haya = Math.abs(y - yMae) / Math.max(dt, .001); yMae = y;
-  const me = p.aruku % 1 ? 1 : 0; ima += ((haya > 12 && me ? 1 : 0) - ima) * Math.min(1, dt * (haya > 12 ? 18 : 9)); if (ima < .004) ima = 0;
-  ashi = p.aruku; const s = Math.abs(Math.sin(ashi * Math.PI)) * ima, A = ATAMA[p.a], B = ATAMA[p.b], e = p.u * p.u * (3 - 2 * p.u);
-  const D = sen(sugata(.42 * s, p.a, p.b, e), { x: lerp(A[0], B[0], e), y: lerp(A[1], B[1], e) - 26 * s, k: 1, r: 2.4 * Math.sin(ashi * Math.PI * 2) * ima, gx: 0, gy: 920 });
-  if (D !== tMae) tHito.setAttribute('d', tMae = D);
-  return ima > 0 || haya > 1;
+  const i = nanban();
+  if (i !== ima) { utsuri = ima < 0 ? 1 : 0; maeji = ima < 0 ? i : ima; ima = i; KAKU.forEach((s, k) => { s.classList.toggle('ima', k === i); s.classList.toggle('sumi', k < i); }); hitoKaku(); }
+  if (utsuri === 1) return false; utsuri = Math.min(1, utsuri + dt / .3); hitoKaku(); return utsuri < 1;
 });
 
 /* ── お問い合わせの1行：書いた字の終わりに、人が立つ ── */
@@ -102,10 +99,10 @@ function kirikae() {
 }
 addEventListener('scroll', mawasu, { passive: true }); addEventListener('resize', () => { qIku(true); mawasu(); }); d.addEventListener('ks:ugoki', kirikae);
 kirikae(); qIku(true); if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => qIku(true));
-/* 字の場所を測るので、書体が届いてから走る。1.2秒で届かなければ、走らずに最後の姿を見せる */
-if (C.contains('mae')) {
+/* 字の場所を測るので、書体が届いてから跳ねる。1.2秒で届かなければ、そのまま */
+if (ugoku() && !location.hash && scrollY < 24) {
   const todoita = d.fonts && d.fonts.load ? d.fonts.load('900 1em "Noto Sans JP"', ko.textContent).catch(() => {}) : 0;
-  Promise.race([todoita, new Promise(r => setTimeout(r, 1200, 'osoi'))]).then(k => { if (!C.contains('mae')) return; if (k === 'osoi' || scrollY > 24 || !ugoku()) owaru(); else hajimeru('kuru'); });
+  Promise.race([todoita, new Promise(r => setTimeout(r, 1200, 'osoi'))]).then(k => { if (k !== 'osoi') setTimeout(() => { if (scrollY < 24 && !naniga && !oshi && !C.contains('mae')) hajimeru('hane'); }, 260); });
 }
 window.__ready = true;
-window.__san = { maku: () => M, iu: () => ({ naniga, t }), kuru: () => hajimeru('kuru') };
+window.__san = { maku: () => M, iu: () => ({ naniga, t }), kuru: () => hajimeru('kuru'), hane: () => hajimeru('hane') };

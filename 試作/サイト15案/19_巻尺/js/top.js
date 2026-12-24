@@ -88,7 +88,7 @@
 
   /* ── 3. 代表（1目＝四半期、36目で約9年）・進め方（1目＝1分。せまい画面では1目＝2分） ── */
   function hoka() {
-    hari(q('.t-daihyou .tg'), {}); var el = q('.t-nagare .tg'); if (!el) return;
+    hari(q('.t-nen'), {}); var el = q('.t-nagare .tg'); if (!el) return;
     function kata() { return semai.matches ? { n: 30, futoi: [15, 30], kazoe: 5, bai: .5 } : { n: 60, futoi: [30, 60], kazoe: 10, bai: 1 }; }
     var b = hari(el, kata()); semai.addEventListener('change', function () { var o = kata(); b.N = b.n = o.n; ['futoi', 'kazoe', 'bai'].forEach(function (k) { b.hg.o[k] = o[k]; }); b.dan = ''; b.resize(); });
   }

@@ -215,7 +215,7 @@
   }
 
   // ── 足 ── 水を全部抜いた、このページの島。線だけの地形図
-  K.chizu = function (T, o) { o = o || {}; var s = ''; for (var c = 1; c <= 20; c++) s += '<path d="' + S.michi(S.tokosen(T, c + .01), 1, 1) + '" stroke-width="' + (c % 5 ? .8 : 1.4) + '" stroke="' + (c % 5 ? '#c4d9f0' : '#aec9e8') + '"/>'; return '<svg viewBox="0 0 ' + T.w + ' ' + T.h + '" preserveAspectRatio="xMidYMid slice" fill="none"' + (o.at || '') + '>' + s + '</svg>'; };
+  K.chizu = function (T, o) { o = o || {}; var s = ''; for (var c = 2; c <= 20; c += 2) s += '<path d="' + S.michi(S.tokosen(T, c + .01), 1, 1) + '" stroke-width="' + (c > 2 ? .8 : 1.4) + '" stroke="' + (c > 2 ? '#c4d9f0' : '#aec9e8') + '"/>'; return '<svg viewBox="0 0 ' + T.w + ' ' + T.h + '" preserveAspectRatio="xMidYMid slice" fill="none"' + (o.at || '') + '>' + s + '</svg>'; };
   function ashiHajime() {
     var a = $('.k-ashi'), e = $('.k-ashi-e'); if (!a || !e || !S || !window.IntersectionObserver) return;
     new IntersectionObserver(function (x, io) { if (!x[0].isIntersecting) return; io.disconnect(); var W = a.clientWidth, H = a.clientHeight, mig = W > 900, D = mig ? { x: W * .77, y: H * .3, w: W * .11, h: H * .12 } : { x: W * .4, y: H * .1, w: W * .3, h: 40 }, n = S.haichi(D, K.ashiMine || [[13, 900], [11, 600], [15, 400], [9, 700], [12, 300]], mig ? { x: W * .66, y: H * .12, w: W * .32, h: H * .62 } : { x: 20, y: 20, w: W - 40, h: 170 }, koko, mig ? .8 : .5); e.innerHTML = K.chizu(S.chikei({ w: W, h: H, tane: koko, aki: 10, oka: [{ x: D.x, y: D.y, w: D.w, h: D.h, t: 20 }], mine: n, dodai: { x: D.x + D.w / 2, y: D.y + D.h, a: mig ? W * .1 : W * .3, b: mig ? H * .22 : 60, t: 6, s: mig ? 17 : 9 } })); }, { rootMargin: '300px' }).observe(a);

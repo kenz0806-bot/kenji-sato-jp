@@ -8,9 +8,9 @@ const SHITAKU = `<link rel="expect" href="#menyu" blocking="render">
 <script>addEventListener('pagereveal',function(e){try{var R=document.documentElement,h=document.querySelector('.hy[data-d]'),v=e.viewTransition,o=JSON.parse(sessionStorage.getItem('ks04:hyo'));if(!v)return;if(localStorage.getItem('ks04:tomeru')==='true')return v.skipTransition();window.__kiri=v;if(h&&o&&innerWidth>1023&&o.mai===18&&!o.y&&o.dan.length==h.dataset.d&&Date.now()-o.t<5000){R.setAttribute('data-onaji','');R.style.setProperty('--ds',h.dataset.d)}}catch(x){}},{once:true})</script>`;
 export const an = {
   no: '04', na: '間に合う', dai: '間に合う。',
-  mie: '黒い標の札が返って題と期限を知らせ、白い紙の面で本文を読むサイト。',
-  themeColor: '#0b0c0e', colorScheme: 'light',
-  bg: `#ffffff}</style>\n${SHITAKU}\n<style>:root{`,
+  mie: '紺の案内板の札が返って題と期限を知らせ、白い紙の面で本文を読むサイト。',
+  themeColor: '#17213b', colorScheme: 'light',
+  bg: `#f1f2ef}</style>\n${SHITAKU}\n<style>:root{`,
   fonts: ['https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=Murecho:wght@400..800&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],
 };

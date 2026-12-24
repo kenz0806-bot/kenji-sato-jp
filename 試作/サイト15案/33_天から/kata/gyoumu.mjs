@@ -50,7 +50,7 @@ const yuki = (p, H) => {
   return A.length ? `<nav class="g-yuki" aria-label="このページの行き先"><ul>${A.map(m => `<li><a href="${m.href}">${m.t}</a></li>`).join('')}</ul></nav>` : '';
 };
 // 題のすぐ下に置く1行
-const SOE = { 'closing-improvement': '見上げる前に、元帳を見る。', 'jsox-ipo': '偶然には、たよりません。', 'ipo-preparation': '上場は、願うより、逆算する。', contact: 'ここが、地上です。', about: 'ふだんは、京都の地上にいます。' };
+const SOE = { 'closing-improvement': '見上げる前に、元帳を見る。', 'jsox-ipo': '偶然には、たよりません。', 'ipo-preparation': '上場は、願うより、逆算する。', contact: 'ここからは、人が答えます。', about: 'ふだんは、京都の地上にいます。' };
 const TASU = {
   services: (p, H) => `<ul class="g-tsutsumi" aria-label="主な支援">${['closing-improvement', 'jsox-ipo', 'ipo-preparation'].map((n, i) => `<li style="--i:${i}">${H.link(n, `<span class="k-no">0${i + 1}</span> ${H.P[n].mijikai}`, { at: { 'data-tsutsumi': i } })}</li>`).join('')}</ul>`,
   'ipo-preparation': () => `<ol class="g-hashigo" aria-hidden="true">${['N', 'N-1', 'N-2', 'N-3'].map((t, i) => `<li style="--i:${i}"><span lang="en">${t}</span>期</li>`).join('')}</ol>`,

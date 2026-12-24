@@ -9,10 +9,10 @@ const raw = s => String(s).replace(/\s+/g, ''), L = x => x || [];
 export const kotae = p => KOTAE[p.name] || (p.hensyu && p.hensyu.shuyaku) || '';
 export const youAri = p => !YOU_NASHI.has(p.name);
 const onaji = (p, H) => raw(H.text(p.hero.h1 || '')) === raw(kotae(p));   // 題が、そのまま答えの1行になっているページ
-// 束の高さ（1440×900 のとき）。字数に比例する。珊瑚の面＋束＋台で、いつも画面1枚
+// 束の高さ（1440×900 のとき）。字数に比例する。桃の面＋束＋台で、いつも画面1枚
 export const TABA = .0785;
 export const takasa = p => Math.round(p.jisuu * TABA);
-// 答えの1行の大きさ：珊瑚の面に収まる、いちばん大きい段（80 → 57 → 40px）
+// 答えの1行の大きさ：桃の面に収まる、いちばん大きい段（80 → 57 → 40px）
 const naga = (p, n, o) => { const aki = 820 - (o.tabaNashi ? 0 : takasa(p)) - 206; for (const [k, z] of [[1, 80], [2, 57], [3, 40]]) if (Math.ceil(n / Math.floor(1280 / (z * .94))) * z * 1.17 <= Math.max(aki, 60) && n * z * .94 <= 1280 * 3.05) return k; return 3; };
 export const ichigyou = (p, H, o = {}) => {
   const bun = o.bun || kotae(p), you = o.you ?? youAri(p), n = [...bun].length + (you ? 5 : 0), k = o.naga || naga(p, n, o);
@@ -24,9 +24,10 @@ export const obi = (p, H, o = {}) => {
   const naka = h1 ? `${youAri(p) ? `<p class="o-ichi o-mae" data-naga="1">${tsumeru(`<span class="o-you">${YOU}</span>`)}</p>` : ''}<h1 class="d-dai o-ichi" data-naga="1">${tsumeru(H.nb(H.text(p.hero.h1), { nagasa: 13 }))}</h1>` : `${H.dai1(p)}${soe(p)}${o.ichi === false ? '' : ichigyou(p, H, o)}`;
   return `<header class="o" style="--j:${o.tabaNashi ? 0 : p.jisuu}"><div class="o-iro"></div>${H.michi(p)}${naka}${o.sue || ''}</header><div class="o-fuchi"></div>`;
 };
-// 帯の下：導入と、本文の縮刷（束）。導入が束の高さに入らないときは、台の下へ回す
+// 帯の下：導入と、本文の縮刷（束）。o.bunDake は、導入の文だけ。導入が束の高さに入らないときは、台の下へ回す
 const nagai = (p, H) => { const t = raw(H.text(H.lead(p))).length; return Math.ceil(t / 37) * 33 + 88 > Math.max(takasa(p), 0); };
 export const shita = (p, H, o = {}) => {
+  if (o.bunDake) return `<div class="ue"><div class="u-shita"><div class="d-lead">${H.lead(p)}</div></div></div>`;
   const ue = !nagai(p, H), lead = `<div class="d-lead">${H.lead(p)}</div>`, cho = H.chosha(p);
   return `<div class="ue"><div class="u" style="--j:${p.jisuu}"><div class="u-moji">${ue ? lead : ''}${cho}</div><div class="u-taba"><canvas class="taba" aria-hidden="true"></canvas></div></div>${ue ? '' : `<div class="u-shita">${lead}</div>`}${H.atamazu(p) ? `<div class="u-zu">${H.atamazu(p)}</div>` : ''}${dai(p, H)}</div>`;
 };
@@ -43,6 +44,6 @@ export const owari = (p, H) => `${H.kanren(p)}${H.cta(p)}${H.tsugi(p)}`;
 // 既定の1ページ。o.hon で本文だけ差し替えられる
 // 下の方の絵は、あとから読む
 const ato = s => s.replace(/<img(?![^>]*loading=)/g, '<img loading="lazy"');
-export const hone = (p, H, o = {}) => `${obi(p, H, o)}${shita(p, H, o)}${o.moku === false ? '' : mokuji(p, H)}<div class="d-hon" data-yomu>${ato(o.hon || H.setsuZenbu(p))}</div>${owari(p, H)}`;
+export const hone = (p, H, o = {}) => `${obi(p, H, o)}${shita(p, H, o)}${o.moku === false ? '' : mokuji(p, H)}<div class="d-hon"${o.bunDake ? '' : ' data-yomu'}>${ato(o.hon || H.setsuZenbu(p))}</div>${owari(p, H)}`;
 // 人のページ（事務所について・プロフィール・候補者）：帯は細く、束は無い。頭の上を、広く空ける
 export const hitoNoPage = (p, H, o = {}) => `<header class="o o-hosoi" style="--j:0"><div class="o-iro"></div></header><div class="o-fuchi"></div><div class="hi"><div class="hi-moji">${H.michi(p)}${H.dai1(p)}${soe(p)}${ichigyou(p, H, { you: false, naga: 2 })}<div class="d-lead">${H.lead(p)}</div></div>${H.chosha(p)}${H.atamazu(p)}</div>${o.moku === false ? '' : mokuji(p, H)}<div class="d-hon" data-yomu>${ato(o.hon || H.setsuZenbu(p))}</div>${owari(p, H)}`;

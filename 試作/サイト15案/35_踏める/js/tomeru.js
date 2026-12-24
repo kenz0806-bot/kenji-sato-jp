@@ -15,7 +15,7 @@
     }
     function miseru(hashiru) {
       var m = hakaru(), t; kuruma.hidden = !m.n; obi.hidden = !m.n;
-      if (!m.n) t = '毎回、止まって進みません。'; else t = N[m.a] + 'から' + N[m.a + m.n] + 'まで、確かめる所がありません。';
+      if (!m.n) t = '毎回、止まって進みません。'; else t = N[m.a] + 'から' + N[m.a + m.n] + 'までに、確かめる所を置けます。';
       kotae.textContent = t; if (riyuu) riyuu.textContent = m.n ? riyuu0 : '重要なリスクに対応しない統制まで要点に選ぶと、評価の作業が増え、重要な統制を確かめる時間が減ります。';
       if (sou) { var bun = m.n ? '売上の流れのうち、' + N[m.a] + 'から' + N[m.a + m.n] + 'までに、確かめる所がありません。どこに、どの照合を置くかを相談したい。' : '売上の流れのうち、確かめる所をどこまで減らせるかを相談したい。'; sou.setAttribute('data-okuru', bun); }
       var x0 = basho(m.a - 1), x1 = basho(m.a + m.n), k = tate.matches; if (!m.n) return;

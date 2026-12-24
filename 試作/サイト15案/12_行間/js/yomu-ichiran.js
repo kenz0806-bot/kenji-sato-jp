@@ -38,7 +38,7 @@
       li.forEach(function (x, i) { $('a', x).addEventListener('focus', function () { if (!aku || !x.querySelector('a:focus-visible')) return; var s = 0, su = 0; o.m.forEach(function (v, j) { if (j < i) s += v; su += v; }); o.fm = (s + o.m[i] / 2) / su; o.mk = 2.2; R.forEach(function (z) { if (z !== o) { z.mk = 0; z.ugokasu(); } }); o.ugokasu(); }); $('a', x).addEventListener('blur', function () { o.mk = 0; o.ugokasu(); }); });
       return o;
     });
-    function kumu() { aku = innerWidth > 820 && matchMedia('(hover:hover)').matches; w.classList.toggle('kabe2', aku); R.forEach(function (o) { if (!aku) { o.r.style.height = ''; $$('li,h2', o.r).forEach(function (x) { x.style.cssText = ''; }); return; } o.T = Math.max(560, innerHeight - w.getBoundingClientRect().top - scrollY - 46); o.r.style.height = o.T + 'px'; o.egaku(); }); w.classList.add('mae'); }
+    function kumu() { aku = innerWidth > 820 && matchMedia('(hover:hover)').matches; w.classList.toggle('kabe2', aku); R.forEach(function (o) { if (!aku) { o.r.style.height = ''; $$('li,h2', o.r).forEach(function (x) { x.style.cssText = ''; }); return; } o.T = o.li.length * 36 + $$('h2', o.r).length * LB; o.r.style.height = o.T + 'px'; o.egaku(); }); w.classList.add('mae'); }
     var zenbu = R.reduce(function (a, o) { return a.concat(o.li.map(function (x, i) { return { x: x, o: o, i: i }; })); }, []);
     function sagasu() {
       var v = q.value.trim(); if (!v) { zenbu.forEach(function (z) { z.o.m[z.i] = 1; z.x.classList.remove('hazure'); z.x.hidden = false; }); kaeru(kk, ''); R.forEach(function (o) { o.ugokasu(); }); return; }
@@ -55,7 +55,7 @@
   // ── 404：開いた住所を、そのまま黒い行にする。近い名前のページがあれば、そっと出す ──
   D('nashi', function (e) {
     var b = $('.n4-g', e), a = $('.n4-a', e), n = $('.n4-n', e), m = $('.n4-m', e), na = decodeURIComponent((window.__michi || location.pathname).split('/').filter(Boolean).pop() || '404').replace(/\.html$/, ''), aki = true;
-    b.innerHTML = '<svg class="g" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><text x="-4" y="87" textLength="1008" lengthAdjust="spacingAndGlyphs"></text></svg>'; $('text', b).textContent = na;
+    b.innerHTML = '<svg class="g" viewBox="0 0 ' + na.length * 70 + ' 142" preserveAspectRatio="xMinYMid" aria-hidden="true"><text y="108"></text></svg>'; $('text', b).textContent = na;
     var kyori = function (x, y) { var p = [], i, j; for (i = 0; i <= x.length; i++) { p[i] = [i]; for (j = 1; j <= y.length; j++) p[i][j] = i ? Math.min(p[i - 1][j] + 1, p[i][j - 1] + 1, p[i - 1][j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1)) : j; } return p[x.length][y.length]; };
     if (na !== '404') { var k = $$('.me-gyo a[href]').map(function (x) { var h = x.getAttribute('href').split('#')[0].replace(/\.html$/, ''); return { x: x, d: kyori(na.toLowerCase(), h) / Math.max(na.length, h.length) }; }).sort(function (p, q) { return p.d - q.d; })[0]; if (k && k.d < .45) { var l = d.createElement('a'); l.href = k.x.getAttribute('href'); l.textContent = ($('.vh,span:not(.hira)', k.x) || k.x).textContent.trim(); m.append('近い名前のページ：', l); m.hidden = false; } }
     function hiraku(on, sugu) { aki = on; b.setAttribute('aria-expanded', String(on)); b.setAttribute('aria-label', na + '　' + (on ? '行間を閉じる' : '行間を開く')); a.style.transition = sugu ? 'none' : ''; a.style.height = on ? n.offsetHeight + 'px' : '0px'; n.inert = !on; }

@@ -52,8 +52,15 @@
 
   // ── 下層の最初の面。段は、上から順に、このページの節 ─────────────────
   // 触れると段が手前へ出て、節の題が札で出る。押すと、その節へ行く。横に引くと、その1本が抜ける
+  // 節の段が無いページ（お問い合わせ・事務所・社外監査役など）は、紙の右の中ほどから下の端までを、ひと続きの布にする。お問い合わせだけ、下の1段がすみれ
+  function hitotsuduki(oya) {
+    var iro = root.getAttribute('data-shurui') === 'soudan' ? 'sashi' : 'sumi';
+    return KI.nuno(oya, { dan: function (n) { return n.ma * (n.W < 700 ? .62 : .56); }, kami: KI.kami, soko: function (n) {
+      var b = n.H + n.ma * .10, y = KI.kami(n).h, k = Math.max(1, Math.round((b - (n.W < 860 ? y + (n.H - y) * .17 : n.H * .44)) / n.dan)); if (n.D.length !== k) { n.D = []; for (var i = 0; i < k; i++) n.D.push({ ue: KI.ue(i), iro: i ? 'sumi' : iro }); n.kawatta = true; } return b;
+    } }).then(function (n) { KI.hikeru(n); KI.atamaNuno = n; return n; });
+  }
   KI.atama = function (oya) {
-    var S = Z.d, L = S.length, D = []; for (var i = L - 1; i >= 0; i--) D.push({ ue: KI.ue(L - 1 - i), iro: IRO[S[i][1]], ht: S[i][0], setsu: i });
+    if (!Z.d.length) return hitotsuduki(oya); var S = Z.d, L = S.length, D = []; for (var i = L - 1; i >= 0; i--) D.push({ ue: KI.ue(L - 1 - i), iro: IRO[S[i][1]], ht: S[i][0], setsu: i });
     var hajime = D.pop(), ugoku = KS.ugoki(); if (hajime && !ugoku) D.push(hajime);
     return KI.nuno(oya, { D: D, dan: function (n) { return n.ma * (L ? S.reduce(function (a, s) { return a + s[0]; }, 0) / L : .5); }, soko: function (n) { return n.H + n.ma * .10; }, kami: KI.kami }).then(function (n) {
       n.muki = 1; if (hajime && ugoku) setTimeout(function () { n.oru(hajime, { tsuyosa: .8, hayasa: 1.25 }).okiru(); }, window.__manual ? 0 : 240);
@@ -96,7 +103,7 @@
   KI.iku = function (id) { var e = id && d.getElementById(id); if (!e) return; KS.hiraku(e); e.scrollIntoView({ behavior: KS.ugoki() ? 'smooth' : 'auto', block: 'start' }); try { history.replaceState(null, '', '#' + encodeURIComponent(id)); } catch (x) { /* 置き場所によっては使えない */ } };
 
   // ── 帯：12本の細いたて糸に、読んだ分だけ段が入る ───────────────────
-  var OBI = { k: ['#c9cfda', '#8d95a5'], s: ['#3c404b', '#14161c'], m: ['#6c50ff', '#3f24c4'] };
+  var OBI = { k: ['#c9cfda', '#8d95a5'], s: ['#3c404b', '#14161c'], m: ['#5949c4', '#33268f'] };
   // 帯の絵を1枚に描く。ma 糸の間隔、dn 1段の高さ、n 段の数、iro 段の色（文字列）、yoko 横向き
   KI.obiE = function (o) {
     var qp = Math.min(3, window.devicePixelRatio || 1), w = 12 * o.ma, h = o.n * o.dn, c = ITO.cvs((o.yoko ? h : w) * qp, (o.yoko ? w : h) * qp), g = c.getContext('2d'), j, k; if (o.yoko) g.setTransform(0, qp, qp, 0, 0, 0); else g.scale(qp, qp);

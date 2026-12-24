@@ -31,7 +31,7 @@
 <script>
 /* 動かしてよい時だけ、幕開けの前の色で始める（JSなし・動きを減らす設定・途中から開いた時は、はじめから組み上がった形） */
 (function(r){var t,b,n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];try{t=localStorage.getItem('ks15:tomeru');b=n&&n.type!=='navigate'&&sessionStorage.getItem('ks15:top-ba')}catch(e){}
-if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!matchMedia('(forced-colors:active)').matches&&!location.hash&&!/[?&]sei\b/.test(location.search)){r.classList.add('mae');setTimeout(function(){if(!window.__ready)r.classList.remove('mae')},2600)}})(document.documentElement)
+if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!matchMedia('(forced-colors:active)').matches&&!location.hash&&!/[?&]sei\b/.test(location.search)){r.classList.add('mae');setTimeout(function(){if(!window.__ready)r.classList.remove('mae')},1600)}})(document.documentElement)
 </script>
 <script type="module" src="js/top.js"></script>
 <style data-rogo-css>[data-rogo]{display:flex!important;align-items:center;gap:0px}.rogo{display:block;flex:none;width:auto;max-width:none;height:40px;fill:currentColor;overflow:visible}.rogo-sp{display:none}@media (max-width:719px){.rogo-pc{display:none}.rogo-sp{display:block;height:34px}}@media (max-width:359px){.rogo-sp{height:30px}}</style>
@@ -62,13 +62,13 @@ if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').m
 <div class="men">
   <h1><small class="t-jimu">佐藤健司公認会計士事務所</small><span class="t-kaki"><i class="nb">佐藤健司がいれば、</i></span><span class="t-dai" data-futae><span>言い<wbr>切れる。</span></span></h1>
   <i class="p ai t-ue"></i><i class="p ka t-shita"></i>
-  <p class="t-toki"><b><i class="nb">有価証券報告書の</i><i class="nb">確認書に、</i><i class="nb">自分の名前が</i><i class="nb">載る日。</i></b><span><i class="nb">どの数字も</i><i class="nb">根拠から</i><i class="nb">話せるように、</i><i class="nb">監査をしてきた</i><i class="nb">公認会計士が</i><i class="nb">整えます。</i></span></p>
+  <p class="t-toki"><b><i class="nb">有価証券報告書の</i><i class="nb">確認書に、</i><i class="nb">自分の名前が</i><i class="nb">載る日。</i></b><span><i class="nb">どの数字も</i><i class="nb">根拠から</i><i class="nb">話せるように、</i><i class="nb">監査をしてきた</i><i class="nb">公認会計士が、</i><i class="nb">念を入れる所を</i><i class="nb">先に見つけます。</i></span></p>
   <p class="t-lead"><i class="nb">上場企業・</i><i class="nb">上場準備企業の</i><i class="nb">決算・開示、</i><i class="nb">内部統制・J-SOX、</i><i class="nb">IPO準備の</i><i class="nb">実務支援。</i></p>
   <nav class="t-gyomu" aria-labelledby="t-gyomu"><a class="t-na" id="t-gyomu" href="#works">業務内容</a>
     <a href="closing-improvement.html">決算・開示支援</a><a href="jsox-ipo.html">内部統制・<span class="ou">J-SOX</span></a><a href="ipo-preparation.html"><span class="ou">IPO</span>準備支援</a></nav>
-  <p class="t-reki"><b><i class="nb">PwC Japan</i><i class="nb">有限責任監査法人にて</i><i class="nb">約9年。</i></b><br><i class="nb">上場企業の</i><i class="nb">財務諸表監査と</i><i class="nb"><o-n>内部統制監査（J-SOX）</o-n>を</i><i class="nb">統括主査として担当。</i></p>
+  <p class="t-reki"><b><i class="nb">PwC Japan</i><i class="nb">有限責任監査法人にて</i><i class="nb">約9年。</i></b><br><i class="nb">上場企業の</i><i class="nb">財務諸表監査と</i><i class="nb"><o-n>内部統制監査（J-SOX）</o-n>を</i><i class="nb">統括主査として担当。</i><i class="nb">監査証明は</i><i class="nb">行いません。</i></p>
   <p class="t-dogu"><a class="iku" href="#dogu">根拠の例を見る</a></p>
-  <span class="t-dai t-tabun" data-futae aria-hidden="true"><span>たぶん。</span></span>
+  <span class="t-dai t-tabun" data-futae aria-hidden="true"><span>「たぶん」</span></span>
 </div>
 </section>
 
@@ -117,7 +117,7 @@ if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').m
 <p class="t-rei-michi"><span>出荷の記録</span><span>見積りの根拠</span><span>監査での説明</span></p>
 <p>売れ行きが落ちた商品なら、最後に出荷した日を確かめます。これから売れると見込んだ数量と、そのときの売値も確認します。</p>
 <p>担当が替わっても監査法人に説明できるよう、見積りの根拠と、承認した方が確かめた点を一緒に記録します。</p>
-<ul class="t-rei-saki"><li><a href="close-faster.html#closing-policy" data-p="close-faster"><span class="s-fuda">代表ノート</span><span class="s-dai"><span class="nb">期末前に</span><span class="nb">検討すること</span></span></a></li><li><a href="sample-closing.html#inventory" data-p="sample-closing"><span class="s-fuda">見本</span><span class="s-dai"><span class="nb">在庫の</span><span class="nb">評価額の</span><span class="nb">根拠</span><span class="nb">（架空の</span><span class="nb">B社）</span></span></a></li><li><a href="closing-improvement.html#position-paper" data-p="closing-improvement"><span class="s-fuda">業務内容</span><span class="s-dai"><span class="nb">会計処理の</span><span class="nb">根拠を</span><span class="nb">文書に残す</span></span></a></li></ul>
+<ul class="t-rei-saki"><li><a href="close-faster.html#closing-policy" data-p="close-faster"><span class="s-fuda">代表ノート</span><span class="s-dai"><span class="nb">期末前に</span><span class="nb">検討すること</span></span></a></li><li><a href="sample-closing.html#inventory" data-p="sample-closing"><span class="s-fuda">見本</span><span class="s-dai"><span class="nb">在庫の</span><span class="nb">評価額の</span><span class="nb">根拠</span><span class="nb">（説明用の</span><span class="nb">B社）</span></span></a></li><li><a href="closing-improvement.html#position-paper" data-p="closing-improvement"><span class="s-fuda">業務内容</span><span class="s-dai"><span class="nb">会計処理の</span><span class="nb">根拠を</span><span class="nb">文書に残す</span></span></a></li></ul>
 <p class="t-rei-soudan"><a href="contact.html#ask-close-stock" data-p="contact">在庫の評価を相談する</a></p>
 </div>
 </details>
@@ -149,7 +149,7 @@ if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').m
 <p class="t-rei-michi"><span>指摘の内容</span><span>実際の手順</span><span>是正の日程</span></p>
 <p>決めた手順を守っても、誤りを見落とすのか。手順はあっても、確認が抜けていたのか。</p>
 <p>監査法人の指摘と実際の作業を照らし合わせ、どこを直すかを考えます。期末日から逆算し、直した後の確認まで日程に入れます。</p>
-<ul class="t-rei-saki"><li><a href="jsox-guide.html#remediation" data-p="jsox-guide"><span class="s-fuda">代表ノート</span><span class="s-dai"><span class="nb">期末までに</span><span class="nb">是正した</span><span class="nb">不備の扱い</span></span></a></li><li><a href="sample-jsox.html#s4" data-p="sample-jsox"><span class="s-fuda">見本</span><span class="s-dai"><span class="nb">改善の</span><span class="nb">工程表</span><span class="nb">（架空の</span><span class="nb">A社）</span></span></a></li><li><a href="jsox-ipo.html#remediation" data-p="jsox-ipo"><span class="s-fuda">業務内容</span><span class="s-dai"><span class="nb">不備の</span><span class="nb">評価と</span><span class="nb">是正の</span><span class="nb">進め方</span></span></a></li></ul>
+<ul class="t-rei-saki"><li><a href="jsox-guide.html#remediation" data-p="jsox-guide"><span class="s-fuda">代表ノート</span><span class="s-dai"><span class="nb">期末までに</span><span class="nb">是正した</span><span class="nb">不備の扱い</span></span></a></li><li><a href="sample-jsox.html#s4" data-p="sample-jsox"><span class="s-fuda">見本</span><span class="s-dai"><span class="nb">改善の</span><span class="nb">工程表</span><span class="nb">（説明用の</span><span class="nb">A社）</span></span></a></li><li><a href="jsox-ipo.html#remediation" data-p="jsox-ipo"><span class="s-fuda">業務内容</span><span class="s-dai"><span class="nb">不備の</span><span class="nb">評価と</span><span class="nb">是正の</span><span class="nb">進め方</span></span></a></li></ul>
 <p class="t-rei-soudan"><a href="contact.html#ask-jsox-4" data-p="contact">不備の是正を相談する</a></p>
 </div>
 </details>
@@ -170,7 +170,7 @@ if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').m
   </ol>
   <h3 class="j-dai u" id="j-dai"><span class="ou">IPO</span><i class="nb">準備支援</i></h3>
   <p class="t-uri j-uri u"><i class="nb">審査の席で、</i><i class="nb">自分の言葉で言える。</i></p>
-  <p class="t-bun j-bun u">上場審査の質問に、回答の案を用意し、もとになる規程や記録と結びつけます。回答し、説明するのは貴社です。</p>
+  <p class="t-bun j-bun u">上場審査の質問に、回答の案を用意し、もとになる規程や記録と結びつけます。</p>
   <dl class="j-koto">
     <div class="j-ima u"><dt class="vh">いま</dt><dd><i class="nb">何から始めるか、</i><i class="nb">決めかねている。</i></dd></div>
     <div class="j-niwa u"><dt class="vh">担うこと</dt><dd><i class="nb">上場審査から逆算し、</i><i class="nb">課題を整理する。</i></dd></div>
@@ -184,7 +184,7 @@ if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').m
 <p>直近の決算で、どの作業を誰が担当したかを伺い、気になっている点とすでに手を打ったことを確かめます。</p>
 <p>たとえば、出荷は決算日の前、検収はその後だったとします。どちらの期の売上にするかを貴社が判断したら、仕訳をどの記録と照らすかを手順書に残します。</p>
 <p>残る課題は、上場審査から逆算して工程表の案にまとめます。</p>
-<ul class="t-rei-saki"><li><a href="ipo-audit-prep.html#s5" data-p="ipo-audit-prep"><span class="s-fuda">代表ノート</span><span class="s-dai"><span class="nb">上場を</span><span class="nb">決める</span><span class="nb">前の確認</span></span></a></li><li><a href="sample-closing.html#s3" data-p="sample-closing"><span class="s-fuda">見本</span><span class="s-dai"><span class="nb">決算の</span><span class="nb">分担</span><span class="nb">（架空の</span><span class="nb">B社）</span></span></a></li><li><a href="ipo-preparation.html#s6" data-p="ipo-preparation"><span class="s-fuda">業務内容</span><span class="s-dai"><span class="nb">現状診断の</span><span class="nb">流れと</span><span class="nb">成果物</span></span></a></li></ul>
+<ul class="t-rei-saki"><li><a href="ipo-audit-prep.html#s5" data-p="ipo-audit-prep"><span class="s-fuda">代表ノート</span><span class="s-dai"><span class="nb">上場を</span><span class="nb">決める</span><span class="nb">前の確認</span></span></a></li><li><a href="sample-closing.html#s3" data-p="sample-closing"><span class="s-fuda">見本</span><span class="s-dai"><span class="nb">決算の</span><span class="nb">分担</span><span class="nb">（説明用の</span><span class="nb">B社）</span></span></a></li><li><a href="ipo-preparation.html#s6" data-p="ipo-preparation"><span class="s-fuda">業務内容</span><span class="s-dai"><span class="nb">現状診断の</span><span class="nb">流れと</span><span class="nb">成果物</span></span></a></li></ul>
 <p class="t-rei-soudan"><a href="contact.html#ask-ipo-2" data-p="contact">上場準備の現状診断を相談する</a></p>
 </div>
 </details>
@@ -207,7 +207,7 @@ if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').m
     <li><i class="p ka"></i><i class="p ai"></i><a href="services.html#other"><b><span class="ou">M&amp;A</span>の財務調査（<span class="ou">DD</span>）</b><small><span class="h-ten">、</span><i class="nb">原価計算・管理会計の支援、</i><i class="nb">会計・内部統制に関する</i><i class="nb">規程の作成</i></small></a></li>
   </ul>
   <h3 class="h-dai u" id="h-dai">そのほかの支援</h3>
-  <p class="h-kimeru u"><i class="nb">会計処理を</i><i class="nb">決めるのは、</i><i class="nb">貴社です。</i></p>
+  <p class="h-kimeru u"><i class="nb">会計処理を</i><i class="nb">決めるのは、</i><i class="nb">貴社です。</i><br><i class="nb">そのための根拠を、</i><i class="nb">そろえます。</i></p>
   <p class="h-iku u"><a class="iku" href="services.html#other">支援の一覧を見る</a></p>
 </div>
 </section>
@@ -220,7 +220,7 @@ if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').m
     <p class="a-kotoba"><i class="nb">困りごとが</i><i class="nb">「助かった」に</i><i class="nb">変わる瞬間が、</i><i class="nb">この仕事で</i><i class="nb">いちばんの</i><i class="nb">喜びです。</i></p>
   </div>
   <div class="p ai a-migi">
-    <p class="t-bun a-naze">監査する側が何を根拠に判断するのかを、約9年の監査で学びました。<small>監査証明は行いません。会計処理を決めるのは、貴社です。</small></p>
+    <p class="t-bun a-naze">監査する側が何を根拠に判断するのかを、約9年の監査で学びました。<small>監査証明は行いません。</small></p>
     <p class="a-na">佐藤 健司<small>さとう けんじ</small></p>
     <p class="a-kata">公認会計士・税理士</p>
     <p class="a-reki"><i class="nb">PwC Japan</i><i class="nb">有限責任監査法人にて</i><i class="nb">約9年。</i><i class="nb">上場企業の</i><i class="nb">財務諸表監査と</i><i class="nb"><o-n>内部統制監査（J-SOX）</o-n>を</i><i class="nb">統括主査として担当。</i></p>
@@ -236,8 +236,8 @@ if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').m
   <div class="p ai k2"><p class="k-koto"><i class="nb">会計と内部統制の経験を、</i><i class="nb">取締役会・監査役会で。</i></p></div>
   <div class="p ka k4"><p class="k-uke"><i class="nb">上場企業・上場準備企業の</i><i class="nb">社外監査役について、</i><i class="nb">就任のご相談を承ります。</i></p></div>
   <div class="p ka k3">
-    <button class="k-toi" type="button" aria-expanded="false" aria-controls="k-kotae"><span><i class="nb">同じ会社で実務支援も</i><i class="nb">お引き受けするかは、</i></span><span class="k-ake"><b>答えを見る</b><b>閉じる</b></span><i class="shirushi"></i></button>
-    <p class="k-kotae" id="k-kotae"><i class="nb">独立性と利益相反を確かめ、</i><i class="nb">個別に判断します。</i></p>
+    <p class="k-toi"><i class="nb">同じ会社で実務支援も</i><i class="nb">お引き受けするかは、</i></p>
+    <p class="k-kotae"><i class="nb">独立性と利益相反を確かめ、</i><i class="nb">個別に判断します。</i></p>
     <p class="k-saki"><a class="iku" href="auditor.html">社外監査役について</a><a class="iku" href="contact.html#ask-auditor">就任を相談する</a></p></div>
   <img class="hito" src="img/profile.jpg" width="480" height="640" alt="" loading="lazy">
 </div>
@@ -249,9 +249,9 @@ if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').m
   <div class="p ka n2" id="samples"><h2>成果物の例</h2></div>
   <ul class="n-tana">
     <li class="p ai"><a href="close-faster.html"><b>決算早期化の<i class="nb">進め方</i></b><small>資料が届いた日と、作業を始めた日を比べる。</small></a></li>
-    <li class="p ka"><a href="sample-closing.html"><b>決算スケジュール表</b><small>架空の会社の例。誰が、いつまでに、誰に何を渡すか。</small></a></li>
+    <li class="p ka"><a href="sample-closing.html"><b>決算スケジュール表</b><small>説明用の会社の例。誰が、いつまでに、誰に何を渡すか。</small></a></li>
     <li class="p ai"><a href="jsox-guide.html"><b><span class="ou">J-SOX</span>対応の<i class="nb">進め方</i></b><small>売上の計上日を、何と照らし合わせるか。</small></a></li>
-    <li class="p ka"><a href="sample-jsox.html"><b>現状診断の<i class="nb">成果物（<span class="ou">J-SOX</span>）</i></b><small>架空の会社の例。どの課題を、どの順に進めるか。</small></a></li>
+    <li class="p ka"><a href="sample-jsox.html"><b>現状診断の<i class="nb">成果物（<span class="ou">J-SOX</span>）</i></b><small>説明用の会社の例。どの課題を、どの順に進めるか。</small></a></li>
     <li class="p ai"><a href="subsidiary-closing.html"><b>子会社の決算と<i class="nb">内部統制は、</i><i class="nb">どこから確かめるか</i></b><small>優先する子会社の選び方と、最初に確かめる5項目。</small></a></li>
     <li class="p ka"><a href="https://www.kenji-sato.jp/closing-controls-check.pdf" target="_blank" rel="noopener"><b>決算・内部統制の<i class="nb">自主点検表</i></b><small>期末や監査の前に確かめる20項目。<i class="pdf">PDF</i></small></a></li>
     <li class="p ai"><a href="ipo-internal-control.html"><b>上場準備の内部統制は、<i class="nb">どこから始めるか</i></b><small>契約から入金まで、承認の記録をたどる。</small></a></li>
@@ -285,7 +285,7 @@ if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').m
       <p class="t-bun c-bun">「たぶん」のままで構いません。公表前の数字や取引先の名は書かずに、一文だけ。初回のご相談に、費用はいただいておりません。</p></div>
     <div class="p ka c-temae">
       <form class="c-kaku" action="contact.html#form"><label for="q">佐藤健司がいれば、</label>
-      <input id="q" type="text" maxlength="60" autocomplete="off" enterkeyhint="go" aria-describedby="c-chui" placeholder="続きを、ひと言で">
+      <input id="q" type="text" maxlength="60" autocomplete="off" enterkeyhint="go" aria-describedby="c-chui" placeholder="気がかりを、ひと言で">
       <p class="c-chui" id="c-chui">公表前の情報、顧客・取引先の名称、関係者の氏名は書かずにお送りください。</p></form>
       <div class="c-soko"><div>
         <p><i class="nb">資料がそろう前でもご相談いただけます。</i><i class="nb">一文でも構いません。</i><br><i class="nb">メールでご返信し、</i><i class="nb">初回のご相談の日程を調整します。</i></p></div><a class="tobira" href="contact.html#form" data-okuru-kara="#q">根拠を相談する</a></div>
@@ -342,7 +342,7 @@ if(t!=='true'&&(!b||b==='top')&&!matchMedia('(prefers-reduced-motion:reduce)').m
 <!--/kata:menyu-->
 <!--kata:ashi-->
 <footer class="ashi">
-<p class="yoin ka"><i class="nb">言い切ったあとの、</i><i class="nb">静けさ。</i></p>
+<p class="yoin ka"><i class="nb">言い切ったあとの、</i><i class="nb">ひと息。</i></p>
 <div class="ka">
 <p class="na">佐藤健司公認会計士事務所<span lang="en">Kenji Sato CPA Office</span></p>
 <div class="to"><p>京都　公認会計士・税理士　<a href="about.html#profile" class="ln" data-p="about">佐藤健司（さとう けんじ）</a></p>

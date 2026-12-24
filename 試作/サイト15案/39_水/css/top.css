@@ -5,13 +5,9 @@
 .t-hero{user-select:none;-webkit-user-select:none}.t-hero :is(.t-soba,.t-nani){user-select:text;-webkit-user-select:text}
 .t-copy{font-size:clamp(3rem,min(12.2vw,20.4svh),18rem);letter-spacing:-.045em;font-feature-settings:normal;font-kerning:none;white-space:nowrap;-webkit-touch-callout:none}
 .ten{letter-spacing:-.46em}
-.t-sumu{animation:ten 1.15s step-end}
-@keyframes ten{0%{clip-path:polygon(28.5% -10%,120% -10%,120% 110%,28.5% 110%)}
-43%{clip-path:polygon(0 -10%,120% -10%,120% 110%,14.6% 110%,14.6% 41%,0 41%)}
-70%{clip-path:polygon(0 -10%,120% -10%,120% 110%,14.6% 110%,14.6% 60%,0 60%)}}
+/* 水が動きだすまで、さんずいは薄く見せておく */
+.js:not([data-mizu]) .t-sumu,[data-mizu=junbi] .t-sumu{-webkit-mask:linear-gradient(90deg,#0005 28.5%,#000 28.5%);mask:linear-gradient(90deg,#0005 28.5%,#000 28.5%)}
 [data-mizu=ari] .t-copy{color:transparent}
-[data-mizu=junbi] .t-sumu{animation-play-state:paused}
-[data-mizu=ari] .t-sumu{animation:none}
 .t-hero .t-shita{grid-template-columns:minmax(0,1fr);max-width:min(35.5rem,100% - var(--hf)*26.4 - 2.5rem);gap:clamp(12px,2.4svh,24px)}
 .t-hero .t-osu{margin-top:clamp(8px,1.8svh,18px)}.t-oranai{white-space:nowrap}
 
@@ -58,11 +54,11 @@
 .t-hito img{filter:var(--shashin,none)}
 
 /* お問い合わせ */
-.t-soudan{position:relative;isolation:isolate;overflow:hidden;background:var(--e-men) url(../img/mizu.webp) 50% 100%/cover no-repeat;color:var(--e-ji)}
+.t-soudan{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,var(--e-men) 52%,transparent) 38%,transparent 72%),var(--e-men) url(../img/mizu.webp) 50% 100%/cover no-repeat;color:var(--e-ji)}
 .t-soudan .bo{background:var(--sumi);color:var(--ji)}
 .t-utsushi{height:clamp(4.25rem,7.3vw,7.5rem);overflow:hidden;font:700 clamp(2.5rem,5.4vw,5.5rem)/1.3 var(--h);letter-spacing:0;overflow-wrap:anywhere;word-break:break-all;text-wrap:pretty;margin:18px 0 6px}
 .t-soudan form{max-width:none;gap:4px}.t-soudan label{font:700 clamp(1.375rem,2.7vw,2.5rem)/1.5 var(--h)}.t-soudan input:focus-visible{outline:0;border-bottom-color:var(--sashi);box-shadow:0 2px 0 var(--sashi)}.t-soudan form>:is(label,input,.t-chuu){max-width:760px}
-@media(max-aspect-ratio:3/4){.t-hero,.t-soudan{background-image:url(../img/mizu-sp.webp)}}
+@media(max-aspect-ratio:3/4){.t-hero{background-image:url(../img/mizu-sp.webp)}.t-soudan{background-image:linear-gradient(color-mix(in srgb,var(--e-men) 48%,transparent) 0 100%),url(../img/mizu-sp.webp)}}
 @media print{.t-hero,.t-soudan{background:none;min-height:0}.t-hero .t-shita{max-width:none}.t-hyou,.t-ji,.t-e{display:none}:is(.t-copy,.t-utsushi,.t-yoin){color:#000!important}}
 
 /* 社外監査役の題を、どのブラウザでも読点で折る */

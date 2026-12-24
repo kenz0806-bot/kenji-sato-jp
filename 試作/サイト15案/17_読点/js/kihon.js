@@ -18,8 +18,8 @@
   function suru(el, v) {
     if (!el) return; const h = el.clientHeight; if (!h || el._h === h) return; el._h = h;
     let cv = $('canvas', el); if (!cv) { cv = D.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); el.append(cv); }
-    const men = { m: ['--toki', '--matsu'], k: ['--matsu', '--kami'] }[el.dataset.men] || ['--matsu', '--toki'];
-    try { Ten.nuru(cv, v || atai(el), { takasa: h, sumi: iro(men[0]), kami: iro(men[1]), amari: 10 }); el.classList.add('sutta'); } catch (e) { el.classList.remove('sutta'); }
+    const men = { m: '--matsu', k: '--kami' }[el.dataset.men] || '--toki';
+    try { Ten.nuru(cv, v || atai(el), { takasa: h, sumi: getComputedStyle(el).color, kami: iro(men), amari: 10 }); el.classList.add('sutta'); } catch (e) { el.classList.remove('sutta'); }
   }
   const ato = window.requestIdleCallback || (f => setTimeout(f, 60));
   const mieru = 'IntersectionObserver' in window ? new IntersectionObserver(L => L.forEach(e => { if (e.isIntersecting) { mieru.unobserve(e.target); ato(() => suru(e.target)); } }), { rootMargin: '30% 0px' }) : null;
@@ -70,8 +70,8 @@
   /* ---------- 題のアイコンの点が、読み進むと下がる ---------- */
   const shirushi = $('link[rel="icon"]'); let dan = -1;
   if (shirushi && window.Ten) {
-    const d = Ten.michi({ saki: .07, hutori: .33, owari: 66, iri: 35 }).d, moto = shirushi.href;
-    const kaeru = () => { const n = Math.round((KS.yomi ? wariai : 0) * 8); if (n === dan) return; dan = n; shirushi.href = n ? 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#DBC5C0"/><g transform="translate(20 ${9 + n * 2.6}) scale(.027)"><path fill="#1F3B2D" d="${d}"/></g></svg>`) : moto; };
+    const d = Ten.michi({}).d, moto = shirushi.href;
+    const kaeru = () => { const n = Math.round((KS.yomi ? wariai : 0) * 8); if (n === dan) return; dan = n; shirushi.href = n ? 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#F7F4ED"/><g transform="translate(20 ${9 + n * 2.6}) scale(.027)"><path fill="#1F3B2D" d="${d}"/></g></svg>`) : moto; };
     setInterval(() => { if (!D.hidden) kaeru(); }, 700);
   }
 

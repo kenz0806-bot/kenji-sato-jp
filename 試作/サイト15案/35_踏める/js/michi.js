@@ -4,7 +4,7 @@
    目　　 {w,h, fx,fy, cx,cy, x,y, takasa, utsu}　w・h は絵の大きさ、cx・cy は目の正面の点、takasa は目の高さm、utsu はうつむき（度。90で真上から）
    　　　 MICHI.ue(w,h,{x0,x1,y0,y1})＝真上から見る目。MICHI.unten(w,h,{hy,cx,te})＝運転席の目（hy 水平線、te 足もとの見えはじめのy）
    表　　 [{k:'m',p:[[x,y]…],c:'色'}　面 ／ {k:'s',p,w,c}　線（既定は白） ／ {k:'j',t:'逆算',x,y,w,r,c}　路面に寝た字（幅w m。1字の幅の6倍の長さ）
-   　　　 {k:'h',p:[通り道…終わりが止まる所],w:帯の幅,v:時速,o:遅れ,c:1桜0白,ato:1,yoko:1,saki:車の先から線まで,nokori:いつもこの残りm}　走ってきて止まる車と、止まれる距離の帯
+   　　　 {k:'h',p:[通り道…終わりが止まる所],w:帯の幅,v:時速,o:遅れ,c:1橙0白,ato:1,yoko:1,saki:車の先から線まで,nokori:いつもこの残りm}　走ってきて止まる車と、止まれる距離の帯
    　　　 {k:'k',x,y,r,c}　止まっている車 ／ {k:'t',t:'文',x,y,s:字の大きさpx,a:'middle'}　ふつうの字（画面の向きのまま） ／ {k:'g',href,x,y,w,h}　絵 ] */
 (function (g) {
   'use strict';
@@ -14,7 +14,7 @@
   function byou(m) { return HAN + hayasa(m) / 3.6 / G; }
   function nokori(m, t) { var v = hayasa(m) / 3.6; if (t <= HAN) return m - v * t; var q = v - G * (t - HAN); return q <= 0 ? 0 : q * q / (2 * G); }   // t秒後の、残り
   function yokosen(m) { var o = [], T = byou(m); for (var k = 1; k * .2 < T; k++) o.push(nokori(m, T - k * .2)); return o; }
-  var I = { michi: '#B4DCCB', michi2: '#C3E3D5', michi3: '#DDF0E7', shiro: '#fff', ji: '#0E2B26', sakura: '#F4A9BC', koi: '#A3D2BE', sora: '#F4FBF7', sora2: '#E4F4EC' };
+  var I = { michi: '#B4DCCB', michi2: '#C3E3D5', michi3: '#DDF0E7', shiro: '#fff', ji: '#0E2B26', sakura: '#FFC983', koi: '#A3D2BE', sora: '#F4FBF7', sora2: '#E4F4EC' };
   var S = function (n) { return (Math.round(n * 10) / 10).toString(); };
 
   // ── 目 ──
@@ -81,7 +81,7 @@
   // 舗装の粒。先のある眺めでは、遠いほど細かく、うすく
   function tsubu(me) {
     var w = me.w, h = me.h, r = function (y0, y1, n, a) { return '<rect y="' + S(h * y0) + '" width="' + w + '" height="' + S(h * (y1 - y0)) + '" fill="url(#t' + n + ')" opacity="' + a + '"/>'; };
-    return me.utsu > 80 ? r(0, 1, 3, .85) : r(0, .14, 1, .4) + r(.14, .42, 2, .65) + r(.42, 1, 3, .9);
+    return me.utsu > 80 ? r(0, 1, 3, .28) : r(0, .14, 1, .13) + r(.14, .42, 2, .21) + r(.42, 1, 3, .3);
   }
   g.MICHI = { G: G, HAN: HAN, IRO: I, kyori: kyori, hayasa: hayasa, byou: byou, nokori: nokori, yokosen: yokosen, ue: ue, unten: unten, tou: tou, utsusu: utsusu, yumi: yumi, nagasa: nagasa, soko: soko, owari: owari, haba: haba, egaku: egaku };
 })(typeof window !== 'undefined' ? window : globalThis);

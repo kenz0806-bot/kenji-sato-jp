@@ -5,7 +5,7 @@
   const D = document, $ = s => D.querySelector(s), KS = window.KS || {}, KH = window.KH;
   if (!window.Ten || !KH) { window.__ready = true; return; }
   const ugoki = () => KS.ugoki ? KS.ugoki() : true, tate = () => KH.semai.matches;
-  const made = (ten, bun) => { const a = ten.getBoundingClientRect(), b = bun.getBoundingClientRect(); return tate() ? a.top - b.top : a.left - b.left; };   // 文の箱の端から、点の入りまで
+  const made = (ten, bun) => { const a = ten.getBoundingClientRect(), b = bun.getBoundingClientRect(), s = getComputedStyle(ten); return tate() ? a.top - parseFloat(s.marginTop) - b.top : a.left - parseFloat(s.marginLeft) - b.left; };   // 文の箱の端から、点の入りまで
   const naosu = [];
 
   /* ---------- 題 ---------- */
@@ -29,7 +29,7 @@
   /* ---------- 読点の場面 ---------- */
   const bun = $('#bun'), oten2 = $('#oten2'), imi = $('#imi .ato-n'), usui = $('.t-usui');
   if (bun && oten2) {
-    const BUN = { mon: '三月に届いた請求書を計上した', kugiri: [3, 10], imi: ['計上した日。', '届いた日。'], mae: '三月なのは、' };
+    const BUN = { mon: '三月に届いた請求書を計上した', kugiri: [3, 10], imi: ['計上した日のこと。', '届いた日のこと。'], mae: '三月は、' };
     const jiku = () => made(oten2, bun), maeAto = b => { const k = BUN.kugiri[b]; return BUN.mon.slice(0, k) + '、' + BUN.mon.slice(k); };
     let hanashita = false;
     const obi = Ten.obi(bun, {

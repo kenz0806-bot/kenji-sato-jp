@@ -7,7 +7,7 @@
   color-scheme: light;
   --sumi: #14142B; --sumi2: #2D2D52; --sumi3: #55556F;
   --kami: #FFFDF7; --kami-k: #D9D1BE; --shiro: #FFFFFF;
-  --lemon: #FFE04A; --lemon-k: #DDBB1E; --lemon-t: #FFF8D2;
+  --lemon: #FFE04A; --lemon-k: #DDBB1E; --lemon-t: #FFF8D2; --lemon-a: #FFEC98; /* -a は、画面いっぱいの地。白をまぜた色 */
   --momo: #FF6FAE; --momo-k: #CF3F86; --momo-t: #FFDCEB;
   --sora: #39C2FF; --sora-k: #148CCB; --sora-t: #D3F1FF;
   --fuji: #2F55E8; --fuji-k: #1B38A8; --fuji-t: #DCEBFF;                  /* 群青。上の字は紙の色 */
@@ -39,12 +39,13 @@
   --ikoru: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 55' preserveAspectRatio='none'%3E%3Crect width='80' height='20' rx='2.4'/%3E%3Crect y='35' width='80' height='20' rx='2.4'/%3E%3C/svg%3E");
   --gaso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 8'%3E%3Cpath d='M0 4L4 0H28L32 4L28 8H4Z'/%3E%3C/svg%3E");
 }
-html[data-shurui="gyoumu"], html[data-shurui="soudan"], html[data-shurui="top"] { --ji: var(--lemon); --ji-k: var(--lemon-k); --ji-t: var(--lemon-t); }
+html[data-shurui="gyoumu"] { --ji: var(--lemon-a); --ji-k: var(--lemon-k); --ji-t: var(--lemon-t); }
+html[data-shurui="soudan"], html[data-shurui="top"] { --ji: var(--lemon-a); --ji-k: var(--lemon-k); --ji-t: var(--lemon-t); }
 html[data-shurui="gyoumu-ichiran"], html[data-p="online"], html[data-p="osaka"] { --ji: var(--sora); --ji-k: var(--sora-k); --ji-t: var(--sora-t); }
 html[data-shurui="note"], html[data-shurui="note-ichiran"] { --ji: var(--momo); --ji-k: var(--momo-k); --ji-t: var(--momo-t); }
 html[data-shurui="mihon"] { --ji: var(--mint); --ji-k: var(--mint-k); --ji-t: var(--mint-t); }
 html[data-shurui="jimusho"], html[data-shurui="hito"], html[data-shurui="kansayaku"] { --ji: var(--fuji); --ji-k: var(--fuji-k); --ji-t: var(--fuji-t); }
-html[data-shurui="shirase"], html[data-shurui="chizu"], html[data-shurui="nashi"] { --ji: var(--lemon); --ji-k: var(--lemon-k); --ji-t: var(--lemon-t); }
+html[data-shurui="shirase"], html[data-shurui="chizu"], html[data-shurui="nashi"] { --ji: var(--lemon-a); --ji-k: var(--lemon-k); --ji-t: var(--lemon-t); }
 /* 地が群青のページ：地の上の字と線は紙の色。紙・鍵・窓・機械の中は墨のまま */
 html:is([data-shurui="jimusho"], [data-shurui="hito"], [data-shurui="kansayaku"]) :is(.atama, .d-atama, .of, .d-cta, .dg) { --sumi: #FFFDF7; --sumi3: #DCEBFF; color: #FFFDF7; }
 html:is([data-shurui="jimusho"], [data-shurui="hito"], [data-shurui="kansayaku"]) :is(.atama .ik, .yomi, .tape, .is-kami, :is(.d-atama, .of, .d-cta, .dg) :is(.kagi, .ik, .den, .mado, .t, .r-acts a, .r-acts button, .is-kami, input, select, textarea, label span, .ab-ki, .pf-kami, .of-kami, .hc-ji)) { --sumi: #14142B; --sumi3: #55556F; color: #14142B; }

@@ -14,19 +14,20 @@ const joutai = { q: '', rui: '', i: -1, kaki: {} };               // しぼり�
 const na = Object.fromEntries(fudaB.map(b => [b.dataset.r, b.textContent]));
 const moto = retsu.map(li => bunsetsu(li).join('')), sagasu = tsukuru(retsu.map((li, i) => ({ bun: moto[i], na: $('.na', li).textContent + ' ' + na[li.dataset.r] })));
 const hajime = 1;                                                 // はじめの一文が何番目か（0 は見出し）
+const MIERU = [3, 17, 31, 10, 8, 37, 42, 64, 55, 7, 59, 20, 14, 34, 25, 4, 68, 48, 56, 61];      // ふだん線にしておく文（大事な順）。ほかは、しぼり込むと出る
 let kabe, semai;
 
+function oku() { semai = semaiKa(); if (semai) heki.after(keireki); else $('.sanbon').before(keireki); }      // 狭い画面では、経歴は線の束のすぐ下に置く
 function kabeWo() {
-  semai = semaiKa();
-  if (semai) heki.after(keireki); else $('.sanbon').before(keireki);                                 // 狭い画面では、経歴は線の束のすぐ下に置く
+  oku();
   kotoba.placeholder = semai ? '在庫、子会社' : '在庫、監査法人、子会社';
   kabe = window.__kabe = new Kabe(heki, {
     obi: [
       { kata: true, el: midashi, futa: dan, hikui: 52 },
       ...retsu.map((li, i) => ({ el: li, iro: AO, bun: joutai.kaki[i] ? wake(i, joutai.kaki[i]) : bunsetsu(li) })),
-      { kakusu: true, hiraku: [SUMI, '#FFFFFF'], bun: ['近い一文が', 'なければ、', '御社の', '言葉で。'] },
+      { kakusu: true, hiraku: [SUMI, '#FFFFFF'], bun: ['近い一文が', 'なければ、', '貴社の', '言葉で。'] },
     ],
-    shotai: SHOTAI, ugoki, okiru, hajimeni: midashiWo, kawatta,
+    shotai: SHOTAI, yusen: MIERU, ugoki, okiru, hajimeni: midashiWo, kawatta,
   });
   hakariWo();
 }
@@ -53,7 +54,7 @@ function midashiWo(uchi, takasa, { semai }) {                     // 見出し�
 let imaRui = '';
 function kawatta(k) {
   const li = retsu[k - hajime];
-  retsu.forEach(x => { $('a', x).tabIndex = x === (li || retsu[0]) ? 0 : -1; });
+  retsu.forEach(x => { $('a', x).tabIndex = x === (li || retsu[kabe.vis[0] - hajime] || retsu[0]) ? 0 : -1; });
   const r = li ? li.dataset.r : '';
   if (r !== imaRui) { imaRui = r; fudaB.forEach(b => b.classList.toggle('ima', b.dataset.r === r)); tape.mato(fudaB.find(b => b.dataset.r === r)); }
 }
@@ -140,7 +141,7 @@ function shiboru(q, rui, henkan = false) {
 }
 kotoba.addEventListener('input', e => shiboru(kotoba.value, '', e.isComposing));
 kotoba.addEventListener('compositionend', () => shiboru(kotoba.value, ''));
-kotoba.addEventListener('focus', () => { if (kabe.midashi && joutai.i < 0) kabe.iku(hajime, 'nashi'); });
+kotoba.addEventListener('focus', () => { if (kabe.midashi && joutai.i < 0) kabe.iku(kabe.vis[0], 'nashi'); });
 dan.addEventListener('submit', e => e.preventDefault());
 fudaB.forEach((b, i) => { b.tabIndex = i ? -1 : 0; b.addEventListener('click', () => shiboru('', joutai.rui === b.dataset.r ? '' : b.dataset.r)); });
 
@@ -207,6 +208,7 @@ const shitaB = shita({ utsusu });
 
 // ── はじめる ───────────────────────────────────────────────
 async function start(mae) {
+  oku();                                                          // 書体が届く前から、あとと同じ場所に置く
   const ji = [...new Set(document.body.textContent)].join('');
   await Promise.race([Promise.all(['900 40px', '700 16px', '500 16px'].map(f => document.fonts.load(`${f} "Zen Kaku Gothic New"`, ji))), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
   kabeWo(); shitaB.resize(semai);

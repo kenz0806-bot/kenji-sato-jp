@@ -1,5 +1,5 @@
 /* 貴社の決算を、色で見る。 */
-.i-ba{--men:#EC7A26;--jii:#121A33;position:relative;isolation:isolate;overflow:hidden;min-height:max(100svh,720px);background:var(--men);color:var(--jii);padding:calc(var(--a) + clamp(24px,4vh,48px)) var(--x) clamp(48px,7vh,84px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(48px,7.4vw,132px);align-items:center;transition:color .22s .06s}
+.i-ba{--men:#E68A4C;--jii:#0E1530;font-weight:500;position:relative;isolation:isolate;overflow:hidden;min-height:max(100svh,720px);background:var(--men);color:var(--jii);padding:calc(var(--a) + clamp(24px,4vh,48px)) var(--x) clamp(48px,7vh,84px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(48px,7.4vw,132px);align-items:center;transition:color .22s .06s}
 .i-e{position:absolute;inset:0;z-index:-1}
 .i-waku{position:relative;height:min(100svh - 190px,760px);min-height:460px;aspect-ratio:.87;max-width:44vw}
 .i-migi{max-width:35rem;min-width:0}.i-dai{font:500 clamp(1.875rem,3.3vw,3.375rem)/1.4 var(--moji)}.i-soe{margin-top:14px;font-size:1rem}.i-soe .nb{display:inline-block}
@@ -12,7 +12,7 @@
 .i-tsuki label>span{display:grid;place-items:center;width:min(34px,100%);aspect-ratio:1;border-radius:50%;border:1px solid transparent;font:400 1rem/1 var(--su);white-space:nowrap;transition:border-color .2s}.i-tsuki label:hover>span{border-color:currentColor}.i-tsuki input:checked+span{background:var(--jii);color:var(--men)}.i-tsuki input:focus-visible+span{outline:2px solid currentColor;outline-offset:3px}
 .i-na{margin-top:6px;font:500 1.25rem/1.6 var(--moji)}.i-osu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:24px;font-size:.875rem}.i-chuu{margin-top:22px;font-size:.8125rem;line-height:1.85}#i-rei:not([hidden]){margin-right:.6em}
 html:not(.js) .i-dougu{display:none}
-.i-mai{margin:auto;padding:0;border:0;background:none;color:#FFF;max-width:none;max-height:none}.i-mai::backdrop{background:#121A33}.i-mai[open]{display:grid;justify-items:center;gap:18px}.i-mai img{width:auto;height:min(82svh,calc(92vw*1.25));aspect-ratio:4/5}.i-mai .bo{--bo:#FFF;--bo-ji:#121A33}.i-mai .bo:hover{background:#FFF;color:#121A33}
+.i-mai{margin:auto;padding:0;border:0;background:none;color:#FFF;max-width:none;max-height:none}.i-mai::backdrop{background:#0E1530}.i-mai[open]{display:grid;justify-items:center;gap:18px}.i-mai img{width:auto;height:min(82svh,calc(92vw*1.25));aspect-ratio:4/5}.i-mai .bo{--bo:#FFF;--bo-ji:#0E1530}.i-mai .bo:hover{background:#FFF;color:#0E1530}
 @media(prefers-reduced-motion:no-preference){.i-mai[open] img{animation:i-mai .7s cubic-bezier(.2,.75,.2,1)}@keyframes i-mai{from{transform:translateY(46px);opacity:0}}}
 @media(min-width:901px) and (max-height:800px){.i-ba{padding-block:calc(var(--a) + 18px) 26px}.i-dai{font-size:min(2.2rem,2.7vw)}.i-soe{margin-top:8px}.i-hyou,.i-tsuki{margin-top:14px}.i-r+.i-r{margin-top:2px}.i-na{margin-top:2px}.i-osu,.i-chuu{margin-top:12px}}
 /* ほかの場面に置く石 */

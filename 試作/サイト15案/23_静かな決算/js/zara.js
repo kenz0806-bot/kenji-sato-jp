@@ -9,7 +9,7 @@
   var kanji = null; try { kanji = new RegExp('\\p{Script=Han}', 'u'); } catch (e) { kanji = /[\u3400-\u9fff\u3005]/; }
   function moji(t) { return Uint8Array.from(Array.from(String(t).replace(/\s/g, '')), function (c) { return kanji.test(c) ? 1 : 0; }); }
   function iro(h) { var n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }
-  var IRO = { kurai: ['#000000', '#33241D', '#66483A'], akarui: ['#DDD2C5', '#EEE9E0', '#FFFFFB'] };
+  var IRO = { kurai: ['#1A120F', '#33241D', '#4A372E'], akarui: ['#DDD2C5', '#EEE9E0', '#FFFFFB'] };
 
   function Men(el, o) {
     o = this.o = Object.assign({ masu: 3, gyoukan: 1, dan: 12, spDan: 4, men: 'kurai', zure: 0, kukaku: [], moji: null, page: null, mado: false }, o || {});
@@ -67,8 +67,6 @@
   function koma(t) { raf = 0; if (W.__manual) return; var dt = mae ? Math.min(.05, (t - mae) / 1000) : 1 / 60; mae = t; susumu(dt); if (UGOKI.length) raf = requestAnimationFrame(koma); else mae = 0; }
   function ugokasu(f) { var g = { f: f, t: 0 }; UGOKI.push(g); if (!raf && !W.__manual) raf = requestAnimationFrame(koma); return function () { var i = UGOKI.indexOf(g); if (i >= 0) UGOKI.splice(i, 1); }; }
   W.__tick = function (dt, k) { for (var i = 0; i < (k || 1); i++) susumu(dt || 1 / 60); };
-  // 寄り方：96行から一気に近づき、残り1行で息を止め、最後の1行だけを、なめらかに閉じる
-  function yoru(t, hajime) { var z = hajime || 96; return t < .9 ? Math.max(1, Math.ceil(z * Math.pow(1 - t / .9, 2.4))) : t < 1.02 ? 1 : t < 1.16 ? 1 - (t - 1.02) / .14 : 0; }
   var mt; W.addEventListener('resize', function () { clearTimeout(mt); mt = setTimeout(function () { MEN.forEach(function (m) { if (m.resize()) m.egaku(); }); }, 60); });
-  W.Zara = { hajime: function (el, o) { var m = new Men(el, o); return m.b && m.b.length ? m : null; }, bit: bit, moji: moji, page: peji, ugokasu: ugokasu, yoru: yoru, IRO: IRO, men: MEN, get ima() { return UGOKI.length; } };
+  W.Zara = { hajime: function (el, o) { var m = new Men(el, o); return m.b && m.b.length ? m : null; }, bit: bit, moji: moji, page: peji, ugokasu: ugokasu, IRO: IRO, men: MEN, get ima() { return UGOKI.length; } };
 })();

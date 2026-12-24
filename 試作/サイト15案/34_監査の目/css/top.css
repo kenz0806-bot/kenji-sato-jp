@@ -2,44 +2,40 @@
 [data-p=index] .a{--e-ji:#F3F2EF}
 html:not([data-okutta],[data-menyu]) .a-soudan{--bo:#F3F2EF;--bo-ji:#0B0B0C}
 html:not([data-okutta],[data-menyu]) .a :focus-visible,.t-hero :focus-visible{outline-color:#F3F2EF}
-.t-hero{--e-men:#0B0B0C;--e-ji:#F3F2EF;--usu:#B8B6B2;--bo:#F3F2EF;--bo-ji:#0B0B0C;--u:clamp(.62px,min(100vw/1440,100svh/900),1.25px);--me:calc(var(--u)*620);
+.t-hero{--e-men:#0B0B0C;--e-ji:#F3F2EF;--usu:#B8B6B2;--bo:#F3F2EF;--bo-ji:#0B0B0C;--u:clamp(.62px,min(100vw/1440,100svh/900),1.25px);--me:max(var(--u)*620,min(464px,48vw));
   grid-template:". ." 1fr "dai e" auto "shita e" auto ". ." 1fr "chu chu" auto/minmax(0,1fr) auto;align-content:stretch;gap:0 calc(var(--u)*48);padding:calc(var(--a) + 8px) var(--x) 24px}
 .t-dai{grid-area:dai;line-height:1.12}
 .t-kaki{font-size:calc(var(--u)*46);line-height:1.36}
 .t-copy{font-size:calc(var(--u)*112);margin-left:-.035em}
 .t-copy .nb{display:block;position:relative;white-space:nowrap}.t-copy .nb:last-child{width:max-content}
-.t-copy .nb:last-child::after{content:"※";content:"※"/"";position:absolute;left:calc(100% - 1.7em);top:.5em;font:400 .25em/1 var(--su);letter-spacing:0;color:#9ADBCB}
 .t-shita{grid-area:shita;display:block;margin-top:calc(var(--u)*20)}
 .t-nani{line-height:1.75;color:var(--usu)}.t-nani .nb{display:inline-block}
 .t-nani ul{gap:0 calc(var(--u)*28);font-size:max(17px,var(--u)*20);color:var(--e-ji)}
 .t-soba{max-width:40em;margin:calc(var(--u)*16) 0 calc(var(--u)*12);font-size:1rem;line-height:1.85;color:var(--e-ji)}
 .t-osu{margin-top:calc(var(--u)*20);color:var(--e-ji)}
 .t-chuki{grid-area:chu;font-size:.8125rem;line-height:1.7;color:#A3A19D}.t-chuki .nb{white-space:nowrap}
-.t-chuki>span:first-child{margin-right:.8em;font-family:var(--su);color:#9ADBCB}
 
-/* 「目」。横は 107・536・107、縦は 90・152・88・152・88・152・88・50 */
+/* 「目」。横は 120・480・120、縦は 109・133・105・133・105・133・105・47（--t が、その1） */
 .t-e{position:static;z-index:auto;grid-area:e;align-self:center;pointer-events:none}
 .e-gl{position:absolute;inset:0;z-index:1;width:100%;height:100%}
-.e-me{position:relative;z-index:2;height:var(--me);aspect-ratio:750/860;display:grid;grid-template:minmax(0,90fr) repeat(3,minmax(0,152fr) minmax(0,88fr)) minmax(0,50fr)/107fr 536fr 107fr;align-items:center;font-feature-settings:"palt"}
+.e-me{--t:calc(var(--me)/870);position:relative;z-index:2;height:var(--me);aspect-ratio:720/870;display:grid;grid-auto-rows:minmax(0,1fr);gap:calc(var(--t)*105);padding:calc(var(--t)*109) calc(var(--t)*120) calc(var(--t)*152)}
 .e-svg{position:absolute;inset:0;width:100%;height:100%}
-.e-k,.e-m{grid-column:2;position:relative;white-space:nowrap}
-.e-k{font-size:calc(var(--me)*.0242);line-height:1;color:#4E4D4A}
-.e-m{padding-left:calc(var(--me)*.029);font-size:calc(var(--me)*.0387);line-height:1.42;color:#F3F2EF}
-.e-m .nb{display:block}
+.e-m{position:relative;align-self:center;padding-left:calc(var(--t)*240 - 7.75em);font-size:max(14px,var(--t)*24);line-height:1.5;white-space:nowrap;color:#F3F2EF}   /* 文は、いちばん長くて16字。窓のまん中に置く */
+.e-k{display:block;font-size:max(14px,var(--t)*20);color:#B8B6B2}
 .t-hero[data-gl] .e-svg{visibility:hidden}
 
 /* 動きが終わるまで、絵の中の字を伏せる。台本が来ないときは、5秒で自分から出る */
 @media(prefers-reduced-motion:no-preference){
-.js:not([data-ugoki=tomeru],[data-ks-tomeru]) .t-hero:not([data-owari]) :is(.e-svg,.e-k,.e-m):not(.deta){opacity:0;animation:e-deru .1s 5s forwards}
-.e-k,.e-m{transition:opacity .4s}
+.js:not([data-ugoki=tomeru],[data-ks-tomeru]) .t-hero:not([data-owari]) :is(.e-svg,.e-m):not(.deta){opacity:0;animation:e-deru .1s 5s forwards}
+.e-m{transition:opacity .4s}
 }
 @keyframes e-deru{to{opacity:1}}
 
 /* 縦の画面：文、「目」、頼めること、の順 */
 @media(max-width:900px),(max-width:1152px) and (orientation:portrait){
-.t-hero{--me:clamp(250px,44svh,76.8vw);grid-template:"dai" auto "e" auto "shita" auto "chu" auto/minmax(0,1fr);align-content:start;padding:calc(var(--a) + 12px) var(--x) 28px}
+.t-hero{--me:min((100vw - var(--x)*2)*870/720,max(390px,44svh));grid-template:"dai" auto "e" auto "shita" auto "chu" auto/minmax(0,1fr);align-content:start;padding:calc(var(--a) + 12px) var(--x) 28px}
 .t-mei{font-size:.8125rem}.t-kaki{font-size:clamp(1.375rem,6vw,2.75rem);line-height:1.4}.t-copy{font-size:min(16vw,7rem)}
-.e-me{margin:20px auto 10px}.e-k{font-size:max(12px,var(--me)*.0242)}.e-m{font-size:calc(var(--me)*.0467)}
+.e-me{margin:14px 0 10px}.e-m{font-size:calc(var(--t)*28)}.e-k{font-size:max(12px,var(--t)*20)}
 .t-shita{margin-top:0}.t-nani{font-size:.875rem}.t-nani ul{gap:0 min(3vw,28px);font-size:clamp(.8438rem,3.85vw,1.25rem)}.t-soba{font-size:.9375rem}
 .t-chuki{margin-top:24px}
 }

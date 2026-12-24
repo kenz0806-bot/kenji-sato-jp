@@ -13,7 +13,7 @@
   /* ---------- 形 ----------
      iri 入りの向き／owari 終わりの向き（度。真横0、真下90）、mage 曲がりをどこに寄せるか、
      saki 入りの細さ、hutori 腹の太り、p 太り方、yori 太りを右上へ寄せる量 */
-  const KIHON = { iri: 31, owari: 72, mage: 1.6, saki: .028, hutori: .31, p: 1.7, yori: .165 };
+  const KIHON = { iri: 43, owari: 60, mage: 1.2, saki: .1, hutori: .33, p: 1.6, yori: .1 };
 
   function katachi(v) {
     v = Object.assign({}, KIHON, v);
@@ -53,19 +53,11 @@
   }
 
   /* ---------- 刷る ---------- */
-  let ME = null;                                                   // 紙の目：短い繊維を、向きをばらして漉いた1枚（512の升。端どうしがつながる）
+  let ME = null;                                                   // 紙の目：ごく細かい粒（512の升。端どうしがつながる）
   function me() {
-    if (ME) return ME;
-    let t = 20260331; const r = () => (t = (t * 1664525 + 1013904223) >>> 0) / 4294967296, W = 512, ara = new Float32Array(W * W);
-    for (let i = 0; i < W * W; i++) ara[i] = r() - .5;
-    const cv = document.createElement('canvas'); cv.width = cv.height = W; const c = cv.getContext('2d', { willReadFrequently: true }); c.fillStyle = 'rgb(128,128,128)'; c.fillRect(0, 0, W, W); c.lineCap = 'round';
-    for (let k = 0; k < 5200; k++) {
-      const x = r() * W, y = r() * W, a = r() * PI, n = 7 + r() * r() * 46, m = (r() - .5) * 1.1, akarui = r() < .5; c.lineWidth = .5 + r() * 1.3; c.strokeStyle = akarui ? `rgba(255,255,255,${.05 + r() * .16})` : `rgba(0,0,0,${.05 + r() * .16})`;
-      const dx = cos(a) * n, dy = sin(a) * n, ex = cos(a + m) * n, ey = sin(a + m) * n;
-      for (const ox of [-W, 0, W]) for (const oy of [-W, 0, W]) { const X = x + ox, Y = y + oy; if (X < -60 || Y < -60 || X > W + 60 || Y > W + 60) continue; c.beginPath(); c.moveTo(X, Y); c.quadraticCurveTo(X + dx * .5, Y + dy * .5, X + (dx + ex) * .5, Y + (dy + ey) * .5); c.stroke(); }
-    }
-    const d = c.getImageData(0, 0, W, W).data, sen = new Float32Array(W * W); for (let i = 0; i < sen.length; i++) sen[i] = (d[i * 4] - 128) / 64;
-    return ME = { ara, sen };
+    if (ME) return ME; let t = 20260331; const n = 512 * 512; ME = new Float32Array(n);
+    for (let i = 0; i < n; i++) { t = (t * 1664525 + 1013904223) >>> 0; ME[i] = t / 4294967296 - .5; }
+    return ME;
   }
   const iro = s => { const m = /^#(..)(..)(..)$/.exec(s.trim()); if (m) return m.slice(1).map(x => parseInt(x, 16)); const q = /(\d+)\D+(\d+)\D+(\d+)/.exec(s); return q ? q.slice(1, 4).map(Number) : [31, 59, 45]; };
 
@@ -85,17 +77,16 @@
     const c = cv.getContext('2d', { willReadFrequently: true }), p = new Path2D(michi(v).d), sc = h * dpr / 1000;
     c.setTransform(sc, 0, 0, sc, am * dpr, am * dpr); c.fillStyle = '#000'; c.fill(p); c.setTransform(1, 0, 0, 1, 0, 0);
     const im = c.getImageData(0, 0, W, H), d = im.data, A = new Float32Array(W * H); for (let i = 0; i < A.length; i++) A[i] = d[i * 4 + 3] / 255;
-    const chika = bokashi(A.slice(), W, H, max(1, round(.55 * dpr))), tooi = bokashi(A.slice(), W, H, max(1, round(1.7 * dpr))), { ara, sen } = me(), S = iro(o.sumi), K = iro(o.kami);
+    const chika = bokashi(A.slice(), W, H, max(1, round(.55 * dpr))), tooi = bokashi(A.slice(), W, H, max(1, round(1.7 * dpr))), ara = me(), S = iro(o.sumi), K = iro(o.kami);
     const akari = K.map(x => min(255, x + 20)), kage = K.map((x, i) => x * .7 + S[i] * .12);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = y * W + x, a = A[i], q = i * 4; if (!a && chika[i] < .004) { d[q + 3] = 0; continue; }
       const nx = chika[y * W + min(W - 1, x + 1)] - chika[y * W + max(0, x - 1)], ny = chika[min(H - 1, y + 1) * W + x] - chika[max(0, y - 1) * W + x];
       const hikari = -(nx * .56 + ny * .83), m = (y & 511) << 9 | (x & 511);   // 左上からの光。負＝左上の壁、正＝右下の壁
-      // 面は紙の繊維でごく浅く揺れる。墨の乗りきらない繊維の先が、ところどころ細く抜ける。縁の1〜2px には墨が溜まり、抜けない
-      const t = tooi[i], tame = t < .99 ? -9 * (1 - t) * 2 : 0, f = sen[m], g1 = ara[m], mura = f * 5.2 + g1 * 5;
-      const nuke = t > .995 ? hasami((f - .46) * 1.5, 0, .34) * (.75 + g1 * .5) : 0;
+      // 面は平ら。縁の1〜2px に、墨が溜まる
+      const t = tooi[i], tame = t < .99 ? -9 * (1 - t) * 2 : 0, mura = ara[m] * 3;
       const oku = hikari < 0 ? hikari * 34 : hikari * 12, L = hikari > 0 ? akari : kage, e = min(1, abs(hikari) * (hikari > 0 ? 1.9 : .8)) * (1 - a), al = a + e * (1 - a);
-      for (let z = 0; z < 3; z++) { const in_ = (S[z] + tame + mura + oku) * (1 - nuke) + K[z] * nuke; d[q + z] = al ? (in_ * a + L[z] * e * (1 - a)) / al : 0; }
+      for (let z = 0; z < 3; z++) { const in_ = S[z] + tame + mura + oku; d[q + z] = al ? (in_ * a + L[z] * e * (1 - a)) / al : 0; }
       d[q + 3] = al * 255;
     }
     c.putImageData(im, 0, 0); return cv;

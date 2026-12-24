@@ -41,17 +41,19 @@ o=vec4(clamp(a*.75+.5,0.,1.),clamp(w1*.62+w2*.28+w3*.1,0.,1.),clamp(w2*.65+w3*.3
   // ── 向きと場所 ──
   const A0 = 6, P0 = .7, AP = pow(A0, P0), C0 = pow(78.4 + A0, P0) - AP, KATA = P0 * pow(A0, P0 - 1) / C0;
   const tate = a => a > 0 ? (pow(a + A0, P0) - AP) / C0 : a * KATA;
-  const M = { w: 1, h: 1, bai: 1, ara: 1, ko: 2, mk: 0, osoi: false, yh: 0, yt: 84, ppd: 10, tr: 13, sp: false, dai: [0, 0, 0], hiroi: .34, obi: [] };
+  const M = { w: 1, h: 1, bai: 1, ara: 1, ko: 2, mk: 0, osoi: false, yh: 0, yt: 84, ty: 84, ppd: 10, tr: 13, sp: false, dai: [0, 0, 0], hiroi: .34, obi: [] };
   const J = { ue: 0, ms: S.ima(), yaw: 180, soto: 0, saki: 0, tw: 1, c: -1, cv: 0, ct: 0, k: 0, kz: 0, te: [], maru: null, okuri: 0, awase: null };
   const basho = (az, alt, yaw = J.yaw) => [M.w / 2 + (mod(az - yaw + 180, 360) - 180) * M.ppd, M.yh + J.ue - tate(alt) * (M.yh - M.yt)];
   // いつもの向き。太陽（夜は月）が画面に入るところまでだけ、顔を向ける
   const yose = az => { const s = mod(az, 360) - 180, g = M.w / M.ppd * M.hiroi; return abs(s) > g ? s - sign(s) * g : 0; };
+  // 月の高さ。スマホでは、題の行に入らないように、題の下から地平までの空だけを通る
+  const tsukiY = alt => M.yh - (M.sp ? min(1, tate(alt)) : tate(alt)) * (M.yh - (alt > 0 ? M.ty : M.yt)), tsukiBa = T => [basho(T.az, T.alt)[0], tsukiY(T.alt) + J.ue];
   // 月が字に重なる高さのときは、字の右の空いた所へ（題より上の行の高さでは、右上の時刻にも当たらない所へ）
-  const yoseT = t => { const y = M.yh - tate(t.alt) * (M.yh - M.yt), s = mod(t.az, 360) - 180, kasa = yaw01(M.dai[2] - 60, M.dai[2] - 20, y) * yaw01(M.dai[1] + 40, M.dai[1], y), x = M.sp ? .38 : mix(.1, .395, yaw01(M.dai[0] - 10, M.dai[0] + 40, y)); return mix(yose(t.az), s - x * M.w / M.ppd, kasa); };
+  const yoseT = t => { const y = tsukiY(t.alt), s = mod(t.az, 360) - 180, sp = M.sp ? 1 : 0, kasa = yaw01(M.dai[2] - 60, M.dai[2] - 20, y) * yaw01(M.dai[1] + 40 + 80 * sp, M.dai[1] + 60 * sp, y), x = sp ? .3 : mix(.1, .395, yaw01(M.dai[0] - 10, M.dai[0] + 40, y)); return mix(yose(t.az), s - x * M.w / M.ppd, kasa); };
   const shoumen = (ms, tw = J.tw) => { const h = S.hi(ms), t = S.tsuki(ms); const go = h.az > 180, x = go ? min(h.az, 262) : max(h.az, 98); const ue = M.sp ? yaw01(M.dai[0] + 4, M.dai[0] - 20, M.yh - tate(h.alt) * (M.yh - M.yt)) : 0; return 180 + mix(mix(yose(x), h.az - 180 - .32 * M.w / M.ppd, ue), yoseT(t), yaw01(0, 9, t.alt) * yaw01(.04, .16, t.michi) * yaw01(-7, -17, h.h) * tw); };
   const hakaru = () => {
     M.w = R.clientWidth; M.h = innerHeight; M.sp = M.w < 821; M.hiroi = M.sp ? .3 : .34; M.bai = min(devicePixelRatio || 1, 1.5) * M.ara; const Y = scrollY, sh = $('.t-shita').getBoundingClientRect(), dai = $('.t-dai').getBoundingClientRect(), W = round(M.w * M.bai), H = round(waku.clientHeight * M.bai);
-    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } M.H = waku.clientHeight; M.yh = sh.top + Y - (M.sp ? 26 : 46); M.yt = min(84, M.yh * .2); M.ppd = (M.yh - M.yt) * KATA; M.tr = M.sp ? 10 : 13; { const c = $('.t-copy').getBoundingClientRect(); M.dai = [c.top + Y, c.bottom + Y, $(M.sp ? '.t-toki' : '.t-mei').getBoundingClientRect().top + Y]; }
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } M.H = waku.clientHeight; M.yh = sh.top + Y - (M.sp ? 26 : 46); M.yt = min(84, M.yh * .2); M.ppd = (M.yh - M.yt) * KATA; M.tr = M.sp ? 10 : 13; { const c = $('.t-copy').getBoundingClientRect(); M.dai = [c.top + Y, c.bottom + Y, $(M.sp ? '.t-toki' : '.t-mei').getBoundingClientRect().top + Y]; M.ty = M.sp ? max((M.dai[0] + M.dai[1]) / 2 + M.tr + 14, min(M.dai[1] + M.tr + 18, M.yh - 40)) : M.yt; }
     // 字のうしろだけ、空の明るさをそろえる（上から、下まで、上のぼかし、下のぼかし）
     M.obi = [[-2000, dai.bottom + Y + 58, 1, 44], [M.yh + (M.sp ? 14 : 24), hero.offsetHeight + 60, M.sp ? 12 : 24, 40], ...[...D.querySelectorAll('[data-obi]')].map(e => { const r = e.getBoundingClientRect(); const o = e.matches('.t-yoin') ? 130 : 26; return [r.top + Y - o, r.bottom + Y + o, o + 4, o + 4]; })].slice(0, 4); M.lo = [0, .09, .09, 0]; { const z = $('.t-copy'), g = D.createRange(); g.selectNodeContents(z); const r = [...g.getClientRects()].pop(); M.suki = hasamu(M.yh - Y - (r.top + r.bottom + parseFloat(getComputedStyle(z).fontSize)) / 2 - 12, 6, 130); } R.style.setProperty('--suki', M.suki.toFixed(0) + 'px'); R.style.setProperty('--chi', M.yh.toFixed(0) + 'px');
   };
@@ -96,7 +98,7 @@ c=mix(vec3(dot(c,AKA)),c,mix(mix(.86,1.08,uKu),mix(1.3,1.5,uKu),yaw(v/.4)))*vec3
 vec4 kz=texture(uKas,f/uR);vec2 w=vec2((f.x-uR.x*.5)/uR.y+uYaw*57.29578*uPpd/uR.y,(f.y-uY.x)/uR.y)+kz.ba;float dg=degrees(al);
 float n1=textureLod(uN,vec3(w*vec2(.52,3.1)+vec2(uJi*.0011,0),.13+uJi*.0006),0.).a,n2=textureLod(uN,vec3(w*vec2(2.1,10.5)+n1*.3,.61),0.).b,n3=textureLod(uN,vec3(w*vec2(.23,1.05),.4),0.).r;
 float su=n1*.62+n2*.38,us=smoothstep(.0,1.15,kz.r)*smoothstep(.4,.74,su+kz.r*.14)*.86+smoothstep(.44,.8,su*.75+n3*.32)*exp(-pow((dg-6.5)/5.2,2.))*mix(.34,.16,uYo);
-vec4 k=texture(uKumo,f/uR);c=mix(c,max(uUsu,c*1.04),clamp(us,0.,.92));c=c*(1.-k.a)+k.rgb;
+vec4 k=texture(uKumo,f/uR);c=mix(c,max(uUsu,c*1.04),clamp(us,0.,.92));float ak=dg>0.?dg*3.:-dg*6.,ax=f.x/uR.x-.5;c+=uYo*exp(-ax*ax*5.)*(vec3(.44,.18,.066)*exp(-ak*ak)+vec3(.085,.036,.022)*exp(-ak/6.));c=c*(1.-k.a)+k.rgb;
 float ma=0.,lo=0.;for(int i=0;i<4;i++){float q=yaw((f.y-uObi[i].x)/uObi[i].z)*yaw((uObi[i].y-f.y)/uObi[i].w);if(q>ma){ma=q;lo=uLo[i];}}
 float y=dot(c,AKA),y2=uKu>.5?(y<.11?y:.11+.05*(1.-exp(-(y-.11)/.05))):(y>.33+lo?y:.262+lo+.068*exp((y-.33-lo)/.068));
 c=mix(c,uKu>.5?c*y2/max(y,1e-4):mix(c*y2/max(y,1e-4),c+(y2-y),.5),ma);
@@ -159,7 +161,7 @@ c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
     const Y = [H - (M.yh + J.ue) * b, H - (M.yt + J.ue) * b], ppd = M.ppd * b, ki = { uR: [W, H], uY: Y, uYaw: J.yaw * PI / 180, uPpd: ppd, uKas: E.Kz ? E.Kz[0] : E.kara || (E.kara = men(1, 1)), uJi: J.k }, y = scrollY;
     gl.bindFramebuffer(gl.FRAMEBUFFER, E.K.fb); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     if (cam > .35) { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, kw, max(0, ceil(Y[0] / ko) + 2)); nuru('kumo', E.K, { ...ki, uN: E.N, uL: h.L, uHikari: h.hikari, uKan: h.kan, uMachi: h.machi, uNag: nagare(), uCam: cam, uKo: ko }); gl.disable(gl.SCISSOR_TEST); }
-    const p = basho(h.hi.az, h.hi.alt), t = basho(h.ts.az, h.ts.alt), O = new Float32Array(16); M.obi.forEach(([a, z, u, s], i) => O.set([H - (z - y) * b, H - (a - y) * b, s * b, u * b], i * 4));
+    const p = basho(h.hi.az, h.hi.alt), t = tsukiBa(h.ts), O = new Float32Array(16); M.obi.forEach(([a, z, u, s], i) => O.set([H - (z - y) * b, H - (a - y) * b, s * b, u * b], i * 4));
     nuru('awase', null, { ...ki, uN: E.N, uSora: E.S, uKumo: E.K, uAw: J.aw, uGl: h.gl, uHp: [p[0] * b, H - p[1] * b], uHz: h.hi.az * PI / 180, uYo: h.yoru, uTp: [t[0] * b, H - t[1] * b], uTr: M.tr * b, uTd: h.td, uTa: h.ta, uTi: h.ti, uTk: h.tk, uKu: h.kurai ? 1 : 0, uB: b, uObi: O, uLo: M.lo, uUsu: h.usu });
     if (h.gen > -4.5) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.bindVertexArray(E.hv); tsukau('hoshi', { ...ki, uKumo: E.K, uGen: h.gen, uK: ugoku() ? J.k : 0, uDp: b }); gl.drawArrays(gl.POINTS, 0, E.hn); gl.bindVertexArray(E.vao); gl.disable(gl.BLEND); }
   };
@@ -206,7 +208,7 @@ c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
     if (ug) raf = requestAnimationFrame(koma); };
   const owari = $('.t-owari'), miageru = () => { const r = owari ? owari.getBoundingClientRect() : { top: 9e9 }, p = yaw01(M.h * .9, M.h * .06, r.top); J.ue = mix(yaw01(M.h * .2, M.h * .95, scrollY) * max(0, M.h * .79 - M.yh), max(0, M.h * .87 - M.yh), p); };
   // 描けない機械では、CSSの空に、同じ計算の1枚を重ねる
-  let kaeE; const kawari = () => { const k = [round(J.ms / 6e4), round(J.yaw * 3), M.w, M.H, round(J.ue / 4)] + ''; if (k === kawari.k) return; kawari.k = k; if (!kaeE) { kaeE = D.createElement('canvas'); kaeE.className = 'kae'; waku.append(kaeE); } const h = S.hi(J.ms), o = J.hikari = S.irodoru(J.ms, abs(mod(h.az - J.yaw + 180, 360) - 180)); R.style.setProperty('--chi', (M.yh + J.ue).toFixed(0) + 'px'); S.egaku(kaeE, o, M.w, M.H, M.yh + J.ue, basho, J.yaw, { jou: o.kurai ? .16 : 9, usui: !o.kurai, hira: M.suki }); };
+  let kaeE; const kawari = () => { const k = [round(J.ms / 6e4), round(J.yaw * 3), M.w, M.H, round(J.ue / 4)] + ''; if (k === kawari.k) return; kawari.k = k; if (!kaeE) { kaeE = D.createElement('canvas'); kaeE.className = 'kae'; waku.append(kaeE); } const h = S.hi(J.ms), o = J.hikari = S.irodoru(J.ms, abs(mod(h.az - J.yaw + 180, 360) - 180)); R.style.setProperty('--chi', (M.yh + J.ue).toFixed(0) + 'px'); S.egaku(kaeE, o, M.w, M.H, M.yh + J.ue, basho, J.yaw, { jou: o.kurai ? .16 : 9, usui: !o.kurai, hira: M.suki, tsukiY: () => tsukiBa(o.ts)[1] }); };
   const tomaru = () => { cancelAnimationFrame(raf); raf = 0; };
 
   // ── 暦 ──
@@ -214,7 +216,7 @@ c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
   const nemuru = ms => { const b = B(ms); return S.akiru(ms) || (b.m === 12 && b.d === 31) || (b.m === 1 && b.d < 4); };
   const kami = (f, w, h, ana, sumi, hoka, i) => { f.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><mask id="k-m${i}" maskUnits="userSpaceOnUse" x="-1" y="-1" width="${w + 2}" height="${h + 2}"><path fill="#fff" d="M-1 -1H${w + 1}V${h + 1}H-1z"/><path d="${ana.map(a => kaku4(...a)).join('')}"/></mask><path class="k-kami" mask="url(#k-m${i})" d="M-1 -1H${w + 1}V${h + 1}H-1z"/><path class="k-kage" d="${i !== 1 ? ana.map(([x, y, w]) => `M${n2(x)} ${n2(y + .75)}h${n2(w)}`).join('') : ''}"/><path class="k-sumi" d="${sumi.map(a => kaku4(...a)).join('')}"/>${hoka}</svg>`; };
   const moji = (x, y, s, k = '') => `<text x="${n2(x)}" y="${n2(y)}" class="${k}">${s}</text>`;
-  const waza = [...D.querySelectorAll('.t-waza')].map((a, i) => { const f = D.createElement('figure'), u = a.querySelector('.t-uebun'); f.className = 'koyomi'; const e = D.createElement('div'), c = D.createElement('figcaption'); c.innerHTML = [['待つだけの日', '発表の日'], ['直す時間', '期末'], ['空けてある月', '上場審査']][i].map((s, k) => `<span class="k${k}">${s}</span>`).join('') + '<small>架空の予定です</small>'; const k = D.createElement('i'); k.className = 'mado'; k.setAttribute('aria-hidden', 'true'); f.append(k, e, c); u.after(f); a.setAttribute('data-kami', ''); return [f, e]; });
+  const waza = [...D.querySelectorAll('.t-waza')].map((a, i) => { const f = D.createElement('figure'), u = a.querySelector('.t-uebun'); f.className = 'koyomi'; const e = D.createElement('div'), c = D.createElement('figcaption'); c.innerHTML = [['待つだけの日', '発表の日'], ['直す時間', '期末'], ['空けてある月', '上場審査']][i].map((s, k) => `<span class="k${k}">${s}</span>`).join('') + '<small>説明用の予定です</small>'; const k = D.createElement('i'); k.className = 'mado'; k.setAttribute('aria-hidden', 'true'); f.append(k, e, c); u.after(f); a.setAttribute('data-kami', ''); return [f, e]; });
   const tsukuruKoyomi = () => { const ima = S.asa(S.ima()), t0 = B(ima), sp = M.sp; waza.forEach(([f, e], i) => { const w = floor(f.clientWidth), ana = [], sumi = []; let h, s = '';
     if (i === 0) { // 今週の月曜から、1か月先の発表の日まで
       const hajime = ima - mod(t0.w - 1, 7) * HI; let hap = S.toki(t0.m === 12 ? t0.y + 1 : t0.y, t0.m % 12 + 1, min(t0.d, 28)); while (nemuru(hap)) hap += HI; const n = ceil((hap - hajime + HI) / HI / 7), g = sp ? 4 : 8, cw = (w - g * 6) / 7, ch = sp ? 50 : 82; h = n * (ch + g) - g; let shigoto = 0, maeM = 0; const hizuke = b => { const z = (b.m === maeM ? '' : b.m + '/') + b.d; maeM = b.m; return z; };
@@ -225,7 +227,7 @@ c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
       const ko = sp ? 3 : 6, g = sp ? 16 : 26, mw = (w - g * (ko - 1)) / ko, c = mw / 7, atama = sp ? 20 : 28, mh = atama + c * 6 + (sp ? 14 : 26), z = max(1, c * .1); h = mh * ceil(12 / ko) - (sp ? 14 : 26);
       const kimatsu = S.toki(t0.m > 3 ? t0.y + 1 : t0.y, 4, 1) - HI, a0 = kimatsu - 77 * HI, a1 = kimatsu - 42 * HI; let us = '';
       for (let m = 0; m < 12; m++) { const y = t0.y + floor((t0.m - 1 + m) / 12), mo = (t0.m - 1 + m) % 12 + 1, x0 = m % ko * (mw + g), y0 = floor(m / ko) * mh, n = (S.toki(mo === 12 ? y + 1 : y, mo % 12 + 1, 1) - S.toki(y, mo, 1)) / HI, o = mod(B(S.toki(y, mo, 1)).w - 1, 7); s += moji(x0, y0 + (sp ? 12 : 16), mo + '月', 'k-tsuki'); let gyo = {};
-        for (let d = 0; d < n; d++) { const t = S.toki(y, mo, d + 1), q = o + d, x = x0 + q % 7 * c, yy = y0 + atama + floor(q / 7) * c; if (t >= a0 && t < a1) { const r = gyo[floor(q / 7)] = gyo[floor(q / 7)] || [x, yy, 0, c + .4]; r[2] += c; } else if (t === kimatsu) sumi.push([x - z, yy - z, c + z, c + z]); else if (!nemuru(t)) us += kaku4(x + z, yy + z, c - z * 2.4, c - z * 2.4); } ana.push(...Object.values(gyo)); }
+        for (let d = 0; d < n; d++) { const t = S.toki(y, mo, d + 1), q = o + d, x = x0 + q % 7 * c, yy = y0 + atama + floor(q / 7) * c; if (t >= a0 && t < a1) { if (q % 7 > 4) continue; const r = gyo[floor(q / 7)] = gyo[floor(q / 7)] || [x + z, yy, -z * 2.4, c + .4]; r[2] += c; } else if (t === kimatsu) sumi.push([x + z, yy + z, c - z * 2.4, c - z * 2.4]); else if (!nemuru(t)) us += kaku4(x + z, yy + z, c - z * 2.4, c - z * 2.4); } const r = Object.values(gyo); if (r.length) { r[0][1] += z; r[0][3] -= z; r[r.length - 1][3] -= z * 1.4 + .4; } ana.push(...r); }
       s = `<path class="k-hi" d="${us}"/>` + s;
     } else { // 36か月
       const ko = sp ? 6 : 12, g = sp ? 5 : 8, cw = (w - g * (ko - 1)) / ko, ch = sp ? 46 : 74, nen = sp ? 26 : 30, dan = 12 / ko; h = 3 * (nen + dan * (ch + g)) - g; const aki = [[7], [2, 3, 7, 11], [1, 2, 4, 5, 6, 9, 11]], shinsa = 9;

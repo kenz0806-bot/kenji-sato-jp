@@ -6,8 +6,8 @@ import { kigou, chiisaiTen, tsumeru, ookiiTen, oya, menwari } from './ten.mjs';
 const jiIro = p => p.name === 'index' ? '' : ` style="${[...menwari(p).slice(0, 2)].map((c, i) => `--k${i + 1}:var(--${c === 'm' ? 'toki' : 'matsu'});--f${i + 1}:var(--${{ m: 'matsu', t: 'toki', k: 'kami' }[c]})`).join(';')}"`;
 export const an = {
   no: '17', na: '読点', dai: TSUZUKI,
-  mie: '灰みの鴇色の面に、深い松葉色の巨大な読点が1つ。題の2行の読点が、同じ縦の線にそろい、2行めの読点が巨大な点になっている。',
-  themeColor: '#DBC5C0', bg: '#F6F1EF', colorScheme: 'light',
+  mie: '生成りの紙に、深い松葉色の巨大な読点が1つ。題の2行の読点が、同じ縦の線にそろい、2行めの読点が巨大な点になっている。',
+  themeColor: '#F7F4ED', bg: '#F7F4ED', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/ten.js', 'js/kihon.js'],
 };

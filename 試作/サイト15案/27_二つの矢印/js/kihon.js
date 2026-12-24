@@ -1,5 +1,5 @@
 /* 全部のページの動き。頭・メニュー・探す・目次・開け閉め・緑の線の文・となりの矢印・入力欄。
-   外から使うもの：KI.utsushi(要素)＝大きな形の縁で、字を白と黒に切り替える　KI.sen(要素)＝文を緑の線にする　KI.tonari()＝となりの矢印の行き先を選び直す */
+   外から使うもの：KI.sen(要素)＝文を緑の線にする　KI.tonari()＝となりの矢印の行き先を選び直す */
 (function () {
   'use strict';
   var d = document, w = window, root = d.documentElement, KI = w.KI = {}, top = root.getAttribute('data-p') === 'index';
@@ -18,16 +18,6 @@
     var y = scrollY, kyou = sumaho() ? 220 : 340; if (top) kyou = sumaho() ? 150 : innerHeight * .75;
     var h = root.getAttribute('data-ten') === 'hoso'; if (!h && y > kyou) root.setAttribute('data-ten', 'hoso'); else if (h && y < kyou - (top && sumaho() ? 60 : 120)) root.removeAttribute('data-ten');
   }
-
-  // ── 大きな形の縁で、字の色を切り替える ── 白い字の写しを1枚重ね、形と同じ線で切り抜く
-  KI.utsushi = function (a) {
-    var o = $('.ookii'), p = o && $('path', o), mae = a.querySelector(':scope>.utsushi'); if (mae) mae.remove(); if (!p || !a) return;
-    var c = a.cloneNode(true); c.classList.add('utsushi'); c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', ''); $$('[id]', c).forEach(function (x) { x.removeAttribute('id'); }); $$('.b-zu,script,.awase', c).forEach(function (x) { x.style.visibility = 'hidden'; });
-    if (c.tagName === 'HEADER') { var v = d.createElement('div'); v.className = c.className; v.innerHTML = c.innerHTML; v.setAttribute('aria-hidden', 'true'); v.setAttribute('inert', ''); c = v; }
-    a.appendChild(c);
-    function kiru() { var s = $('svg', o).getBoundingClientRect(), r = a.getBoundingClientRect(), g = getComputedStyle(o), u = s.width / parseFloat(g.getPropertyValue('--bw')), x = s.left - r.left - parseFloat(g.getPropertyValue('--bx')) * u, y = s.top - r.top - parseFloat(g.getPropertyValue('--by')) * u; c.style.clipPath = 'path("' + YA.michi(p.getAttribute('d'), u, x, y) + '")'; c.style.height = o.getBoundingClientRect().height + 'px'; }
-    kiru(); return kiru;
-  };
 
   // ── メニュー ── 左から緑、右から黒。最初の画面と同じ境目で出会う
   var me = $('#menyu'), mb = $('.ten-menyu'), aita = false, modori = null;
@@ -97,21 +87,21 @@
   // 節のはじめの段落の、はじめの1文を、緑の線の文にする（型の中で .sen を置いた節は、そのまま使う）
   function senwo() {
     $$('.d-hon [data-setsu]').forEach(function (s) {
-      var a = $$('.sen', s); if (a.length) { a.forEach(KI.sen); return; }
+      var a = $$('span.sen', s); if (a.length) { a.forEach(KI.sen); return; }
       var P = $$('.s-naka>p', s).filter(function (p) { return !p.className && !p.closest('.s3'); }); if (!P.length) P = $$('.s-naka>p:not([class])', s);
       for (var i = 0; i < Math.min(2, P.length); i++) {
         var p = P[i], n = p.firstChild; if (!n || n.nodeType !== 3) continue; var k = n.nodeValue.indexOf('。'); if (k < 11 || k > 78) continue;
         var x = n.splitText(0); x.splitText(k + 1); var e = d.createElement('span'); p.insertBefore(e, x); e.appendChild(x); KI.sen(e); return;
       }
     });
-    var L = $$('.sen'), m; try { m = JSON.parse(KS.toki(KAGI) || '[]'); } catch (e) { m = []; } L.forEach(function (s) { if (m.indexOf(s.__ban) >= 0) { s.setAttribute('aria-pressed', 'true'); hiita.push(s); } }); if (hiita.length) miseru();
+    var L = $$('span.sen'), m; try { m = JSON.parse(KS.toki(KAGI) || '[]'); } catch (e) { m = []; } L.forEach(function (s) { if (m.indexOf(s.__ban) >= 0) { s.setAttribute('aria-pressed', 'true'); hiita.push(s); } }); if (hiita.length) miseru();
   }
 
   // ── となりの緑の矢印 ── 読む人が止まって0.3秒後に、いま読んでいる節の題か、線の文の左へ、1回だけ
   var T = w.YA && YA.tonari, nemuru = 0;
   KI.tonari = function () {
     if (!T || T.hanare() || root.hasAttribute('data-menyu') || (top && root.getAttribute('data-futari') !== 'shiro')) return;
-    var H = innerHeight, y = null, best = 1e9; $$(KI.saki || '.d-hon .s-midashi,.d-hon .sen,.d-kanren .s-midashi').forEach(function (e) { var r = e.getClientRects()[0]; if (!r || r.width < 2 || r.top < 80 || r.bottom > H * .82) return; var k = Math.abs(r.top - H * .34) + (e.classList.contains('sen') ? 60 : 0); if (k < best) { best = k; y = e; } });
+    var H = innerHeight, y = null, best = 1e9; $$(KI.saki || '.d-hon .s-midashi,.d-hon span.sen,.d-kanren .s-midashi').forEach(function (e) { var r = e.getClientRects()[0]; if (!r || r.width < 2 || r.top < 80 || r.bottom > H * .82) return; var k = Math.abs(r.top - H * .34) + (e.classList.contains('sen') ? 60 : 0); if (k < best) { best = k; y = e; } });
     if (y) T.iku(y);
   };
   function tomatta() { clearTimeout(nemuru); nemuru = setTimeout(KI.tonari, 300); }
@@ -129,13 +119,11 @@
   function tab() { var l = $('link[rel=icon]'); if (!l) return; var moto = l.href, M = '%3Cpath fill="%2300865f" d="M0 0L0 17L-3.9 13.3L-6.3 19.1L-9 18L-6.6 12.2L-12 12Z"/%3E'; d.addEventListener('visibilitychange', function () { l.href = d.hidden ? 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="-13.5 -4 27 27"%3E' + M + '%3C/svg%3E' : moto; }); }
 
   function hajime() {
-    var kiru = null, at = $('.d-atama'); if (at && w.YA) { kiru = KI.utsushi(at); if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { if (kiru) kiru(); }); }
     senwo(); fomu(); tab(); atama(); if (T && KS.dasu('hanare')) hanare(true); else tomatta();
     $$('button[data-hanare]').forEach(function (b) { b.addEventListener('click', function () { hanare(!T.hanare()); }); });
     addEventListener('scroll', function () { atama(); tomatta(); }, { passive: true });
     addEventListener('mousemove', tomatta, { passive: true });
-    var rs = 0; addEventListener('resize', function () { hakaru(); cancelAnimationFrame(rs); rs = requestAnimationFrame(function () { if (kiru) kiru(); atama(); if (T) T.naosu(); if (KI.resize) KI.resize(); }); });
-    d.addEventListener('focusin', function (e) { var a = e.target; if (!T || T.hanare() || !a.matches || !a.matches(':focus-visible') || a.closest('.ten,.menyu,.ashi,.d-cta,.btn,.f,#top')) return; clearTimeout(nemuru); T.iku(a); });
+    var rs = 0; addEventListener('resize', function () { hakaru(); cancelAnimationFrame(rs); rs = requestAnimationFrame(function () { atama(); if (T) T.naosu(); if (KI.resize) KI.resize(); }); });
     if (!top) root.setAttribute('data-junbi', ''); if (!top) w.__ready = true;
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', hajime); else hajime();

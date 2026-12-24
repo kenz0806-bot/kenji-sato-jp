@@ -45,7 +45,7 @@ void main(){ vec3 s = vec3(0.); float w = 0.; for (int i = -7; i <= 7; i++) { fl
 // 色・光・繊維。平らで静かな時は、CSS の紙（img/kami-*.webp）と同じ色になる
 const IRO = `
 uniform vec3 ai, ka; uniform sampler2D tK, tS, tO, tU, tD; uniform vec4 cam; uniform vec3 hi; uniform vec2 oo; uniform float d, oshi;
-float kage(vec2 p, float z){ vec3 k = texture(tK, (p - cam.xy)/cam.xy/2.4 + .5).rgb; return 1. - (k.r*.46 + k.g*.36)*smoothstep(3., 34., k.b*400. - max(z, 0.))*(1. - smoothstep(8., 90., z)); }
+float kage(vec2 p, float z){ vec3 k = texture(tK, (p - cam.xy)/cam.xy/2.4 + .5).rgb; return 1. - (k.r*.28 + k.g*.22)*smoothstep(3., 34., k.b*400. - max(z, 0.))*(1. - smoothstep(8., 90., z)); }
 vec2 kobo(sampler2D t, vec2 p){ float s = .8, l = .6*d - .2; vec2 e = vec2(s, 0.)/oo, f = vec2(0., s)/oo, c = p/oo; return vec2(textureLod(t, c + e, l).g - textureLod(t, c - e, l).g, textureLod(t, c + f, l).g - textureLod(t, c - f, l).g); }
 float akarusa(vec3 m, vec3 L, float r, float katamuki){ float sh = (.5 + .5*max(dot(m, L), 0.) + max(dot(-m, L), 0.)*.3)/(.5 + .5*L.z); sh = mix(sh, pow(max(sh, 0.), mix(1.55, 1.12, r)), smoothstep(0., .25, katamuki)); return sh > 1. ? 1. + (sh - 1.)*mix(1., .2, r) : sh; }
 float seni(vec2 p, vec2 g, vec3 n, vec3 tx, vec3 ty, vec3 L, float r, float sh0, float kt){ vec3 s = texture(tS, p/210.).rgb; vec2 k = (s.rg - .5)*.30 + g; vec3 m = normalize(n + normalize(tx)*k.x + normalize(ty)*k.y); float b = akarusa(m, L, r, kt)/max(sh0, .001)*mix(.975, 1.018, s.b)/mix(.99624, .99178, r); return 1. + (b - 1.)*mix(1., .66, r); }

@@ -7,9 +7,9 @@
   var NAGARE = 0.42;                             // 面の上を水際が渡る割合（残りの時間は、縁で止まっている）
 
   // ── 色。深さだけで決まる1つの色相 ──────────────────────
-  var IRO = [                                    // [深さ, 明るさ, 濃さ]（OKLCH。色相は動かさない）
-    [0, .922, .026], [.6, .896, .034], [1.4, .858, .045], [2.5, .802, .059], [4, .722, .076], [6, .622, .092],
-    [8, .530, .101], [10, .454, .104], [12, .395, .100], [14, .349, .093], [16, .314, .086], [18, .287, .079], [20, .268, .073]];
+  var IRO = [                                    // [深さ, 明るさ, 濃さ]（OKLCH。色相は動かさない）。浅瀬は平らな水色で、深い所へ段で変わる
+    [0, .824, .058], [4, .786, .066], [5, .740, .076], [6, .676, .088], [8, .626, .096], [9.4, .534, .103],
+    [10.4, .454, .104], [12, .378, .097], [14, .328, .089], [16, .305, .084], [18, .285, .079], [20, .268, .073]];
   var SHIKISOU = 252;
   function oklch(L, C, h) {
     var a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
@@ -42,7 +42,7 @@
   function smax(a, b, k) { var d = a > b ? a - b : b - a, m = a > b ? a : b; return d < k ? m + (k - d) * (k - d) / (4 * k) : m; }
   function smin(a, b, k) { return -smax(-a, -b, k); }
   /* o = { w, h（px）, tane, aki（表の1ます。既定8px）,
-           oka:  [{x,y,w,h,t}]   この四角の上は、必ず高さ t の平らな陸（文を載せる所）
+           oka:  [{x,y,w,h,t}]   この四角の上は、必ず高さ t の平らな陸（文を載せる所）。taira なら、まわりの裾も上に載せない
            mine: [{x,y,t,r}]     峰。t 高さ、r 裾野の広さ（0〜1）
            fuchi:[{x,y,w,h}]     この四角の下は、必ず深い水（題を置く所）
            tana: {y, s, kata}    y の手前から陸へ上がり、y より下は必ず陸（1段あたり s px。kata は左右の傾き）
@@ -54,7 +54,7 @@
     var W = o.w, H = o.h, st = o.aki || (W < 640 ? 6 : 8), nx = Math.ceil(W / st) + 3, ny = Math.ceil(H / st) + 3, z = new Float32Array(nx * ny);
     var na = String(o.tane || 'shima'), n1 = yuragi(na + 1), n2 = yuragi(na + 2), n3 = yuragi(na + 3), r = tane(na + 'k'), i, j;
     var S = o.shaku || Math.max(.58, Math.min(1.15, Math.sqrt(W * H) / 1140));   // 画面が小さいほど、段の幅も揺れもせまい
-    var OK = (o.oka || []).map(function (b) { var e = b.fuchi === undefined ? 14 : b.fuchi, k = b.k || 1.36; return { x: b.x + b.w / 2, y: b.y + b.h / 2, a: (b.w / 2 + e) * k, b: (b.h / 2 + e) * k, t: b.t === undefined ? DAN : b.t, s: (b.s || 9) * S, A: b.A || 11, mu: r() * 6.28, T2: r() * 6.28, T3: r() * 6.28, T5: r() * 6.28 }; });
+    var OK = (o.oka || []).map(function (b) { var e = b.fuchi === undefined ? 14 : b.fuchi, k = b.k || 1.36; return { x: b.x + b.w / 2, y: b.y + b.h / 2, a: (b.w / 2 + e) * k, b: (b.h / 2 + e) * k, t: b.t === undefined ? DAN : b.t, s: (b.s || 9) * S, A: b.A || 11, tai: b.taira, ji: (b.yutori || b.t > 19) && b.e, w2: b.w / 2, h2: b.h / 2, mu: r() * 6.28, T2: r() * 6.28, T3: r() * 6.28, T5: r() * 6.28 }; });
     var MI = (o.mine || []).map(function (m) { var k = m.r === undefined ? .5 : m.r, kaku = r() * 3.14; return { x: m.x, y: m.y, t: m.t, s: (6.4 + 3.4 * k) * S, A: 6 + 7 * k, n: (7 + 15 * k) * S, hen: .66 + .5 * r(), c: Math.cos(kaku), q: Math.sin(kaku) }; });
     var FU = (o.fuchi || []).map(function (b) { return { x: b.x + b.w / 2, y: b.y + b.h / 2, a: b.w / 2 * (b.k || 1.12) + 26 * S, b: b.h / 2 * (b.k || 1.12) + 22 * S, p: b.p || 4, d: b.d === undefined ? -3.4 : b.d, s: (b.s || 15) * S }; });
     var D = o.dodai;
@@ -76,15 +76,19 @@
         var ux = dx * b.c + dy * b.q, uy = (-dx * b.q + dy * b.c) / b.hen; v = 1 + .3 * (d > 1 ? (dx * .6 + dy * .8) / d : 0); d = Math.sqrt(ux * ux + uy * uy); d = d > b.n * mm ? d - b.n * mm : 0;
         u = b.t + .55 - b.A * Math.log(1 + d / (b.A * b.s * v * mm)) - d / (46 * S * mm); h = smax(h, u, 2.6);
       }
+      var tk = 9;                                                // いちばん近い、高い島の名までの近さ
       for (k = 0; k < OK.length; k++) {
         b = OK[k]; dx = qx - b.x; dy = qy - b.y; var bx1 = Math.abs(dx) - b.a * 1.11, by1 = Math.abs(dy) - b.b * 1.11; v = bx1 > by1 ? bx1 : by1;
         if (v > 0 && b.t + .5 - b.A * Math.log(1 + v / (b.A * b.s * 1.5 * mm)) < h - 2.6) continue;
-        var q = Math.atan2(dy, dx), g = 1 + .045 * Math.sin(2 * q + b.T2) + .038 * Math.sin(3 * q + b.T3) + .02 * Math.sin(5 * q + b.T5), ex = Math.abs(dx) / b.a / g, ey = Math.abs(dy) / b.b / g; v = Math.pow(Math.pow(ex, 2.6) + Math.pow(ey, 2.6), 1 / 2.6); d = Math.sqrt(dx * dx + dy * dy);
+        var q = Math.atan2(dy, dx), g = 1 + .045 * Math.sin(2 * q + b.T2) + .038 * Math.sin(3 * q + b.T3) + .02 * Math.sin(5 * q + b.T5), ex = Math.abs(dx) / b.a / g, ey = Math.abs(dy) / b.b / g; v = Math.pow(Math.pow(ex, 2.6) + Math.pow(ey, 2.6), 1 / 2.6); d = Math.sqrt(dx * dx + dy * dy); if (!b.tai && v < tk) tk = v;
         u = 1 + .34 * (d > 1 ? (dx * .55 + dy * .83) / d : 0) + .16 * Math.sin(b.mu + 3 * q); d = v > 1 ? d * (1 - 1 / v) : 0;
         u = b.t + .5 - b.A * Math.log(1 + d / (b.A * b.s * u * mm)) - d / (40 * S * mm); h = smax(h, u, 2.6);
       }
-      u = h > 19 ? 0 : h > 9 ? (19 - h) / 10 : 1; if (h > 14.2) u *= Math.max(.2, 1 - (h - 14.2) / 2); h += (n3(px / 170 / S, py / 170 / S) * 1.5 + bx * 1.9 + cx * .7) * u * (TA && py > TA.y - 50 ? Math.max(0, 1 - (py - TA.y + 50) / 40) : 1);   // 低い所ほど、岸が入り組む
+      u = h > 19 ? 0 : h > 9 ? (19 - h) / 10 : 1; if (h > 14.2) u *= Math.max(.2, 1 - (h - 14.2) / 2); h += (n3(px / 170 / S, py / 170 / S) * 1.5 + bx * 1.9 + cx * .3) * u * (TA && py > TA.y - 50 ? Math.max(0, 1 - (py - TA.y + 50) / 40) : 1);   // 低い所ほど、岸が入り組む
       for (k = 0; k < FU.length; k++) { b = FU[k]; dx = (px - b.x + (ax * 36 + bx * 14) * S) / b.a; dy = (py - b.y + (ay * 36 + by * 14) * S) / b.b; v = b.p === 4 ? Math.sqrt(Math.sqrt(dx * dx * dx * dx + dy * dy * dy * dy)) : Math.pow(Math.pow(Math.abs(dx), b.p) + Math.pow(Math.abs(dy), b.p), 1 / b.p); if (v > 1) { d = Math.sqrt((px - b.x) * (px - b.x) + (py - b.y) * (py - b.y)) * (1 - 1 / v); u = b.d + d / b.s + d * d / (1150 * S * S); if (u > h + 7) continue; } else u = b.d - (1 - v) * 3; h = smin(h, u, 7); }
+      if (TA) h = smax(h, 14 + (py - TA.y + (ax * 14 + bx * 6) * S) / (3.4 * S), 2);   // 下の陸の文にも、深い水を食い込ませない
+      for (k = 0; k < OK.length; k++) { b = OK[k]; if (!b.ji) continue; d = Math.hypot(Math.max(0, Math.abs(px - b.x) - b.w2), Math.max(0, Math.abs(py - b.y) - b.h2)) / S - 14; if (d < 60) h = smax(h, 17 - Math.max(0, d) / 3.2, 2); }   // 文のまわりには、必ず岸までのゆとりを残す
+      for (k = 0; k < OK.length; k++) { b = OK[k]; if (!b.tai) continue; dx = (px - b.x) / b.a; dy = (py - b.y) / b.b; v = Math.pow(Math.pow(Math.abs(dx), 2.6) + Math.pow(Math.abs(dy), 2.6), 1 / 2.6); if (v > 1.45) continue; u = Math.min(1, (1.45 - v) / .55); h += (b.t + .5 + (dx * .6 + dy * .8) * .16 - h) * u * u * (3 - 2 * u) * Math.max(0, Math.min(1, (tk - 1.15) / .35)); }   // 名の下は、わずかに傾いた平らな面（水際は、渡りきってから止まる）
       if (h < 1) h = 1 - (1 - h) * (1 + (1 - h) * .17);           // 岸を離れるほど、深さは速く増す
       return h < SOKO ? SOKO : h > DAN + .96 ? DAN + .96 : h;
     }
@@ -138,7 +142,7 @@
     else {                                                                                                                                                          // 群島。数えられる物を、同じ数だけ島にする
       var x0 = hi ? W * .5 : 26, x1 = W - (hi ? 80 : 26), y0 = hi ? 150 : o.y + o.h + 44, y1 = hi ? o.y - 76 : t0 - 40; z.mine = []; if (hi && k === 'mitsu') { q = B - o.y - o.h; y0 = o.y + o.h + q * .26; y1 = B - q * .3; } if (!hi) z.fuchi.forEach(function (q) { q.s = 7; });
       D(hi ? (x0 + x1) / 2 : cx, hi ? (y0 + y1) / 2 : cy, hi ? W * .12 : W * .2, hi ? 40 : 20, hi ? 5 : 3, 13);
-      if (k === 'rettou') for (i = 0; i < n; i++) { u = (i + .5) / n; ko(x0 + (x1 - x0) * u, hi ? y0 + (y1 - y0) * (.5 + .42 * Math.sin(u * 5.2 + 3.6)) : y0 + (y1 - y0) * (i % 2 ? .82 : .2), hi ? 34 + 26 * r() : 9, hi ? 12 + 12 * r() : 5, 17.8, hi ? 4.6 : 4); }                     // 列島
+      if (k === 'rettou') for (i = 0; i < n; i++) { u = (i + .5) / n; ko(x0 + (x1 - x0) * u, hi ? y0 + (y1 - y0) * (.5 + .42 * Math.sin(u * 5.2 + 3.6)) : y0 + (y1 - y0) * (i % 2 ? .82 : .2), hi ? 24 + 18 * r() : 9, hi ? 8 + 8 * r() : 5, 17.8, hi ? 1.7 : 4); }                     // 列島。1つずつ離れて並ぶ
       else if (k === 'mitsu') { [.15, .5, .85].forEach(function (p) { ko(x0 + (x1 - x0) * p, y0 + (y1 - y0) * (hi ? .2 - .24 * p : .36 - .36 * p), hi ? Math.min(108, W * .075) : 44, hi ? 40 : 10, 18.6, hi ? 6.5 : 4.6); }); for (i = 0; i < n; i++) { u = (i + .5) / n; ko(x0 + (x1 - x0) * u, y0 + (y1 - y0) * (hi ? 1 - .26 * u : .74 - .3 * u), hi ? 9 : 3, hi ? 5 : 2, 16.8, hi ? 4 : 3); } }   // 3つの高い峰と、同じ高さの小さな峰
       else if (k === 'yattsu') [[.1, .18, 18.2], [.62, .1, 18.2], [.9, .5, 18.2], [.34, .62, 18.2], [.36, .06, 11], [.6, .56, 11], [.12, .8, 11], [.82, .95, 6]].forEach(function (p) { ko(x0 + (x1 - x0) * p[0], y0 + (y1 - y0) * p[1], hi ? 92 : 34, hi ? 26 : 8, p[2], hi ? 6.4 : 4.6); });                                              // 8つの峰。高い4つだけが出ている
       else {                                                                                                                                                        // 群島。組の数だけまとまりを作り、まわりの小さな島は、その組のページの数（狭い画面では、島の大きさで）
@@ -187,7 +191,7 @@
   // 動かない絵（SVG）。WebGL の無い所・小さな島・図に使う。w は水位（−1 なら、水のない白い島）
   function e(T, w, at) {
     var o = '', c, rgb = function (v) { return 'rgb(' + v.map(function (x) { return Math.round(x * 255); }) + ')'; };
-    for (c = Math.max(-12, Math.floor(w) - 18); c <= DAN; c++) { var d = michi(tokosen(T, c + .01), 1, 1); if (!d) continue; o += '<path d="' + d + '" fill="' + (c < w ? rgb(mizuiro(w - c)) : '#fcfcfd') + '"' + (c > w ? ' stroke="' + (c % 5 ? '#aec9e8' : '#83a9d4') + '" stroke-width="' + (c - 1 <= w ? 2 : .8) + '"' : '') + '/>'; }
+    for (c = Math.max(-12, Math.floor(w) - 18); c <= DAN; c++) { var kishi = c > w && c - 1 <= w; if (c % 2 && !kishi) continue; var d = michi(tokosen(T, c + .01), 1, 1); if (!d) continue; o += '<path d="' + d + '" fill="' + (c < w ? rgb(mizuiro(w - c)) : '#fcfcfd') + '"' + (c > w ? ' stroke="' + (kishi ? '#15487a' : '#c4d9f0') + '" stroke-width="' + (kishi ? 1.6 : .8) + '"' : '') + '/>'; }
     return '<svg class="shima-s" viewBox="0 0 ' + T.w + ' ' + T.h + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true"' + (at || '') + '><rect width="' + T.w + '" height="' + T.h + '" fill="' + rgb(mizuiro(Math.min(20, w + 12))) + '"/>' + o + '</svg>';
   }
 
@@ -196,7 +200,8 @@
   // ── 描く ─────────────────────────────────
   var ATAMA = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;\n'
     + 'vec3 tsume(float h){vec3 e=fract((h+16.)/40.*vec3(1.,255.,65025.));e-=e.yzz*vec3(1./255.,1./255.,0.);return e;}\n'
-    + 'float hiraku(vec4 e){return dot(e.rgb,vec3(1.,1./255.,1./65025.))*40.-16.;}\n';
+    + 'float hiraku(vec4 e){return dot(e.rgb,vec3(1.,1./255.,1./65025.))*40.-16.;}\n'
+    + 'const float MA=2.;float dan(float h){return floor(h/MA)*MA;}\n';   // 紙の縁を見せるのは、2段ごと
   var TATE = '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   // 1枚目：高さの表を、画面の細かさまでなめらかに広げる
   var E1 = ATAMA + 'uniform sampler2D Z;uniform float N;out vec4 o;'
@@ -210,8 +215,8 @@
   var E2 = ATAMA + 'uniform sampler2D A;uniform float L,D;out vec4 o;'
     + 'vec4 t(ivec2 i){return texelFetch(A,clamp(i,ivec2(0),textureSize(A,0)-1),0);}'
     + 'void main(){ivec2 q=ivec2(gl_FragCoord.xy);vec4 a=t(q);float h=hiraku(a);vec2 g=vec2(hiraku(t(q+ivec2(1,0)))-hiraku(t(q-ivec2(1,0))),hiraku(t(q+ivec2(0,1)))-hiraku(t(q-ivec2(0,1))));'
-    + 'float G=max(a.a*a.a*.5,1e-4),hk=max(0.,floor(h)),f=h-floor(h),d0=f/G/D,d1=(1.-f)/G/D;vec2 n=length(g)>1e-6?normalize(g):vec2(1.,0.);float nl=dot(n,vec2(.62,.785)),s=0.;'
-    + 'if(h<20.)for(int m=1;m<=20;m++){float mm=hk+float(m);if(mm>20.)break;float l=float(m)*L;ivec2 r=ivec2(vec2(q)+.5-vec2(.62,.785)*l);if(r.x<0||r.y<0)break;vec4 v=texelFetch(A,r,0);s=max(s,clamp((hiraku(v)-mm)/max(v.a*v.a*.5,1e-4)/(.6+.1*l/D)+.5,0.,1.));if(s>.99)break;}'
+    + 'float G=max(a.a*a.a*.5,1e-4),hk=max(0.,dan(h)),f=h-dan(h),d0=f/G/D,d1=(MA-f)/G/D;vec2 n=length(g)>1e-6?normalize(g):vec2(1.,0.);float nl=dot(n,vec2(.62,.785)),s=0.;'
+    + 'if(h<20.)for(int m=1;m<=10;m++){float mm=hk+float(m)*MA;if(mm>20.)break;float l=float(m)*L;ivec2 r=ivec2(vec2(q)+.5-vec2(.62,.785)*l);if(r.x<0||r.y<0)break;vec4 v=texelFetch(A,r,0);s=max(s,clamp((hiraku(v)-mm)/max(v.a*v.a*.5,1e-4)/(.6+.1*l/D)+.5,0.,1.));if(s>.99)break;}'
     + 'float e=max(0.,d0-.3)/.62,fu=h>0.?exp(-e*e):0.;o=vec4(s,h>=0.&&h<20.?exp(-d1/4.5):0.,.5+.5*nl*fu,atan(n.y,n.x)/6.2831853+.5);}';
   // 3枚目：水を入れる（毎コマ描くのは、ここだけ）
   var E3 = ATAMA + 'uniform sampler2D A,B;uniform vec3 M[22];uniform float w0,L,D;uniform vec2 R,K;uniform vec4 P[12];uniform int np;out vec4 o;'
@@ -222,16 +227,15 @@
     + 'for(int i=0;i<np;i++){vec2 d=(p-P[i].xy)/P[i].z;float e=P[i].w*exp(-dot(d,d));w-=e;dw+=e*2.*d/P[i].z;}'
     + 'float k0=floor(w),fw=w-k0,c0,sl;if(fw<' + NAGARE + '){c0=k0+fw/' + NAGARE + ';sl=1./' + NAGARE + ';}else{c0=k0+1.;sl=0.;}'
     + 'float dd=(h-c0)/max(length(G*vec2(cos(an),sin(an))-sl*dw),1e-4);'
-    + 'float hk=max(0.,floor(h)),f=h-floor(h),d0=f/G/D,d1=(1.-f)/G/D,kk=floor(h)-clamp(.5-d0*D,0.,1.)+(hk<20.?clamp(.5-d1*D,0.,1.):0.);'
-    + 'float sk=b.r,ao=b.g,ne=b.b*2.-1.,r=rnd(p)-.5,go=(hk>0.&&mod(hk+.5,5.)<1.)?exp(-pow(max(0.,d0-.35)/.6,2.)):0.;'
-    + 'vec3 kami=vec3(.998,1.,1.004)*(.957+.0016*hk+r*.006);kami=mix(kami,kami*mizu(3.6),clamp(.42*sk+.12*ao+max(0.,-ne)*.30+go*.20,0.,1.));kami+=(1.-kami)*max(0.,ne)*.55;'
+    + 'float hk=max(0.,dan(h)),f=h-dan(h),d0=f/G/D,d1=(MA-f)/G/D,kk=dan(h)-MA*clamp(.5-d0*D,0.,1.)+(hk<20.?MA*clamp(.5-d1*D,0.,1.):0.);'
+    + 'float sk=b.r,ao=b.g,ne=b.b*2.-1.,r=rnd(p)-.5;'
+    + 'vec3 kami=vec3(.998,1.,1.004)*(.957+.0016*hk+r*.006);kami=mix(kami,kami*mizu(3.6),clamp(.26*sk+.05*ao+max(0.,-ne)*.24,0.,1.));kami+=(1.-kami)*max(0.,ne)*.5;'
     + 'float sui=clamp(.5-dd,0.,1.);vec3 c=kami;'
-    + 'if(sui>0.){float fd=exp(-max(0.,w-h)*.16),dep=max(0.,w-(h+(kk-h)*.8*exp(-max(0.,w-h)*.09))),sm=0.;'
+    + 'if(sui>0.){float fd=exp(-max(0.,w-h)*.16),dep=max(0.,w-(h+(kk-h)*.94*exp(-max(0.,w-h)*.03))),sm=0.;'
     + 'for(int m=1;m<=5;m++){float mm=floor(w)+float(m);if(mm>20.)break;float l=(mm-w)*L;ivec2 s=ivec2(p-vec2(.62,.785)*l);if(s.x<0||s.y<0)break;vec4 v=texelFetch(A,s,0);sm=max(sm,clamp((hiraku(v)-mm)/max(v.a*v.a*.5,1e-4)/(.6+.1*l/D)+.5,0.,1.));}'
-    + 'float fu=dep+fd*(1.5*sk+.5*ao+max(0.,-ne)*1.6+go*.8-max(0.,ne)*1.1*min(1.,dep))+.6*sm+((p.x/R.x-.5)+(p.y/R.y-.5)*.6)*2.2*clamp(dep/8.,0.,1.);'
-    + 'fu=fu>14.?14.+4.5*(1.-exp(-(fu-14.)/4.5)):fu;vec3 m=mizu(fu)+r*.006;m+=(1.-m)*exp(-max(0.,-dd/D)/2.2)*.24;c=mix(kami,m,sui);}'
-    + 'else c=mix(c,c*mizu(2.),exp(-max(0.,dd/D)/1.5)*.14);'
-    + 'c+=(1.-c)*clamp(1.05-abs(dd/D+.1)/.8,0.,1.)*.95;o=vec4(c,1.);}';
+    + 'float fu=dep+fd*(.7*sk+max(0.,-ne)*.8-max(0.,ne)*.6*min(1.,dep))+.6*sm+((p.x/R.x-.5)+(p.y/R.y-.5)*.6)*2.2*clamp(dep/8.,0.,1.);'
+    + 'fu=fu>14.?14.+4.5*(1.-exp(-(fu-14.)/4.5)):fu;c=mix(kami,mizu(fu)+r*.006,sui);}'
+    + 'c=mix(c,mizu(12.6),clamp(1.45-abs(dd/D)/.7,0.,1.)*.92);o=vec4(c,1.);}';   // 岸の線を、1本
 
   // 動きの係。動いている間だけ、1本のコマ送りで全部を進める
   var KAKARI = [], hashiru = 0, mae = 0, miseru = true;

@@ -17,9 +17,9 @@ export function ten(p) {
   const t = p.bunTen || (p.bunTen = honbun(p)), n = (t.match(/、/g) || []).length, k = (t.match(/。/g) || []).length;
   const iki = Math.min(26, Math.max(13, t.length / Math.max(1, n + k)));                    // 点から点までの、1息の字数
   const v = {
-    hutori: +(.238 + .107 * Math.pow(Math.min(1, n / 224), .62)).toFixed(4),                // 読点が多いページほど、腹が太る
-    owari: +(59 + 25 * (iki - 13) / 13).toFixed(2),                                         // 1息が長いページほど、まっすぐ下を向く
-    iri: +(34.5 - 5.5 * (iki - 13) / 13).toFixed(2)
+    hutori: +(.31 + .055 * Math.pow(Math.min(1, n / 224), .62)).toFixed(4),                // 読点が多いページほど、腹が太る
+    owari: +(57 + 7 * (iki - 13) / 13).toFixed(2),                                         // 1息が長いページほど、まっすぐ下を向く
+    iri: +(44 - 2 * (iki - 13) / 13).toFixed(2)
   };
   const r = { v, n, k, iki: +iki.toFixed(2), ...Ten.michi(v) }; kioku.set(p.name, r); return r;
 }
@@ -75,8 +75,8 @@ const aki = p => { const h = p.hero, L = h.h1Lines, d = String(h.h1 || ''); retu
 const kumu = (mae, ato, ji, o) => `<span class="jk"><span class="mae">${tsumeru(mae, o).html}</span><span class="tou"><span class="tou-ji">${ji}</span>${chiisaiTen}</span><span class="ato"><span class="ato-n">${tsumeru(ato, o).html}</span></span></span>`;
 
 /* ---------- 面の割り ----------
-   面は、軸と、点の入りの高さの2本でしか割れない。左上・右上・左下・右下の順に、m 松葉・t 鴇・k 紙。
-   点の色は、右下の面で決まる（松葉の上では鴇、ほかでは松葉）。章の頭の面は、動かない点のまわりを、4分の1ずつ回る */
+   面は、軸と、点の入りの高さの2本でしか割れない。左上・右上・左下・右下の順に、m 松葉・t 生成り・k 紙。
+   点の色は、右下の面で決まる（松葉の上では紙の色、ほかでは松葉）。章の頭の面は、動かない点のまわりを、4分の1ずつ回る */
 export const MEN = {
   services: 'ttkk', 'closing-improvement': 'mtmt', 'jsox-ipo': 'tmtm', 'ipo-preparation': 'ttmm', 'consolidated-closing': 'tkkt', 'internal-audit': 'mkmk', 'lease-accounting': 'mmkk', 'outside-cfo': 'kkmm',
   'fraud-investigation': 'ktkt', aup: 'tktk', ai: 'kttk', online: 'kmmk', osaka: 'mkkm',
@@ -94,7 +94,7 @@ export const ookisa = (n, min = 18) => +Math.max(min, .64 * Math.sqrt(n)).toFixe
 export const tenTakasa = p => OOKISA[p.name] || ookisa((p.bunTen || (p.bunTen = honbun(p))).length);
 
 /* ---------- 巨大な点 ---------- */
-export const kigou = p => { const t = ten(p), k = Ten.michi({ saki: .06, hutori: .32, owari: 66, iri: 35 }); return `<svg class="kigou" aria-hidden="true" width="0" height="0"><symbol id="ten" viewBox="0 0 1100 1000" overflow="visible"><path d="${k.d}"/></symbol><symbol id="ten-o" viewBox="0 0 ${Math.ceil(t.haba * 1000)} 1000" overflow="visible"><path d="${t.d}"/></symbol></svg>`; };
+export const kigou = p => { const t = ten(p), k = Ten.michi({}); return `<svg class="kigou" aria-hidden="true" width="0" height="0"><symbol id="ten" viewBox="0 0 1100 1000" overflow="visible"><path d="${k.d}"/></symbol><symbol id="ten-o" viewBox="0 0 ${Math.ceil(t.haba * 1000)} 1000" overflow="visible"><path d="${t.d}"/></symbol></svg>`; };
 export const ookiiTen = (p, o = {}) => { const t = ten(p), g = o.tag || 'div'; return `<${g} class="oten" style="--hb:${t.haba.toFixed(4)}" data-v="${[t.v.hutori, t.v.owari, t.v.iri].join(' ')}" data-men="${o.men || 't'}" aria-hidden="true"><svg viewBox="0 0 ${Math.ceil(t.haba * 1000)} 1000"><use href="#ten-o"/></svg></${g}>`; };
 
 /* 題の長さ（em）。前半が左の余白から軸まで、後半が軸から右の余白までに、ちょうど入る大きさを CSS が決める

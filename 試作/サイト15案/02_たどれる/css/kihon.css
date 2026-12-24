@@ -2,7 +2,7 @@
 /* 1. もとになる値。間は 8 16 32 64 128 256（部品の内側だけ、あいだの 4 12 24 48 96 も使う）。
    左右の縁は画面の幅の20分の1。時間は 128 256 512 1024 ミリ秒。新しい数を足さない */
 :root{
-  --kuro:#050506; --oku:#0d0f13; --ji:#14161b; --hai:#4a4f59; --usu:#aeb4be; --shiro:#fff;
+  --kuro:#11131a; --oku:#0d0f13; --ji:#14161b; --hai:#4a4f59; --usu:#aeb4be; --shiro:#fff;
   --yuka:#fff; --kai1:#e4e8ee; --shita:#fff; --sen:#c2c8d1; --sen-k:#30343d;
   --ai:#0a4ea0; --ai-hi:#9cc3f5; --yon:#48598a; --aka:#b3261e;
   --rin:#5d6882; --heri:#b9bfca; --ho1:#8b93a1; --ho2:#a1a8b5;   /* 縁：黒い面の右下、床の段、凹みの左上、凹みの右下 */
@@ -611,7 +611,7 @@ html.is-menyu{overflow:hidden}.me{scrollbar-color:var(--rin) var(--kuro)}
 
 /* 11. 足。床の縁の下 */
 .as{position:relative;z-index:3;background:var(--kuro);color:var(--shiro);font:500 15px/26px var(--fo-hon)}
-.as::before{content:"";display:block;height:14px;background:linear-gradient(#fff,var(--heri) 30%,var(--rin))}
+.as::before{content:"";display:block;height:14px;background:linear-gradient(var(--yuka),var(--heri) 30%,var(--rin))}
 .as-hako{padding:96px max(20px,5vw) 48px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:64px 64px}
 .as a{color:inherit;text-decoration:none}
 .as a:hover{text-decoration:underline;text-underline-offset:.32em}
@@ -788,3 +788,4 @@ html:not(.js) .as-js{display:none}
 a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}
 /* 名がカードごとに付いている並びでは、列の合わない見出しの行を見せない */
 .b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.t-naka p{word-break:auto-phrase;text-wrap:pretty}

@@ -5,7 +5,7 @@
 @keyframes obi{from{transform:rotate(26deg);opacity:0}30%{opacity:1}to{transform:none}}
 html[data-ugoki=tomeru] .obi-m{animation:none}@media(prefers-reduced-motion:reduce){.obi-m{animation:none}}@media print{.z{background:none!important;color:#000!important;--sumi2:#444;--e-ji:#000;border-top:1px solid #000}.z :is(a,p,small,li,b,span,button){color:#000!important}.obi{display:none}.d-atama{--sumi2:#444!important;padding-top:70px!important}}
 @media(min-width:821px){.d-atama{padding-top:112px}}
-.d-atama{--sumi2:#BCC2CC;--sen:rgba(242,243,245,.3)}.d-atama .b-in{border-color:rgba(242,243,245,.5)}:is(.d-atama,.n,.z) :focus-visible{outline-color:#9CC7FF}
+.d-atama{font-weight:500}.d-atama :is(.d-michi,.d-label,.d-lead,.d-chosha){color:var(--ko-ji);font-weight:500}.d-atama{--sumi2:var(--ko-ji);--sen:rgba(242,243,245,.3)}.d-atama .b-in{border-color:rgba(242,243,245,.5)}:is(.d-atama,.n,.z) :focus-visible{outline-color:#9CC7FF}
 /* 黒い帯の上では、頭も黒いまま */
 html:not([data-menyu]):is(:not([data-okutta]),[data-kuro]) .a{background:var(--iro);color:var(--iro-ji);box-shadow:0 1px 0 rgba(242,243,245,.16)}
 html:not([data-menyu]):is(:not([data-okutta]),[data-kuro]) .a-soudan{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}

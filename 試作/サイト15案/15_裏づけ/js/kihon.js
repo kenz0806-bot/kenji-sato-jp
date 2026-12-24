@@ -10,7 +10,7 @@
   // ── 1コマごとの仕事。動いている物がある間だけ回す ─────────────
   const shigoto = new Set(); let mawari = 0, mae = 0;
   const koma = t => {
-    const dt = Math.min(.1, (t - mae) / 1000 || .016); mae = t;
+    const dt = Math.min(.5, (t - mae) / 1000 || .016); mae = t;
     for (const f of shigoto) if (f(dt) === false) shigoto.delete(f);
     mawari = shigoto.size ? requestAnimationFrame(koma) : 0;
   };

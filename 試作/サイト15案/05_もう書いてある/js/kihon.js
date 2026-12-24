@@ -134,7 +134,7 @@
     li.className = cls || ''; a.href = href; if (okuru) a.setAttribute('data-okuru', okuru); oru(s, dai); b.textContent = soe; c.className = 'o-nuki'; oru(c, nuki); a.append(s); if (soe) a.append(b); if (nuki) a.append(c); li.append(a);
     li.addEventListener('pointerenter', function () { eru([].indexOf.call(narabi.children, li)); }); a.addEventListener('focus', function () { eru([].indexOf.call(narabi.children, li)); }); return li;
   }
-  function jibun(q) { return gyou('contact.html#form', '近い一文がなければ、御社の言葉で。', '', q, 'o-bunrei', q); }      // 打った文を、そのままお問い合わせへ
+  function jibun(q) { return gyou('contact.html#form', '近い一文がなければ、貴社の言葉で。', '', q, 'o-bunrei', q); }      // 打った文を、そのままお問い合わせへ
   var ban = 0;
   function miseru(q) {
     var b = ++ban; q = q.trim(); kekka.hidden = !q; zen.hidden = !!q; if (!q) { narabi.replaceChildren(); kazu.textContent = ''; return; }

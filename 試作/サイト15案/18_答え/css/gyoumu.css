@@ -453,15 +453,11 @@
 .d-cta .b-saki .s-dai{font:700 var(--d4)/1.5 var(--min);letter-spacing:.02em;font-feature-settings:"palt";text-wrap:balance}
 @media(min-width:901px){.d-cta{max-width:none}}
 
-/* だれが決めるか。1文を大きく組み、このページでいちばん大きな「。」で閉じる */
-.s2:has(.g-kimeru)>.s-midashi{position:static}
-.g-kimeru{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;column-gap:var(--d2);max-width:none}
-.g-kimeru p{display:contents}
-.g-ki-omo{grid-column:1;grid-row:1;font:700 var(--d4)/1.52 var(--min);letter-spacing:.02em;font-feature-settings:"palt";max-width:16.5em;word-break:auto-phrase;text-wrap:balance;padding-bottom:.5em}
-.g-kimeru[data-nagai] .g-ki-omo{font-size:calc(var(--k)*2.3784);max-width:19em}
-.g-ki-soe{grid-column:1/-1;grid-row:2;margin-top:var(--d1)}
-.g-ki-maru{grid-column:2;grid-row:1;--m:var(--d8);margin:0!important}
-@media(min-width:901px){.d-lead .g-kimeru{--m:var(--d7)}.d-lead .g-ki-maru{--m:inherit}.s-naka>.g-kimeru{max-width:none!important;margin:var(--d5) 0 var(--d4) calc(var(--yoko) - var(--hidari));width:calc(100vw - var(--yoko)*2 - 24px)}}
+/* だれが決めるか。本文の大きさの1文を、小さな「。」で閉じる */
+.g-ki-soe{margin-top:var(--d1)}
+.g-kimeru{max-width:var(--hon);font:700 calc(var(--k)*1.1892)/1.8 var(--go);letter-spacing:.03em}
+.g-kimeru .tsubu{vertical-align:-.12em;margin:-.5em 0 -.5em .04em}
+.g-kimeru .g-ki-soe{margin-top:.3em;font-weight:500;letter-spacing:.02em}
 
 /* 支援の一覧。左の黒い物が、1つ読み終えるごとに閉じる */
 .g-dan{max-width:none}
@@ -536,9 +532,9 @@
 .g-bamen a:focus-visible .tsubu{background-position:100% 0}
 .r-sum{font:700 var(--d2)/1.75 var(--min);letter-spacing:.02em;font-feature-settings:"palt";word-break:auto-phrase}
 
-/* ════ 道具。磨いた黒の面と、白い鍵 ════ */
-.g-dougu{--hirata:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M12.6 3.4A7 7 0 1 0 16.6 7.4' fill='none' stroke='%23F7F9FA' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");--tojita:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='%23F7F9FA' stroke='%23F7F9FA' stroke-width='2.2'/%3E%3C/svg%3E");
-  position:relative;margin-top:var(--mae,var(--d5));padding:var(--d6) calc(var(--yoko) + 8px) var(--d5) var(--yoko);color:var(--ji-usui);background:linear-gradient(104deg,#fff0 58%,#ffffff0f 58.100%,#ffffff05 71%,#fff0 71.100%),linear-gradient(104deg,#fff0 73%,#ffffff0a 73.100%,#fff0 77%),linear-gradient(color-mix(in srgb,var(--kuro) 95%,#fff),var(--kuro) 22%,var(--kuro) 78%,color-mix(in srgb,var(--kuro) 96%,#fff));scroll-margin-top:0}
+/* ════ 道具。磨いた藍の面と、白い鍵 ════ */
+.g-dougu{--men:#0A1C3F;--hirata:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M12.6 3.4A7 7 0 1 0 16.6 7.4' fill='none' stroke='%23F7F9FA' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");--tojita:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7' fill='%23F7F9FA' stroke='%23F7F9FA' stroke-width='2.2'/%3E%3C/svg%3E");
+  position:relative;margin-top:var(--mae,var(--d5));padding:var(--d6) calc(var(--yoko) + 8px) var(--d5) var(--yoko);color:var(--ji-usui);background:linear-gradient(104deg,#fff0 58%,#ffffff0f 58.100%,#ffffff05 71%,#fff0 71.100%),linear-gradient(104deg,#fff0 73%,#ffffff0a 73.100%,#fff0 77%),linear-gradient(color-mix(in srgb,var(--men) 95%,#fff),var(--men) 22%,var(--men) 78%,color-mix(in srgb,var(--men) 96%,#fff));scroll-margin-top:0}
 .g-dougu ::selection{background:var(--ji-usui);color:var(--kuro)}
 .g-dougu :focus-visible{outline-color:var(--ji-usui)}
 .g-dougu a{--senk:#F7F9FA80}
@@ -601,7 +597,7 @@
   .g-san-soko{margin-left:calc(9em*.8409 + var(--d2))}.g-san-soko p{margin-right:auto}
   .g-dougu-san .g-san{margin-top:0}.g-dougu-san .g-san-dai{font-size:var(--d4)}
 }
-/* 不正調査では、黒い面を使わない。地の上に、静かに3行 */
+/* 不正調査では、藍の面を使わない。地の上に、静かに3行 */
 .g-dougu.g-shizuka{color:var(--kuro);background:none;padding-block:0}
 .g-shizuka :is(label,.g-san-soko p){color:var(--sumi)}
 .g-shizuka .g-san textarea,.g-shizuka .g-san textarea:is(:hover,:focus){color:var(--kuro);background:var(--ji-usui)}
@@ -786,7 +782,7 @@
 .g-fuwa[data-aru] picture{visibility:hidden}
 .g-nokori{font-weight:700}
 html:not(.js) .g-nokori{display:none}
-.g-hiyou{font-size:var(--ko);line-height:1.8;color:var(--sumi)}
+.g-hiyou{font-size:var(--ko);line-height:1.8;color:var(--sumi);text-wrap:balance}
 @media(min-width:901px){
   .g-kaku{display:grid;grid-template-columns:var(--hidari) minmax(0,1fr);align-items:start}
   [data-h=contact].h1gamen{position:sticky;top:0;height:max(640px,100svh);width:var(--hidari);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr);padding-right:var(--d4)}
@@ -804,10 +800,8 @@ html:not(.js) .g-nokori{display:none}
 
 /* ── スマホの本文 ─────────────────────── */
 @media(max-width:900px){
-  .g-kimeru{grid-template-columns:minmax(0,1fr)}
-  .g-ki-omo{font-size:var(--d3);padding-bottom:var(--d2)}
   .d-cta .b-saki .s-dai{font-size:var(--d3)}
-  .g-ki-maru{grid-column:1;grid-row:2;--m:var(--d7)}.g-ki-soe{grid-row:3;margin-top:var(--d2)}
+  .g-ki-soe{margin-top:var(--d2)}
   .g-nagare .koma{--kw:64px}
   [data-kata=kaidan] li{padding-left:calc((var(--i,0))*var(--d2))}
   [data-kata=kaidan] li:nth-child(2){--i:1}[data-kata=kaidan] li:nth-child(3){--i:2}
@@ -864,7 +858,7 @@ html:not(.js) .g-nokori{display:none}
   .g-en-na{margin:var(--d3) var(--yoko) 0}.g-en-na p{font:700 var(--d4)/1.2 var(--min)}
   .g-ryougawa .d-hon{padding-top:0}.g-kuwashiku{margin:var(--d3) var(--yoko) 0;font-weight:700}
   [data-h=contact].h1gamen{min-height:0;display:block;padding-bottom:0}
-  [data-h=contact] .q{padding-right:96px;--qk:var(--d2)}[data-h=contact] .a{padding:.7em 96px 0 0;font-size:var(--k);line-height:1.8}
+  [data-h=contact] .q{padding-right:96px;--qk:var(--d2)}[data-h=contact] .bun+.bun{margin-right:-96px}[data-h=contact] .a{padding:.7em 96px 0 0;font-size:var(--k);line-height:1.8}
   [data-h=contact] .g-hiyou{margin-top:.7em}
   [data-h=contact] .g-fuwa{position:absolute;width:88px;right:10px;top:88px}
   .g-nokori{display:none}
@@ -884,9 +878,9 @@ html:not(.js) .g-nokori{display:none}
   :is(.g-sen path,.g-terasu path,.g-wa1,.wa circle){stroke:CanvasText}:is(.g-men,.g-machi circle,.g-wamoji text){fill:CanvasText}
 }
 
-/* ── 紙に出す。頭の1枚は、題と問いと答えだけ。会議で答える3行は、黒い面を外して残す ──────────── */
+/* ── 紙に出す。頭の1枚は、題と問いと答えだけ。会議で答える3行は、藍の面を外して残す ──────────── */
 @media print{
-  .g-h .g-e,.g-h .h-shita,.g-fuwa,.g-nokori,.g-okuri,.g-tegoto,.tsubu,.g-san-soko,.g-dougu>:not(.g-san),.g-ki-maru,.g-itsu,.g-futatsu{display:none!important}
+  .g-h .g-e,.g-h .h-shita,.g-fuwa,.g-nokori,.g-okuri,.g-tegoto,.tsubu,.g-san-soko,.g-dougu>:not(.g-san),.g-itsu,.g-futatsu{display:none!important}
   .g-h.h1gamen{display:block!important}
   .g-h :is(.q,.a){position:static!important;writing-mode:horizontal-tb!important;width:120mm!important;max-width:none!important;padding:0!important}
   .g-h .q{font-size:26pt!important}.g-h .a{font-size:15pt!important;white-space:normal!important}
@@ -894,7 +888,6 @@ html:not(.js) .g-nokori{display:none}
   .g-dougu:not(:has(.g-san)){display:none!important}
   .g-san textarea{color:#000!important;background:none!important;padding:0!important;font-size:11pt!important}
   .g-san-gyou label{color:#000!important}.g-san-dai{font-size:14pt!important}
-  .g-ki-omo{font-size:14pt!important}
   .d-kanren :is(h2,h3),.s-midashi,.b-h{break-after:avoid}
   .g-dan summary::after{display:none}
   [data-h=about] .g-e,.g-ryougawa .g-e{display:block!important;position:static!important;height:auto!important;width:44mm!important;margin:8mm 0!important}

@@ -2,7 +2,7 @@
 import { JI, PAGE } from './ji.mjs';
 import { tsuzuki } from './kotoba.mjs';
 export const an = {
-  no: '02', na: 'たどれる', dai: tsuzuki, mie: '黒い立体の数字や漢字の穴をくぐり、白い床の本文へ下りるデザイン。',
+  no: '02', na: 'たどれる', dai: tsuzuki, mie: '大きな立体の数字や漢字の穴をくぐり、灰青の床の本文へ下りるデザイン。',
   themeColor: '#050506', bg: '#ffffff', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@11,900&family=Kaisei+Tokumin:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Old+Mincho:wght@500&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/horu.js', 'js/kihon.js']

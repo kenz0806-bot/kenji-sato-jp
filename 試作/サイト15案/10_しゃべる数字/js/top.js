@@ -65,9 +65,9 @@ new IntersectionObserver(E => { mieru = E[0].isIntersecting; if (mieru) okosu();
 d.addEventListener('ks:ugoki', e => { if (!e.detail) { u.classList.remove('is-yoru', 'is-mae'); u.style.removeProperty('--k'); u.style.removeProperty('--obi'); g.seishi(); g.tick(1e-6); } });
 
 // ── 頭の地の色を、いまの場面にそろえる
-const atama = $('[data-atama]'), IRO = { lemon: ['--lemon'], fuji: ['--fuji'], momo: ['--momo'], mint: ['--mint'], sora: ['--sora'], kami: ['--kami'], sumi: ['--sumi2'] }, bamen = $$('[data-ji]', $('#main'));
+const atama = $('[data-atama]'), IRO = { lemon: ['--lemon-a'], fuji: ['--fuji-a'], momo: ['--momo-a'], mint: ['--mint-a'], sora: ['--sora-a'], kami: ['--kami'], sumi: ['--sumi2'] }, bamen = $$('[data-ji]', $('#main'));
 let iro = '';
-function atamaIro() { const y = 58; let n = 'lemon'; for (const b of bamen) { const r = b.getBoundingClientRect(); if (r.top <= y && r.bottom > y) n = b.dataset.ji; } if (n === iro) return; iro = n; atama.style.setProperty('--ji', `var(${IRO[n][0]})`); atama.classList.toggle('is-yoru-ji', n === 'sumi' || n === 'fuji'); }
+function atamaIro() { const y = 58; let n = 'lemon'; for (const b of bamen) { const r = b.getBoundingClientRect(); if (r.top <= y && r.bottom > y) n = b.dataset.ji; } if (n === iro) return; iro = n; atama.style.setProperty('--ji', `var(${IRO[n][0]})`); atama.classList.toggle('is-yoru-ji', n === 'sumi'); }
 addEventListener('scroll', atamaIro, { passive: true }); atamaIro();
 
 // ── 代表のまわりへ、声が集まる

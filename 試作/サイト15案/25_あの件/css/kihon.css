@@ -1,8 +1,8 @@
 /* 全ページの土台。色と書体は、この上の10行だけで決まる */
 :root{
-  color-scheme:light;--ji:#FBF3F1;--sumi:#1D1B1A;--sumi2:#5E5755;--sen:#E4D2CD;--men:#FFFFFF;
-  --iro:#F0B8B0;--iro-ji:#1D1B1A;--sashi:#4A4846;--sashi-ji:#FFFFFF;--ashi:#5F5D5B;--ashi-ji:#FFFFFF;
-  --e-men:#F0B8B0;--e-ji:#1D1B1A;
+  color-scheme:light;--ji:#FCF5F6;--sumi:#1D1B1A;--sumi2:#5E5755;--sen:#E8D5DA;--men:#FFFFFF;
+  --iro:#F4BECA;--iro-ji:#1D1B1A;--sashi:#4A4846;--sashi-ji:#FFFFFF;--ashi:#5F5D5B;--ashi-ji:#FFFFFF;
+  --e-men:#F4BECA;--e-ji:#1D1B1A;
   --h:"M PLUS 1","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;--f:"M PLUS 1","Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;--su:Archivo,"M PLUS 1","Noto Sans CJK JP",sans-serif;--omo:800;--tsume:-.01em;
   --x:clamp(20px,5.6vw,112px);--a:68px;--kan:cubic-bezier(.2,.75,.2,1)
 }
@@ -94,7 +94,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tomeru] *::after{animation:none!important;transition:none!important}
 @media print{.a,.n,.d-mokuji,.d-tsugi,.z-retsu,.skip{display:none!important}.d-atama{background:none!important;color:#000;min-height:0}body{font-size:10.5pt;color:#000;background:#fff}details::details-content{content-visibility:visible;height:auto}}
 /* この案だけ */
-:root{--moyou:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 270'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.017' numOctaves='6' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .165 0 0 0 0 .16 1.15 0 0 0 -.4'/%3E%3CfeComposite in2='SourceGraphic' operator='in' result='m'/%3E%3CfeMerge%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode in='m'/%3E%3C/feMerge%3E%3C/filter%3E%3Cpath fill='%23703E3A' fill-opacity='.2' d='M12 98h748v16H12z'/%3E%3Cpath fill='%23703E3A' fill-opacity='.2' d='M182 192h578v8H182z'/%3E%3Cpath fill='%23703E3A' fill-opacity='.2' d='M352 254h408v6H352z'/%3E%3Cg filter='url(%23f)'%3E%3Cpath fill='%23999795' d='M0 0h760v98H0z'/%3E%3Cpath fill='%23CDCBC9' d='M0 0h760v13H0z'/%3E%3Cpath fill='%239E9C9A' d='M170 142h590v50H170z'/%3E%3Cpath fill='%23CFCDCB' d='M170 142h590v8H170z'/%3E%3Cpath fill='%23A3A19F' d='M340 236h420v18H340z'/%3E%3Cpath fill='%23D0CECC' d='M340 236h420v4H340z'/%3E%3C/g%3E%3Cg fill='%23605E5C'%3E%3Ccircle cx='44' cy='57' r='5'/%3E%3Ccircle cx='372' cy='57' r='5'/%3E%3Ccircle cx='700' cy='57' r='5'/%3E%3Ccircle cx='214' cy='170' r='3.4'/%3E%3Ccircle cx='560' cy='170' r='3.4'/%3E%3Ccircle cx='206' cy='80' r='2'/%3E%3Ccircle cx='521' cy='34' r='2'/%3E%3Ccircle cx='610' cy='74' r='1.6'/%3E%3Ccircle cx='118' cy='32' r='1.6'/%3E%3Ccircle cx='292' cy='28' r='1.3'/%3E%3Ccircle cx='268' cy='66' r='1.1'/%3E%3Ccircle cx='455' cy='82' r='1.7'/%3E%3Ccircle cx='83' cy='84' r='1.2'/%3E%3Ccircle cx='640' cy='30' r='1.2'/%3E%3Ccircle cx='334' cy='180' r='1.3'/%3E%3Ccircle cx='431' cy='162' r='1.1'/%3E%3Ccircle cx='668' cy='178' r='1.6'/%3E%3C/g%3E%3C/svg%3E") 100% 72px/clamp(200px,42vw,720px) auto no-repeat,linear-gradient(#D9D3D3,#E5C6C1 40%,#F0B8B0 76%)}
+:root{--moyou:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 270'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.017' numOctaves='6' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .165 0 0 0 0 .16 .5 0 0 0 -.18'/%3E%3CfeComposite in2='SourceGraphic' operator='in' result='m'/%3E%3CfeMerge%3E%3CfeMergeNode in='SourceGraphic'/%3E%3CfeMergeNode in='m'/%3E%3C/feMerge%3E%3C/filter%3E%3Cpath fill='%23A2607A' fill-opacity='.16' d='M12 98h748v16H12z'/%3E%3Cpath fill='%23A2607A' fill-opacity='.16' d='M182 192h578v8H182z'/%3E%3Cpath fill='%23A2607A' fill-opacity='.16' d='M352 254h408v6H352z'/%3E%3Cg filter='url(%23f)'%3E%3Cpath fill='%23B9BEC9' d='M0 0h760v98H0z'/%3E%3Cpath fill='%23E6E8EE' d='M0 0h760v13H0z'/%3E%3Cpath fill='%23BDC2CC' d='M170 142h590v50H170z'/%3E%3Cpath fill='%23E8EAF0' d='M170 142h590v8H170z'/%3E%3Cpath fill='%23C2C6D0' d='M340 236h420v18H340z'/%3E%3Cpath fill='%23EAECF1' d='M340 236h420v4H340z'/%3E%3C/g%3E%3C/svg%3E") 100% 72px/clamp(200px,42vw,720px) auto no-repeat,linear-gradient(#ECE8EE,#F2D3DB 40%,#F4BECA 76%)}
 .d-atama{--sumi2:#4F4846}.n-sagasu{grid-template-columns:minmax(0,1fr)}.n-sagasu input{width:100%;min-width:0}
 /* 頭：道しるべ・題・書き手・図のあいだを、いつも空ける */
 .d-atama{padding-top:clamp(86px,7vw,104px)}
@@ -168,3 +168,4 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
 .h-reki:has(time){white-space:nowrap}
 /* 前に「PDF」の札がある行は、後ろの札を出さない */
 a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}
+[data-p=contact] .d-atama::before{background:none}[data-p=contact] .d-atama{min-height:0}

@@ -59,7 +59,7 @@
 .dz-n:hover::before, .dz-n[data-tsukami]::before { opacity: 1; }
 .dz-zu[data-ugokasu] .dz-n:not([data-tsukami])::before { opacity: 0; }
 .dz-ran { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; margin-top: 12px; }
-.dz-ku { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 42px; background: var(--shiro) url(../img/shiro.webp) 0 0 / 640px; padding: 24px calc(var(--r) * 1.5) 0; gap: 0 24px; box-shadow: -14px 0 0 0 var(--midori), 14px 0 0 0 var(--beni); }
+.dz-ku { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 42px; background: var(--shiro); padding: 24px calc(var(--r) * 1.5) 0; gap: 0 24px; box-shadow: -14px 0 0 0 var(--midori), 14px 0 0 0 var(--beni); }
 .dz-ku + .dg-kekka { background-position: 0 -120px; }
 .dz-ku li { position: relative; display: grid; align-content: space-between; gap: 4px; padding-top: 14px; font-size: 15px; line-height: 1.5; border-top: 4px solid transparent; }
 .dz-ku li b { font-weight: 400; font-size: 24px; line-height: 1.3; }

@@ -3,8 +3,8 @@ import { ICHIBUN, SOUDAN, YOIN } from './kotoba.mjs';
 import { tsumeru } from './tsume.mjs';
 export const an = {
   no: '30', na: '要するに', dai: ICHIBUN,
-  mie: '珊瑚色の大きな鋼の面が画面の上から静かに下りてきて、字でいっぱいの1枚の紙が横へ延び、磨いた鋼の板になって「要するに、が言える。」と読める。',
-  themeColor: '#F08A90', bg: '#EFF1F3', colorScheme: 'light',
+  mie: '明るい桃色の大きな面が画面の上から静かに下りてきて、字でいっぱいの1枚の紙が横へ延び、鋼の板になって「要するに、が言える。」と読める。',
+  themeColor: '#FFCAC6', bg: '#EFF1F3', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700&family=Murecho:wght@500;700;900&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/nobe.js', 'js/kihon.js'],
 };

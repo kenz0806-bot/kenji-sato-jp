@@ -64,27 +64,28 @@ vec3 heya(vec3 d,float tsuya){
   k+=(1.-smoothstep(.8,1.2,r.x))*(1.-smoothstep(.9,1.1,r.y))*.7;
   return c+k*tsuya*vec3(1.,1.01,1.03);
 }
-// 棒1本の色
-vec3 bouiro(int i,vec3 d,vec4 v,float fu){
+// 棒1本の色。木の肌に、先の近くへ朱の帯を1本。kire は、平らな切り口を見ているとき
+vec3 bouiro(int i,vec3 d,vec4 v,float fu,float kire){
   vec3 u=uB[i].xyz-uA[i].xyz;float l=length(u);u/=l;
   vec3 w=normalize(u*dot(d,u)-d);float r=length(v.xyz),x=min(r/RR,1.);
-  vec3 n=uM*(v.xyz/max(r,1e-5)*x+w*sqrt(1.-x*x)),e=uM*d;
-  float g=.5+.5*dot(n,HI),z=smoothstep(.146,.134,(1.-v.w)*l);
-  vec3 c=mix(vec3(.500,.530,.600),vec3(1.),smoothstep(.08,.70,g));
-  c=mix(c,mix(vec3(.66,.06,.28),vec3(1.,.36,.56),smoothstep(.05,.85,g)),z);
-  return (c+pow(max(dot(reflect(e,n),HI),0.),22.)*.30)*fu;
+  vec3 n=uM*(kire>.5?(v.w>.5?u:-u):v.xyz/max(r,1e-5)*x+w*sqrt(1.-x*x)),e=uM*d;
+  float g=.5+.5*dot(n,HI),s=(1.-v.w)*l,z=smoothstep(.050,.060,s)*(1.-smoothstep(.098,.108,s));
+  vec3 c=mix(vec3(.650,.500,.340),vec3(1.,.925,.790)-.05*fract(float(i)*.618),smoothstep(.0,.68,g));
+  c=mix(c,mix(vec3(.55,.12,.05),vec3(.925,.365,.215),smoothstep(.05,.85,g)),z);
+  return (c+pow(max(dot(reflect(e,n),HI),0.),22.)*.08)*fu;
 }
 // 光の道と棒。手前の2本までを重ねる。返すのは、色と、うしろが見える割合
 vec4 bou(vec3 p,vec3 d,float tm,float w){
-  float ta=1e5,tb=1e5;int ia=-1,ib=-1;vec4 va=vec4(0.),vb=vec4(0.);
+  float ta=1e5,tb=1e5;int ia=-1,ib=-1;vec4 va=vec4(0.),vb=vec4(0.);vec2 ca=vec2(0.),cb=ca;   // ca・cb：切り口のふちと、切り口を見ているか
   for(int i=0;i<uN;i++){
-    vec3 u=uB[i].xyz-uA[i].xyz,q=p-uA[i].xyz;float g=dot(d,u),c=dot(u,u),e=dot(d,q),h=dot(u,q),s=clamp((h-g*e)/max(c-g*g,1e-5),0.,1.),t=g*s-e;
+    vec3 u=uB[i].xyz-uA[i].xyz,q=p-uA[i].xyz;float g=dot(d,u),c=dot(u,u),e=dot(d,q),h=dot(u,q),m=max(c-g*g,1e-5),s=(h-g*e)/m,t=g*s-e,l=sqrt(c);
     vec3 v=q+d*t-u*s;float r=dot(v,v);if(r>(RR+w)*(RR+w)||t<0.||t>tm+RR)continue;
-    t-=sqrt(max(RR*RR-r,0.));if(t<ta){tb=ta;ib=ia;vb=va;ta=t;ia=i;va=vec4(v,s);}else if(t<tb){tb=t;ib=i;vb=vec4(v,s);}
+    float k=sqrt(max(RR*RR-r,0.)*c/m),z=s-g*k/c,y=clamp(z,0.,1.);vec2 j=vec2(smoothstep(-w,w,(min(s,1.-s)+abs(g)*k/c)*l),step(w*.4,abs(y-z)*l));if(j.x<=0.)continue;
+    t+=min(abs(y-z)*c/max(abs(g),1e-4),k*2.)-k;if(t<ta){tb=ta;ib=ia;vb=va;cb=ca;ta=t;ia=i;va=vec4(v,y);ca=j;}else if(t<tb){tb=t;ib=i;vb=vec4(v,y);cb=j;}
   }
   vec4 c=vec4(0.,0.,0.,1.);
-  if(ia>=0){float k=1.-smoothstep(RR-w,RR+w,length(va.xyz));c=vec4(bouiro(ia,d,va,1.-.13*clamp((ta-.3)/1.3,0.,1.))*k,1.-k);}
-  if(ib>=0&&c.a>.01){float k=1.-smoothstep(RR-w,RR+w,length(vb.xyz));c.rgb+=bouiro(ib,d,vb,.86-.10*clamp((tb-.3)/1.3,0.,1.))*k*c.a;c.a*=1.-k;}
+  if(ia>=0){float k=(1.-smoothstep(RR-w,RR+w,length(va.xyz)))*ca.x;c=vec4(bouiro(ia,d,va,1.-.13*clamp((ta-.3)/1.3,0.,1.),ca.y)*k,1.-k);}
+  if(ib>=0&&c.a>.01){float k=(1.-smoothstep(RR-w,RR+w,length(vb.xyz)))*cb.x;c.rgb+=bouiro(ib,d,vb,.86-.10*clamp((tb-.3)/1.3,0.,1.),cb.y)*k*c.a;c.a*=1.-k;}
   return c;
 }
 // 角の線。芯は細く、まわりにうっすら。hi は、その線の明るさ

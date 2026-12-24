@@ -21,7 +21,7 @@ window.Katami = async o => {
   y += 14; kaku(FU[1], X, y, `700 24px ${MU}`, AKA); y += 56; for (const l of LT) { kaku(l, X, y, `400 33px ${MU}`, SUMI); y += 56; }
   // いちばん下
   kaku(TOI, X - 2, 1228, `800 46px ${MU}`, SUMI, '-.9px'); kaku(NA, X, 1280, `700 26px ${MU}`, USU);
-  const sen = (x, y1, w, h) => { c.save(); c.shadowColor = 'rgba(52,58,72,.34)'; c.shadowBlur = 16; c.shadowOffsetY = 12; const q = c.createLinearGradient(0, y1, 0, y1 + h); for (const [a, b] of [[0, '#C9CDD6'], [.28, '#FFF'], [.54, '#FFF'], [1, '#AEB4C0']]) q.addColorStop(a, b); c.fillStyle = q; c.beginPath(); c.roundRect(x, y1, w, h, h / 2); c.fill(); c.restore(); const p = c.createLinearGradient(0, y1, 0, y1 + h); for (const [a, b] of [[0, '#D43A6E'], [.3, '#FF6E9A'], [.56, '#F0437B'], [1, '#A91B4C']]) p.addColorStop(a, b); c.fillStyle = p; c.beginPath(); c.roundRect(x, y1, 58, h, h / 2); c.fill(); };
+  const sen = (x, y1, w, h) => { c.save(); c.shadowColor = 'rgba(52,58,72,.34)'; c.shadowBlur = 16; c.shadowOffsetY = 12; const q = c.createLinearGradient(0, y1, 0, y1 + h); for (const [a, b] of [[0, '#CDB083'], [.28, '#F7EACF'], [.54, '#F1DFBB'], [1, '#B8945F']]) q.addColorStop(a, b); c.fillStyle = q; c.beginPath(); c.roundRect(x, y1, w, h, 1.5); c.fill(); c.restore(); const p = c.createLinearGradient(0, y1, 0, y1 + h); for (const [a, b] of [[0, '#C23E26'], [.3, '#F07F5E'], [.56, '#DC4C2C'], [1, '#992C17']]) p.addColorStop(a, b); c.fillStyle = p; c.beginPath(); c.rect(x + 21, y1, 20, h); c.fill(); };
   sen(X, 1142, W - X * 2, 9);
   // 番号の上に、筒を1本。字は、面ごとに割れる
   if (o.T && o.T.yoi && window.Furu) {

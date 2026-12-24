@@ -20,7 +20,7 @@
       x.setTransform(z, 0, 0, z, 0, 0); x.fillStyle = '#000'; x.fillRect(0, 0, s.W, s.H); x.globalCompositeOperation = 'lighter'; t.setTransform(.25, 0, 0, .25, 0, 0); t.fillStyle = '#f00'; t.fillRect(0, 0, s.W, s.H);
       const hako = r => ({ x: r.left - q.left, y: r.top - q.top, w: r.width, h: r.height });
       o.kaku({
-        x, t, tani, hako: el => hako(el.getBoundingClientRect()),
+        x, t, tani, yo: m.i.yo, hako: el => hako(el.getBoundingClientRect()),
         // el の字を、1字ずつ、見えている場所に刷る
         moji(el, iro, g = x, dx = 0, dy = 0, futo = 0) {
           const k = getComputedStyle(el), w = D.createTreeWalker(el, NodeFilter.SHOW_TEXT), r = D.createRange(); g.font = `${k.fontWeight} ${k.fontSize} ${k.fontFamily}`; g.textAlign = 'left'; const a = g.measureText('国').fontBoundingBoxAscent || parseFloat(k.fontSize) * .88; let n = 0, i = 0;
@@ -95,7 +95,7 @@
 
   // ── 最初の画面 ─────────────────────────
   const TEN = [.46, .76, 1.06], AT = [[.1685, -.72], [.13, -.5], [.148, -.14]];
-  const hikari = (W, H) => { const tate = H > W, n = tate ? [.93, .37] : [.88, .475], w = (tate ? .56 : .37) * W, d = n[0] * W * (tate ? .60 : .60) + n[1] * H * .5; return { hi1: [...n, d - w * .5, d + w * .5], hi2: [tate ? 6 : 9, d + w * .08, (tate ? 8 : 14), 1] }; };
+  const hikari = (W, H) => { const tate = H > W, n = tate ? [.93, .37] : [.88, .475], w = (tate ? 1.5 : 1.12) * W, d = n[0] * W * .66 + n[1] * H * .5; return { hi1: [...n, d - w * .5, d + w * .5], hi2: [(tate ? .34 : .26) * W, d, 8, 0] }; };
   const sumu = () => { const b = $('.t-sumu', copy).firstChild, r = D.createRange(), q = hero.getBoundingClientRect(), fs = ji(); r.setStart(b, 0); r.setEnd(b, 1); const h = r.getBoundingClientRect(), n = $('.t-sumu', copy).getBoundingClientRect(); return { x: h.left - q.left, y: n.top - q.top + (n.height - 1.448 * fs) / 2 + 1.16 * fs, fs }; };
   const soko = k => {
     const { x, t, tani } = k, q = hero.getBoundingClientRect(), fs = ji(), r = D.createRange();
@@ -105,15 +105,16 @@
       while (c = w.nextNode()) for (let i = 0; i < c.data.length; i++) { const j = JI[c.data[i]]; if (!j) continue; r.setStart(c, i); r.setEnd(c, i + 1); const X = r.getBoundingClientRect().left - q.left, nuru = (d, iro) => { x.save(); x.translate(X, y); x.scale(fs / 1000, fs / 1000); x.fillStyle = iro; x.fill(new Path2D(d)); x.restore(); };
         if (j.d) { nuru(j.d, '#f00'); j.s.forEach((s, a) => { nuru(s, '#0f0'); t.fillStyle = `rgb(255,${Math.round(TEN[a] / 6.375 * 255)},0)`; const u = [[-20, -850, 310, 232], [-20, -618, 310, 216], [-20, -402, 310, 480]][a]; t.fillRect(X + u[0] / 1000 * fs, y + u[1] / 1000 * fs, u[2] / 1000 * fs, u[3] / 1000 * fs); }); } else nuru(j, '#f00'); }
     }
+    ['.t-shita', '.t-hyou'].forEach((n, i) => { const e = $(n, hero), h = e && k.hako(e); k.yo.set(h && h.w ? [h.x + h.w / 2, h.y + h.h / 2, h.w / 2, h.h / 2] : [-9999, 0, 0, 0], i * 4); });
     // 水の上にあるものの影
-    t.globalCompositeOperation = 'lighter'; const dx = 17 * tani, dy = 25 * tani; for (const [a, b] of [[-3, 0], [3, 0], [0, -4], [0, 4], [0, 0]]) k.moji($('.t-kaki', hero), 'rgba(0,0,255,.085)', t, dx + a, dy + b); const bo = k.hako($('.bo', hero)); for (let a = 0; a < 5; a++) { t.fillStyle = 'rgba(0,0,255,.10)'; t.fillRect(bo.x + dx - a * 2 + 4, bo.y + dy - a * 2 + 4, bo.w + a * 4 - 8, bo.h + a * 4 - 8); } t.globalCompositeOperation = 'source-over';
+    t.globalCompositeOperation = 'lighter'; const dx = 17 * tani, dy = 25 * tani; const bo = k.hako($('.bo', hero)); for (let a = 0; a < 5; a++) { t.fillStyle = 'rgba(0,0,255,.10)'; t.fillRect(bo.x + dx - a * 2 + 4, bo.y + dy - a * 2 + 4, bo.w + a * 4 - 8, bo.h + a * 4 - 8); } t.globalCompositeOperation = 'source-over';
     // 表
     const toki = (p, s) => { t.fillStyle = `rgb(${Math.round(s * 6)},0,0)`; t.fillRect(p.x - 12, p.y, p.w + 24, p.h); }, G = $$('.t-hyou p', hero); let ato = null;
-    G.forEach((p, i) => { const h = k.hako(p), kei = p.classList.contains('hy-kei'), chuu = p.classList.contains('hy-chuu'); toki(h, kei ? 6.9 : chuu ? .9 : .9 + i * .39); for (const e of p.children.length ? p.children : [p]) k.moji(e, '#00f', x, 0, 0, .4);
-      if (kei) { t.fillRect(h.x - 12, h.y - 6, h.w + 24, 8); x.fillStyle = '#00f'; x.fillRect(h.x, h.y, h.w, 1); const y = h.y + h.h; x.fillRect(h.x, y - 4, h.w, 1); x.fillRect(h.x, y - 1, h.w, 1); ato = () => { const g = t.createLinearGradient(h.x, 0, h.x + h.w, 0); g.addColorStop(0, 'rgb(45,0,0)'); g.addColorStop(1, 'rgb(51,0,0)'); t.fillStyle = g; t.fillRect(h.x - 4, y - 8, h.w + 8, 12); }; } }); if (ato) ato();
+    G.forEach((p, i) => { const h = k.hako(p), kei = p.classList.contains('hy-kei'), chuu = p.classList.contains('hy-chuu'); toki(h, kei ? 1.6 : chuu ? .1 : .1 + i * .1); for (const e of p.children.length ? p.children : [p]) k.moji(e, '#00f', x, 0, 0, .4);
+      if (kei) { t.fillRect(h.x - 12, h.y - 6, h.w + 24, 8); x.fillStyle = '#00f'; x.fillRect(h.x, h.y, h.w, 1); const y = h.y + h.h; x.fillRect(h.x, y - 4, h.w, 1); x.fillRect(h.x, y - 1, h.w, 1); ato = () => { const g = t.createLinearGradient(h.x, 0, h.x + h.w, 0); g.addColorStop(0, 'rgb(10,0,0)'); g.addColorStop(1, 'rgb(12,0,0)'); t.fillStyle = g; t.fillRect(h.x - 4, y - 8, h.w + 8, 12); }; } }); if (ato) ato();
   };
   const hajimeru = () => {
-    const shirushi = v => { R.dataset.mizu = v; }, s = suiban(hero, $('.t-e', hero), { kaku: soko, hikari, shirushi, yure: .05, koma(s, h) { s.m.i.shiro = (.03 + .048 * nare(h, .4, 1.2)) * (1 - nare(h, 1.35, 2.7)); s.m.i.machi = s.sumi ? 10 * nare(h, 9, 11) : -99; if (!s.sumi && h > 1.7) { s.sumi = 1; s.m.wasureru(); s.te = Math.max(s.te, s.t); } } });
+    const shirushi = v => { R.dataset.mizu = v; }, s = suiban(hero, $('.t-e', hero), { kaku: soko, hikari, shirushi, yure: .05, koma(s, h) { s.m.i.shiro = (.03 + .048 * nare(h, .4, 1.2)) * (1 - nare(h, 1.35, 2.7)); s.m.i.machi = s.sumi ? 10 * nare(h, 4.5, 6) : -99; if (!s.sumi && h > 1.3) { s.sumi = 1; s.m.wasureru(); s.te = Math.max(s.te, s.t); } } });
     if (!s) return false; const z = sumu(); s.hajime = s.t; s.te = s.t + 1.2;
     AT.forEach((a, i) => s.otosu.push({ x: z.x + a[0] * z.fs, y: z.y + a[1] * z.fs, t: s.t + TEN[i], raku: RAKU, mie: [6.5, 7.5, 9.5][i], r: [13, 14, 17][i], a: [74, 84, 128][i] }));
     s.aketa = () => { s.aketa = null; shirushi('ari'); window.__ready = true; }; s.m.susumu(.001); s.m.egaku(); s.aketa(); s.okiru();
@@ -135,9 +136,9 @@
   const ochiru = t => [0, 1, 2].map(i => { const k = t - .42 - i * .3; return k < 0 ? { ochi: k > -.42 ? -k / .42 : 0 } : { kata: hasami(k / .17, .001, 1), yure: Math.exp(-k * 5.5) * Math.sin(k * 27), wa: k < 3 ? k : -1 }; });
   for (const e of $$('.t-ji')) {
     const ch = e.dataset.ji; if (!window.JI || !JI[ch]) continue; e.innerHTML = sen(ch); const g = $('g', e), c = D.createElement('canvas'); let t = -1, id = 0, mt = 0;
-    const kaku = v => { const n = Math.round(e.clientWidth * 1.4 * DO()); if (!n) return; if (c.width !== n) c.width = c.height = n; if (Shizuku.utsusu(ch, c, { kei: 1000 / 9, kami: KAMI }, ochiru(v))) { if (!c.isConnected) e.append(c); g.style.opacity = 0; } };
+    const kaku = v => { const n = Math.round(e.clientWidth * 1.4 * DO()); if (!n) return; if (c.width !== n) c.width = c.height = n; if (Shizuku.utsusu(ch, c, { kei: 1000 / 9, kami: KAMI, koi: .75 }, ochiru(v))) { if (!c.isConnected) e.append(c); [...g.children].forEach((s, i) => { s.style.opacity = .2 + .8 * nare(v, .56 + i * .3, .92 + i * .3); }); c.style.opacity = 1 - nare(v, 1.3, 2.1); } };
     const io = new IntersectionObserver(v => { if (!v[v.length - 1].isIntersecting || t >= 0) return; if (!window.Shizuku || !Shizuku.ari()) { io.disconnect(); return; } t = 0; if (!ugoku()) { t = 9; kaku(9); return; }
-      g.style.opacity = 0; const h = performance.now(), koma = n => { t = (n - h) / 1000; kaku(Math.max(0, t)); if (t < 4.2) id = requestAnimationFrame(koma); }; id = requestAnimationFrame(koma); }, { threshold: .55 }); io.observe(e);
+      [...g.children].forEach(s => { s.style.opacity = .2; }); const h = performance.now(), koma = n => { t = (n - h) / 1000; kaku(Math.max(0, t)); if (t < 2.6) id = requestAnimationFrame(koma); }; id = requestAnimationFrame(koma); }, { threshold: .55 }); io.observe(e);
     e.shizuku = v => { t = v; cancelAnimationFrame(id); kaku(v); }; new ResizeObserver(() => { clearTimeout(mt); mt = setTimeout(() => t > 4 && kaku(9), 150); }).observe(e);
   }
   // 最初の画面が落ちついてから、空いた時間に先に用意しておく

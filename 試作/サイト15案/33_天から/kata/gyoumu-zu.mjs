@@ -38,7 +38,7 @@ export const ZU = {
   // そのほかの支援：物が、線の先に下がる。線の長さは、名前の字数
   'services#other': (h, H, p) => {
     const L = [...h.matchAll(/<li><a href="([\w-]+)\.html[^"]*"[^>]*><span class="s-dai">([\s\S]*?)<\/span><\/a><\/li>/g)], n = L.map(m => ji(m[2])), a = Math.min(...n), z = Math.max(...n); let i = 0;
-    const E = { 'consolidated-closing': 'hako3', 'lease-accounting': 'kagi5', 'internal-audit': 'sagefuri', 'outside-cfo': 'isu', aup: 'futou', ai: 'jabara' };
+    const E = { 'consolidated-closing': 'hako3', 'lease-accounting': 'kagi5', 'internal-audit': 'sagefuri', 'outside-cfo': 'kaban', aup: 'futou', ai: 'jabara' };
     return h.replace(/<ul class="b-saki r-services">([\s\S]*?)<\/ul>/, (_, u) => `<ul class="b-saki r-services g-tsurushi">${u.replace(/<li><a href="([\w-]+)(\.html)/g, (m, na, x) => `<li style="--o:${R((n[i++] - a) / (z - a))};--e:url(../img/ko/${E[na] || 'nimotsu'}.webp)"><a href="${na}${x}`)}</ul>`);
   },
   // 確かめる項目の数だけの線が、1点に集まる

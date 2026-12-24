@@ -10,7 +10,7 @@
   --sen:rgb(var(--sumi-0)/.16);                 /* 髪の毛ほどの線 */
   --kage:62 72 138;                             /* 影の色 */
   --awa:#dfe3ef;                                /* 影の淡い面（紙の裏、縮図の地） */
-  --kuro:#14151c;                               /* 黒い紙。お問い合わせだけに使う */
+  --kuro:#343a76; --kuro-1:#404788; --kuro-3:#292e60; /* 藍の紙。お問い合わせだけに使う */
 
   /* 字の大きさ：同じ1つの字を、遠くへ置いていったときの見かけ */
   --t2:72px; --t3:48px; --t4:36px; --t6:24px; --t8:18px; --t9:16px; --t11:13px;
@@ -108,19 +108,19 @@ a[data-soto]::after{content:"";display:inline-block;width:.62em;height:.62em;mar
 .chiisai .atama{height:56px}
 .chiisai .atama-en{height:0;opacity:0}
 
-/* ── 4. 黒い紙（お問い合わせ）。どの画面でも1枚だけ ───────────── */
-.kuro{position:fixed;right:var(--a4);bottom:var(--a4);z-index:50;display:flex;flex-direction:column;justify-content:flex-end;width:200px;aspect-ratio:1.7;padding:0 0 16px 20px;color:#fff;text-decoration:none;view-transition-name:kuro;
-  background:#17181f;
-  box-shadow:inset 1px 1px 0 rgb(255 255 255/.13),inset -1px -1px 0 rgb(0 0 0/.5),2px 5px 8px -3px rgb(24 28 64/.4),12px 26px 38px -14px rgb(34 40 92/.42),28px 60px 90px -26px rgb(40 48 110/.38);
+/* ── 4. 藍の紙（お問い合わせ）。どの画面でも1枚だけ ───────────── */
+.kuro{position:fixed;right:0;bottom:var(--a6);z-index:50;display:flex;align-items:baseline;gap:14px;padding:9px 20px 11px;color:#fff;text-decoration:none;view-transition-name:kuro;
+  background:var(--kuro);
+  box-shadow:inset 1px 1px 0 rgb(255 255 255/.13),inset -1px -1px 0 rgb(0 0 0/.18),2px 5px 8px -3px rgb(24 28 64/.4),12px 26px 38px -14px rgb(34 40 92/.42),28px 60px 90px -26px rgb(40 48 110/.38);
   transition:transform var(--m3) var(--tomari),box-shadow var(--m3) var(--tomari),opacity var(--m2),visibility var(--m2)}
-.kuro::before{content:"";position:absolute;inset:1px;z-index:-1;background:radial-gradient(120% 130% at 12% 0,#262833 0,#181921 46%,#111218 100%)}
+.kuro::before{content:"";position:absolute;inset:1px;z-index:-1;background:radial-gradient(120% 130% at 12% 0,var(--kuro-1) 0,var(--kuro) 46%,var(--kuro-3) 100%)}
 .kuro b{font:800 19px/1.4 var(--mincho);font-feature-settings:"palt"}
-.kuro-soe{font-size:13px;line-height:1.5;color:#c9cddd}
-.chiisai .kuro{width:140px;padding:0 0 11px 14px}.chiisai .kuro b{font-size:17px}.chiisai .kuro-soe{display:none}
-.kuro:hover,.kuro:focus-visible{transform:translate(-5px,-10px) scale(1.05);text-decoration:none;
-  box-shadow:inset 1px 1px 0 rgb(255 255 255/.16),inset -1px -1px 0 rgb(0 0 0/.5),4px 10px 14px -6px rgb(24 28 64/.34),22px 46px 60px -18px rgb(34 40 92/.4),44px 92px 120px -34px rgb(40 48 110/.4)}
+.kuro-soe{display:none;font-size:13px;line-height:1.5;color:#d3d7ea}
+.chiisai .kuro{padding:9px 16px 11px}.chiisai .kuro b{font-size:17px}
+.kuro:hover,.kuro:focus-visible{transform:translate(-4px,-5px) scale(1.04);text-decoration:none;
+  box-shadow:inset 1px 1px 0 rgb(255 255 255/.16),inset -1px -1px 0 rgb(0 0 0/.18),4px 10px 14px -6px rgb(24 28 64/.34),22px 46px 60px -18px rgb(34 40 92/.4),44px 92px 120px -34px rgb(40 48 110/.4)}
 .kuro:active{transform:translate(0,2px) scale(.965);transition-duration:.07s;
-  box-shadow:inset 1px 1px 0 rgb(255 255 255/.1),inset -1px -1px 0 rgb(0 0 0/.5),1px 2px 4px -1px rgb(24 28 64/.5),4px 9px 14px -6px rgb(34 40 92/.45)}
+  box-shadow:inset 1px 1px 0 rgb(255 255 255/.1),inset -1px -1px 0 rgb(0 0 0/.18),1px 2px 4px -1px rgb(24 28 64/.5),4px 9px 14px -6px rgb(34 40 92/.45)}
 .kuro:focus-visible{outline-color:var(--sumi)}
 .kuro.shimau{opacity:0;visibility:hidden;transform:scale(1.12)}
 /* 書いている間は、狭い画面では紙をしまう */
@@ -159,7 +159,7 @@ html:not(.js) .sagasu,html:not(.js) .zentai-toji,html:not(.js) .zentai-zu{displa
 .zu-kami.atari i{transform:translate(-18px,-42px) scale(1.09);box-shadow:0 0 0 2.4px rgb(var(--sumi-0)/.6),14px 32px 36px -8px rgb(var(--kage)/.42),60px 130px 130px -30px rgb(var(--kage)/.66)}
 .zu-kami.naka{opacity:.94}.zu-kami.tooi{opacity:.16}
 .zu-kami.yonda i::after{content:"";position:absolute;right:0;top:0;width:64px;height:64px;background:linear-gradient(45deg,#c2c9e2 50%,var(--kukan) 50%);box-shadow:-4px 7px 9px -2px rgb(var(--kage)/.35)}
-.zu-kami i.zu-kuro{background:#14151c radial-gradient(120% 130% at 12% 0,#2a2c38 0,#181921 50%,#111218 100%);box-shadow:9px 20px 24px -8px rgb(34 40 92/.5),24px 56px 66px -20px rgb(34 40 92/.45)}
+.zu-kami i.zu-kuro{background:var(--kuro) radial-gradient(120% 130% at 12% 0,var(--kuro-1) 0,var(--kuro) 50%,var(--kuro-3) 100%);box-shadow:9px 20px 24px -8px rgb(34 40 92/.5),24px 56px 66px -20px rgb(34 40 92/.45)}
 .zu-dai{position:absolute;left:56%;right:var(--a3);bottom:var(--a3);min-height:4.6em;font:800 var(--t6)/1.5 var(--mincho);font-feature-settings:"palt";text-wrap:balance}
 .js .zu-dai{opacity:0;transition:opacity var(--m1)}.js.ake .zu-dai{opacity:1;transition:opacity var(--m2) .45s}
 .zu-dai small{display:block;font:400 14px/1.7 var(--gothic);color:var(--usuzumi)}
@@ -339,7 +339,7 @@ h4.b-h{font-size:var(--t9)}
 /* 終わり */
 .d-kanren{padding-top:var(--a1)}
 .d-kanren .s-midashi{margin-bottom:var(--a4)}
-.d-cta{position:relative;margin:var(--a1) 0 0;padding:var(--a4);max-width:640px;aspect-ratio:1.7;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--a9);color:#fff;background:radial-gradient(120% 130% at 12% 0,#262833 0,#181921 46%,#111218 100%);box-shadow:inset 1px 1px 0 rgb(255 255 255/.13),8px 18px 26px -10px rgb(24 28 64/.4),28px 64px 90px -26px rgb(40 48 110/.42)}
+.d-cta{position:relative;margin:var(--a1) 0 0;padding:var(--a4);max-width:640px;aspect-ratio:1.7;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--a9);color:#fff;background:radial-gradient(120% 130% at 12% 0,var(--kuro-1) 0,var(--kuro) 46%,var(--kuro-3) 100%);box-shadow:inset 1px 1px 0 rgb(255 255 255/.13),8px 18px 26px -10px rgb(24 28 64/.4),28px 64px 90px -26px rgb(40 48 110/.42)}
 .d-cta .b-h,.d-cta h2,.d-cta strong{font:800 var(--t6)/1.6 var(--mincho);font-feature-settings:"palt";margin:0}
 .d-cta a{text-decoration-color:rgb(255 255 255/.5)}
 .d-cta .b-chu,.d-cta small,.d-cta .s-soe{color:#c9cddd}
@@ -398,9 +398,9 @@ h4.b-h{font-size:var(--t9)}
 .f-ate{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:8px}
 .f-ate>a{display:inline-flex;align-items:center;min-height:48px;font-size:var(--t8);font-weight:500}
 
-/* お問い合わせのページだけ、紙が黒い */
-[data-shurui="soudan"] .m{color:#f3f4f8;background:radial-gradient(90% 1100px at 10% 0,#23252f 0,#181921 52%,#131419 100%);view-transition-name:kuro;box-shadow:inset 1px 1px 0 rgb(255 255 255/.12),12px 26px 38px -14px rgb(34 40 92/.42),30px 70px 110px -30px rgb(40 48 110/.45)}
-[data-shurui="soudan"] .m{--usuzumi:#b9bed2;--sen:rgb(255 255 255/.22)}
+/* お問い合わせのページだけ、紙が藍 */
+[data-shurui="soudan"] .m{color:#f3f4f8;background:radial-gradient(90% 1100px at 10% 0,var(--kuro-1) 0,var(--kuro) 52%,var(--kuro-3) 100%);view-transition-name:kuro;box-shadow:inset 1px 1px 0 rgb(255 255 255/.12),12px 26px 38px -14px rgb(34 40 92/.42),30px 70px 110px -30px rgb(40 48 110/.45)}
+[data-shurui="soudan"] .m{--usuzumi:#c9cee4;--sen:rgb(255 255 255/.22)}
 [data-shurui="soudan"] .m a{text-decoration-color:rgb(255 255 255/.45)}
 [data-shurui="soudan"] .m ::selection{background:#5a628c;color:#fff}
 [data-shurui="soudan"] .m :focus-visible{outline-color:#fff}
@@ -467,8 +467,7 @@ html:active-view-transition-type(yoko)::view-transition-new(kami){animation-name
   .d-atama{padding-top:32px}
   .d-atama::after{--kb:.17;top:calc(var(--a3)*-1)}
   .d-michi ol{max-width:62%}
-  .kuro{right:12px;bottom:12px;width:122px;padding:0 0 9px 12px}.kuro b{font-size:16px}.kuro-soe{display:none}
-  .chiisai .kuro{width:106px;padding:0 0 8px 10px}.chiisai .kuro b{font-size:14px}
+  .kuro,.chiisai .kuro{bottom:12px;padding:10px 14px 12px}.kuro b,.chiisai .kuro b{font-size:16px}
   .js .ichiran,.ichiran{grid-template-columns:minmax(0,1fr)}
   .js .ichi-services,.js .ichi-journal{grid-row:auto}
   .js .zentai-moji{padding:var(--a6) 20px var(--a1)}
@@ -502,7 +501,7 @@ html:active-view-transition-type(yoko)::view-transition-new(kami){animation-name
 }
 /* 背の低い画面（スマホを横に倒したとき）は、黒い紙を小さく */
 @media (max-height:520px) and (max-width:1100px){.zentai-zu{height:68svh}}
-@media (max-height:520px) and (min-width:761px){.kuro,.chiisai .kuro{right:12px;bottom:12px;width:122px;padding:0 0 9px 12px}.kuro b,.chiisai .kuro b{font-size:16px}.kuro-soe{display:none}.atama{height:56px}}
+@media (max-height:520px) and (min-width:761px){.kuro,.chiisai .kuro{bottom:12px;padding:10px 14px 12px}.kuro b,.chiisai .kuro b{font-size:16px}.atama{height:56px}}
 
 /* ── 12. 印刷（A4） ────────────────────────── */
 @media print{

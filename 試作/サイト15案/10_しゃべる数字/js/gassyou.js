@@ -7,7 +7,7 @@
 //     yuka  … 電卓のあとに描く床（省ける）
 //   g.resize()       … 大きさが変わったとき
 //   g.tick(dt)       … dt 秒ぶん進めて描く。まだ動くなら true
-//   g.hajime()       … 45 に寄った所から始めて、引いて、まわりが笑って、12台が順にしゃべる
+//   g.hajime()       … 45 に寄った所から始めて、45 のままゆっくり引く。桃の1台がしゃべって、まわりが笑う
 //   g.hikuMade()     … 引きはじめるまでの秒。引きはじめたあとは、負の数
 //   g.mae(i)         … i 番を前へ出して、しゃべらせる（-1 で全員もどる）。言い終わると、まわりが小さく笑う
 //   g.warau(o)       … 笑う。o.nozoku 笑わない1台、o.n 拍の数、o.tsuyo 強さ
@@ -66,7 +66,7 @@ export const NARABI = {
   ] },
 };
 
-const PAD = 14, HAKU = .19, KABE = '#DDBB1E', MA = [.46, .4, .35, .3, .26, .22, .2, .18, .16, .62];   // MA … 次の1台がしゃべりだすまでの秒
+const PAD = 14, HAKU = .19, KABE = '#E8CC58', HIKU = 1.9;   // KABE … 床に落ちる影　HIKU … 寄った所から引き終えるまでの秒
 
 // ── 窓の言葉：16×16 の点の字を、横につないで1つの形にする
 const hankaku = c => /[ -~]/.test(c);
@@ -97,7 +97,7 @@ function kotobaKumu(d, kotoba) {
 
 export function gassyou(canvas, { basho, narabi, yuka }) {
   const ctx = canvas.getContext('2d'); let B, N, dpr = 1, O = [], V = [0, 0], toki = 0, yotei = [], maeNo = -1, ugoku = true;
-  const cam = { d: 0, v: 0, d0: 0, yuku: false }, me = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
+  const cam = { d: 0, t: 0, d0: 0, yuku: false }, me = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
 
   // 桁ごとに、画素を全部つないだ形。横の窓は右の桁から、縦の窓は上の桁から
   const ketaGoto = (G, tate) => { const M = new Map(); for (const g of G) if (/^[a-g]$/.test(g.na)) M.set(g.keta, (M.get(g.keta) || '') + g.d); return [...M].sort((a, b) => tate ? a[0] - b[0] : b[0] - a[0]).map(q => new Path2D(q[1])); };
@@ -261,7 +261,7 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
     toki += dt; let on = false;
     for (let i = 0; i < yotei.length; i++) if (yotei[i].t <= toki) { const f = yotei.splice(i--, 1)[0].f; f(); }
     if (yotei.length) on = true;
-    if (cam.yuku) { if (bane(cam, 'd', 'v', 0, 34, 8.3, dt)) on = true; else cam.yuku = false; }
+    if (cam.yuku) { on = true; const t = cam.t = Math.min(1, cam.t + dt / HIKU); cam.d = 1 - (1 - cam.d0) ** (1 - t * t * (3 - 2 * t)); if (t === 1) cam.yuku = false; }
     if (bane(me, 'x', 'vx', me.tx, 40, 10, dt)) on = true; if (bane(me, 'y', 'vy', me.ty, 40, 10, dt)) on = true;
     for (const o of O) {
       if (bane(o, 'm', 'mv', o.mt, 150, 17, dt)) on = true; if (bane(o, 'n', 'nv', o.nt, 190, 15, dt)) on = true; if (bane(o, 'h', 'hv', 0, 260, 15, dt)) on = true; if (bane(o, 'o', 'ov', o.ot, 900, 38, dt)) on = true;
@@ -280,19 +280,15 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
     if (on || ugoku) { ugoku = false; kaku(); } return on;
   }
 
-  // 寄る → 引く → まわりが笑う → 12台が順にしゃべる → 静かに数字へもどる
+  // 寄る → 45 のまま引く → 桃の1台がしゃべる → まわりが笑う。まわりの台は、触れるまで数字のまま
   function hajime({ yoru = true } = {}) {
     yotei = []; toki = 0; O.forEach(o => { o.mode = 'kazu'; o.t = o.m = o.mv = o.mt = o.n = o.nv = o.nt = o.h = o.hv = o.b = o.bt = o.bv = 0; o.w = -1; }); maeNo = -1; waratta = -9;
-    cam.d = yoru ? cam.d0 : 0; cam.v = 0; cam.yuku = false; const a = yoru ? .5 : .3; let t = a + (yoru ? 1.42 : .7);
-    ato(a, () => { iu(O[0], { te: .034, ts: .3 }); if (yoru) O[0].hv = 0; }); hikuT = yoru ? B.W < 700 ? .8 : .86 : 0; if (yoru) ato(hikuT, () => { cam.yuku = true; });
-    ato(t, () => { if (maeNo < 0) warau({ nozoku: 0 }); }); t += 1.34;
-    const semai = B.W < 700;                                  // せまい画面では、まわりの台の字が小さすぎて読めない。数字のまま、まん中の1台だけがしゃべる
-    for (let i = 1; i < O.length; i++) { const o = O[i]; if (!semai) ato(t, () => { iu(o); if (maeNo < 0) { o.nt = 1; ato(.42, () => { o.nt = 0; }); } }); t += MA[i - 1] || 0; }
-    t += 3; O.slice().sort((x, y) => y.p.oku - x.p.oku).forEach((o, i) => ato(t + i * .09, () => { if (maeNo !== o.i) modosu(o); })); ugoku = true;
+    cam.d = yoru ? cam.d0 : 0; cam.t = 0; cam.yuku = false; hikuT = yoru ? .35 : 0; if (yoru) ato(hikuT, () => { cam.yuku = true; });
+    const a = yoru ? hikuT + HIKU + .15 : .3; ato(a, () => iu(O[0], { te: .001, ts: .3 })); ato(a + .9, () => { if (maeNo < 0) warau({ nozoku: 0 }); }); ugoku = true;
   }
   function mae(i) {
     if (i === maeNo) return; const m = O[maeNo]; maeNo = i;
-    if (m) { m.mt = 0; ato(.9, () => { if (maeNo !== m.i) modosu(m); }); }
+    if (m) { m.mt = 0; ato(.9, () => { if (m.i && maeNo !== m.i) modosu(m); }); }
     if (i >= 0) { O[i].mt = 1; iu(O[i]); ato(.95, () => { if (maeNo === i && toki - waratta > 2.6) warau({ nozoku: i, n: 2, tsuyo: .6 }); }); } ugoku = true;
   }
   return {

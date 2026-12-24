@@ -3,7 +3,7 @@
   'use strict';
   const R = document.documentElement, H = document.querySelector('.t-hero');
   if (!H) { window.__ready = true; return; }
-  const TOKI = [0, 500, 1300, 2100], OWARI = 3000;      // 段ごとの、点く時刻（ミリ秒）
+  const TOKI = [0, 500, 900, 1500], OWARI = 2400;      // 段ごとの、点く時刻（ミリ秒）
   let r = 0, t0 = 0;
   const dan = n => { if (H.dataset.akari !== String(n)) H.dataset.akari = n; };
   const yameru = () => { cancelAnimationFrame(r); r = 0; window.__ready = true; };
@@ -15,7 +15,7 @@
   if (tomaru) { dan(3); window.__ready = true; }
   else {
     dan(0);
-    const e = Promise.all([...H.querySelectorAll('.t-e img')].map(i => i.decode().catch(() => {}))), m = new Promise(k => setTimeout(k, 1200));
+    const e = Promise.all([...H.querySelectorAll('.t-e img')].map(i => i.decode().catch(() => {}))), m = new Promise(k => setTimeout(k, 600));
     Promise.race([e, m]).then(() => { if (H.dataset.akari === '0' && !window.__ready) r = requestAnimationFrame(() => { t0 = performance.now(); koma(); }); });
   }
 })();

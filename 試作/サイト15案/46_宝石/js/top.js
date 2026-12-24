@@ -10,7 +10,7 @@
     // 境目：名前・列・下へ動かしたときの仕訳・上へ動かしたときの仕訳
     const S = [['流動資産と固定資産の境目', 0, '（借）現金預金　（貸）土地', '（借）機械装置　（貸）現金預金'], ['流動負債と固定負債の境目', 1, '（借）長期借入金　（貸）1年内返済予定の長期借入金', '（借）短期借入金　（貸）長期借入金'], ['固定負債と純資産の境目', 1, '（借）退職給付費用　（貸）退職給付引当金', '（借）新株予約権付社債　（貸）資本金'], ['いちばん上のふち', 2, '（借）買掛金　（貸）現金預金', '（借）商品　（貸）買掛金'], ['いちばん下のふち', 2, '（借）売掛金　（貸）売上高', '（借）給料手当　（貸）現金預金']]
       .map(([na, r, shita, ue]) => ({ na, r, bun: [shita, ue], e: mei('div', 'h-sakai', { role: 'slider', tabindex: 0, 'aria-orientation': 'vertical', 'aria-label': na, 'data-r': r }), p: 0, v: 0, g: 0 }));
-    const shiwake = mei('p', 'h-shiwake', { 'aria-live': 'polite' }); for (const s of S) waku.append(s.e); const soe = mei('p', 'h-soe'); soe.textContent = '境目を引くと、色の割合が変わります。'; waku.append(shiwake, soe);
+    const shiwake = mei('p', 'h-shiwake', { 'aria-live': 'polite' }); for (const s of S) waku.append(s.e); waku.append(shiwake);
     // 境目を d だけ動かす（下へが正）。どの石も8%より小さくしない。動いたぶんを返す
     const ZEN = I.ZEN, SAI = .08, ugokasu = (j, d) => {
       const v = K.v, T = K.zentai(), m = Math.ceil(T * SAI), ku = (lo, hi) => { d = Math.round(kiru(d, Math.min(0, lo), Math.max(0, hi))) || 0; };
@@ -35,17 +35,17 @@
       const P = {}; for (const L of [['ca', 'fa'], ['cl', 'fl', 'eq']]) { let a = 100; for (const n of L) a -= P[n] = Math.floor(v[n] / zentai * 100); for (const n of [...L].sort((i, j) => v[j] / zentai * 100 % 1 - v[i] / zentai * 100 % 1).slice(0, a)) P[n]++; }
       const T = [[P.fa, `流動資産${P.ca}%、固定資産${P.fa}%`], [P.fl, `流動負債${P.cl}%、固定負債${P.fl}%`], [P.eq, `固定負債${P.fl}%、純資産${P.eq}%`], [zen, `左右とも${zen}`], [200 - zen, `左右とも${zen}`]];
       S.forEach((s, i) => { s.e.style.transform = `translateY(${(y[i] - k.k.y).toFixed(1)}px)`; if (s.t !== T[i][1]) { s.t = T[i][1]; s.e.setAttribute('aria-valuemin', 0); s.e.setAttribute('aria-valuemax', 200); s.e.setAttribute('aria-valuenow', T[i][0]); s.e.setAttribute('aria-valuetext', T[i][1]); } });
-      soe.style.transform = shiwake.style.transform = `translateY(${(k.y1 - k.k.y + (YOKO.matches ? 12 : 3)).toFixed(1)}px)`;
+      shiwake.style.transform = `translateY(${(k.y1 - k.k.y + (YOKO.matches ? 12 : 3)).toFixed(1)}px)`;
     }; K.egaku(true);
     // 光は、指やマウスのある方に
     const hikaru = (x, y) => { if (!ugoki() || S.some(s => s.tsukami) || K.shigoto.has('ha')) return; const r = waku.getBoundingClientRect(); K.hikari(kiru((x - r.left - r.width / 2) / (r.width * .72), -1.5, 1.5), kiru((y - r.top - r.height / 2) / (r.height * .72), -1.5, 1.5)); };
-    hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') hikaru(e.clientX, e.clientY); }); hero.addEventListener('pointerleave', () => ugoki() && K.hikari(.84, -.54));
+    hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') hikaru(e.clientX, e.clientY); }); hero.addEventListener('pointerleave', () => ugoki() && K.hikari(...I.HI));
     waku.addEventListener('touchmove', e => hikaru(e.touches[0].clientX, e.touches[0].clientY), { passive: true }); waku.addEventListener('touchstart', e => hikaru(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
     // すべり込み → そろう → 光る → 色が落ちる
     const HAIRI = YOKO.matches ? [['shita', .2, .92], ['shita', .52, .86], null, ['ue', .34, .8], ['migi', .46, .84], ['shita', .6, .9]] : [['hidari', .2, .86], ['hidari', .44, .86], null, ['migi', .3, .84], ['migi', .46, .84], ['migi', .6, .9]];
     const owari = () => { K.shigoto.clear(); K.zure = K.zure.map(() => [0, 0]); K.aka = K.otosu = K.nobi = 1; K.obi = [-3, .2, 0]; K.egaku(true); };
     if (ugoki() && scrollY < innerHeight * .6) { K.cv.style.visibility = 'hidden'; K.junbi.then(() => { K.cv.style.visibility = ''; K.hairu(HAIRI, () => K.tooru()); }); } else K.junbi.then(owari);
-    D.addEventListener('ks:ugoki', () => { if (!ugoki()) { K.hi = K.ht = [.84, -.54]; owari(); } }); K.owari = owari; K.hairi = HAIRI; hero.kumi = K;
+    D.addEventListener('ks:ugoki', () => { if (!ugoki()) { K.hi = K.ht = [...I.HI]; owari(); } }); K.owari = owari; K.hairi = HAIRI; hero.kumi = K;
     // 触れたとき、つかめる所に短い線を出す
     let sen = 0; const sawaru = () => { waku.setAttribute('data-sawaru', ''); clearTimeout(sen); sen = setTimeout(() => waku.removeAttribute('data-sawaru'), 1500); }; waku.addEventListener('pointerenter', sawaru); waku.addEventListener('pointerdown', sawaru);
   }
@@ -65,9 +65,9 @@
     RA.forEach(r => r.addEventListener('change', () => { t = +r.value; iro(); if (K) K.tsukiKaeru(t); shimau(); }));
     const hajime = () => { if (K) return; const r = RA.find(x => x.checked); if (r) t = +r.value; iro(); miru(false); K = new Kumi($('#i-e'), iw, { tsuki: t, wari: w, naga: k => { if (innerWidth > 900) return k.k.h * .44; const r = Math.hypot(...k.hi) || .001; return Math.min(70, 27 / (Math.max(.05, -k.hi[1] / r) * (.25 + .75 * Math.min(r, 1.4)))); } }); ba.kumi = K; if (ugoki()) { K.aka = .8; K.otosu = K.nobi = 0; K.v = { ca: 5000, fa: 5000, ka: 0, cl: 3334, fl: 3333, eq: 3333 }; } K.junbi.then(() => { K.egaku(true); if (!ugoki()) return; let mita = false; new IntersectionObserver((e, o) => { if (!mita && e[e.length - 1].isIntersecting) { mita = true; o.disconnect(); K.wariai(w); K.tooru(); } }, { threshold: .55 }).observe(iw); }); };
     new IntersectionObserver((e, o) => { if (e[e.length - 1].isIntersecting) { o.disconnect(); hajime(); } }, { rootMargin: '500px' }).observe(ba); iro();
-    ba.addEventListener('pointermove', e => { if (!K || !ugoki() || e.pointerType !== 'mouse') return; const r = iw.getBoundingClientRect(); K.hikari(kiru((e.clientX - r.left - r.width / 2) / (r.width * .72), .22, 1.5), kiru((e.clientY - r.top - r.height / 2) / (r.height * .72), -1.5, 1.5)); }); ba.addEventListener('pointerleave', () => K && ugoki() && K.hikari(.84, -.54));
+    ba.addEventListener('pointermove', e => { if (!K || !ugoki() || e.pointerType !== 'mouse') return; const r = iw.getBoundingClientRect(); K.hikari(kiru((e.clientX - r.left - r.width / 2) / (r.width * .72), .22, 1.5), kiru((e.clientY - r.top - r.height / 2) / (r.height * .72), -1.5, 1.5)); }); ba.addEventListener('pointerleave', () => K && ugoki() && K.hikari(...I.HI));
     iw.addEventListener('touchmove', e => { if (!K || !ugoki()) return; const r = iw.getBoundingClientRect(), f = e.touches[0]; K.hikari(kiru((f.clientX - r.left - r.width / 2) / (r.width * .5), -1.5, 1.5), kiru((f.clientY - r.top - r.height / 2) / (r.height * .5), -1.5, 1.5)); }, { passive: true });
-    D.addEventListener('ks:ugoki', () => { if (K && !ugoki()) { K.shigoto.clear(); K.hi = K.ht = [.84, -.54]; K.v = { ...w }; K.r = null; K.z = K.zai(t); K.men = I.iro(TSUKI[t].men); K.men2 = null; K.hiraki = 0; K.aka = K.otosu = K.nobi = 1; K.obi = [-3, .2, 0]; K.egaku(true); } });
+    D.addEventListener('ks:ugoki', () => { if (K && !ugoki()) { K.shigoto.clear(); K.hi = K.ht = [...I.HI]; K.v = { ...w }; K.r = null; K.z = K.zai(t); K.men = I.iro(TSUKI[t].men); K.men2 = null; K.hiraki = 0; K.aka = K.otosu = K.nobi = 1; K.obi = [-3, .2, 0]; K.egaku(true); } });
 
     // 1枚の絵にする（数字は載せない）
     const mai = $('#i-mai'), osu = $('#i-ichimai'), ie = $('#i-mai-e'); let mae = '';
@@ -81,7 +81,7 @@
       g.fillStyle = T.ji; g.textBaseline = 'alphabetic'; g.font = `500 38px ${F}`; g.fillText(b, hx, 1342); g.font = `400 25px ${F}`; g.fillText(d, hx, 1392);
       return new Promise(ok => c.toBlob(ok, 'image/png'));
     };
-    const hira = (g, i) => { const m = Math.min(i.w, i.h), D4 = [.09, .09, .32], C = [['#121A33', .1], ['#FFFFFF', .14], ['#121A33', .2], ['#FFFFFF', .3]]; let x = i.x, y = i.y, w = i.w, h = i.h; g.fillStyle = i.z.c; g.fillRect(x, y, w, h); D4.forEach((p, n) => { const d = p * m, P = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], Q = [[x + d, y + d], [x + w - d, y + d], [x + w - d, y + h - d], [x + d, y + h - d]]; for (let j = 0; j < 4; j++) { const [q, a] = C[(j + n * 3) % 4]; g.globalAlpha = a; g.fillStyle = q; g.beginPath(); for (const z of [P[j], P[(j + 1) % 4], Q[(j + 1) % 4], Q[j]]) g.lineTo(...z); g.fill(); } g.globalAlpha = 1; x += d; y += d; w -= 2 * d; h -= 2 * d; }); };
+    const hira = (g, i) => { const m = Math.min(i.w, i.h), D4 = [.09, .09, .32], C = [['#0E1530', .1], ['#FFFFFF', .14], ['#0E1530', .2], ['#FFFFFF', .3]]; let x = i.x, y = i.y, w = i.w, h = i.h; g.fillStyle = i.z.c; g.fillRect(x, y, w, h); D4.forEach((p, n) => { const d = p * m, P = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], Q = [[x + d, y + d], [x + w - d, y + d], [x + w - d, y + h - d], [x + d, y + h - d]]; for (let j = 0; j < 4; j++) { const [q, a] = C[(j + n * 3) % 4]; g.globalAlpha = a; g.fillStyle = q; g.beginPath(); for (const z of [P[j], P[(j + 1) % 4], Q[(j + 1) % 4], Q[j]]) g.lineTo(...z); g.fill(); } g.globalAlpha = 1; x += d; y += d; w -= 2 * d; h -= 2 * d; }); };
     osu.addEventListener('click', async () => { if (osu.disabled) return; osu.disabled = true; try { const b = await egaku(); if (mae) URL.revokeObjectURL(mae); ie.src = mae = URL.createObjectURL(b); ie.alt = `${t}月の色の面に、四角い石を組み合わせた絵。下に「佐藤健司がいれば、決算を、見せたくなる。」`; await ie.decode().catch(() => {}); mai.showModal(); } finally { osu.disabled = false; } });
     mai.addEventListener('click', e => { if (e.target === mai) mai.close(); }); mai.addEventListener('close', () => osu.focus({ preventScroll: true }));
   }

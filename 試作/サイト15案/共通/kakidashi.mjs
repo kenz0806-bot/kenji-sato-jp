@@ -4,6 +4,7 @@
 // 中身：naiyou/（正本）、見た目：<案>/kata/bubun.mjs（頭・メニュー・足）と <案>/kata/kata.mjs（下層の中身）
 import { rogoIreru } from './rogo.mjs';
 import { hondanaIreru } from './hondana.mjs';
+import { iikae } from './iikae.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -40,7 +41,11 @@ const hodoku = html => { const tsumi = [{ ko: 0, on: [] }], nuku = []; let m; TA
 const FUDA = /(<a\b[^>]*)(>(?:(?!<\/?a\b)[^])*<\/a>(?:<\/(?:span|strong|em|b|small|cite)>)*)(?=[）」』】〉》、。，．・])/g;
 const ON = 'o-n{display:contents!important;white-space:nowrap}';
 const fudaToji = html => { const h = html.replace(FUDA, '$1 data-ts$2'); return h === html ? h : h.replace(ON, () => ON + 'a[data-ts]:is([data-pdf],[data-soto])::after{display:inline!important}'); };
-const orenai = html => { const i = html.indexOf('<body'); return html.slice(0, i) + hodoku(html.slice(i).replace(JSOX, m => m[0] === '<' ? m : `<o-n>${m}</o-n>`).replace(OWARI, (z, _, bun, ato, tag) => owari(z, bun, ato, tag))); };
+const orenai = html => { const i = html.indexOf('<body'); return html.slice(0, i) + hodoku(bunsetsu(html.slice(i)).replace(JSOX, m => m[0] === '<' ? m : `<o-n>${m}</o-n>`).replace(OWARI, (z, _, bun, ato, tag) => owari(z, bun, ato, tag))); };
+// お問い合わせの頭の2文と、入力欄の案内は、言葉の途中で折れないように、文節ごとに印を付ける（「|」の所だけで折れる）
+const ORE_BUN = ['いまの状況を、|正確な言葉にして|お返しします。', '（30〜60分・|オンライン）に、|費用は|いただいて|おりません。', '一文でも|構いません|（5〜4,000文字）。', '関係者の|氏名は|書かずに|お送りください。'];
+const ORE_ME = new RegExp('<(script|style|svg|textarea|title|option)\\b[^>]*>[^]*?<\\/\\1>|<[^>]*>|' + ORE_BUN.map(b => b.replaceAll('|', '')).join('|').replace(/[()]/g, '\\$&'), 'g');
+const bunsetsu = html => html.replace(ORE_ME, m => m[0] === '<' ? m : ORE_BUN.find(b => b.replaceAll('|', '') === m).split('|').map(x => `<o-n>${x}</o-n>`).join('<wbr>'));
 const yomu = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const L = x => x || [];
 
@@ -88,6 +93,7 @@ const P = {};
 for (const f of fs.readdirSync(path.join(NAIYOU, 'pages')).filter(f => f.endsWith('.json')).sort()) {
   const p = yomu(path.join(NAIYOU, 'pages', f)); if (p.raw !== undefined) continue;
   p.name = p.name || f.replace(/\.json$/, ''); if (p.hero && !p.hero.kire && p.hero.h1Kire) p.hero.kire = p.hero.h1Kire; P[p.name] = p;
+  if (p.name === 'contact') for (const s of L(p.sections)) for (const b of L(s.blocks)) for (const r of L(b.fields)) if (L(r.hint).length > 1) r.hint.reverse();   // 迎える文を先に、書かないでほしい物を後に
 }
 // 相談の文例68（お問い合わせの正本から）。k は飛び先の名（#ask-close の ask-close）、l 札、m 見出し、b 文、s もとの分類
 const BUN = (() => { const o = []; if (P.contact) JSON.stringify(P.contact.sections, (k, v) => { if (v && v.type === 'form') L(v.ask).forEach(x => o.push({ k: x.hash, l: text(x.label), m: text(x.subject).replace(/^ご相談：/, ''), b: text(x.body), s: x.kind || x.key })); return v; }); return o; })();
@@ -211,9 +217,9 @@ async function main() {
   // 共通の部品とデータを写す
   for (const d of ['js', 'data', 'css', 'img']) fs.mkdirSync(path.join(dir, d), { recursive: true });
   fs.copyFileSync(path.join(KOKO, 'kyotsu.js'), path.join(dir, 'js/kyotsu.js'));
-  fs.writeFileSync(path.join(dir, 'data/bunrei.json'), JSON.stringify(BUN));
-  fs.writeFileSync(path.join(dir, 'data/kankei.json'), JSON.stringify(KANKEI));
-  fs.writeFileSync(path.join(dir, 'data/sagasu.json'), JSON.stringify(sakuin()));
+  fs.writeFileSync(path.join(dir, 'data/bunrei.json'), iikae(JSON.stringify(BUN)));
+  fs.writeFileSync(path.join(dir, 'data/kankei.json'), iikae(JSON.stringify(KANKEI)));
+  fs.writeFileSync(path.join(dir, 'data/sagasu.json'), iikae(JSON.stringify(sakuin())));
   for (const f of fs.readdirSync(path.join(KOKO, 'img'))) if (!fs.existsSync(path.join(dir, 'img', f))) fs.copyFileSync(path.join(KOKO, 'img', f), path.join(dir, 'img', f));
   const naosu = s => linkNaosu(s);
   const anCss = fs.readdirSync(path.join(dir, 'css')).filter(f => f.endsWith('.css')).map(f => fs.readFileSync(path.join(dir, 'css', f), 'utf8')).join('\n');
@@ -229,13 +235,13 @@ async function main() {
       ireru('head', head(p, an, H, an.css, an.js)); if (bubun.atama) ireru('atama', naosu(bubun.atama(p, H))); if (bubun.menyu) ireru('menyu', naosu(bubun.menyu(p, H))); if (bubun.ashi) ireru('ashi', naosu(bubun.ashi(p, H)));
       const reiNai = []; for (const r of ['stock', 'control', 'ipo']) { const k = nai.length; ireru('rei-' + r, naosu(H.rei(r))); if (nai.length > k) { nai.pop(); if (!t.includes(`id="example-${r}"`)) reiNai.push('rei-' + r); } }
       t = t.replace(/<html\b[^>]*>/, m => { const c = /\sclass="[^"]*"/.exec(m); return `<html${zokusei(p, an)}${c ? c[0] : ''}>`; });
-      t = rogoIreru(t, dir, true); fs.writeFileSync(f, t); kaita++; if (nai.length) dame.push('index.html に目印が無い：' + nai.join('、'));
+      t = rogoIreru(t, dir, true); fs.writeFileSync(f, iikae(t)); kaita++; if (nai.length) dame.push('index.html に目印が無い：' + nai.join('、'));
       if (reiNai.length) dame.push(`【お願い】トップの3つの業務の中に、「ご相談の例」の目印を1つずつ置く：${reiNai.map(r => `<!--kata:${r}--><!--/kata:${r}-->`).join(' ')}（決算・開示＝stock、内部統制＝control、IPO＝ipo）。いまのトップにある例3つで、下層の記事から #example-stock・#example-control が指されている。中身は道具が入れる。ふだんは題の1行だけが見え、押すと開く。見た目は .t-rei で、この案の世界に合わせる（使い方.md の2）`);
       continue;
     }
     let naka, ue, naka2, shita; try { naka = (kata.page ? kata.page(p, H) : null) ?? H.main(p); ue = bubun.atama ? naosu(bubun.atama(p, H)) : ''; naka2 = bubun.menyu ? naosu(bubun.menyu(p, H)) : ''; shita = bubun.ashi ? naosu(bubun.ashi(p, H)) : ''; } catch (e) { dame.push(`${n}：${decodeURIComponent(e.stack.split('\n').slice(0, 3).join(' ').replace(/file:\/\/\S*\//g, '')).slice(0, 260)}`); continue; }
     const t = `<!DOCTYPE html>\n<html${zokusei(p, an)}>\n<head>\n${head(p, an, H, css, js)}\n</head>\n<body>\n<a class="skip" href="#main">本文へ</a>\n<span id="top"></span>\n${ue}\n<main id="main" class="m m-${p.shurui}">\n${naosu(naka)}\n</main>\n${naka2}\n${shita}\n</body>\n</html>\n`;
-    fs.writeFileSync(path.join(dir, n + '.html'), fudaToji(orenai(zuIreru(hondanaIreru(rogoIreru(t, dir), dir, n), anCss, an.no)))); kaita++;
+    fs.writeFileSync(path.join(dir, n + '.html'), iikae(fudaToji(orenai(zuIreru(hondanaIreru(rogoIreru(t, dir), dir, n), anCss, an.no))))); kaita++;
   }
   // 担当への知らせ：全ページの土台（kihon.css）に、見た目がまだ無い既定の部品
   if (gawa !== 'gyoumu' && gawa !== 'yomu') {

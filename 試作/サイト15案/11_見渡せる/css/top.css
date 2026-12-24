@@ -2,7 +2,7 @@
 body{position:relative}
 .sora-ire{position:absolute;inset:0;z-index:0;overflow:clip;pointer-events:none}
 #sora{position:absolute;left:0;top:0;transform:rotate(.001deg);opacity:0}
-.gl #sora{opacity:1}
+.gl #sora{opacity:1;transition:opacity .45s}
 .top{position:relative;z-index:1;display:block;word-break:auto-phrase;--mg:clamp(48px,6.7vw,144px)}
 .ba{position:relative;padding-inline:var(--mg)}
 .ba-dai{font:800 var(--t4)/1.4 var(--mincho);font-feature-settings:"palt"}
@@ -17,11 +17,14 @@ body{position:relative}
 .men>*{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);height:calc(var(--h)*1%);background:rgb(calc(238 + 17*var(--n)) calc(240 + 15*var(--n)) calc(247 + 8*var(--n)));box-shadow:0 0 0 .5px rgb(var(--kage)/.15),calc(var(--n)*8px) calc(var(--n)*14px) calc(6px + var(--n)*24px) rgb(var(--kage)/calc(.03 + var(--n)*.23));transition:transform var(--m3) var(--tomari),box-shadow var(--m3) var(--tomari),opacity .24s}
 .men>[data-ana]{background:none;box-shadow:none}
 .men::after{content:"";position:absolute;z-index:40;transition:opacity .24s;left:6.123%;top:6.027%;width:78.927%;height:87.9%;background:url(../img/moji-yoko.svg) 0 0/100% 100% no-repeat;pointer-events:none}
+/* 紙が飛んで来るまで、面は空けておく */
+@media (prefers-reduced-motion:no-preference){.js:not(.gl,.hira,[data-ugoki]) .men-a{opacity:0;animation:deru .4s 6s forwards}}
+@keyframes deru{to{opacity:1}}
 .men-a>a{text-decoration:none}.gl .men-a>a:focus-visible{outline:none}
 .men-a>a>span{position:absolute;left:0;bottom:calc(100% + 8px);z-index:3;width:max-content;max-width:260px;padding:8px 14px 9px;font:500 14px/1.5 var(--gothic);background:#fff;box-shadow:var(--taka24);opacity:0;visibility:hidden}
 html:not(.gl) .men-a>a:hover{z-index:41!important;transform:translate(-2px,-5px);box-shadow:var(--taka24)}
 html:not(.gl) .men-a>a:hover>span{opacity:1;visibility:visible}
-.gl .men>*,.gl .men::after{opacity:0}
+.gl .men>*,.gl .men::after{opacity:0;transition:none}
 .gl .men-a{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .gl .men-a>a>span{inset:0;width:auto;max-width:none;padding:0;overflow:hidden;visibility:visible;box-shadow:none;background:none}
 @media (hover:none){.men-a{pointer-events:none}.men-a>a>span{display:none}.gl .men-a>a>span{display:block}}
@@ -32,6 +35,7 @@ html:not(.gl) .men-a>a:hover>span{opacity:1;visibility:visible}
 .men-dai.miseru{opacity:1;visibility:visible;transition:opacity .22s .14s}
 
 /* ── 1 最初の画面 ──────────────────────────── */
+@media (min-width:761px) and (min-height:521px){html:not(.chiisai) .kuro-soe{display:block}}
 .b-top{--ue:264px;--mh:calc(100svh - var(--ue) - 76px);--mw:min(100vw - 200px,var(--mh)*2.118);min-height:calc(100svh + 72vh);padding:0 0 0 var(--a3)}
 .b-top::before{content:"";position:absolute;inset:0 0 auto;height:var(--ue);background:linear-gradient(rgb(var(--kukan-0)) 74%,rgb(var(--kukan-0)/0))}
 /* 紙が飛ばないときは、道のりを短く */
@@ -110,11 +114,10 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
 .hoka-retsu a{display:block;padding:18px 28px 20px;line-height:1.7;text-decoration-color:transparent;transition:transform var(--m3) var(--tomari)}
 .hoka-retsu a:hover{text-decoration-color:currentColor;transform:translateX(8px)}
 .hoka-saki{align-self:end}
-.kimeru{margin:var(--a1) 0 0;font:800 var(--t3)/1.45 var(--mincho);font-feature-settings:"palt"}
-.kansa{margin-top:10px;font-size:15px}
+.kimeru,.kansa{font-size:15px}.kimeru{margin-top:var(--a6)}
 
 /* ── 3 言いかけのひと言から ──────────────────────── */
-.b-dougu{padding-top:calc(var(--a1)*1.6)}
+.b-dougu{padding-top:calc(var(--a1)*1.2)}
 .dg-soe{margin-top:6px}html:not(.js) .dg-soe,.dg-modoru{display:none}
 .dg{display:grid;grid-template-columns:minmax(250px,290px) minmax(0,1fr);gap:var(--a3) clamp(36px,5vw,96px);margin-top:var(--a3);align-items:start}
 .dg-kumi{margin:0 0 6px;font-size:13px;line-height:1.6;color:var(--usuzumi)}
@@ -224,7 +227,7 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
 .s-hajime-bun{margin-top:var(--a9);max-width:38em;font-size:var(--t8);line-height:1.95;word-break:auto-phrase}
 .owari{margin:var(--a1) var(--mg) var(--a2) calc(var(--mg) - var(--a3));font:800 clamp(34px,3.4vw,56px)/1.5 var(--mincho);font-feature-settings:"palt"}
 .s-kami{position:relative;z-index:2;width:min(820px,100vw - 110px);aspect-ratio:1.7;margin:-26px var(--a4) 0 auto;color:#f3f4f8;transform-origin:0 0;
-  background:radial-gradient(110% 130% at 10% 0,#262833 0,#181921 46%,#111218 100%);box-shadow:inset 1px 1px 0 rgb(255 255 255/.13),inset -1px -1px 0 rgb(0 0 0/.5),4px 10px 16px -6px rgb(24 28 64/.4),24px 52px 70px -24px rgb(34 40 92/.46),50px 110px 150px -40px rgb(40 48 110/.42)}
+  background:radial-gradient(110% 130% at 10% 0,var(--kuro-1) 0,var(--kuro) 46%,var(--kuro-3) 100%);box-shadow:inset 1px 1px 0 rgb(255 255 255/.13),inset -1px -1px 0 rgb(0 0 0/.18),4px 10px 16px -6px rgb(24 28 64/.4),24px 52px 70px -24px rgb(34 40 92/.46),50px 110px 150px -40px rgb(40 48 110/.42)}
 .s-naka{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(30px,3.4vw,52px) clamp(30px,3.6vw,56px)}
 .s-dai{font:800 clamp(26px,2.5vw,40px)/1.45 var(--mincho);font-feature-settings:"palt"}
 .s-soe{word-break:auto-phrase;margin-top:8px;font-size:15px;color:#c9cddd}
@@ -284,7 +287,6 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
   .t-rei-michi{display:block}.t-rei-michi span{display:block;width:max-content}.t-rei-michi span:nth-child(2){margin:-4px 0 0 24px;padding:14px 30px 12px 18px}.t-rei-michi span:nth-child(3){margin:-4px 0 0 46px;padding:13px 22px 11px 18px}
   .hoka{display:block;margin-top:var(--a1)}.hoka-retsu{margin:var(--a9) 0 var(--a9);gap:8px}
   .hoka-retsu a{padding:14px 18px 15px;font-size:15px}
-  .kimeru{margin-top:var(--a2);font-size:34px}
   .dg{display:block;margin-top:var(--a6)}
   .dg-erabu{display:block}
   .dg-nani{margin-top:var(--a3)}

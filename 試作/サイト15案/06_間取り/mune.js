@@ -1,43 +1,29 @@
-/* mune.js — 最初の画面の、52枚の壁。いつ、どこにあるか。
- * 両側に立つ2枚の板（26枚ずつ）が言葉をはさみ、触れる寸前で止まり、扉のようにひらいて、間取りになる。途中で、1枚も足さず、1枚も捨てない */
+/* mune.js — 最初の画面の壁。いつ、どこにあるか。
+ * 言葉の両わきに立つ2枚の板が左右へひらき、壁がまっすぐすべり出て、間取りになる。壁は傾けず、言葉の上を通さない */
 import { SE } from './kabe.js';
-export const MAI = 52, T = { iri: .1, tsuku: .92, hanasu: 1.14, tatsu: 2.2, owari: 2.62 };
-const PI = Math.PI, clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+export const T = { tatsu: .4, hanasu: .6, owari: 2.1 };
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, k) => a + (b - a) * k;
 /** 緩急（css の cubic-bezier と同じ） */
 export const kankyu = (a, b, c, d) => { const f = (p, q, s) => ((1 - 3 * q + 3 * p) * s + (3 * q - 6 * p)) * s * s + 3 * p * s; return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, s = x; for (let i = 0; i < 18; i++) { const v = f(a, c, s); if (Math.abs(v - x) < 1e-4) break; if (v < x) lo = s; else hi = s; s = (lo + hi) / 2; } return f(b, d, s); }; };
-const semaru = kankyu(.6, 0, .1, 1), hodoku = kankyu(.3, .03, .1, 1), maru = kankyu(.4, 0, .3, 1);
+const suberu = kankyu(.3, .03, .1, 1), nobiru = kankyu(.4, 0, .2, 1);
 
-/** R：できあがりの壁の四角（画面の数。hidari 左の板から出るか、kado 右の端が縦の壁に当たるか、hashira 門の柱か）。u：1目盛り */
-export function kumitate(R, u, w) {
-  const L = [], naga = r => Math.max(r.x1 - r.x0, r.y1 - r.y0), hashira = s => R.find(r => r.hashira && r.hidari === s);
-  for (const hidari of [true, false]) {
-    const S = R.filter(r => r.hidari === hidari), zen = S.reduce((a, r) => a + naga(r), 0), N = S.map(r => Math.max(1, Math.round(naga(r) / zen * MAI / 2)));
-    for (let d = N.reduce((a, b) => a + b) - MAI / 2; d; d -= Math.sign(d)) { let k = 0, m = -1e9; S.forEach((r, i) => { const v = (d > 0 ? -1 : 1) * naga(r) / N[i]; if ((d < 0 || N[i] > 1) && v > m) { m = v; k = i; } }); N[k] -= Math.sign(d); }
-    const P = [], h = hashira(hidari);
-    S.forEach((r, i) => { for (let k = 0; k < N[i]; k++) {
-      const yoko = r.x1 - r.x0 > r.y1 - r.y0, n = N[i];                            // 蝶番になる端（hx, hy）と、そこからの向き
-      if (yoko) { const a = r.x0 + (r.x1 - r.x0) * k / n, b = r.x0 + (r.x1 - r.x0) * (k + 1) / n; P.push({ hx: hidari ? b : a, hy: (r.y0 + r.y1) / 2, r: hidari ? PI : 0, l: b - a, t: (r.y1 - r.y0) / SE, kado: r.kado && k === n - 1, ya: (r.y0 + r.y1) / 2 }); }
-      else { const a = r.y0 + (r.y1 - r.y0) * k / n, b = r.y0 + (r.y1 - r.y0) * (k + 1) / n; P.push({ hx: (r.x0 + r.x1) / 2, hy: a, r: PI / 2, l: (b - a) / SE, t: r.x1 - r.x0, ya: (a + b) / 2 }); }
-    } });
-    P.sort((a, b) => a.ya - b.ya || (hidari ? b.hx - a.hx : a.hx - b.hx));
-    P.forEach((p, k) => { p.hidari = hidari; p.y0 = h.y0 + (h.y1 - h.y0) * k / P.length; p.l0 = (h.y1 - h.y0) / P.length / SE; p.x0 = (h.x0 + h.x1) / 2; p.t0 = h.x1 - h.x0; L.push(p); });
-  }
-  /** t 秒のときの52枚。xe：板の止まる所（言葉の真ん中からの、内側の面までの長さ） */
-  const o = L.map(() => ({}));
-  return {
-    kazu: L.length, uchi: t => t,
-    ita(t, x, xe) {                                                               // 左右の板の、内側の面。真ん中からの長さ
-      const h = hashira(true), a = x - h.x1, k = semaru(clamp((t - T.iri) / (T.tsuku - T.iri))), osu = maru(clamp((t - T.tsuku) / (T.hanasu - T.tsuku))) * 3 * u; return a + (xe - a) * k - osu;
-    },
-    kabe(t, x, xe, yc) {
-      const d = this.ita(t, x, xe), k = semaru(clamp((t - T.iri) / (T.tsuku - T.iri))), H0 = 48 * u, hb = H0 + 66 * u * k, tb = w + 8 * u * k;
-      L.forEach((p, i) => {
-        const s = p.hidari ? -1 : 1, okure = clamp(Math.abs(p.y0 + p.l0 / 2 - yc) / (u * 560)) * .16, b = hodoku(clamp((t - T.hanasu - okure) / (T.tatsu - T.hanasu - .16))), q = o[i];
-        const bx = x + s * (d + tb / 2), hx = bx + (p.hx - bx) * b, hy = p.y0 + (p.hy - p.y0) * b, r = PI / 2 + (p.r - PI / 2) * b, l = p.l0 + (p.l - p.l0) * b;
-        q.x = hx + Math.cos(r) * l / 2; q.y = hy + Math.sin(r) * l * SE / 2; q.r = r; q.l = l + 1.2; q.t = tb + (p.t - tb) * b; q.h = hb + (H0 - hb) * b; q.kado = p.kado ? clamp((b - .97) / .03) : 0;
-      });
-      return o;
-    },
-    hodoke: t => hodoku(clamp((t - T.hanasu) / (T.tatsu - T.hanasu - .16))),
+/** R：できあがりの壁の四角（画面の数。hashira 門の柱か、kado 右の端が縦の壁に当たるか）。x, xe：板の立つ所（言葉の真ん中と、そこから内側の面まで）。ue：板の上の端 */
+export function kumitate(R, { x, xe, ue, h }) {
+  const s = r => r.x0 + r.x1 < x * 2 ? 0 : 1, ITA = [0, 1].map(i => R.find(r => !r.hashira && r.y1 - r.y0 > r.x1 - r.x0 && s(r) === i)), W = ITA[0].x1 - ITA[0].x0, y1 = ITA[0].y0 - 1;
+  const A = [x - xe - W, x + xe], uwa = r => r.y0 < y1, ban = r => [...new Set(R.filter(q => !q.hashira && !ITA.includes(q) && uwa(q) === uwa(r)).map(q => Math.round(q.y0)))].sort((a, b) => a - b).indexOf(Math.round(r.y0));
+  const L = R.map(r => ({ r, i: s(r), n: ban(r), o: {} }));
+  /** t 秒のときの壁。画面に出ているものだけ */
+  return t => {
+    const a = t - T.hanasu, hiraki = suberu(clamp(a / .62)), ita = ITA.map((r, i) => mix(A[i], r.x0, hiraki)), D = [];
+    for (const { r, i, n, o } of L) {
+      let { x0, y0, x1, y1 } = r, k = 1;
+      if (r === ITA[i]) { x0 = ita[i]; x1 = x0 + W; y0 = a < 0 ? mix(y1, ue, nobiru(clamp(t / T.tatsu))) : mix(ue, y0, hiraki); }                        // 言葉の両わきの板
+      else if (r.hashira) { k = suberu(clamp((a - .34) / .9)); y1 = mix(y0, y1, k); }                                                                  // 門の柱：上から下へ
+      else if (uwa(r)) { k = suberu(clamp((a - n * .07) / .76)); const c = A[i] + W / 2; x0 = mix(c, x0, k); x1 = mix(c, x1, k); }                       // 上の横の壁：板の所から、外へ
+      else { k = suberu(clamp((a - .26 - n * .09) / .72)); if (i) { x1 = ita[1]; x0 = mix(x1, x0, k); } else { x0 = ita[0] + W; x1 = mix(x0, x1, k); } }  // 言葉のあいだの仕切り：板から、横へ
+      if (x1 - x0 < .5 || y1 - y0 < .5) continue;
+      o.x = (x0 + x1) / 2; o.y = (y0 + y1) / 2; o.r = 0; o.l = x1 - x0; o.t = (y1 - y0) / SE; o.h = h; o.kado = r.kado ? clamp((k - .9) / .1) : 0; D.push(o);
+    }
+    return D;
   };
 }

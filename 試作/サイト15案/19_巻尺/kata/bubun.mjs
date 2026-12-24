@@ -2,7 +2,7 @@
 await import('../js/hagane.js'); const HG = globalThis.HG;
 export const an = {
   no: '19', na: '巻尺', dai: 'どこで止まったか、測れる。',
-  mie: '深い緑の面に、反った白い鋼の目盛りがまっすぐ渡る。期末から41日の長さが、そのまま大きな数字「41」の幅になって立つ。緑と鋼の白の配色。',
+  mie: '深い緑の面に、平たい白い鋼の目盛りがまっすぐ渡る。目盛り32個分の長さが、そのまま大きな字「ここまで」の幅になって立つ。緑と鋼の白の配色。',
   themeColor: '#0e3a2c', bg: '#fcfcf9', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Sans+JP:wght@400;600&display=swap'],
   css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/hagane.js', 'js/kihon.js'],

@@ -11,8 +11,8 @@
 
   // 題の中の、その言葉だけを包む（1字ずつ詰めたあとに使う）
   function tsutsumu(el, kotoba) { var L = A('span', el).filter(function (e) { return !e.children.length && e.textContent.length === 1; }), k = L.map(function (e) { return e.textContent; }).join('').indexOf(kotoba), b = ko('span'); if (k < 0) return null; L[k].before(b); L.slice(k, k + kotoba.length).forEach(function (e) { b.appendChild(e); }); return b; }
-  // 大きな活字の、言葉の下に線。往復の幅も、字の大きさから決まる
-  function shita(B, kotoba, o) { var b = kotoba && B.basho(kotoba); if (!b) return null; var s = b.s, y = b.y + s * 1.055; return EN.hiku(B.oki, [[b.x + s * .01, y + s * .012], [b.x + b.w - s * .02, y - s * .012]], Object.assign({ futosa: s * .165, toki: .56, tane: 'top', atsu: 1.02 }, o)); }
+  // 大きな活字の、言葉の下に線。往復の幅も、字の大きさから決まる。hoso は、細い1本
+  function shita(B, kotoba, o) { var b = kotoba && B.basho(kotoba); if (!b) return null; var s = b.s, y = b.y + s * 1.055; return EN.hiku(B.oki, [[b.x + s * .01, y + s * .012], [b.x + b.w - s * .02, y - s * .012]], Object.assign(o.hoso ? { futosa: NS(2.8, s * .036), toki: .5, tane: 'top', hitofude: true, kona: 0, bure: .4, yumi: .5, suji: .15, nuke: .06 } : { futosa: s * .165, toki: .56, tane: 'top', atsu: 1.02 }, o)); }
   function kesu(s) { if (!s) return; s.cv.style.opacity = 0; EN.matsu(.3, function () { s.toru(); }); }
 
   // ════ 1. 最初の画面 ════════════════════════════
@@ -79,7 +79,7 @@
   function maeKaku() { rm.textContent = ''; if (rei >= 0) REI[rei].L.slice(0, dan).forEach(function (x, k) { var b = ko('button'), i = x.zen.indexOf(x.b); b.type = 'button'; b.append(x.zen.slice(0, i)); var s = ko('b', x.b); s.style.fontWeight = 500; b.append(s, x.zen.slice(i + x.b.length)); b.addEventListener('click', function () { tehon = false; dankae(k); toiE(0).focus({ preventScroll: true }); }); rm.appendChild(b); EN.shita(s, { futosa: parseFloat(getComputedStyle(b).fontSize) * .15, aki: .02, toki: k === dan - 1 ? .24 : 0, okure: k === dan - 1 ? .3 : 0, tane: 'rmae' + k }); }); }
   function toiE(i) { return rt.children[Math.min(i, rt.children.length - 1)]; }
   function kiku(i) { var b = ko('button', REI[rei].q[i], 'mekire'); b.type = 'button'; b.addEventListener('click', function () { tehon = false; if (dan < 2) dankae(dan + 1); else erabu(rei); }); rt.appendChild(b); dasu(b); rs.textContent = '問い。' + REI[rei].q[i]; }
-  function rlen(j) { if (j !== jun) return; var x = REI[rei].L[dan]; rima.textContent = x.zen; if (dan < 2) { rsen = shita(men.B, x.b, { okure: .04 }); EN.matsu(EN.ugoki() ? .5 : 0, function () { if (j !== jun) return; if (rt.children.length <= dan) kiku(dan); if (tehon && EN.ugoki()) EN.matsu(1.7, function () { if (j === jun && tehon) dankae(dan + 1); }); }); } else rs.textContent = x.zen; }
+  function rlen(j) { if (j !== jun) return; var x = REI[rei].L[dan]; rima.textContent = x.zen; if (dan < 2) { rsen = shita(men.B, x.b, { okure: .04, hoso: true }); EN.matsu(EN.ugoki() ? .5 : 0, function () { if (j !== jun) return; if (rt.children.length <= dan) kiku(dan); if (tehon && EN.ugoki()) EN.matsu(1.7, function () { if (j === jun && tehon) dankae(dan + 1); }); }); } else rs.textContent = x.zen; }
   function dankae(n) { var j = ++jun; kesu(rsen); rsen = null; dan = n; while (rt.children.length > n + (n < 2 ? 1 : 0)) rt.lastChild.remove(); [].forEach.call(rt.children, function (e, i) { e.classList.toggle('kotaeta', i < n); }); maeKaku(); men.kumu(n, function () { rlen(j); }); }
   function erabu(i) { var j = ++jun, D = REI[i]; rei = i; dan = 0; kesu(rsen); rsen = null; rt.textContent = ''; maeKaku(); LI.forEach(function (l, k) { l.firstElementChild.setAttribute('aria-pressed', k === i); }); shirushi(i); tehon = true; men.kae(D.L.map(function (x) { return x.tan; })); men.kumu(0, function () { EN.matsu(EN.ugoki() ? .12 : 0, function () { rlen(j); }); }); }
   // 選んだ文の頭に、短い印。前に選んだ印は、薄くなって残る
@@ -145,14 +145,13 @@
 
   function hajime() {
     EN.katsuji(); EN.fonto(getComputedStyle(bun));
-    var ki = d.querySelector('.ba-kimeru'); ki.style.setProperty('--w', EN.nagasa(ki.textContent).toFixed(3));
-    A('.dai-o,.od-uri,.s-midashi,.w h3 .s-dai,.w-uri,.ba-kimeru,.bm-dai a,.ab-uri,.fl-uri,.fl-oo,.ba-oo,.bh-na .s-dai,.ba-matsu').forEach(EN.tsumeru);
+    A('.dai-o,.od-uri,.s-midashi,.w h3 .s-dai,.w-uri,.bm-dai a,.ab-uri,.fl-uri,.fl-oo,.ba-oo,.bh-na .s-dai,.ba-matsu').forEach(EN.tsumeru);
     B = new EN.Bun(bun, { gyo: gyo(), haba: function () { return bun.querySelector('.bun-oki').clientWidth; }, toki: .82, okuri: tate() ? 1.12 : 1.24, kawatta: function (b, dt) { if (dt) tsuku(b, dt); }, takasa: function () { return bun.querySelector('.bun-oki').clientHeight; }, saidai: function () { return B ? parseFloat(getComputedStyle(B.oki).fontSize) : 9e9; } }); bun.insertBefore(B.oki, toi); window.TOP = B; B.naosu(); tou(); okuHan();
     if (!EN.ugoki()) { B.sugu(2); okuHan(); furui(2); tou(); bun.classList.add('sumi3'); maeni(true); }
     else { toi.classList.add('mada'); void toi.offsetWidth; EN.matsu(.2, function () { maeni(); }); mietara(bun, sp() ? .7 : .25, function () { hiku(.7); EN.matsu(1.15, function () { toi.classList.remove('mada'); }); EN.matsu(1.95, function () { if (!sawatta) susumu(1, function () { jidou(2.1); }); }); }); }
     dougu(); gyoumu(); hyou(); tsuzuki(); hoka(); window.__ready = true;
   }
-  var h = innerWidth, t = 0; addEventListener('resize', function () { if (innerWidth === h || !B) return; h = innerWidth; clearTimeout(t); t = setTimeout(function () { B.naosu(gyo()); tou(); okuHan(); if (sen) { sen.toru(); hiku(); } men.naosu(); if (rsen) { rsen.toru(); rsen = shita(men.B, REI[rei].L[dan].b, { toki: 0 }); } gyoumu.naosu(); hyou.naosu(); tsuzuki.naosu(); hoka.naosu(); if (maeni.sen) maeni(true); }, 200); });
+  var h = innerWidth, t = 0; addEventListener('resize', function () { if (innerWidth === h || !B) return; h = innerWidth; clearTimeout(t); t = setTimeout(function () { B.naosu(gyo()); tou(); okuHan(); if (sen) { sen.toru(); hiku(); } men.naosu(); if (rsen) { rsen.toru(); rsen = shita(men.B, REI[rei].L[dan].b, { toki: 0, hoso: true }); } gyoumu.naosu(); hyou.naosu(); tsuzuki.naosu(); hoka.naosu(); if (maeni.sen) maeni(true); }, 200); });
   var moji = (d.getElementById('main').textContent + '年期比').replace(/[\s\x00-\x7f]/g, '') + '0123456789,A';
-  (d.fonts && d.fonts.load ? Promise.race([Promise.all([d.fonts.load('500 100px "Shippori Mincho B1"', moji), d.fonts.load('400 50px "Zen Kaku Gothic New"', 'どの取引で、いくら。')]), new Promise(function (ok) { setTimeout(ok, 1800); })]) : Promise.resolve()).then(hajime, hajime);
+  (d.fonts && d.fonts.load ? Promise.race([Promise.all([d.fonts.load('500 100px "Shippori Mincho B1"', moji), d.fonts.load('400 50px "Zen Kaku Gothic New"', 'どの取引で、いくらでしょう。')]), new Promise(function (ok) { setTimeout(ok, 1800); })]) : Promise.resolve()).then(hajime, hajime);
 })();

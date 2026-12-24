@@ -1,5 +1,5 @@
 /* トップ。最初の画面＝1週間の予定表（月〜金、9時〜18時） */
-.t1w{--koma:clamp(34px,calc((100svh - var(--obi))/18),76px);--am:var(--koma);--hiru:calc(var(--koma)*2);--gogo:calc(var(--am)*6 + var(--hiru));
+.t1w{--koma:clamp(34px,calc((100svh - var(--obi))/18),76px);--am:calc(var(--koma) - 4px);--hiru:calc(var(--koma)*2 + 24px);--gogo:calc(var(--am)*6 + var(--hiru));
   --meX:calc(var(--x1) - var(--koma)*22);--meY:calc(var(--gogo) - var(--koma));position:relative}
 .t1{position:relative;height:calc(var(--gogo) + var(--koma)*10);overflow:hidden;background:var(--shiro)}
 .yo-oku{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -24,9 +24,9 @@
 /* 昼の帯：いつも白い。事務所の名と、書き出しと、業務3つ */
 .yo-na,.yo-kaki,.yo-tsu,.yo-soba,.yo-waki,.yo-gyou li,.yo-13{position:absolute}
 .yo-dai{font-weight:700}
-.yo-na{left:var(--hon);top:calc(var(--am)*6 + var(--koma)*.16);font-size:clamp(13px,calc(var(--koma)*.304),20px);font-weight:400;line-height:1.5;white-space:nowrap}
-.yo-kaki{left:var(--hon);top:calc(var(--am)*6 + var(--koma)*.66);font-size:min(calc(var(--koma)*1.13),calc(var(--W)*.0361));line-height:calc(var(--koma)*1.2);letter-spacing:-.01em;white-space:nowrap}
-.yo-waki{left:calc(var(--W)*.4562);width:calc(var(--W)*.225);top:calc(var(--am)*6 + var(--koma)*.16);font-size:clamp(13px,calc(var(--koma)*.304),20px);line-height:calc(var(--koma)*.52)}
+.yo-na{left:var(--hon);top:calc(var(--am)*6 + var(--koma)*.16 + 12px);font-size:clamp(13px,calc(var(--koma)*.304),20px);font-weight:400;line-height:1.5;white-space:nowrap}
+.yo-kaki{left:var(--hon);top:calc(var(--am)*6 + var(--koma)*.66 + 12px);font-size:min(calc(var(--koma)*1.13),calc(var(--W)*.0361));line-height:calc(var(--koma)*1.2);letter-spacing:-.01em;white-space:nowrap}
+.yo-waki{left:calc(var(--W)*.4562);width:calc(var(--W)*.225);top:calc(var(--am)*6 + var(--koma)*.16 + 12px);font-size:clamp(13px,calc(var(--koma)*.304),20px);line-height:calc(var(--koma)*.52)}
 .yo-reki{font-weight:700;white-space:nowrap}
 .yo-gyou li{top:calc(var(--am)*6);height:var(--hiru);width:calc(var(--W)*var(--retsu))} .yo-gyou li:nth-child(1){left:var(--x2)} .yo-gyou li:nth-child(2){left:calc(var(--W)*var(--c3))} .yo-gyou li:nth-child(3){left:calc(var(--W)*var(--c4))}
 .yo-gyou a{position:absolute;inset:0;display:flex;align-items:center;padding-left:calc(var(--koma)*.26);font-weight:700;font-size:min(calc(var(--koma)*.565),calc(var(--W)*.01806));line-height:1.27;text-decoration:none;transition:background-color .18s,color .18s}
@@ -37,33 +37,39 @@
 .yo-tsu .g{display:block} .yo-tsu .g .g{display:inline}
 .yo-soba{left:var(--hon);top:calc(var(--gogo) + var(--koma)*7.36)}
 .yo-wake{font-weight:700;font-size:calc(var(--koma)*.652);line-height:1.4} .yo-soe{margin-top:calc(var(--koma)*.18);font-size:max(13px,calc(var(--koma)*.326));line-height:calc(var(--koma)*.5)}
-.yo-gl{position:absolute;left:0;top:var(--gogo);width:100%;height:calc(var(--koma)*10);pointer-events:none;visibility:hidden} .yo-gl.deta{visibility:visible}
-.mada .k[data-m="ki"]{z-index:2} .k.nai{display:none}
+.yo-gl{position:absolute;left:0;top:var(--gogo);width:100%;height:calc(var(--koma)*10);pointer-events:none;visibility:hidden}
+/* 始まり：午後をふさぐ会議が、上から順に、同じ大きさのまま、となりの列の裏へすべって消える。書き出しの1行は、動き出しと同時に出る */
+.mada .k[data-m="ki"]{z-index:2}
+.mada:not(.naranda) :is(.yo-tsu,.yo-soba,.yo-13){visibility:hidden}
+.yo-kaki{transition:opacity .2s} .mada:not(.suberu) .yo-kaki{opacity:0}
+.suberu .k[data-m="ki"]{background:none;overflow:hidden}
+.suberu .k[data-m="ki"] .k-m{transform:translateX(calc(100% + 12px));transition:transform .62s cubic-bezier(.5,0,.15,1) max(0s,calc((var(--r) - 8)*.03s));box-shadow:-10px 0 0 var(--y),inset 1px 1px 0 rgba(255,255,255,.30)}
 .oku-a{transform-box:view-box;transform-origin:990px 0;transition:transform .9s var(--shizuka),opacity .9s var(--shizuka)} .mada .oku-a{transform:scaleX(0);opacity:0;transition:none}
 
 /* 1023px まで：火曜の1日だけを見せる。左に月曜、右に水曜の色だけがのぞく */
 @media (max-width:1023px){
-.t1w{--sx1:16px;--sx2:22px;--koma:clamp(36px,calc((100svh - var(--obi) - 140px)/10),60px);--am:6.6667px;--hiru:100px;--hw:calc(var(--W) - var(--sx1) - var(--sx2));--meX:calc(var(--sx1) - var(--koma)*9);--uchi:18px}
+.t1w{--sx1:16px;--sx2:22px;--koma:clamp(50px,calc((100svh - var(--obi) - 112px)/10),65px);--am:6.6667px;--hiru:72px;--hw:calc(var(--W) - var(--sx1) - var(--sx2));--meX:calc(var(--sx1) - var(--koma)*9);--uchi:18px}
 .k[data-c="0"]{--kx:0px;width:var(--sx1)} .k[data-c="1"]{--kx:var(--sx1);width:var(--hw)} .k[data-c="2"]{--kx:calc(var(--W) - var(--sx2));width:var(--sx2)} .k[data-c="3"],.k[data-c="4"],.yo-hi:not([data-c="1"]){display:none}
 .k:not([data-c="1"][data-g]) b,.k:not([data-g]) time{display:none}
 .k[data-c="1"][data-g] b{font-size:clamp(22px,calc(var(--koma)*.545),30px);line-height:1.3;padding:23px 0 0 var(--uchi)} .k time{left:var(--uchi);line-height:18px;top:6px}
-.yo-hi[data-c="1"]{left:auto;right:calc(var(--sx2) + 4px);top:calc(var(--am)*6 - 9px);color:var(--sumi);font-size:13px} .yo-hi[data-c="1"] span{font-size:13px}
-.yo-na{left:calc(var(--sx1) + var(--uchi));top:calc(var(--am)*6 + 5px);font-size:13px;line-height:18px;letter-spacing:-.02em}
-.yo-kaki{left:calc(var(--sx1) + var(--uchi));top:calc(var(--am)*6 + 21px);font-size:clamp(26px,calc(var(--W)*.0769),40px);line-height:32px}
-.yo-gyou li{top:calc(var(--am)*6 + 52px);height:48px;width:calc(var(--hw)/3)} .yo-gyou li:nth-child(1){left:calc(var(--sx1) + 8px)} .yo-gyou li:nth-child(2){left:calc(var(--sx1) + var(--hw)/3 + 4px)} .yo-gyou li:nth-child(3){left:calc(var(--sx1) + var(--hw)*2/3)}
+.yo-hi[data-c="1"]{left:auto;right:calc(var(--sx2) + 4px);top:calc(var(--am)*6 - 5px);color:var(--sumi);font-size:13px} .yo-hi[data-c="1"] span{font-size:13px}
+.yo-na{left:calc(var(--sx1) + var(--uchi));top:calc(var(--am)*6 + 8px);font-size:13px;line-height:18px;letter-spacing:-.02em}
+.yo-kaki{left:calc(var(--sx1) + var(--uchi));top:calc(var(--am)*6 + 33px);font-size:clamp(26px,calc(var(--W)*.0769),40px);line-height:32px}
+.mada:not(.naranda) .yo-gyou{visibility:hidden}
+.yo-gyou li{top:auto;bottom:calc(var(--koma)*.25);height:48px;width:calc(var(--hw)/3)} .yo-gyou li:nth-child(1){left:calc(var(--sx1) + 8px)} .yo-gyou li:nth-child(2){left:calc(var(--sx1) + var(--hw)/3 + 4px)} .yo-gyou li:nth-child(3){left:calc(var(--sx1) + var(--hw)*2/3)}
 .yo-gyou a{padding-left:10px;font-size:16px;line-height:1.2} .yo-gyou a span{padding-bottom:1px}
 .yo-13{left:calc(var(--sx1) + var(--uchi));line-height:18px;top:calc(var(--gogo) + 5px)}
 .yo-tsu{left:calc(var(--sx1) + var(--uchi) - 2px);top:calc(var(--gogo) + 24px);font-size:min(calc(var(--hw)*.1335),calc(var(--koma)*2.6));line-height:1.15}
-.yo-soba{left:calc(var(--sx1) + var(--uchi));right:calc(var(--sx2) + 10px);top:auto;bottom:calc(var(--koma)*.5)}
+.yo-soba{left:calc(var(--sx1) + var(--uchi));right:calc(var(--sx2) + 10px);top:auto;bottom:calc(var(--koma)*.25 + 62px)}
 .yo-wake{font-size:clamp(20px,calc(var(--W)*.03),26px)} .yo-soe{font-size:14px;line-height:21px;margin-top:4px}
 .yo-waki{position:static;width:auto;padding:26px calc(var(--sx2) + 10px) 0 calc(var(--sx1) + var(--uchi));font-size:14px;line-height:1.75}
 }
-@media (max-width:600px){.yo-tsu{font-size:calc(var(--hw)*.2443);line-height:1.09} .yo-tsu .g .g{display:block} .yo-tsu br{display:none} .yo-soe br{display:none}}
-/* 昼の帯：名の行・書き出し・3つの業務・日付を重ねない */
-@media (min-width:480px) and (max-width:1023px){.yo-na{top:calc(var(--am)*6 + 2px)} .yo-kaki{font-size:32px}}
+@media (max-width:600px){.t1w{--koma:clamp(max(46px,var(--hw)*.08 + 21px),calc((100svh - var(--obi) - 112px)/10),66px)} .yo-tsu{font-size:calc(var(--hw)*.2443);line-height:1.09} .yo-tsu .g .g{display:block} .yo-tsu br{display:none} .yo-soe br{display:none}}
+/* 昼の帯：名の行・書き出し・日付を重ねない */
+@media (min-width:480px) and (max-width:1023px){.yo-kaki{font-size:32px}}
 @media (max-width:374px){.yo-na{font-size:12px;letter-spacing:-.04em}}
 @media (min-width:1024px) and (max-width:1100px){.yo-reki{font-size:12px}}
-@media (min-width:1024px) and (max-width:1279px){.k[data-c="0"] b{letter-spacing:-.05em;padding-left:4px;padding-right:0}.yo-waki{top:calc(var(--am)*6 + var(--koma)*.1);line-height:calc(var(--koma)*.46)}}
+@media (min-width:1024px) and (max-width:1279px){.k[data-c="0"] b{letter-spacing:-.05em;padding-left:4px;padding-right:0}.yo-waki{top:calc(var(--am)*6 + var(--koma)*.1 + 12px);line-height:calc(var(--koma)*.46)}}
 /* 業務3つの名を、決めた所だけで折る（Safariで3行に割れるのを防ぐ） */
 .yo-gyou a span{white-space:nowrap}
 /* 「J-SOX」を途中で折らない */

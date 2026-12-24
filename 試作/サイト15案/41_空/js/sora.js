@@ -73,7 +73,7 @@
     if (m === 12 && d === 31) return 'よいお年を。';
     if (m === 3 && d === 31 && h >= 18) return '期末の夜ですね。';
     if (m === 5 && d <= 15 && h >= 20 && !do_ && !yasumi(y, m, d)) return '短信の追い込みですね。';
-    if (h < 5) return 'こんな時間まで、おつかれさまです。';
+    if (h < 5) return 'おつかれさまです。';
     if (h < 7) return '早いですね。おはようございます。';
     if (do_ && h < 19) return 'お休みの日に、ありがとうございます。';
     return '';
@@ -140,7 +140,7 @@
   // w×hの点。上の端が地平。見る向き az
   const umi = (o, w, h, az, jou = 9) => {
     const P = new Uint8ClampedArray(w * h * 4), a = az * D, L = o.L, lx = L[0] * cos(a) - L[2] * sin(a), lz = L[0] * sin(a) + L[2] * cos(a), f = max(w * .5, h * 2.6), TA = .4, z0 = .42 * f / h, Z = [];
-    for (let z = z0; z < 220; z *= 1 + max(.0135, .5 * z / f)) Z.push(z); const N = Z.length, mh = new Float32Array(N), ml = new Float32Array(N), tooi = iro(o.h, .7, 50), ue = oku(tooi, jou), zu = (asa(o.ms || ima()) / HI) % 97 * 2.3, k8 = x => modosu(hasamu(x, 0, 1)) * 255;
+    for (let z = z0; z < 220; z *= 1 + max(.0135, .5 * z / f)) Z.push(z); const N = Z.length, mh = new Float32Array(N), ml = new Float32Array(N), tooi = iro(o.h, .7, 50).map((x, i) => x + [.045, .02, .01][i] * o.yoru), ue = oku(tooi, jou), zu = (asa(o.ms || ima()) / HI) % 97 * 2.3, k8 = x => modosu(hasamu(x, 0, 1)) * 255;
     for (let x = 0; x < w; x++) { let yb = h, he = 0, li = 0; const s = (x - w / 2) / f;
       for (let k = 0; k < N && yb > 0; k++) { const z = Z[k], dz = k ? z - Z[k - 1] : 1, t = moku(s * z + zu, z * .8 + 40, z > 16 ? 3 : 4), y = max(0, (1 - t * TA) * f / z), Y = ceil(y); const sx = x ? (t - mh[k]) * f / z * TA : 0, sz = k ? (t - he) / dz * TA : 0; mh[k] = t; he = t;
         const n = 1 / sqrt(1 + sx * sx + sz * sz), l0 = hasamu(((-sx * lx + max(L[1], .22) * 1.2 - sz * lz) * n + .55) / 1.5, 0, 1); li = mix(l0, k ? li : l0, .72); const l = ml[k] = mix(li, x ? ml[k] : li, .72);
@@ -148,17 +148,22 @@
       for (let r = 0; r < yb; r++) { const p = (r * w + x) * 4; for (let i = 0; i < 3; i++) P[p + i] = k8(ue[i]); P[p + 3] = 255; } }
     return P; };
   // cv＝描く板、yh＝地平の高さ、basho(方位, 高度)→[x, y]、az＝見る向き、jou＝雲の明るさの上限
-  const egaku = (cv, o, w, h, yh, basho, az, { jou = 9, tsukiYoshi = () => true, hira = 0 } = {}) => {
+  const egaku = (cv, o, w, h, yh, basho, az, { jou = 9, tsukiY, hira = 0 } = {}) => {
     const b = min(devicePixelRatio || 1, 1.5); cv.width = round(w * b); cv.height = round(h * b); const g = cv.getContext('2d'); g.scale(b, b);
     const maru = (x, y, r, I) => { const G = g.createRadialGradient(x, y, 0, x, y, r); for (const [t, c] of I) G.addColorStop(t, c); g.fillStyle = G; g.fillRect(x - r, y - r, r * 2, r * 2); };
     g.save(); g.beginPath(); g.rect(0, 0, w, yh); g.clip();
     if (o.h < -4) for (const [e, u, n, tou] of hoshi(o.ms)) { const alt = asin(hasamu(u, -1, 1)) / D; if (alt < 1) continue; const [x, y] = basho(mod(atan2(e, n) / D, 360), alt); if (x < 0 || x > w) continue; const t = yaw(-4 - tou * 1.6, -9 - tou * 1.8, o.h) * yaw(0, 9, alt); if (t < .02) continue; g.globalAlpha = t * hasamu(1.05 - tou * .16, .4, 1); g.fillStyle = '#F4F7FF'; g.beginPath(); g.arc(x, y, hasamu(1.75 - tou * .36, .6, 2.3), 0, 7); g.fill(); }
-    g.globalAlpha = 1; const T = o.ts, [tx, ty] = basho(T.az, T.alt);
-    if (o.yoru > .05 && T.alt > 1 && T.michi > .02 && tsukiYoshi(tx, ty)) { const r = max(8, h * .015), k = T.michi; g.globalAlpha = o.yoru; maru(tx, ty, r * 9, [[0, `rgba(190,208,240,${.26 * k})`], [.35, `rgba(150,176,224,${.07 * k})`], [1, 'rgba(150,176,224,0)']]); g.translate(tx, ty); g.rotate(-atan2(o.td[1], o.td[0])); g.fillStyle = '#F6F3EA'; g.beginPath(); g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2); g.ellipse(0, 0, abs(1 - 2 * k) * r, r, 0, Math.PI / 2, -Math.PI / 2, k < .5); g.fill(); g.setTransform(b, 0, 0, b, 0, 0); g.globalAlpha = 1; }
+    g.globalAlpha = 1; const T = o.ts, [tx, y0] = basho(T.az, T.alt), ty = tsukiY ? tsukiY(tx, y0) : y0;
+    if (o.yoru > .05 && T.alt > 1 && T.michi > .02) { const r = max(8, h * .015), k = T.michi; g.globalAlpha = o.yoru; maru(tx, ty, r * 9, [[0, `rgba(190,208,240,${.26 * k})`], [.35, `rgba(150,176,224,${.07 * k})`], [1, 'rgba(150,176,224,0)']]); g.translate(tx, ty); g.rotate(-atan2(o.td[1], o.td[0])); g.fillStyle = '#F6F3EA'; g.beginPath(); g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2); g.ellipse(0, 0, abs(1 - 2 * k) * r, r, 0, Math.PI / 2, -Math.PI / 2, k < .5); g.fill(); g.setTransform(b, 0, 0, b, 0, 0); g.globalAlpha = 1; }
+    // 夜は、空と雲の境に、明ける前の細い光を1本
+    if (o.yoru > .02) for (const [t, c, k] of [[46, '206,122,78', .36], [7, '232,152,98', .9]]) { g.save(); g.globalAlpha = o.yoru; g.translate(w / 2, yh); g.scale(1, t / w); maru(0, 0, w, [[0, `rgba(${c},${k})`], [.5, `rgba(${c},${k * .4})`], [1, `rgba(${c},0)`]]); g.restore(); }
     if (o.h > -1.2) { const [x, y] = basho(o.hi.az, max(o.hi.alt, .3)), s = yaw(-1.2, 2.5, o.h), [r0, g0, b0] = o.kurai ? [255, 196, 138] : [255, 250, 236], r = max(150, w * .2); g.translate(x, y); g.scale(1, hira && o.kurai ? hasamu((hira - yh + y) / r, .035, 1) : 1); maru(0, 0, r, [[0, `rgba(${r0},${g0},${b0},${.96 * s})`], [.045, `rgba(${r0},${g0},${b0},${.7 * s})`], [.16, `rgba(${r0},${g0},${b0},${.3 * s})`], [.45, `rgba(${r0},${g0},${b0},${.08 * s})`], [1, `rgba(${r0},${g0},${b0},0)`]]); }
     g.restore(); const bw = round(min(w, 560)), bh = max(2, round((h - yh) * bw / w)); g.imageSmoothingQuality = 'high'; const c2 = DOC.createElement('canvas'); c2.width = bw; c2.height = bh; c2.getContext('2d').putImageData(new ImageData(umi(o, bw, bh, az, jou), bw, bh), 0, 0); g.drawImage(c2, 0, yh, w, h - yh + 1); };
   // ほかの頁の、頭の帯
-  const obiE = (a, cv) => { const o = irodoru(), w = a.clientWidth, h = a.clientHeight, u = parseFloat(getComputedStyle(a).getPropertyValue('--umi')) || 72, yh = h - u, sp = w < 821, gaku = sp ? 62 : 96, tsu = o.yoru > .3 && o.ts.alt > 2 && o.ts.michi > .04, az = tsu ? o.ts.az - gaku * .33 : o.hi.az - gaku * (sp ? .3 : .33), dai = a.querySelector('.d-dai').offsetTop; egaku(cv, o, w, h, yh, (z, alt) => [w / 2 + (mod(z - az + 180, 360) - 180) * w / gaku, yh * (1 - TK(alt) / TK(78))], az, { jou: 9, hira: 54, tsukiYoshi: (x, y) => !sp || y < dai - 30 || y > yh - 34 }); };
+  const obiE = (a, cv) => { const o = irodoru(), w = a.clientWidth, h = a.clientHeight, u = parseFloat(getComputedStyle(a).getPropertyValue('--umi')) || 72, yh = h - u, sp = w < 821, gaku = sp ? 62 : 96, tsu = o.yoru > .3 && o.ts.alt > 2 && o.ts.michi > .04, az = tsu ? o.ts.az - gaku * .33 : o.hi.az - gaku * (sp ? .3 : .33), ue = a.getBoundingClientRect().top, g = DOC.createRange();
+    // 月の通り道は、その列の字のいちばん下から、雲のすぐ上まで
+    const tsukiY = (x, y) => { const ji = [...a.children].filter(e => e !== cv).flatMap(e => { g.selectNodeContents(e); return [...g.getClientRects()]; }).filter(r => r.right > x - 70 && r.left < x + 70), s = yh - 26, t = min(s, max(0, ...ji.map(r => r.bottom - ue)) + 64); return t + (s - t) * y / yh; };
+    egaku(cv, o, w, h, yh, (z, alt) => [w / 2 + (mod(z - az + 180, 360) - 180) * w / gaku, yh * (1 - TK(alt) / TK(78))], az, { jou: 9, hira: 54, tsukiY }); };
   if (DOC) { irodoru(); if (DOC.documentElement.dataset.p !== 'index') DOC.addEventListener('DOMContentLoaded', () => { const a = DOC.querySelector('.d-atama'); if (!a) return; const p = DOC.createElement('p'), cv = DOC.createElement('canvas'); p.className = 'd-ima'; cv.className = 'd-sora'; cv.setAttribute('aria-hidden', 'true'); a.prepend(cv); a.append(p); let m = '', w = 0; const f = () => { const s = fuda(ima()) + '　京都', x = a.clientWidth + '/' + a.clientHeight; if (s === m && x === w || DOC.hidden) return; m = s; w = x; p.textContent = s; obiE(a, cv); }; f(); setInterval(f, 15000); addEventListener('resize', f); addEventListener('load', f); DOC.addEventListener('visibilitychange', f); if (DOC.fonts) DOC.fonts.ready.then(f); }); }
   (typeof window === 'undefined' ? globalThis : window).SORA = { bubun, toki, asa, hi, tsuki, hoshi, deiri, yasumi, akiru, hitokoto, iro, awase, tooru, sen, modosu, KIRE, hikari, ima, tomaru: !!qt, fuda, obi, irodoru, egaku, umi };
 })();
