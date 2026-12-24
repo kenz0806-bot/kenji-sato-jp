@@ -1,3 +1,6 @@
+/* 端まで敷く面や、整う前の字が、ページの幅を広げないようにする */
+:root main#main {overflow-x:clip}
+
 /* トップの部品：代表の節（お名前、経歴、写真） */
 :root main .kao {grid-template-columns:minmax(0,1fr) 112px;column-gap:24px;align-items:center}
 :root main .kao .kao-na {grid-column:1;grid-row:2;align-self:center}
