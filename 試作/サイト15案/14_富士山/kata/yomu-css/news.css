@@ -1,0 +1,22 @@
+.ya-news .y-tana{--fu:40px}
+.z-tori .dake::before{height:7px;opacity:.7}
+@media (max-width:640px){.z-tori .fu:nth-child(5){display:none}}
+.ya-news .y-tana{padding-bottom:var(--y8)}
+.shirase .b-dl{margin:0;border-top:1.5px solid var(--yama)}
+.shirase .b-dl>div{display:grid;grid-template-columns:4fr 8fr;gap:0 var(--y4);align-items:baseline;padding:var(--y10) 0;border-top:0;border-bottom:1px solid var(--sen);position:relative}
+.shirase .b-dl>div::before{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:3px;background:var(--yama);transform:scaleX(0);transform-origin:0 50%;transition:transform calc(var(--t2)/2) var(--shizuka)}
+.shirase .b-dl>div:hover::before,.shirase .b-dl>div:focus-within::before{transform:none}
+.shirase dt{font:400 var(--ji4)/1.5 var(--min);font-feature-settings:"palt"}
+.shirase .b-dl>div:first-child dt{font-size:var(--ji2);line-height:1.2;color:var(--yama)}
+.shirase dd{margin:0}
+.shirase dd strong{font:400 var(--ji5)/1.7 var(--min);font-feature-settings:"palt"}
+.shirase .b-dl>div:first-child dd strong{font-size:var(--ji4)}
+.shirase dd a{display:inline-block;padding:6px 0;word-break:auto-phrase}
+.e .tori{transition:translate var(--t2) var(--shizuka)}
+@media (max-width:640px){.shirase .b-dl>div{grid-template-columns:1fr;gap:8px}.shirase .b-dl>div:first-child dt{font-size:var(--ji3)}}
+body:has(.shirase .b-dl>div:nth-child(1):hover) .tori.r0,body:has(.shirase .b-dl>div:nth-child(1):focus-within) .tori.r0{translate:26px -16px}
+body:has(.shirase .b-dl>div:nth-child(2):hover) .tori.r1,body:has(.shirase .b-dl>div:nth-child(2):focus-within) .tori.r1{translate:26px -16px}
+body:has(.shirase .b-dl>div:nth-child(3):hover) .tori.r2,body:has(.shirase .b-dl>div:nth-child(3):focus-within) .tori.r2{translate:26px -16px}
+body:has(.shirase .b-dl>div:nth-child(4):hover) .tori.r3,body:has(.shirase .b-dl>div:nth-child(4):focus-within) .tori.r3{translate:26px -16px}
+body:has(.shirase .b-dl>div:nth-child(5):hover) .tori.r4,body:has(.shirase .b-dl>div:nth-child(5):focus-within) .tori.r4{translate:26px -16px}
+body:has(.shirase .b-dl>div:nth-child(6):hover) .tori.r5,body:has(.shirase .b-dl>div:nth-child(6):focus-within) .tori.r5{translate:26px -16px}

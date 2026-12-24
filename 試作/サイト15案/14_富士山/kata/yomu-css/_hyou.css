@@ -1,0 +1,45 @@
+/* 見本の紙と、表 */
+.mihon{padding:0 var(--y4) var(--y3)}
+.naka.hiro{max-width:1320px}
+.mh-kami{padding:var(--y5) var(--y5) var(--y6)}
+.mh-atama{display:grid;grid-template-columns:4fr 7fr;gap:0 var(--y4);align-items:baseline}
+.mh-atama .s-midashi{margin:0;font-size:var(--ji3)}
+.mh-omo strong{display:block;font:400 var(--ji4)/1.6 var(--min);font-feature-settings:"palt"}
+.shibori{display:flex;flex-wrap:wrap;align-items:end;gap:var(--y12) var(--y6);margin-top:var(--y6)}
+.shibori .dn{width:210px}
+.shibori .er-n{margin-top:4px}
+.shibori .er legend{font:400 var(--ji7)/1.6 var(--gos);color:var(--sumi-2)}
+.sb-kazu{margin-left:auto;font:400 var(--ji5)/46px var(--min)}
+.hy{table-layout:fixed;width:100%;margin-top:var(--y8);border-collapse:collapse;font-size:15px;line-height:1.75}
+.hy thead th{position:sticky;top:var(--atama);z-index:2;padding:var(--y20) var(--y20) var(--y20) 0;text-align:left;font:500 var(--ji7)/1.5 var(--gos);color:var(--kami);background:var(--yama);white-space:nowrap}
+.hy thead th:first-child{padding-left:var(--y15)}
+.hy tbody td,.hy tbody th{padding:var(--y15) var(--y15) var(--y15) 0;text-align:left;vertical-align:top;font-weight:400;border-bottom:1px solid var(--sen-usui)}
+.hy tbody td:first-child{padding-left:var(--y15);white-space:nowrap}
+.hy td b{font-weight:400}
+.hy td:first-child b{font:400 var(--ji4)/1 var(--min);color:var(--yama)}
+.hy th strong{display:block;font:500 var(--ji6)/1.6 var(--gos)}
+.hy .same{color:var(--sumi-2)}
+.hy a{word-break:keep-all}
+.hy tr:target>*{background:linear-gradient(var(--nuno),var(--nuno))}
+.hy tbody tr{scroll-margin-top:calc(var(--atama) + 60px)}
+.hy [hidden]{display:none}
+.hr{display:none;position:absolute;right:0;top:calc(var(--y12) - 8px);width:50px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.hr::before{content:"";position:absolute;left:4px;top:8px;width:42px;height:28px;border-radius:6px;background:linear-gradient(#efe7d7,#ddd2bd) 0 0/100% 100% no-repeat,linear-gradient(#a9bcc8,#dfe0d6 58%,#5a7790 59%,#8d9a86);box-shadow:0 0 0 1px var(--gomu),0 0 0 3px var(--waku-hikari),0 0 0 4px var(--waku-kage);transition:background-size var(--t2) var(--shizuka)}
+.hr:active::before{background-size:100% 60%,100% 100%;transition-duration:var(--t1)}
+.aku .hr::before{background-size:100% 12%,100% 100%}
+@media (max-width:1000px){
+.mihon{padding-inline:var(--y10)}
+.mh-kami{padding:var(--y8) var(--y12)}
+.mh-atama{grid-template-columns:1fr;gap:var(--y15)}
+.hy,.hy tbody,.hy tr,.hy td,.hy tbody th{display:block}
+.hy thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hy tbody tr:not(.kumi){position:relative;padding:var(--y12) 0;border-top:1px solid var(--sen)}
+.hy tbody td,.hy tbody th{padding:0;border:0;width:auto}
+.hy tbody td:not(:first-child){position:relative;padding:0 0 0 calc(46px + 6.4em);margin-top:6px;min-height:1.75em}
+.hy tbody td:not(:first-child)::before{content:attr(data-k);position:absolute;left:46px;top:0;font-size:var(--ji7);line-height:1.99;color:var(--sumi-2)}
+html.js .hy tbody tr:not(.kumi):not(.aku) .oku{display:none}
+.hr{display:block}
+.hy tbody td:first-child{padding:0;position:absolute;left:0;top:calc(var(--y12) + 4px)}
+.hy tbody tr:not(.kumi)>th{padding:0 58px 0 46px}
+.shibori .dn{width:100%}.sb-kazu{margin-left:0}
+}

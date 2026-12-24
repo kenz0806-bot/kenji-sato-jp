@@ -1,0 +1,59 @@
+.ya-accounting-changes-2027 .y-tana{--fu:84px}
+.ya-accounting-changes-2027 .y-dai{grid-template-columns:5fr 6fr;grid-template-areas:"a c" "b b" "d d"}
+.ya-accounting-changes-2027 .a{grid-area:a}.ya-accounting-changes-2027 .b{grid-area:b;display:grid;grid-template-columns:1fr 1fr;gap:0 var(--y6);padding-top:var(--y15);border-top:1px solid var(--sen)}.ya-accounting-changes-2027 .b h2{grid-column:1/-1}.ya-accounting-changes-2027 .b>p{margin-top:8px!important}
+.ya-accounting-changes-2027 .y-dai{row-gap:var(--y15)}.ya-accounting-changes-2027 .c{grid-area:c;padding-top:var(--y20)}
+.ya-accounting-changes-2027 .d{grid-area:d;display:grid;grid-template-columns:1fr 1fr auto;gap:var(--y6);align-items:start;padding-top:var(--y15);border-top:1px solid var(--sen)}
+.ya-accounting-changes-2027 .d>*{margin:0}
+.z-jiku .hi dt{font:400 var(--ji3)/1.3 var(--min);color:var(--sumi);font-feature-settings:"palt"}
+.z-jiku .hi dd{font:400 var(--ji7)/1.5 var(--gos);color:#36434f}
+.z-jiku .hi::before{height:15px;width:3px}
+.z-jiku .z-dai{font-size:var(--ji4);margin-bottom:var(--y15)}
+.kimari>li{display:grid;grid-template-columns:4.4em 1fr;align-items:baseline}
+.kimari>li+li{margin-top:var(--y20)}
+.kimari>li>p strong{font:400 var(--ji5)/1.5 var(--min);color:var(--yama)}
+.kimari ul li{position:relative;padding:var(--y30) 0 calc(var(--y30) + 3px);font:500 var(--ji6)/1.6 var(--gos)}
+.kimari ul li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--yama)}
+.kimari .an ul li::after{background:repeating-linear-gradient(90deg,var(--yama) 0 16px,transparent 16px 26px)}
+.kimari small{margin-left:.8em;font-size:var(--ji7);font-weight:400;color:#36434f}
+@media (max-width:900px){.ya-accounting-changes-2027 .y-dai{grid-template-columns:1fr;grid-template-areas:"a" "c" "b" "d"}.ya-accounting-changes-2027 .b{grid-template-columns:1fr}.ya-accounting-changes-2027 .d{grid-template-columns:1fr;gap:var(--y15)}}
+@media (max-width:640px){.ya-accounting-changes-2027 .y-tana{--fu:66px}.z-jiku .hi dt{font-size:var(--ji4)}.kimari>li{grid-template-columns:3em 1fr}}
+/* 3枚続きの田。はじめの2枚が、リース期間 */
+.z-f3 ul{display:grid;grid-template-columns:5fr 3.4fr 3fr;gap:3px;margin:0;padding:0;list-style:none}
+.z-f3 li{display:flex;align-items:flex-end;height:var(--y2);padding:12px 14px;font:400 var(--ji5)/1.45 var(--min);font-feature-settings:"palt"}
+.z-f3 .s0k{color:var(--kami);background:repeating-linear-gradient(100deg,rgba(251,248,241,.2) 0 1.5px,transparent 1.5px 14px),linear-gradient(#54718a,var(--yama) 30%)}
+.z-f3 .s1k{background:repeating-linear-gradient(100deg,rgba(35,65,95,.3) 0 1.5px,transparent 1.5px 14px),#b9c6c8}
+.z-f3 .s2k{border:1.5px dashed var(--yama-2);color:var(--sumi-2)}
+.z-f3 .kakko{width:calc(73.7% - 2px);margin-top:10px;padding-top:14px;text-align:center;font:400 var(--ji4)/1.4 var(--min);color:var(--yama);background:linear-gradient(var(--yama) 0 0) 0 0/100% 1.5px no-repeat,linear-gradient(var(--yama) 0 0) 0 0/1.5px 8px no-repeat,linear-gradient(var(--yama) 0 0) 100% 0/1.5px 8px no-repeat}
+/* 決算日から、それぞれの日まで */
+.z-f2 ul{margin:0;padding:0;list-style:none}
+.z-f2 li p{font:400 var(--ji5)/1.5 var(--min)}.z-f2 li p strong{font-weight:400}
+.z-f2 .m1{margin-top:var(--y10)}
+.z-f2 ol{position:relative;display:flex;justify-content:space-between;width:62%;margin:var(--y15) 0 0;padding:14px 0 0;list-style:none;border-top:3px solid var(--yama)}
+.z-f2 .m1 ol{width:92%}
+.z-f2 ol li{position:relative;font-size:var(--ji6);line-height:1.5}
+.z-f2 ol li::before{content:"";position:absolute;left:0;top:-23px;width:13px;height:13px;border-radius:50%;background:var(--yama)}
+.z-f2 ol li:last-child{font:400 var(--ji4)/1.4 var(--min);color:var(--yama);transform:translateX(50%)}
+.z-f2 ol li:last-child::before{left:50%;margin-left:-6px;background:var(--nuno);box-shadow:inset 0 0 0 3px var(--yama)}
+/* 5か月の、区画の列 */
+.koyomi .b-dan{border-top:3px solid var(--yama)}
+.koyomi .b-dan>li,.koyomi .b-dan>li:last-child,.koyomi .b-dan details{border:0}
+.koyomi .b-dan summary{display:grid;justify-items:start;align-content:start;gap:8px;padding:var(--y15) 0 0}
+.koyomi .b-dan summary::before{order:9;margin:8px 0 6px 4px}
+.koyomi .b-dan .k-toki{border:0;padding:0;background:none;box-shadow:none;position:relative;font:400 var(--ji4)/1.3 var(--min);color:var(--yama)}
+.koyomi .b-dan .k-toki::before{content:"";position:absolute;left:0;top:calc(var(--y15)*-1 - 8px);width:13px;height:13px;border-radius:50%;background:var(--yama)}
+.koyomi .b-dan .k-dai{font:500 var(--ji6)/1.65 var(--gos)}
+/* 決算月の道具 */
+.tsuki12 .er-n{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tsuki12 label>span{width:100%;padding:0}
+.tk dl{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--y6);margin:0}
+.tk dt{font-size:var(--ji7);color:var(--sumi-2)}
+.tk dd{margin:4px 0 0;font:400 var(--ji3)/1.4 var(--min);font-feature-settings:"palt";color:var(--yama);white-space:nowrap}
+.tk-obi{position:relative;height:104px;margin-top:var(--y10);overflow:hidden}
+.tk-me{display:grid;grid-template-columns:repeat(24,1fr);height:52px;border-bottom:1.5px solid var(--yama)}
+.tk-me i{position:relative;border-left:1px solid var(--sen-usui);align-self:end;height:12px;font-style:normal}
+.tk-me .toshi{height:44px;border-left:1.5px solid var(--yama)}
+.tk-me b{white-space:nowrap;position:absolute;left:8px;top:0;font:400 var(--ji6)/1.2 var(--min)}
+.tk-nen{position:absolute;left:0;bottom:0;width:50%;height:44px;padding:0 12px;background:repeating-linear-gradient(90deg,rgba(251,248,241,.22) 0 1.5px,transparent 1.5px 13px),linear-gradient(#54718a,var(--yama) 24%);transform:translateX(calc(var(--m)*8.3333%));transition:transform var(--t2) var(--shizuka)}
+.tk-nen b{font:500 var(--ji7)/44px var(--gos);color:var(--kami)}
+@media (max-width:900px){.koyomi .b-dan{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--yama)}.koyomi .b-dan>li{padding-left:var(--y12)}.koyomi .b-dan summary{min-height:0;padding:var(--y20) 0;grid-template-columns:1fr 42px;gap:0 12px}.koyomi .b-dan summary::before{grid-column:2;grid-row:1/3;align-self:center;margin:0}.koyomi .b-dan .k-toki::before{left:calc(var(--y12)*-1 - 8px);top:9px}}
+@media (max-width:640px){.z-f3 li{padding:10px;font-size:15px}.z-f3 .kakko{font-size:var(--ji5)}.z-f2 .m1 ol{width:82%}.tk dl{grid-template-columns:1fr;gap:var(--y20)}.z-f2 ol li:last-child{font-size:var(--ji5)}}

@@ -1,0 +1,37 @@
+/* 道具に共通の分 */
+.dg{--waku-i:rgba(60,54,44,.3)}
+.g-hon .dg{position:relative;margin:var(--y2) calc(50% - 50vw + var(--yoko)) 0;padding:var(--y3) max(var(--y4),calc((100vw - 2*var(--yoko) - var(--haba))/2)) var(--y3);background:var(--kumo),linear-gradient(rgba(255,253,247,.55),rgba(255,253,247,0) 14px),linear-gradient(var(--tana),var(--tana-shita));box-shadow:0 -1px 0 #f7f2e7,0 -2px 0 rgba(60,54,44,.42),0 14px 18px -14px rgba(20,28,36,.3);
+  display:grid;grid-template-columns:7fr 5fr;gap:var(--y8) var(--y4);align-items:start}
+.g-hon .hiyoke>.naka>.dg:last-child{margin-bottom:calc(var(--y2)*-1)}
+.g-hon .dg+.s{margin-top:var(--y2)}
+.dg-ue,.dg-soko{grid-column:1/-1}
+.dg-dai{font:400 var(--ji3)/1.5 var(--min);font-feature-settings:"palt";text-shadow:0 1px 0 rgba(255,253,246,.85)}
+.dg-soe{font-size:15px;line-height:1.8;color:#36434f}
+.dg :is(.kk-tsugi,.kk-irai) small{display:block;font-size:var(--ji7);line-height:1.7;color:#36434f}
+.dg .kk-tsugi strong{display:block;margin-top:4px;font:400 var(--ji4)/1.55 var(--min);font-feature-settings:"palt"}
+.dg .kk-mada{margin-top:var(--y20);font-size:15px;line-height:1.8}
+/* 選ぶ札 */
+.dg label{cursor:pointer}
+.dg input[type=radio],.dg input[type=checkbox]{position:absolute;opacity:0;width:44px;height:44px;margin:0;cursor:pointer}
+.dg input:focus-visible+span,.dg input:focus-visible+i{outline:2px solid var(--yama);outline-offset:4px}
+/* 相談の一文と、押す所 */
+.dg-soko{display:grid;grid-template-columns:7fr auto;gap:var(--y15) var(--y4);align-items:center;padding-top:var(--y10);border-top:1.5px solid var(--yama)}
+.dg-bun small{display:block;font-size:var(--ji7);color:#36434f}
+.dg-bun span{font-size:15px;line-height:1.85}
+.dg-osu{display:flex;flex-wrap:wrap;gap:var(--y15)}
+.dg-osu .oshi{padding-inline:var(--y10)}
+html:not(.js) .js-dake,html:not(.js) .dg input[type=range]{display:none}
+.g-tana .dg-dai{font-size:var(--ji4)}
+@media (max-width:900px){
+  .g-hon .dg,.dg-soko{grid-template-columns:1fr!important}
+  .g-hon .dg{padding:var(--y5) var(--y10);gap:var(--y10)}
+  .g-hon .hiyoke>.naka>.dg:last-child{margin-bottom:calc(var(--y3)*-1)}
+}
+@media (max-width:640px){
+  .dg-dai{font-size:22px}
+  .dg-osu .oshi{width:100%}
+}
+@media print{
+  .dg{background:none!important;box-shadow:none!important;margin:0!important;padding:0!important;display:block!important}
+  .dg-naka{display:none}
+}

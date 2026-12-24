@@ -1,0 +1,43 @@
+/* AUP業務：最初の画面・本文の図・道具 */
+/* お手元に残るもの：重ねた紙 */
+.dk-kasane .dk-l{display:grid;gap:var(--y10);padding-top:var(--y10)}
+.dk-kasane .dk{border:0}
+.dk-kasane .dk details{padding:0 var(--y10);background:var(--kami);box-shadow:0 0 0 .5px rgba(60,50,34,.3)}
+.dk-kasane .dk:nth-child(2) details{box-shadow:0 0 0 .5px rgba(60,50,34,.3),-7px 7px 0 -.5px #f4efe4,-7px 7px 0 0 rgba(60,50,34,.3)}
+.dk-kasane .dk:nth-child(3) details{box-shadow:0 0 0 .5px rgba(60,50,34,.3),-7px 7px 0 -.5px #f4efe4,-7px 7px 0 0 rgba(60,50,34,.3),-14px 14px 0 -.5px #ede6d8,-14px 14px 0 0 rgba(60,50,34,.3)}
+.dk-kasane .dk-atama{padding-inline:var(--y10)}
+.a-kaki .g-tana>.naka{display:block;max-width:none}
+.kk-soko small{display:block;font-size:var(--ji7);line-height:1.7;color:var(--sumi-2)}
+.a-kaki .t-shita{max-width:var(--haba);margin:var(--y8) auto 0}
+/* 最初の画面：手続・結果・結論の3つの窓 */
+.a-kaki .g-tana{padding:0 0 var(--y5)}
+.kk-ketsuron{position:absolute;right:50%;top:50%;transform:translate(50%,-50%);font-size:var(--ji2);line-height:1.2;color:var(--yama)}
+.kk-soko{display:grid;grid-template-columns:8fr 3fr;gap:48px;border-bottom:1px solid var(--sen)}
+.kk-soko p{padding:var(--y15) var(--y4)}
+.kk-soko p+p{padding-inline:var(--y12)}
+.a-kaki .ma-na{font-size:var(--ji2)}
+.kk-soko small{color:#36434f}
+/* 道具：どの資料で、どこまで */
+.do-kumi{display:grid;grid-template-columns:5fr 7fr;gap:var(--y6);align-items:start}
+.do-l li{margin-left:calc(var(--n)*10px)}
+.do-l li+li{margin-top:-8px}
+.do-l label{display:block;min-height:68px;padding:14px 16px;transition:transform var(--t2) var(--shizuka),background-color var(--t2)}
+.do-l label:has(input:not(:checked)){background:#e4dccc;color:#4a5866;transform:translateX(-10px);box-shadow:0 0 0 1px var(--waku-i)}
+.do-l label:has(input:checked)>span{font-weight:500}
+.do-l label:has(:focus-visible){outline:2px solid var(--yama);outline-offset:3px}
+.do-w li{display:flex;justify-content:space-between;gap:var(--y15);padding:var(--y15) 0;border-top:1px solid var(--waku-i);line-height:1.65}
+.do-w li em{flex:none;font-style:normal;font-size:15px;color:#36434f}
+.do-w li.wakaru{border-top:3px solid var(--yama);padding-top:14px}
+.do-w li.wakaru em{color:var(--yama);font-weight:500}
+.a-kaki .d-dai .nb:nth-child(2){margin-left:-.5em}
+@media (max-width:900px){
+  .dk-kasane .dk details{padding:0 var(--y15)}
+  .do-kumi{grid-template-columns:1fr!important}
+}
+@media (max-width:640px){
+  .a-kaki .t-shita{padding-inline:var(--y10)}
+  .kk-soko{grid-template-columns:1fr;gap:0}
+  .kk-soko p,.kk-soko p+p{padding:12px var(--y10)}
+  .kk-soko p+p{border-top:1px solid var(--sen-usui)}
+  .a-kaki .ma-na{right:14px;top:16px;font-size:33px}
+}

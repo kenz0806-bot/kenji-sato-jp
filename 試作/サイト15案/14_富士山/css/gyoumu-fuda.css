@@ -1,0 +1,12 @@
+/* 道具の、選ぶ札 */
+.dg-erabu{display:inline-flex;flex-wrap:wrap;gap:8px}
+.dg-erabu label{position:relative;display:inline-flex}
+.dg-erabu label>span{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;font-size:15px;line-height:1.4;color:var(--sumi);background:var(--kami);border-radius:6px;box-shadow:0 0 0 1px var(--waku-i);transition:background-color calc(var(--t2)/3),color calc(var(--t2)/3)}
+.dg-erabu input:checked+span{color:var(--kami);background:var(--yama);box-shadow:0 0 0 1px var(--yama)}
+.dg-erabu input:active+span{background:var(--yama-3)}
+@media (hover:hover){
+  .dg-erabu label:hover>span{background:#dfe5e4}
+}
+@media (max-width:640px){
+  .dg-erabu label>span{padding:4px 13px}
+}

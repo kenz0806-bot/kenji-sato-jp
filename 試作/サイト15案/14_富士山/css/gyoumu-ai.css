@@ -1,0 +1,42 @@
+/* AI・ITの活用：最初の画面・本文の図・道具 */
+.a-tettou .g-tana>.naka{display:block;max-width:none}
+.tt-soko small{display:block;font-size:var(--ji7);line-height:1.7;color:var(--sumi-2)}
+.a-tettou .t-shita{max-width:var(--haba);margin:var(--y8) auto 0}
+.a-tettou .g-tana{padding:0 0 var(--y5)}
+/* 最初の画面：両社の明細を、布で並べる */
+.tt-l{position:absolute;inset:0 var(--y8);display:grid;grid-template-columns:repeat(8,1fr);gap:var(--y8)}
+.tt-l li,.tt-hitotsu{position:relative}
+.tt-l .nuno{--k:0px;width:calc(50% - 4px)}
+.tt-l .nuno.ko-gaisha{left:calc(50% + 4px)}
+.tt-l .oya .n-men,.tt-hitotsu .n-men{background:var(--ori),#e2d9c6}
+.tt-hitotsu{position:absolute;inset:0;width:74px;margin-inline:auto}
+.tt-hitotsu .nuno{--k:0px}
+.tt-l li:nth-child(6)::after{content:"";position:absolute;left:calc(50% + 4px);top:0;width:calc(50% - 4px);height:36%;border:1.5px dashed var(--yama);border-top:0}
+.tt-soko{display:grid;grid-template-columns:17fr 7fr;gap:48px;border-bottom:1px solid var(--sen)}
+.tt-soko p{padding:var(--y15) var(--y4)}
+.tt-soko p+p{padding-inline:var(--y12)}
+.tt-soko small{color:#36434f}
+/* 道具：入力する欄を決める */
+.ny-kami{padding:var(--y10) var(--y10) var(--y12)}
+.ny-l li{padding:var(--y15) 0;border-top:1px solid var(--waku-i)}
+.ny-l li:last-child{border-bottom:1px solid var(--waku-i)}
+.kei-ashi{margin-top:var(--y15);padding-top:var(--y20);border-top:1px solid var(--sen);font-size:15px;line-height:1.7}
+.ny-l li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px var(--y12)}
+.ny-l li p{font:400 var(--ji5)/1.5 var(--min)}
+.kk-na{font:400 var(--ji4)/1.5 var(--min)}
+.ny-kami li{padding:10px 0;border-top:1px solid var(--sen-usui);font-size:15px;line-height:1.75}
+.ny-kami li b{display:block;font-size:var(--ji7);font-weight:500;color:var(--yama)}
+.ny-kami ol{margin-top:var(--y20)}
+@media (max-width:640px){
+  .a-tettou .t-shita{padding-inline:var(--y10)}
+  .tt-soko{grid-template-columns:1fr;gap:0}
+  .tt-soko p,.tt-soko p+p{padding:12px var(--y10)}
+  .tt-soko p+p{border-top:1px solid var(--sen-usui)}
+  .tt-l{inset:0 10px;gap:8px}
+  .tt-l li:nth-child(n+7){display:none}
+  .tt-l{grid-template-columns:repeat(6,1fr)}
+  .tt-hitotsu{width:26px}
+}
+@media print{
+  .tt-l{display:none!important}
+}

@@ -1,0 +1,24 @@
+/* プロフィール：最初の画面・本文の図・道具 */
+.pf-shashin img{width:100%;height:auto;border:10px solid var(--kami);border-bottom-width:12px;background:var(--kami);box-shadow:0 0 0 .5px rgba(60,50,34,.3),-2px 3px 2px rgba(60,50,34,.2),-20px 26px 40px -18px rgba(20,28,36,.55)}
+.a-ippongi .g-tate{left:auto;right:calc(100%/12*4.6);letter-spacing:.12em}
+.a-ippongi .sora .d-label{left:auto;right:calc(100%/12*4.6 - 3.6em);top:var(--y10);writing-mode:vertical-rl}
+.pf-shashin{grid-column:1/6!important;width:min(100%,380px);margin-top:calc(var(--y6)*-1 - 392px);position:relative}
+.pf-koto{grid-column:6/-1!important;display:grid;gap:var(--y12)}
+.pf-en{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--y12)}
+.pf-en p:first-child{font:400 var(--ji2)/1.2 var(--min)}
+.pf-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--y4)}
+.pf-2 .s2{margin:0}
+.pf-2 .s-midashi{min-height:3em;padding-bottom:var(--y15);border-bottom:1.5px solid var(--yama)}
+.pf-2 .s-naka>p{line-height:2.05}
+@media (max-width:900px){
+  .pf-shashin{width:62%;margin-top:calc(var(--y6)*-1 - 130px)}
+  .pf-2{grid-template-columns:1fr}
+  .pf-2 .s-midashi{min-height:0}
+}
+@media (max-width:640px){
+  .a-ippongi .g-tate{right:0}
+  .a-ippongi .sora .d-label{right:auto;left:0}
+}
+@media print{
+  .pf-shashin{margin:0;width:40mm}
+}

@@ -1,0 +1,35 @@
+.ya-jsox-outsourcing .y-tana{--fu:128px}
+.ya-jsox-outsourcing .y-dai{grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr;grid-template-areas:"a b" "d b";column-gap:var(--y5)}.ya-jsox-outsourcing .a{grid-area:a}.ya-jsox-outsourcing .b{grid-area:b}.ya-jsox-outsourcing .d{grid-area:d}
+.ya-jsox-outsourcing .y-omo2>span{display:block}
+.z-kishi .senmon{position:absolute;left:39%;width:25%;top:0;padding-top:12px;text-align:center;font-size:var(--ji7);color:#36434f;white-space:nowrap}
+.z-kishi .senmon p{display:inline}.z-kishi .senmon strong{font:400 var(--ji4)/1.4 var(--min);color:var(--yama);margin-right:.4em}
+.z-kishi .senmon::before{content:"";position:absolute;left:0;right:0;top:4px;height:3px;background:repeating-linear-gradient(90deg,var(--yama) 0 16px,transparent 16px 26px)}
+.z-kishi .keiei>.na{position:absolute;left:0;right:0;top:68px;height:3px;background:var(--yama)}
+.z-kishi .keiei>.na strong{position:absolute;left:4%;top:14px;font:400 var(--ji4)/1.4 var(--min);color:var(--yama)}
+.z-kishi .fu{top:70px;font:400 var(--ji5)/1.4 var(--min);color:var(--sumi);padding-top:16px}
+.z-kishi .f0{transform:none;margin-left:3em}.z-kishi .f0::before{left:0}
+.z-kishi .fu::before{width:9px;height:9px;border-radius:50%;margin-left:-4.5px;top:-6px}
+.z-kishi .yari{position:absolute;left:var(--x);top:40px;transform:translateX(-50%);font-size:var(--ji7);color:#36434f;white-space:nowrap}
+@media (max-width:900px){.ya-jsox-outsourcing .y-dai{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"a" "b" "d"}}
+@media (max-width:640px){.ya-jsox-outsourcing .y-mado{--hs:29svh}.ya-jsox-outsourcing .y-tana{--fu:186px}.z-kishi .senmon{left:10%;width:80%}.z-kishi .yari{left:var(--xs);top:42px}.z-kishi .fu{font-size:15px;left:16px!important;transform:none;margin:0;top:104px;padding:0 0 0 18px}.z-kishi .f1{top:130px}.z-kishi .f2{top:156px}.z-kishi .fu::before{left:4px!important;top:7px}.z-kishi .keiei>.na strong{left:16px;top:8px;font-size:var(--ji5)}}
+.kishi2 .b-dl{gap:0 var(--y5)}
+#s1 .kishi2 .b-dl>div:first-child,#s4 .kishi2 .b-dl>div:last-child{border-top-style:dashed}
+.kishi2 dd{font-size:var(--ji6)}
+/* 前・中・後：前に決めることが、いちばん長い */
+.sandan .b-dl{grid-template-columns:7fr 2.4fr 2.4fr;gap:0}
+.sandan .b-dl>div{padding-right:var(--y12)}
+.sandan .b-dl>div::before{content:"";display:block;width:13px;height:13px;margin:calc(var(--y15)*-1 - 8px) 0 var(--y20);border-radius:50%;background:var(--yama)}
+.sandan .b-dl>div:nth-child(2){border-top-style:dashed}
+.sandan .b-dl>div:first-child dd{font:400 var(--ji4)/1.75 var(--min);font-feature-settings:"palt"}
+/* 8つの印と、杭 */
+.kr .er-n{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kr label>span{width:100%;justify-content:flex-start;gap:12px}
+.kr label>span::before{content:"";flex:none;width:15px;height:8px;margin-top:-5px;border:solid transparent;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.kr input:checked+span::before{border-color:var(--kami)}
+.kr-e{display:grid;grid-template-columns:repeat(8,1fr);height:var(--y1);background:linear-gradient(transparent 70%,#c3cfd1 70% 71%,#e4e4da 71%);margin-inline:calc(var(--y12)*-1)}
+.kr-e i{position:relative;margin:0 auto;width:24px;background:linear-gradient(90deg,#6b7a86 40%,var(--yama) 40%) 0 0/100% 78% no-repeat;transition:background-size var(--t2) var(--shizuka),opacity calc(var(--t2)/2);transform-origin:50% 78%}
+.kr-e .mada{background:none;box-shadow:none}
+.kr-e .mada::before{content:"";position:absolute;inset:0 0 22%;border:1.5px dashed var(--yama-2);border-bottom:0}
+.kr-kazu{margin-top:var(--y12);font:400 var(--ji4)/1.4 var(--min);font-feature-settings:"palt"}
+.kr-kazu b{font:400 var(--ji2)/1 var(--min);color:var(--yama)}
+@media (max-width:640px){.sandan .b-dl{grid-template-columns:1fr;gap:var(--y10)}.sandan .b-dl>div:first-child dd{font-size:var(--ji5)}.kr .er-n{grid-template-columns:1fr}.kr-e i{width:15px}}

@@ -1,0 +1,29 @@
+.ya-journal .y-dai{grid-template-columns:5fr 6fr}
+.ya-journal .a>p:last-child{font:400 var(--ji4)/1.7 var(--min);font-feature-settings:"palt";max-width:20em}
+.erabu1{padding:var(--y10) var(--y8)}
+.erabu1 h2{font:400 var(--ji4)/1.5 var(--min)}
+.erabu1 .dn{margin-top:var(--y15)}
+.erabu1 #dg-bun{margin:var(--y12) 0;min-height:7.2em}
+.er1-dai{font-size:15px;color:var(--sumi-2)}
+.er1-omo{margin-top:6px;font:400 var(--ji4)/1.6 var(--min);font-feature-settings:"palt"}
+/* 小さな窓が並ぶ一覧。日よけは、読んだ記事だけ上がったまま */
+.gyou{margin:0;padding:0;list-style:none}
+.retsu>.gyou{margin-top:var(--y12)}
+.gyou>li{border-top:1px solid var(--sen)}
+.gyou>li:last-child{border-bottom:1px solid var(--sen)}
+.gyou a{display:grid;grid-template-columns:4fr 7fr;gap:0 var(--y4);align-items:center;padding:var(--y15) 0;color:var(--sumi)}
+.gyou strong{display:block;font:400 var(--ji4)/1.55 var(--min);font-feature-settings:"palt"}
+.gyou small{display:block;margin-top:4px;font-size:15px;line-height:1.7;color:var(--sumi-2)}
+.km-mado{position:relative;display:block;height:96px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1.5px var(--gomu),0 0 0 5px var(--waku-hikari),0 0 0 6px var(--waku-kage);background:#dfe0d6}
+.km-e{position:absolute;left:0;top:0;width:auto;max-width:none;height:112%;min-width:112%;object-fit:cover;transition:transform calc(var(--t2)*2) var(--shizuka)}
+.km-nuno{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent 30% 80%,rgba(90,76,50,.1)),repeating-linear-gradient(90deg,transparent 0 3px,rgba(120,104,74,.07) 3px 4px),var(--nuno);border-bottom:7px solid #cdbf9f;transform:translateY(-46%);transition:transform var(--t2) var(--shizuka)}
+a[data-yonda] .km-nuno{transform:translateY(-86%)}
+.kami-e{background:var(--nuno-kage)}
+.kami-e .km-e{inset:12px auto -20px 50%;width:64px;height:auto;min-width:0;margin-left:-32px;background:repeating-linear-gradient(var(--sen-usui) 0 1px,transparent 1px 9px) 9px 24px/46px 60px no-repeat,linear-gradient(var(--yama),var(--yama)) 9px 13px/30px 2px no-repeat,#fff;box-shadow:0 0 0 .5px rgba(60,50,34,.4),-6px 8px 12px -6px rgba(38,46,56,.4);transition:transform var(--t2) var(--shizuka)}
+.gyou a::after{grid-column:2;justify-self:start;margin:8px 0 0!important}
+.gyou .gy strong>*{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat}
+@media (hover:hover){.gyou a:hover .km-nuno,.gyou a:focus-visible .km-nuno{transform:translateY(-90%)}.gyou a:hover .km-e{transform:translateX(-9%)}.gyou a:hover .kami-e .km-e{transform:translateY(-8px)}.gyou a:hover .gy strong>*{animation:hairu var(--t2) var(--shizuka) forwards}}
+.gyou a:active .km-nuno{transform:translateY(-90%);transition-duration:var(--t1)}
+.retsu>.r-end,.retsu>.r-acts{justify-content:flex-end}
+.chiisaku{font-size:15px}
+@media (max-width:640px){.ya-journal .y-dai{grid-template-columns:1fr}.gyou a{grid-template-columns:104px 1fr;gap:0 var(--y12);align-items:start}.gyou strong{font-size:var(--ji5);line-height:1.6}.gyou small{font-size:var(--ji7)}.km-mado{height:78px;margin:6px 0 0 6px;border-radius:9px}.erabu1{padding:var(--y10) var(--y12)}}

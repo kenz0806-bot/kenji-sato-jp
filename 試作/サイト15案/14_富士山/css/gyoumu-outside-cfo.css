@@ -1,0 +1,58 @@
+/* 社外CFO：最初の画面・本文の図・道具 */
+/* お手元に残るもの：左の柱に、いつ */
+.dk-meguri .dk-kumi{display:grid;grid-template-columns:170px 1fr;column-gap:var(--y10);border-bottom:1px solid var(--sen)}
+.dk-meguri .dk-atama{padding-left:calc(170px + var(--y10))}
+.dk-meguri .b-kumi{margin:0;padding-top:var(--y10);font:400 var(--ji4)/1.5 var(--min);font-feature-settings:"palt";color:var(--yama)}
+.dk-meguri .dk:last-child{border:0}
+.dk-meguri .dk-no{display:none}
+.dk-meguri .dk-mae{display:block}
+.dk-meguri .dk-mae>*{display:block}
+/* 最初の画面：左に、いまの資料の行。右に、残した行 */
+.ita-l{position:absolute;inset:3px;display:grid;grid-template-rows:repeat(var(--g),1fr);border-radius:19px;overflow:hidden}
+.ita{position:relative;display:flex;align-items:center;padding:0 var(--y6);font-size:clamp(13.7px,1.9svh,17px);line-height:1;background:linear-gradient(#fbf5e8,#efe6d5 60%,#ddd2bd);box-shadow:0 1px 0 rgba(92,78,52,.45),0 5px 7px -3px rgba(20,28,36,.32)}
+.ita.agaru{visibility:hidden}
+.a-kaigi .ma:nth-child(2) .ita:not(.agaru){font:400 clamp(17px,2.7svh,24px)/1 var(--min)}
+.kg-fuda{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:15px;font-weight:500;color:#36434f}
+.a-kaigi .g-tana{padding-top:var(--y12)}
+.a-kaigi .g-tana>.naka{display:block}
+.a-kaigi .g-tana>.naka>.t-koto{margin-top:var(--y15)}
+.a-kaigi .g-tana>.naka>.t-koto .g-omo{font-size:var(--ji2);line-height:1.4}
+.a-kaigi .t-shita{margin-top:var(--y12);padding-top:var(--y15);border-top:1px solid var(--sen)}
+.a-kaigi .t-shita .d-dai{font-size:var(--ji3)}
+.a-kaigi .t-shita .d-michi{margin-top:-14px}
+.he-hyou{width:100%;margin-top:var(--y12);border-collapse:collapse;font-size:15px;line-height:1.6;background:var(--kami);box-shadow:0 0 0 .5px rgba(60,50,34,.24),-10px 14px 20px -14px rgba(38,46,56,.4)}
+.he-hyou thead th{font-size:var(--ji7);font-weight:500;color:var(--sumi-2);border-bottom:1.5px solid var(--yama)}
+/* 道具：会議の資料を減らす */
+.he-kumi{display:grid;grid-template-columns:1fr 190px;gap:var(--y8);align-items:stretch}
+.dg-herasu{grid-template-columns:8fr 4fr!important}
+.he-hyou{margin:0;table-layout:fixed}
+.he-hyou th,.he-hyou td{padding:0 8px;height:52px;border-top:1px solid var(--sen-usui);font-weight:400;text-align:center}
+.he-hyou thead th{padding:10px 8px;height:auto;line-height:1.5;vertical-align:bottom}
+.he-hyou th:first-child{width:27%;text-align:left}
+.he-hyou input[type=text]{width:100%;min-height:44px;padding:0 6px;border:0;background:transparent;font-size:16px}
+.he-hyou td label{position:relative;display:inline-grid;place-items:center;width:44px;height:44px}
+.he-hyou td i{width:22px;height:22px;border-radius:4px;box-shadow:0 0 0 1.5px var(--yama-2);transition:background-color calc(var(--t2)/3)}
+.he-hyou input:checked+i{background:var(--yama);box-shadow:0 0 0 1.5px var(--yama)}
+.he-hyou tr.hazusu input[type=text]{color:var(--sumi-2);text-decoration:line-through 1.5px}
+.he-mado{display:grid;grid-auto-rows:1fr;border-radius:16px;overflow:hidden;min-height:260px;margin:5px;background:var(--e,none) 30% 60%/auto 150% no-repeat,linear-gradient(#a9bcc8,#dfe0d6 52%,#93a9b6 53%,#8d9a86);box-shadow:0 0 0 1px var(--gomu),0 0 0 5px var(--waku-hikari),0 0 0 6px var(--waku-kage)}
+.he-mado .ita{padding:0 12px;font-size:15px;transition:opacity var(--t2) var(--shizuka),transform var(--t2) var(--shizuka)}
+.he-mado .ita.agaru{visibility:visible;opacity:0;transform:translateY(-14px)}
+@media (max-width:900px){
+  .dk-meguri .dk-kumi{display:block}
+  .dk-meguri .b-kumi{padding-top:var(--y12)}
+  .dg-herasu,.he-kumi{grid-template-columns:1fr!important}
+  .he-mado{min-height:200px}
+}
+@media (max-width:640px){
+  .ita{padding:0 12px;font-size:14px}
+  .a-kaigi .ma:nth-child(2) .ita:not(.agaru){font-size:17px}
+  .a-kaigi .g-tana>.naka>.t-koto .g-omo{font-size:26px}
+  .kg-fuda{font-size:14px}
+  .he-hyou thead th{font-size:14px;padding:12px 4px}
+  .he-hyou thead span{display:inline-block;height:9.4em;writing-mode:vertical-rl;text-align:left}
+  .he-hyou th:first-child{width:31%}
+  .he-hyou th,.he-hyou td{padding-inline:4px}
+}
+@media print{
+  .ita-l{display:none!important}
+}

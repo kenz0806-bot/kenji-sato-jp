@@ -1,0 +1,29 @@
+/* 不正調査・不正対応：最初の画面・本文の図・道具 */
+/* お手元に残るもの */
+.dk-kyori .dk summary{padding-block:calc(8px + 26px/var(--k))}
+/* 最初の画面：会社が最初にすることの表を、棚に置く */
+.a-moya .t-hidari{grid-column:span 4}
+.a-moya .t-migi{grid-column:5/-1;padding-left:var(--y10)}
+.shodou .s-midashi{margin-bottom:var(--y15);font-size:var(--ji4)}
+.shodou .s-en{display:none}
+.shodou .b-hyou{margin:0}
+.shodou .b-hyou th,.shodou .b-hyou td{padding:11px var(--y15);font-size:15px}
+.shodou .s-naka>p{margin-top:var(--y15);font-size:15px}
+.wa-l li{padding:var(--y15) 0;border-top:1px solid var(--waku-i)}
+.wa-l li:last-child{border-bottom:1px solid var(--waku-i)}
+.wa-l p{margin-bottom:10px;line-height:1.7}
+.wa-l li{display:grid;grid-template-columns:1fr auto;gap:8px var(--y12);align-items:center}
+.wa-l li p{margin:0}
+/* 進め方：窓は置かない。3本の線だけ */
+.ng-sen .ko{display:none}
+.ng-sen .ng{grid-template-columns:repeat(3,1fr);gap:var(--y8)}
+.ng-sen .ng>li{position:relative;padding-top:var(--y12);border-top:1.5px solid var(--yama)}
+.ng-sen .ng>li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--yama)}
+@media (min-width:641px){
+  .shodou .b-hyou tbody th{white-space:nowrap}
+}
+@media (max-width:640px){
+  .wa-l li{grid-template-columns:1fr}
+  .ng-sen .ng>li{display:block;margin-left:5px;padding:0 0 var(--y12) var(--y10);border-top:0;border-left:1.5px solid var(--yama)}
+  .ng-sen .ng>li::before{left:-5px;top:9px}
+}

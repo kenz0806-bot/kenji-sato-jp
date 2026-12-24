@@ -1,0 +1,22 @@
+.ya-sitemap .y-dai{grid-template-columns:5fr 6fr;grid-template-areas:"a b" "c b"}
+.ya-sitemap .a{grid-area:a}.ya-sitemap .b{grid-area:b;align-self:center}.ya-sitemap .c{grid-area:c}
+@media (max-width:900px){.ya-sitemap .y-dai{grid-template-columns:1fr;grid-template-areas:"a" "c" "b"}.ya-sitemap .b{align-self:stretch}}
+@media (max-width:640px){.ya-sitemap .c{order:0;margin-top:var(--y20)!important}}
+/* 空から見た区画。畦を分け合い、すき間をつくらない */
+.chizu{display:grid;grid-template-columns:4fr 4.6fr 3.8fr;grid-template-rows:repeat(3,auto) 1fr;border-top:3px solid var(--yama);border-bottom:1.5px solid var(--yama)}
+.ku{padding:var(--y12) var(--y10) var(--y12) 0}
+.ku1{grid-area:1/1/5/2}.ku4{grid-area:1/2/5/3}.ku0{grid-area:1/3}.ku2{grid-area:2/3}.ku3{grid-area:3/3}.ku5{grid-area:4/3}
+.ku4,.ku0,.ku2,.ku3,.ku5{padding-left:var(--y10);border-left:1.5px solid var(--yama)}
+.ku2,.ku3,.ku5{border-top:1.5px solid var(--yama)}
+.ku .s-midashi{margin:0 0 var(--y20);font:400 var(--ji4)/1.5 var(--min)}
+.ku .s-bangou,.ku .s-midashi small{display:none}
+.ku ul{margin:0;padding:0;list-style:none;border:0}
+.ku li,.ku li:last-child{border:0}
+.ku li a{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 0;font-size:15px;transition:opacity calc(var(--t2)/2)}
+.ku li a .s-dai{font:400 15px/1.6 var(--gos);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size calc(var(--t2)/2) var(--shizuka)}
+@media (hover:hover){.ku li a:hover .s-dai{background-size:100% 1px}}
+.ku li.chigau a{opacity:.28}
+.mura g,.mura>*{transition:opacity calc(var(--t2)/2)}
+.e .chigau{opacity:.12}
+.ya-sitemap .kekka{margin-top:8px;font:400 var(--ji5)/1.6 var(--min)}
+@media (max-width:900px){.chizu{display:block;border-bottom:0}.ku.ku{padding:var(--y10) 0;border-left:0;border-top:0;border-bottom:1.5px solid var(--yama)}}
