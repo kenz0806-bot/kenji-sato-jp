@@ -49,6 +49,18 @@ header p{margin:0;color:var(--sumi2);max-width:34em;word-break:auto-phrase;text-
 .san3 label:last-child{border-bottom:1px solid var(--sen)}
 .san3 select{min-height:46px;width:100%;border:0;background:var(--kami);color:var(--sumi);font-size:16px}
 .yakata .kumis{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.kumis button{min-height:44px;padding:0 16px;border:1px solid var(--sen);border-radius:2px;font-size:15px;background:none;color:inherit;cursor:pointer}.kumis button:hover{border-color:var(--ai);color:var(--ai)}.kumis button[aria-pressed=true]{border-color:var(--ai);color:var(--ai);font-weight:700}
+/* おすすめの組。館の大きさのとおりに、本館・別館・離れの絵を並べる */
+.osu3{grid-column:1/-1;margin-bottom:26px}.osu3>p{max-width:44em}.osu3 h2 span{white-space:nowrap}
+.osu3 ol{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,2.8vw,44px)}
+.osu3 li{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-items:start;gap:0;border-top:2px solid var(--ai);padding-top:12px}
+.osu3 h3{font:400 clamp(21px,1.75vw,25px)/1.45 var(--h);margin:0 0 14px;display:flex;gap:.6em;word-break:auto-phrase}.osu3 h3 b{font:600 1em/1.45 var(--s);color:var(--ai)}
+.mie3{display:grid;grid-template-columns:62fr 38fr;gap:12px;align-items:start;margin-bottom:16px}.mie3 button{display:block;width:100%;text-align:left}.mie3 button:first-child{grid-column:1/-1}
+.mie3 img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;box-shadow:0 0 0 1px var(--sen)}.mie3 button:hover img{box-shadow:0 0 0 2px var(--ai)}
+.mie3 span{display:block;margin-top:6px;font-size:14px;line-height:1.5;word-break:auto-phrase}.mie3 span b{color:var(--ai);margin-right:.5em;white-space:nowrap}
+.yakata .osu3 .tsuna{color:var(--sumi);font-size:16px;line-height:1.75;margin-bottom:14px}
+.osu3 dl{margin:0 0 18px;font-size:15px;line-height:1.7}.osu3 dl div{border-top:1px solid var(--sen);padding:9px 0 10px}.osu3 dt{font-weight:700;font-size:13px;color:var(--ai)}.osu3 dd{margin:0;word-break:auto-phrase;text-wrap:pretty}
+.osu3 .bt{align-self:end;width:100%;font-weight:700}
+@media(max-width:980px){.osu3 ol{grid-template-columns:minmax(0,560px);gap:40px 0}.osu3 li{display:block}}
 .yakata .jitsu{margin-top:16px}.yakata .kumi{margin-top:14px}.kumi b{color:var(--sumi);font-weight:700;user-select:all}
 .na b[data-kan]::after{content:attr(data-kan);display:block;width:max-content;margin-top:4px;padding:1px 6px 2px;background:var(--ai);color:var(--on);font:700 12px/1.4 var(--b)}
 .te select,.atama select{min-height:44px;border:0;background:var(--kami);color:var(--ai);font-size:15px;max-width:5.4em;cursor:pointer}
@@ -226,7 +238,7 @@ const IMA=AN.find(a=>a.n==='now'), TEN=AN.some(a=>a.ten);
 let st={page:'top',vp:'pc',narabi:'ban',nara:'jun',hyoji:'zen',nk:[],ka:'hon'};
 try{ const ima2=localStorage.getItem('kurabe2'), mae=JSON.parse(localStorage.getItem('kurabe')||'{}'); st={...st,...(ima2?JSON.parse(ima2):{nk:mae.nk||[],vp:mae.vp||'pc'})}; }catch(e){} // 前の版で残した印は引きつぐ
 if(!TEN)st.narabi='ban'; if(!JUN)st.nara='ban';
-const KAN=[['hon','本館'],['betsu','別館'],['hana','離れ']], HAJIME=window.SAN||{hon:'15',betsu:'14',hana:'10'}, KUMI=[[[HAJIME.hon,HAJIME.betsu,HAJIME.hana].join(),'おすすめ'],['39,40,41','水・海・空'],['40,41,42','海・空・宇宙']].filter(([v])=>v.split(',').every(n=>AN.some(a=>a.n===n)));
+const KAN=[['hon','本館'],['betsu','別館'],['hana','離れ']], HAJIME=window.SAN||{hon:'15',betsu:'14',hana:'10'}, K3=window.KUMI3||[], KUMI=(K3.length?K3.map((k,i)=>[k.v,`${i+1}番の組`]):[[[HAJIME.hon,HAJIME.betsu,HAJIME.hana].join(),'おすすめ'],['39,40,41','水・海・空'],['40,41,42','海・空・宇宙']]).filter(([v])=>v.split(',').every(n=>AN.some(a=>a.n===n)));
 st.kan={...HAJIME,...(st.kan||{})}; for(const[k]of KAN)if(!AN.some(a=>a.n===st.kan[k]))st.kan[k]=HAJIME[k];
 const shimau=()=>{try{localStorage.setItem('kurabe2',JSON.stringify(st))}catch(e){}};
 const e=(n,p='top',v=st.vp)=>`e/${n}${p==='hoka'?'-hoka':''}-${v}.webp`, ookii=(n,p,v=st.vp)=>`src="${e(n,p,v)}"`, ten=v=>v==null?'—':v.toFixed(1), sizuka=matchMedia('(prefers-reduced-motion:reduce)');
@@ -241,9 +253,9 @@ $('#kiri').innerHTML=(JUN?seg('nara','並び',[['jun','おすすめ順'],['ban',
 
 // 3つの館。横に並べた絵の帯を、館から館へ動かす（離れの手前だけ、庭のぶん間があく）
 const ya=$('#yakata'), sono=n=>AN.find(a=>a.n===n), okuSen=a=>`<select data-oku="${a.n}" aria-label="${esc(a.na)}を館に置く"><option value="">置く</option>${KAN.map(([k,t])=>`<option value="${k}">${t}に置く</option>`).join('')}</select>`;
-ya.innerHTML=`<button type="button" class="michi"><span>${KAN.map(([k])=>`${k==='hana'?'<i></i>':''}<img data-e="${k}" alt="" width="1280" height="800">`).join('')}</span></button>
-<div><h2 id="yakataDai">3つの館を、切り替える</h2><p>本館・別館・離れに置く案を選べます。はじめは、おすすめの組み合わせです。</p>
-<p class="jitsu"><a class="bt shu" href="https://claude.ai/artifact/BywWmX3XgwfNYE83d4vVnM" target="_blank" rel="noopener">本物のサイトで、3つを切り替えて見る</a></p>
+const MADO3=[['tsuyoi','強い所'],['yowai','弱い所'],['shigoto','来やすい仕事']];
+ya.innerHTML=(K3.length?`<div class="osu3"><h2 id="yakataDai">本館・別館・離れの、<span>おすすめ3組</span></h2><p>${esc(window.KUMIBUN||'')}</p><ol>${K3.map((k,i)=>`<li><h3><b>${i+1}</b><span>${esc(k.na)}</span></h3><div class="mie3">${k.v.split(',').map((n,j)=>`<button type="button" data-mie="${n}" aria-label="${KAN[j][1]}の案${n}「${esc(sono(n).na)}」を大きく見る"><img src="e/${n}-pc.webp" alt="" width="1280" height="800" loading="lazy"><span><b>${KAN[j][1]}${n}</b>${esc(sono(n).na)}</span></button>`).join('')}</div><p class="tsuna">${esc(k.tsuna)}</p><dl>${MADO3.map(([m,d])=>`<div><dt>${d}</dt><dd>${esc(k[m])}</dd></div>`).join('')}</dl><a class="bt shu" href="${esc(k.url)}" target="_blank" rel="noopener" aria-label="${i+1}番の組を、動かして見る">動かして見る</a></li>`).join('')}</ol></div>`:'')+`<button type="button" class="michi"><span>${KAN.map(([k])=>`${k==='hana'?'<i></i>':''}<img data-e="${k}" alt="" width="1280" height="800">`).join('')}</span></button>
+<div>${K3.length?'<h2>自分で、組み合わせる</h2><p>おすすめの組から始めて、1館ずつ入れ替えられます。</p>':'<h2 id="yakataDai">3つの館を、切り替える</h2><p>本館・別館・離れに置く案を選べます。はじめは、おすすめの組み合わせです。</p><p class="jitsu"><a class="bt shu" href="https://claude.ai/artifact/BywWmX3XgwfNYE83d4vVnM" target="_blank" rel="noopener">本物のサイトで、3つを切り替えて見る</a></p>'}
 ${KUMI.length>1?`<p class="kumis" role="group" aria-label="組み合わせの例">${KUMI.map(([v,t])=>`<button type="button" data-kumi="${v}" aria-pressed="false">${t}</button>`).join('')}</p>`:''}
 <fieldset class="kan"><legend class="vh">いま見る館</legend>${KAN.map(([k,t])=>`<label><input type="radio" name="ka" value="${k}"><i></i>${t}</label>`).join('')}</fieldset>
 <div class="san3">${KAN.map(([k,t])=>`<label>${t}<select data-k="${k}">${AN.filter(a=>a.n!=='now').map(a=>`<option value="${a.n}">${a.n}　${esc(a.na)}</option>`).join('')}</select></label>`).join('')}</div>
@@ -255,7 +267,7 @@ function tateru(){ ya.dataset.k=st.ka; const a=sono(st.kan[st.ka]);
 function oku(k,n){ const m=KAN.map(x=>x[0]).find(x=>st.kan[x]===n); if(m&&m!==k)st.kan[m]=st.kan[k]; st.kan[k]=n; st.ka=k; tateru(); kaku(); }
 ya.addEventListener('change',ev=>{ const x=ev.target; if(x.name==='ka'){st.ka=x.value;tateru();shimau()} else oku(x.dataset.k,x.value); });
 $('.michi',ya).onclick=()=>hiraku(st.kan[st.ka]);
-ya.addEventListener('click',ev=>{ const b=ev.target.closest('[data-kumi]'); if(!b)return; const v=b.dataset.kumi.split(','); KAN.forEach(([k],i)=>st.kan[k]=v[i]); st.ka='hon'; tateru(); kaku(); });
+ya.addEventListener('click',ev=>{ const m=ev.target.closest('[data-mie]'); if(m)return hiraku(m.dataset.mie); const b=ev.target.closest('[data-kumi]'); if(!b)return; const v=b.dataset.kumi.split(','); KAN.forEach(([k],i)=>st.kan[k]=v[i]); st.ka='hon'; tateru(); kaku(); });
 
 const men=$('#men'), chizu=$('#chizu');
 const TOP=JUN?(DAN[0]?.made||0):0;

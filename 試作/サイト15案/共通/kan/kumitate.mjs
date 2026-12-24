@@ -1,5 +1,6 @@
 // 3つの案を、本館・別館・離れとして、1つのサイトに組む。案の中身は変えない（写しに札を足すだけ）。
 //   node 共通/kan/kumitate.mjs <本館> <別館> <離れ> <出す場所>      例： node 共通/kan/kumitate.mjs 15 20 33 /tmp/kan
+// 札の色（ji・moji）、重なり順（z）、札をよけるための小さな調整（css）は、kan.json に書く。無ければ、案の色から決める。
 // 出る形：本館は直下（いまの住所のまま）、別館は bekkan/、離れは hanare/。どのページからも、同じページの別の館へ移れる。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,12 +16,12 @@ const e = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const yomu = f => fs.readFileSync(f, 'utf8');
 
 function an(no) {
-  const d = fs.readdirSync(NE).filter(x => x.startsWith(no + '_')).map(x => path.join(NE, x)).find(x => fs.existsSync(x + '/index.html') && yomu(x + '/index.html').includes('佐藤健司がいれば、'));
+  const d = fs.readdirSync(NE).filter(x => x.startsWith(no + '_')).map(x => path.join(NE, x)).find(x => fs.existsSync(x + '/index.html') && yomu(x + '/index.html').replace(/<[^>]+>|\s/g, '').includes('佐藤健司がいれば、'));
   if (!d) throw new Error(`案${no} が見つからない`);
   if (!KOTOBA.get(no)) throw new Error(`案${no} の言葉が、見くらべ/data.js に無い`);
   const s = SETTEI[no] || {}, tema = (yomu(d + '/index.html').match(/name="theme-color" content="(#[0-9a-fA-F]{6})"/) || [])[1] || '#ffffff';
   const ji = s.ji || tema, akarui = [1, 3, 5].map(i => parseInt(ji.slice(i, i + 2), 16)).reduce((a, v, i) => a + v * [.299, .587, .114][i], 0) > 140;
-  return { no, d, kotoba: KOTOBA.get(no), ji, moji: s.moji || (akarui ? '#15181f' : '#ffffff'), z: s.z || 25 };
+  return { no, d, kotoba: KOTOBA.get(no), ji, moji: s.moji || (akarui ? '#15181f' : '#ffffff'), z: s.z || 25, css: s.css || '' };
 }
 
 const KAN = [['本館', hon, ''], ['別館', betsu, 'bekkan/'], ['離れ', hana, 'hanare/']].map(([na, no, dir]) => ({ na, dir, ...an(no) }));
@@ -45,7 +46,7 @@ for (const k of KAN) for (const p of k.hon) {
     const kubi = t.indexOf('</head>'), owari = t.lastIndexOf('</body>');
     if (kubi < 0 || owari < 0) { warui.push(p); continue; }
     t = t.slice(0, owari) + fuda(k, p) + '\n' + t.slice(owari);
-    t = t.slice(0, kubi) + `<link rel="stylesheet" href="${ue}kan/kan.css"><script src="${ue}kan/kan.js"></script>\n` + t.slice(kubi);
+    t = t.slice(0, kubi) + `<link rel="stylesheet" href="${ue}kan/kan.css"><script src="${ue}kan/kan.js"></script>${k.css && `<style>${k.css}</style>`}\n` + t.slice(kubi);
     fs.writeFileSync(saki, t);
   }
   kazu++; okisa += fs.statSync(saki).size;
