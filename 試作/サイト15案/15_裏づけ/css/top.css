@@ -302,7 +302,8 @@ html:not(.js) .t-rei summary::after{content:"";grid-row:1;grid-column:2;width:16
 }
 @media (min-width:761px) and (min-height:801px){.j-iku{top:calc(var(--k0) + 4.2em)} .j-rei summary{top:calc(var(--k0) + 4.2em + 58px)}}
 @media (min-width:761px) and (max-height:800px){#contact{--k0:calc(var(--s)*.5 + 48px + 8*var(--px))} .c-fuda{top:calc(var(--s)*.5);height:48px} .men .c-oku h2{top:calc(var(--s)*.5 + 24px)} .c-kaku input,.c-mukai b{height:calc(90*var(--px));line-height:calc(88*var(--px))}}
-@media (min-width:761px) and (max-height:690px){.t-bun{font-size:14px;line-height:1.6}}
+@media (min-width:761px) and (max-height:690px){.t-bun{font-size:14px;line-height:1.6} .t-toki{top:calc(var(--s) - .7em);line-height:1.4} .t-toki span{font-size:14px;line-height:1.5;margin-top:1px}}
+@media (min-width:761px) and (max-height:500px){#top{--d:min(15vw,calc(var(--H)*.27))} .t-toki{top:calc(var(--s) - 1em);line-height:1.4} .t-toki span{font-size:14px;line-height:1.5;margin-top:0} .t-kaki{font-size:30px}}
 @media (min-width:761px) and (max-width:1100px){.j-ima,.j-niwa{font-size:14px} .t-dogu{left:var(--s);bottom:calc(var(--s) + 92px)}}
 @media (min-width:761px) and (max-aspect-ratio:1/1){#dogu .d-dai{font-size:19px} .t-toki{right:auto} .t-reki{max-width:20em} .t-dogu{bottom:calc(var(--s) + 122px)} .t-gyomu .t-na{right:auto;left:0;bottom:100%}}
 @media (max-width:760px){

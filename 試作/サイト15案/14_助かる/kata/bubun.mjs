@@ -43,7 +43,7 @@ export const ashi = (p, H) => {
   return `<footer class="z">
 <div class="z-taba" aria-hidden="true">${taba.map(n => `<i data-p="${n}"${n === p.name ? ' class="ima"' : ''}></i>`).join('')}</div>
 <div class="z-naka">
-<div class="z-na"><p class="z-ja"><a href="index.html" data-p="index" aria-label="${K.logo.label}">${K.logo.ja}</a></p><p class="z-basho">${T.map(x => `<span class="nb">${x}</span>`).join('　')}</p>${p.shurui === 'soudan' || p.name === 'index' ? '' : `<p class="z-soudan"><a href="contact.html" data-p="contact">${K.contact}</a></p>`}</div>
+<div class="z-na"><p class="z-ja"><a href="index.html" data-p="index" aria-label="${K.logo.label}">${K.logo.ja}</a></p><p class="z-basho">${T.map(x => `<span class="nb">${x}</span>`).join(' ')}</p>${p.shurui === 'soudan' || p.name === 'index' ? '' : `<p class="z-soudan"><a href="contact.html" data-p="contact">${K.contact}</a></p>`}</div>
 <div class="z-retsu">${K.cols.map(c => `<div><p>${H.link(na(c), c.t, { ima: p.name })}</p><ul>${c.items.map(i => `<li><a href="${i.href}"${na(i) === p.name && !/#/.test(i.href) ? ' aria-current="page"' : ''}>${i.t}</a></li>`).join('')}</ul></div>`).join('')}</div>
 <div class="z-shita"><p>${K.legal.by.pre}<a href="${K.legal.by.href}">${K.legal.by.t}</a></p><ul>${K.legal.links.map(l => `<li><a href="${l.href}"${na(l) === p.name && !/#/.test(l.href) ? ' aria-current="page"' : ''}>${l.t}</a></li>`).join('')}<li><button type="button" class="z-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button></li><li><a class="z-ue" href="#top">ページの上へ</a></li></ul><p class="z-c">${K.legal.copy}</p></div>
 </div>

@@ -212,3 +212,9 @@ html[data-ugoki=tomeru] :is(*,*::before,*::after){transition-duration:0s!importa
   .s-midashi{font-size:14pt;break-after:avoid}.d-hon>.s2>.s-midashi::before{display:none}.s2+.s2{margin-top:9mm}.b-zu,.b-in,.b-hyou tr,.b-dan>li{break-inside:avoid}.b-hyou{overflow:visible;max-height:none}.b-hyou table,.b-zu,.b-kubari,.b-ran{background:none}.b-hyou :is(th,td){border:.5pt solid #888!important;padding:2mm}.b-hyou thead th{position:static;background:#eee}
   .z{background:none;color:#000;border-top:1.5pt solid #000}.z-naka{padding:4mm 0 0}.z-basho,.z-shita{color:#000;margin:0;border:0}details>*{display:block!important}summary::before,summary::after{display:none}
 }
+.b-danzu{--rp:62px}@media(max-width:760px){.b-danzu{--rp:42px}}
+/* 足の所在地は、ひとまとまりで折る。題のすぐ後ろの札は、間をあける */
+.z-basho .nb{white-space:nowrap}
+.k-dai+.k-fuda{margin-left:10px}
+/* 「はじめまして。」の札：飾りの輪は使わず、写真と名前だけにする */
+.r-card>svg{display:none}

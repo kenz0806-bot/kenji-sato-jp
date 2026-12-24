@@ -243,3 +243,8 @@ html[data-nagasa=youten] .y-oru:not([data-aketa]){grid-template-rows:0fr}html[da
 @media (max-width:767px){.o-ichi,.o-ichi[data-naga="2"]{font-size:clamp(1.75rem,7.9vw,2.6rem)}}
 /* 画面の幅ごとの、字の置き方 */
 .t-toi>.k-no{position:static;font-size:1em;margin-right:.5em}
+/* 右の小さな帯が出るときは、そのぶん本文の右をあける */
+@media (min-width:1400px){body:has(>.nokori) .d-hon{padding-right:calc(var(--x) + 108px)}}
+.b-danzu{--rp:80px}@media (max-width:767px){.b-danzu{--rp:57px}}
+/* 「はじめまして。」の札：飾りの輪は使わず、写真と名前だけにする */
+.r-card>svg{display:none}

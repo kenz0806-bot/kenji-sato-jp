@@ -8,10 +8,12 @@ export const zure = (a, b) => {
   const v = (KUTOU.test(a) ? .30 : .06) - x[1] - y[0]; return Math.max(KUTOU.test(a) || /[「（？]/.test(b) || /[」）？]/.test(a) ? -.52 : -.17, Math.min(.06, v));
 };
 // 文字だけの文、または span.nb で区切った見出しを、1字ずつ詰めて返す
+// 読点のうしろの区切りは、行が折れることがある。そこのずらしは読点の字送りに持たせて、次の行の頭をそろえる
 export const tsumeru = html => {
-  let mae = '';
-  return String(html).split(/(<[^>]+>|&[#a-z0-9]+;)/).filter(Boolean).map(x => {
-    if (x[0] === '<') return x; if (x[0] === '&') { mae = ''; return x; }
-    return [...x].map(c => { const z = zure(mae, c); mae = c; return `<span class="j"${Math.abs(z) >= .004 ? ` style="margin-left:${z.toFixed(3).replace(/^(-?)0/, '$1').replace(/0+$/, '')}em"` : ''}>${c}</span>`; }).join('');
-  }).join('');
+  let mae = null, sakai = false;
+  const em = (na, z) => Math.abs(z) >= .004 ? `${na}:${z.toFixed(3).replace(/^(-?)0/, '$1').replace(/0+$/, '')}em` : '';
+  return String(html).split(/(<[^>]+>|&[#a-z0-9]+;)/).filter(Boolean).flatMap(x => {
+    if (x[0] === '<') { sakai = true; return x; } if (x[0] === '&') { mae = null; return x; }
+    return [...x].map(c => { const z = zure(mae?.c || '', c), j = { c, l: 0, r: 0 }; if (sakai && mae && KUTOU.test(mae.c)) mae.r = z; else j.l = z; sakai = false; return mae = j; });
+  }).map(j => { if (typeof j === 'string') return j; const s = [em('margin-left', j.l), em('letter-spacing', j.r)].filter(Boolean).join(';'); return `<span class="j"${s ? ` style="${s}"` : ''}>${j.c}</span>`; }).join('');
 };

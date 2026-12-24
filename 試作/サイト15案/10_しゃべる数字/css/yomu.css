@@ -261,7 +261,7 @@
 .t[open] > summary .k-soe { color: var(--sumi); }
 @media screen { details:not([open]) > :not(summary) { opacity: 0; } }
 [data-o], .m-mihon th:first-child { white-space: nowrap; } .s-bangou { margin-right: .2em; }
-@media (max-width: 699px) { .b-hyou thead { white-space: nowrap; } .b-hyou td[data-k]:not(:empty) { display: block; position: relative; padding-left: 112px; } .b-hyou td[data-k]::before { position: absolute; left: 0; width: 104px; } }
+@media (max-width: 699px) { .b-hyou thead { white-space: nowrap; } }
 
 /* 5. 手を動かす所。つまみの幅 --t、目盛りの始まり --t0、長さ --nobi */
 html:not(.js) .js-dake { display: none !important; }

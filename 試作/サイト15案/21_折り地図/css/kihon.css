@@ -292,7 +292,7 @@ details:not([open]) > :not(summary) { opacity: 0 }      /* 閉じている答え
 .b-zu { --acc: var(--enji); --gold: #b98a99; --fg1: var(--sumi2); --line: var(--sen) }
 .b-zu[class*=" m-"] > :is(ol, ul, dl) { --n: 3; container-type: inline-size; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0 0 18px }
 .b-zu[class*=" m-"] > :has(> :nth-child(2):last-child) { --n: 2 } .b-zu[class*=" m-"] > :has(> :nth-child(4):last-child) { --n: 4 } .b-zu[class*=" m-"] > :has(> :nth-child(5):last-child) { --n: 5 } .b-zu[class*=" m-"] > :has(> :nth-child(6):last-child) { --n: 6 }
-.b-zu[class*=" m-"] > :is(ol, ul, dl) > * { --sa: calc(100cqi / var(--n) * var(--nana)); padding: calc(var(--sa) + 14px) 14px calc(var(--sa) + 16px) 16px; font-size: 15px; line-height: 1.7; background: linear-gradient(97deg, #fff, #fbf6f7); clip-path: polygon(0 var(--sa), 100% 0, 100% calc(100% - var(--sa)), 0 100%) }
+.b-zu[class*=" m-"] > :is(ol, ul, dl) > * { --sa: calc(100cqi / var(--n) * var(--nana)); padding: calc(var(--sa) + 14px) 14px calc(var(--sa) + 16px) 16px; font-size: 15px; line-height: 1.7; word-break: auto-phrase; overflow-wrap: break-word; background: linear-gradient(97deg, #fff, #fbf6f7); clip-path: polygon(0 var(--sa), 100% 0, 100% calc(100% - var(--sa)), 0 100%) }
 .b-zu[class*=" m-"] > :is(ol, ul, dl) > :nth-child(even) { background: linear-gradient(83deg, #ecdde2, var(--ura-usu) 60%); clip-path: polygon(0 0, 100% var(--sa), 100% 100%, 0 calc(100% - var(--sa))) }
 .d-atama .b-zu[class*=" m-"] > :is(ol, ul, dl) > * { background: linear-gradient(97deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .07)) } .d-atama .b-zu[class*=" m-"] > :is(ol, ul, dl) > :nth-child(even) { background: linear-gradient(83deg, rgba(38, 3, 15, .5), rgba(38, 3, 15, .2) 60%) }
 .b-zu dt { font-size: 14px; color: var(--sumi2) } .d-atama .b-zu dt { color: var(--ura) } .b-zu dd { font-size: 20px; font-weight: 300; line-height: 1.5 }
@@ -576,3 +576,5 @@ html[data-kaiteiru] .orizu { visibility: hidden }
 .f[data-okurichuu] .f-hako::after { --kado: 0px }
 .f-todoita:focus { outline: 0 }
 .js .menyu-chizu.yoko a { padding: 10px 10px 8px calc(var(--nana) * var(--fh) + 10px); display: flex; align-items: center }
+/* 優先度：札と値の間 */
+.k-io small{margin-right:.45em}

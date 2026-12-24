@@ -431,3 +431,7 @@ html[data-ugoki="tomeru"] *, html[data-ugoki="tomeru"] ::before, html[data-ugoki
   .s-midashi { font-size: 15pt; line-height: 7mm; } .s2 + .s2 { margin-top: 10.5mm; } :is(.s-midashi, .b-h) { break-after: avoid; } :is(tr, li, .b-zu, figure, .ashi) { break-inside: avoid; } :is(.b-danzu, .r-map, .r-dankai, li:has(.t-naka)) { break-inside: auto; } :is(.b-kumi, .b-kashira, summary, .r-toi, caption, thead) { break-after: avoid; } tbody > tr:first-child { break-before: avoid; } .t caption { display: none; } .b-hyou thead th { background-color: #fff; } a[data-soto]::after { display: none; } details::details-content { block-size: auto !important; content-visibility: visible !important; } details > :not(summary) { opacity: 1 !important; } .js [data-someru][data-someru][data-someru] { clip-path: none !important; }
   .ashi { padding: 7mm 0 0; font-size: 9pt; background: none; color: var(--sumi); &::before { display: none; } & :is(.a-shuhi, .a-c) { color: var(--usuzumi); } & .a-copy { font-size: 15pt; margin: 0; } }
 }
+/* 優先度：札と値の間 */
+.k-io small{margin-right:.45em}
+/* 後ろに「）」などが続く印は、文字と同じ扱い（その字だけが次の行の頭に落ちないように） */
+:where(main.m, .ashi) a[data-ts]:is([data-soto], [data-pdf])::after { content: "\2060"; width: auto; height: auto; padding-left: 12px; -webkit-mask-size: 12px 12px; mask-size: 12px 12px; -webkit-mask-position: 0 55%; mask-position: 0 55%; }

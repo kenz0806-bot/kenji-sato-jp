@@ -29,11 +29,11 @@ function* aru(d, a = '') { for (const x of fs.readdirSync(path.join(d, a), { wit
 for (const k of KAN) k.hon = [...aru(k.d)];
 
 const fuda = (ima, page) => {
-  const ue = ima.dir ? '../' : '';
+  const ue = ima.dir ? '../' : '', iro = k => `--j:${k.ji};--m:${k.moji}`, h = k => k.dir === 'hanare/' ? 'kan-h' : '', ten = '<i class="kan-ten" aria-hidden="true"></i>';
   return `<nav class="kan" id="kan" aria-label="館の切り替え"${page === 'index.html' ? ' data-top' : ''} style="--kan-z:${ima.z}">` + KAN.map(k => {
     const koko = k === ima, saki = ue + k.dir + (k.hon.includes(page) ? page : 'index.html');
-    return `<a href="${koko ? page : saki}" style="--j:${k.ji};--m:${k.moji}" ${koko ? `aria-current="true" aria-label="${k.na}（いま見ている館）"` : `aria-label="${k.na}へ。同じページを、別の見せ方で"`}><b>${k.na}${koko ? '<i class="ten" aria-hidden="true"></i>' : ''}</b>${koko ? '' : `<span class="kan-koto" aria-hidden="true">佐藤健司がいれば、<em>${e(k.kotoba)}</em></span>`}</a>`;
-  }).join('') + '</nav>';
+    return `<a href="${koko ? page : saki}" style="${iro(k)}" ${koko ? `aria-current="true" aria-label="${k.na}（いま見ている館）"` : `aria-label="${k.na}へ。同じページを、別の見せ方で"`}><b>${k.na}${koko ? ten : ''}</b><span class="kan-koto" aria-hidden="true">佐藤健司がいれば、<em>${e(k.kotoba)}</em></span></a>`;
+  }).join('') + `<button type="button" class="kan-aku" aria-expanded="false" aria-label="館を切り替える。いまは${ima.na}" style="${iro(ima)}"><b class="${h(ima)}">${ima.na}${ten}</b>${KAN.filter(k => k !== ima).map(k => `<i class="${['kan-hoka', h(k)].filter(Boolean).join(' ')}" style="${iro(k)}"></i>`).join('')}<span class="kan-toji" aria-hidden="true">閉じる</span></button></nav>`;
 };
 
 let kazu = 0, okisa = 0; const warui = [];

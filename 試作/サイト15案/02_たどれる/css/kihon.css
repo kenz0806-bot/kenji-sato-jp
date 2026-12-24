@@ -253,7 +253,8 @@ ul.b-dan>li{padding-left:0}ul.b-dan>li::before{content:none}
 /* 原因（.k-kara）から改善（.k-dai）へ。あいだの線は、上の階から下の階へ下りる線 */
 .k-kara{display:block;font:500 16px/28px var(--fo-hon);color:var(--hai)}
 .k-kara>span{display:block}
-summary>svg{display:none}
+summary>svg,.b-zu summary>svg{display:none}
+.b-zu{--zu-soto:19}
 @media (min-width:761px){
   .b-dan summary:has(>.k-kara){display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1.6fr);gap:0 24px;align-items:center}
   .b-dan summary:has(>.k-kara)>svg{display:block;width:64px;height:44px;fill:none;stroke:var(--ji);stroke-width:1.5}

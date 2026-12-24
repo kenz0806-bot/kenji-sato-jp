@@ -110,3 +110,19 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}
 html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tomeru] *::after{animation:none!important;transition:none!important}
 @media print{.a,.n,.d-mokuji,.d-tsugi,.z-retsu,.skip,.d-men{display:none!important}.d-atama{background:none!important;color:#121A33;min-height:0;padding:0 0 20px}body{font-size:10.5pt;color:#121A33;background:#fff}:is(th,td,.b-dl>div,.b-saki a,.t,.b-dan>li){background:none!important;box-shadow:inset 0 -1px 0 #ccc}thead th{color:#121A33}details::details-content{content-visibility:visible;height:auto}}
+
+/* 節の頭の目印に、見出しの場所を取らせない */
+.s2>.b-id{grid-column:1/-1}
+/* 折りたたみの見出し、次のページ、アドレス：となりの字との間をあける */
+.t-toi>.k-dai{display:block}
+.t-toi>:is(.k-soe,.k-io){display:inline-block;margin-right:1.2em;font-weight:400;word-break:auto-phrase;text-wrap:pretty}
+.t-toi:has(>.k-no){display:grid;grid-template-columns:1.7em minmax(0,1fr)}
+.t-toi>.k-no{font-weight:400}.t-toi>.k-no~*{grid-column:2}
+.k-io small{margin-right:.5em}
+.d-tsugi :is(.s-soe,.s-dai){display:block}
+.d-tsugi .s-soe{font-size:.8125rem;font-weight:400}
+.f-ate{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.4em}
+.f-ate>:not([hidden]){display:inline-flex;align-items:center;min-height:44px}
+/* 列の多い小さな表：見出しの語を、途中で折らない */
+.b-kashira:has(>span:nth-child(5)){display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:.8125rem}
+.b-kashira:has(>span:nth-child(5))>span{white-space:nowrap}

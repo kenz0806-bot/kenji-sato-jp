@@ -214,3 +214,12 @@
 @media (prefers-reduced-motion:reduce){.y-kukan i{transition:none!important;animation:none!important}}
 [data-ugoki=tomeru] .y-kukan i{transition:none!important;animation:none!important}
 @media print{.y-kami>.ura{position:static;transform:none!important}}
+/* 柱の上まで伸びる所は、紙ごと重ねる（藍の柱に、藍の字が沈まないように） */
+@media screen and (min-width:1001px){
+.y-mittsu,.y-ketteian,.y-kaidan,.y-genin,.b-zu.m-f2,.b-zu.m-f3{background:var(--bka);box-shadow:-1px 1px 1px rgb(4 20 48/.12),-14px 18px 22px -10px rgb(4 20 48/.3)}
+.y-mittsu,.b-zu.m-f2,.b-zu.m-f3{padding:26px 0 28px 26px}
+.y-kaidan{padding:14px 0 14px 22px}
+.y-ketteian dt{padding-left:22px}
+.y-daichou .t-q{padding-left:22px} .y-daichou{box-shadow:-1px 1px 1px rgb(4 20 48/.12),-14px 18px 22px -10px rgb(4 20 48/.3)}
+.y-genin{padding:18px 0 20px} .y-genin-k span:first-child,.y-genin .y-kara{padding-left:22px} .y-genin>:is(p,figcaption):not(.y-genin-k){padding-left:22px}
+}

@@ -343,7 +343,8 @@ button.hy-kagi:hover { background: var(--ji-t); } button.hy-kagi:active, button.
 /* ── 15. 広い画面では、目次を右端の鍵の列にする */
 @media (min-width: 1100px) {
   .m:has(> .d-mokuji) { grid-template-columns: [zen-s] var(--fuchi) [hon-s] minmax(0, 1fr) [hon-e] clamp(32px, 4vw, 72px) [me-s] 216px [me-e] var(--fuchi) [zen-e]; }
-  .m > .d-mokuji { grid-column: me-s/me-e; grid-row: 2; align-self: start; position: sticky; top: calc(var(--at) + 34px); max-height: calc(100vh - var(--at) - 60px); max-height: calc(100dvh - var(--at) - 60px); overflow: auto; padding: 2px 4px 10px 2px; scrollbar-width: none; }
+  .m > .d-mokuji { grid-column: me-s/me-e; grid-row: 2; align-self: stretch; } .m-mihon > .d-mokuji { align-self: start; position: sticky; }
+  .m:not(.m-mihon) > .d-mokuji > ol { position: sticky; top: calc(var(--at) + 34px); max-height: calc(100vh - var(--at) - 60px); max-height: calc(100dvh - var(--at) - 60px); overflow: auto; padding: 2px 4px 10px 2px; scrollbar-width: none; }
   .m:has(> .d-mokuji) > .d-hon { grid-column: hon-s/hon-e; grid-row: 2; }
 }
 @media (max-width: 1099px) { .d-mokuji ol { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px 10px; } .at-nav a:not(.at-soudan) { display: none; } .at-nav { font-size: 14px; font-weight: 800; } }
@@ -391,6 +392,16 @@ html[data-ugoki="tomeru"] *, html[data-ugoki="tomeru"] *::before, html[data-ugok
   .mn-kumi a[aria-current], .d-mokuji a[aria-current] { outline: 4px solid Highlight; outline-offset: -4px; }
 }
 
+/* 表・比べる枠・六角の鍵の、せまい所 */
+.t[open] > summary .k-soe { color: inherit; }
+.m .b-hyou thead th:first-child { white-space: nowrap; }
+@media (min-width: 700px) { .m-mihon .b-hyou td[data-k$="日"] { white-space: normal; min-width: 9.5em; } .m-mihon .b-hyou td[data-k="作業"] { min-width: 15em; } }
+@media (max-width: 699px) {
+  .m .b-hyou td[data-k]:not(:empty) { display: flow-root; padding-left: 112px; } .m .b-hyou td[data-k]:not(:empty)::before { float: left; width: 104px; margin-left: -112px; }
+  .m .hw ol { gap: 46px 0; }
+  .m .b-dan .b-kurabezu { padding: 12px; } .m .b-dan .b-kurabezu .b-kurabe > li { padding: 12px 14px; border-width: 5px; outline-offset: -4px; }
+  html .hc-ji button[aria-pressed] span { background: none; } html .hc-ji :is(.hc-b, .hc-c, .hc-e, .hc-f) { font-size: 14px; line-height: 1.25; }
+}
 @media print {
   @page { size: A4; margin: 16mm 15mm; }
   :root { --a5: 20px; --a6: 26px; --s-hon: 10.5pt; --s-h1: 22pt; --s-h2: 15pt; --s-h3: 12pt; } body, html { background: #fff; line-height: 1.75; }

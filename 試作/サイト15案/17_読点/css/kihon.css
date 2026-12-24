@@ -840,3 +840,9 @@ html.tomeru *,html.tomeru *::before,html.tomeru *::after{animation:none!importan
   .as-basho,.as-jimusho,.as-kaki,.as-copy{position:static;display:block;text-align:left;margin-left:var(--migi);font-size:8pt;line-height:1.7;white-space:normal}
   details::details-content{height:auto!important;transform:none!important;content-visibility:visible!important}details>:not(summary){opacity:1!important}
 }
+/* 優先度：札と値の間 */
+.k-io small{margin-right:.45em}
+/* 読点の前で、行を折らない */
+.jk .mae>.nb:last-child{display:inline}
+@media (max-width:600px){.b-kashira:has(>:nth-child(4)){gap:0 .65em;font-size:12px}}
+.t-rei-saki .s-fuda{margin-right:.8em}

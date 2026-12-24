@@ -155,7 +155,7 @@
 .z-jiku li{display:grid;justify-items:start;gap:.7em;line-height:1.55}
 .ji-1 li{grid-row:3}
 .ji-1 .ji-a{grid-column:3}
-.z-jiku li strong{font:700 var(--k)/1.55 var(--go)}
+.z-jiku li strong{font:700 var(--k)/1.55 var(--go);word-break:auto-phrase;text-wrap:balance}
 .z-jiku small{color:var(--sumi);line-height:1.5}
 .z-jiku .wm,.ji-s{width:var(--m);aspect-ratio:1;position:relative;display:block}
 .ji-s .z-seki{--dia:var(--m);left:50%;top:50%}
@@ -703,7 +703,7 @@ p>.y-oo:first-child{margin-top:0}
   .koma-s .z-seki{--sw:calc((100vw - var(--yoko)*2)/3*1.04*.71944*1.24)}
   .z-han .u{--u:calc((100vw - var(--yoko)*2)/3*1.04);left:calc(var(--u)*-.0192)}
   .z-han li>a{font-size:15px;min-height:44px}.z-han small{font-size:13px;line-height:1.45}
-  .han-soto{position:static;margin-top:var(--d1)}
+  .han-soto{position:static;width:auto;margin-top:var(--d1)}
 
   .y-jsox-outsourcing{--yq:calc(var(--k)*1.4142);--ya:calc(var(--k)*1.6818)}
   .z-ita{width:min(100%,56svh);align-self:center;margin-top:var(--d1)}
@@ -714,7 +714,7 @@ p>.y-oo:first-child{margin-top:0}
   .z-ita .ita-1{right:15.5cqw;top:30cqw}.z-ita .ita-3{left:15.5cqw;top:30cqw}
   .z-ita .ita-2{left:12cqw;top:42.5cqw;width:5.6em}
   .z-ita .ita-y1{right:11cqw;top:53cqw}.z-ita .ita-y2{left:15cqw;top:65.5cqw}
-  .z-ita .ita-s{right:22cqw;top:71.5cqw;width:auto;white-space:nowrap}
+  .z-ita .ita-s{right:23.5cqw;top:71.5cqw;width:auto;white-space:nowrap}
   .z-ita .u{--u:25cqw;left:34cqw;top:36.5cqw}
 
   .y-ipo-audit-prep{--yq:calc(var(--k)*1.4142);--ya:calc(var(--k)*1.4142);gap:var(--d1)}

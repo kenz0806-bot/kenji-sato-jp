@@ -76,12 +76,12 @@
   // 目次の小さな窓：読んだ分だけ、ページの数字の画素が点く
   var me = $('.m > .d-mokuji'), G = $$('.hd .den-g');
   if (me && G.length) {
-    var X = [], T = [], ns = 'http://www.w3.org/2000/svg', s = d.createElementNS(ns, 'svg'), M = d.createElement('p');
+    var X = [], T = [], ns = 'http://www.w3.org/2000/svg', s = d.createElementNS(ns, 'svg'), oya = me.parentNode.classList.contains('m-mihon') ? me : $('ol', me), M = d.createElement(oya === me ? 'p' : 'li');
     G.forEach(function (g) { var b = g.getBBox(); X.push(b.x, b.x + b.width); T.push(b.y, b.y + b.height); });
     var l = Math.min.apply(null, X), t = Math.min.apply(null, T);
     M.className = 'me-mado'; M.setAttribute('aria-hidden', 'true'); s.setAttribute('viewBox', [l, t, Math.max.apply(null, X) - l, Math.max.apply(null, T) - t].map(r1).join(' '));
     var P = G.map(function (g) { var p = d.createElementNS(ns, 'path'); p.setAttribute('d', g.getAttribute('d')); s.appendChild(p); return p; });
-    M.appendChild(s); me.insertBefore(M, me.firstChild);
+    M.appendChild(s); oya.insertBefore(M, oya.firstChild);
     KS.yomi(function (y) { var n = Math.round(y.wariai * P.length); P.forEach(function (p, i) { p.classList.toggle('on', i < n); }); });
   }
   // 前に読んだ所に「前回」の印

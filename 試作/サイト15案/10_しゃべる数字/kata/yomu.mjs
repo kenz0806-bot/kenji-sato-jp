@@ -175,7 +175,7 @@ HD['jsox-outsourcing'] = (p, H) => {
 ${H.block(p.hero.lead[0])}<p class="hd-shu"><span class="hd-mae">${H.nb(le.slice(0, k))}</span><b class="hd-dai">${H.nb(le.slice(k))}</b></p>${oriru('取り決めを書く', '#dougu')}`) +
     zb('z-ita', { w: 1440, h: 690, mae: '<rect class="men" x="-900" y="564" width="3240" height="900"/>', b: [[244, 450, 326, 36, 0, { i: 0 }], [436, 538, 150, 36, 90, { i: 1 }], [848, 538, 150, 36, 90, { i: 3 }], [1016, 450, 268, 36, 0, { i: 4 }], [1264, 450, 200, 36, 0, { i: 2 }]], ato: '<path class="yaji" d="M418 606L436 626L454 606M830 494L848 474L866 494"/>' },
       { w: 390, h: 392, mae: '<rect class="men" x="-20" y="136" width="440" height="88"/>', b: [[106, 62, 172, 16, 0, { i: 0 }], [40, 104, 58, 16, 90, { i: 1 }], [40, 254, 58, 16, 90, { i: 3 }], [106, 318, 172, 16, 0, { i: 4 }], [106, 374, 172, 16, 0, { i: 2 }]], ato: '<path class="yaji" d="M31 128L40 138L49 128M31 278L40 288L49 278"/>' },
-      `<figure class="zb-f" id="outline-figure" role="group" aria-label="${H.attr(f.alt)}"><ul class="kara-ul"><li>${fu(kei.title, [78, 344], [20, -2], { cls: 'zd' })}<ol class="kara-ul">${ol.items.map((i, n) => fu(i.html, [[80, 394], [884, 394], [1166, 394]][n], [[22, 30], [22, 286], [22, 342]][n], { tag: 'li', cls: 'ko' })).join('')}</ol>
+      `<figure class="zb-f" id="outline-figure" role="group" aria-label="${H.attr(f.alt)}"><ul class="kara-ul"><li>${fu(kei.title, [78, 344], [20, -2], { cls: 'zd' })}<ol class="kara-ul">${ol.items.map((i, n) => fu(i.html, [[80, 394], [884, 394], [1166, 394]][n], [[22, 30], [22, 289], [22, 342]][n], { tag: 'li', cls: 'ko' })).join('')}</ol>
 <ul class="kara-ul">${ya.items.map((i, n) => fu(i.html, [[468, 510], [880, 510]][n], [[60, 92], [60, 242]][n], { tag: 'li', cls: 'ko ko-s' })).join('')}</ul></li>
 <li>${fu(sen.title, [470, 584], [20, 144], { cls: 'zd' })}${fu(H.nb(sen.html), [470, 630], [20, 174, 172], { cls: 'ko ko-s' })}</li></ul></figure>${fuDen(p.name, [1106, 0, 246], [198, 20, 186])}`), [0, 1], 1);
 };
@@ -204,7 +204,7 @@ HD['ipo-audit-prep'] = (p, H) => {
     zb('z-niki', { w: 1440, h: 690, ...g(752, 80, 492, -52, 100, 11) }, { w: 390, h: 526, ...g(4, 103, 338, 10, 71, 8) },
       `${fuDen(p.name, [752, 80, 492], [4, 103, 338], { betsu: { haba: 120, naga: 182, muji: true } })}<figure class="zb-f" id="outline-figure" role="group" aria-label="${H.attr(f.alt)}"><ol class="kara-ul">${ki.items.map((i, n) => fu(`<b>${i.html}</b><span class="suu" data-ki="${n}">${D[n][0]}<span class="nb">〜${D[n][1]}</span></span>`, [872, -38 + n * 100], [84, 16 + n * 71], { tag: 'li', cls: 'ki' })).join('')}</ol>
 <ul class="kara-ul">${fu(H.nb(lab.items[0].html), [1166, 30, 200], [286, 60, 96], { tag: 'li', cls: 'ko ki-ya' })}${fu(H.nb(lab.items[2].html), [1186, 122, 190], [302, 128, 84], { tag: 'li', cls: 'ko' })}${fu(H.nb(lab.items[1].html), [1186, 246, 200], [299, 212, 86], { tag: 'li', cls: 'ko' })}</ul>
-${fu('3月決算で、<span class="nb">2030年3月期に</span><span class="nb">申請する場合の例</span>', [78, 654], [20, 506, 350], { tag: 'figcaption', cls: 'chu', at: ' data-kirei' })}</figure>`), [4]);
+${fu('3月決算で、<span class="nb">2030年3月期に</span><span class="nb">申請する場合の例</span>', [78, 654], [20, 500, 350], { tag: 'figcaption', cls: 'chu', at: ' data-kirei' })}</figure>`), [4]);
 };
 
 // 41：6つの棒が、7つの日のあいだ。長さは、本当の日数の比

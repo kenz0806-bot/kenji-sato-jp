@@ -120,7 +120,7 @@ html[data-p=sitemap] .ookii svg{fill:var(--menkuro)}
 .d-atama>.b-zu{grid-column:4/-1;margin-top:72px}
 
 /* 目次。左の3列に、ついてくる */
-.m:not(.m-top)>.d-mokuji{grid-column:2/5;align-self:start;position:sticky;top:96px;padding:120px 24px 0 0;font-size:14px;line-height:1.55;z-index:1}
+.m:not(.m-top)>.d-mokuji{grid-column:2/5;align-self:stretch;padding:120px 24px 0 0;font-size:14px;line-height:1.55;z-index:1}.m:not(.m-top)>.d-mokuji>ol{position:sticky;top:216px}
 .d-mokuji a{display:block;padding:9px 0 9px 20px;color:var(--chu);text-decoration:none!important;background:none!important;position:relative}
 .d-mokuji a::before{content:"";position:absolute;left:0;top:1.15em;width:12px;height:2px;background:var(--midori);box-shadow:0 4px 0 -0px transparent;transform:scaleX(.33);transform-origin:0 50%;transition:transform .3s var(--hairu)}
 .d-mokuji a::after{content:"";position:absolute;left:0;top:calc(1.15em + 4px);width:12px;height:2px;background:var(--kuro);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--hairu)}
@@ -475,7 +475,7 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
   .d-dai2,.d-atama>.d-soe{font-size:19px;margin-top:10px}
   .d-lead{margin-top:32px;font-size:16px;line-height:1.85}.d-lead>p:first-child{font-size:19px;line-height:1.7}
   .d-atama>.b-zu{margin-top:48px}.d-atama>.b-hito{margin-top:28px}
-  .m:not(.m-top)>.d-mokuji{position:static;padding:40px 0 0;font-size:15px}
+  .m:not(.m-top)>.d-mokuji{padding:40px 0 0;font-size:15px}.m:not(.m-top)>.d-mokuji>ol{position:static}
   .d-mokuji ol{border-top:3px solid var(--kuro)}.d-mokuji li{border-bottom:1px solid var(--kei)}
   .d-mokuji a{display:flex;align-items:center;min-height:48px;padding:8px 0;color:var(--kuro)}.d-mokuji a::before,.d-mokuji a::after{content:none}.d-mokuji a[aria-current]{font-weight:400}
   .m:not(.m-top)>.d-hon{padding-bottom:56px}
@@ -581,3 +581,18 @@ html:not(.js) .aw-gyou li:has(.aw-fuda-m) button>span{background-size:0 4px,100%
 @media(max-width:999px){.b-dan summary>.k-no{left:-56px;top:0}}
 @media(min-width:1000px){.b-dan summary>.k-no{left:calc(var(--c)*-1.5);top:-6px}}
 @media(max-width:719px){html:not([data-ten=hoso]):has(.m-note) .tobira{visibility:hidden}}
+.b-danzu{--rk:calc(var(--c)*1.5 + 268px)}@media(max-width:760px){.b-danzu{--rk:174px}}
+/* 見本の札：せまい画面では、表も説明も横いっぱいに置く。列の多い見出しは、折らずに小さく並べる */
+@media (max-width:999px){
+  .b-kurabe>li>a>:not(.k,.k-ashi){grid-column:1/-1}
+  .b-kashira:has(>span:nth-child(5)){display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding-bottom:8px;font:700 12px/1.6 var(--mi)}
+  .b-kashira:has(>span:nth-child(5))>span:nth-child(n){padding:0;background:none;color:inherit;box-shadow:none;white-space:nowrap}
+  html[data-ten=hoso] .tobira{right:104px}
+}
+/* 細い頭：メニューは印の下に字を置き、「お問い合わせ」とロゴの間をあける */
+@media (max-width:480px){
+  .ten-menyu{flex-direction:column;gap:6px;width:54px;padding:0;font-size:11px;line-height:1.2}
+  html[data-ten=hoso] .tobira{right:62px}
+}
+/* 「はじめまして。」の札：飾りの輪は使わず、写真と名前だけにする */
+.r-card>svg{display:none}

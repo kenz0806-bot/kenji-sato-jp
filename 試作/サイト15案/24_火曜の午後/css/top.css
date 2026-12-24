@@ -15,6 +15,7 @@
 .k[data-c="1"] b{font-size:calc(var(--koma)*.478);line-height:var(--koma);padding:0 0 0 var(--naka)}
 .k[data-c="1"][data-g] b{font-weight:700;font-size:calc(var(--koma)*.87)}
 .k time,.yo-13{position:absolute;left:4px;top:0;font:600 13px/var(--koma) var(--suu);font-variant-numeric:tabular-nums}
+@media (min-width:1000px){.k time{left:3px;font-size:12px;letter-spacing:-.02em}}
 .k:hover .k-m,.k.deru .k-m{transform:scale(1.007)}
 .k:active .k-m{transform:scale(.9974);box-shadow:none;transition-duration:.06s}
 .k:focus-visible{outline:2px solid var(--sumi);outline-offset:-2px;box-shadow:inset 0 0 0 4px #fff;z-index:3}

@@ -167,7 +167,7 @@ html[data-kaita] .hy-to { opacity: 0; visibility: hidden; }        /* 大きな�
 html.js .mn { position: fixed; inset: var(--atama-t, var(--atama)) 0 0; z-index: 49; overflow: auto; overscroll-behavior: contain; visibility: hidden; clip-path: inset(0 100% 0 0); transition: clip-path .4s var(--tsuku), visibility 0s .4s; }
 html.js .mn.hiraku { visibility: visible; clip-path: inset(0); transition: none; animation: kami-hairu .45s var(--tsuku); }
 html:not(.js) .mn :is(.mn-sa, .mn-fu, .mn-kazu) { display: none; }
-html:not(.js) .m > .d-mokuji { position: relative; top: auto; }
+html:not(.js) .m > .d-mokuji > ol { position: relative; top: auto; }
 html.shibaru { overflow: hidden; }
 @media (min-width: 768px) {
   .mn-g { grid-template-columns: 7.5em 1fr; } .mn-g:not(.mn-a) .mn-k { display: block; visibility: hidden; } .mn-k { padding: 12px 0 0; font-size: 14px; line-height: 20px; }
@@ -239,7 +239,7 @@ html.js .hy[data-dan] ~ main :is(.d-dai:not([lang]), .d-dai[lang] + .d-dai2):not
   .m > * { grid-column: 2; min-width: 0; }
   .m > :is(.d-atama, .d-cta, .d-tsugi, .zen) { grid-column: 1 / -1; } .m > .ran { grid-column: 1; }
   .m > .d-atama { grid-row: 1; }
-  .m > .d-mokuji { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: calc(var(--atama-c) + var(--tan) * 5); margin: calc(var(--takasa) + var(--tan) * 10) calc(var(--tan) * 10) calc(var(--tan) * 5) 0; transition: opacity .2s, visibility .2s; }
+  .m > .d-mokuji > ol { position: sticky; top: calc(var(--atama-c) + var(--tan) * 5); } .m > .d-mokuji { grid-column: 1; grid-row: 1 / span 3; align-self: stretch; margin: calc(var(--takasa) + var(--tan) * 10) calc(var(--tan) * 10) calc(var(--tan) * 5) 0; transition: opacity .2s, visibility .2s; }
   .d-atama:has(> .b-hito) ~ .d-mokuji { margin-top: calc(var(--takasa) + var(--tan) * 15 + 120px); }
   .mo-b { display: none; }
   .m .d-mokuji a { min-height: 44px; }
@@ -447,7 +447,7 @@ html.js .hy[data-dan] ~ main :is(.d-dai:not([lang]), .d-dai[lang] + .d-dai2):not
 /* お問い合わせ：黒い標が1枚。触れると、藍が右から満ちる */
 .d-cta { margin: calc(var(--tan) * 18) calc(var(--yoko) * -1) 0; color: var(--shiro); background: var(--ita); }
 .d-cta .b-saki, .d-cta .b-saki > li { border: 0; } .d-cta .b-saki > li + li { border-top: 1px solid var(--mizo); }
-.m .d-cta > p { padding: calc(var(--tan) * 6) var(--yoko) 0; max-width: none; color: var(--hai); }
+.m .d-cta > p { padding: calc(var(--tan) * 6) var(--yoko) 0; max-width: none; color: var(--hai); } .m .d-cta > .b-in { padding: calc(var(--tan) * 8) var(--yoko) 0; border: 0; }
 .m .d-cta .b-saki > li > a { grid-template-columns: minmax(0, 1fr) auto; min-height: 150px; padding: calc(var(--tan) * 6) var(--yoko); color: var(--shiro); background: linear-gradient(var(--ao), var(--ao)) 0 0 / 0 100% no-repeat; transition: background-size .45s var(--tsuku); }
 .d-cta .b-saki .s-dai { font: 800 24px/36px var(--jp); font-feature-settings: "palt"; text-wrap: balance; } .d-cta .s-soe { color: var(--hai); } .d-cta .b-saki > li > *::after { width: 30px; height: 30px; }
 .d-cta .b-saki > li:nth-child(n + 2) > a { min-height: 75px; padding-block: 12px; } .d-cta .b-saki > li:nth-child(n + 2) .s-dai { font-size: 17px; line-height: 28px; }
@@ -565,3 +565,5 @@ html[data-ugoki="tomeru"]::view-transition-group(*), html[data-ugoki="tomeru"]::
 @media (max-width: 767px) { .d-atama .e-ren .z-pc { display: none; } .d-atama .e-ren :is(li, .ne) { font-size: 14px; } .d-atama .e-ren li { background: #fff; padding: 0 2px; } .d-atama .e-ren .r3 { white-space: normal; width: 8.4em; line-height: 19px; top: 85%; } }
 @media (min-width: 768px) and (max-width: 1023px) { .d-atama .e-ren :is(li, .ne) { font-size: 14px; } .d-atama .e-ren .r0 { left: 1.6%; right: auto; top: 9%; } .d-atama .e-ren .r1 { left: 51.6%; top: 37%; } .d-atama .e-ren .r2 { left: 68%; top: 37%; } .d-atama .e-ren .r3 { left: auto; right: 1.4%; top: 37%; } .d-atama .e-ren .ne { left: 1.6%; top: 81%; writing-mode: horizontal-tb; } }
 @media (max-width: 1023px) { [data-p=jsox-ipo] .d-atama { grid-template: "michi" auto "dai" auto "dai2" auto "en" auto "ki" var(--ki-h, auto) "lead" auto "hito" auto "say" auto "zu" auto / minmax(0, 1fr); } [data-p=jsox-ipo] .d-atama > .d-say { grid-area: say; } }
+/* 行き先の題と、そのうしろの小さい字の間 */
+.b-saki .s-dai+.s-soe{margin-left:.9em}

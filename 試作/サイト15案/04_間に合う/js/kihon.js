@@ -214,7 +214,7 @@
       var i = A.findIndex(function (a) { return a.hasAttribute('aria-current'); }), a = A[i]; A.forEach(function (x, j) { x.classList.toggle('yonda', i >= 0 && j < i); });
       if (a && a !== maeA && maeA !== null && hiroi.matches) { var m = utsushi(a); m.removeAttribute('aria-current'); m.style.color = 'transparent'; KH.kaesu(a, null, { mae: m }); }
       maeA = a || false;
-      if (!mo || !hiroi.matches) return; var r = mo.getBoundingClientRect();
+      if (!ol || !hiroi.matches) return; var r = ol.getBoundingClientRect();
       R.toggleAttribute('data-hiroi', $$('.hiroi, .zen, .s-naka > .b-hyou, .t-naka > .b-hyou', $('main')).some(function (e) { var q = e.getBoundingClientRect(); return q.width && q.left < r.right && q.top < r.bottom + 20 && q.bottom > r.top - 20; }));
     });
     // はみ出す表だけ、横に流せるようにする

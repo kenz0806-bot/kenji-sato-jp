@@ -25,7 +25,7 @@
 <style>html,body{background:#fff}</style>
 <link rel="preload" href="moji/midashi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#menyu" blocking="render">
-<style>html{background:#fff}:root{color-scheme:light}</style>
+<style>html{background:#fff}:root{color-scheme:light}o-n{display:contents!important;white-space:nowrap}a[data-ts]:is([data-pdf],[data-soto])::after{display:inline!important}</style>
 <script src="js/kyotsu.js" defer></script>
 <script src="js/ya.js" defer></script>
 <script src="js/awase.js" defer></script>
@@ -56,7 +56,7 @@
 </header>
 <div class="ookii" aria-hidden="true" data-katachi="ns-resize" style="--n:3;--uk:0.0291;--bx:-6.5;--by:0;--bw:13;--bh:26"><svg viewBox="-6.5 0 13 26" focusable="false"><path d="M0 0L6.5 6.5L1.5 6.5L1.5 19.5L6.5 19.5L0 26L-6.5 19.5L-1.5 19.5L-1.5 6.5L-6.5 6.5Z"/></svg></div>
 <main id="main" class="m m-note">
-<header class="d-atama"><nav class="d-michi" aria-label="いまの位置"><ol><li><a href="index.html" data-p="index">ホーム</a></li><li><a href="journal.html" data-p="journal">代表ノート</a></li><li><span aria-current="page">連結パッケージの増減分析を、どう設計するか</span></li></ol></nav><p class="d-label" lang="en">Journal / 11</p><h1 class="d-dai"><span class="nb">連結パッケージの</span><span class="nb">増減分析を、</span><span class="nb">どう設計するか</span></h1><div class="d-lead"><p>連結パッケージ（子会社が親会社へ提出する報告資料）は、数字が合っているだけでは、十分かどうかを判断できません。開示と連結精算表に必要な項目がそろっているか。そのうえで、子会社が<a href="subsidiary-closing.html#s2" data-p="subsidiary-closing">増減の理由</a>を書く様式になっているかを確かめます。</p></div><div class="b-hito" id="s7"><span class="h-e"><img src="img/profile.jpg" alt="" width="480" height="640" decoding="async"></span><p class="h-moji"><a href="about.html#profile" rel="author" data-p="about"><strong class="h-na">佐藤 健司<span class="vh">のプロフィール</span></strong></a><span class="h-kata">公認会計士・税理士</span><span class="h-reki"><time datetime="2026-12-23">2026年12月23日</time> 公開</span></p></div><figure class="b-zu m-variance"><div class="z-pc"><svg viewBox="0 0 360 484" role="img" aria-labelledby="t d" lang="ja">
+<header class="d-atama"><nav class="d-michi" aria-label="いまの位置"><ol><li><a href="index.html" data-p="index">ホーム</a></li><li><a href="journal.html" data-p="journal">代表ノート</a></li><li><span aria-current="page">連結パッケージの増減分析を、どう設計するか</span></li></ol></nav><p class="d-label" lang="en">Journal <o-n>/ 11</o-n></p><h1 class="d-dai"><span class="nb">連結パッケージの</span><span class="nb">増減分析を、</span><span class="nb">どう設計するか</span></h1><div class="d-lead"><p>連結パッケージ（子会社が親会社へ提出する報告資料）は、数字が合っているだけでは、十分かどうかを判断できません。開示と連結精算表に必要な項目がそろっているか。そのうえで、子会社が<a href="subsidiary-closing.html#s2" data-p="subsidiary-closing">増減の理由</a>を書く様式になっているかを確かめます。</p></div><div class="b-hito" id="s7"><span class="h-e"><img src="img/profile.jpg" alt="" width="480" height="640" decoding="async"></span><p class="h-moji"><a href="about.html#profile" rel="author" data-p="about"><strong class="h-na">佐藤 健司<span class="vh">のプロフィール</span></strong></a><span class="h-kata">公認会計士・税理士</span><span class="h-reki"><time datetime="2026-12-23">2026年12月23日</time> 公開</span></p></div><figure class="b-zu m-variance"><div class="z-pc"><svg viewBox="0 0 360 484" role="img" aria-labelledby="t d" lang="ja">
 <title id="t">率で見た増減と、金額で見た増減</title>
 <desc id="d">100万円から20万円に減った残高は、率では80%、金額では80万円。100億円から103億円に増えた売上は、率では3%、金額では3億円。金額で見ると、大小が入れ替わる。</desc>
 <g text-anchor="middle" font-size="15">
@@ -82,33 +82,33 @@
 </g>
 <circle cx="194" cy="451.5" r="3" fill="var(--acc)"/>
 <text x="264" y="456" font-size="14" text-anchor="middle" fill="currentColor" textLength="124">理由を書いてもらう</text>
-</svg></div><figcaption>説明のための数値です。円の面積は、率、金額それぞれの大きさを表します。</figcaption></figure></header>
+</svg></div><figcaption>説明のための数値です。円の面積は、率、金額それぞれの大きさを<o-n>表します。</o-n></figcaption></figure></header>
 <nav class="d-mokuji" aria-label="このページの目次" data-mokuji><ol><li><a href="#s1">理由は、子会社が書く</a></li><li><a href="#s2">閾値は、金額で決める</a></li><li><a href="#s3">率は、異常に気づくために使う</a></li></ol></nav>
 <div class="d-hon" data-yomu><section id="s1" class="s s2" data-setsu><h2 class="s-midashi"><span class="s-bangou">01</span> <span class="nb">理由は、</span><span class="nb">子会社が書く</span></h2>
-<div class="s-naka"><p>増減の背景には、子会社でなければ分からない事情があります。親会社が数字だけから理由を推定しても、根拠としては弱くなります。監査法人から説明を求められたときに備え、決算の時点で子会社に書いてもらいます。</p>
-<div class="b-toi r-detail"><details class="t" id="how-to-write"><summary><span class="t-toi"><strong class="k-dai">増減の理由の書き方の例</strong></span></summary>
-<div class="t-naka"><p>子会社の売掛金が、3,000万円増えたとします。原因と、その金額まで書いてあれば足ります。</p>
-<dl class="b-dl"><div><dt>足りる例</dt><dd>「3月にA社へ大口の出荷があり、2,800万円増えた。」</dd></div>
+<div class="s-naka"><p>増減の背景には、子会社でなければ分からない事情があります。親会社が数字だけから理由を推定しても、根拠としては弱くなります。監査法人から説明を求められたときに備え、決算の時点で子会社に書いて<o-n>もらいます。</o-n></p>
+<div class="b-toi r-detail"><details class="t" id="how-to-write"><summary><span class="t-toi"><strong class="k-dai">増減の理由の<o-n>書き方の例</o-n></strong></span></summary>
+<div class="t-naka"><p>子会社の売掛金が、3,000万円増えたとします。原因と、その金額まで書いてあれば<o-n>足ります。</o-n></p>
+<dl class="b-dl"><div><dt>足りる例</dt><dd>「3月にA社へ大口の出荷があり、2,800<o-n>万円増えた。」</o-n></dd></div>
 <div><dt>足りない例</dt><dd>「売上が増えたため。」<br>どの取引で、いくら増えたかが分かりません。</dd></div></dl></div></details></div></div>
 </section>
 <section id="s2" class="s s2" data-setsu><h2 class="s-midashi"><span class="s-bangou">02</span> <span class="nb">閾値は、</span><span class="nb">金額で決める</span></h2>
-<div class="s-naka"><p>閾値とは、増減の理由を書いてもらう基準です。</p>
-<p>監査では、決算書の利用者の判断に影響するかという観点から、重要性の基準値を金額で定めます。増減分析の閾値も、同じ考え方で決められます。当事務所では、税引前利益の5%などを出発点とし、子会社や事業の数を踏まえて、各社の金額に配分します。</p>
-<p class="b-shutten"><span class="s-fuda">出典</span> 日本公認会計士協会 監査基準報告書320「監査の計画及び実施における重要性」 <a href="https://jicpa.or.jp/specialized_field/2-24-320-2-20230112.pdf#page=3" target="_blank" rel="noopener" data-pdf>第8項(1)</a>、<a href="https://jicpa.or.jp/specialized_field/2-24-320-2-20230112.pdf#page=6" target="_blank" rel="noopener" data-pdf>A7項</a>（2026年12月22日確認）<br>税引前利益の5%は、製造業を営む営利企業について監査人が用いる割合の一例で、一律の基準ではありません。</p>
-<p>子会社に説明を求める閾値は、監査上の重要性の基準値とは別に、会社が決めます。</p>
-<p>たとえば、100万円の残高が20万円に減ったとします。率では80%の減少ですが、連結全体から見て金額が小さければ、詳しい説明までは求めません。</p>
-<p>一方、売上は3%の増減でも、閾値を超えることがあります。受注が中心の会社では「受注の増加による」としか書けない場合もありますが、それでも記載を求めます。親会社が売上の動きを把握するためです。</p></div>
+<div class="s-naka"><p>閾値とは、増減の理由を書いてもらう<o-n>基準です。</o-n></p>
+<p>監査では、決算書の利用者の判断に影響するかという観点から、重要性の基準値を金額で定めます。増減分析の閾値も、同じ考え方で決められます。当事務所では、税引前利益の5%などを出発点とし、子会社や事業の数を踏まえて、各社の金額に<o-n>配分します。</o-n></p>
+<p class="b-shutten"><span class="s-fuda">出典</span> 日本公認会計士協会 監査基準報告書320「監査の計画及び実施における重要性」 <a href="https://jicpa.or.jp/specialized_field/2-24-320-2-20230112.pdf#page=3" target="_blank" rel="noopener" data-pdf data-ts>第8項(1)</a>、<a href="https://jicpa.or.jp/specialized_field/2-24-320-2-20230112.pdf#page=6" target="_blank" rel="noopener" data-pdf>A7項</a>（2026年12月22<o-n>日確認）</o-n><br>税引前利益の5%は、製造業を営む営利企業について監査人が用いる割合の一例で、一律の<o-n>基準ではありません。</o-n></p>
+<p>子会社に説明を求める閾値は、監査上の重要性の基準値とは別に、会社が<o-n>決めます。</o-n></p>
+<p>たとえば、100万円の残高が20万円に減ったとします。率では80%の減少ですが、連結全体から見て金額が小さければ、詳しい説明までは<o-n>求めません。</o-n></p>
+<p>一方、売上は3%の増減でも、閾値を超えることがあります。受注が中心の会社では「受注の増加による」としか書けない場合もありますが、それでも記載を求めます。親会社が売上の動きを把握する<o-n>ためです。</o-n></p></div>
 </section>
 <section id="s3" class="s s2" data-setsu><h2 class="s-midashi"><span class="s-bangou">03</span> <span class="nb">率は、</span><span class="nb">異常に気づくために使う</span></h2>
-<div class="s-naka"><p>率は、すべての科目に一律の基準を置くより、動き方を予測できる科目に絞る方が役立ちます。</p>
-<p>たとえば、人員も給与も減っているのに、人件費が20%増えている場合です。金額が閾値に届かなくても、計上や区分に誤りがないかを確かめます。</p>
-<p>どの科目に率を使うかは、業種と科目の性質に応じて決めます。</p></div>
+<div class="s-naka"><p>率は、すべての科目に一律の基準を置くより、動き方を予測できる科目に絞る方が<o-n>役立ちます。</o-n></p>
+<p>たとえば、人員も給与も減っているのに、人件費が20%増えている場合です。金額が閾値に届かなくても、計上や区分に誤りがないかを<o-n>確かめます。</o-n></p>
+<p>どの科目に率を使うかは、業種と科目の性質に応じて<o-n>決めます。</o-n></p></div>
 </section></div>
 <section class="d-kanren" id="s4"><h2 class="s-midashi"><span class="s-bangou">04</span> <span class="nb">関連ノートと資料</span></h2><ul class="b-saki" aria-label="関連ノート"><li><a href="close-faster.html#s3" data-p="close-faster"><span class="s-dai">子会社の決算の早期化</span></a></li>
 <li><a href="intercompany-balances.html" data-p="intercompany-balances"><span class="s-dai">連結決算で、親会社と子会社の残高が合わないとき</span></a></li></ul>
 <ul class="b-saki" aria-label="資料"><li><a href="sample-closing.html" data-p="sample-closing"><span class="s-fuda">見本</span><span class="s-dai">決算スケジュール表（架空のB社）</span></a></li>
 <li><a href="office.html" data-p="office"><span class="s-fuda">回覧用</span><span class="s-dai">事務所案内</span></a></li></ul></section>
-<section class="d-cta" aria-label="お問い合わせ"><p class="r-state">まずは、お話を聞かせてください。</p>
+<section class="d-cta" aria-label="お問い合わせ"><p class="r-state">まずは、お話を<o-n>聞かせてください。</o-n></p>
 <ul class="b-saki r-ask"><li><a href="contact.html#ask-group-1" data-p="contact"><span class="s-dai">連結パッケージの様式を相談する</span></a></li></ul></section>
 <p class="d-tsugi"><a href="consolidated-closing.html#package" data-p="consolidated-closing"><span class="s-fuda">Next</span><span class="s-soe">業務内容</span><strong class="s-dai"><span class="nb">連結パッケージの</span><span class="nb">様式づくり</span></strong></a></p>
 </main>
@@ -171,8 +171,8 @@
 <div class="as-m">
 <p class="as-na"><a href="index.html" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo-ashi><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg></a></p>
 <p class="as-kaki"><span class="nb">京都市</span>　<span class="nb">公認会計士登録番号 40449</span>　<span class="nb">近畿税理士会 所属</span></p>
-<p class="as-kaki">公認会計士法と税理士法による守秘義務を負っています。</p>
-<p class="as-annai">緑の矢印は、自動の案内です。本人が操作しているものではありません。</p>
+<p class="as-kaki">公認会計士法と税理士法による守秘義務を<o-n>負っています。</o-n></p>
+<p class="as-annai">緑の矢印は、自動の案内です。本人が操作している<o-n>ものではありません。</o-n></p>
 <p class="as-kirikae"><button type="button" data-hanare>少し離れてもらう</button><button type="button" data-ks-tomeru>動きを止める</button></p>
 </div>
 <div class="as-k">

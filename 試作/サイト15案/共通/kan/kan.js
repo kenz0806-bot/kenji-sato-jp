@@ -7,6 +7,7 @@
   const yomu = k => { try { return JSON.parse(sessionStorage.getItem(k)) } catch (e) { return null } };
   const kaku = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)) } catch (e) {} };
   const VT = 'onpagereveal' in window && 'CSSViewTransitionRule' in window;
+  H.classList.add('kan-js');
 
   // 前の画面と次の画面の、同じ物に同じ名前を付ける
   const tsuketa = [];
@@ -18,7 +19,7 @@
   };
   const soroe = s => s.replace(/\s+/g, '').replace(/^[\d０-９]{1,2}(?=\D)/, '');
   const kakidashi = () => $$('main h1 *').filter(e => e.textContent.trim() === KAKI && mieru(e)).pop();
-  const kyotsu = () => { na($$('[data-rogo] svg').find(mieru), 'kan-rogo'); na($('.kan'), 'kan-fuda'); na($('.kan .ten'), 'kan-ten') };
+  const kyotsu = () => { na($$('[data-rogo] svg').find(mieru), 'kan-rogo'); if (!$('.kan[data-aki]')) { na($('.kan'), 'kan-fuda'); na($$('.kan .kan-ten').find(mieru), 'kan-ten') } };
 
   // いま読んでいる一文。次の館で、同じ文字の所を探すための手がかりにする
   const bunzen = () => $$('h1,h2,h3,h4,p,li,dt,dd,td,figcaption,summary', $('main') || document.body).filter(e => !e.closest('nav')).map(el => ({ el, tag: el.tagName, moji: soroe(el.textContent).slice(0, 48) })).filter(b => b.moji.length > (/^H/.test(b.tag) ? 1 : 4));
@@ -43,8 +44,10 @@
   addEventListener('click', ev => {
     const a = ev.target.closest?.('.kan a');
     if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    if (a.hasAttribute('aria-current')) { ev.preventDefault(); return }
-    const fuda = $('b', a), r = fuda.getBoundingClientRect(), top = $('.kan').hasAttribute('data-top'), b = top ? null : ichibun();
+    const k = $('.kan'), hiraita = k.hasAttribute('data-aki');
+    if (a.hasAttribute('aria-current')) { ev.preventDefault(); if (hiraita) $('.kan-aku').click(); return }
+    const fuda = hiraita ? a : $('b', a), r = fuda.getBoundingClientRect(), top = k.hasAttribute('data-top'), b = top ? null : ichibun();
+    k.setAttribute('data-iku', '');
     const hako = [r.top, innerWidth - r.right, innerHeight - r.bottom, r.left], iro = getComputedStyle(fuda).backgroundColor;
     kaku(KAGI, { t: Date.now(), hako, iro, ue: top || scrollY < 40, hi: scrollY / Math.max(1, H.scrollHeight - innerHeight), bun: b && { tag: b.tag, moji: b.moji, ban: b.ban, y: b.y } });
     if (shizuka()) return;
@@ -58,6 +61,27 @@
 
   // 着いたとき
   const S = yomu(KAGI); kaku(KAGI, null);
+
+  // せまい画面では、いまの館の1枚に畳んである。押すと開き、外を押す・Esc・送ると閉じる。
+  // 読み進めている間は、札が右の端へ退く。移ってきたばかりのときは、触るまで退かない。
+  document.addEventListener('DOMContentLoaded', () => {
+    const k = $('.kan'), aku = k && $('.kan-aku', k); if (!aku) return;
+    const mei = aku.getAttribute('aria-label'); let miru = !S, y = scrollY, yAki = 0;
+    const aiteru = () => k.hasAttribute('data-aki');
+    const aki = v => { H.classList.remove('kan-hajime'); k.toggleAttribute('data-aki', v); aku.setAttribute('aria-expanded', v); aku.setAttribute('aria-label', v ? '閉じる' : mei); yAki = scrollY };
+    aku.addEventListener('click', ev => { aki(!aiteru()); k.toggleAttribute('data-nomu', false); if (aiteru() && !ev.detail) $('a:not([aria-current])', k).focus({ preventScroll: true }) });
+    addEventListener('click', ev => { if (aiteru() && !ev.target.closest?.('.kan')) { ev.preventDefault(); ev.stopPropagation(); aki(false) } }, true);
+    addEventListener('keydown', ev => { if (ev.key === 'Escape' && aiteru()) { aki(false); aku.focus({ preventScroll: true }) } });
+    addEventListener('pageshow', ev => { if (ev.persisted) { aki(false); k.toggleAttribute('data-iku', false) } });
+    addEventListener('scroll', () => {
+      if (aiteru()) { if (Math.abs(scrollY - yAki) > 60) aki(false); return }
+      const d = scrollY - y; if (Math.abs(d) < 10) return; y = scrollY;
+      k.toggleAttribute('data-nomu', miru && d > 0 && y > 120 && y < H.scrollHeight - innerHeight - 160);
+    }, { passive: true });
+    addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' && innerWidth - ev.clientX < 90) k.toggleAttribute('data-nomu', false) }, { passive: true });
+    for (const t of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(t, () => { miru = true }, { once: true, passive: true });
+  });
+
   if (S && Date.now() - S.t < 10000) {
     const ugoki = !shizuka(); let el = null, fureta = false, sunda = false;
     const machi = document.createElement('link'); machi.rel = 'expect'; machi.href = '#kan'; machi.setAttribute('blocking', 'render'); document.head.append(machi);

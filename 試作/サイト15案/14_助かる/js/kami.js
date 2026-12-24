@@ -257,7 +257,7 @@ void main(){ vec2 u=gl_FragCoord.xy/512.; float z=0.; const float N[8]=float[8](
     m.cv = D.createElement('canvas'); m.cv.setAttribute('aria-hidden', 'true'); m.cv.className = 'ka-e'; m.c2 = m.cv.getContext('2d', { alpha: false }); el.append(m.cv);
     if (m.muki === HI.migi) m.l = [Math.SQRT1_2, -Math.SQRT1_2]; MEN.push(m); if (!kumu(m)) return m;
     if (m.okori === 'nashi' || !ugoki()) m.owari = true; if (m.okori === 'san' && !W.__manual) try { if (sessionStorage.getItem('ka-mita')) m.okori = 'hito'; sessionStorage.setItem('ka-mita', '1'); } catch (e) { /* しまえない設定でも動く */ }
-    new IntersectionObserver(es => { m.mieru = es[es.length - 1].isIntersecting; if (m.mieru) hashiru(); }, { rootMargin: '60px' }).observe(el);
+    new IntersectionObserver(es => { m.mieru = es[es.length - 1].isIntersecting; m.ba.classList.toggle('soto', !m.mieru && !m.tatta); if (m.mieru) hashiru(); }, { rootMargin: '60px' }).observe(el);
     let tm; new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(() => { const r = el.getBoundingClientRect(); if (!m.shinda && (Math.round(r.width) !== m.W || Math.round(r.height) !== m.H)) { kumu(m); m.shizuka = 0; hashiru(); } }, 90); }).observe(el);
     return m;
   };

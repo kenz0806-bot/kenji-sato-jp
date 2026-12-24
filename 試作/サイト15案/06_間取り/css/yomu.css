@@ -70,3 +70,7 @@ html .m .y-atama .d-dai { max-width: none; line-height: 1.3; } html:is([data-p="
 
 /* 頭の図の控え（JavaScript なし・印刷）では、線の図をそのまま見せる */
 html:not(.y-egaku) .y-mo { pointer-events: none !important; }
+/* 期の並び：下の3つを、指している期の下に置く */
+.y-kiso { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0 0 8px; } .y-kiso li { line-height: 1.6; } .y-kiso li:nth-child(1) { grid-area: 2 / 2 / 3 / 5; padding-top: 4px; } .y-kiso li:nth-child(1)::before { content: "↑"; content: "↑" / ""; margin-right: .4em; } .y-kiso li:nth-child(2) { grid-area: 1 / 4; padding: 10px 4px 0 10px; text-wrap: balance; } .y-kiso li:nth-child(3) { grid-area: 1 / 2 / 2 / 4; font-weight: 700; text-align: center; } .y-kiso li:nth-child(3)::before { content: ""; display: block; height: 8px; margin: 0 1px 2px; border: 1.5px solid var(--sumi); border-top: 0; }
+/* 表の字を、ことばの切れ目で折る */
+.y-dl dd { word-break: auto-phrase; } .m-jiku .y-dl dd > small { display: block; margin-left: 0 !important; } .m-jiku .y-dl dt { white-space: nowrap; letter-spacing: -.01em; }

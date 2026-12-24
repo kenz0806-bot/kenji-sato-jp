@@ -211,3 +211,13 @@ html:has(#menyu:target) .skip { left: auto; right: var(--x0); top: calc((var(--a
 .n-sagasu{grid-template-columns:minmax(0,1fr)}:is(.n-sagasu,.t-soudan form)>*{min-width:0}:is(.n-sagasu,.t-soudan) :is(input,select,textarea){max-width:100%;min-width:0}
 /* 画面の幅ごとの、字の置き方 */
 @media (min-width: 1180px) { [data-shurui="note"] .d-dai { max-width: calc(80.56vw - 48px) } }
+/* 優先度：札と値の間 */
+.k-io small{margin-right:.45em}
+/* 列の多い小さな表：見出しの語を、途中で折らない */
+.b-kashira:has(>span:nth-child(5)){display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:.8125rem}
+.b-kashira:has(>span:nth-child(5))>span{white-space:nowrap}
+/* 足の所在地：折り返しの頭に、空きを残さない */
+.z-basho .nb{display:inline;white-space:nowrap}
+:where(.d-hon, .d-lead) :is(p, dd, dt, .b-ul > li, .b-ol > li) > a[data-ts]:only-child:not([class]) { display: inline }
+/* 「はじめまして。」の札：飾りの輪は使わず、写真と名前だけにする */
+.r-card>svg{display:none}

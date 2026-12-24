@@ -376,7 +376,7 @@ html:not(.js) .kaesu{display:block} html:not(.js) :is(.obi .kigen,.obi .zentai,.
   .b-dl>div{grid-template-columns:1fr;gap:.2em} .z-pc{display:none} .z-sp{display:block}
   .b-hyou table,.b-hyou tbody,.b-hyou tr,.b-hyou td,.b-hyou tbody th{display:block} .b-hyou thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .b-hyou tr{padding:1em 0;border-top:1px solid var(--sen)} .b-hyou th,.b-hyou td{border:0;padding:.25em 0} .b-hyou td[data-k]::before{content:attr(data-k);display:block;font:700 14px/1.6 var(--g)}
-  .t-naka{padding:22px 20px 26px} .b-dan>li{padding:22px 20px 26px} .b-dan .t-naka{margin:18px -20px -26px} .b-kurabe>li>*{padding:12px 0 12px 12px} .b-kashira>span{padding:12px}
+  .t-naka{padding:22px 20px 26px} .b-dan>li{padding:22px 20px 26px} .b-dan .t-naka{margin:18px -20px -26px} .b-kurabe>li>*{padding:12px 0 12px 12px} .b-kurabe>li>.k+p:last-child{grid-column:1/-1;padding-top:0} .b-kashira>span{padding:12px}
   .ashi{grid-template-columns:1fr} .ashi nav ul{gap:0 20px} .ashi .na{font-size:24px}
   .heko,.fuku{width:360px;height:360px;margin:-180px 0 0 -180px}
 }
