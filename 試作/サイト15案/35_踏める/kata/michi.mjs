@@ -32,10 +32,10 @@ export function unten(o) {
   };
   const pc = M.unten(1440, 306, { hy: 0, te: 246, cx: 805, fx: 1150 }), sp = M.unten(390, 226, { hy: 0, te: 176, cx: 285, fx: 640 });   // 絵の上の端が、水平線。空と題は、その上のHTML
   if (o.takasa) for (const me of [pc, sp]) { me.y *= o.takasa / me.takasa; me.takasa = o.takasa; }
-  return { nagame: o.nagame || 'unten', m, pc: { me: pc, hyou: tsukuru(pc, 3.96, -.371, 3.7) }, sp: { me: sp, hyou: tsukuru(sp, 2.52, -.579, 2.237) }, bon: o.bon !== false };
+  return { nagame: o.nagame || 'unten', m, pc: { me: pc, hyou: tsukuru(pc, 3.96, -.371, 3.7) }, sp: { me: sp, hyou: tsukuru(sp, 2.52, -.579, 2.237) } };
 }
 // ── 人の目（1.6m）。車を降りて、同じコースに立つ ──
-export const hito = o => unten({ ...o, takasa: 1.6, bon: false, nagame: 'hito' });
+export const hito = o => unten({ ...o, takasa: 1.6, nagame: 'hito' });
 // ── 真上から。広い舗装に巨大な白い字、その手前を1本の道 ──
 export function ue(o) {
   const m = o.m, sen = o.sen || [0, m], r = o.tane || (() => .5), tsukuru = (w, h, haba, k, y0, ji, jy) => {
@@ -84,9 +84,9 @@ export function temoto(o) {
 const katachi = v => { const s = new Set(); for (const x of ['pc', 'sp']) for (const e of v[x].hyou) if (e.k === 'j') for (const c of e.t) s.add(c); return Object.fromEntries([...s].filter(c => JI[c]).map(c => [c, JI[c]])); };
 const GRA = '<defs><linearGradient id="g-michi" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#B4DCCB"/><stop offset=".5" stop-color="#C3E3D5"/><stop offset="1" stop-color="#DDF0E7"/></linearGradient>' + [[1, 70], [2, 140], [3, 256]].map(([n, w]) => `<pattern id="t${n}" width="${w}" height="${w}" patternUnits="userSpaceOnUse"><image href="img/tsubu.webp" width="${w}" height="${w}"/></pattern>`).join('') + '</defs>';
 export function ehtml(v, o = {}) {
-  const J = katachi(v), bon = v.bon ? { pc: `<image class="e-bon" href="img/bonnet-yoko.webp" x="0" y="242" width="1440" height="96" preserveAspectRatio="none"/>`, sp: `<image class="e-bon" href="img/bonnet-tate.webp" x="0" y="173" width="390" height="62" preserveAspectRatio="none"/>` } : { pc: '', sp: '' };
+  const J = katachi(v);
   const maru = semaku({ nagame: v.nagame, m: v.m, pc: v.pc, sp: v.sp });
-  const na = x => s => x === 'pc' && !o.id ? s : s.replace(/(id="|url\(#)(g-michi|t[123])/g, `$1$2${x}${o.id || ''}`), e1 = x => na(x)(`<svg class="e-${x}" viewBox="0 0 ${v[x].me.w} ${v[x].me.h}" preserveAspectRatio="xMidYMid slice" focusable="false">${GRA}<g>${M.egaku(maru[x].hyou, maru[x].me, undefined, J)}</g>${bon[x]}</svg>`);
+  const na = x => s => x === 'pc' && !o.id ? s : s.replace(/(id="|url\(#)(g-michi|t[123])/g, `$1$2${x}${o.id || ''}`), e1 = x => na(x)(`<svg class="e-${x}" viewBox="0 0 ${v[x].me.w} ${v[x].me.h}" preserveAspectRatio="xMidYMid slice" focusable="false">${GRA}<g>${M.egaku(maru[x].hyou, maru[x].me, undefined, J)}</g></svg>`);
   return `<div class="e e-${v.nagame}${o.class ? ' ' + o.class : ''}"${o.id ? ` id="${o.id}"` : ''}${o.setsumei ? ` role="img" aria-label="${o.setsumei}"` : ' aria-hidden="true"'}>${e1('pc')}${e1('sp')}${o.ugokanai ? '' : `<script type="application/json">${JSON.stringify({ ...maru, ji: J, na: o.id || '' }).replace(/</g, '\\u003c')}</script>`}</div>`;
 }
 const yomikomu = async f => { try { return (await import(f + '?t=' + Date.now())).BASHO || {}; } catch (e) { if (!/Cannot find module|ERR_MODULE_NOT_FOUND/.test(String(e))) console.error(f, e); return {}; } };

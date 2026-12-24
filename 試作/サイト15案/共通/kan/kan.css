@@ -1,0 +1,42 @@
+/* 3つの館の札。画面の右の端に付ける。色は館ごとに --j（地）と --m（字）で受け取る */
+.kan{position:fixed;z-index:var(--kan-z,25);right:0;top:52%;display:grid;justify-items:end;margin:0;padding:0;translate:0 -50%;font-size:14px;font-weight:500;line-height:1;letter-spacing:.08em;-webkit-tap-highlight-color:transparent}
+.kan a{all:unset;box-sizing:border-box;position:relative;display:block;padding:4px 0 4px 10px;cursor:pointer}
+.kan a+a::before{content:"";position:absolute;right:13px;top:-4px;width:1px;height:8px;background:var(--m);box-shadow:0 0 0 .5px var(--j)}
+.kan a:last-of-type{margin-top:16px}.kan a:last-of-type::before{content:none}
+.kan b{position:relative;display:grid;place-items:center;box-sizing:border-box;width:32px;height:66px;font-weight:inherit;writing-mode:vertical-rl;text-indent:.08em;border-radius:2px 0 0 2px;background:var(--j);color:var(--m);border:1px solid color-mix(in srgb,var(--m) 42%,var(--j));border-right:0;box-shadow:0 1px 2px rgb(0 0 0/.14),0 8px 18px -8px rgb(0 0 0/.32);transition:width .22s cubic-bezier(.3,.7,.2,1)}
+.kan a:nth-of-type(2) b{height:58px}.kan a:nth-of-type(3) b{height:50px}
+.kan [aria-current]{cursor:default}.kan [aria-current] b{width:38px}
+.kan .ten{position:absolute;left:50%;bottom:6px;width:10px;height:2px;margin-left:-5px;background:var(--m)}
+.kan a:focus-visible b{outline:2px solid var(--m);outline-offset:-5px}
+.kan-koto{position:absolute;right:calc(100% + 4px);top:50%;padding:12px 18px 13px;border-radius:2px;background:var(--j);color:var(--m);border:1px solid color-mix(in srgb,var(--m) 42%,var(--j));font-size:13px;white-space:nowrap;letter-spacing:.02em;opacity:0;visibility:hidden;transform:translate(8px,-50%);transition:opacity .16s,transform .22s cubic-bezier(.3,.7,.2,1),visibility 0s .16s;pointer-events:none}
+.kan-koto em{font-style:normal;font-size:18px;font-weight:700;margin-left:.1em}
+@media (hover:hover){.kan a:not([aria-current]):hover b{width:38px}.kan a:not([aria-current]):hover .kan-koto{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:.06s,.06s,.06s}}
+.kan a:not([aria-current]):focus-visible .kan-koto{opacity:1;visibility:visible;transform:translate(0,-50%)}
+@media (max-width:1099px){
+  .kan{top:71%;font-size:13px}
+  .kan b,.kan [aria-current] b{width:20px;height:52px}.kan a:nth-of-type(2) b{height:47px}.kan a:nth-of-type(3) b{height:42px}
+  .kan a+a::before{right:9px}.kan .ten{bottom:4px}
+}
+@media (max-height:520px){.kan{top:54%}}
+.kan-hajime .kan{animation:kan-deru .7s .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes kan-deru{from{opacity:0;transform:translateX(30px)}}
+
+/* 移る間。広がるのは新しい画面だけで、前の画面は動かさない */
+html[data-kan-iku] *,html[data-kan-kita] *{view-transition-name:none!important}
+html[data-kan-kita]::view-transition{background:none}
+html[data-kan-kita]::view-transition-group(root),html[data-kan-kita]::view-transition-image-pair(root){animation:none;isolation:auto}
+html[data-kan-kita]::view-transition-old(root){animation:none;opacity:1;mix-blend-mode:normal;display:block}
+html[data-kan-kita]::view-transition-new(root){mix-blend-mode:normal;animation:kan-hirogaru .72s cubic-bezier(.5,0,.1,1) both}
+@keyframes kan-hirogaru{from{clip-path:inset(var(--kan-t) var(--kan-r) var(--kan-b) var(--kan-l) round 2px)}to{clip-path:inset(0 0 0 0 round 0)}}
+html[data-kan-kita]::view-transition-group(kan-rogo),html[data-kan-kita]::view-transition-group(kan-kaki),html[data-kan-kita]::view-transition-group(kan-bun),html[data-kan-kita]::view-transition-group(kan-fuda),html[data-kan-kita]::view-transition-group(kan-ten){animation-name:revert;animation-duration:.72s;animation-delay:0s;animation-timing-function:cubic-bezier(.5,0,.1,1);animation-fill-mode:both}
+html[data-kan-kita]::view-transition-old(kan-rogo),html[data-kan-kita]::view-transition-old(kan-kaki),html[data-kan-kita]::view-transition-old(kan-bun),html[data-kan-kita]::view-transition-old(kan-fuda){animation-duration:.26s}
+
+/* 移り変わりに対応していないブラウザ。札の色の幕でつなぐ */
+.kan-maku{position:fixed;inset:0;z-index:2147483646;pointer-events:none}
+.kan-mada{background:var(--kan-iro)!important}.kan-mada body{opacity:0}
+.kan-ake{background:var(--kan-iro)!important}.kan-ake body{animation:kan-ake .42s ease-out both}
+@keyframes kan-ake{from{opacity:0}}
+
+@media print{.kan{display:none}}
+@media (prefers-reduced-motion:reduce){.kan,.kan *{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.kan b{border-color:CanvasText}.kan .ten{background:CanvasText}}

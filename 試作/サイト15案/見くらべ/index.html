@@ -49,7 +49,7 @@ header p{margin:0;color:var(--sumi2);max-width:25em;word-break:auto-phrase;text-
 .san3 label:last-child{border-bottom:1px solid var(--sen)}
 .san3 select{min-height:46px;width:100%;border:0;background:var(--kami);color:var(--sumi);font-size:16px}
 .yakata .kumis{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.kumis button{min-height:44px;padding:0 16px;border:1px solid var(--sen);border-radius:2px;font-size:15px;background:none;color:inherit;cursor:pointer}.kumis button:hover{border-color:var(--ai);color:var(--ai)}.kumis button[aria-pressed=true]{border-color:var(--ai);color:var(--ai);font-weight:700}
-.yakata .kumi{margin-top:14px}.kumi b{color:var(--sumi);font-weight:700;user-select:all}
+.yakata .jitsu{margin-top:16px}.yakata .kumi{margin-top:14px}.kumi b{color:var(--sumi);font-weight:700;user-select:all}
 .na b[data-kan]::after{content:attr(data-kan);display:block;width:max-content;margin-top:4px;padding:1px 6px 2px;background:var(--ai);color:var(--on);font:700 12px/1.4 var(--b)}
 .te select,.atama select{min-height:44px;border:0;background:var(--kami);color:var(--ai);font-size:15px;max-width:5.4em;cursor:pointer}
 .atama select{border:1px solid var(--sen);border-radius:2px;padding:0 8px;color:var(--sumi);max-width:8em}
@@ -187,6 +187,7 @@ $('#kiri').innerHTML=seg('vp','画面',VP)+(TEN?seg('narabi','並び',[['ban','�
 const ya=$('#yakata'), sono=n=>AN.find(a=>a.n===n), okuSen=a=>`<select data-oku="${a.n}" aria-label="${esc(a.na)}を館に置く"><option value="">置く</option>${KAN.map(([k,t])=>`<option value="${k}">${t}に置く</option>`).join('')}</select>`;
 ya.innerHTML=`<button type="button" class="michi"><span>${KAN.map(([k])=>`${k==='hana'?'<i></i>':''}<img data-e="${k}" alt="" width="1280" height="800">`).join('')}</span></button>
 <div><h2 id="yakataDai">3つの館を、切り替える</h2><p>本館・別館・離れに置く案を選べます。はじめは、おすすめの組み合わせです。</p>
+<p class="jitsu"><a class="bt shu" href="https://claude.ai/artifact/BywWmX3XgwfNYE83d4vVnM" target="_blank" rel="noopener">15・14・10を、本物のサイトで切り替えて見る</a></p>
 ${KUMI.length>1?`<p class="kumis" role="group" aria-label="組み合わせの例">${KUMI.map(([v,t])=>`<button type="button" data-kumi="${v}" aria-pressed="false">${t}</button>`).join('')}</p>`:''}
 <fieldset class="kan"><legend class="vh">いま見る館</legend>${KAN.map(([k,t])=>`<label><input type="radio" name="ka" value="${k}"><i></i>${t}</label>`).join('')}</fieldset>
 <div class="san3">${KAN.map(([k,t])=>`<label>${t}<select data-k="${k}">${AN.filter(a=>a.n!=='now').map(a=>`<option value="${a.n}">${a.n}　${esc(a.na)}</option>`).join('')}</select></label>`).join('')}</div>
