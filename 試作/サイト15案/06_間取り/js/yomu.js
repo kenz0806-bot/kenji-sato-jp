@@ -12,7 +12,7 @@
       var fuda = H.map(function (h) { if (!h[5]) return null; var e = d.createElement('div'); e.className = 'mf y-mf'; e.innerHTML = '<span>' + h[5].join('<br>') + '</span>'; yuka.appendChild(e); return e; });
       var zen = 0, raf = 0, osoi = false, haya = [], sasu = -1;
       var oki = function () { m.resize(); var r = waku.getBoundingClientRect(), b = yuka.getBoundingClientRect(); m.waku = { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height }; };
-      var hakaru = function (ms) { if (osoi || haya.length > 11 || window.__manual) return; haya.push(ms); if (haya.length < 5) return; var L = haya.slice(1).sort(function (a, b) { return a - b; }), n = L[L.length >> 1]; if (n > 50) { osoi = true; jidou = false; kaeru(owari); m.sugu(); m.miru(0, 0); } else if (n > 26 && bai > 1 && haya.length > 8) { bai = 1; m.resize(1); } };
+      var hakaru = function (ms) { if (osoi || haya.length > 11 || window.__manual) return; haya.push(ms); if (haya.length < (ms > 240 ? 2 : 5)) return; var L = haya.slice(1).sort(function (a, b) { return a - b; }), n = L[L.length >> 1]; if (n > 50) { osoi = true; jidou = false; kaeru(owari); m.sugu(); m.miru(0, 0); } else if (n > 26 && bai > 1 && haya.length > 8) { bai = 1; m.resize(1); } };
       function koma(dt, n) {
         if (!KS.ugoki()) { jidou = false; m.kaeru(ima = owari, 1); m.sugu(); } for (; n > 1; n--) m.tick(dt, false);
         if (jidou && m.toki() > m.okure + 2.5) { jidou = false; kaeru(owari); }

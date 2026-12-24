@@ -877,3 +877,7 @@ details:not([open])>:not(summary){opacity:0;transition:opacity 0s var(--t3)}
   .o-a-kami{display:block;padding-left:var(--hidari)}
 }
 @media(max-width:400px){html,body{overflow-x:clip}}   /* せまい画面で、横に動かない */
+/* 画面の幅ごとの、字の置き方 */
+.y-obi.y-obi>p{--ichi:calc(22px + (100% - 44px)*var(--h))}
+@media(max-width:759px){.b-saki.r-index a:not(:has(.mj)){display:flex!important}}
+@media(min-width:760px){.b-dan summary>.k-toki{white-space:nowrap}.r-map .b-dan summary:has(>.k-toki:first-child):not(:has(>:nth-child(3))){grid-template-columns:max-content minmax(0,1fr)}}

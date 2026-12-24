@@ -229,3 +229,6 @@ html[data-p=candidate] #s3 .b-ul{border-top:4px solid var(--sumi)}html[data-p=ca
 @media(min-width:720px) and (max-width:999px){.m-soudan .d-atama{padding-top:84px;padding-bottom:12px}}
 @media print{html[data-p=office] .d-hon{border:0;outline:0;padding:0!important}}
 @media(max-width:719px){.r-three .k-dai{font-size:22px}.r-sheets .b-kurabe>li>a{padding:0}.g-tsurushi>li>a::after{width:104px!important;left:calc(50% - 52px)!important}.r-state{font-size:25px}}
+/* 画面の幅ごとの、字の置き方 */
+@media(max-width:719px){.ko-kyou span{left:-10px;font-size:12px}}
+@media(min-width:1000px){.r-copy-en{font-size:clamp(54px,6.8vw,112px)}}

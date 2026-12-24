@@ -72,7 +72,7 @@
       var oki = function () { ba.toggleAttribute('data-osoi', !tomeru()); m.resize(); var r = e1.getBoundingClientRect(), b = yuka.getBoundingClientRect(); m.waku = { x: r.left - b.left, y: r.top - b.top + (tomeru() ? scrollY : 0), w: r.width, h: r.height }; saki(b); };
       function saki(b) { var c = moku && $('.mz-chiisai', moku); m.saki = null; if (!tomeru() || !c) return; var r = c.getBoundingClientRect(), t = parseFloat(getComputedStyle($('.mo-naka', moku)).top) || 88; m.saki = { x: r.left - b.left, y: t, w: r.width, h: r.height }; yoko = Math.max(200, moku.getBoundingClientRect().top + scrollY - t); }
       // 1コマが 50ミリ秒をこえる機械では、起き上がりを省いて、立った姿を1枚だけ描く
-      var hakaru = function (ms) { if (osoi || haya.length > 11 || window.__manual) return; haya.push(ms); if (haya.length < 5) return; var L = haya.slice(1).sort(function (a, b) { return a - b; }), n = L[L.length >> 1]; if (n > 50) { osoi = true; m.sugu(); m.miru(0, 0); m.tobu = 0; oki(); } else if (n > 26 && bai > 1 && haya.length > 8) { bai = 1; m.resize(1); } };
+      var hakaru = function (ms) { if (osoi || haya.length > 11 || window.__manual) return; haya.push(ms); if (haya.length < (ms > 240 ? 2 : 5)) return; var L = haya.slice(1).sort(function (a, b) { return a - b; }), n = L[L.length >> 1]; if (n > 50) { osoi = true; m.sugu(); m.miru(0, 0); m.tobu = 0; oki(); } else if (n > 26 && bai > 1 && haya.length > 8) { bai = 1; m.resize(1); } };
       function egaku(t) { raf = 0; if (zen) hakaru(t - zen); var dt = Math.min(.05, zen ? (t - zen) / 1000 : .016); zen = t; if (koma(dt)) raf = requestAnimationFrame(egaku); else zen = 0; }
       function koma(dt, n) {
         if (owatta) return false;

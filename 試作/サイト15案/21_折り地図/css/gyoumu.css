@@ -179,3 +179,6 @@ main.m > .d-cta { grid-column: 1 / -1; padding: 0; background: var(--enji) } .d-
 .g-cta a::before { content: ""; position: absolute; right: 0; bottom: 0; width: var(--kado); height: var(--kado); background: linear-gradient(135deg, #fff, #f0e2e7 30%, #c9a3b0 49.7%, transparent 50.2%); filter: drop-shadow(-8px -8px 12px rgba(38, 3, 15, .2)) }
 .g-cta-ji { display: block; font-size: clamp(33px, 5.6vw, 96px); font-weight: 200; line-height: 1.32; font-feature-settings: "palt" } .g-cta-ura { display: inline-block; margin-top: 26px; font-size: 20px; border-bottom: 1px solid currentColor; line-height: 1.9 }
 @media (hover: hover) { .g-cta a:hover { --kado: clamp(110px, 1.9 * var(--w), 270px) } } .g-cta a:active { --kado: 60px }
+/* 画面の幅ごとの、字の置き方 */
+@media (max-width: 1099px) { main.m > :is(.d-kanren, .d-tsugi), main.m:has(> .g-y) > :is(.d-kanren, .d-tsugi) { grid-column: 2 / -2 } }
+@media (max-width: 699px) { [data-p=ai] .g-ba { display: none } .g-bamen.g-bamen { grid-template-columns: minmax(0, 1fr) } .g-bamen > li > a { min-height: 0; padding: 26px 44px 34px 24px } }

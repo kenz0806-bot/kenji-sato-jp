@@ -209,3 +209,5 @@ html:has(#menyu:target) .a-hiraku { visibility: hidden }
 html:has(#menyu:target) .skip { left: auto; right: var(--x0); top: calc((var(--atama) - 44px) / 2); min-height: 44px; display: flex; align-items: center; padding: 0; background: none; color: var(--moji); font: 700 .875rem/1 var(--f); transform: none }
 /* せまい画面で、入力欄が横にはみ出さない */
 .n-sagasu{grid-template-columns:minmax(0,1fr)}:is(.n-sagasu,.t-soudan form)>*{min-width:0}:is(.n-sagasu,.t-soudan) :is(input,select,textarea){max-width:100%;min-width:0}
+/* 画面の幅ごとの、字の置き方 */
+@media (min-width: 1180px) { [data-shurui="note"] .d-dai { max-width: calc(80.56vw - 48px) } }

@@ -561,3 +561,7 @@ html[data-ugoki="tomeru"]::view-transition-group(*), html[data-ugoki="tomeru"]::
   .m a { color: var(--sumi); } .m p a[data-soto]::after, .m .b-shutten a[data-soto]::after { content: "（" attr(href) "）"; all: unset; font-size: 8pt; word-break: break-all; }
   .as { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid var(--sumi); } .as-j, .as-j strong { color: var(--sumi); font-size: 8.5pt; line-height: 13pt; }
 }
+/* 画面の幅ごとの、字の置き方 */
+@media (max-width: 767px) { .d-atama .e-ren .z-pc { display: none; } .d-atama .e-ren :is(li, .ne) { font-size: 14px; } .d-atama .e-ren li { background: #fff; padding: 0 2px; } .d-atama .e-ren .r3 { white-space: normal; width: 8.4em; line-height: 19px; top: 85%; } }
+@media (min-width: 768px) and (max-width: 1023px) { .d-atama .e-ren :is(li, .ne) { font-size: 14px; } .d-atama .e-ren .r0 { left: 1.6%; right: auto; top: 9%; } .d-atama .e-ren .r1 { left: 51.6%; top: 37%; } .d-atama .e-ren .r2 { left: 68%; top: 37%; } .d-atama .e-ren .r3 { left: auto; right: 1.4%; top: 37%; } .d-atama .e-ren .ne { left: 1.6%; top: 81%; writing-mode: horizontal-tb; } }
+@media (max-width: 1023px) { [data-p=jsox-ipo] .d-atama { grid-template: "michi" auto "dai" auto "dai2" auto "en" auto "ki" var(--ki-h, auto) "lead" auto "hito" auto "say" auto "zu" auto / minmax(0, 1fr); } [data-p=jsox-ipo] .d-atama > .d-say { grid-area: say; } }

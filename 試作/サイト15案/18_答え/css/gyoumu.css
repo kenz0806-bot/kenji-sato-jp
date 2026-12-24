@@ -911,3 +911,6 @@ html:not(.js) .g-nokori{display:none}
   .g-kami .b-dl>div{display:grid;grid-template-columns:27mm minmax(0,1fr);padding:0!important;margin:0 0 1mm!important}
   .g-kami :is(li,p,dd,dt){font-size:8pt!important;line-height:1.5!important;margin-top:0!important;margin-bottom:0!important}
 }
+/* 画面の幅ごとの、字の置き方 */
+@media(max-width:899px){.g-dan[data-kata=koyomi] summary>.d-moji,[data-kata=koyomi] .g-dan summary>.d-moji{grid-column:1!important}.d-hon .r-say{font-size:min(var(--d5),8.2vw)}}
+@media(min-width:900px){.s2:has(.g-s-dai)>.s-midashi{position:static;grid-row:1}.s2:has(.g-s-dai)>.s-naka{grid-row:2;margin-top:var(--d4)}}

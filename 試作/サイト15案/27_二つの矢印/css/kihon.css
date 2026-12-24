@@ -577,3 +577,7 @@ html:not(.js) .aw-gyou li:has(.aw-fuda-m) button>span{background-size:0 4px,100%
 .aw-soudan{margin:24px 0 0 32px}
 .aw-kimeru{font-size:13px;line-height:1.7;color:var(--chu);margin:20px 0 0 32px}
 @media (max-width:999px),(max-height:559px){.awase{margin:40px 0;max-width:none}.aw-toi{font-size:22px}.aw-gyou{padding-left:14px}.aw-gyou button{font-size:20px;min-height:52px}.aw-gyou li{min-height:64px}.aw-aida,.aw-soudan,.aw-kimeru{margin-left:0}.aw-riyuu{font-size:16px}}
+/* 画面の幅ごとの、字の置き方 */
+@media(max-width:999px){.b-dan summary>.k-no{left:-56px;top:0}}
+@media(min-width:1000px){.b-dan summary>.k-no{left:calc(var(--c)*-1.5);top:-6px}}
+@media(max-width:719px){html:not([data-ten=hoso]):has(.m-note) .tobira{visibility:hidden}}

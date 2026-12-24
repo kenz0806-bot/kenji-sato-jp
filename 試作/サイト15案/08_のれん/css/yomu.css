@@ -118,9 +118,51 @@ main.m > .y-atama { position: relative; isolation: isolate; grid-column: 1 / -1;
 @media (max-width: 767px) {
   main.m > .y-atama { --bh: calc(var(--bs) * var(--r)); display: flex; flex-direction: column; margin-bottom: calc(var(--r) * 3); } .y-atama > .bt { order: -1; } .mk { left: calc(var(--sx, var(--x)) * 1%); width: calc(var(--sw, var(--w)) * 1%); height: calc(var(--sh, var(--h)) * 1%); --nn: calc(var(--n) * .53); } .mk.yuka { height: calc(var(--sh, var(--h)) * 1% - var(--akari, 16px)); } .mn { --nn: calc(var(--n) * .53); }
   .y-atama > .y-moji { width: auto; margin: 0 var(--m); padding-top: calc(var(--r) * 2); } .y-dai { font-size: clamp(28px, 8.6vw, 40px); line-height: calc(var(--k) * 6); margin-top: var(--k); } .y-atama > .y-shita { grid-template-columns: minmax(0, 1fr); padding: var(--r) var(--m) 0; & .b-hito { grid-column: 1; grid-row: auto; } }
+  .y-migi .y-ki-b { width: 44%; & .z-dai { font-size: 22px; line-height: 34px; word-break: auto-phrase; } & p + p { font-size: 13px; line-height: 20px; } } .y-ki-a { font-size: 13px; white-space: nowrap; } .y-ki-jiku { font-size: 19px; }
+  .y-atama > .y-z-kimatsu { margin-bottom: calc(var(--r) * 3); } .y-atama > .y-z-kimatsu > figcaption { top: calc(100% + 48px); right: auto; left: var(--m); text-align: left; max-width: none; margin-right: var(--m); font-size: 13px; line-height: 20px; }
   .y-moji > .y-take { margin-top: calc(var(--k) * 2); & > p.r-take { font-size: 16px; } & > .b-h + p.r-take { font-size: 19px; line-height: 32px; } }
   .y-omo { margin-block: calc(var(--r) * 2) !important; & strong { font-size: 27px; line-height: 44px; } }
   .y-dg { padding: var(--r) calc(var(--k) * 2.5); margin-inline: calc(var(--k) * -1); } .y-dg-dai { font-size: 22px; line-height: 32px; margin-bottom: calc(var(--k) * 2); } .y-dg-bun { font-size: 17px !important; line-height: 32px !important; }
 }
 /* せまい画面では、5つの日を縦に並べる */
 @media (max-width: 560px) { .y-hi5 { grid-template-columns: minmax(0, 1fr); } .y-hi5 li { grid-template-columns: minmax(0, 1fr) 44px 6em 44px; } .y-hi5 li > span { grid-column: auto; text-align: left; } }
+/* せまい画面の、頭の図の字の置き方 */
+/* 広い画面の、図と文の置き方 */
+.y-hz li.omo { display: block; }
+@media (min-width: 768px) {
+  .y-atama:has(> .y-z-jiku) > .y-shita { padding-top: calc(var(--r) * 5.5); } .y-z-jiku > figcaption { top: calc(100% + var(--r) * 3.4) !important; } .y-ji-k .mk-ji strong { font-size: clamp(16px, 1.65vw, 30px); line-height: 1.45; }
+  .y-atama:has(> .y-z-variance) > .y-moji .d-lead { max-width: min(490px, 34vw); }
+  .y-z-zandaka div.mk.mk-ji { left: calc(var(--x) * 1%); }
+  .y-z-zandaka div.mk > dt { bottom: calc(var(--r) * 3.75 + 20px); } .y-hz strong { font-size: 17px; } .y-hz li:nth-child(6) strong { word-break: normal; text-wrap: wrap; }
+  .y-ni-k { translate: calc(-100% - 10px) 0; &::before { left: auto; right: -13px; } }
+  .y-jn-r { margin-left: 8px; width: 118px; font-size: 14px; line-height: 22px; }
+}
+@media (max-width: 767px) {
+  .y-atama .mk-ji { padding: var(--r) var(--k) calc(var(--r) * 1.25); } .y-atama > .bt > figcaption { left: var(--m); right: var(--m); text-align: left; max-width: none; font-size: 13px; line-height: 20px; }
+  /* 27年4月からの変更 */
+  .y-z-jiku > .z-dai { display: none; } .y-ji-a .mk-ji { font-size: 13px; & strong { font-size: 17px; line-height: 25px; } } .y-ji-k .mk-ji { padding: var(--k) 6px 0 var(--k); & strong { font-size: 18px; line-height: 27px; } }
+  .y-ji-d > div { left: calc(var(--sx) * 1%); width: calc(var(--sw) * 1%); display: block; font-size: 12px; line-height: 18px; padding-left: 4px; } .y-ji-d dt { font-size: 14px; line-height: 20px; text-wrap: balance; word-break: auto-phrase; }
+  .y-atama > .y-z-jiku { margin-bottom: 136px; } .y-atama > .y-z-jiku > figcaption { top: calc(100% + 88px) !important; }
+  /* 作業の受け渡し */
+  .y-z-itaku .mk-ji strong { font-size: 17px; line-height: 26px; } .y-z-itaku .mk.yuka .mk-ji { padding-inline: 10px; }
+  /* 残高の差 */
+  .y-z-zandaka div.mk > :is(dt, dd) { left: 14px; } .y-z-zandaka div.mk > dd { font-size: 17px; line-height: 48px; & .suu { font-size: 50px; } } .y-z-zandaka div.mk > dt { bottom: calc(var(--r) * 1.75 + 62px); font-size: 14px; line-height: 20px; }
+  .y-sa, .y-sa-1, .y-sa-2 { left: 49%; padding-left: 14px; font-size: 12px; line-height: 16px; white-space: nowrap; & .suu { font-size: 16px; line-height: 18px; } } .y-sa-1 .suu { font-size: 24px; line-height: 28px; } .y-sa { font-size: 15px; & .suu { font-size: 40px; line-height: 44px; } }
+  .y-atama > .y-z-zandaka { margin-bottom: 96px; } .y-atama > .y-z-zandaka > figcaption { top: calc(100% + 68px); }
+  /* 監査証明が必要な2期 */
+  .y-z-niki .mk-ji { padding-left: 14px; & strong { font-size: 25px; line-height: 34px; white-space: nowrap; } } .y-ni li { font-size: 13px; line-height: 20px; } .y-ni-n { top: calc(var(--k) * 2); }
+  .y-ni-k { top: calc(100% + 62px); &::before { height: 50px; } } .y-ni-s { top: calc(100% + 20px); padding-left: 6px; right: 6px; text-wrap: balance; word-break: auto-phrase; } .y-atama > .y-z-niki { margin-bottom: 88px; }
+  /* 束ねた幕 */
+  .y-taba { width: 100%; & ol > li { font-size: 15px; line-height: 24px; } } .y-ta-5, .y-ta-6 { font-size: 18px !important; line-height: 28px !important; }
+  /* 6つの段 */
+  .y-z-han .mk-ji { padding: var(--r) 6px var(--r); font-size: 12px; line-height: 18px; & strong { font-size: 15px; line-height: 22px; } } .y-z-han .age .mk-ji { padding-bottom: 22px; }
+  /* 経営者と専門家 */
+  .y-z-ita .bt-naka > .mk.age .mk-ji { writing-mode: horizontal-tb; padding: 12px 8px 20px 14px; & strong { font-size: 15px; line-height: 23px; } } .y-ita .mk-ji strong { font-size: 17px; line-height: 25px; } .y-ita > .mk-dare { left: 30%; padding-left: 14px; } .y-ita > ul { left: 50%; width: 12%; gap: 0; & li { font-size: 13px; line-height: 20px; } }
+  /* 確かめる順 */
+  .y-jn-r { left: var(--m); width: auto; right: var(--m); top: calc(100% + 60px); font-size: 14px; line-height: 22px; } .y-atama > .y-z-junban { margin-bottom: 148px; } .y-atama > .y-z-junban > figcaption { top: calc(100% + 100px) !important; }
+  .y-ki-p { font-size: 16px; line-height: 24px; bottom: 6px; } .y-ki-p[data-p="a"] { bottom: 32px; }
+  .y-dg .y-tsuki button[aria-pressed] { min-width: 0; font-size: 12px; letter-spacing: -.02em; }
+  /* 丸い灯り */
+  .y-nuno > .y-moji { color: var(--sumi); background: none; & :is(.d-michi, p, a) { color: inherit; } }
+  .y-hi-kumi { --D: calc(var(--bh) * .52); } .y-hi-u { left: 56%; top: 38%; width: 0; height: 0; & .y-hi-k b { font-size: 46px; line-height: 56px; } } .y-hi-z { top: 84%; }
+}

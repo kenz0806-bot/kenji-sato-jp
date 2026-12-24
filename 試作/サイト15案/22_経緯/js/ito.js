@@ -144,13 +144,13 @@
     var dk = this.fut(k), s0 = dk / D0, L = L0 * s0, S = somete('shiro'), iso = this.iso(k) + (zure === undefined ? -this.okuri - this.kasane - this.osu : zure), x = this.x(k), y = y0, yu = this.yure && zure === undefined ? this.yure[k] : 0, HI = this.dan * 2.6;
     if (yu) { g.save(); g.transform(1, 0, -yu / y1, 1, yu, 0); }   // 揺れは、織り口で0、上へ行くほど大きい
     while (y < y1 - .01) {
-      var ph = amari(y + iso, L), kiwa = hir > .004 && y >= y1 - HI, hh = Math.min(kiwa ? 14 : 4000, (hir > .004 && !kiwa ? y1 - HI : y1) - y, L - ph), t = hir > .004 ? hir * nameraka((y1 - y - hh / 2) / HI) : 0, w = W0 * s0 * ((fut || 1) + dochira * .10 * t);
+      var ph = amari(y + iso, L), kiwa = hir > .004 && y >= y1 - HI, hh = Math.max(.2, Math.min(kiwa ? 14 : 4000, (hir > .004 && !kiwa ? y1 - HI : y1) - y, L - ph)), t = hir > .004 ? hir * nameraka((y1 - y - hh / 2) / HI) : 0, w = W0 * s0 * ((fut || 1) + dochira * .10 * t);
       g.drawImage(S.c, (k % N0) * S.w, ph / L * S.h, S.w, hh / L * S.h, x - w / 2, y, w, hh + .6); y += hh;
     }
     if (yu) g.restore();
   };
   P.kageYoko = function (g, h) {                                 // 走るよこ糸が、奥へ下がった糸と、奥の面へ落とす影
-    var q = this.q, W = this.W, w = Math.round(this.ma / 9 * q) / q, B = obik(), a = Math.round((h.muki < 0 ? W * (1 - h.p) : 0) * q) / q, b = h.muki < 0 ? W : W * h.p, th = this.dan * 1.7; g.globalAlpha = .46;
+    var q = this.q, W = this.W, w = Math.max(1, Math.round(this.ma / 9 * q)) / q, B = obik(), a = Math.round((h.muki < 0 ? W * (1 - h.p) : 0) * q) / q, b = h.muki < 0 ? W : W * h.p, th = this.dan * 1.7; g.globalAlpha = .46;
     for (var x = a; x < b; x += w) g.drawImage(B, 0, 0, 2, 96, x, h.y(x + w / 2) + this.dan * .40 - th / 2, Math.min(w, b - x), th);
     g.globalAlpha = 1;
   };

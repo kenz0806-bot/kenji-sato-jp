@@ -33,7 +33,7 @@ function susumu(dt) {
 }
 function koma(n) {
   raf = 0; const dt = zen ? (n - zen) / 1000 : 1 / 60; zen = n; if (window.__manual || document.hidden) { zen = 0; if (!window.__manual) raf = requestAnimationFrame(koma); return; }
-  osoi = dt > .08 ? osoi + 1 : 0; if (osoi > 3 || scrollY > top.offsetHeight * .6) oeru();        // 描くのに時間のかかる機械では、できあがりの姿へ
+  osoi = dt > .08 ? osoi + (dt > .24 ? 2 : 1) : 0; if (osoi > 3 || scrollY > top.offsetHeight * .6) oeru();        // 描くのに時間のかかる機械では、できあがりの姿へ
   if (susumu(Math.min(dt, .05))) raf = requestAnimationFrame(koma); else zen = 0;
 }
 const okosu = () => { if (!raf && !window.__manual) raf = requestAnimationFrame(koma); };
