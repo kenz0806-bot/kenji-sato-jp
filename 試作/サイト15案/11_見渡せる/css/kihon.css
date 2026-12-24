@@ -195,7 +195,7 @@ html:not(.js) .ashi-tomeru{display:none}
 html:not(.js) .ichi a{padding-block:12px}
 .ashi-tsumami{position:relative;width:34px;height:20px;background:var(--awa);box-shadow:inset 1px 1px 3px rgb(var(--kage)/.35)}
 .ashi-tsumami::before{content:"";position:absolute;left:2px;top:2px;width:15px;height:16px;background:#fff;box-shadow:1px 2px 3px rgb(var(--kage)/.45);transition:transform var(--m2) var(--tomari)}
-.ashi-tomeru[aria-pressed="true"] .ashi-tsumami::before{transform:translateX(15px)}
+.ashi-tomeru[data-tometa] .ashi-tsumami::before{transform:translateX(15px)}
 
 /* ── 7. 下層の紙。main が、そのまま1枚の紙 ───────────────── */
 .m{position:relative;width:var(--haba);margin:112px auto 0;padding:var(--a2) var(--uchi) var(--a1);background:var(--kami);box-shadow:var(--taka24),var(--fuchi);view-transition-name:kami}

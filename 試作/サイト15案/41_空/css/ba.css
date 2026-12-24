@@ -16,3 +16,5 @@
 .t-yoin{font:var(--omo) clamp(1.75rem,4.6vw,4.25rem)/1.4 var(--h);letter-spacing:var(--tsume);margin-top:clamp(64px,9vw,130px)}
 /* しめの一文・記事の題・支援の名を、語の途中で折らない */
 .t-yoin,.t-futatsu b,.t-hoka li a{word-break:auto-phrase;text-wrap:balance}
+main :is(p,li,dd){word-break:auto-phrase}.t-rei-saki .nb{display:inline}
+.t-futatsu b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}.t-futatsu a:hover b{text-decoration-thickness:2px}

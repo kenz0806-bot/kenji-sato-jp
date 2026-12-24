@@ -5,5 +5,5 @@ export const ATAMA = {
   'jsox-ipo': '広げる前に、見る所を選ぶ。',
   'ipo-preparation': '3期先の日付を、今週の1行に。',
   contact: '大きい話ほど、短くどうぞ。',
-  about: '大きな仕事には、持ち方がある。',
+  about: '大きな仕事にも、進める順番がある。',
 };

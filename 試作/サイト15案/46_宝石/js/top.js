@@ -1,4 +1,4 @@
-/* 最初の画面と、「貴社の決算は、どんな色ですか。」 */
+/* 最初の画面と、「貴社の決算を、色で見る。」 */
 (() => {
   'use strict';
   const D = document, $ = s => D.querySelector(s), KS = window.KS, I = window.KSishi; if (!I) return; const { Kumi, kiru, ugoki, TSUKI, SHU } = I;
@@ -51,7 +51,7 @@
     let sen = 0; const sawaru = () => { waku.setAttribute('data-sawaru', ''); clearTimeout(sen); sen = setTimeout(() => waku.removeAttribute('data-sawaru'), 1500); }; waku.addEventListener('pointerenter', sawaru); waku.addEventListener('pointerdown', sawaru);
   }
 
-  // ── 貴社の決算は、どんな色ですか。 ──
+  // ── 貴社の決算を、色で見る。 ──
   const ba = $('#ishi'), iw = $('#i-waku'); if (ba && iw) {
     const RAN = ['ca', 'fa', 'cl', 'fl'].map(k => $('#i-' + k)), eq = $('#i-eq'), na = $('#i-na'), rei = $('#i-rei'), RA = [...ba.querySelectorAll('[name=i-tsuki]')]; let K = null, t = 3, w = I.wari(I.REI);
     const suuji = s => { s = s.normalize('NFKC').replace(/[,、\s]/g, ''); return /^(\d+\.?\d*|\.\d+)$/.test(s) ? s : null; };

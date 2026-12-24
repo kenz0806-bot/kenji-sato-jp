@@ -473,7 +473,7 @@ html:not(.js) :is(.menyu-toji, .sagasu) { display: none }
 .ashi-saki a { display: flex; align-items: center; min-height: 44px }
 .ashi-soko { display: flex; flex-wrap: wrap; gap: 6px 30px; align-items: center; font-size: 14px }
 .tomeru { min-height: 44px; border-bottom: 1px solid rgba(255, 255, 255, .5); font-size: 14px }
-.tomeru[aria-pressed=true] { background: #fff; color: var(--enji); padding: 0 12px }
+.tomeru[data-tometa] { background: #fff; color: var(--enji); padding: 0 12px }
 .ue { position: absolute; right: 0; bottom: -60px; width: 96px; height: 96px; background-image: none !important }
 .ue i { --kado: 60px; position: absolute; right: 0; bottom: 0; width: var(--kado); height: var(--kado); background: linear-gradient(135deg, #fff 0, var(--ura) 26%, #b98a99 49%, var(--kami) 50.5%); transition: --kado var(--chu) var(--haru); box-shadow: -5px -5px 14px rgba(38, 3, 15, .35) }
 @media (hover: hover) { .ue:hover i { --kado: 88px } }

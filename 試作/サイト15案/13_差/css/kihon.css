@@ -309,7 +309,7 @@ html:not(.js) .atama-menyu { display: none; }
 .tomeru i { position: relative; width: 34px; height: 18px; border: 1.5px solid currentColor; }
 .tomeru i::before, .tomeru i::after { content: ""; position: absolute; top: 2px; bottom: 2px; width: 11px; left: 2px; background: var(--midori-sen); mix-blend-mode: multiply; transition: transform .3s var(--kasanaru); }
 .tomeru i::after { left: auto; right: 2px; background: var(--beni-sen); }
-.tomeru[aria-pressed="true"] i::before { transform: translateX(8px); } .tomeru[aria-pressed="true"] i::after { transform: translateX(-8px); }
+.tomeru[data-tometa] i::before { transform: translateX(8px); } .tomeru[data-tometa] i::after { transform: translateX(-8px); }
 @media (max-width: 999px) {
   .ashi { padding: 60px 20px 96px; } .ashi-kumi { grid-template-columns: 1fr 1fr; gap: 30px 18px; padding-bottom: 42px; } .ashi-kumi > div:first-child { grid-column: 1 / -1; }
   .ashi-soko p { margin-left: 0; }

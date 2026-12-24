@@ -45,7 +45,7 @@
 <main id="main">
 
 <!-- 場面1：頭の帯が下りてきて、全文の1枚が、1行になる -->
-<div class="o-fuchi t1-fuchi"><button class="t1-tsumami" type="button" role="slider" aria-label="文の長さ" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="1行" tabindex="0"><span class="t1-fuda">上げると、全文</span></button></div>
+<div class="o-fuchi t1-fuchi"><button class="t1-tsumami" type="button" role="slider" aria-label="文の長さ" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="1行" tabindex="0"><span class="t1-fuda">上に動かすと、全文</span></button></div>
 <section class="t1" id="top" data-setsu>
 <div class="t1-suki"></div>
 <canvas class="t1-cv" aria-hidden="true"></canvas>
@@ -135,12 +135,12 @@
 <!-- 場面3：短く言えるわけ。成果物の例と、そのほかの支援 -->
 <section class="t3" id="samples" data-setsu>
 <p class="t3-dai"><span class="nb"><span class="j" style="margin-left:-.021em">短</span><span class="j" style="margin-left:-.106em">く</span></span><span class="nb"><span class="j" style="margin-left:-.17em">言</span><span class="j" style="margin-left:-.061em">え</span><span class="j" style="margin-left:-.073em">る</span><span class="j" style="margin-left:-.089em">の</span><span class="j" style="margin-left:-.059em">は</span><span class="j" style="margin-left:-.056em">、</span></span><span class="nb"><span class="j" style="margin-left:-.344em">長</span><span class="j" style="margin-left:-.058em">い</span><span class="j" style="margin-left:-.041em">根</span><span class="j" style="margin-left:.035em">拠</span><span class="j" style="margin-left:.019em">が</span></span><span class="nb"><span class="j" style="margin-left:.04em">残</span><span class="j" style="margin-left:-.093em">っ</span><span class="j" style="margin-left:-.17em">て</span><span class="j" style="margin-left:-.109em">い</span><span class="j" style="margin-left:-.089em">る</span><span class="j" style="margin-left:-.079em">か</span><span class="j" style="margin-left:-.057em">ら</span><span class="j" style="margin-left:-.103em">。</span></span></p>
-<p class="t3-kotoba">情報を整理すると、もっと自由になれる。</p>
+<p class="t3-kotoba">根拠を整理しておくと、短く話せる。</p>
 <div class="t3-mihon"><h2>成果物の例</h2><p>架空の会社の資料です。</p>
 <ul class="tana"><li><a href="sample-closing.html"><strong>決算スケジュール表</strong><span>誰が、いつまでに、誰に何を渡すか。</span></a></li><li><a href="sample-jsox.html"><strong>現状診断の成果物（J-SOX）</strong><span>どの課題を、どの順に進めるか。</span></a></li></ul></div>
 <div class="t3-hoka"><h3>そのほかの支援</h3>
 <ul class="tana"><li><a href="consolidated-closing.html">連結決算の支援</a></li><li><a href="lease-accounting.html">新会計基準対応（新リース会計基準など）</a></li><li><a href="internal-audit.html">内部監査</a></li><li><a href="outside-cfo.html">社外CFO（中小企業の方も）</a></li><li><a href="aup.html">AUP業務（合意された手続）</a></li><li><a href="fraud-investigation.html">不正調査・不正対応</a></li><li><a href="ai.html">AI・ITの活用（会計システムの導入など）</a></li><li><a href="services.html#other">M&amp;Aの財務調査（DD）、原価計算・管理会計の支援、会計・内部統制に関する規程の作成</a></li></ul>
-<p><a href="services.html#other">そのほかの支援</a></p></div>
+<p><a href="services.html#other">支援の一覧を見る</a></p></div>
 <p class="t3-kimeru"><span>会計処理を決めるのは、貴社です。</span><span>監査証明は行いません。</span></p>
 </section>
 
@@ -189,7 +189,7 @@
 <section class="t7" id="contact" data-setsu>
 <h2><span class="nb"><span class="j" style="margin-left:-.1em">ま</span><span class="j" style="margin-left:-.078em">ず</span><span class="j" style="margin-left:-.016em">は</span><span class="j" style="margin-left:-.056em">、</span></span><span class="nb"><span class="j" style="margin-left:-.369em">お</span><span class="j" style="margin-left:.02em">話</span><span class="j" style="margin-left:-.027em">を</span></span><span class="nb"><span class="j" style="margin-left:-.101em">聞</span><span class="j" style="margin-left:-.021em">か</span><span class="j" style="margin-left:-.01em">せ</span><span class="j" style="margin-left:-.076em">て</span><span class="j" style="margin-left:-.14em">く</span><span class="j" style="margin-left:-.17em">だ</span><span class="j" style="margin-left:-.042em">さ</span><span class="j" style="margin-left:-.123em">い</span><span class="j" style="margin-left:-.075em">。</span></span></h2>
 <p class="t7-soe">資料がそろう前でもご相談いただけます。一文でも構いません。</p>
-<form class="t7-kaku"><label for="q">佐藤健司がいれば、</label><input id="q" type="text" maxlength="60" autocomplete="off"><p class="t7-chuui">公表前の情報、顧客・取引先の名称、関係者の氏名は書かずにお送りください。</p></form>
+<form class="t7-kaku"><label for="q">佐藤健司がいれば、</label><input id="q" type="text" maxlength="60" autocomplete="off" placeholder="続きを、ひと言で"><p class="t7-chuui">公表前の情報、顧客・取引先の名称、関係者の氏名は書かずにお送りください。</p></form>
 <a class="t7-ita ita" href="contact.html"><span class="ita-ji"><span class="nb"><span class="j" style="margin-left:-.028em">長</span><span class="j" style="margin-left:-.058em">い</span><span class="j" style="margin-left:-.133em">ま</span><span class="j" style="margin-left:-.146em">ま</span></span><span class="nb"><span class="j" style="margin-left:-.044em">相</span><span class="j" style="margin-left:-.015em">談</span><span class="j" style="margin-left:-.011em">す</span><span class="j" style="margin-left:-.064em">る</span></span></span><span class="t7-fuda"><span>お問い合わせ</span><span>初回 30〜60分・オンライン</span></span></a>
 <p class="t7-ato">メールでご返信し、初回のご相談の日程を調整します。</p>
 </section>

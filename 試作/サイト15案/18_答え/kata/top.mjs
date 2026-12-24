@@ -79,7 +79,7 @@ ${w.dl.map(([a, b]) => `<div><dt>${a}</dt><dd>${n(b)}</dd></div>`).join('\n')}
 <li>${saki('ai.html', '<span class="nb">AI・ITの活用</span><span class="nb">（会計システムの導入など）</span>')}</li>
 <li>${saki('services.html#other', '<span class="nb">M&amp;Aの財務調査（DD）、</span><span class="nb">原価計算・管理会計の支援、</span><span class="nb">会計・内部統制に関する</span><span class="nb">規程の作成</span>')}</li>
 </ul>
-<p class="b-iki">${saki('services.html#other', 'そのほかの支援')}</p>
+<p class="b-iki">${saki('services.html#other', '支援の一覧を見る')}</p>
 </div>
 </div>
 

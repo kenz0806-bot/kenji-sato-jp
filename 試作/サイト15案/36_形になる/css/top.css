@@ -104,3 +104,5 @@ html[data-maku=men] .t-hyou{display:grid}
 @supports (-moz-appearance:none){.t-ue,.t-yoin,.t-futatsu b{word-break:keep-all}}
 /* 文節で折る指定が効かないブラウザでは、題を読点で折る */
 @supports not (word-break:auto-phrase){:is(.t-ue,.t-yoin,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}}
+
+p.t-ue .nb{display:inline-block}

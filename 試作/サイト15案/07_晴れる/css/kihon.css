@@ -498,7 +498,7 @@ details[open]>:not(summary){opacity:1}
 .ashi-shita{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:0 30px;padding-top:15px;border-top:1px solid rgba(255,255,255,.32)}
 .ashi-shita p:nth-child(2){display:flex;flex-wrap:wrap;gap:0 24px}
 .ashi-tomeru{margin-left:auto;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-.ashi-tomeru[aria-pressed="true"]::before{content:"";width:16px;height:12px;margin-right:9px;background:var(--kumori);border:1px solid transparent}
+.ashi-tomeru[data-tometa]::before{content:"";width:16px;height:12px;margin-right:9px;background:var(--kumori);border:1px solid transparent}
 html:not(.js) .ashi-tomeru{display:none}
 
 /* ── メニュー：36枚の窓 ── */

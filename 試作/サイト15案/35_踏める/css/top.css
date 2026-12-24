@@ -75,3 +75,4 @@ html.js .r[data-e="matsu"] .r-ji{visibility:hidden}
 }
 /* 背の低い画面：下の帯の経歴の3行目を、画面の端で切らない */
 @media (min-width:760px) and (min-aspect-ratio:1/1) and (max-height:800px){.r-hidari{top:calc(var(--uy)*7);line-height:1.25}.r-shimei{line-height:1.25}.r-reki{line-height:1.4}}
+#q::placeholder{font-size:1rem;font-weight:400;letter-spacing:.02em;color:currentColor;opacity:.7}

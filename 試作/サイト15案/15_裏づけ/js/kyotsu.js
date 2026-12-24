@@ -18,12 +18,17 @@
 
   // ── 動きを止める ────────────────────────────
   if (dasu('tomeru')) root.setAttribute('data-ugoki', 'tomeru');
+  // 押すたびに、札の字を替える（止めたあとは「戻す」）
+  function tomeFuda(b, on) {
+    b.removeAttribute('aria-pressed'); b.toggleAttribute('data-tometa', !!on);
+    var w = d.createTreeWalker(b, 4), t; while ((t = w.nextNode())) t.nodeValue = t.nodeValue.replace(/動きを(?:止める|戻す)/, on ? '動きを戻す' : '動きを止める');
+  }
   KS.ugoki = function () { return !genryou.matches && root.getAttribute('data-ugoki') !== 'tomeru'; };
   KS.tomeru = function (on) {
     if (on === undefined) on = root.getAttribute('data-ugoki') !== 'tomeru';
     if (on) root.setAttribute('data-ugoki', 'tomeru'); else root.removeAttribute('data-ugoki');
     shimau('tomeru', !!on);
-    d.querySelectorAll('[data-ks-tomeru]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!on)); });
+    d.querySelectorAll('[data-ks-tomeru]').forEach(function (b) { tomeFuda(b, on); });
     shiraseru('ks:ugoki', KS.ugoki());
   };
   if (genryou.addEventListener) genryou.addEventListener('change', function () { shiraseru('ks:ugoki', KS.ugoki()); });
@@ -311,7 +316,7 @@
   addEventListener('afterprint', function () { tojita.forEach(function (x) { x.open = false; }); tojita = []; });
 
   function hajime() {
-    d.querySelectorAll('[data-ks-tomeru]').forEach(function (b) { b.setAttribute('aria-pressed', String(root.getAttribute('data-ugoki') === 'tomeru')); b.addEventListener('click', function () { KS.tomeru(); }); });
+    d.querySelectorAll('[data-ks-tomeru]').forEach(function (b) { tomeFuda(b, root.getAttribute('data-ugoki') === 'tomeru'); b.addEventListener('click', function () { KS.tomeru(); }); });
     shirushi(); tobisaki(); yotei();
     try { if (window.claude && claude.hot) { if (claude.hot.snapshot) claude.hot.snapshot(function () { return { y: scrollY }; }); if (claude.hot.ready) claude.hot.ready(function (s) { if (s && s.y) scrollTo(0, s.y); }); } } catch (e) { /* ふつうのブラウザには無い */ }
   }

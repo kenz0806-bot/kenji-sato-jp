@@ -360,7 +360,7 @@ details[open]>:not(summary){opacity:1}
 .as-kumi li a{text-decoration-color:#0E111338}
 .as-soko{display:flex;flex-wrap:wrap;align-items:center;gap:.2em var(--d3);margin-top:var(--d4);font-size:var(--ko);color:var(--sumi)}
 .as-tomeru{min-height:44px;font-size:var(--ko);text-decoration:underline;text-underline-offset:.32em;text-decoration-color:#0E111360}
-.as-tomeru[aria-pressed=true]{color:var(--kuro);font-weight:700}.as-tomeru[aria-pressed=true]::after{content:"（止めています）"}
+.as-tomeru[data-tometa]{color:var(--kuro);font-weight:700}
 .as-by{margin-left:auto}
 
 /* ── メニュー：全ページの、問いの一覧 ────────── */

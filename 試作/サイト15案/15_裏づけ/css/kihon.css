@@ -317,7 +317,7 @@ html:not(.js) .kaesu{display:block} html:not(.js) :is(.obi .kigen,.obi .zentai,.
 @media (hover:hover){.ashi nav a:hover,.ashi .tomeru:hover{background-size:100% 1.5px}}
 .ashi .tomeru{gap:.8em;margin-top:1em}
 .tomeru::before{content:"";width:32px;height:16px;border:1.5px solid currentColor;background:linear-gradient(currentColor,currentColor) 0 0/50% 100% no-repeat;transition:background-position var(--t2) var(--okiru)}
-.tomeru[aria-pressed=true]::before{background-position:100% 0}
+.tomeru[data-tometa]::before{background-position:100% 0}
 
 /* ── 押した所が沈み、点対称の所が同じだけ浮く ──────────────── */
 .heko,.fuku{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:28;pointer-events:none;opacity:0;border-radius:50%}

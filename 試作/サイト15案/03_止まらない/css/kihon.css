@@ -132,7 +132,7 @@ html:not(.js) .o-hiraku{display:none}
 .o-m-tome{grid-column:1/-1;margin-top:var(--m0)}
 [data-ks-tomeru]{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 var(--s1)/1.6 "Noto Sans JP",Kari,sans-serif;cursor:pointer}
 [data-ks-tomeru]::before{content:"";width:44px;height:20px;border:3px solid currentColor;background:linear-gradient(currentColor,currentColor) 3px 50%/12px 8px no-repeat;transition:background-position var(--t2) var(--sut)}
-[data-ks-tomeru][aria-pressed=true]::before{background-position:calc(100% - 3px) 50%}
+[data-ks-tomeru][data-tometa]::before{background-position:calc(100% - 3px) 50%}
 html:not(.js) :is([data-ks-tomeru],.o-m-kabe,.o-m-saga){display:none}
 /* 探した結果 */
 .o-m-kekka{grid-column:1/-1;margin-top:var(--m1)}

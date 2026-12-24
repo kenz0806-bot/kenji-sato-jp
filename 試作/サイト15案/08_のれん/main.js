@@ -72,7 +72,7 @@ $('.utsusu', Q).addEventListener('click', async e => { // 写す
   try { await navigator.clipboard.writeText(t); b.textContent = '写しました'; } catch { const a = $('.kotae', Q), s = getSelection(), r = document.createRange(); r.selectNodeContents(a); s.removeAllRanges(); s.addRange(r); b.textContent = '選択しました。写してお使いください'; }
   setTimeout(() => { b.textContent = '写す'; }, 4000);
 });
-// ───────────────────────── 御社のお名前を入れると、幕が下りて、名前が映る
+// ───────────────────────── 貴社名を入れると、幕が下りて、名前が映る
 const nyuryoku = $('#namae'), onsha = $('.onsha-ji'); let na = '', matsu = 0;
 function someru(v) {
   na = v.replace(/\s+/g, ''); onsha.replaceChildren(); if (na) { const s = Object.assign(document.createElement('span'), { className: 'nb', textContent: na }); onsha.style.setProperty('--n', [...na].length + 1); onsha.append(s); }

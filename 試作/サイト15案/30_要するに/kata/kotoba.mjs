@@ -23,7 +23,7 @@ export const SOE = {
   contact: '長いままで。短くするのは、そのあとで。', about: '短く言うために、長く見てきた。',
 };
 export const NAGAI = '長い話を、1行に';                    // 道具の入口
-export const ZENBUN = '上げると、全文';                    // 縁のつまみの札
+export const ZENBUN = '上に動かすと、全文';                    // 縁のつまみの札
 export const NAGASA = ['要するに', '要点', '全文'];        // 読む長さ
 export const UTSUSU = 'この1行を写す';
 export const CHUUI = '公表前の情報、顧客・取引先の名称、関係者の氏名は書かずにお送りください。';

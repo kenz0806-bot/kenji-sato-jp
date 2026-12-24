@@ -54,7 +54,7 @@ if (ugoki() && 'IntersectionObserver' in window) {
   document.addEventListener('ks:ugoki', () => { if (!ugoki()) { io.disconnect(); SAKAI.forEach(e => e.setAttribute('data-aita', '')); } });
 } else SAKAI.forEach(e => e.setAttribute('data-aita', ''));
 
-// ---------------------------------------------------------------- 道具：いまの分担を、間取りにする
+// ---------------------------------------------------------------- 道具：いまの分担を、間取り図で見る
 const S = { nagare: 'kau', tan: { kau: [0, 0, 0, 0], shiwake: [0, 0], okane: [0, 0] }, mado: { kau: false, okane: false }, namae: ['Aさん', 'Bさん', 'Cさん', 'Dさん'], bun: '' };
 const NAGARE = {
   kau: { na: '買う', shigoto: ['発注', '検収', '記帳', '支払'], moto: 'ipo-internal-control.html', dai: '上場準備の内部統制は、｜どこから始めるか', saki: 'contact.html#ask-ipo-controls',
@@ -89,7 +89,7 @@ function egaku(hajime) {                                                        
   $$('.g-heya', heyas).forEach((h, i) => { h.toggleAttribute('data-hitori', G.some(g => g.length === 1 && g[0] === i)); h.toggleAttribute('data-mado', i === w); const b = h.children[1]; b.textContent = namae(A[i]); b.setAttribute('aria-label', `${n.shigoto[i]}の担当　${namae(A[i])}`); });
   $$('.g-kabe', heyas).forEach((k, i) => k.toggleAttribute('data-ari', A[i] !== A[i + 1]));
   [...hyo.children].forEach((r, i) => { const f = $('input', r); if (document.activeElement !== f) f.value = S.namae[A[i]] ?? ''; f.setAttribute('aria-label', n.shigoto[i] + 'の担当の名前'); r.children[2].textContent = tsugi(i); });
-  gna.innerHTML = nb(y.replace('、', '、｜')); gmado.hidden = !aru || S.nagare === 'shiwake'; gmado.setAttribute('aria-pressed', w >= 0); gmado.textContent = w >= 0 ? '窓をはずす' : '窓をつける';
+  gna.innerHTML = nb(y.replace('、', '、｜')); gmado.hidden = !aru || S.nagare === 'shiwake'; gmado.setAttribute('aria-pressed', w >= 0); gmado.textContent = w >= 0 ? '窓をはずす' : '窓（確かめる人）をつける';
   $('#g-tashika').innerHTML = [...(w >= 0 ? [MADO] : []), ...n.bun].map(b => `<p>${nb(b)}</p>`).join('') + `<a class="sen" href="${w >= 0 ? 'subsidiary-closing.html' : n.moto}"><span>${nb(w >= 0 ? NAGARE.okane.dai : n.dai)}</span></a>`;
   $('.g-soudan').href = n.saki; if (!hajime) live.textContent = `${y}。${A.map((p, i) => `${n.shigoto[i]}は${namae(p)}`).join('、')}。`;
 }

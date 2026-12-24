@@ -61,3 +61,4 @@ html.js:not([data-top]) .t1-obi,html.js:not([data-top]) .t1-fuchi,html.js:not([d
 /* 背の低いパソコンの画面：上の業務名の行に、説明を重ねない */
 @media (min-width:900px) and (min-height:500px) and (max-height:700px){.t1{--bl:8.6svh}.t1-ba{--l:min(6.11vw,var(--bl));bottom:calc(var(--H) - var(--bf) + var(--f) + 22px)}.t1-soba{bottom:calc(var(--H) - var(--bf) + var(--f) + 30px + min(6.11vw,var(--bl))*2.28);line-height:1.5}}
 @media (min-width:900px) and (min-height:500px) and (max-height:620px){.t1{--bl:7.2svh}.t1-soba .t1-toi{line-height:1.25}}
+#q::placeholder{font-size:1rem;font-weight:400;letter-spacing:.02em;color:currentColor;opacity:.7}

@@ -630,7 +630,7 @@ html.is-menyu{overflow:hidden}.me{scrollbar-color:var(--rin) var(--kuro)}
 html:not(.js) .as-js{display:none}
 /* 動きを止めているあいだは、穴の奥が明るい */
 [data-ks-tomeru]::before{content:"";display:inline-block;width:8px;height:15px;margin-right:8px;border:1.5px solid currentColor;border-radius:50%;vertical-align:-.12em}
-[data-ks-tomeru][aria-pressed="true"]{color:var(--shiro)}[data-ks-tomeru][aria-pressed="true"]::before{background:currentColor}
+[data-ks-tomeru][data-tometa]{color:var(--shiro)}[data-ks-tomeru][data-tometa]::before{background:currentColor}
 .d-cta~.d-tsugi{padding-top:0}
 .m:has(>:is(.d-cta,.d-tsugi))~.as::before{content:none}
 .m:has(>:is(.d-cta,.d-tsugi))~.as{border-top:1px solid var(--sen-k)}
@@ -750,7 +750,7 @@ html:not(.js) .as-js{display:none}
 @media (forced-colors:active){
   .butai{display:none}.at,.me,.d-mokuji{background:Canvas}
   :is(.at-men,.me-toji) i,.ana::before,.d-shita::before,.d-tsugi a::before,.m summary::before,.t-rei>summary::before,.b-saki :is(a,button)::before,.me-l a::before,.f-rei button::before,.d-michi li+li::before{border:1.5px solid ButtonText;background:Canvas}
-  :is(.b-saki,.me-l) a[data-yonda]::before,.ana[aria-expanded="true"]::before,.m details[open]>summary::before,.f-rei button[aria-pressed="true"]::before,[data-ks-tomeru][aria-pressed="true"]::before{background:ButtonText}
+  :is(.b-saki,.me-l) a[data-yonda]::before,.ana[aria-expanded="true"]::before,.m details[open]>summary::before,.f-rei button[aria-pressed="true"]::before,[data-ks-tomeru][data-tometa]::before{background:ButtonText}
   .ita,.kubomi,.fuchi,.dm-kai>.ana,.shita,.m details>.t-naka,.t-rei-naka,.f-hako,.heya,.at{border:1.5px solid CanvasText}
   .at-sen{background:Highlight}.d-mokuji a::before{background:CanvasText}.d-mokuji a[aria-current]::before{background:Highlight}
   .s2::before{border-top:1px solid CanvasText}
