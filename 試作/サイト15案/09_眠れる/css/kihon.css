@@ -118,6 +118,7 @@ a[data-soto]::after { content: "\2060\2003\2060" / "（外部サイト）"; font
 [data-menyu] .ue-mado i:nth-child(3) { translate: 0 -5.3px; rotate: -32deg; }
 @media (max-width: 859px) { .ue { gap: var(--n); padding-right: calc(var(--hashi) - 10.95px); } .ue-yago { font-size: clamp(.8125rem, 3.72vw, 1rem); letter-spacing: .02em; } .ue-soudan { padding: 0 7.3px; font-size: .8125rem; } .ue-menyu-m { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; } }
 @media (min-width: 1120px) { .ue-nav { display: flex; } .ue { gap: calc(var(--n) * 5); } }
+@media (min-width: 1120px) and (max-width: 1239px) { .ue, .ue-nav { gap: calc(var(--n) * 3); } }   /* 名の横の「税理士」が切れないように */
 
 /* ─── 版面：73列。余白4、目次の柱13、すきま3、本文と図49、余白4 ─── */
 .m { display: grid; grid-template-columns: [zen] var(--hashi) [hashira naka] minmax(0, 1fr) [hashira-e naka-e] var(--hashi) [zen-e]; color: var(--ji); background: linear-gradient(90deg, rgba(205, 185, 140, .13), rgba(205, 185, 140, 0) 9%, rgba(205, 185, 140, 0) 91%, rgba(205, 185, 140, .13)), var(--heya); }
@@ -456,3 +457,13 @@ html[data-p="index"] .rei { --ji: var(--shiro); --ji2: var(--usu); --sen: #2a3a5
 .md-mado { position: relative; display: block; text-decoration: none; background: linear-gradient(#fffaf0 62%, #f7ecd3); box-shadow: 0 0 0 5px #060c19, 0 0 0 14.6px #3a4966, 0 0 58.4px 14.6px rgba(255, 236, 200, .25); transition: color var(--t5); } .md-mado[data-akari="0"] { background: linear-gradient(#0b1730, #101f3f); box-shadow: 0 0 0 5px #060c19, 0 0 0 14.6px #26344f; } .md-aru .md-mado { background: none; box-shadow: none; }
 .md-mado { --ji: var(--sumi); --ji2: var(--sumi-2); --tsunagi: var(--ao); --sen: #dccfae; color: var(--ji); } .md-mado[data-akari="0"] { --ji: var(--shiro); --ji2: var(--usu); --tsunagi: #fff1d2; --sen: #2a3a58; }
 [data-narabi] { position: relative; } [data-narabi] canvas { display: block; }
+/* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
+@media (min-width:768px) and (max-width:1279px){
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
+  .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
+  .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
+}
+.h-reki:has(time){white-space:nowrap}
+/* 前に「PDF」の札がある行は、後ろの札を出さない */
+a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}

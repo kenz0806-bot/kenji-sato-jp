@@ -764,3 +764,23 @@ html:not(.js) .mn-migi{grid-column:1/-1}
   .kotae{padding:3mm 0;font-size:12pt}
   p,li{orphans:3;widows:3}
 }
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (max-width:767px){
+  .b-hyou td[data-k]:not([data-k=""],:empty){display:flow-root;padding-left:105px}
+  .b-hyou td[data-k]:not([data-k=""],:empty)::before{float:left;width:93px;margin-left:-105px}
+}
+/* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
+@media (min-width:768px) and (max-width:1500px){
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
+  .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
+  .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
+}
+@media (min-width:1080px) and (max-width:1239px){
+  .b-hyou:has(thead th:nth-child(5)) table{font-size:14px;line-height:24px}
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){padding-inline:5px}
+}
+.h-reki:has(time){white-space:nowrap}
+/* 前に「PDF」の札がある行は、後ろの札を出さない */
+a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}

@@ -227,7 +227,7 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y),d=p-uMi.xy; float p
   const ire = (na, ...oo) => { const q = P[na]; gl.useProgram(q.p); for (const o of oo) for (const k in o) { const u = q.U[k]; if (!u) continue; const v = o[k], [l, t, n] = u; if (t === gl.FLOAT) n > 1 ? gl.uniform1fv(l, v) : gl.uniform1f(l, v); else if (t === gl.FLOAT_VEC2) gl.uniform2fv(l, v); else if (t === gl.FLOAT_VEC3) gl.uniform3fv(l, v); else if (t === gl.FLOAT_VEC4) gl.uniform4fv(l, v); else gl.uniform1i(l, v); } };
   const hako = (data, ...at) => { const a = gl.createVertexArray(); gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); const st = at.reduce((x, y) => x + y[0], 0) * 4; let o = 0; at.forEach(([n, d], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, st, o); gl.vertexAttribDivisor(i, d); o += n * 4; }); return a; };
   async function jumbi() {
-    cv = D.createElement('canvas'); gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance', preserveDrawingBuffer: Q.has('koma') }); if (!gl) return false;
+    cv = D.createElement('canvas'); gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance', preserveDrawingBuffer: Q.has('koma') || /apple/i.test(navigator.vendor) }); if (!gl) return false;
     hdr = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float')); const hei = gl.getExtension('KHR_parallel_shader_compile'), pp = Object.entries(SH).map(([k, v]) => [k, purogu(v)]);
     if (hei) while (pp.some(([, p]) => !gl.getProgramParameter(p, hei.COMPLETION_STATUS_KHR))) await new Promise(r => setTimeout(r, 16));
     for (const [k, p] of pp) shirabe(k, p);
@@ -473,3 +473,5 @@ void main(){ vec2 p=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y),d=p-uMi.xy; float p
   }
 })();
 })();
+/* 文節で折れないブラウザでは、題を読点の後で折る */
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

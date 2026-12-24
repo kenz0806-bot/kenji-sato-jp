@@ -520,3 +520,6 @@ html:active-view-transition-type(yoko)::view-transition-new(kami){animation-name
   a[data-soto]::after{display:inline;width:auto;height:auto;margin:0;background:none}
   a[href^="http"]::after{content:"（" attr(href) "）";font-size:8pt;word-break:break-all}
 }
+.h-reki:has(time){white-space:nowrap}
+/* 前に「PDF」の札がある行は、後ろの札を出さない */
+a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}

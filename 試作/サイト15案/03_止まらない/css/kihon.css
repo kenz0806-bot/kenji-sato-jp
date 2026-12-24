@@ -385,7 +385,7 @@ html:not(.js) .o-menyu{padding:var(--m3) var(--pad)}
 .s-soe{font-size:var(--s1);line-height:1.7;color:var(--ji2)}
 .b-saki a:is(:hover,:focus-visible) :is(.s-soe,.s-no){color:inherit}
 .s-no{font-size:var(--s1);color:var(--ji2)}
-.b-saki .s-fuda{align-self:center;margin:0}
+.b-saki .s-fuda{flex:none;align-self:center;margin:0}
 .b-saki:is(.r-end,.r-matches) .s-dai,.t-naka .b-saki .s-dai,.b-dan .b-saki .s-dai{font-size:var(--s2)}
 .b-saki:is(.r-end)>li:is(:first-child,:last-child){border-color:var(--sen);border-width:1px}
 .b-saki.r-end>li:first-child:last-child{border-width:1px}
@@ -881,3 +881,43 @@ details:not([open])>:not(summary){opacity:0;transition:opacity 0s var(--t3)}
 .y-obi.y-obi>p{--ichi:calc(22px + (100% - 44px)*var(--h))}
 @media(max-width:759px){.b-saki.r-index a:not(:has(.mj)){display:flex!important}}
 @media(min-width:760px){.b-dan summary>.k-toki{white-space:nowrap}.r-map .b-dan summary:has(>.k-toki:first-child):not(:has(>:nth-child(3))){grid-template-columns:max-content minmax(0,1fr)}}
+
+/* ── 表と組の、せまい所の手直し ── */
+@media screen and (max-width:759px){
+  .b-hyou tbody td[data-k]:not([data-k=""],:empty):not(:first-child){display:flow-root;padding-left:134px}
+  .b-hyou tbody td[data-k]:not([data-k=""],:empty):not(:first-child)::before{float:left;width:122px;margin-left:-134px}
+}
+@media (min-width:1280px){
+  .b-hyou thead th:first-child{white-space:nowrap}
+  .b-hyou tbody th{min-width:6em}
+  .b-hyou td:is([data-k$="日"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+/* PDFの札：文が折れても、縦に割れないようにする */
+.m a[data-pdf]:not(.b-saki a,.b-hitotsu a,.b-kubari a){padding-right:0}
+.m a[data-pdf]:not(.b-saki a,.b-hitotsu a,.b-kubari a)::after{position:static;display:inline-block;margin:0 1px 0 5px;white-space:nowrap;vertical-align:.1em}
+/* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
+@media (min-width:760px) and (max-width:1279px){
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
+  .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
+  .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
+}
+/* 工程表：1か月目から3か月目の帯 */
+.r-schedule.r-schedule{container-type:inline-size}
+.r-schedule.r-schedule>.b-kashira,.r-schedule.r-schedule>.b-dan>li{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:24px minmax(0,1fr) 40px repeat(3,clamp(38px,14%,130px))!important;grid-template-columns:24px minmax(0,1fr) 40px repeat(3,clamp(38px,calc(20cqw - 24px),220px))!important;gap:0 5px;align-items:center;justify-content:normal}
+.r-schedule.r-schedule>.b-kashira>span{flex:none;min-width:0;padding-left:0;padding-right:0;white-space:nowrap;font-size:12px;letter-spacing:0}
+.r-schedule.r-schedule>.b-dan>li{min-height:52px}
+.r-schedule.r-schedule>.b-dan>li>.k{display:contents}
+.r-schedule.r-schedule .k>*{grid-row:1;margin:0}
+.r-schedule.r-schedule .k-no{grid-column:1;min-width:0}
+.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-fuda{grid-column:3;justify-self:start}
+.r-schedule.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:2/-1}
+.r-schedule.r-schedule li:has(.k-no)>.k::after{content:"";grid-row:1;grid-column:4;border-top:8px solid}
+.r-schedule.r-schedule li:nth-child(1)>.k::after{grid-column:4/6}
+.r-schedule.r-schedule li:nth-child(4)>.k::after{grid-column:5}
+@container (max-width:370px){.r-schedule.r-schedule>.b-kashira,.r-schedule.r-schedule>.b-dan>li{grid-template-columns:18px minmax(0,1fr) 34px repeat(3,clamp(40px,calc(20cqw - 28px),42px))!important;gap:0 4px}.r-schedule.r-schedule>.b-kashira>span{font-size:11px}.r-schedule.r-schedule .k-dai{font-size:15px}}
+.h-reki:has(time){white-space:nowrap}
+/* 「主な支援」の列の見出しを、タブレットの幅でも下の列にそろえる */
+@media (min-width:760px) and (max-width:1024px){.g-yon>.b-kashira{padding-left:calc(var(--g) + var(--m2))}}

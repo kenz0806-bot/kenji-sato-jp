@@ -65,3 +65,12 @@
 .t-soudan form{max-width:none;gap:4px}.t-soudan label{font:700 clamp(1.375rem,2.7vw,2.5rem)/1.5 var(--h)}.t-soudan input:focus-visible{outline:0;border-bottom-color:var(--sashi);box-shadow:0 2px 0 var(--sashi)}.t-soudan form>:is(label,input,.t-chuu){max-width:760px}
 @media(max-aspect-ratio:3/4){.t-hero,.t-soudan{background-image:url(../img/mizu-sp.webp)}}
 @media print{.t-hero,.t-soudan{background:none;min-height:0}.t-hero .t-shita{max-width:none}.t-hyou,.t-ji,.t-e,.t-mizu{display:none}:is(.t-copy,.t-utsushi,.t-yoin){color:#000!important}}
+
+/* 社外監査役の題を、どのブラウザでも読点で折る */
+#auditor .t-ue{font-size:min(clamp(1.875rem,4.4vw,4rem),(100vw - var(--x)*2)/12.6);max-width:12.5em;text-wrap:wrap}
+/* Firefoxでも、題を語の途中で折らず、読点で折る */
+@supports (-moz-appearance:none){.t-ue,.t-yoin,.t-futatsu b{word-break:keep-all}}
+/* Firefoxで、字の下の罫線が灰色の面になるのを防ぐ */
+@supports (-moz-appearance:none){.t-ji{background:linear-gradient(transparent calc(100% - 1.5px),color-mix(in srgb,var(--sen) 70%,transparent) calc(100% - 1.5px)) 0 0/100% var(--k)}}
+/* 文節で折る指定が効かないブラウザでは、題を読点で折る */
+@supports not (word-break:auto-phrase){:is(.t-ue,.t-yoin,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}}

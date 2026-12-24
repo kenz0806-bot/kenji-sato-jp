@@ -116,3 +116,6 @@ html:not(.en) .hero .bun-han li{font-size:calc(2.4 * var(--vm));line-height:1.5}
 
 @media (max-width:719px) and (min-height:740px){.hero{min-height:calc(46 * var(--m))} .hi-toi{transform:translateX(-50%)} .h-hi .hi-toi::before{left:50%} .h-hi span{padding-top:calc(.35 * var(--m))} .hero .bun{top:calc(3.85 * var(--m))}}
 @media (max-width:359px),(max-width:719px) and (max-height:739px){.h-hi{display:none} #dai small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+/* 画面の幅に、大きな文を収める */
+@media (max-width:719px){.en .ba-kimeru{font-size:calc(2.3 * var(--m))}}
+@media (min-width:1180px) and (max-width:1279px){.dai-o{font-size:calc(2.4 * var(--m))}}

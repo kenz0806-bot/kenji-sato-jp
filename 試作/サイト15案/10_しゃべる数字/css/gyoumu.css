@@ -129,3 +129,9 @@ details:not([open]) > :not(summary) { opacity: 0; }
 .moji-ooki .m .ba li { margin-bottom: 14px; } .moji-ooki .m .ba .kagi { height: auto; } .moji-ooki .m .s-hito .b-hito { margin-bottom: 22px; } .moji-ooki .m .d-mokuji ol { grid-template-columns: minmax(0, 1fr); }
 /* PDFの印は割らない。群青の地でも、2本の棒の鍵の棒は紙の色 */
 .m a[data-pdf]::after { flex: none; white-space: nowrap; } html[data-shurui][data-p] :is(.atama, .m) .ik { color: var(--kami); }
+/* 段階の表：タブレットの幅では、「ご用意」と「お手元に残るもの」を、題の下に2つ並べる */
+@media (min-width: 700px) and (max-width: 859px) {
+  :is(.dk-ipo-preparation, .dk-outside-cfo) summary { row-gap: 14px; } :is(.dk-ipo-preparation, .dk-outside-cfo) .dk-io { grid-column: 2/-1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin-right: -46px; } :is(.dk-ipo-preparation, .dk-outside-cfo) .dk-a { padding: 8px 0; }
+}
+/* 日程の答えの文は、1つの箱にして印字する（行に分かれたままだと、2行目から下が消えたままになる） */
+.ip-kotae > span { display: block; }

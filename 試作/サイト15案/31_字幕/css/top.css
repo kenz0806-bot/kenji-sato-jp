@@ -65,3 +65,5 @@
 .t-waza h3{grid-area:1/1;padding-top:104px;font-size:1.0625rem}.t-waza .t-ue{grid-area:2/1;padding:0 0 52px;font-size:clamp(1.5rem,6.6vw,2.5rem)}
 .t-waza>div>:not(.t-ue){grid-column:1;grid-row:auto}.t-waza .t-uebun{padding-top:26px}.t-waza .t-rei{margin-bottom:44px}
 }
+/* 文節で折る指定が効かないブラウザでは、題を読点で折る */
+@supports not (word-break:auto-phrase){:is(.t-ue,.t-yoin,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}@media(max-width:560px){#auditor .t-ue{font-size:min(1.875rem,7vw)}}}

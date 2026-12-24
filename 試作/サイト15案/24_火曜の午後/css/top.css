@@ -65,3 +65,13 @@
 .yo-ima{width:6px}
 }
 @media (max-width:600px){.yo-tsu{font-size:calc(var(--hw)*.2443);line-height:1.09} .yo-tsu .g .g{display:block} .yo-tsu br{display:none} .yo-soe br{display:none}}
+/* 昼の帯：名の行・書き出し・3つの業務・日付を重ねない */
+@media (min-width:480px) and (max-width:1023px){.yo-na{top:calc(var(--am)*6 + 2px)} .yo-kaki{font-size:32px}}
+@media (max-width:374px){.yo-na{font-size:12px;letter-spacing:-.04em}}
+@media (min-width:1024px) and (max-width:1100px){.yo-reki{font-size:12px}}
+/* 業務3つの名を、決めた所だけで折る（Safariで3行に割れるのを防ぐ） */
+.yo-gyou a span{white-space:nowrap}
+/* 「J-SOX」を途中で折らない */
+@media (max-width:1023px),(min-width:1280px){.yo-nani .nb{white-space:nowrap}}
+/* 文節で折る指定が効かないブラウザでは、題を読点で折る */
+@supports not (word-break:auto-phrase){:is(.t-ue,.t-yoin,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}@media(max-width:560px){#auditor .t-ue{font-size:min(1.875rem,7vw)}}}

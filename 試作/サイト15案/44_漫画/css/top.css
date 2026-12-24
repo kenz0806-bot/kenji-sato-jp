@@ -64,3 +64,7 @@ html:not(.js) .a{background:var(--ji)}
 }
 @media print{.t-hero{min-height:0}.t-koma,.t-e,.p-fomu,.p-mado{display:none!important}.t-hero .t-copy,.t-hero :is(.t-ko,.t-oo){visibility:visible!important;transform:none!important}}
 @media(prefers-reduced-motion:reduce){.js .t-hero:not([data-dan]) :is(.t-copy,.km2,.km3,.t-e){visibility:visible}}
+/* 一覧の題と説明を、語の途中で折らない */
+.t-futatsu a{word-break:auto-phrase}.t-futatsu b{text-wrap:balance}
+/* 文節で折れないブラウザでは、題を読点の後で折る */
+@supports not (word-break:auto-phrase){#p-dai,:is(.t-ue,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}}

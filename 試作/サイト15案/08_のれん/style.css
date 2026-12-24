@@ -89,6 +89,7 @@ main, footer { position: relative; z-index: 1; }
 .soba { --s: 20px; line-height: 36px; max-width: 39em; margin-top: calc(var(--k) * 3); word-break: auto-phrase; }
 .doma { display: flex; justify-content: space-between; align-items: end; gap: 0 var(--r); margin-top: calc(var(--k) * 4); } .doma-b { display: flex; gap: calc(var(--r) * 1.5); } .doma .kyo { --s: 15px; }
 .keireki .mei { --s: 22px; } .keireki .reki { --s: 34px; --g: 2; max-width: calc(var(--r) * 28); margin-top: var(--r); }
+@media (min-width: 768px) and (max-height: 500px) { #top .maku-ji { padding-top: 62px; } #top h1 { --s: 12.5svh; } #top .soba { --s: 15px; line-height: 25px; margin-top: 8px; } #top .doma { margin-top: 10px; } #top .doma .lead { line-height: 24px; } }   /* 低い画面：文を、幕のすその上に収める */
 
 /* 2. 業務。幕の上に「いま」、上がると「目指す状態」 */
 .fuda { --s: 20px; padding: calc(var(--r) * 2) var(--m); }
@@ -242,3 +243,5 @@ html:not(.ugoku) .butai-ji { padding: calc(var(--r) * 3) var(--m) calc(var(--r) 
 .t-rei-saki a { position: relative; display: grid; grid-template-columns: 16px 5em minmax(0, 1fr); gap: 0 16px; align-items: center; min-height: 48px; padding: 8px 0; font-size: 16px; line-height: 24px; &::before { content: ""; align-self: stretch; margin: 0; background: linear-gradient(var(--bou), var(--bou)) 0 0 / 100% 3px no-repeat, url(img/ori.webp) 0 0 / 191px, var(--iki, var(--a4)); background-blend-mode: normal, var(--iki-om, hard-light); transition: transform .32s var(--yuru); transform-origin: 0 50%; } & .s-fuda { font-size: 14px; color: var(--usuzumi); } & .s-dai { font-weight: 700; } }
 .t-rei-soudan a { display: inline-block; font-weight: 700; background: linear-gradient(var(--ai), var(--ai)) 0 100% / 100% 1px no-repeat; }
 @media (hover: hover) { .t-rei:not([open]) > summary:hover::before { transform: scaleY(.86); } .t-rei-saki a:hover::before { transform: scaleX(1.5); } .t-rei-saki a:hover { color: var(--ai); } }
+/* 低い画面：幕の後ろの文が、すその下からのぞかないように */
+@media (min-width: 768px) and (max-height: 500px) { #top .butai-ji { padding-top: 62px; } #top .keireki .reki { --s: 22px; --g: 1.5; margin-top: 8px; } }

@@ -211,3 +211,5 @@
   if (Array.isArray(mukashi)) for (const m of mukashi.slice(-12)) if (Array.isArray(m) && m.length === 5 && m.every(Number.isFinite)) hanatsu(...m, M.ima() + U.owari * 1000);
   if (!KS.ugoki()) te.setAttribute('data-on', ''); mawasu(); egaku(); window.__ready = true;
 })();
+/* 文節で折れないブラウザでは、題を読点の後で折る */
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

@@ -846,3 +846,44 @@ html.tomeru *,html.tomeru *::before,html.tomeru *::after{animation:none!importan
 .jk .mae>.nb:last-child{display:inline}
 @media (max-width:600px){.b-kashira:has(>:nth-child(4)){gap:0 .65em;font-size:12px}}
 .t-rei-saki .s-fuda{margin-right:.8em}
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (min-width:1280px){
+  .b-hyou thead th{white-space:nowrap}
+  .b-hyou tbody th{min-width:7.5em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+/* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
+@media (min-width:1000px) and (max-width:1279px){
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
+  .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
+  .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
+}
+/* 足もとのロゴ：しずくの先に重ねず、細い画面でも横向きのまま出す */
+@media screen{.as-jimusho{top:auto;bottom:calc(100% - var(--y0) + 6px);left:calc(var(--jiku) + .74em);width:auto;writing-mode:horizontal-tb}}
+/* 人の欄：名とリンクを、語の途中で折らない */
+.b-hito .h-moji a{white-space:nowrap}
+@media screen and (max-width:899px){.s-naka>.b-hito .h-na{text-wrap:balance;word-break:keep-all}.s-naka>.b-hito .h-reki{word-break:normal}.b-hito time{white-space:nowrap}}
+/* 左の列の見出しと、すぐ下の一覧の見出しを重ねない */
+@media screen and (min-width:900px){:is(.s-naka,.t-naka)>.b-h+.b-dl{clear:left}:is(.s-naka,.t-naka)>.b-h:has(+.b-dl){margin-bottom:.7em!important}}
+/* WebKit：和字と数字の間の自動の空きで、2けたの数字どうしが重なるのを防ぐ */
+@supports (hanging-punctuation:first){:root,body{text-autospace:no-autospace}}
+/* 工程表：1か月目から3か月目の帯 */
+.r-schedule.r-schedule{container-type:inline-size}
+.r-schedule.r-schedule>.b-kashira,.r-schedule.r-schedule>.b-dan>li{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:24px minmax(0,1fr) 40px repeat(3,clamp(38px,14%,130px))!important;grid-template-columns:24px minmax(0,1fr) 40px repeat(3,clamp(38px,calc(20cqw - 24px),220px))!important;gap:0 5px;align-items:center;justify-content:normal}
+.r-schedule.r-schedule>.b-kashira>span{flex:none;min-width:0;padding-left:0;padding-right:0;white-space:nowrap;font-size:12px;letter-spacing:0}
+.r-schedule.r-schedule>.b-dan>li{min-height:52px}
+.r-schedule.r-schedule>.b-dan>li>.k{display:contents}
+.r-schedule.r-schedule .k>*{grid-row:1;margin:0}
+.r-schedule.r-schedule .k-no{grid-column:1;min-width:0}
+.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-fuda{grid-column:3;justify-self:start}
+.r-schedule.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:2/-1}
+.r-schedule.r-schedule li:has(.k-no)>.k::after{content:"";grid-row:1;grid-column:4;border-top:8px solid}
+.r-schedule.r-schedule li:nth-child(1)>.k::after{grid-column:4/6}
+.r-schedule.r-schedule li:nth-child(4)>.k::after{grid-column:5}
+@container (max-width:370px){.r-schedule.r-schedule>.b-kashira,.r-schedule.r-schedule>.b-dan>li{grid-template-columns:18px minmax(0,1fr) 34px repeat(3,clamp(40px,calc(20cqw - 28px),42px))!important;gap:0 4px}.r-schedule.r-schedule>.b-kashira>span{font-size:11px}.r-schedule.r-schedule .k-dai{font-size:15px}}
+.h-reki:has(time){white-space:nowrap}

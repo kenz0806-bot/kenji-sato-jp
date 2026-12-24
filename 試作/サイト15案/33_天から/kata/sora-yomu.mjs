@@ -7,7 +7,7 @@ const umi = { kumo: [{ e: 'umi', x: .5, y: .80, W: 1.9, oku: 1 }] };
 // 会社8つ。大きさの比は、図の丸と同じ（15・13・11・9.5・8.5・7.5・6.5・5.5）
 const KAISHA = [15, 13, 11, 9.5, 8.5, 7.5, 6.5, 5.5].map((r, i) => { const k = ['tachi', 'yoko', 'kouba'][i % 3], q = r / 15; return m('kaisha', [.112, .272, .433, .554, .662, .770, .855, .926][i], [.10, .15, .13, .21, .27, .25, .33, .43][i], (k === 'tachi' ? .242 : .335) * q, { k: kiri[k], ay: .03, tsuna: 1.6 + 1.8 * q, jikan: 1.5 + .12 * i, okure: .09 * i, yure: .02 + .004 * i, isou: i, xs: [.13, .40, .72, .90, .16, .41, .64, .86][i], ys: [.10, .08, .12, .10, .47, .50, .49, .52][i], ws: (k === 'tachi' ? .26 : .36) * Math.max(q, .5) * 1.05 }); });
 // 課題8つ。高さは工程表の月、濃さは優先度
-const KADAI = [[1, 0], [1, 0], [0, 0], [2, 0], [2, 1], [3, 1], [2, 1], [3, 2]].map(([t, y], i) => m('hyou', .515 + .0635 * i, -.02 + .145 * t, .088, { k: [.094 + .1055 * i, .075, .1, .86], ay: .01, tsuna: 2.4, usu: [0, .22, .46][y], jikan: 1.2 + .3 * t, okure: .07 * i, yure: .02, isou: i * 1.7, xs: .10 + .115 * i, ys: -.06 + .15 * t, ws: .092 }));
+const KADAI = [[1, 0], [1, 0], [0, 0], [2, 0], [2, 1], [3, 1], [2, 1], [3, 2]].map(([t, y], i) => m('hyou', .562 + .0562 * i, -.02 + .145 * t, .088, { k: [.094 + .1055 * i, .075, .1, .86], ay: .01, tsuna: 2.4, usu: [0, .22, .46][y], jikan: 1.2 + .3 * t, okure: .07 * i, yure: .02, isou: i * 1.7, xs: .10 + .115 * i, ys: -.06 + .15 * t, ws: .092 }));
 // 知らせ6つ。古いほど、天に近い
 const SHIRASE = [[.505, -.02, .085], [.585, .05, .115], [.695, .17, .225], [.785, .10, .235], [.862, .24, .27], [.945, .36, .34]].map(([x, y, w], i) => m('fuda', x, y, w, { ax: .52, ay: .175, tsuna: 1.2 + .5 * i, usu: i < 2 ? .3 : 0, jikan: 1.7 - .12 * i, okure: .12 * (5 - i), yure: .07, isou: i * 2.1, shuuki: 1.7 + .1 * i, xs: [.10, .22, .42, .58, .74, .90][i], ys: [.02, .04, .16, .08, .22, .30][i], ws: w * .98 })).reverse();
 // 記事10本と見本3つの紙。面積は、そのページの文字数
@@ -36,7 +36,7 @@ export default {
   // 契約から入金まで。4枚が、同じ1本の線の上
   'ipo-internal-control': { ten: [.16, -.36], hikari: [shiroi(-1.2, .395), [.66, .675, .012, .8]], kumo: [{ ...migiue, x: 1.03, y: -.14 }, { ...migishita, x: .66, y: .78, W: .72 }], mono: [m('nagare', .958, .640, .40, { k: kiri.tsuchou, ax: .52, ay: .02, okure: .9, xs: .84, ys: .58, ws: .38 }), m('nagare', .782, .420, .30, { k: kiri.kami, ax: .55, ay: .02, okure: .6, xs: .635, ys: .33, ws: .32 }), m('nagare', .606, .200, .265, { k: kiri.fuda, ax: .52, ay: .12, okure: .3, xs: .41, ys: .13, ws: .28 }), m('nagare', .438, -.008, .29, { k: kiri.shorui, ax: .5, ay: .03, xs: .16, ys: -.05, ws: .31 })].map(q => ({ ...q, tsuna: 5, jikan: 1.3, yure: .012 })) },
   'sample-closing': { ten: [.74, -.34], hikari: [shiroi(-1.2, .440), [.985, 1.02, .016, .9]], kumo: [{ ...migiue, x: 1.06, y: -.22, w: .5 }], shiro: [.92, 1], mono: [m('hyou', .765, .095, 1.13, { ay: .04, tsuna: 0, jikan: 2.4, kyori: 1.0, yure: 0, xs: .56, ys: .03, ws: 1.02 })] },
-  'sample-jsox': { ten: [.76, -.42], hikari: [shiroi(-1.2, .455)], kumo: [{ ...migiue, x: 1.07, y: -.26, w: .5 }, { ...migishita, x: .80, y: .82, W: .7 }], mono: KADAI },
+  'sample-jsox': { ten: [.76, -1.5], hikari: [shiroi(-1.2, .455)], kumo: [{ ...migiue, x: 1.07, y: -.26, w: .5 }, { ...migishita, x: .80, y: .82, W: .7 }], mono: KADAI },
   news: { ten: [.60, -.34], hikari: [shiroi(-1.2, .452), [.632, .652, .012, .9]], kumo: [migiue, { ...migishita, x: .74, y: .74, W: .62 }], mono: SHIRASE },
   sitemap: null,
   // だれも乗っていない、小さな台が1つ

@@ -409,3 +409,6 @@ html[data-ugoki="tomeru"] *, html[data-ugoki="tomeru"] *::before, html[data-ugok
   .js .den .den-gyou, .t[open] > .t-naka { opacity: 1 !important; clip-path: none !important; animation: none !important; }
   .m, .kao-naka, .d-hon { display: block !important; } .d-atama { background: none !important; padding: 10px 0 0; } .s2 { margin-top: 24px; break-inside: auto; } .s-midashi { break-after: avoid; border-width: 2px !important; padding-top: 8px !important; margin-bottom: 10px !important; } li, tr, .t { break-inside: avoid; } .b-hyou { overflow: visible; } .b-hyou thead th { position: static !important; background: #eee !important; color: #000 !important; } .hy-kagi { border: 0; box-shadow: none; padding: 0; background: none; min-height: 0; } .t > summary { box-shadow: none; border-width: 1px; background: none !important; transform: none !important; } .ashi { background: none; color: #000; padding: 14px 0 0; border-top: 1px solid #000; } a[data-soto]::after { display: none; }
 }
+/* 出典の行や、段落まるごとのリンクは、スマホで押せる高さを広げる（見た目は変わらない） */
+@media (max-width: 760px) { .b-shutten > a, .s-naka > p > a:only-child:not([class], [data-tan]), main td > a:only-child:not([class], [data-tan]) { padding-block: 7px; } }
+.h-reki:has(time){white-space:nowrap}

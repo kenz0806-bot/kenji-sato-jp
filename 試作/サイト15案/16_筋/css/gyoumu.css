@@ -161,3 +161,13 @@ summary:hover .tobira,details[open]>summary .tobira{transform:translateX(calc(-.
 .kumi-oki{display:none}
 .g1-v i::after,.bou{forced-color-adjust:none;background-color:CanvasText}
 .kao [aria-pressed="true"]{outline:2px solid Highlight}}
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (max-width:719px){
+  .r-schedule :is(.b-kashira,li){grid-template-columns:22px minmax(0,1fr) 36px repeat(3,42px);gap:0 5px}
+  .r-schedule .b-kashira{font-size:11.5px;letter-spacing:0}
+  .r-schedule .b-kashira>span{white-space:nowrap}
+}
+.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:1/-1}
+/* 細い画面：語の途中で折らない */
+@media (max-width:719px){.j6-say>.nb:nth-child(2){display:block}}

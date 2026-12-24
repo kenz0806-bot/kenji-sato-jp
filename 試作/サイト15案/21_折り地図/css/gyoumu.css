@@ -182,3 +182,29 @@ main.m > .d-cta { grid-column: 1 / -1; padding: 0; background: var(--enji) } .d-
 /* 画面の幅ごとの、字の置き方 */
 @media (max-width: 1099px) { main.m > :is(.d-kanren, .d-tsugi), main.m:has(> .g-y) > :is(.d-kanren, .d-tsugi) { grid-column: 2 / -2 } }
 @media (max-width: 699px) { [data-p=ai] .g-ba { display: none } .g-bamen.g-bamen { grid-template-columns: minmax(0, 1fr) } .g-bamen > li > a { min-height: 0; padding: 26px 44px 34px 24px } }
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (max-width:760px){
+  .g-nagare>.b-dan{grid-template-columns:minmax(0,1fr)}
+  .g-nagare>.b-dan>li:nth-child(n){padding:26px 28px 28px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,14px 100%)}
+  .g-nagare>.b-dan>li:nth-child(2){clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+  .g-nagare .k{display:flex;align-items:baseline;gap:14px}.g-nagare .k .k-no{flex:none;margin-bottom:0}
+}
+@media (min-width:1100px){
+  :is([data-p=lease-accounting],[data-p=internal-audit],[data-p=ipo-preparation]) .g-nagare>.b-dan>li{width:calc(100% - var(--w));grid-template-columns:calc(2.3*var(--w)) minmax(0,1fr);column-gap:20px}
+  :is([data-p=lease-accounting],[data-p=internal-audit],[data-p=ipo-preparation]) .g-nagare>.b-dan>li:nth-child(2){margin-left:calc(.5*var(--w))}
+  :is([data-p=lease-accounting],[data-p=internal-audit],[data-p=ipo-preparation]) .g-nagare>.b-dan>li:nth-child(3){margin-left:var(--w)}
+}
+
+/* ── 700〜1099px：頭の紙を、題と導入文の下に置く（字にかぶらないように）。--zu・--zs は紙の上端と下端の目盛り ── */
+@media (min-width:700px) and (max-width:1099px){
+  main.m>.g-atama{padding-bottom:calc(var(--nana)*var(--w) + 30px)}
+  [data-p=closing-improvement] .g-atama{--zu:328;--zs:757} [data-p=jsox-ipo] .g-atama{--zu:362;--zs:790} [data-p=ipo-preparation] .g-atama{--zu:170;--zs:710} [data-p=fraud-investigation] .g-atama{--zu:211;--zs:647} [data-p=internal-audit] .g-atama{--zu:224;--zs:646} [data-p=consolidated-closing] .g-atama{--zu:211;--zs:663} [data-p=aup] .g-atama{--zu:254;--zs:727} [data-p=ai] .g-atama{--zu:300;--zs:697} [data-p=online] .g-atama{--zu:389;--zs:687} [data-p=osaka] .g-atama{--zu:235;--zs:665} [data-p=outside-auditor] .g-atama{--zu:393;--zs:706}
+  :is([data-p=closing-improvement],[data-p=jsox-ipo],[data-p=ipo-preparation],[data-p=fraud-investigation],[data-p=internal-audit],[data-p=consolidated-closing],[data-p=aup],[data-p=ai],[data-p=online],[data-p=osaka],[data-p=outside-auditor]) main.m>.g-atama{padding-bottom:calc((var(--zs) - var(--zu) + 100)*var(--w)/100 + 40px)}
+  :is([data-p=closing-improvement],[data-p=jsox-ipo],[data-p=ipo-preparation],[data-p=fraud-investigation],[data-p=internal-audit],[data-p=consolidated-closing],[data-p=aup],[data-p=ai],[data-p=online],[data-p=osaka],[data-p=outside-auditor]) .g-atama>.g-ba{top:auto;bottom:calc((var(--zs) + 80 - var(--gh))*var(--w)/100);height:calc(var(--gh)*var(--w)/100)}
+  :is([data-p=closing-improvement],[data-p=jsox-ipo],[data-p=ipo-preparation],[data-p=fraud-investigation],[data-p=internal-audit],[data-p=consolidated-closing],[data-p=aup],[data-p=ai],[data-p=online],[data-p=osaka],[data-p=outside-auditor]) .g-atama>.d-lead{max-width:calc(8*var(--w))}
+}
+/* 細い画面：まとめの文を、語の途中で折らない */
+@media (max-width:699px){.r-sum{word-break:auto-phrase}}
+/* 頭の紙の縮尺：Safari（WebKit）では tan(atan2()) に画面幅の変数を渡すと計算が狂い、紙が画面の外に出る。割り算で出せるブラウザでは、割り算で出す */
+@supports (scale:calc(1px / 1px)){.g-dai{scale:calc(12*var(--w)/1200px)}}

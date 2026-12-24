@@ -56,3 +56,4 @@
   const mieru = () => document.hidden ? document.addEventListener('visibilitychange', mieru, { once: true }) : hajime();
   Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 450))]).then(mieru);
 })();
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-yoin,.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length && !/grid|flex/.test(getComputedStyle(e).display)) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

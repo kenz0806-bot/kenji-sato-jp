@@ -5,7 +5,7 @@
   if (!H) return owari();
   const ga = H.querySelector('.t-ga'), ike = H.querySelector('.t-ike'), mizu = H.querySelector('.t-mizu');
   const nashi = () => { H.classList.remove('t-on'); H.classList.add('t-nashi'); owari(); };
-  const gl = ga.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance' });
+  const gl = ga.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'high-performance', preserveDrawingBuffer: /apple/i.test(navigator.vendor) });
   if (!gl) return nashi();
 
   const V = `#version 300 es
@@ -133,3 +133,4 @@ void main(){
     requestAnimationFrame(koma);
   });
 })();
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-yoin,.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length && !/grid|flex/.test(getComputedStyle(e).display)) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

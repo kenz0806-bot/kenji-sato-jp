@@ -33,3 +33,4 @@
   Promise.race([document.fonts.load('700 100px "M PLUS 2"', '監査の目が、手に入る。'), new Promise(r => setTimeout(r, 900))]).catch(() => {}).then(() => document.hidden ? document.addEventListener('visibilitychange', hajimeru, { once: true }) : hajimeru());
   document.addEventListener('ks:ugoki', () => { if (!owatta && !KS.ugoki()) owaru(); });
 })();
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-yoin,.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length && !/grid|flex/.test(getComputedStyle(e).display)) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

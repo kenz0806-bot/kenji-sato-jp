@@ -24,7 +24,7 @@ float nami(vec3 p,float n){p*=n;vec3 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)
 void main(){vec3 p=vec3(gl_FragCoord.xy/uN,uZ);float a=nami(p,4.)*.62+nami(p,8.)*.3+nami(p,16.)*.15,w1=tsubu(p,4.),w2=tsubu(p,8.),w3=tsubu(p,16.);
 o=vec4(clamp(a*.75+.5,0.,1.),clamp(w1*.62+w2*.28+w3*.1,0.,1.),clamp(w2*.65+w3*.35,0.,1.),clamp((nami(p,8.)*.6+nami(p,16.)*.32+nami(p,32.)*.16)*.85+.5,0.,1.));}`;
   const dougu = (cv, suke, F) => {
-    const gl = cv.getContext('webgl2', { alpha: suke, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }); if (!gl || gl.isContextLost()) return null;
+    const gl = cv.getContext('webgl2', { alpha: suke, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: /apple/i.test(navigator.vendor) }); if (!gl || gl.isContextLost()) return null;
     const para = gl.getExtension('KHR_parallel_shader_compile'), P = {}, V = '#version 300 es\n', ZEN = 'void main(){vec2 p=vec2(gl_VertexID<<1&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}';
     F.moyou = [MOYOU]; for (const na in F) { const p = gl.createProgram(); [[gl.FRAGMENT_SHADER, F[na][0]], [gl.VERTEX_SHADER, F[na][1] || ZEN]].forEach(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, V + s); gl.compileShader(h); gl.attachShader(p, h); }); gl.linkProgram(p); P[na] = { p, u: {} }; }
     const dekita = () => !para || Object.values(P).every(q => gl.getProgramParameter(q.p, para.COMPLETION_STATUS_KHR));
@@ -283,3 +283,5 @@ c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
   setInterval(() => { if (!mieru || D.hidden) return; if (!ugoku()) koma(performance.now()); else if (M.osoi && !raf) { J.shiage = false; mae = 0; okita = -1e9; raf = requestAnimationFrame(koma); } }, 20000);
   window.__ready = true;
 })();
+/* 文節で折れないブラウザでは、題を読点の後で折る */
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

@@ -435,3 +435,18 @@ html[data-ugoki="tomeru"] *, html[data-ugoki="tomeru"] ::before, html[data-ugoki
 .k-io small{margin-right:.45em}
 /* 後ろに「）」などが続く印は、文字と同じ扱い（その字だけが次の行の頭に落ちないように） */
 :where(main.m, .ashi) a[data-ts]:is([data-soto], [data-pdf])::after { content: "\2060"; width: auto; height: auto; padding-left: 12px; -webkit-mask-size: 12px 12px; mask-size: 12px 12px; -webkit-mask-position: 0 55%; mask-position: 0 55%; }
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (min-width:1280px){
+  .b-hyou thead th{white-space:nowrap}
+  .b-hyou tbody th{min-width:7.5em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+/* うすい幕の上の見出しが読めるように、ひだを明るくする */
+:is(.b-kurabetai, .b-kurabezu):not(:has(> .b-kashira)) > .b-kurabe > li:nth-child(1) > .k,
+:is(.b-kurabetai, .b-kurabezu):not(:has(> .b-kashira)) > .b-kurabe > li:nth-child(1) > a > .k { background: linear-gradient(rgb(226 240 235 / .74), rgb(226 240 235 / .74)), var(--hida-e) 0 0 / calc(700% / 13) 100%, var(--iro); background-blend-mode: normal, var(--om), normal; }
+/* お問い合わせの左の幕を、文の上でなく、画面の左端に付ける */
+.r-cta > li > a::before { grid-area: auto; }
+.h-reki:has(time){white-space:nowrap}

@@ -50,10 +50,10 @@
 
   // ── 黒い紙は、どの画面でも1枚だけ ─────────────────────
   function kuroiKami() {
-    var k = $('[data-kuro]'), ba = $$('.d-cta,[data-kuro-ba]'), sha = $$('img[src$="profile.jpg"]'), io2; if (!k || !('IntersectionObserver' in window)) return;
+    var k = $('[data-kuro]'), ba = $$('.d-cta,[data-kuro-ba]'), sha = $$('img[src$="profile.jpg"],.d-mokuji ol'), io2; if (!k || !('IntersectionObserver' in window)) return;
     var mieru = [], miru = function (E) { E.forEach(function (e) { mieru = mieru.filter(function (x) { return x !== e.target; }); if (e.isIntersecting) mieru.push(e.target); }); k.classList.toggle('shimau', mieru.length > 0); };
     var io = new IntersectionObserver(miru, { rootMargin: '0px 0px -8px 0px' }); ba.forEach(function (b) { io.observe(b); });
-    // 写真の上には、何も重ねない：黒い紙の場所に写真が来たら、紙のほうが引っこむ
+    // 写真と目次の上には、何も重ねない：黒い紙の場所に来たら、紙のほうが引っこむ
     function shashin() {
       if (io2) io2.disconnect(); mieru = mieru.filter(function (x) { return sha.indexOf(x) < 0; }); if (!k.offsetWidth) return;
       var l = k.offsetLeft, t = k.offsetTop, m = [t - 16, innerWidth - l - k.offsetWidth, innerHeight - t - k.offsetHeight, l - 16].map(function (v) { return -Math.max(0, Math.round(v)) + 'px'; });

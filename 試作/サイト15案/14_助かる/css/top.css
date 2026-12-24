@@ -89,3 +89,7 @@
 }
 .w .t-rei{margin-top:0;box-shadow:none}
 @media (max-aspect-ratio:1/1){.t1-naka .t1-soba{margin-top:30px}.t1-naka .t1-reki{margin-top:8px}.t1-naka .t1-tobira{margin-top:14px}}
+/* 終わりの面の、立つ前の字：Safari は、画面の外にある字の影を左上に黒い四角で残すので、影を使わず色で見せる */
+@supports (-webkit-nbsp-mode:space){@media screen{.t9 svg:has([data-h]){filter:none!important}.t9 svg [data-h]{fill:color-mix(in srgb,var(--kami) 60%,#3E4A60)}}}
+/* 「いま」と「目指す状態」の一文が、1字だけ次の行に残らないように折る */
+.w .b-dl dd{word-break:auto-phrase;text-wrap:balance}

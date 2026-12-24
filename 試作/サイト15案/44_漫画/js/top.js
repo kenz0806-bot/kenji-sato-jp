@@ -132,3 +132,5 @@
   if (pen) pinchi(); else $('#pinchi').dataset.shizuka = ''; soudan();
   hajime().catch(e => { owari(); window.__ready = true; console.error(e); });
 })();
+/* 文節で折れないブラウザでは、題を読点の後で折る */
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

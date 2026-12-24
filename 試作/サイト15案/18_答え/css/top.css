@@ -319,3 +319,5 @@ html:not(.js) .ow-soko,html:not(.js) .kt-utsusu{display:none}
   .za-ow{right:0;bottom:0;top:auto}
   .mo-ow{left:0}
 }
+/* 横に持ったスマホ：輪を小さくして、名の行に重ねない */
+@media screen and (min-width:600px) and (max-width:900px) and (max-height:480px){.t1{--u1:28svh}.t1-na{font-size:14px}}

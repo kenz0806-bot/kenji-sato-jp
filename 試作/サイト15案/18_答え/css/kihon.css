@@ -563,3 +563,25 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
 }
 /* 画面の幅ごとの、字の置き方 */
 @media(min-width:900px){.dg.dg.dg{margin-right:0}}
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (min-width:1280px){
+  .b-hyou thead th{white-space:nowrap}
+  .b-hyou tbody th{min-width:7.5em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+/* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
+@media (min-width:1000px) and (max-width:1279px){
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
+  .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
+  .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
+}
+/* 細い画面の頭：お問い合わせとメニューを、語の途中で折らない */
+@media screen and (max-width:374px){.atama{gap:8px}.a-ask,.a-menyu{font-size:13px;white-space:nowrap}}
+@media screen and (max-width:339px){.a-menyu .tsubu{display:none}}
+.h-reki:has(time){white-space:nowrap}
+/* 前に「PDF」の札がある行は、後ろの札を出さない */
+a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}

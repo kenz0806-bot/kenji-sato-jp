@@ -102,6 +102,12 @@
     var a = t.__a = n.animate([{ height: h0 + 'px', paddingBottom: h0 ? p : 0, opacity: h0 ? 1 : 0 }, { height: (akeru ? h : 0) + 'px', paddingBottom: akeru ? p : 0, opacity: akeru ? 1 : 0 }], { duration: 450, easing: KAN }); a.ake = akeru;
     a.onfinish = function () { t.__a = null; n.style.overflow = ''; if (!akeru) t.open = false; else bousen(n); ato(); };
   });
+  // 横に並ぶ折りたたみは、中身を出す場所が1つ。開いたら、ほかを閉じる（印刷のときは、全部開いたまま）
+  var suri = 0; addEventListener('beforeprint', function () { suri = 1; }); addEventListener('afterprint', function () { setTimeout(function () { suri = 0; }, 60); });
+  d.addEventListener('toggle', function (e) {
+    var t = e.target, k = !suri && t.open && t.matches('details') && innerWidth > 1179 && CSS.supports('selector(::details-content)') && t.closest('.k-tsui'); if (!k) return;
+    A('details[open]').forEach(function (x) { if (x === t || !k.contains(x) || x.contains(t) || t.contains(x)) return; if (x.__a) { x.__a.cancel(); x.__a = null; } if (x.children[1]) { toru(x.children[1]); x.children[1].style.overflow = ''; } x.open = false; });
+  }, true);
   var atoT = 0; function ato() { clearTimeout(atoT); atoT = setTimeout(function () { EN.hikinaosu(); }, 60); }
   A('details[open]').forEach(function (t) { if (t.children[1]) EN.matsu(.3, function () { bousen(t.children[1]); }); });
 

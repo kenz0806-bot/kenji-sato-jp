@@ -20,6 +20,7 @@
 .m .y-bun .h-na{font-size:var(--s2)}
 .y-bun .h-moji{flex-flow:row wrap;align-items:center;gap:0 1em;line-height:1.6}
 .y-bun .h-moji>a{min-height:44px}
+@media (min-width:1025px){.y-bun .h-reki{white-space:nowrap}}
 /* ── 2 導入と図 ── */
 .y-ni{padding-top:var(--m4)}
 .y-ni .d-lead{margin:0!important}
@@ -98,7 +99,7 @@ html:not(.js) :is(.y-ire:not(.y-hizuke,.y-kigen),.y-kigen input,.y-do .f-rei,.f-
   .y-bun{display:flex;flex-direction:column;align-items:flex-start;width:auto;margin:0;padding-bottom:var(--m1)}
   .m .y-shu{margin-top:12px;font-size:var(--s3);line-height:1.65}
   .y-shu small{line-height:1.75}
-  .m .y-iku{margin:4px 0 0}
+  .m .y-iku{margin:4px var(--m1) 0 0}
   .m .y-iku>a{padding-block:8px;font-size:var(--s1)}
   .y-ichi{min-height:calc(100svh - var(--ue) - var(--zs)*min(1,var(--z)) - var(--m0) - 46px - var(--ch,56px))}
   .m .y-bun>.b-hito{margin:0;gap:12px}
@@ -165,3 +166,9 @@ html:not(.js) :is(.y-ire:not(.y-hizuke,.y-kigen),.y-kigen input,.y-do .f-rei,.f-
   .js .y-kotae,.y-kotae{display:block!important;margin:0!important;padding:0;border:0}
   .y-tadoru,.b-hyou.y-atsume{break-inside:auto}
 }
+/* 見本と点検表：せまい画面では、題が細く折れないように、説明を題の下に置く */
+@media (max-width:759px){#resources .b-saki.r-index a{flex-wrap:wrap}#resources .b-saki.r-index :is(.s-dai,.s-soe){width:100%}}
+/* 日数の図：となりの日の縦の線が、作業の名の字を貫かないように、名の後ろを地の色で抜く */
+@media screen and (min-width:1025px){.y-hizu p>strong{position:relative;z-index:1;width:max-content;background:var(--chi)}}
+/* 会社を並べる道具：タブレットの幅では、4社ずつ2段に置く */
+@media (min-width:760px) and (max-width:1099px){.y-narabu.y-narabu{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px var(--m1)}.y-narabu .y-maru{width:calc(var(--r)/15*118px);min-width:66px;white-space:nowrap}.y-narabu label>span{word-break:auto-phrase;overflow-wrap:break-word}}

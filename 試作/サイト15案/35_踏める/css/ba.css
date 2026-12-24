@@ -48,3 +48,5 @@
   .g-bun,.hs-bun{font-size:16px}.yoin{padding:92px 20px 18px;font-size:22px}.tou-dai{font-size:22px}.nagare{grid-template-columns:minmax(0,1fr)}.nagare li,.nagare li+li{padding:18px 0;border-left:0;box-shadow:none}.nagare li+li{border-top:2px solid var(--usu)}
   .ba-hasshin{background:linear-gradient(var(--sora),var(--sora2) 260px,var(--michi3) 260px,var(--michi))}.hs-sora{height:260px;padding-top:26px}.hs-sora .ba-dai{font-size:28px}.hs-michi{height:170px}.hs-ji{font-size:44px;left:calc(73% - 172px);bottom:14px}.hs-f{grid-template-columns:minmax(0,1fr);border-top-width:18px;padding:30px 20px 40px}.hs-hako input{height:56px;font-size:16px}.hs-botan .bo{width:100%;font-size:18px}
 }
+/* 答えの文の最後の行に、短い切れはしを残さない */
+.dg-kotae{text-wrap:balance;word-break:auto-phrase}.dg-kotae .nb{display:inline-block}

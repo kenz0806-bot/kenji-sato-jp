@@ -46,7 +46,7 @@
 @media (min-width:761px) and (max-width:1000px){
 .y-hidzuke li{min-height:calc(var(--n)*5px + 6px);grid-template-columns:9em minmax(0,1fr) auto;gap:0 20px} .y-hidzuke .y-dare{grid-column:3;text-align:right} .y-hidzuke .y-toki small{display:inline}
 .y-hyou table,.y-hyou tbody,.y-hyou .y-kumi,.y-hyou .y-kumi th,.y-hyou .kotoba,.y-hyou .kotoba td{display:block} .y-hyou thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
-.y-hyou tr[data-no]:not([hidden]){display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);gap:6px 28px;padding:20px var(--s);border-bottom:1px solid var(--sen)} .y-hyou tr[data-no]>*{padding:0!important;border:0!important;min-width:0!important} .y-hyou tr[data-no] td:first-child{grid-row:1/4} .y-hyou tr[data-no] th{grid-column:2/-1;margin-bottom:4px} .y-hyou tr[data-no] td:not(:first-child){display:grid;grid-template-columns:7em minmax(0,1fr);align-items:baseline} .y-hyou tr[data-no] td:not(:first-child)::before{content:attr(data-k);font-weight:700;font-size:14px}
+.y-hyou tr[data-no]:not([hidden]){display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr);gap:6px 28px;padding:20px var(--s);border-bottom:1px solid var(--sen)} .y-hyou tr[data-no]>*{padding:0!important;border:0!important;min-width:0!important} .y-hyou tr[data-no] td:first-child{grid-row:1/4} .y-hyou tr[data-no] th{grid-column:2/-1;margin-bottom:4px} .y-hyou tr[data-no] td:not(:first-child){display:flow-root;padding-left:112px!important} .y-hyou tr[data-no] td:not(:first-child)::before{content:attr(data-k);float:left;width:108px;margin-left:-112px;font-weight:700;font-size:14px}
 .y-masume{grid-template-rows:repeat(8,minmax(60px,auto))} .y-kigen tbody th{min-width:8em} .y-sa-c{min-width:7em}
 }
 @media (max-width:760px){
@@ -57,3 +57,5 @@
 .y-kadai>li{grid-template-columns:minmax(0,1fr)} .y-kadai .t>summary{grid-template-columns:2em minmax(0,1fr) 20px;padding:18px var(--s) 8px;gap:0 10px} .y-kadai .y-yu{grid-column:2;grid-row:2;justify-self:start;padding:0 12px;margin-top:8px} .y-kadai .t>summary::after{grid-column:3} .y-atehamaru{min-height:52px;justify-self:start;padding-left:calc(var(--s) + 2em + 10px)} .y-kadai .t-naka{margin:0;padding-left:var(--s)} .y-kadai .t-naka dl{grid-template-columns:minmax(0,1fr)}
 }
 @media print{.y-hyou tbody:not([data-ake]) tr:not(.y-kumi){display:table-row!important}}
+/* 協議の例の題が、左の柱の縁にくっつかないように、下の表の字と左をそろえる */
+@media (min-width:1001px){.y-kyougi h3{padding-left:22px}}

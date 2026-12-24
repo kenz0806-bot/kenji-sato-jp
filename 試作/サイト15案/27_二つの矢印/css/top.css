@@ -82,7 +82,7 @@ html:not([data-futari=shiro]) .tonari{visibility:hidden}
 .ba-gyoumu{display:block}
 .ba-gyoumu>.ba-chiisai{margin-bottom:28px}
 .wa{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));padding:0 0 200px}
-.wa-uri{grid-column:1/10;font:700 var(--c)/1.2 var(--mi);margin-left:-.04em}
+.wa-uri{grid-column:1/-1;font:700 var(--c)/1.2 var(--mi);margin-left:-.04em}
 .wa-migi{grid-column:9/-1;margin-top:64px}
 .wa-na{font-size:28px;line-height:1.5;margin-bottom:12px}
 .wa-setsu{font-size:18px;line-height:1.9;margin-bottom:32px}
@@ -171,3 +171,14 @@ html:not([data-futari=shiro]) .tonari{visibility:hidden}
 @media (min-width:700px) and (max-width:999px){:root{--s:min(calc((var(--W) - 76px)/6.3),calc(var(--H)*.1))}.kp1,.kp2,.kp3,.kp4,.kp-jim,.nisen,.soba,.hg,.hitori,.hk-reki{left:28px}.hg a>span{display:block;font-size:16px}.hg b{min-width:190px}.soba{font-size:18px}}
 @media (forced-colors:active){.hero{border-bottom:3px solid}.nisen{border-top:3px solid}}
 @media print{.hero{height:auto!important;color:#111!important}.hero *{position:static!important;color:#111!important}.kopi{font-size:30pt;height:auto}.kopi span{display:inline-block;margin:0}.nisen,.hs,.hitori{display:none!important}.ba,.wa,.hoka,.tanomu{display:block!important;margin:0!important;padding:6mm 0 0!important;background:none!important;color:#111!important;min-height:0!important}.tanomu *{color:#111!important;text-align:left}.wa-uri,.ba-dai,.kimeru,.ta-dai,.hi-uri{font-size:18pt!important;padding:0!important}.ba-hito>img{width:45mm}}
+/* メニューを開いたとき、「閉じる」を面の上に出す */
+html[data-menyu][data-p=index]:not([data-ten]) .ten{z-index:70}
+/* 題の最後の行に1字だけ残さない */
+.wa-uri,.m .oo a{text-wrap:balance;word-break:auto-phrase}
+/* 細いスマホ：説明の4行目が、下のリンクに重ならない */
+@media (max-width:374px){.soba{font-size:13px;line-height:1.6}}
+/* 縦のタブレットと横向きのスマホ：ひとことを、札の行から離す */
+@media (min-width:700px) and (max-width:999px){.hitori{top:calc(var(--hg) - var(--lh)*2 - 100px)}}
+@media (min-width:560px) and (max-height:559px){.hitori{left:auto;right:28px;top:calc(var(--hg) - 52px)}}
+/* 背の低いパソコンの画面：説明と下のリンク、左の実績と注の行を重ねない */
+@media (min-width:1000px) and (min-height:560px) and (max-height:690px){.soba{width:calc(var(--s)*7);font-size:14px;line-height:1.6}.hg{bottom:16px}.hk,.hk-reki{line-height:1.5}}

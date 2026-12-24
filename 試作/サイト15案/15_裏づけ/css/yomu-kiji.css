@@ -223,3 +223,5 @@
 .y-daichou .t-q{padding-left:22px} .y-daichou{box-shadow:-1px 1px 1px rgb(4 20 48/.12),-14px 18px 22px -10px rgb(4 20 48/.3)}
 .y-genin{padding:18px 0 20px} .y-genin-k span:first-child,.y-genin .y-kara{padding-left:22px} .y-genin>:is(p,figcaption):not(.y-genin-k){padding-left:22px}
 }
+/* 縦の題を、下の「N-3期」に重ねない */
+@media (max-width:1099px){.y-niki .y-tatedai{font-size:clamp(25px,min(6.6vw,5svh),54px)}}

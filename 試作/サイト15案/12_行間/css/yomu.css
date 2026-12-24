@@ -202,3 +202,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0} legend{padding:0;font-size:14p
   .nt tr,.sh tr,.lw li,.jn-t{break-inside:avoid} .nt tr.tsubu{height:auto!important;padding:11px 0 12px!important;border-color:var(--sen)!important} .nt tr.tsubu td>*:not(.g),.nt tr.tsubu th>*{opacity:1!important} .nt-dai{transform:none} .ko-t li,.ko-t li.toji{max-height:none!important} .ko-t li.toji p,.ko-t li.toji p *{height:auto!important;background:none!important;color:var(--moji)!important}
   .chu-naka{border:0!important;background:none!important;padding:0 0 3mm!important;height:auto!important} .ch .chu>summary{display:block;min-height:0} .ch .chu-naka>*{margin-left:0;padding:0!important} .nr-a{padding:0 0 4mm}
 }
+/* タブレットの幅：題を、右の決算月と大きな字に重ねない */
+@media (min-width:720px){.y-atama:has(>.e-sk)>.d-michi ol{max-width:calc(35vw - var(--fuchi) - 12px)}}
+@media (min-width:720px) and (max-width:1279px){.e-ac .d-dai{font-size:3.4vw;line-height:1.5}.e-sk .d-dai{font-size:min(3vw,28px)}}
+/* 見本の題：2つの言葉をつなげて読ませない */
+[data-p^="sample-"] h1.d-dai>.nb{display:block}

@@ -199,3 +199,5 @@
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(() => { if (ba && T && T.yoi) { for (const f in ASC) delete ASC[f]; narasu(); if (!iki()) egaku(); } });
   window.Negai = { F, T, kumu, tomeru: on => { tomete = on; if (!on) mawasu(); } };
 })();
+/* 文節で折れないブラウザでは、題を読点の後で折る */
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

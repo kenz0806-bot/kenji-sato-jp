@@ -380,6 +380,13 @@ html[data-p="index"] .ashi::before,html[data-p="index"] .ashi::after{display:non
   .shizuka .ipo .mezasu .nb:first-child{display:block}
 }
 
+/* 青空の濃い所でも読めるよう、下の文とリンクに白い地を敷く */
+.js:not(.shizuka) .gyomu .ninau{padding:5px 14px 6px;background:rgba(251,251,249,.8);text-shadow:none}
+.js:not(.shizuka) .gyomu>a{padding-inline:14px;background-color:rgba(251,251,249,.8);text-shadow:none}
+@media (max-width:767px){.js:not(.shizuka) .gyomu .ninau{right:auto}}
+/* 低い画面：書き出しを、ロゴの右へよける */
+@media (min-width:768px) and (max-height:500px){#top .kiri{left:calc(var(--yo) + 186px);top:32px}}
+
 /* ---------- 紙：点検の結果を1枚に ---------- */
 @media print{
   body>*:not(main),main>*:not(#tenken),.koshi,.utsusu,.tsugi,.yukisaki,.kakusu,#tenken .keireki{display:none!important}

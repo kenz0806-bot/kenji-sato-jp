@@ -614,3 +614,48 @@ footer.k-ashi a:hover{text-decoration-color:currentColor}
   [data-shizumu]{display:revert!important;content-visibility:visible!important}
 }
 [data-shizumu]{margin:0!important;padding:0!important;border:0!important;height:0;overflow:hidden}
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (max-width:760px){
+  .b-hyou :is(td,tbody th)[data-k]:not([data-k=""],:empty){display:flow-root;padding-left:111px}
+  .b-hyou :is(td,tbody th)[data-k]:not([data-k=""],:empty)::before{float:left;width:99px;margin-left:-111px}
+}
+@media (min-width:1280px){
+  .b-hyou thead th{white-space:nowrap}
+  .b-hyou tbody th{min-width:7.5em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+/* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
+@media (min-width:1000px) and (max-width:1279px){
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
+  .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
+  .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
+}
+
+/* 記事の日付を、途中で折らない（iPhoneなど） */
+.h-reki:has(time){white-space:nowrap}
+/* 列の多い表：タブレットの幅で、担当を細く折らない */
+@media screen and (min-width:761px) and (max-width:999px){
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:0 10px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
+  .b-hyou:has(thead th:nth-child(5)) :is(thead th,tbody td):first-child{white-space:nowrap}
+  .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
+}
+/* 工程表：1か月目から3か月目の帯 */
+.r-schedule.r-schedule{container-type:inline-size}
+.r-schedule.r-schedule>.b-kashira,.r-schedule.r-schedule>.b-dan>li{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:24px minmax(0,1fr) 40px repeat(3,clamp(38px,14%,130px))!important;grid-template-columns:24px minmax(0,1fr) 40px repeat(3,clamp(38px,calc(20cqw - 24px),220px))!important;gap:0 5px;align-items:center;justify-content:normal}
+.r-schedule.r-schedule>.b-kashira>span{flex:none;min-width:0;padding-left:0;padding-right:0;white-space:nowrap;font-size:12px;letter-spacing:0}
+.r-schedule.r-schedule>.b-dan>li{min-height:52px}
+.r-schedule.r-schedule>.b-dan>li>.k{display:contents}
+.r-schedule.r-schedule .k>*{grid-row:1;margin:0}
+.r-schedule.r-schedule .k-no{grid-column:1;min-width:0}
+.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-fuda{grid-column:3;justify-self:start}
+.r-schedule.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:2/-1}
+.r-schedule.r-schedule li:has(.k-no)>.k::after{content:"";grid-row:1;grid-column:4;border-top:8px solid}
+.r-schedule.r-schedule li:nth-child(1)>.k::after{grid-column:4/6}
+.r-schedule.r-schedule li:nth-child(4)>.k::after{grid-column:5}
+@container (max-width:370px){.r-schedule.r-schedule>.b-kashira,.r-schedule.r-schedule>.b-dan>li{grid-template-columns:18px minmax(0,1fr) 34px repeat(3,clamp(40px,calc(20cqw - 28px),42px))!important;gap:0 4px}.r-schedule.r-schedule>.b-kashira>span{font-size:11px}.r-schedule.r-schedule .k-dai{font-size:15px}}

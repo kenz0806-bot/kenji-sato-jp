@@ -78,3 +78,16 @@ html[data-p="candidate"] .m .d-dai .nb:first-child { display: block; }
 }
 @media print { .g-e, .g-heya, .g-dou .g-soko { display: none !important; } .m > .d-atama { min-height: 0; } .js .mokei, .mokei { display: block; position: static; width: auto; height: auto; } .mokei .mo-e { position: static; } }
 @media (forced-colors: active) { .g-e, .g-heya { display: none; } .m > .d-atama { grid-row: 1; } }
+/* 横1200px未満：題と文が、模型の壁にかからないように縮める */
+@media (min-width: 900px) and (max-width: 1199px) and (min-aspect-ratio: 1/1) {
+  .g-e .g-pc[data-e="services"] { scale: .52; } .g-e .g-pc[data-e="closing-improvement"] { scale: .8; transform-origin: 100% 50%; }
+  .g-e .g-pc[data-e="consolidated-closing"] { overflow: visible; scale: .66; transform-origin: 100% 50%; } .g-e .g-pc[data-e="ipo-preparation"] { scale: .72; }
+  .g-e .g-pc[data-e="internal-audit"] { scale: .8; } .g-e .g-pc[data-e="candidate"] { scale: .7; } .g-e .g-pc[data-e="ai"] { scale: .64; }
+  .g-e .g-pc[data-e="osaka"] { scale: .72; } .g-e .g-pc[data-e="lease-accounting"] { overflow: visible; scale: .7; transform-origin: 100% 0; } .g-e .g-pc[data-e="fraud-investigation"] { overflow: visible; translate: 6vw 0; }
+  .d-atama.g-k-f .g-moji { margin-block: calc(var(--shaku) * 1.5) auto; }
+}
+/* 縦長の画面：模型を寄せて縮め、題と文から離す */
+@media (min-width: 900px) and (max-width: 1199px) and (max-aspect-ratio: 1/1) {
+  .g-e .g-pc:is([data-e="services"], [data-e="closing-improvement"], [data-e="consolidated-closing"]) { overflow: visible; scale: .5; transform-origin: 100% 75%; }
+  .g-e .g-pc[data-e="internal-audit"] { scale: .74; } .g-e .g-pc[data-e="osaka"] { scale: .58; } .g-e .g-pc[data-e="candidate"] { scale: .56; } .g-e .g-pc[data-e="ai"] { scale: .53; }
+}

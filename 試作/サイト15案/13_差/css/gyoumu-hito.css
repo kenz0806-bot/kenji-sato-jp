@@ -51,3 +51,5 @@ html:is([data-p="about"], [data-p="profile"], [data-p="office"]) .atama .tobira 
 }
 @media (min-width: 1000px) and (max-width: 1279px) { .ab-shu { font-size: 34px; } }
 @media (max-width: 639px) { .cd-ji dd { font-size: min(6.8vw, 27px); white-space: nowrap; } }
+/* 暗い帯は、明るい頁でも墨の壁のまま（白い字が読める地） */
+.yuu, html:is([data-p="about"], [data-p="profile"], [data-p="office"]) .sd { --kabe-ji: var(--sumi-men); }

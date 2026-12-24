@@ -37,7 +37,7 @@
       hosoku(true);
     };
     // 遅い機械では、動いているあいだだけ粗く描く
-    const hosoku = on => { if (dan < 2 || arai === on) return; arai = on; m.bai(on ? Math.min(b, Math.sqrt(4.4e5 / (s.W * s.H))) : b); };
+    const hosoku = on => { if (dan < 2 || arai === on) return; arai = on; m.bai(on ? Math.min(b, Math.sqrt(4.4e5 / (s.W * s.H))) : b); m.egaku(); };
 
     const susumeru = dt => {
       let n = dt; const p = s.michi.splice(0);
@@ -168,3 +168,4 @@
   if (ugoku()) yaru(); else { R.dataset.mizu = 'nashi'; window.__ready = true; D.addEventListener('ks:ugoki', function f() { if (ugoku() && !minna.length) { D.removeEventListener('ks:ugoki', f); yaru(); } }); }
   if (soudan) new IntersectionObserver((v, io) => { if (v[v.length - 1].isIntersecting && ugoku()) { futatsume(); if (futari) io.disconnect(); } }, { rootMargin: '700px' }).observe(soudan);
 })();
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-yoin,.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length && !/grid|flex/.test(getComputedStyle(e).display)) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

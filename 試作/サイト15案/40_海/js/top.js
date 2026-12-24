@@ -220,3 +220,5 @@
     D.addEventListener('visibilitychange', hashiru); D.addEventListener('ks:ugoki', () => { osoi = false; oso = []; kiri(); }); kiri(); window.__ready = true; ji.then(() => { if (haba() !== h0) hakariNaosu(); });
   });
 })();
+/* 文節で折れないブラウザでは、題を読点の後で折る */
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

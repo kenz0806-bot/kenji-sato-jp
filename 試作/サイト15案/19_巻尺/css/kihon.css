@@ -283,3 +283,39 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
   .d-men{padding-top:0} .d-dai{font-size:24pt!important;line-height:1.35!important} .d-kazu .d-na{margin-left:0} .hk{margin:11mm 0 5mm!important;--haba:4!important;display:block!important} .hk .hg{width:auto!important;height:calc(var(--haba)*var(--hi))!important} .d-men .hk-su{display:none!important} .hg-fuda{left:auto!important;right:calc(100% + 2mm)!important} .hk-shiro{fill:#000} .hk-soko,.hk-kage,.hk-fuchi{display:none} .hg-ita{left:0;box-shadow:none;background:none;border:.3mm solid #000} [data-hk-hatta] .hg-ita>.hg-me{visibility:visible} .js [data-hk] :is(.hk-su,.hg-tsume){visibility:visible!important} .hg-kagi{display:none} .hg-tsume{width:.8mm} .hg-tsume::before{background:#000;box-shadow:none} .hg-tsumami{display:none}
   .d-ue{padding-top:2mm} .d-lead>p{font-size:12pt;line-height:1.7} .s2{margin-top:9mm!important} .s-midashi{font-size:15pt;line-height:1.5;break-after:avoid} .s-bangou{position:static;font-size:12pt} .s2>.s-midashi::before{height:1.6mm} .b-hyou,.b-zu,.b-dan>li,.b-dl>div,tr{break-inside:avoid} .b-hyou{overflow:visible} a{text-decoration:none!important} main a[data-soto]::after,main a[data-pdf]::after{display:none} .b-shutten a[data-soto]::after,.b-shutten a[data-pdf]::after{all:unset;content:"（" attr(href) "）";font-size:8pt;word-break:break-all} details::details-content{height:auto!important;content-visibility:visible!important} summary::before,summary::after{display:none!important}
 }
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (min-width:1280px){
+  .b-hyou thead th{white-space:nowrap}
+  .b-hyou tbody th{min-width:7.5em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+/* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
+@media (min-width:768px) and (max-width:1365px){
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
+  .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
+  .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
+}
+/* 主な支援の棒：タブレットの幅で、長い棒の右の「約11分」が画面の外に出ないように、1列に並べる */
+@media (min-width:768px) and (max-width:899px){.m .sv a{grid-template-columns:minmax(0,1fr)} .m .sv-ima{grid-row:auto;padding-bottom:6px} .m :is(.sv-hg,.sv-saki,.sv-sato){grid-column:1}}
+/* 代表ノートの一覧：細い画面で、題を語の途中で折らない */
+@media (max-width:767px){.m .r-index .s-dai{word-break:auto-phrase}}
+
+/* 記事の日付を、途中で折らない（iPhoneなど） */
+.h-reki:has(time){white-space:nowrap}
+/* 読む時間の棒が付いたリンク：題を1字ずつ折らず、棒を題の下に置く */
+.m .p-saki>a:has(>.yn){flex-wrap:wrap}
+/* 比べる表：タブレットの幅では、左の題の列を狭くして、短い答えを折らない */
+@media screen and (min-width:768px) and (max-width:1099px){
+  .m :is(.s-hoshou,.s-shodou) .b-hyou tbody th{width:auto;min-width:6.5em}
+  .m .s-hoshou .b-hyou tbody :is(th,td){padding-inline:12px 10px}
+  .m .s-hoshou .b-hyou td[data-k="保証"]{white-space:nowrap}
+  .m .s-shodou .b-hyou tbody td{padding-inline:16px}
+  .m .s-shodou .b-hyou tbody td:nth-child(2){width:46%}
+  .m .y-e.y-note{margin-bottom:320px!important}
+  .m .y-note>.n-yomi{left:0;right:24px;top:calc(var(--eh)*var(--hi) + 28px)}
+  .m .y-note .n-hito{max-width:none;min-height:0}
+}

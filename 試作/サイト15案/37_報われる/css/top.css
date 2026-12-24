@@ -63,3 +63,14 @@
 }
 .t-futatsu b{text-wrap:balance;word-break:auto-phrase}
 @media print{.t-hero{--e-men:#fff;--e-ji:#000}}
+
+/* 語の途中で折らず、読点で折る */
+@supports (word-break:auto-phrase){#about .t-ue,.t-yoin{word-break:keep-all}}
+/* 横向きのスマホ：文を語の途中で折らない。ボタンの下の角を、数字の足から離す */
+@media(min-width:821px) and (max-height:500px){.t-nani>p:first-child .nb{display:inline-block}.t-osu{margin-top:0}}
+/* 社外監査役の題を、どのブラウザでも読点で折る */
+#auditor .t-ue{font-size:min(clamp(1.875rem,4.4vw,4rem),(100vw - var(--x)*2)/12.1);max-width:11.8em;text-wrap:wrap}
+/* Firefoxでも、題を語の途中で折らず、読点で折る */
+@supports (-moz-appearance:none){.t-ue,.t-yoin,.t-futatsu b{word-break:keep-all}}
+/* 文節で折る指定が効かないブラウザでは、題を読点で折る */
+@supports not (word-break:auto-phrase){:is(.t-ue,.t-yoin,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}}

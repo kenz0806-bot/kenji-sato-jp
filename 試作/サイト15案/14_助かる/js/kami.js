@@ -192,7 +192,7 @@ void main(){ vec2 u=gl_FragCoord.xy/512.; float z=0.; const float N[8]=float[8](
   const junbi = () => {
     if (GL || dame) return !dame;
     try {
-      cv = D.createElement('canvas'); GL = cv.getContext('webgl2', { antialias: false, depth: false, stencil: false, alpha: false, powerPreference: 'default' });
+      cv = D.createElement('canvas'); GL = cv.getContext('webgl2', { antialias: false, depth: false, stencil: false, alpha: false, powerPreference: 'default', preserveDrawingBuffer: /apple/i.test(navigator.vendor) });
       if (!GL || !(GL.getExtension('EXT_color_buffer_float') || GL.getExtension('EXT_color_buffer_half_float'))) throw Error('nashi');
       const vs = '#version 300 es\nvoid main(){ gl_Position=vec4(vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.),0.,1.); }';
       prg.yaku = tsuku(vs, YAKU); prg.nuru = tsuku(vs, NURU); const me = tsuku(vs, ME.replace('SS', '.0046,.0044,.0042,.0044,.0056,.0066,.0060,.0040'));
@@ -211,14 +211,16 @@ void main(){ vec2 u=gl_FragCoord.xy/512.; float z=0.; const float N[8]=float[8](
   };
   let yaki = null;                                                       // いま焼いてある面と灯りの向き
   const hame = (u, i, t, n) => { if (u[n] == null) return; GL.activeTexture(GL.TEXTURE0 + i); GL.bindTexture(GL.TEXTURE_2D, t); GL.uniform1i(u[n], i); };
-  const egaku = (m, bai) => {
+  const kuroi = m => { if (m.iro.F[0] + m.iro.F[1] + m.iro.F[2] < .03) return false; const B = new Uint8Array(4); GL.readPixels(9, 9, 1, 1, GL.RGBA, GL.UNSIGNED_BYTE, B); return B[0] + B[1] + B[2] < 6; };   // まだ描けていない（真っ黒の）絵か
+  const egaku = (m, bai, sue) => {
     const w = Math.round(m.W * bai), h = Math.round(m.H * bai); if (!w || !h || !m.tex || GL.isContextLost()) return; oku(w, h);
     const V = m.V, c = Math.hypot(V[0], V[1]), meko = Math.round((.5 + .5 * kagiru((c / COT - 1) / 2.2, 0, 1)) * 20) / 20, l = c > .02 ? (m.l = [-V[0] / c, -V[1] / c]) : m.l, kagi = [m.no, m.han, bai, m.maze > .001 ? NaN : (l[0].toFixed(4) + l[1].toFixed(4)), m.ut < m.un ? NaN : 0, meko, m.yubi[2], m.sori.toFixed(2)].join();
     const kyotsu = (g) => { const u = g.u, f = (n, k, ...a) => u[n] != null && GL['uniform' + k + 'f'](u[n], ...a); GL.useProgram(g.p); GL.viewport(0, 0, w, h); f('u_ok', 2, m.W, m.H); f('u_tb', 2, m.B / m.w, m.B / m.h); f('u_B', 1, m.B); f('u_v', 2, V[0], V[1]); f('u_l', 2, l[0], l[1]); f('u_ten', 4, m.L[0], m.L[1], m.maze, 0); f('u_ut', 4, m.ut, m.un, Math.max(m.saidai, .01), 0); f('u_okure', 2, m.okure[0], m.okure[1]); f('u_yubi', 4, ...m.yubi); f('u_b', 1, bai); f('u_me', 1, m.me); f('u_meko', 1, meko); f('u_sori', 1, m.sori); return f; };
     if (kagi !== yaki || kagi.includes('NaN')) { GL.bindFramebuffer(GL.FRAMEBUFFER, fbo); kyotsu(prg.yaku); const u = prg.yaku.u; hame(u, 0, m.tex, 'u_t'); hame(u, 1, tM, 'u_m'); hame(u, 2, m.texU || tU0, 'u_u'); GL.drawArrays(GL.TRIANGLES, 0, 3); yaki = kagi; }
     GL.bindFramebuffer(GL.FRAMEBUFFER, null); const f = kyotsu(prg.nuru), u = prg.nuru.u, i = m.iro; hame(u, 3, t1, 'u_1'); hame(u, 4, t2, 'u_2'); f('u_F', 3, ...i.F); f('u_F0', 3, ...i.F0); f('u_A', 3, ...i.A); f('u_kurai', 3, ...i.K); f('u_ko', 4, i.ue, i.rm, i.ne, i.ts); f('u_fuchi', 4, ...m.fuchi); GL.drawArrays(GL.TRIANGLES, 0, 3);
+    if ((sue || !m.tatta) && kuroi(m)) { yaki = null; m.dame = (m.dame || 0) + 1; if (m.dame > 40) tomeru(m); return false; }
     if (m.cv.width !== w || m.cv.height !== h) { m.cv.width = w; m.cv.height = h; } m.c2.drawImage(cv, 0, cv.height - h, w, h, 0, 0, w, h);
-    if (!m.tatta) { m.tatta = true; m.ba.classList.add('tatta'); }
+    if (!m.tatta) { m.tatta = true; m.ba.classList.add('tatta'); } return true;
   };
 
   /* ---- 面の色 → 影・上面・ふち ---- */
@@ -254,7 +256,7 @@ void main(){ vec2 u=gl_FragCoord.xy/512.; float z=0.; const float N[8]=float[8](
   const tsukuru = el => {
     if (el._ka) return el._ka; const d = el.dataset, m = el._ka = { no: ++ban, han: 0, el, ba: d.ka === 'ba' && el.closest('.men') || el, W: 0, H: 0, maze: 0, mazeT: 0, L: [0, 0], LT: [0, 0], hayasa: 7.5, V: [0, 0], l: [-Math.SQRT1_2, -Math.SQRT1_2], muki: HI[d.muki] || HI.hidari, un: .6, ut: 1e3, okure: [0, 0], yubi: [0, 0, 0, 36], sori: +d.sori || 0, soriT: +d.sori || 0, me: (+d.me || 2) / 2, fuchi: (d.fuchi || '0 0 0 0').split(' ').map(Number), kaita: {}, t: 0, owari: false, mieru: false, shizuka: 0, okori: d.okori || 'hito', okuri: 0, saidai: 0 };
     if (!junbi()) { tomeru(m); return m; }
-    m.cv = D.createElement('canvas'); m.cv.setAttribute('aria-hidden', 'true'); m.cv.className = 'ka-e'; m.c2 = m.cv.getContext('2d', { alpha: false }); el.append(m.cv);
+    m.cv = D.createElement('canvas'); m.cv.setAttribute('aria-hidden', 'true'); m.cv.className = 'ka-e'; m.c2 = m.cv.getContext('2d'); el.append(m.cv);
     if (m.muki === HI.migi) m.l = [Math.SQRT1_2, -Math.SQRT1_2]; MEN.push(m); if (!kumu(m)) return m;
     if (m.okori === 'nashi' || !ugoki()) m.owari = true; if (m.okori === 'san' && !W.__manual) try { if (sessionStorage.getItem('ka-mita')) m.okori = 'hito'; sessionStorage.setItem('ka-mita', '1'); } catch (e) { /* しまえない設定でも動く */ }
     new IntersectionObserver(es => { m.mieru = es[es.length - 1].isIntersecting; m.ba.classList.toggle('soto', !m.mieru && !m.tatta); if (m.mieru) hashiru(); }, { rootMargin: '60px' }).observe(el);
@@ -265,7 +267,7 @@ void main(){ vec2 u=gl_FragCoord.xy/512.; float z=0.; const float N[8]=float[8](
   /* ---- 灯りの動き ---- */
   const takasa = { san: t => t < .2 ? 90 : t < .8 ? 1.8 + 88.2 * (1 - (t - .2) / .6) ** 2 : t < 3 ? 1.8 + 6.33 * (1 - (1 - (t - .8) / 2.2) ** 1.5) : 8.13, hito: t => t >= .6 ? 8.13 : 8.13 + 81.87 * (1 - t / .6) ** 3, nashi: () => 8.13 };
   const nagai = { san: 3, hito: .6, nashi: 0 };
-  let nibui = 0, hakari = [];                                            // 0〜2＝動いている間の細かさを落とす段、3＝灯りを追わせない
+  let osoi = 0, nibui = 0, hakari = [];                                            // 0〜2＝動いている間の細かさを落とす段、3＝灯りを追わせない
   const BAI = [1, .75, .55, .55], tomari = m => Math.min(nibui > 2 ? 1 : Math.max(devicePixelRatio || 1, 1.5), 2, Math.sqrt(4e6 / (m.W * m.H)));
   const susumu = (m, dt, kaku = true) => {                               // 1コマ。まだ動いていれば true
     if (m.shinda || !m.b) return false; let ugoku = false; const ok = ugoki(), k = (r, s) => 1 - Math.exp(-dt * r * (s || 1));
@@ -281,11 +283,11 @@ void main(){ vec2 u=gl_FragCoord.xy/512.; float z=0.; const float N[8]=float[8](
     if (m.yt > 0) { m.yt = Math.max(0, m.yt - dt / .9); m.yubi[2] = 2 * m.yt * m.yt; ugoku = true; }
     if (Math.abs(m.soriT - m.sori) > .02) { m.sori = ok ? m.sori + (m.soriT - m.sori) * k(8) : m.soriT; ugoku = true; } else m.sori = m.soriT;
     if (ugoku) { m.shizuka = 0; if (kaku) egaku(m, m.owari && (m.maze > 0 || m.mazeT > 0) ? BAI[nibui] : m.owari ? Math.min(1.5, tomari(m)) : tomari(m)); return true; }
-    if (m.shizuka < 0) return false; m.shizuka += dt; if (m.shizuka < .12 && ok && m.tatta) return true; if (kaku) { egaku(m, tomari(m)); m.shizuka = -1; } return false;
+    if (m.shizuka < 0) return false; m.shizuka += dt; if (m.shizuka < .12 && ok && m.tatta) return true; if (kaku) { if (egaku(m, tomari(m), true) === false && !m.shinda) { m.shizuka = 0; return true; } m.shizuka = -1; } return false;
   };
   let raf = 0, mae = 0, noro = 0;
   const koma = now => {
-    raf = 0; const dt = Math.min(Math.max((now - mae) / 1000, 0), .05), rk = now - mae; mae = now; let mada = false, ou = false; if (D.hidden || W.__manual) return;
+    raf = 0; const rk = now - mae; osoi = rk > 90 ? osoi + 1 : 0; const dt = Math.min(Math.max(rk / 1000, 0), osoi > 1 ? .3 : .05); mae = now; let mada = false, ou = false; if (D.hidden || W.__manual) return;
     noro = rk > 110 && rk < 4000 ? noro + 1 : 0; if (noro === 2) { nibui = 3; MEN.forEach(m => { m.owari = true; }); }                              // 遅い機械では、止まった絵だけにする
     for (const m of MEN) if (m.mieru || m.kieru != null) { if (susumu(m, dt)) mada = true; if (m.maze > .01) ou = true; }
     if (ou && rk < 400) { hakari.push(rk); if (hakari.length === 9) { hakari.shift(); if (hakari.reduce((a, b) => a + b) / 8 > 24 && nibui < 3) nibui++; hakari = []; } }

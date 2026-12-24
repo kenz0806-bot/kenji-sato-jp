@@ -87,3 +87,5 @@
     mai.addEventListener('click', e => { if (e.target === mai) mai.close(); }); mai.addEventListener('close', () => osu.focus({ preventScroll: true }));
   }
 })();
+/* 文節で折れないブラウザでは、題を読点の後で折る */
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

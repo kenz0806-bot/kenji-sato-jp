@@ -226,7 +226,7 @@ export function mado(host, opt = {}) {
   }, opt);
   let shinda = false;
   const cv = document.createElement('canvas'); cv.className = 'mado'; cv.setAttribute('aria-hidden', 'true'); cv.style.visibility = 'hidden'; // はじめの1枚が描けるまでは見せない
-  const gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!O.nokosu });
+  const gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!O.nokosu || /apple/i.test(navigator.vendor) }); // Safari系は、描いた絵を残さないと黒くなる
   if (!gl) return null;
   const na = gl.getExtension('WEBGL_debug_renderer_info'), nashi = !O.matsu && /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(na ? na.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); // 絵の部品が無い機械か（会社の仮想の画面など）。描きはじめる前に聞く
   host.prepend(cv);

@@ -127,3 +127,49 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
 /* 列の多い小さな表：見出しの語を、途中で折らない */
 .b-kashira:has(>span:nth-child(5)){display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:.8125rem}
 .b-kashira:has(>span:nth-child(5))>span{white-space:nowrap}
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (max-width:700px){.b-hyou:has(td[data-k]) caption{display:block}}
+@media (max-width:560px){.b-dl>div{grid-template-columns:6.2em minmax(0,1fr)}.b-dl dt{word-break:auto-phrase;overflow-wrap:anywhere}[data-p=services] #handling .b-dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1280px){
+  .b-hyou thead th{white-space:nowrap}
+  .b-hyou tbody th{min-width:7.5em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+.b-hyou caption{text-align:left;font-weight:700;padding-bottom:10px}
+/* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
+@media (min-width:701px) and (max-width:1279px){
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
+  .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
+  .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
+}
+/* 工程表：1か月目から3か月目の帯 */
+.r-schedule.r-schedule{container-type:inline-size}
+.r-schedule.r-schedule>.b-kashira,.r-schedule.r-schedule>.b-dan>li{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:24px minmax(0,1fr) 40px repeat(3,clamp(38px,14%,130px))!important;grid-template-columns:24px minmax(0,1fr) 40px repeat(3,clamp(38px,calc(20cqw - 24px),220px))!important;gap:0 5px;align-items:center;justify-content:normal}
+.r-schedule.r-schedule>.b-kashira>span{flex:none;min-width:0;padding-left:0;padding-right:0;white-space:nowrap;font-size:12px;letter-spacing:0}
+.r-schedule.r-schedule>.b-dan>li{min-height:52px}
+.r-schedule.r-schedule>.b-dan>li>.k{display:contents}
+.r-schedule.r-schedule .k>*{grid-row:1;margin:0}
+.r-schedule.r-schedule .k-no{grid-column:1;min-width:0}
+.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-fuda{grid-column:3;justify-self:start}
+.r-schedule.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:2/-1}
+.r-schedule.r-schedule li:has(.k-no)>.k::after{content:"";grid-row:1;grid-column:4;border-top:8px solid}
+.r-schedule.r-schedule li:nth-child(1)>.k::after{grid-column:4/6}
+.r-schedule.r-schedule li:nth-child(4)>.k::after{grid-column:5}
+@container (max-width:370px){.r-schedule.r-schedule>.b-kashira,.r-schedule.r-schedule>.b-dan>li{grid-template-columns:18px minmax(0,1fr) 34px repeat(3,clamp(40px,calc(20cqw - 28px),42px))!important;gap:0 4px}.r-schedule.r-schedule>.b-kashira>span{font-size:11px}.r-schedule.r-schedule .k-dai{font-size:15px}}
+.h-reki:has(time){white-space:nowrap}
+/* PDFの札を、欄いっぱいに引き伸ばさない */
+.b-saki a[data-pdf]::after{justify-self:start;margin:4px 0 0}
+/* 前に「PDF」の札がある行は、後ろの札を出さない */
+a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}
+/* 見出しのない節と、節の中の小さな節も、本文の列にそろえる */
+@media (min-width:1080px){.s2>:is(.s-naka,.s3){grid-column:2}}.s2>.s3{margin-top:clamp(40px,4vw,60px)}
+/* 表の左の見出しを、語の途中で折らない */
+.b-dl dt{word-break:auto-phrase;text-wrap:balance}
+@media (max-width:560px){.b-dl>div{grid-template-columns:6.5em minmax(0,1fr)}.b-dl dt{font-size:.9375rem;line-height:2.145}}
+/* 名がカードごとに付いている並びでは、列の合わない見出しの行を見せない */
+.b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

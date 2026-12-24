@@ -111,7 +111,7 @@ void main(){
 
   // ── 描く道具。1つの canvas に1つ ──
   const tsukuru = cv => {
-    const gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) return null;
+    const gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: /apple/i.test(navigator.vendor) }); if (!gl) return null;
     const heikou = gl.getExtension('KHR_parallel_shader_compile');
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
     const pr = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); return { p, u: {} }; };

@@ -104,3 +104,5 @@ html:not(.mizu) .t-riku{background:var(--kami);padding-top:22px}
   .t-sub{font-size:14px;line-height:1.75}
 }
 @media print{.t-ue{height:auto}.t-men{position:static;height:auto;min-height:0;background:none;color:#000}.t-dai,.t-sub,.t-riku,.t-mine li,.t-kaku{position:static;max-width:none;text-shadow:none!important;transform:none;color:#000;opacity:1!important}.t-shima canvas{display:none}}
+/* 低い画面（横にしたスマートフォンなど）：峰の名どうしが重ならないように、縦の間をあける */
+@media (min-width:761px) and (max-height:540px){.t-mine li{top:calc(var(--y)*5.4px)}}

@@ -221,3 +221,37 @@ html:has(#menyu:target) .skip { left: auto; right: var(--x0); top: calc((var(--a
 :where(.d-hon, .d-lead) :is(p, dd, dt, .b-ul > li, .b-ol > li) > a[data-ts]:only-child:not([class]) { display: inline }
 /* 「はじめまして。」の札：飾りの輪は使わず、写真と名前だけにする */
 .r-card>svg{display:none}
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (max-width:699px){.b-hyou:has(td[data-k]) caption{display:block}}
+@media (min-width:1280px){
+  .b-hyou thead th{white-space:nowrap}
+  .b-hyou tbody th{min-width:7.5em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+/* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
+@media (min-width:700px) and (max-width:1279px){
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
+  .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
+  .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
+}
+/* 名がカードごとに付いている並びでは、列の合わない見出しの行を見せない */
+.b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 工程表：1か月目から3か月目の帯 */
+.r-schedule.r-schedule>.b-kashira{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px 0}
+.r-schedule.r-schedule>.b-kashira>span{flex:none;min-width:0;white-space:nowrap;font-size:13px;letter-spacing:0}
+.r-schedule.r-schedule>.b-dan>li{position:relative}
+.r-schedule.r-schedule>.b-dan>li>.k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.r-schedule.r-schedule .k>*{margin:0}
+.r-schedule.r-schedule .k-no{min-width:0}
+.r-schedule.r-schedule .k-dai{word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule>.b-dan>li:has(.k-no){padding-bottom:34px}
+.r-schedule.r-schedule>.b-dan>li:has(.k-no)::after{content:"";display:block;position:absolute;left:0;right:auto;top:auto;bottom:14px;width:33.33%;height:0;margin:0;background:none;border:0;border-top:8px solid;transform:none}
+.r-schedule.r-schedule>.b-dan>li:nth-child(1)::after{width:66.66%}
+.r-schedule.r-schedule>.b-dan>li:nth-child(4)::after{left:33.33%}
+.h-reki:has(time){white-space:nowrap}
+/* 前に「PDF」の札がある行は、後ろの札を出さない */
+a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}

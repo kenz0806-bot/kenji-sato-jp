@@ -58,3 +58,4 @@
   const naosu = () => { if (!b || !H.classList.contains('gl')) return; ki.forEach(e => { e.style.top = ''; }); b.awaseru(bai(maku)); hakaru(); if (!maku) kaku(null, s, 1); };
   new ResizeObserver(naosu).observe(H); if (document.fonts) document.fonts.ready.then(naosu);
 })();
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-yoin,.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length && !/grid|flex/.test(getComputedStyle(e).display)) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

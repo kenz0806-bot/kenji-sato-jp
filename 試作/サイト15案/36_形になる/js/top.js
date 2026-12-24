@@ -64,3 +64,4 @@
   const moji = D.fonts ? D.fonts.load('800 99px "LINE Seed JP"', 'ひと言が、形になる。').catch(() => {}) : 0;
   Promise.race([moji, new Promise(r => setTimeout(r, Math.max(0, 900 - performance.now())))]).then(() => { if (!R.dataset.maku) return; const T1 = Math.max(UTSU, performance.now() + 300); hajimeru(T1, Math.max(500, HYOU + UTSU - T1)); });
 })();
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-yoin,.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length && !/grid|flex/.test(getComputedStyle(e).display)) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

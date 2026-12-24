@@ -65,13 +65,15 @@ function koyomi(n, shigoto, hajime) {
   const { m, d, w } = bun(n), yasu = yasumi(n) && !shigoto;
   return { na: iso(n) + (shigoto || ''), ao: !!shigoto, suru(c, W, H) {
     const p = kabeBan.d, hiroi = W > 104 * p, fs = Math.min(H * 0.45, W * 0.5), s = Math.min(14 * p, W * 0.17), x = W * 0.075;
-    c.globalAlpha = yasu ? 0.3 : 1; c.textAlign = 'center'; c.font = `700 ${fs}px ${EN}`; c.fillText(d, W / 2, H / 2 + fs * 0.363);
+    const g = shigoto && hiroi ? ([...shigoto].length > 8 ? shigoto.match(/^(.+?[のにを])(.+)$/).slice(1) : [shigoto]) : [];
+    const ue = g.length ? H * 0.965 - s * 0.2 - (g.length - 1) * s * 1.12 - s * 1.05 : H;       // 仕事の名の上の端。低い画面では、数字をその上へ寄せる
+    c.globalAlpha = yasu ? 0.3 : 1; c.textAlign = 'center'; c.font = `700 ${fs}px ${EN}`; c.fillText(d, W / 2, Math.min(H / 2 + fs * 0.363, ue));
     c.globalAlpha = yasu ? 0.3 : 0.75; c.font = `700 ${s}px ${JP}`;
     if (hiroi) { c.textAlign = 'right'; c.fillText(YOBI[w], W - x, H * 0.045 + s); }
     if (hajime || d === 1) { c.textAlign = 'left'; c.globalAlpha = 1; c.fillText(m + '月', x, H * 0.045 + s); }
-    if (shigoto && hiroi) {
+    if (g.length) {
       c.textAlign = 'center'; c.globalAlpha = 1; c.font = `700 ${s * 0.93}px ${JP}`;
-      const g = [...shigoto].length > 8 ? shigoto.match(/^(.+?[のにを])(.+)$/).slice(1) : [shigoto]; g.forEach((t, i) => c.fillText(t, W / 2, H * 0.965 - s * 0.2 - (g.length - 1 - i) * s * 1.12));
+      g.forEach((t, i) => c.fillText(t, W / 2, H * 0.965 - s * 0.2 - (g.length - 1 - i) * s * 1.12));
     }
   } };
 }
@@ -426,6 +428,8 @@ async function maku() {
 }
 
 function start(data) {
+  html.classList.add('js'); if (!herasu) html.classList.add('ugoku');      // 読み込みが遅れて、先に「JSなし」の見た目へ戻っていても、ここで元へ戻す（頭の帯が白く抜けるのを防ぐ）
+  window.__ready = true;
   Object.assign(state, data?.state || {});
   const r = $(`[name=tsuki][value="${state.tsuki}"]`); if (r) r.checked = true;
   maku().finally(() => { window.__ready = true; });

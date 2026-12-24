@@ -131,3 +131,6 @@
 /* ご相談の例：文は、すぐ上の「いま」にある */
 .t-rei-dai{display:none}
 .t-rei-fuda{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--toki-ko);text-underline-offset:.36em}
+/* 最初の画面の名乗り：語の途中で折らない */
+.t-sanbon a{white-space:nowrap}
+@media screen and (max-width:899px){.t-keireki .nb{word-break:keep-all}.t-keireki .ow{display:inline-block}}

@@ -52,3 +52,22 @@ p.y-han{display:none} li.y-han{grid-template-columns:minmax(0,1fr);padding:calc(
 /* 画面の幅ごとの、字の置き方 */
 @media (max-width:1179px){.z-nittei.z-nittei .k-toki{order:-2}.z-nittei.z-nittei .k-soe{order:-1}.z-nittei.z-nittei .k-dai{flex-basis:100%;line-height:30px}.z-nittei.z-nittei .omo .k-fuda{margin-top:8px}}
 @media (min-width:1180px){.y-to.to-journal .y-lead{max-width:calc(18 * var(--m))}.y-note .s-naka>.b-shutten~.b-shutten{margin-top:calc(.4 * var(--m))!important}.y-note .s-naka>.b-toi~.b-shutten{float:none;width:auto;margin:calc(.75 * var(--m)) 0 0!important}}
+@media (min-width:720px){
+  .k-dan .t-naka .b-dl.k-yoko{display:block;width:auto}
+  .k-dan .t-naka .b-dl.k-yoko>div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:0 var(--m);padding:calc(.75 * var(--m)) 0}
+  .k-dan .t-naka .b-dl.k-yoko dt{margin:0;font-size:1.05em!important;word-break:auto-phrase}
+}
+/* 題を1行のまま（折れると、下の図の字に重なる） */
+@media (min-width:1180px){.y-to.to-close-faster .d-dai{white-space:nowrap}}
+/* 日付と日付の間を空ける */
+@media (min-width:1180px){.y-to .h-reki br+time{margin-left:1em}}
+/* 右の縦線を、前書きの字に重ねない */
+@media (min-width:1180px){.y-note.yp-close-faster .y-lead{width:calc(42 * var(--m))}}
+/* 細い画面の適用時期の図：年度末の縦線を、案の行の字の手前で止め、題との間を空ける */
+@media (max-width:719px){.z-jiku .v15{height:calc(8.4 * var(--u))!important}.z-jiku .z-dai{--ys:-1!important}figure.z-jiku .z-oo{line-height:calc(1.6 * var(--m))}}
+/* 細い画面：題の1行目を、画面の中に収める */
+@media (max-width:719px){.y .to-accounting-changes-2027 .d-dai>.nb:first-child{font-size:1.38em}}
+/* 印を付ける表：タブレットの幅では、印の列を狭くして、左の題を折らない */
+@media screen and (min-width:720px) and (max-width:1179px){.y .y-han{grid-template-columns:minmax(0,1fr) repeat(3,calc(8.5 * var(--m)))}.y li.y-han>p{word-break:auto-phrase;overflow-wrap:break-word}}
+/* 題を2行に収める（図の札に重ねない） */
+@media (min-width:1000px){.y-to.to-closing-outsourcing .d-dai{--k:3.5}}

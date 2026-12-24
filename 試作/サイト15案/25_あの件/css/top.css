@@ -29,7 +29,7 @@
 .t-hero .t-nani li a[data-p]:hover{background-position:100% 50%;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em}
 .t-osu .bo{flex:1 0 auto}
 
-@media(min-width:1081px){
+@media(min-width:1081px),(min-width:900px) and (min-height:600px) and (orientation:landscape){
 .t-hero{--u:min(100vw/1440,(100svh - 72px)/828);--w:calc(var(--u)*100);--k0:1.952;--k1:1.3936;grid-template-columns:calc(var(--u)*950) minmax(0,calc(var(--u)*480));padding:72px var(--x) calc(var(--u)*64)}
 .t-dai{height:calc(var(--u)*764)}
 .t-mei{top:calc(var(--u)*764 + 14px)}
@@ -46,7 +46,7 @@
 .t-nani ul+p{margin-top:calc(var(--u)*30)}
 .t-osu{margin-top:auto}.t-osu .bo{min-height:64px}
 }
-@media(max-width:1080px){
+@media(max-width:899.98px),(max-width:1080px) and (max-height:599.98px),(max-width:1080px) and (orientation:portrait){
 .t-hero{--u:min((100vw - 2*var(--x))/350,max(1px,(100svh - 60px)/560));--w:calc(var(--u)*37.125);--k0:1.74;--k1:1.177;padding:60px var(--x) 28px;align-content:start}
 .t-dai{height:calc(var(--u)*316 + 34px)}
 .t-mei{top:calc(var(--u)*316 + 12px);font-size:.8125rem}
@@ -70,3 +70,7 @@
 
 /* 相談の欄が、幅の広い書体で横へはみ出さないように */
 .t-soudan form{grid-template-columns:minmax(0,1fr)}.t-soudan input{width:100%;min-width:0}
+/* 横長のタブレット：右の列の、経歴とボタンのあいだを空ける */
+@media(min-width:900px) and (max-width:1080px) and (min-height:600px) and (orientation:landscape){.t-osu{padding-top:16px}}
+/* 文節で折る指定が効かないブラウザでは、題を読点で折る */
+@supports not (word-break:auto-phrase){:is(.t-ue,.t-yoin,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}@media(max-width:560px){#auditor .t-ue{font-size:min(1.875rem,7vw)}}}

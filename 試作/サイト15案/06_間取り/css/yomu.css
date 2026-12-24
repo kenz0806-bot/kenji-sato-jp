@@ -74,3 +74,16 @@ html:not(.y-egaku) .y-mo { pointer-events: none !important; }
 .y-kiso { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0 0 8px; } .y-kiso li { line-height: 1.6; } .y-kiso li:nth-child(1) { grid-area: 2 / 2 / 3 / 5; padding-top: 4px; } .y-kiso li:nth-child(1)::before { content: "↑"; content: "↑" / ""; margin-right: .4em; } .y-kiso li:nth-child(2) { grid-area: 1 / 4; padding: 10px 4px 0 10px; text-wrap: balance; } .y-kiso li:nth-child(3) { grid-area: 1 / 2 / 2 / 4; font-weight: 700; text-align: center; } .y-kiso li:nth-child(3)::before { content: ""; display: block; height: 8px; margin: 0 1px 2px; border: 1.5px solid var(--sumi); border-top: 0; }
 /* 表の字を、ことばの切れ目で折る */
 .y-dl dd { word-break: auto-phrase; } .m-jiku .y-dl dd > small { display: block; margin-left: 0 !important; } .m-jiku .y-dl dt { white-space: nowrap; letter-spacing: -.01em; }
+
+/* ── 表と組の、せまい所の手直し ── */
+.y-hikaku tbody th{white-space:nowrap}
+/* 題と文が、図の壁にかからない大きさに */
+@media screen and (min-width: 900px) { html .m .y-kabe .d-dai { font-size: min(calc(var(--shaku) * 4.5), 5vw); } }
+@media screen and (min-width: 900px) and (max-width: 1199px) { .y-kabe .y-shu p { font-size: 18px; } }
+/* 題の終わりが、図の中の字につかないように */
+@media screen and (min-width: 900px) { html .m .y-zumen .d-dai { font-size: min(calc(var(--shaku) * 3), 3.3vw); } }
+@media screen and (min-width: 900px) and (max-width: 1199px) { html .m .y-zumen .d-dai { font-size: 3vw; } .y-zumen .d-michi { max-width: 30vw; margin-bottom: -22px; } }
+/* 模型を、文と画面の端に重ねない */
+@media (min-width: 1000px) { [data-p="ipo-audit-prep"] .y-obi .y-mo .y-waku { inset: 48% -1vw 9% -5vw; } .y-gan .y-mo .y-waku { inset: calc(var(--ue) + var(--han) + var(--shaku) * 4) 4vw calc(var(--shaku) * -1) 0; } .y-hashi .y-mo .y-waku { inset: calc(var(--ue) + var(--shaku) * 14) -.5vw 19.5% 34vw; } }
+/* 模型を、文と画面の端に重ねない（少し狭いパソコン） */
+@media (min-width: 1000px) and (max-width: 1299px) { [data-p="ipo-audit-prep"] .y-obi .y-mo .y-waku { inset: 54% 3vw 7% -3vw; } .y-gan .y-mo .y-waku { inset: calc(var(--ue) + var(--han) + var(--shaku) * 7) 6vw calc(var(--shaku) * -1.5) 0; } }

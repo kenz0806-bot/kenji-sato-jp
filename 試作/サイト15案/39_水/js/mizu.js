@@ -11,7 +11,7 @@
    m.i                                 見え方の数 */
 window.Mizu = canvas => {
   'use strict';
-  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: /apple/i.test(navigator.vendor) });
   if (!gl) return null;
   const F32 = !!gl.getExtension('EXT_color_buffer_float');
   if (!F32 && !gl.getExtension('EXT_color_buffer_half_float')) return null;

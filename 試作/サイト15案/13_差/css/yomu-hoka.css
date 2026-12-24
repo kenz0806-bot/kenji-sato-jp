@@ -90,3 +90,5 @@ html:not(.js) .js-dake { display: none !important; } .jn-hon { margin-top: 36px;
   .ya .d-dai, .ya-iku { grid-row: auto; } .ya .ya-zu { grid-row: auto; }
   .sm-sagasu { display: block; } .sm-sagasu input { width: 100%; } .sm .sm-obi { display: block; grid-row: 1 / 2 !important; bottom: -4px; left: auto !important; right: 0; width: 26px !important; } .sm .hk.g { right: 12px; }
 }
+/* タブレットの幅：題の頭の字を、色の帯の中に置く */
+@media (min-width:500px) and (max-width:999px){.jn-t{padding-left:calc(9vw - 10px)}}

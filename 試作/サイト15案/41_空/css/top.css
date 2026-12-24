@@ -39,3 +39,7 @@ html.js[data-p=index]{background:var(--kumo,#EEF2F5)}[data-p=index] body{backgro
 .t-owari{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px var(--x) clamp(56px,9vh,110px);color:var(--e-ji)}.t-owari .t-yoin{margin:0}[data-p=index] .z{background-color:var(--ashi)}
 html:not(.js) .t-e{display:none}html:not(.js)[data-p=index] .a{position:absolute}@media(prefers-reduced-motion:reduce){.t-e{display:none}}[data-ugoki=tomeru] .t-e{display:none}
 @media print{.sora,.t-e,.t-ko,.t-hi,.t-toki,.t-hitokoto,.mado,.h-aki,.y-hyou b,.t-owari{display:none!important}.t-hero{min-height:0;padding:0 var(--x) 24px;display:block}.t-osu .bo{--bo:none!important;--bo-ji:#10233A!important;padding:0}.koyomi svg{max-width:150mm}.koyomi,#about{break-inside:avoid}.t-waza{padding-block:7mm}.t-waza :is(h2,h3){break-after:avoid}}
+/* 一覧の説明を、語の途中で折らない */
+.t-futatsu a{word-break:auto-phrase}
+/* 文節で折れないブラウザでは、題を読点の後で折る */
+@supports not (word-break:auto-phrase){:is(.t-ue,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}@media(max-width:560px){#auditor .t-ue{font-size:min(1.875rem,7vw)}}}

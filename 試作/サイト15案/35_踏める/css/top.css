@@ -67,3 +67,11 @@ html.js .r[data-e="matsu"] .r-ji{visibility:hidden}
 @keyframes nobiru{from{stroke-dashoffset:282}}
 /* 頭にロゴ（事務所名入り）があるので、低い画面では題の下の名前を見た目から外す */
 @media (max-width:719px) and (max-height:760px){.r-na{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+/* 背の低いスマホと横向きのスマホ：上の説明を、大きな字に重ねない。右の文も切らない */
+@media (max-width:719px) and (max-height:760px){.r-hito{line-height:1.4}}
+@media (min-width:760px) and (max-width:1000px) and (min-aspect-ratio:1/1){
+  .r-kopi{top:calc(var(--uy)*122 + 13px)}
+  .r-na,.r-nani{font-size:12px}.r-nani{left:calc(var(--ux)*72 + 12px*26.4)}
+}
+/* 背の低い画面：下の帯の経歴の3行目を、画面の端で切らない */
+@media (min-width:760px) and (min-aspect-ratio:1/1) and (max-height:800px){.r-hidari{top:calc(var(--uy)*7);line-height:1.25}.r-shimei{line-height:1.25}.r-reki{line-height:1.4}}

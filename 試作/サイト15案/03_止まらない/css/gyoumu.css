@@ -52,3 +52,11 @@ html:not(.js) [data-jsdake]{display:none}
 }
 @media print{.g-osu,.g-okuri,[data-jsdake],.g-dou form{display:none!important}.m .g-zen{margin:0!important;padding:var(--m2) 0!important;background:none!important;color:#000!important}}
 @media (forced-colors:active){.g-osu[aria-pressed=true],.m .g-okuri a,.g-men{forced-color-adjust:none;background:CanvasText!important;color:Canvas!important}}
+@media screen and (max-width:759px){
+  #assurance .b-hyou tbody tr:last-child{padding:12px 12px 14px;background:var(--ji)}
+}
+/* 段階の図の大きな字と枠は、その段階だけに。中の分担の図と、下の折りたたみの題は、ふつうの大きさにする */
+#audit-scope .b-toi .k-dai{margin-bottom:0;font-size:inherit;line-height:inherit;letter-spacing:-.01em}
+#audit-scope .r-handoff .b-dan{display:block;padding:0;border:0}
+#audit-scope .r-handoff .b-dan>li{padding:var(--m1) 0;border-top:3px solid var(--ji)}
+#audit-scope .r-handoff .k-dai{margin-bottom:0;font-size:var(--s4);line-height:1.5;letter-spacing:-.01em}

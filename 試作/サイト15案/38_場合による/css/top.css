@@ -110,3 +110,21 @@ html:not([data-okutta],[data-menyu]) .a-hiraku{background:#fff;box-shadow:-6px 0
 
 .t-soudan form{grid-template-columns:minmax(0,1fr)}.t-soudan input{min-width:0;width:100%}
 :is(#about,#contact) .t-ue{font-size:clamp(1.75rem,min(8.2vw,1.2rem + 2.6vw),4rem);word-break:keep-all}
+
+/* せまいパソコン幅と、横向きのスマホ：窓のボタンと下の段の文を、はみ出させない・重ねない */
+.t-mado-dai>span:first-child{word-break:keep-all}
+@media(max-width:900px){.t-mado-dai>span:first-child{display:block;max-width:8.5em}}
+@media(min-width:821px) and (max-width:1080px){.t-mado{margin-block:10px}.t-mado-dai{gap:8px;padding-inline:10px;font-size:12px}.t-mado-toi{font-size:14px}.t-mado-osu button{flex:0 1 112px;min-width:0}}
+@media(min-width:821px) and (max-width:1000px){.t-nani>p:first-child{width:calc(var(--kx) - var(--x) - var(--u)*48 - 292px)}}
+/* 縦の画面：すぐ上の札の高さに合わせて、窓を下げる */
+@media(max-width:820px){.t-mado{margin-top:calc(24px + var(--u)*42)}}
+/* 記事の題の最後の1字だけが、次の行に残らないように */
+.t-futatsu b{text-wrap:balance;word-break:auto-phrase}
+/* 社外監査役の題を、どのブラウザでも読点で折る */
+#auditor .t-ue{font-size:min(clamp(1.875rem,4.4vw,4rem),(100vw - var(--x)*2)/12.1);max-width:11.9em;text-wrap:wrap}
+/* 題の1行目：かっこの詰めを、どのブラウザでも同じ幅にする（右端で切れないように） */
+.t-copy>.nb:first-child{font-feature-settings:"palt"}
+/* Firefoxでも、題を語の途中で折らず、読点で折る */
+@supports (-moz-appearance:none){.t-ue,.t-yoin,.t-futatsu b{word-break:keep-all}}
+/* 文節で折る指定が効かないブラウザでは、題を読点で折る */
+@supports not (word-break:auto-phrase){:is(.t-ue,.t-yoin,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}}

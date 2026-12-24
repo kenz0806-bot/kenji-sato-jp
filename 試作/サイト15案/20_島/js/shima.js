@@ -260,7 +260,7 @@
      返り { mizu(w,{ms}), ima(), fureru(名,x,y,深さ,広さ), hanasu(名), chikei, mine, hakarinaosu(), yameru() } */
   function oku(host, o) {
     o = o || {}; var d = document, cv = d.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); cv.className = 'shima-e';
-    var gl = null; try { gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: !!o.nokosu, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+    var gl = null; try { gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: !!o.nokosu || /apple/i.test(navigator.vendor), powerPreference: 'low-power' }); } catch (e) { gl = null; }
     var ugoki = function () { return window.KS ? KS.ugoki() : !matchMedia('(prefers-reduced-motion: reduce)').matches; };
     var T = null, W = 0, H = 0, D = 1, p1, p2, p3, tx = {}, fb, w = o.w0 === undefined || !ugoki() ? o.w : o.w0, v = 0, mokuhyo = w, toki = null, ka = 0, va = 0, P = {}, yogore = true, mieru = true, ikiteru = true, hayasa = 0;
     var me = { host: host, canvas: cv, chikei: null, mine: [], oka: [] };

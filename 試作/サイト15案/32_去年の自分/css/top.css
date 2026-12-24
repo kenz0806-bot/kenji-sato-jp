@@ -101,3 +101,15 @@ html[data-ks-tomeru] .t-hero *{animation:none!important}
 #works .t-waza h3{order:-2;padding:22px 22px 10px;background:#D8D0B5}#works dl>div:first-child{order:-1;margin:0;padding:0 22px 22px;background:#D8D0B5}
 #works .t-waza :is(.t-ue,.t-uebun,.t-iku,.t-rei){margin-inline:22px}#works .t-waza .t-ue{padding-top:26px}#works dl>div+div{padding-inline:22px;margin:18px 0 0}#works .t-waza .t-iku{margin-top:12px}
 }
+
+/* 次の見出しを、紙の影から離す */
+#works>.t-hoka{margin-top:clamp(56px,6vw,88px)}
+/* 題の最後の1〜2字だけが、次の行に残らないように */
+.t-futatsu b{text-wrap:balance;word-break:auto-phrase}
+@supports (word-break:auto-phrase){.t-yoin{word-break:keep-all}}
+/* 社外監査役の題を、どのブラウザでも読点で折る */
+#auditor .t-ue{font-size:min(clamp(1.875rem,4.4vw,4rem),(100vw - var(--x)*2)/12.1);max-width:11.8em;text-wrap:wrap}
+/* Firefoxでも、題を語の途中で折らず、読点で折る */
+@supports (-moz-appearance:none){.t-ue,.t-yoin,.t-futatsu b{word-break:keep-all}}
+/* 文節で折る指定が効かないブラウザでは、題を読点で折る */
+@supports not (word-break:auto-phrase){:is(.t-ue,.t-yoin,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}}

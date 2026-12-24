@@ -1351,3 +1351,17 @@ main a::after,.soto::after{content:none!important}
 .uri-soe{font:700 clamp(16px,1.35vw,20px)/1.4 var(--m);margin-top:.3em}
 .e.atama .men:has(>.uri-soe){padding-bottom:12px}
 @media (max-width:760px){.e.atama .men:has(>.uri-soe){padding-bottom:8px} .a-kessan .dai-men .m2{font-size:min(13vw,7.3svh)}}
+/* 比べる表：タブレットの幅でも、左右が切れず、表のまま読めるように */
+@media screen and (min-width:761px) and (max-width:1000px){
+.g-hon .hikaku tr{padding:0}
+.g-hon .hikaku :is(th,td):nth-child(1){width:29%}
+.g-hon .hikaku :is(th,td):nth-child(2){width:18%}
+.g-hon .hikaku :is(th,td):nth-child(3){width:22%}
+.g-hon .hikaku tbody :is(th,td){padding:24px 16px 26px 0!important;border-top:1px solid var(--sen);word-break:auto-phrase;overflow-wrap:break-word}
+.g-hon .hikaku thead th{padding:14px 16px 12px 0!important}
+.g-hon .hikaku :is(thead,tbody) :is(th,td):first-child{padding-left:var(--s)!important}
+.g-hon .hikaku :is(thead,tbody) :is(th,td):last-child{padding-right:var(--s)!important}
+.g-hon .hikaku tbody th{font-size:21px}
+}
+/* Firefox では、業務の表の文が1字だけ次の行に残るので、行の長さをそろえて折る */
+@supports not (text-wrap:pretty){@media (max-width:760px){.shi-iku>span>span{text-wrap:balance}}}

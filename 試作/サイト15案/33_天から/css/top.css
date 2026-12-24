@@ -65,3 +65,12 @@
 .t9{margin-top:108px;display:flex;flex-direction:column}.t9-ji{width:auto;min-height:0;margin:0 20px;padding:0 0 24px;order:1}.t9 .sora{position:relative;order:2;height:min(112vw,520px)}.t9-yoin{order:3;height:auto;width:auto;margin:0;padding:26px 20px 60px;position:relative;z-index:1;background:var(--kami)}.t9-yoin>span{position:static;font-size:min(7.3vw,34px)}.t9 h2{font-size:18px}.t9-oo{font-size:min(9.8vw,46px)}.t9-soe{font-size:16px;margin-top:14px}.ran,.ran input{font-size:18px}}
 @media print{.t1{height:auto;margin:0}.t1-ji{position:static;width:auto;height:auto;padding:0;display:block}.t1-kata{height:auto;left:0}.ito,.td-ito canvas,.td-fuda::before,.td-fuda::after,.t2::before,.g::before,.g::after,.t6::after{display:none}.t1-ito{border-bottom:3px solid #000}.g,.g2,.t9{min-height:0;padding:6mm 0;display:block}.t3,.t4,.t5,.t6,.t7,.t8,.td{margin-top:8mm;padding:0;display:block}.g-ji,.t9-ji,.g2 .g-ji{width:auto;margin:0;min-height:0;text-align:left}.t9-yoin{height:auto;margin:6mm 0}.t3-narabi{grid-template-columns:1fr 1fr}.t3-e,.t8-e{display:none}.t6-e{width:45mm}.t9-yoin>span{position:static}}
 @media(forced-colors:active){.ito{display:none}.t1-ito{border-bottom:3px solid}.td-jou{border:2px solid}}
+/* 縦のタブレット：最初の画面も、絵を上、文を下に分ける */
+@media(min-width:720px) and (max-width:999px) and (min-height:700px){
+  .t1-ji{left:0;right:0;width:auto;top:auto;height:auto;bottom:calc(100% - var(--h));padding:16px var(--x) clamp(96px,10.4svh,120px);background:var(--kami)}
+  .t1-ji::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(var(--fuchi)*.0625);background:url(../img/top-fuchi1.svg) 22% 100%/var(--fuchi) auto repeat-x}
+}
+/* 背の低いパソコンの画面：最後の行を、下の雲の線に重ねない */
+@media(min-width:1000px) and (max-height:760px){.t1-ji{padding-bottom:88px}.t1-na{margin-bottom:4px}.t1-soba{margin-top:4px}.t1-reki{margin-top:18px}}
+/* スマホ：写真の下の端を、題に重ねない */
+@media(max-width:719px){.t6-ji{margin-top:0}}

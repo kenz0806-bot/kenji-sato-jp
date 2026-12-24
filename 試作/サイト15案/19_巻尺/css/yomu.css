@@ -43,3 +43,10 @@
 }
 /* ── 5. 印刷：鋼は枠と文字だけにする ── */
 @media print{.y-e{height:auto!important;margin:4mm 0!important;position:static!important} .y-tsume,.y-ito,.y-su,.y-ita,.y-yomi,.h-hiki,.dg-men,.h-shibori,.k-kekka,.k-narabe,.k-shirushi{display:none!important} .y-e *{position:static!important;transform:none!important;width:auto!important;height:auto!important;color:#000!important;white-space:normal!important;margin:0!important;padding:0!important;font-size:10pt!important;line-height:1.6!important;box-shadow:none!important;background:none!important} .y-shi1 svg,.y-e ::before,.y-ana{display:none!important}}
+
+/* 決算スケジュール表の頭：細い画面でも、左右の余白をほかのページとそろえる */
+@media (max-width:767px){
+  .m>.d-atama.y-sample-closing{grid-template-columns:subgrid} .m>.d-atama.y-sample-closing>*{grid-column:1/-1!important} .m>.d-atama.y-sample-closing>.d-ue{grid-column:hon/owari!important}
+}
+/* 決算スケジュール表：送ると上に残る説明の帯に、札の字が透けないようにする */
+@media (max-width:1099px){.m .y-nittei{z-index:auto}}

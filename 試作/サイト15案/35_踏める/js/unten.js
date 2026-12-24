@@ -56,7 +56,7 @@
     '   float aka=dot(m,vec3(.25,.62,.13));vec3 utsuri=mix(vec3(aka),m,.22)*mix(vec3(1.),SA,.42)*1.18;vec3 k=nu*(1.-F*.78)+utsuri*F;k+=vec3(1.,.97,.98)*pow(max(0.,dot(f,normalize(vec3(-.42,.62,.66)))),90.)*.10;c=mix(c,k,cov);}}}',
     // 空から見る時の、小さな車（真上から焼いた絵）
     ' if(uW.w>.003&&d.z<-.02){float t=(H-.6*uC.y/uC.x)/-d.z;vec2 p=d.xy*t;vec2 s=vec2((p.y+2.6)/5.,.5-(p.x-uD.x)/2.2);if(s.x>0.&&s.x<1.&&s.y>0.&&s.y<1.){vec4 o=texture2D(tK,s);c=mix(c,pow(o.rgb/max(.001,o.a),vec3(2.2)),o.a*uW.w);}}',
-    ' c=pow(clamp(c,0.,1.),vec3(1./2.2));c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(c,1.);}'
+    ' c=pow(clamp(c,0.,1.),vec3(1./2.2));c+=(fract(sin(dot(mod(gl_FragCoord.xy,256.),vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(c,1.);}'
   ].join('\n');
 
   // ── 組み。画面の大きさから、遠近と、字・道・車の置き場所を決める ──
@@ -77,7 +77,7 @@
 
   function hajime(cv, o) {
     var gl = null, ok = false; o = o || {};
-    try { gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+    try { gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: /apple/i.test(navigator.vendor) }); } catch (e) { gl = null; }
     var J = { nokori: 0, hayasa: 0, susumi: 0, shizumi: 0, yoko: 0, magari: 0, takasa: 1.2, utsumuki: 0, obi: 0, yokosen: 11, kuruma: 0, ji: 1, bon: 1 };
     var S = { okeru: false, jotai: J, kumi: null, resize: resize, kaku: kaku, moji: moji, dispose: dispose };
     if (!gl) return S;

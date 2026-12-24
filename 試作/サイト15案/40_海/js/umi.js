@@ -146,7 +146,7 @@ o=vec4(min(col,1.)*A,A+(1.-A)*K*.50)*uAl*(1.-.90*oi(wp));}`;
     const o = new Float32Array(n); for (let i = 0; i < n; i++) o[i] = Math.sqrt(ut[i]) - Math.sqrt(so[i]); return o; };
 
   window.Umi = cv => {
-    const g = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    const g = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: /apple/i.test(navigator.vendor) });
     if (!g || !(g.getExtension('EXT_color_buffer_float') || g.getExtension('EXT_color_buffer_half_float'))) return null;
     const puro = (a, b) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, a], [g.FRAGMENT_SHADER, b]]) { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); g.attachShader(p, x); p['s' + t] = x; } g.linkProgram(p); return p; };
     const P = { nami: puro(MEN, NAMI), moyou: puro(MEN, MOYOU), ato: puro(ATO_V, ATO_F), awa: puro(MEN, AWA), umi: puro(MEN, UMI), fune: puro(FU_V, FU_F) };

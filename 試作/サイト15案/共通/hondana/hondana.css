@@ -145,3 +145,6 @@
 .hd-heya{width:max-content;padding-inline:20px 34vw;margin-bottom:calc(var(--_u)*34)} .hd-kore{position:relative;min-height:168px}
 }
 @media print{.hd,.hd-te{display:none!important}}
+
+/* Safari では、立てた数字が重なって読めないので、数字だけ横向きに置く */
+@supports (hanging-punctuation:first){.hd-kazu{text-orientation:mixed}}

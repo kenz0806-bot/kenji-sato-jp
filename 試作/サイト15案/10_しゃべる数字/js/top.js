@@ -6,10 +6,10 @@ const d = document, $ = (s, e = d) => e.querySelector(s), $$ = (s, e = d) => [..
 const ugoki = () => KS.ugoki();
 
 // ── 1コマずつ進める時計。動くものが無くなれば止まる
-const kakari = []; let mae = 0, rid = 0;
-function koma(t) { rid = 0; const dt = Math.min(.05, Math.max(0, (t - mae) / 1000)); mae = t; if (susumu(dt)) okosu(); }
+const kakari = []; let mae = 0, rid = 0, tsuzuki = false;   // tsuzuki … 前のコマから動き続けている。描くのが遅い機械でも、時間どおりに進める
+function koma(t) { rid = 0; const dt = Math.min(tsuzuki ? .3 : .05, Math.max(0, (t - mae) / 1000)); mae = t; if ((tsuzuki = susumu(dt))) okosu(); }
 function susumu(dt) { let on = false; for (const f of kakari) if (f(dt)) on = true; return on; }
-function okosu() { if (!rid && !window.__manual && !d.hidden) { rid = requestAnimationFrame(t => { mae = mae && t - mae < 200 ? mae : t - 16; koma(t); }); } }
+function okosu() { if (!rid && !window.__manual && !d.hidden) { rid = requestAnimationFrame(t => { mae = mae && (tsuzuki || t - mae < 200) ? mae : t - 16; koma(t); }); } }
 window.__tick = (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) susumu(dt); };
 d.addEventListener('visibilitychange', () => { if (!d.hidden) okosu(); });
 

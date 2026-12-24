@@ -527,6 +527,7 @@ details[open]:not(.o-tabane>*,.o-hakaru>*)::details-content{height:auto}
   .o-soe{grid-column:2;padding-right:0}.o-soe+.d-lead{padding-top:4px}
   :root{--sage:25%}
   .o-omo{display:none}
+  .o-hiraku{margin-left:auto}      /* 案内が消える幅でも、メニューとお問い合わせは右の端に寄せる */
   .o-ue .o-sagasu{margin-left:24px}
 }
 @media (max-width:699px){
@@ -616,7 +617,8 @@ details[open]:not(.o-tabane>*,.o-hakaru>*)::details-content{height:auto}
   .o-kekka strong{white-space:normal}
   .o-kekka li.ima a{padding:16px}
   .o-kekka li.ima .o-nuki{font-size:16px;line-height:28px}
-  .f-utsusu{margin:8px 0 0}
+  .f-ate{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
+  .f-utsusu{margin:0}
   .js .o-wake{height:var(--takasa,calc(100svh - var(--ue) - 45px))}
   .o-rei{display:block;margin-top:64px}
   .t-rei-michi{flex-wrap:nowrap;gap:0 12px;font-size:15px}
@@ -716,3 +718,27 @@ details[open]:not(.o-tabane>*,.o-hakaru>*)::details-content{height:auto}
     .o-ashi{min-height:0;padding:8mm 0 0;display:block;break-inside:avoid}.o-touroku,.o-mamoru{font-size:8pt;line-height:1.6}
   }
 }
+@media screen and (min-width:700px) and (max-width:1099px){.t-naka>.b-hyou:has(thead th:nth-child(4)){margin-left:calc(-33.333% - 5.34px)}:is(dd,td,.t-naka) .t-naka>.b-hyou:has(thead th){margin-left:0}}
+@media screen and (min-width:700px) and (max-width:1099px){.b-hyou:has(thead th:nth-child(5)) :is(th,td){padding-right:13px}.b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}.b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}}
+/* 欄の中の手順：タブレットの幅では、名前を上、内容を下に置く */
+@media screen and (min-width:700px) and (max-width:1099px){:is(dd,td,.t-naka) .b-dan>li{grid-template-columns:minmax(0,1fr);padding-bottom:26px}:is(dd,td,.t-naka) .b-dan>li>*{grid-column:1;grid-row:auto}:is(dd,td,.t-naka) .b-dan>li>p.k{padding:0 0 6px}:is(dd,td,.t-naka) .b-dan>li>p.k~*{grid-column:1}:is(dd,td,.t-naka) .b-dan>li>p.k+*{grid-row:auto}}
+/* 工程表：1か月目から3か月目の帯 */
+.r-schedule.r-schedule{container-type:inline-size}
+.r-schedule.r-schedule>.b-kashira,.r-schedule.r-schedule>.b-dan>li{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:24px minmax(0,1fr) 40px repeat(3,clamp(38px,14%,130px))!important;grid-template-columns:24px minmax(0,1fr) 40px repeat(3,clamp(38px,calc(20cqw - 24px),220px))!important;gap:0 5px;align-items:center;justify-content:normal}
+.r-schedule.r-schedule>.b-kashira>span{flex:none;min-width:0;padding-left:0;padding-right:0;white-space:nowrap;font-size:12px;letter-spacing:0}
+.r-schedule.r-schedule>.b-dan>li{min-height:52px}
+.r-schedule.r-schedule>.b-dan>li>.k{display:contents}
+.r-schedule.r-schedule .k>*{grid-row:1;margin:0}
+.r-schedule.r-schedule .k-no{grid-column:1;min-width:0}
+.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-fuda{grid-column:3;justify-self:start}
+.r-schedule.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:2/-1}
+.r-schedule.r-schedule li:has(.k-no)>.k::after{content:"";grid-row:1;grid-column:4;border-top:8px solid}
+.r-schedule.r-schedule li:nth-child(1)>.k::after{grid-column:4/6}
+.r-schedule.r-schedule li:nth-child(4)>.k::after{grid-column:5}
+@container (max-width:370px){.r-schedule.r-schedule>.b-kashira,.r-schedule.r-schedule>.b-dan>li{grid-template-columns:18px minmax(0,1fr) 34px repeat(3,clamp(40px,calc(20cqw - 28px),42px))!important;gap:0 4px}.r-schedule.r-schedule>.b-kashira>span{font-size:11px}.r-schedule.r-schedule .k-dai{font-size:15px}}
+.h-reki:has(time){white-space:nowrap}
+/* 前に「PDF」の札がある行は、後ろの札を出さない */
+a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}
+/* 名がカードごとに付いている並びでは、列の合わない見出しの行を見せない */
+@media (max-width:699px){.b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

@@ -567,3 +567,16 @@ html[data-ugoki="tomeru"]::view-transition-group(*), html[data-ugoki="tomeru"]::
 @media (max-width: 1023px) { [data-p=jsox-ipo] .d-atama { grid-template: "michi" auto "dai" auto "dai2" auto "en" auto "ki" var(--ki-h, auto) "lead" auto "hito" auto "say" auto "zu" auto / minmax(0, 1fr); } [data-p=jsox-ipo] .d-atama > .d-say { grid-area: say; } }
 /* 行き先の題と、そのうしろの小さい字の間 */
 .b-saki .s-dai+.s-soe{margin-left:.9em}
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (min-width:1280px){
+  .b-hyou thead th{white-space:nowrap}
+  .b-hyou tbody th{min-width:7.5em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+/* 日付の行：せまく折れないようにする */
+.h-moji .h-reki { white-space: nowrap; }
+/* 書類の名前の列：タブレットの幅でも、言葉の途中で折れない広さにする */
+@media screen and (min-width:768px) and (max-width:1279px){.b-hyou td[data-k="書類"]{min-width:9.2em;word-break:auto-phrase;overflow-wrap:break-word}.b-hyou td[data-k^="差"]{white-space:nowrap}}

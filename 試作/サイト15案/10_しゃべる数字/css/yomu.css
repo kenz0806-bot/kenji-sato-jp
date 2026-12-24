@@ -359,3 +359,11 @@ html:not(.js) .js-dake { display: none !important; }
 .moji-ooki .den-k { transform: scale(calc(1 / var(--mj, 1))); } .moji-ooki :is(.nw-naka, .nw-dl > div) { grid-template-columns: 1fr; } .moji-ooki .nw-naka .zb { display: none; }
 .moji-ooki .mn ol { height: auto; } .moji-ooki .mn li[class] { position: static; width: auto; transform: none; text-align: left; }
 .moji-ooki .ia-k { grid-template-columns: 1fr 1fr; gap: 24px; } .moji-ooki .ia-k li { grid-template-rows: none; }
+/* 日程表：タブレットの幅で、担当などの列が細くなりすぎない */
+@media (min-width: 700px) and (max-width: 1279px) {
+  .m-mihon .b-hyou:has(thead th:nth-child(5)) td { word-break: auto-phrase; overflow-wrap: break-word; }
+  .m-mihon .b-hyou td[data-k="担当"] { box-sizing: content-box; min-width: 5.1em; } .m-mihon .b-hyou td[data-k="次に使う作業"] { min-width: 6.4em; }
+}
+@media (min-width: 700px) and (max-width: 1099px) { .m-mihon .b-hyou td[data-k="作業"] { min-width: 0; } .m-mihon .b-hyou td[data-k$="日"] { min-width: 5.6em; } }
+/* 図の見出しが、Firefox で「を、」だけ次の行に残らないように折る */
+@media (max-width: 760px) { .zb-f .z-na .nb { text-wrap: balance; } }

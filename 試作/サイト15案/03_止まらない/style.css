@@ -292,3 +292,19 @@ main .uri-soe{max-width:36em;margin-top:var(--m1);line-height:1.9}
   .dan-ji{width:22mm;height:22mm}
   .fuda{background:none;color:#000;box-shadow:none;padding:0;min-height:0;text-decoration:underline}
 }
+/* ── 横長で低い画面：業務の字が、頭のロゴに重ならないように、間と字を詰める ── */
+@media screen and (min-width:1025px) and (min-aspect-ratio:1/1){
+  .h-gyoumu a{font-size:clamp(30px,min(3.34vw,(100svh - var(--ko)*1.2 - 463px)/4.5),64px)}
+}
+@media screen and (min-width:760px) and (min-aspect-ratio:1/1) and (max-height:740px){
+  .h-bun{bottom:calc(var(--so) + var(--ko)*1.2 + 60px)}
+  .h-gyoumu{margin:10px 0 24px}
+  .h-keireki{line-height:1.75}
+}
+@media screen and (min-width:1025px) and (min-aspect-ratio:1/1) and (max-height:740px){
+  .hajime{min-height:620px}
+  .h-gyoumu a{font-size:clamp(30px,min(3.34vw,(100svh - var(--ko)*1.2 - 409px)/4.5),64px)}
+}
+@media screen and (min-width:760px) and (max-width:1024px) and (min-aspect-ratio:1/1) and (max-height:740px){
+  .h-bun{bottom:calc(var(--so) + var(--ko)*1.2 + 46px)}
+}

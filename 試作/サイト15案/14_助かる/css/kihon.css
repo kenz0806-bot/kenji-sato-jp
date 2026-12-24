@@ -481,3 +481,8 @@ html[data-p="services"],html[data-p="closing-improvement"],html[data-p="consolid
 .r-card>.h-e img{display:block;width:100%;height:auto}
 .r-card>.h-moji{flex:1;min-width:0;margin:0}
 .r-card .h-aisatsu{white-space:nowrap}
+/* 行き先の題と見出しの列、図の左の列が、語の途中で折れて1字だけ残らないようにする */
+.b-saki .s-dai,.d-tsugi .s-dai,.b-dl dt,.z-retsu a,.r-map .k-kara>span{word-break:auto-phrase;text-wrap:balance}
+/* 出典の行のリンクは、スマホで押せる高さを広げる（見た目は変わらない） */
+@media (max-width:760px){.b-shutten>a{padding-block:7px}}
+.h-reki:has(time){white-space:nowrap}

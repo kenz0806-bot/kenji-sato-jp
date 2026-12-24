@@ -493,3 +493,15 @@ details[open] > summary::before { transform: rotate(0deg); } summary:hover::afte
   .d-dai { font-size: 22pt; } .s-midashi { font-size: 15pt; margin: 6mm 0 3mm; break-after: avoid; } .b-dan > li, .b-dl > div, tr, figure, .t { break-inside: avoid; } .b-hyou thead { display: table-header-group; } .b-hyou thead th { position: static; } a { text-decoration-color: #999; }
   .ashi { border-top: .35mm solid #000 !important; padding-top: 3mm !important; font-size: 8pt; line-height: 1.6; break-inside: avoid; } .ashi nav, .ashi-soko a, .ashi .shizuka { display: none; } .ashi-kumi, .ashi-soko { display: block; padding: 0; margin: 0; border: 0; } .ashi p, .ashi address, .ashi .ashi-mamoru { margin: 0 !important; font-size: 8pt; line-height: 1.6; } .ashi-soko { display: none; } .ashi-kumi > div:first-child { display: grid; grid-template-columns: 62mm 1fr; column-gap: 8mm; padding: 0; } .ashi-kumi > div:first-child > * { grid-column: 2; } .ashi-kumi > div:first-child > .ashi-na { grid-column: 1; grid-row: 1 / span 4; } .ashi .ashi-na, .ashi .ashi-na a { font-size: 11pt; } .ashi .ashi-na [lang] { display: block; font-size: 8pt; margin: 0; }
 }
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (min-width:1280px){
+  .b-hyou thead th{white-space:nowrap}
+  .b-hyou tbody th{min-width:7.5em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+.h-reki:has(time){white-space:nowrap}
+/* 前に「PDF」の札がある行は、後ろの札を出さない */
+a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}

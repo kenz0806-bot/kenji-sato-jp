@@ -128,7 +128,7 @@ class Tou { // 棟：窓の格子ひとつ分
 }
 
 export function madoakari(canvas, opt = {}) {
-  const g = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }); if (!g) return null;
+  const g = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: /apple/i.test(navigator.vendor) /* Safari系は、描いた絵を残さないと黒くなる */ }); if (!g) return null;
   const oya = { g, u: {}, tex(w, h, i, f, t, s, d) { const x = g.createTexture(); g.bindTexture(g.TEXTURE_2D, x); g.pixelStorei(g.UNPACK_ALIGNMENT, 1); g.texImage2D(g.TEXTURE_2D, 0, i, w, h, 0, f, t, d); for (const k of [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER]) g.texParameteri(g.TEXTURE_2D, k, s); for (const k of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, k, g.CLAMP_TO_EDGE); return x; } };
   const mk = (t, s) => { const x = g.createShader(t); g.shaderSource(x, s); g.compileShader(x); return x; };
   const heiko = g.getExtension('KHR_parallel_shader_compile'), pr = g.createProgram(), v = mk(g.VERTEX_SHADER, TATE), f = mk(g.FRAGMENT_SHADER, YOKO); g.attachShader(pr, v); g.attachShader(pr, f); g.bindAttribLocation(pr, 0, 'a'); g.linkProgram(pr);

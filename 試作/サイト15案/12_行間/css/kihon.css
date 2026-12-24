@@ -208,3 +208,10 @@ html:not(.js) .as-na{height:auto} html:not(.js) .as-na a{position:static;display
 
 /* 黄の行間に1文（1ページに1つまで） */
 .ma-obi{background:var(--akari);border:solid var(--sumi);border-width:9px 0;color:var(--sumi);font:400 clamp(20px,2.5vw,36px)/1.65 var(--mi);font-feature-settings:"palt";letter-spacing:.03em;padding:clamp(28px,5svh,52px) var(--fuchi)}
+
+/* ── 表と組の、せまい所の手直し ── */
+.t>.chu-naka{padding:22px min(var(--fuchi),28px) 26px}
+@media (max-width:820px){.t>.chu-naka{padding:18px 14px 22px}}
+.h-reki:has(time){white-space:nowrap}
+/* 前に「PDF」の札がある行は、後ろの札を出さない */
+a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}

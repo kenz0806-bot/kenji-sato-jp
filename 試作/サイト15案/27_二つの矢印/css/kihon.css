@@ -41,8 +41,8 @@ main:focus{outline:none}
 .ko,.me-ko{fill:currentColor;overflow:visible}
 
 /* ── リンク ── 緑の線が1本。触れると、黒の線が左から引かれて二重線。読んだページと、いまのページは、二重線のまま */
-.sen1,:where(.m p,.m dd,.m td,.b-ul,.b-ol,.t-rei-saki,.as-kimari,.d-michi) a:not([class]){color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor),linear-gradient(var(--midori),var(--midori));background-repeat:no-repeat;background-position:0 100%,0 calc(100% - 4px);background-size:0 2px,100% 2px;padding-bottom:5px;transition:background-size .38s var(--hairu)}
-.sen1:is(:hover,[data-yonda],[aria-current]),:where(.m p,.m dd,.m td,.b-ul,.b-ol,.t-rei-saki,.as-kimari,.d-michi) a:not([class]):is(:hover,[data-yonda],[aria-current]){background-size:100% 2px,100% 2px}
+.sen1,:where(.m p,.m dd,.m dt,.m td,.m th,.hoka-l,.b-ul,.b-ol,.t-rei-saki,.as-kimari,.d-michi) a:not([class]){color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor),linear-gradient(var(--midori),var(--midori));background-repeat:no-repeat;background-position:0 100%,0 calc(100% - 4px);background-size:0 2px,100% 2px;padding-bottom:5px;transition:background-size .38s var(--hairu)}
+.sen1:is(:hover,[data-yonda],[aria-current]),:where(.m p,.m dd,.m dt,.m td,.m th,.hoka-l,.b-ul,.b-ol,.t-rei-saki,.as-kimari,.d-michi) a:not([class]):is(:hover,[data-yonda],[aria-current]){background-size:100% 2px,100% 2px}
 .m a[target=_blank]:not([class])::after{content:"";display:inline-block;width:.6em;height:.6em;margin:0 .15em 0 .3em;background:currentColor;clip-path:polygon(18% 0,100% 0,100% 82%,78% 82%,78% 38%,16% 100%,0 84%,62% 22%,18% 22%)}
 
 /* ── 押す所 ── 黒い面。右上の角が45度で切れている。触れると開き、押すと、切れ目が無くなる */
@@ -596,3 +596,59 @@ html:not(.js) .aw-gyou li:has(.aw-fuda-m) button>span{background-size:0 4px,100%
 }
 /* 「はじめまして。」の札：飾りの輪は使わず、写真と名前だけにする */
 .r-card>svg{display:none}
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (max-width:999px),(max-height:559px){
+  .b-hyou td[data-k]:not([data-k=""],:empty){display:flow-root;padding-left:110px!important}
+  .b-hyou td[data-k]:not([data-k=""],:empty)::before{float:left;width:96px;margin-left:-110px}
+}
+@media (min-width:1280px){
+  .b-hyou thead th:first-child{white-space:nowrap}
+  .b-hyou tbody th{min-width:6em}
+  .b-hyou td:is([data-k$="日"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+/* 横長のタブレット：本文の列が細いので、表は1行ずつ積む（27の表を積む） */
+@media (min-width:1000px) and (max-width:1399px){
+  .b-hyou{overflow:visible}
+  .b-hyou :is(table,tbody,tr,td,tbody th,caption){display:block;width:auto}
+  .b-hyou thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .b-hyou tr{padding:16px 0;border-bottom:1px solid var(--kei)}
+  .b-hyou :is(th,td){border:0!important;padding:0!important}
+  .b-hyou td{margin-top:8px;font-size:15px}
+  .b-hyou td[data-k]:not([data-k=""],:empty){display:flow-root;padding-left:110px!important}
+  .b-hyou td[data-k]:not([data-k=""],:empty)::before{content:attr(data-k);float:left;width:96px;margin-left:-110px;font:700 13px/1.9 var(--mi);color:var(--midori)}
+}
+@media (min-width:1400px){.b-hyou:has(thead th:nth-child(5)) :is(th,td){padding-right:14px}.b-hyou:has(thead th:nth-child(5)) thead th:nth-last-child(-n+2){white-space:normal}}
+/* 題とリンクの題：最後の行に1字だけ残さない */
+.s-midashi,.k-dai,.t>summary,.b-saki>li>a{text-wrap:balance;word-break:auto-phrase}
+@media (max-width:480px){
+  /* 9字の題を1行に入れる */
+  html:is([data-p=sample-closing],[data-p=candidate],[data-p=closing-outsourcing],[data-p=jsox-outsourcing],[data-p=lease-accounting],[data-p=subsidiary-closing]) .d-dai{font-size:calc(var(--c)*.87)}
+  /* 背の低い画面で、角の扉が本文にかぶらない */
+  :root{--ah:clamp(620px,var(--H),760px)}
+}
+/* 1000px台の前半：メニューとお問い合わせを離す */
+@media (min-width:1000px) and (max-width:1139px){.ten-nav ul{gap:14px}.ten-nav a,.ten-menyu{font-size:13px}.ten-menyu{left:calc(var(--g) + 28px + 332px)}.tobira>span{top:20px;right:14px;font-size:14px}html[data-ten=hoso] .tobira{width:140px}html[data-ten=hoso] .tobira>span{right:14px}}
+/* 「閉じる」の印：緑の面でも2本とも見え、触れたままでも×の形を保つ */
+[aria-expanded=true]>.tm-sen i{background:currentColor}
+.ten-menyu[aria-expanded=true]:hover .tm-sen i+i{transform:translateY(-3.5px) rotate(-45deg)}
+/* 角の扉が小さくなる背の低い画面：「お問い合わせ」の1字目を、斜めの端で切らない */
+@media (min-width:1140px) and (max-height:760px){html:not([data-ten=hoso]) .tobira>span{top:14px;right:16px;font-size:14px}}
+/* 工程表：1か月目から3か月目の帯 */
+.r-schedule.r-schedule>.b-kashira{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px 0}
+.r-schedule.r-schedule>.b-kashira>span{flex:none;min-width:0;white-space:nowrap;font-size:13px;letter-spacing:0}
+.r-schedule.r-schedule>.b-dan>li{position:relative}
+.r-schedule.r-schedule>.b-dan>li>.k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.r-schedule.r-schedule .k>*{margin:0}
+.r-schedule.r-schedule .k-no{min-width:0}
+.r-schedule.r-schedule .k-dai{word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule>.b-dan>li:has(.k-no){padding-bottom:34px}
+.r-schedule.r-schedule>.b-dan>li:has(.k-no)::after{content:"";display:block;position:absolute;left:0;right:auto;top:auto;bottom:14px;width:33.33%;height:0;margin:0;background:none;border:0;border-top:8px solid;transform:none}
+.r-schedule.r-schedule>.b-dan>li:nth-child(1)::after{width:66.66%}
+.r-schedule.r-schedule>.b-dan>li:nth-child(4)::after{left:33.33%}
+.h-reki:has(time){white-space:nowrap}
+/* 前に「PDF」の札がある行は、後ろの札を出さない */
+a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}
+/* 名がカードごとに付いている並びでは、列の合わない見出しの行を見せない */
+.b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

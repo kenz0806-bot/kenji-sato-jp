@@ -116,3 +116,28 @@ html[data-ugoki=tomeru] *,html[data-ugoki=tomeru] *::before,html[data-ugoki=tome
 /* 列の多い小さな表：見出しの語を、途中で折らない */
 .b-kashira:has(>span:nth-child(5)){display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:.8125rem}
 .b-kashira:has(>span:nth-child(5))>span{white-space:nowrap}
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (max-width:700px){.b-hyou:has(td[data-k]) caption{display:block}}
+@media (max-width:560px){.b-dl>div{grid-template-columns:6.2em minmax(0,1fr)}.b-dl dt{word-break:auto-phrase;overflow-wrap:anywhere}[data-p=services] #handling .b-dl>div{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1280px){
+  .b-hyou thead th{white-space:nowrap}
+  .b-hyou tbody th{min-width:7.5em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+.b-hyou caption{text-align:left;font-weight:700;padding-bottom:10px}
+/* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
+@media (min-width:701px) and (max-width:1279px){
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
+  .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
+  .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
+}
+/* 種類の札があるPDFは、後ろの札を重ねて出さない */
+a[data-pdf]:has(>.s-fuda)::after{content:none}
+/* 公開日と更新日を、日付の途中で折らない */
+.h-reki{white-space:nowrap}
+/* 札ごとに「いま・佐藤 健司・目指す状態」の見出しがあるので、上の見出しの行は出さない（ちがう札の題に見えるため） */
+.b-kashira:has(+.b-kurabe){display:none}

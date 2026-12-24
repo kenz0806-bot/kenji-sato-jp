@@ -21,3 +21,4 @@
   // 題を押すと、字幕の入／切
   for (const d of H.querySelectorAll('.t-kaki, .t-copy')) d.addEventListener('click', () => { if (String(getSelection())) return; const n = H.dataset.akari; yameru(); dan(n === '3' ? 0 : 3); });
 })();
+if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-yoin,.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length && !/grid|flex/.test(getComputedStyle(e).display)) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

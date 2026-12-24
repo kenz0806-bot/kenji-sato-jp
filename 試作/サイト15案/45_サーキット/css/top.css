@@ -58,7 +58,7 @@ html[data-osu] :is(.t-shita,.t-sumi),html[data-osu] .a :is(.a-nav,.a-hiraku,.a-s
 html:not(.js) .t-e,[data-gl=nai] .t-e{background:linear-gradient(0deg,rgba(11,12,14,.82),rgba(11,12,14,.32) 46%,rgba(11,12,14,.5)),url(../img/a-yoru.webp) 50% 44%/cover no-repeat}
 /* 見出しの折れ */
 .a-nw{white-space:nowrap}
-.t-futatsu b{word-break:auto-phrase;text-wrap:balance;font-feature-settings:"palt"}
+.t-futatsu a{word-break:auto-phrase}.t-futatsu b{text-wrap:balance;font-feature-settings:"palt"}
 /* 代表 */
 .a-koe{display:block;width:100%;height:56px;margin-bottom:14px}
 /* お問い合わせ */
@@ -75,3 +75,8 @@ html:not(.js) .t-e,[data-gl=nai] .t-e{background:linear-gradient(0deg,rgba(11,12
 /* すみの小さなコース図 */
 .a-zu{position:fixed;right:max(8px,calc((var(--x) - 52px)/2));bottom:22px;z-index:30;width:52px;mix-blend-mode:difference;color:#fff;opacity:0;transition:opacity .5s;pointer-events:none}.a-zu[data-deru]{opacity:.9}.a-zu path{fill:none;stroke:currentColor;stroke-width:1.6}.a-zu circle{fill:currentColor}[data-menyu] .a-zu{opacity:0}
 @media print{.a-zu,.a-ookii{display:none}}
+/* せまい窓で、下の段の左右の文を離す */
+@media(min-width:821px) and (max-width:1180px){.t-hero .t-shita{column-gap:40px}}
+@media(min-width:960px) and (max-width:1180px){.t-hero .t-shita{grid-template-columns:minmax(0,25.5rem) max-content}}
+/* 文節で折れないブラウザでは、題を読点の後で折る */
+@supports not (word-break:auto-phrase){:is(.t-ue,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}.t-yoin .nb{display:inline-block}@media(max-width:560px){#auditor .t-ue{font-size:min(1.875rem,7vw)}}}

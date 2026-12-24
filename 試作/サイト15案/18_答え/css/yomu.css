@@ -560,7 +560,7 @@ p>.y-oo:first-child{margin-top:0}
 .ro-l{display:grid;gap:.4em}
 .ka{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--d3)}
 /* 日程表 */
-.b-hyou td a{display:inline-block;padding:.65em 0;margin:-.65em 0}
+.b-hyou td a{display:inline;padding:.65em 0}
 .hy-dg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4em var(--d3);align-items:center;max-width:none!important}
 .hy-b{font:700 calc(var(--k)*1.1892)/1.7 var(--go)}
 .hy-dg .dg-te{grid-column:1/-1}
@@ -860,7 +860,7 @@ p>.y-oo:first-child{margin-top:0}
   .hy-dg{display:block}.hy-dg>*+*{margin-top:.7em}
   .b-hyou .hy-no{margin:0}
   /* 日程表は、1つの作業を1枚の札に：番号・作業・いつ／誰が、の順に */
-  .b-hyou tr[id^=task-]{display:grid;grid-template-columns:46px auto minmax(0,1fr);gap:.1em 1em;align-items:start;scroll-margin-top:60px}
+  .b-hyou tr[id^=task-]{display:grid;grid-template-columns:46px fit-content(62%) minmax(5.4em,1fr);gap:.1em 1em;align-items:start;scroll-margin-top:60px}
   .b-hyou tr[id^=task-] td{grid-column:2/-1;margin:0}
   .b-hyou tr[id^=task-] td[data-k="No."]{grid-area:1/1/6/2}
   .b-hyou tr[id^=task-] td[data-k="作業"]{font-weight:700;font-size:var(--k);padding-top:.5em!important}
@@ -910,3 +910,8 @@ html:not(.js) .z-haji button small{visibility:hidden}
   :is(.dg input[type=checkbox],.en-kiri input):checked{outline:3px solid Highlight;outline-offset:-8px;border-radius:50%}
   .y-nichi i,.b-hyou .hy-no{outline:1.5px solid CanvasText}.b-hyou tr[data-hi],.b-hyou tr[data-moto]{outline:3px solid Highlight;outline-offset:-3px}
 }
+/* 適用時期の図：基準の名を、1字だけ残さずに2行に分ける */
+@media screen and (max-width:900px){.z-jiku .ji-k strong{word-break:normal}}
+/* 決算早期化の頭：「？」を、右の2つの文に重ねない */
+@media screen and (min-width:901px){.y-close-faster .y-a .a{max-width:11em}}
+@media screen and (min-width:901px) and (max-width:1180px){.y-close-faster .z-hi .u{--u:min(11vw,14.5svh)}.y-accounting-changes-2027 .z-jiku .u{--u:min(12vw,17svh)}}

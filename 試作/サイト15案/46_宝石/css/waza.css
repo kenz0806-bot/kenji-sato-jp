@@ -85,3 +85,7 @@ main>section>.t-ue .nb,.wz .t-ue .nb,.yo .t-ue .nb,.t-yoin .nb{display:inline-bl
 }
 @media(prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){html:not([data-ugoki=tomeru]) .wz-e{animation:sorou linear both;animation-timeline:view();animation-range:entry 0% entry 62%}@keyframes sorou{from{translate:0 14svh}to{translate:0 0}}}}
 @media print{.wz-ko{display:block}.wz-e,.ht-men,#owari-ishi,.so-obi{display:none}[data-men]{background:none!important;color:#121A33!important}}
+/* 一覧の題と説明を、語の途中で折らない */
+.yo-mono a{word-break:auto-phrase}.yo-mono b{text-wrap:balance}
+/* 文節で折れないブラウザでは、題を読点の後で折る */
+@supports not (word-break:auto-phrase){.yo-mono b:has(wbr){word-break:keep-all;overflow-wrap:anywhere}}

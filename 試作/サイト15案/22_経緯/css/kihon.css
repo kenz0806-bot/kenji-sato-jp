@@ -269,3 +269,31 @@ html[data-ugoki="tomeru"] *, html[data-ugoki="tomeru"] *::before, html[data-ugok
 }
 /* 題のすぐ下の、小さな1行 */
 .d-soe { margin-top: calc(var(--dan) * 1.5); font-size: calc(var(--ji) * 1.12); line-height: 1.6; color: var(--sumi) }
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (max-width:699px){
+  .b-hyou td[data-k]:not([data-k=""],:empty):not(:first-child){display:flow-root;padding-left:114px}
+  .b-hyou td[data-k]:not([data-k=""],:empty):not(:first-child)::before{float:left;width:98px;margin-left:-114px}
+}
+/* 列が5つ以上の表は、中身に合わせて列の幅を決める */
+@media (min-width:700px){.b-hyou table:has(thead th:nth-child(5)){table-layout:auto}.s-naka>.b-hyou:has(thead th:nth-child(5)),.t-naka>.b-hyou:has(thead th:nth-child(5)){max-width:none}}
+@media (min-width:1280px){
+  .b-hyou thead th:first-child{white-space:nowrap}
+  .b-hyou tbody th{min-width:6em}
+  .b-hyou td:is([data-k$="日"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
+  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+}
+/* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
+@media (min-width:700px) and (max-width:1279px){
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
+  .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
+  .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
+}
+/* 細い画面：折りたたみの題と要約を、行を分けて置く */
+@media (max-width:767px){.r-detail .t-toi>.k-soe{display:block;margin-left:0}}
+
+/* 記事の日付を、途中で折らない（iPhoneなど） */
+.h-reki:has(time){white-space:nowrap}
+/* 前に「PDF」の札がある行は、後ろの札を出さない */
+a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}
