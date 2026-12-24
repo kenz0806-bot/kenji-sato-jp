@@ -156,7 +156,7 @@ dialog::backdrop{background:rgb(16 20 29/.6)}
 <body>
 <header>
   <h1>サイト案の見くらべ</h1>
-  <p id="setsumei">いまのサイトと並べました。絵を押すと、そのまま動かせて、考え方も読めます。「開く」で全ページを歩けます。</p>
+  <p id="setsumei">いまのサイトと並べました。絵を押すと、そのまま動かせて、考え方も読めます。「開く」で全ページを歩けます。代表ノートのページは、どの案も、本棚から1冊を抜いて読めます。<br>「トップ中心」とある案は、トップだけを作り込んだラフです。ほかのページは、色と書体を合わせた共通の作りです。</p>
 </header>
 <section class="yakata" id="yakata" aria-labelledby="yakataDai"></section>
 <form class="kiri" id="kiri" aria-label="見せ方"></form>
@@ -177,7 +177,7 @@ const KAN=[['hon','本館'],['betsu','別館'],['hana','離れ']], HAJIME={hon:'
 st.kan={...HAJIME,...(st.kan||{})}; for(const[k]of KAN)if(!AN.some(a=>a.n===st.kan[k]))st.kan[k]=HAJIME[k];
 const shimau=()=>{try{localStorage.setItem('kurabe',JSON.stringify(st))}catch(e){}};
 const e=(n,p='top',v=st.vp)=>`e/${n}${p==='hoka'?'-hoka':''}-${v}.webp`, ookii=(n,p,v=st.vp)=>`src="${e(n,p,v)}"`, ten=v=>v==null?'—':v.toFixed(1), sizuka=matchMedia('(prefers-reduced-motion:reduce)');
-const KAZU=AN.length-1; if(KAZU<44)$('#setsumei').insertAdjacentHTML('beforeend',`<br>いまは${KAZU}案。磨く前の途中版です。残りは順に足します。`);
+const KAZU=AN.length-1; if(KAZU<46)$('#setsumei').insertAdjacentHTML('beforeend',`<br>いまは${KAZU}案。磨く前の途中版です。残りは順に足します。`);
 const na=(k,p)=>(p.find(x=>x[0]===k)||[])[1];
 const seg=(k,ti,ps,id='')=>`<fieldset><legend>${ti}</legend><div class="seg">${ps.map(([v,t])=>`<label><input type="radio" name="${id}${k}" value="${v}"${st[k]===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
 
@@ -203,7 +203,7 @@ ya.addEventListener('click',ev=>{ const b=ev.target.closest('[data-kumi]'); if(!
 const men=$('#men');
 men.innerHTML=AN.map((a,i)=>`<article class="a${a.n==='now'?' ima':''}" data-n="${a.n}">
 <button type="button" class="e" aria-label="${esc(a.na)}を大きく見る"><img src="${e(a.n)}" alt="" width="720" height="450"${i>7?' loading="lazy"':''}></button>
-<div class="na">${a.n==='now'?'':`<b>${a.n}</b>`}<h2>${a.kaki?`<small>${esc(a.kaki)}</small>`:''}<span>${esc(a.na).replace(/、/g,"、<wbr>")}</span></h2><span class="ten">${a.ten?ten(a.ten.g):''}</span>${a.susume?`<span class="osusume">${esc(a.susume)}</span>`:''}</div>
+<div class="na">${a.n==='now'?'':`<b>${a.n}</b>`}<h2>${a.kaki?`<small>${esc(a.kaki)}</small>`:''}<span>${esc(a.na).replace(/、/g,"、<wbr>")}</span></h2><span class="ten">${a.ten?ten(a.ten.g):''}</span>${a.rafu?'<span class="osusume">トップ中心</span>':''}</div>
 <p class="dare">${esc(a.dare)}</p>
 <div class="te">${a.n==='now'?'':`<button type="button" class="nokosu" aria-pressed="false" aria-label="${esc(a.na)}を残す">残す</button>${okuSen(a)}`}<a href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(a.na)}を別の画面で開く">開く</a></div></article>`).join('')+'<p class="kara" id="kara" hidden>まだ残していません。「残す」を押すと、ここに集まります。</p>';
 const FUDA=new Map($$('.a',men).map(x=>[x.dataset.n,x]));

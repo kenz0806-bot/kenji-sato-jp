@@ -255,16 +255,9 @@ ${sec(c, 'y-san3', `<div class="ka">${midashi(c, H, 'y-oo')}</div><div class="ai
 
 // ── 代表ノートの一覧 ─────────────────────────────────
 const ichiran = (p, H) => {
-  const kiji = [], naraberu = p.sections.map(s => ({ s, i: s.blocks.filter(b => b.type === 'links').flatMap(b => b.role === 'index' ? b.items : []) }));
-  naraberu.forEach(g => g.i.forEach(i => { const n = /^([a-z0-9-]+)\.html/.exec(i.href); if (n) kiji.push({ ...i, n: n[1], P: H.P[n[1]] }); }));
-  const k10 = kiji.filter(k => k.P.shurui === 'note'), jikan = k => k.P.jisuu;
-  // 境目：向かい合う2本の、文字数の比。だから、いつも対になる
-  const W10 = sakaime(k10.map(jikan), 11.5), w = (a, i) => W10[i];
-  const kotae = k => { const h = k.P.hensyu || {}; return H.text(h.shuyaku || k.sub); };
-  return `${at0(p, H, 'y-journal ka', `<div class="y-gake" aria-hidden="true">${k10.map((k, i) => `<i style="--w:${w(k10, i)}"${i === 3 ? ' data-ura' : ''}></i>`).join('')}</div>
-<div class="y-ue y-ji-ka ai">${H.michi(p)}${dai(p, H)}${H.lead(p)}</div>
-<div class="y-kotae y-ji-ka ai" id="y-kotae"><p class="y-iu2" data-t>${H.nb(k10[3].t)}</p><p data-s>${kotae(k10[3])}</p><p>${H.link(k10[3].n, 'この1本を読む', { class: 'tobira' })}</p></div>
-<ol class="y-bamen">${k10.map((k, i) => `<li style="--cw:${(4 + (w(k10, i) - 38) * .75).toFixed(1)}"><a class="y-a" href="${k.n}.html" data-p="${k.n}" data-t="${H.attr(k.t)}" data-s="${H.attr(kotae(k))}"${i === 3 ? ' data-ima' : ''}><span>${H.nb(k.sub)}</span></a></li>`).join('')}</ol>`)}
+  // 頭の右側は、本棚（共通/hondana.mjs が、目印の所へ差し込む）
+  return `${at0(p, H, 'y-journal ka', `<div class="y-ue y-ji-ka ai">${H.michi(p)}${dai(p, H)}${H.lead(p)}</div>
+<!--hondana:koko-->`)}
 <nav class="y-mokuji5" id="${p.tocId || 'contents'}" aria-label="${H.attr(p.tocLabel || 'このページの目次')}" data-mokuji><ol>${H.mokuji(p).map(t => `<li><a class="y-a" href="${t.href}">${t.t}</a></li>`).join('')}</ol></nav>
 <div class="y-hondana" data-yomu>${p.sections.map((s, sn) => {
     const g = s.blocks.map(b => {

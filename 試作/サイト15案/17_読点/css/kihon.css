@@ -517,7 +517,7 @@ details:not([open])>:not(summary){opacity:0}
 .b-zu>.z-dai,.b-zu>figcaption,.b-danzu>figcaption{margin-left:calc(var(--migi) - var(--haji))}
 .b-zu figcaption{font-size:var(--d1);line-height:1.85;color:var(--hojo);margin-top:var(--m3);max-width:var(--hon)}
 .b-zu .z-sp{display:none}
-@media screen and (max-width:899px){.b-zu .z-pc{display:none}.b-zu .z-sp{display:block}}
+@media screen and (max-width:899px){.b-zu:has(.z-sp) .z-pc{display:none}.b-zu .z-sp{display:block}}
 .b-zu>*+*{margin-top:.8em}
 .b-zu{--acc:var(--ji);--gold:var(--toki-ko)}
 .b-zu svg text{font-family:inherit;fill:var(--ji)}
@@ -526,6 +526,7 @@ details:not([open])>:not(summary){opacity:0}
 .m-venn svg{max-width:680px;margin-left:calc(var(--jiku) - var(--haji) - 340px)}
 @media print{.m-venn svg{width:calc(2 * (var(--jiku) - var(--haji)));margin-left:0}}
 .m-venn .c{fill:none;stroke:var(--ji);stroke-width:1}.m-venn .tgv{fill:none}.m-venn .tt{font-size:17px}.m-venn .en{font-size:26px}
+@media screen and (max-width:899px){.m-venn .z-pc{overflow:hidden}.m-venn svg{width:121.8%;max-width:none;margin-left:-10.9%}.m-venn .tt{font-size:24px}.m-venn .en{font-size:32px}.m-venn .c{stroke-width:1.8}.m-venn .k{r:9px}}
 /* 描き起こす前の図（一覧のまま）。名と数は、軸の左と右に分かれて読める */
 .b-zu>:is(ul,ol){margin-left:calc(var(--migi) - var(--haji))}
 .b-zu>p:not(.z-dai,.b-kashira,.b-kumi,.b-chu){margin-left:calc(var(--migi) - var(--haji));max-width:var(--hon)}

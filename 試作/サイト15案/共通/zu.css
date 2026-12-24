@@ -1,0 +1,43 @@
+/* 下層の4つの図の、既定の見た目。案のCSSに決まりが無い図にだけ入る（kakidashi.mjs の zuIreru）。
+   色は、その場所の文字の色（currentColor）だけで描く。地が明るくても暗くても読める。 */
+
+/* @m-venn 事務所について：二つの円が重なる図 */
+.m-venn .z-pc{display:block;background:none;border:0;padding:0}
+.m-venn svg{display:block;width:min(100%,640px);height:auto;overflow:visible}
+.b-zu.m-venn .c{fill:currentColor;fill-opacity:.045;stroke:currentColor;stroke-width:1.4}
+.b-zu.m-venn .tgv{fill:none;stroke:none}
+.m-venn text{fill:currentColor}
+.m-venn .tt{font-size:19px;font-weight:700}
+.m-venn .en{font-size:27px}
+.b-zu.m-venn .k{fill:currentColor}
+@media(max-width:700px){.m-venn .z-pc{overflow:hidden}.m-venn svg{width:121.8%;max-width:none;margin-left:-10.9%}.m-venn .tt{font-size:25px}.m-venn .en{font-size:32px}.m-venn .k{r:10px}.b-zu.m-venn .c{stroke-width:2.2}}
+
+/* @m-ito 内部統制・J-SOX：ばらばらの糸がそろう図 */
+.m-ito svg{display:block;width:100%;height:auto;overflow:visible}
+.b-zu.m-ito .mk{fill:none;stroke:#fff;stroke-width:9}
+.b-zu.m-ito .ink,.b-zu.m-ito .ink3{fill:currentColor}
+.b-zu.m-ito .sen{fill:none;stroke:currentColor;stroke-width:1}
+
+/* @m-junban 子会社の決算：会社を並べる順の図 */
+.m-junban{display:flex;flex-direction:column}
+.m-junban .z-pc{display:block;background:none;border:0;padding:0;order:0}
+.m-junban svg{display:block;width:min(100%,620px);height:auto;overflow:visible}
+.b-zu.m-junban circle{fill:none;stroke:currentColor;stroke-width:.9}
+.b-zu.m-junban circle.s{fill:currentColor}
+.b-zu.m-junban .tsu,.b-zu.m-junban .hi{fill:none;stroke:currentColor;stroke-width:.9}
+.m-junban .tsu{stroke-dasharray:.012 .009}
+.m-junban>p{order:1;margin-top:6px;padding-left:min(18.6%,115px);font-weight:700}
+.m-junban>ul{order:2;display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px;padding:0;border:0;list-style:none}
+.m-junban>ul>li{margin:0;padding:0;background:none}
+.b-zu.m-junban>ul>li{border-width:0}
+.m-junban>ul>li::before,.m-junban>ul>li::after{content:none}
+.m-junban>ul>li:first-child::before{content:"上の段　";font-weight:400;opacity:.78}
+.m-junban>ul>li:last-child::before{content:"下の段　";font-weight:400;opacity:.78}
+.b-zu.m-junban>figcaption{order:3;color:inherit;opacity:.86}
+
+/* @m-variance 連結パッケージ：率で見るか、金額で見るかの図 */
+.m-variance .z-pc{display:block;background:none;border:0;padding:0}
+.m-variance svg{display:block;width:min(100%,420px);height:auto;overflow:visible}
+.b-zu.m-variance text{fill:currentColor}
+.b-zu.m-variance path{stroke:currentColor;stroke-opacity:.32}
+.b-zu.m-variance>figcaption{color:inherit;opacity:.86}

@@ -1,0 +1,78 @@
+{
+  "kitei": {
+    "shitate": "nuno",
+    "atsumi": 7,
+    "iro": {
+      "mincho": "'Zen Old Mincho',serif", "kaku": "'Zen Kaku Gothic New',sans-serif",
+      "nuno": ["#23406b", "#e9e4d8", "#7d8fa8"], "haku": ["#efe9da", "#23406b", "#16294a"], "sasshi": "#f4f0e6", "sasshiji": "#23406b",
+      "kabe": "transparent", "tana": "#d9d2c3", "heri": "#c9c0ae", "fuda": "#3b3a36", "soto": "#1d222b", "soto2": "#f4f0e6",
+      "kami": "#f7f3e8", "koguchi": "#eee7d6", "ji": "#1d222b", "ji2": "#4a4f58", "tsunagi": "#23406b", "osu": "#23406b", "osuji": "#f7f3e8", "mikaeshi": "#cfd6df",
+      "hana": ["#23406b", "#f4f0e6"], "himo": "#23406b", "maku": "rgb(16 24 38/.86)", "kg": "20 24 34", "kage": 0.7, "takasa": "440px", "fuchi": "24px", "hane": 0.3
+    }
+  },
+  "09": {
+    "shitate": "akari",
+    "ireru": "</header>\n<div class=\"d-naka\">",
+    "iro": {
+      "mincho": "var(--mincho)",
+      "kaku": "var(--kaku)",
+      "futosa": 600,
+      "nuno": ["#24395f", "#cdbf9b", "#425377"],
+      "haku": ["#f5e6c4", "#101c35", "#fff6e4"],
+      "sasshi": "#e6dfcd",
+      "sasshiji": "#24395f",
+      "kabe": "transparent",
+      "tana": "#1d2b48",
+      "heri": "linear-gradient(#53668b 0 1px,#22314f 0,#18243d)",
+      "fuda": "#b3bfd0",
+      "soto": "#eef3f8",
+      "soto2": "#eef3f8",
+      "kami": "radial-gradient(130% 100% at 50% 10%,#0000 42%,rgb(70 54 24/.2)),#fffaf0",
+      "koguchi": "#efe6d0",
+      "ji": "#18213a",
+      "ji2": "#4a5469",
+      "tsunagi": "#0a4ea0",
+      "osu": "#14213d",
+      "osuji": "#fff6e4",
+      "mikaeshi": "#cdb98c",
+      "hana": ["#cdb98c", "#fff6e4"],
+      "himo": "#22365c",
+      "himo2": "#cdb98c",
+      "maku": "rgb(4 10 23/.95)",
+      "tomoshi": "radial-gradient(64% 74% at 50% 44%,rgb(255 240 208/.34),rgb(255 233 189/.12) 48%,#0000 78%)",
+      "kg": "4 9 22",
+      "kage": 0.85,
+      "takasa": "calc(var(--hu)*214)",
+      "takasa-sp": "300px",
+      "fuchi": "calc(var(--retsu)*3)",
+      "hane": 0
+    },
+    "css": "html[data-p=journal]{--hu:min((100svh - 232px)/264,(59*var(--retsu) - max(300px,28vw))/392,2.9px)}html[data-p=journal] .d-atama{--kagu:calc(78*var(--hu) + 150px);--mue:clamp(29.2px,6.5svh,58.4px)}html[data-p=journal] .md-akari{visibility:hidden}html[data-p=journal] .d-atama::before{display:block;background:linear-gradient(104deg,transparent 46%,rgb(150 185 240/.055) 0 60%,transparent 0 63%,rgb(150 185 240/.055) 0 77%,transparent 0),linear-gradient(#091226,#0f1c39);box-shadow:0 0 0 5px #060c19,0 0 0 14.6px #22304e,0 0 0 18.25px #0a1222;transition:opacity var(--t10) var(--shizumu)}html[data-p=journal] .d-atama[data-chikai]::before{opacity:0}@media screen{.d-atama:not([data-chikai])>:is(.d-label,.d-dai,.d-lead){--ji:var(--shiro);--ji2:var(--usu);--tsunagi:#fff1d2}.d-atama[data-chikai]>.hd{--hd-soto:var(--sumi);--ji2:var(--sumi-2)}}.d-lead{max-width:calc(59*var(--retsu) - 392*var(--hu) - 14px)}.d-lead p{text-wrap:balance}.d-atama>.hd{grid-area:2/mado/9/mado-e;z-index:1;align-self:stretch;overflow-x:clip}.hd-mado{position:absolute;left:0;right:0;bottom:0}.hd .hd-retsu{margin-left:auto}.hd-ita{left:-12%;right:-12%}.hd-ita::before{content:\"\";position:absolute;inset:0;background:linear-gradient(rgb(4 9 22/.5) 50%,rgb(4 9 22/.2) 88%,#0000),#64769b;opacity:0;transition:opacity var(--t10) var(--shizumu)}[data-chikai] .hd-ita::before{opacity:1}.hd-kore{position:absolute;left:0;bottom:calc(var(--hu)*76);width:calc(100% - 392*var(--hu) - 3*var(--retsu) - 24px);padding:0 0 0 calc(3*var(--retsu));min-height:0}.hd .hd-dai{font-weight:400;letter-spacing:.02em}.hd .hd-sub{color:var(--ji2)}.hd-yami{background-color:rgb(4 10 23/.32);transition:background-color var(--t10)}[data-hiraita]:not([data-nuke]) .hd-yami{background-color:rgb(4 10 23/.5)}.hd :is(.hd-ten,.hd-hidari,.hd-migi)::after{content:\"\";position:absolute;inset:0;background:rgb(4 10 23/.52);transition:opacity var(--t5) var(--shizumu)}[data-chikai] .hd-ho .hd-yami{background-color:rgb(4 10 23/0)}[data-chikai] .hd :is(.hd-ten,.hd-hidari,.hd-migi)::after,[data-eran]>:is(.hd-ten,.hd-hidari,.hd-migi)::after{opacity:0}.hd .hd-a{isolation:isolate}.hd .hd-a::before{content:\"\";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgb(255 244 218/.5),rgb(255 236 200/.16) 46%,transparent 82%);opacity:0;transition:opacity var(--t5) var(--shizumu)}.hd-ho::after{content:\"\";position:absolute;left:-34%;right:-34%;top:100%;height:calc(var(--_u)*21);transform-origin:0 0;transform:translateY(-.5px) rotateX(90deg);background:radial-gradient(54% 100% at 50% 0,rgb(255 240 208/.62),transparent);opacity:0;transition:opacity var(--t5) var(--shizumu)}[data-eran] .hd-a::before,[data-eran]::after{opacity:1}.hd-ho .hd-shirushi,.hd-hon .hd-f .hd-shirushi{position:relative;z-index:2;font-size:0;width:calc(var(--_u)*6.4);height:calc(var(--_u)*8.6);box-shadow:0 0 0 max(1px,calc(var(--_u)*.7)) #0a1222;background:#0d1830}.hd-shirushi::before{content:\"\";position:absolute;inset:0;background:linear-gradient(#fffaf0,#f5dfa8);box-shadow:0 0 calc(var(--_u)*9) rgb(255 233 189/.62);transform-origin:0 100%;transition:transform var(--t15) var(--kieru)}.hd-shirushi::after{content:\"\";position:absolute;left:0;right:0;top:calc(50% - .75px);height:1.5px;background:#0a1222}[data-hiraita]:not([data-nuke]) .hd-shirushi::before{transform:scaleY(0)}[data-hiraita][data-eran]:not([data-nuke]) .hd-shirushi::before{transform:scaleY(.48)}@media(max-width:1023px){html[data-p=journal]{--hu:calc(300px/214)}html[data-p=journal] .d-atama{--kagu:calc(264*var(--hu) + 132px);--mue:36.5px}.d-atama::after{content:\"\";grid-area:2/mado/9/mado-e;align-self:stretch;z-index:3;pointer-events:none;box-shadow:0 0 0 5px #060c19,0 0 0 14.6px #22304e,0 0 0 18.25px #0a1222;transition:opacity var(--t10) var(--shizumu)}.d-atama[data-chikai]::after{opacity:0}.d-lead{max-width:none}.d-atama>.hd{transition:clip-path 0s var(--t5);grid-column:zen/zen-e;display:flex;flex-direction:column;justify-content:flex-end}.d-atama:not([data-chikai])>.hd{clip-path:inset(-200px calc(2.6*var(--retsu) - 9px))}.hd-mado,.hd-kore{position:relative;width:auto;left:auto;bottom:auto}.hd-kore{padding:16px calc(6.6*var(--retsu)) 24px;min-height:132px}.hd-heya{padding-left:calc(6.6*var(--retsu))}}@media(max-width:760px){.hd-kore{min-height:162px}}"
+  },
+  "14_助かる": {
+    "shitate": "shiro",
+    "ireru": "<div class=\"d-lead\">",
+    "iro": {
+      "mincho": "var(--wa)", "kaku": "var(--wa)",
+      "nuno": ["linear-gradient(transparent 2.4%,rgb(84 96 118/.5) 0 2.7%,#fff 0 3%,transparent 0),#f7f9fa", "linear-gradient(transparent 2.4%,rgb(84 96 118/.5) 0 2.7%,#fff 0 3%,transparent 0 3.6%,rgb(84 96 118/.5) 0 3.9%,#fff 0 4.2%,transparent 0),#f1f4f5", "linear-gradient(transparent 1.4%,rgb(84 96 118/.5) 0 1.7%,#fff 0 2%,transparent 0 2.6%,rgb(84 96 118/.5) 0 2.9%,#fff 0 3.2%,transparent 0 3.8%,rgb(84 96 118/.5) 0 4.1%,#fff 0 4.4%,transparent 0),#eaeeef"],
+      "haku": ["#5c6674", "#565f6c", "#525b68"], "sasshi": "#fcfdfe", "sasshiji": "#5c6674",
+      "kabe": "transparent", "tana": "#e9eeee", "heri": "linear-gradient(#fff 0 1.5px,#e6ebeb 0,#dbe2e2)", "fuda": "#3a3d42", "soto": "#111214", "soto2": "#111214",
+      "kami": "#fcfdfe", "koguchi": "#f4f6f7", "ji": "#111214", "ji2": "#3a3d42", "tsunagi": "#111214", "osu": "#111214", "osuji": "#fafbfc", "mikaeshi": "#e6ebec",
+      "hana": ["#d5dddd", "#fff"], "himo": "#111214", "himo2": "#111214", "maku": "rgb(213 221 221/.94)", "kg": "80 94 108", "kage": 0.5, "kura": 0.62, "yami": "rgb(213 221 221/.42)",
+      "takasa": "calc(var(--hu)*214)", "takasa-sp": "350px", "fuchi": "var(--fuchi)"
+    },
+    "css": "html[data-p=journal]{--atama:clamp(590px,100svh - 170px,760px);--hu:min((var(--atama) - 230px)/214,55vw/394)}.men-go:not(.hd-go){display:none}.hd-go{--e:min(190px,calc((var(--atama) - 200px - 63*var(--hu))/2.1),calc((100cqw - 381*var(--hu) - 3*var(--fuchi))/2.75));bottom:calc(var(--hu)*63);flex-direction:column;gap:calc(var(--e)*.1)}.hd{position:absolute;inset:0 0 auto;height:var(--atama);pointer-events:none;overflow-x:clip}.hd-mado,.hd-kore{position:absolute;pointer-events:auto}.hd-mado{left:0;right:0;bottom:0}.hd .hd-retsu{margin-left:auto}.hd-ita{left:-12%;right:-12%}.hd-kore{left:calc(100% - var(--hu)*381 - var(--fuchi));right:var(--fuchi);top:100%;padding:28px 0 0}.hd-kg{width:60%;background:linear-gradient(98deg,rgb(var(--_kg)/.85),transparent 92%)}.hd-pe{--_hada:none}.d-lead{margin-left:0;max-width:calc(100% - var(--hu)*381 - 40px);padding-top:28px;font-size:18px;min-height:190px}.d-lead p{text-wrap:balance;word-break:auto-phrase}@media(max-width:1000px){html[data-p=journal]{--hu:calc((100vw - 2*var(--fuchi))/394);--atama:calc(264*var(--hu) + 21vw + 176px)}.hd-go{--e:calc((100cqw - 2*var(--fuchi))/4.5);flex-direction:row;gap:calc(var(--e)*.05);bottom:calc(var(--hu)*250)}.hd-kore{left:var(--fuchi);padding-top:22px}.d-lead{max-width:none;padding-top:176px}}@media(max-width:760px){html[data-p=journal]{--hu:calc(350px/214)}.hd-ita{left:-5%;right:0}}"
+  },
+  "15": {
+    "shitate": "nuno",
+    "iro": {
+      "mincho": "var(--m)", "kaku": "var(--g)",
+      "nuno": ["#0b3a80", "#f1f0ec", "repeating-linear-gradient(90deg,rgb(11 58 128/.34) 0 1px,transparent 1px 3px),repeating-linear-gradient(rgb(11 58 128/.3) 0 1px,transparent 1px 3px),#c6cfdc"],
+      "haku": ["#f1f0ec", "#0b3a80", "#072a60"], "sasshi": "#f1f0ec", "sasshiji": "#0b3a80",
+      "kabe": "transparent", "tana": "#e4e3df", "heri": "#0b3a80", "fuda": "#f1f0ec", "soto": "#f1f0ec", "soto2": "#f1f0ec",
+      "kami": "#f6f5f1", "koguchi": "#efeee9", "ji": "#0b3a80", "ji2": "#0b3a80", "tsunagi": "#0b3a80", "osu": "#0b3a80", "osuji": "#f1f0ec", "mikaeshi": "#0b3a80",
+      "hana": ["#0b3a80", "#f1f0ec"], "himo": "#0b3a80", "himo2": "#f1f0ec", "maku": "rgb(6 34 80/.93)", "kg": "5 24 60", "kage": 0.6, "takasa": "490px", "fuchi": "30px"
+    },
+    "css": ".y-journal{background:linear-gradient(90deg,var(--ai) 38.53%,transparent 0)}.y-journal>.y-ue{z-index:1}.y-journal>.hd{grid-area:1/1/4/4}.y-journal .hd-mado{position:absolute;left:38.53%;right:0;bottom:0;--hd-hirosa:61.47cqi}.y-journal .hd-kore{position:absolute;left:0;bottom:0;width:38.53%;padding:0 12px calc(var(--s)*.75) var(--s)}@media(max-width:1000px){.y-journal{background:none}.y-journal>.hd{grid-area:auto}.y-journal .hd-mado,.y-journal .hd-kore{position:relative;left:0;width:auto;--hd-hirosa:100cqi}.y-journal .hd-kore{padding:22px var(--s) 26px;background:var(--ai)}}"
+  }
+}

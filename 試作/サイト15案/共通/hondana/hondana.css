@@ -1,0 +1,147 @@
+/* 代表ノートの本棚。色は、案ごとの --hd-*（hondana.json）から取る。動くのは transform と opacity だけ
+   寸法は mm で考える：--_u＝棚での 1mm、--_k＝手に取ったときの 1mm。本は A5判の上製（148×210、表紙の板 3mm、チリ 3mm） */
+.hd,.hd-te{
+  --_orime:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Cpath fill='%23000' fill-opacity='.17' d='M0 0h2v2H0zM2 2h2v2H2z'/%3E%3Cpath stroke='%23fff' stroke-opacity='.2' d='M2 .5h2M0 2.5h2'/%3E%3C/svg%3E");
+  --_ito:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .015' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.9 0 0 0 -.8'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.015 .9' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.9 0 0 0 -.8'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23a)' opacity='.34'/%3E%3Crect width='240' height='240' filter='url(%23b)' opacity='.26'/%3E%3C/svg%3E");
+  --_hada:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .06' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .16 .9 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23a)' opacity='.13'/%3E%3C/svg%3E");
+  --_kg:var(--hd-kg,0 0 0);--_hm:var(--hd-mincho,serif);--_hg:var(--hd-kaku,sans-serif);font-family:var(--_hg)}
+.hd *,.hd-te *{box-sizing:border-box}
+.hd-ho,.hd-a,.hd-te,.hd-te *{transition-property:none!important}   /* 案の「動きを減らす」の書き方（.01ms の transition）で、焦点が移せなくなるのを防ぐ */
+.hd :is(ul,li,p),.hd-te :is(ul,li,p,h2,h3,ol,nav,header,footer,section){margin:0;padding:0;border:0;list-style:none;max-width:none;min-height:0;letter-spacing:0;background:none;text-indent:0;text-align:left}
+.hd :is(i,b),.hd-te :is(i,b){display:block;font-style:normal;letter-spacing:0}
+.hd li::before,.hd-te li::before{content:none}
+.hd .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
+.hd .nb,.hd-te .nb{display:inline-block;white-space:nowrap}
+.hd-n0{--_nu:var(--hd-nuno0);--_ni:var(--hd-ni0);--_hk:var(--hd-haku0)} .hd-n1{--_nu:var(--hd-nuno1);--_ni:var(--hd-ni1);--_hk:var(--hd-haku1)} .hd-n2{--_nu:var(--hd-nuno2);--_ni:var(--hd-ni2);--_hk:var(--hd-haku2)}
+/* 仕立て「白い浮き彫り」：布の織りの代わりに、石こうの肌。字は、くぼみ（左上に影、右下に光） */
+[data-shitate=shiro]{--_ito:var(--_hada);--_orime:none} [data-shitate=shiro] :is(.hd-a,.hd-hyou,.hd-s0,.hd-s1,.hd-s3){text-shadow:.6px .8px 0 rgb(255 255 255/.95),-.5px -.6px .5px rgb(var(--_kg)/.75)}
+.hd-sasshi{--_nu:var(--hd-sasshi);--_ni:var(--hd-sasshi);--_hk:var(--hd-sasshiji);--_ito:var(--_hada);--_orime:none}
+
+/* ── 棚 ─────────────────────────────────── */
+.hd{position:relative;container-type:inline-size;color:var(--hd-soto)}
+.hd-mado{--_fu:var(--hd-fuchi,24px);--_u:min(var(--hd-takasa,440px)/214,(var(--hd-hirosa,100cqi) - 2*var(--_fu))/(var(--_naga) + 84));position:relative;background:var(--hd-kabe) 0 0/100% calc(var(--_u)*250) no-repeat;perspective:2000px;perspective-origin:50% var(--hd-me,-12%);-webkit-user-select:none;user-select:none}
+.hd-heya{position:relative;transform-style:preserve-3d;padding:calc(var(--_u)*24) var(--_fu) 0;height:calc(var(--_u)*264)}
+.hd-ita{position:absolute;left:0;right:0;bottom:calc(var(--_u)*26);height:calc(var(--_u)*178);transform-style:preserve-3d;transform-origin:50% 100%;transform:translateZ(calc(var(--_u)*20)) scaleX(.979) rotateX(90deg);background:linear-gradient(rgb(var(--_kg)/calc(.6*var(--hd-kage))) 60%,rgb(var(--_kg)/calc(.42*var(--hd-kage))) 88%,rgb(var(--_kg)/calc(.08*var(--hd-kage)))),var(--hd-tana)}
+.hd-ita::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--_u)*21);transform-origin:0 0;transform:rotateX(-90deg);background:var(--hd-heri)}
+.hd-retsu,.hd-kumi,.hd-kumi ul,.hd-ho{transform-style:preserve-3d}
+.hd-retsu,.hd-kumi ul{display:flex;align-items:flex-end;gap:calc(var(--_u)*.4)}
+.hd-retsu{height:calc(var(--_u)*214);width:max-content} .hd-kumi{position:relative}
+.hd-kumi-s ul{gap:calc(var(--_u)*13);padding:0 calc(var(--_u)*28) 0 calc(var(--_u)*8)}
+.hd-fuda{position:absolute;left:calc(var(--_u)*1.5);top:calc(100% + var(--_u)*7.8);font:700 clamp(11px,calc(var(--_u)*5.2),13px)/1.3 var(--_hg);color:var(--hd-fuda);white-space:nowrap;transform:translateZ(calc(var(--_u)*20 + .5px))}
+
+/* 棚の本：背・天・左右の平・下からのぞくひも。手前の下の辺を軸に傾く */
+.hd-ho{position:relative;flex:none;width:calc(var(--_u)*var(--_d));height:calc(var(--_u)*var(--_h));transform-origin:0 100%}
+.hd-sasshi{transform:translateX(calc(var(--_u)*var(--_d))) rotate(calc(var(--_kr)*1deg)) translateX(calc(var(--_u)*var(--_d)*-1))}
+[data-hajime]{transform:translateZ(calc(var(--_u)*11))}
+.hd-ho>*{backface-visibility:hidden}
+.hd .hd-a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow:hidden;text-decoration:none;color:var(--_hk);border:0;border-radius:0 0 50% 50%/0 0 calc(var(--_u)*var(--_d)*.05) calc(var(--_u)*var(--_d)*.05);transition:none;
+  background:linear-gradient(rgb(255 255 255/.2),transparent .9%,rgb(var(--_kg)/.2) 1.5%,transparent 3%,transparent 97.6%,rgb(var(--_kg)/.3)),linear-gradient(90deg,rgb(var(--_kg)/.52) 0,rgb(var(--_kg)/.2) 7%,rgb(var(--_kg)/.05) 18%,rgb(255 255 255/.16) 34%,rgb(255 255 255/.05) 54%,rgb(var(--_kg)/.1) 74%,rgb(var(--_kg)/.27) 91%,rgb(var(--_kg)/.5) 100%),var(--_ito),var(--_orime),var(--_nu)}
+.hd .hd-a::after,.hd .hd-a::before{content:none}
+.hd .hd-a:focus-visible{outline:2px solid currentColor;outline-offset:-6px}
+.hd-shirushi{flex:none;display:grid!important;place-items:center;margin-top:calc(var(--_u)*11);width:calc(var(--_u)*8.6);height:calc(var(--_u)*8.6);font:700 calc(var(--_u)*5.8)/1 var(--_hm);box-shadow:inset 0 0 0 max(.75px,calc(var(--_u)*.35)) currentColor}
+.hd-se{flex:1;display:flex!important;flex-direction:row-reverse;gap:calc(var(--_u)*var(--_f)*.2);margin-top:calc(var(--_u)*8);font:var(--hd-futosa,700) calc(var(--_u)*var(--_f))/1.05 var(--_hm)}
+.hd-se span:not(.hd-kazu,.vh){writing-mode:vertical-rl;white-space:nowrap}
+.hd-kazu{text-orientation:upright;font-size:.96em}
+.hd-chosha{flex:none;writing-mode:vertical-rl;margin-bottom:calc(var(--_u)*11);font:var(--hd-futosa,700) calc(var(--_u)*6.2)/1.05 var(--_hm);letter-spacing:.05em!important;white-space:nowrap}
+.hd-kg{position:absolute;inset:0 auto 0 0;width:calc(var(--_u)*26);background:linear-gradient(90deg,rgb(var(--_kg)/.62),transparent);opacity:0}
+.hd-yami{position:absolute;inset:0;background:var(--hd-yami,none);opacity:0}
+.hd-ten{position:absolute;left:0;top:0;width:100%;height:calc(var(--_u)*(148 + var(--_d)*.13));transform-origin:0 0;transform:translateZ(calc(var(--_u)*-148)) rotateX(90deg);border:solid var(--_ni);border-width:0 calc(var(--_u)*3) calc(var(--_u)*1.4);border-radius:0 0 50% 50%/0 0 calc(var(--_u)*var(--_d)*.14) calc(var(--_u)*var(--_d)*.14);
+  background:repeating-linear-gradient(90deg,var(--hd-hana0) 0 2px,var(--hd-hana1) 2px 4px) 0 100%/100% calc(var(--_u)*3.4) no-repeat,linear-gradient(90deg,rgb(var(--_kg)/.3),transparent 14%,transparent 86%,rgb(var(--_kg)/.22)),linear-gradient(transparent 82%,rgb(var(--_kg)/.3)),repeating-linear-gradient(90deg,rgb(var(--_kg)/.2) 0 .5px,transparent .5px 2px),var(--hd-koguchi)}
+.hd-migi,.hd-hidari{position:absolute;top:0;width:calc(var(--_u)*148);height:100%;transform-origin:0 0;background:linear-gradient(var(--_m,90deg),rgb(var(--_kg)/.44),rgb(var(--_kg)/.24) 34%),var(--_ito),var(--_nu)}
+.hd-migi{left:100%;transform:rotateY(90deg)}
+.hd-hidari{left:0;transform:translateZ(calc(var(--_u)*-148)) rotateY(-90deg);--_m:270deg}
+.js .hd-ho:not([data-mieru]) :is(.hd-migi,.hd-hidari){visibility:hidden}
+.hd-shita,.hd-shita2{position:absolute;left:64%;top:100%;width:max(2.5px,calc(var(--_u)*1.7));transform-origin:0 0;background:repeating-linear-gradient(160deg,rgb(var(--_kg)/.24) 0 1px,transparent 1px 3px),var(--hd-himo2,var(--hd-himo));visibility:hidden}
+.hd-shita{height:calc(var(--_u)*21);transform:translateY(-.6px) rotateX(90deg)} .hd-shita2{height:calc(var(--_u)*6.6);transform:translate3d(0,-.6px,calc(var(--_u)*21)) rotate(2deg)}
+[data-hiraita]>:is(.hd-shita,.hd-shita2){visibility:visible} .hd-ho[data-nuke],.hd-ho[data-nuke] *{visibility:hidden!important}
+.hd-sasshi .hd-a{background:linear-gradient(90deg,rgb(var(--_kg)/.24),transparent 40%,rgb(var(--_kg)/.18)),var(--_nu)!important;border-radius:0!important} .hd-sasshi :is(.hd-se,.hd-shirushi,.hd-shita,.hd-shita2){visibility:hidden}
+.hd-sasshi .hd-ten{border-width:0;border-radius:0;background:var(--hd-koguchi)} .hd-sasshi .hd-hidari{background:linear-gradient(270deg,rgb(var(--_kg)/.14),rgb(var(--_kg)/.03)),var(--_hada),var(--_nu)}
+
+/* 選んでいる本の題と、1行 */
+.hd-kore{padding:18px var(--hd-fuchi,24px) 0;min-height:7.6em}
+.hd .hd-dai{font:var(--hd-futosa,700) clamp(19px,1.9vw,27px)/1.5 var(--_hm)} .hd .hd-sub{font:500 16px/1.8 var(--_hg);margin-top:.35em}
+
+/* ── 手に取った本 ─────────────────────────────── */
+.hd-te{position:fixed;inset:0;z-index:2147483000;overflow:hidden;visibility:hidden;color:var(--hd-soto2);-webkit-user-select:none;user-select:none;overscroll-behavior:contain;outline:0;touch-action:none}
+.hd-te[data-ake]{visibility:visible} .hd-te [data-tsumamu]{cursor:grab}
+.hd-maku{position:absolute;inset:0;background:var(--hd-tomoshi,linear-gradient(#0000,#0000)),var(--hd-maku);opacity:0}
+.hd-kage{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:9px;background:rgb(var(--_kg)/calc(.55*var(--hd-kage)));box-shadow:0 0 42px 42px rgb(var(--_kg)/calc(.55*var(--hd-kage)));opacity:0}
+.hd-hon{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;visibility:hidden;
+  --_i:calc(var(--_k)*var(--_ii,3));--_c:calc(var(--_k)*var(--_cc,3));--_w:calc(var(--_k)*148);--_t:calc(var(--_k)*var(--_T));--_o:calc(var(--_k)*var(--_D));--_a:calc(var(--_o) - 2*var(--_i));--_wp:calc(var(--_w) - var(--_c));--_tp:calc(var(--_t) - 2*var(--_c));--_s:calc(var(--_o)*var(--_maru,.135));--_y:calc(var(--_t)/-2);--_q:calc(var(--_tp)/-2)}
+.hd-hon[data-ake]{visibility:visible}
+.hd-hon div{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d}
+.hd-hon .hd-f{backface-visibility:hidden;transform-style:flat;will-change:transform}
+.hd-hon .hd-f *{position:static;transform-style:flat}
+.hd-hon u{position:absolute!important;inset:0;background:rgb(var(--_kg)/var(--hd-kura,1));opacity:0;pointer-events:none;border-radius:inherit}
+.hd-nu{background:var(--_ito),var(--_orime),var(--_nu)}
+.hd-fu{background:linear-gradient(90deg,rgb(var(--_kg)/.16),rgb(255 255 255/.12)),var(--_ni)}
+/* 裏の表紙 */
+.hd-u1{width:var(--_w);height:var(--_t);transform:translate3d(var(--_w),var(--_y),calc(-1*var(--_a) - var(--_i))) rotateY(180deg)}
+.hd-u2{width:var(--_w);height:var(--_t);transform:translate3d(0,var(--_y),calc(-1*var(--_a)));background:linear-gradient(rgb(var(--_kg)/.2) 0 0),var(--_ito),var(--_orime),var(--_ni)}
+.hd-u3{width:var(--_i);height:var(--_t);transform:translate3d(var(--_w),var(--_y),calc(-1*var(--_a))) rotateY(90deg)}
+.hd-u4{width:var(--_w);height:var(--_i);transform:translate3d(0,var(--_y),calc(-1*var(--_a) - var(--_i))) rotateX(90deg)}
+.hd-u5{width:var(--_w);height:var(--_i);transform:translate3d(0,calc(var(--_t)/2),calc(-1*var(--_a))) rotateX(-90deg)}
+/* 紙の束：天・地・小口 */
+.hd-t1,.hd-t2{width:calc(var(--_wp) + var(--_s));height:var(--_a);border-radius:var(--_s) 0 0 var(--_s)/50% 0 0 50%;background:linear-gradient(90deg,rgb(var(--_kg)/.44),rgb(var(--_kg)/.12) 4%,transparent 13%),repeating-linear-gradient(rgb(var(--_kg)/.15) 0 .6px,transparent .6px 2.2px),var(--hd-koguchi)}
+.hd-t1::after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--_k)*2.2);border-radius:inherit;background:repeating-linear-gradient(var(--hd-hana0) 0 2px,var(--hd-hana1) 2px 4px)}
+.hd-t1{transform:translate3d(calc(-1*var(--_s)),var(--_q),calc(-1*var(--_a))) rotateX(90deg)}
+.hd-t2{transform:translate3d(calc(-1*var(--_s)),calc(var(--_tp)/2),0) rotateX(-90deg)}
+.hd-t3{width:var(--_a);height:var(--_tp);transform:translate3d(var(--_wp),var(--_q),0) rotateY(90deg);background:linear-gradient(90deg,rgb(var(--_kg)/.16),transparent 22%,transparent 78%,rgb(var(--_kg)/.2)),repeating-linear-gradient(90deg,rgb(var(--_kg)/.24) 0 .6px,transparent .6px 2.2px),var(--hd-koguchi)}
+/* 背：まん中の面と、両わきの2面ずつ。薄い本は角背なので、1面だけ */
+.hd-hon :is(.hd-s0,.hd-s1,.hd-s2,.hd-s3,.hd-s4){height:var(--_t);--_z:calc(var(--_a)/-2);background:var(--_ito),var(--_orime),var(--_nu)}
+.hd-s0{width:calc(var(--_o)*.5 + 1px);transform:translate3d(calc(-1*var(--_s)),var(--_y),calc(var(--_z) - var(--_o)*.25 - .5px)) rotateY(-90deg)}
+.hd-s1{width:calc(var(--_o)*.164 + .8px);transform:translate3d(calc(var(--_o)*-.0803),var(--_y),calc(var(--_z) - var(--_o)*.402)) rotateY(-110deg)}
+.hd-s2{width:calc(var(--_o)*.13 + .8px);transform:translate3d(0,var(--_y),calc(var(--_z) - var(--_o)*.496)) rotateY(-132deg)}
+.hd-s3{width:calc(var(--_o)*.164 + .8px);transform:translate3d(calc(-1*var(--_s)),var(--_y),calc(var(--_z) + var(--_o)*.248)) rotateY(-70deg)}
+.hd-s4{width:calc(var(--_o)*.13 + .8px);transform:translate3d(calc(var(--_o)*-.0803),var(--_y),calc(var(--_z) + var(--_o)*.4)) rotateY(-48deg)}
+.hd-hon[data-kaku]{--_maru:0} [data-kaku]>.hd-s0{width:var(--_o);transform:translate3d(0,var(--_y),calc(var(--_z) - var(--_o)*.5)) rotateY(-90deg)} [data-kaku]>:is(.hd-s1,.hd-s2,.hd-s3,.hd-s4){display:none}
+.hd-hon :is(.hd-s0,.hd-s1,.hd-s3){overflow:hidden} .hd-hon :is(.hd-s0,.hd-s1,.hd-s3)>span{position:absolute;top:0;bottom:0;left:calc(var(--_o)*-.294);width:calc(var(--_o)*1.088);display:flex;flex-direction:column;align-items:center;color:var(--_hk);--_u:var(--_k)} .hd-hon .hd-s1>span{left:calc(var(--_o)*-.13)} .hd-hon .hd-s3>span{left:calc(var(--_o)*-.794)} .hd-hon[data-kaku] .hd-s0>span{left:calc(var(--_o)*-.044)}
+/* 表紙：背の線を軸に回る板。溝は、背の近くの縦の筋 */
+.hd-o1{width:var(--_w);height:var(--_t);transform:translate3d(0,var(--_y),var(--_i));color:var(--_hk);overflow:hidden;background:linear-gradient(90deg,rgb(var(--_kg)/.3) 0,rgb(var(--_kg)/.05) 1.4%,rgb(255 255 255/.14) 2.8%,transparent 4%,rgb(var(--_kg)/.4) 5.2%,rgb(var(--_kg)/.14) 6.6%,rgb(255 255 255/.2) 8%,transparent 10.4%),var(--_ito),var(--_orime),var(--_nu)}
+.hd-o2{width:var(--_w);height:var(--_t);transform:translate3d(var(--_w),var(--_y),0) rotateY(180deg);background:var(--_ito),var(--_orime),var(--_ni)}
+.hd-o2::before{content:"";position:absolute;inset:var(--_c) 0 var(--_c) var(--_c);background:linear-gradient(270deg,rgb(var(--_kg)/.3),transparent 12%),var(--hd-mikaeshi)}
+.hd-o3{width:var(--_i);height:var(--_t);transform:translate3d(var(--_w),var(--_y),var(--_i)) rotateY(90deg)}
+.hd-o4{width:var(--_w);height:var(--_i);transform:translate3d(0,var(--_y),0) rotateX(90deg)}
+.hd-o5{width:var(--_w);height:var(--_i);transform:translate3d(0,calc(var(--_t)/2),var(--_i)) rotateX(-90deg)}
+.hd-hyou{display:flex;flex-direction:column;height:100%;padding:calc(var(--_k)*21) calc(var(--_k)*16) calc(var(--_k)*17) calc(var(--_k)*24)}
+.hd-hyou p{font:600 calc(var(--_k)*5.4)/1.5 var(--_hm)} .hd-hyou h2{font:var(--hd-futosa,700) calc(var(--_k)*10.4)/1.6 var(--_hm);margin-top:calc(var(--_k)*9);color:inherit;line-break:strict;word-break:auto-phrase} .hd-hyou p:last-child{margin-top:auto;font-size:calc(var(--_k)*6);letter-spacing:.1em}
+.hd-hon .hd-tsuya{position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 36%,rgb(255 255 255/.25) 50%,transparent 64%);opacity:0}
+/* ページ。のどの影と、ふくらみの光 */
+.hd-pe{width:var(--_wp);height:var(--_tp);color:var(--hd-ji);background:linear-gradient(var(--_m,90deg),rgb(var(--_kg)/.42) 0,rgb(var(--_kg)/.16) 2.4%,rgb(var(--_kg)/.05) 6.5%,transparent 14%,rgb(255 255 255/.4) 25%,transparent 46%,transparent 88%,rgb(var(--_kg)/.05)),var(--_hada),var(--hd-kami)} .hd-p3,.hd-p4{--_m:270deg}
+.hd-p0,.hd-p1,.hd-p2{transform:translate3d(0,var(--_q),0)} .hd-p3,.hd-p4{transform:translate3d(var(--_wp),var(--_q),0) rotateY(180deg)}
+.hd-p2{width:var(--_wp);height:var(--_tp);background:linear-gradient(90deg,rgb(var(--_kg)/.4),transparent 10%),var(--hd-mikaeshi)}
+.hd-p0,.hd-p1,.hd-p4{width:calc(var(--_wp) - var(--_kw));--_kw:calc(var(--_o)*.055)} .hd-p4{transform:translate3d(calc(var(--_wp) - var(--_kw)),var(--_q),0) rotateY(180deg)}
+.hd-kasane{--_kw:calc(var(--_o)*.055);width:var(--_kw);height:var(--_tp);transform:translate3d(calc(var(--_wp) - var(--_kw)),var(--_q),0);background:linear-gradient(90deg,rgb(var(--_kg)/.26),transparent 40%),repeating-linear-gradient(90deg,rgb(var(--_kg)/.24) 0 .7px,transparent .7px 2px),var(--hd-koguchi)}
+.hd-himo{position:absolute;left:0;top:0;width:calc(var(--_k)*20);height:calc(var(--_k)*220);max-width:none;overflow:visible;transform-origin:35% 0;pointer-events:none;fill:none;stroke:var(--hd-himo);stroke-width:1.7} .hd-himo path+path{stroke:rgb(var(--_kg));stroke-width:.4;opacity:.28;transform:translateX(.65px)}
+.hd-hon[data-ura]>:is(.hd-s0,.hd-s1,.hd-s2,.hd-s3,.hd-s4),.hd-sasshi>.hd-himo{visibility:hidden}
+.hd-hon[data-toji] :is(.hd-o2,.hd-pe,.hd-p2,.hd-kasane){visibility:hidden}
+
+/* ページの中 */
+.hd-pe{--_em:max(15px,calc(var(--_k)*5.2));font:500 var(--_em)/1.9 var(--_hg);-webkit-user-select:text;user-select:text}
+.hd-hon .hd-naka{position:relative;width:100%;height:100%;display:flex;flex-direction:column;padding:calc(var(--_k)*17) calc(var(--_k)*17) calc(var(--_k)*15)}
+.hd-pe h2{font:700 calc(var(--_em)*.86)/1.6 var(--_hm);color:var(--hd-ji2)}
+.hd-pe h3{font:700 calc(var(--_em)*.92)/1.6 var(--_hg);color:var(--hd-ji2)}
+.hd-pe section{margin-top:calc(var(--_k)*17)} .hd-pe section h3{margin-bottom:.8em}
+.hd-pe section p{font:600 calc(var(--_em)*1.2)/2 var(--_hm);line-break:strict;text-wrap:pretty;word-break:auto-phrase} .hd-pe section p+p{margin-top:.75em}
+.hd-pe a{transition:none;color:var(--hd-tsunagi);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.hd-ue{flex:1;min-height:0} .hd-pe nav h3{margin-bottom:.6em}
+.hd-pe li a{display:flex;align-items:center;min-height:max(32px,calc(var(--_k)*12.4));line-height:1.45;color:var(--hd-ji);text-decoration:none}
+.hd-pe li a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.hd-pe .hd-yomu{align-self:flex-start;display:inline-flex;align-items:center;min-height:max(46px,calc(var(--_k)*16));padding:0 1.8em;background:var(--hd-osu);color:var(--hd-osuji);text-decoration:none;font-weight:700}
+.hd-pe a:focus-visible,.hd-te button:focus-visible{outline:2px solid currentColor;outline-offset:3px} .hd-pe .hd-yomu:focus-visible{outline-color:var(--hd-osu)}
+/* 題の無い本 */
+.hd-pe{--_gy:max(44px,calc(var(--_k)*17))} .hd-pe .hd-iu{font-size:calc(var(--_em)*1.9);line-height:var(--_gy)}
+.hd-pe textarea{display:block;width:100%;height:calc(var(--_gy)*5);margin:0;padding:0 .2em;border:0;border-radius:0;box-shadow:none!important;outline:0!important;resize:none;overflow:hidden;color:var(--hd-ji);font:600 max(17px,calc(var(--_em)*1.25))/var(--_gy) var(--_hm);background:repeating-linear-gradient(transparent 0 calc(var(--_gy) - 1px),var(--_ks,rgb(var(--_kg)/.4)) calc(var(--_gy) - 1px) var(--_gy))!important;appearance:none} .hd-pe textarea:focus{--_ks:var(--hd-ji)}
+[data-hakushi] .hd-naka{padding-top:calc(var(--_k)*34)} [data-hakushi] .hd-pe section{margin-top:0}
+.hd-pe #hd-chui{font:500 13px/1.75 var(--_hg);margin-top:1em;text-wrap:balance;word-break:auto-phrase}
+/* 操作 */
+.hd-sousa{position:absolute;left:0;right:0;bottom:0;padding:14px 0 max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(4px,2vw,30px);background:linear-gradient(transparent,var(--hd-maku) 50%);opacity:0}
+[data-hitotsu] .hd-naka{padding:calc(var(--_k)*9.5) calc(var(--_k)*8) calc(var(--_k)*8) calc(var(--_k)*14.5)} [data-hitotsu] .hd-himo{left:calc(var(--_k)*-2)} [data-hitotsu] .hd-pe{--_em:max(15.5px,calc(var(--_k)*5.2))} [data-hitotsu] .hd-ue{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;margin-bottom:14px;padding-bottom:22px;mask:linear-gradient(#000 calc(100% - 30px),transparent)} [data-hitotsu] .hd-pe section{margin:16px 0 26px} [data-hitotsu] .hd-pe section p{line-height:1.85} [data-hitotsu] .hd-pe li a{min-height:max(40px,calc(var(--_k)*12))} [data-hitotsu] .hd-pe .hd-yomu{min-height:max(50px,calc(var(--_k)*15))}
+.hd-te button{appearance:none;background:none;border:0;border-radius:0;margin:0;min-height:46px;padding:0 1.1em;color:inherit;font:700 15px/1 var(--_hg);cursor:pointer}
+.hd-te button span{border-bottom:1px solid transparent;padding-bottom:.3em} .hd-te button:hover span{border-color:currentColor}
+@media (max-width:760px){
+.hd-ita{transform:translateZ(calc(var(--_u)*20)) rotateX(90deg)}
+.hd-mado{--_u:calc(var(--hd-takasa-sp,360px)/214);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;margin-bottom:calc(var(--_u)*-34)} .hd-mado::-webkit-scrollbar{display:none}
+.hd-heya{width:max-content;padding-inline:20px 34vw;margin-bottom:calc(var(--_u)*34)} .hd-kore{position:relative;min-height:168px}
+}
+@media print{.hd,.hd-te{display:none!important}}

@@ -344,7 +344,7 @@ summary::-webkit-details-marker{display:none}
 .b-zu svg{display:block;width:100%;height:auto;overflow:visible}
 .b-zu svg text{font-family:var(--fo-hon)}
 .z-sp{display:none}
-@media (max-width:760px){.z-pc:not(:last-child){display:none}.z-pc+.z-sp,.z-sp{display:block}.z-pc:has(+.z-sp){display:none}}
+@media (max-width:760px){.z-pc:has(~.z-sp){display:none}.z-pc+.z-sp,.z-sp{display:block}.z-pc:has(+.z-sp){display:none}}
 /* 人 */
 .b-hito{display:flex;align-items:center;gap:24px}
 .b-hito>a{display:flex;align-items:center;gap:24px;color:inherit;text-decoration:none}

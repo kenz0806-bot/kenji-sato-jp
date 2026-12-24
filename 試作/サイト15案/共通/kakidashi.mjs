@@ -13,6 +13,9 @@ import { kiru } from './bunsetsu.mjs';
 const { esc, attr, at, text, nb, hi, mado, a, gazou, kashira } = T;
 const KOKO = path.dirname(fileURLToPath(import.meta.url)), NAIYOU = path.join(KOKO, 'naiyou');
 const HONBAN = 'https://www.kenji-sato.jp/';
+// 図の既定の見た目（zu.css）。その図の決まりが案のCSSに無いときだけ、ページの頭に入れる
+const ZU = Object.fromEntries(!fs.existsSync(path.join(KOKO, 'zu.css')) ? [] : fs.readFileSync(path.join(KOKO, 'zu.css'), 'utf8').split('/* @').slice(1).map(x => [x.slice(0, x.indexOf(' ')), x.slice(x.indexOf('*/') + 2).trim()]));
+const zuIreru = (html, css) => { const s = Object.keys(ZU).filter(k => html.includes(`class="b-zu ${k}`) && !css.includes('.' + k) && !new RegExp(`<style[^>]*>[^<]*\\.${k}`).test(html)).map(k => ZU[k]).join('\n'); return s ? html.replace('</head>', () => `<style>\n${s}\n</style>\n</head>`) : html; };
 const yomu = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const L = x => x || [];
 
@@ -188,6 +191,7 @@ async function main() {
   fs.writeFileSync(path.join(dir, 'data/sagasu.json'), JSON.stringify(sakuin()));
   for (const f of fs.readdirSync(path.join(KOKO, 'img'))) if (!fs.existsSync(path.join(dir, 'img', f))) fs.copyFileSync(path.join(KOKO, 'img', f), path.join(dir, 'img', f));
   const naosu = s => linkNaosu(s);
+  const anCss = fs.readdirSync(path.join(dir, 'css')).filter(f => f.endsWith('.css')).map(f => fs.readFileSync(path.join(dir, 'css', f), 'utf8')).join('\n');
   let kaita = 0, dame = [];
   for (const n of Object.keys(P)) {
     if (only.length && !only.includes(n)) continue; const p = P[n]; let H, css, js;
@@ -206,7 +210,7 @@ async function main() {
     }
     let naka, ue, naka2, shita; try { naka = (kata.page ? kata.page(p, H) : null) ?? H.main(p); ue = bubun.atama ? naosu(bubun.atama(p, H)) : ''; naka2 = bubun.menyu ? naosu(bubun.menyu(p, H)) : ''; shita = bubun.ashi ? naosu(bubun.ashi(p, H)) : ''; } catch (e) { dame.push(`${n}：${decodeURIComponent(e.stack.split('\n').slice(0, 3).join(' ').replace(/file:\/\/\S*\//g, '')).slice(0, 260)}`); continue; }
     const t = `<!DOCTYPE html>\n<html${zokusei(p, an)}>\n<head>\n${head(p, an, H, css, js)}\n</head>\n<body>\n<a class="skip" href="#main">本文へ</a>\n<span id="top"></span>\n${ue}\n<main id="main" class="m m-${p.shurui}">\n${naosu(naka)}\n</main>\n${naka2}\n${shita}\n</body>\n</html>\n`;
-    fs.writeFileSync(path.join(dir, n + '.html'), hondanaIreru(rogoIreru(t, dir), dir, n)); kaita++;
+    fs.writeFileSync(path.join(dir, n + '.html'), zuIreru(hondanaIreru(rogoIreru(t, dir), dir, n), anCss)); kaita++;
   }
   // 担当への知らせ：全ページの土台（kihon.css）に、見た目がまだ無い既定の部品
   if (gawa !== 'gyoumu' && gawa !== 'yomu') {

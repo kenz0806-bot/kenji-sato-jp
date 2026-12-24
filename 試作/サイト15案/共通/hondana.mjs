@@ -50,28 +50,28 @@ export function se(t, d, h) {
 const tate = s => esc(s).replace(/[0-9]+/g, m => `<span class="hd-kazu">${m}</span>`);                    // 数字は、1字ずつ立てて積む
 
 const hon = (o, k) => {
-  const { n, d, h, cls, dai, sub, shirushi, href, chosha = '佐藤健司' } = o, x = dai ? se(dai, d, h) : { f: 0, gyou: [] };
-  return `<li${at({ class: 'hd-ho ' + cls, style: `--d:${d.toFixed(1)};--h:${h.toFixed(1)}${x.f ? `;--f:${x.f.toFixed(2)}` : ''}`, 'data-n': n, 'data-hajime': k })}><i class="hd-ashi"></i>${a(href, `<i class="hd-shirushi" aria-hidden="true">${shirushi}</i><b class="hd-se">${dai ? x.gyou.map(g => `<span>${tate(g)}</span>`).join('') : `<span class="vh">${DAI}</span>`}</b>${chosha ? `<i class="hd-chosha" aria-hidden="true">${chosha}</i>` : ''}<span class="vh">${esc(sub)}</span>`, 'hd-a')}<i class="hd-ten"></i><i class="hd-migi"></i><i class="hd-hidari"></i><i class="hd-shita" aria-hidden="true"></i></li>`;
+  const { n, d, h, cls, dai, sub, shirushi, href, kr, chosha = '佐藤健司' } = o, x = dai ? se(dai, d, h) : { f: 0, gyou: [] };
+  return `<li${at({ class: 'hd-ho ' + cls, style: `--_d:${d.toFixed(1)};--_h:${h.toFixed(1)}${x.f ? `;--_f:${x.f.toFixed(2)}` : ''}${kr ? `;--_kr:${kr.toFixed(1)}` : ''}`, 'data-hon': n, 'data-hajime': k })}>${a(href, `<i class="hd-shirushi" aria-hidden="true">${shirushi}</i><b class="hd-se">${dai ? x.gyou.map(g => `<span>${tate(g)}</span>`).join('') : `<span class="vh">${DAI}</span>`}</b>${chosha ? `<i class="hd-chosha" aria-hidden="true">${chosha}</i>` : ''}<span class="vh">${esc(sub)}</span><i class="hd-kg"></i><i class="hd-yami"></i>`, 'hd-a')}<i class="hd-ten"></i><i class="hd-migi"></i><i class="hd-hidari"></i><i class="hd-shita"></i><i class="hd-shita2"></i></li>`;
 };
 
 export function tsukuru(k) {
   const J = yomu('naiyou/pages/journal.json'), B = J.sections.filter(s => /^(closing|controls|ipo)$/.test(s.id)), R = J.sections.find(s => s.id === 'resources');
   const mono = (s, b) => s.blocks.filter(x => x.role === 'index').flatMap(x => x.items.map(i => issatsu(i, s.title, b)));
   const kumi = B.map((s, b) => ({ na: s.title, hon: mono(s, b) })), zen = kumi.flatMap(x => x.hon), sasshi = mono(R, 3), heikin = zen.reduce((x, i) => x + i.ji, 0) / zen.length;
-  const atsumi = k.atsumi || 7, D = ji => ji / 1000 * atsumi + ITA * 2, H = n => TAKASA + Math.round((tane(n) - .5) * 9);
+  const atsumi = k.atsumi || 7, D = ji => ji / 1000 * atsumi + ITA * 2, H = n => TAKASA + Math.round((tane(n) - .5) * 9), S = i => Math.max(2, i.ji / 1000);
   const hajime = /href=\\?"([a-z0-9-]+)\.html/.exec(JSON.stringify(J.hero.lead)), h1 = zen.find(i => hajime && i.n === hajime[1]) || zen[0];     // 少し前に出ている1冊は、前書きが触れている記事
   const ol = (na, naka, cls = '') => `<li class="hd-kumi${cls}"><ul aria-label="${attr(na)}">${naka}</ul><span class="hd-fuda" aria-hidden="true">${na}</span></li>`;
   const tana = kumi.map((x, b) => ol(x.na, x.hon.map(i => hon({ n: i.n, d: D(i.ji), h: H(i.n), cls: 'hd-n' + b, dai: i.t, sub: i.sub, shirushi: [...x.na][0], href: i.href }, i === h1)).join(''))).join('')
-    + ol(R.title, sasshi.map(i => hon({ n: i.n, d: Math.max(2, i.ji / 1000), h: 210, cls: 'hd-sasshi', dai: i.t, sub: i.sub, shirushi: '', href: i.href, chosha: '' })).join(''), ' hd-kumi-s')
+    + ol(R.title, sasshi.map((i, x) => hon({ n: i.n, d: S(i), h: 210, cls: 'hd-sasshi', dai: i.t, sub: i.sub, shirushi: '', href: i.href, chosha: '', kr: Math.asin((28 + sasshi.slice(x + 1).reduce((w, j) => w + 13 + S(j), 0)) / 210) * 180 / Math.PI })).join(''), ' hd-kumi-s')      // 冊子は、となりへ順にもたれ、最後の1つが、題の無い本にもたれる
     + `<li class="hd-kumi hd-kumi-k"><ul>${hon({ n: 'hakushi', d: D(heikin), h: 210, cls: 'hd-n0 hd-hakushi', dai: '', sub: '', shirushi: '', href: 'contact.html' })}</ul></li>`;
   // 棚の全長（mm）。画面の幅に合わせて、1mm の大きさを決めるのに使う
   const naga = zen.reduce((x, i) => x + D(i.ji) + .4, 0) + D(heikin);
   const mokuji = i => i.toc.length ? `<h3>目次</h3><ol>${i.toc.map(t => `<li>${a(t.href[0] === '#' ? i.href + t.href : t.href, `<span>${esc(t.t)}</span>`)}</li>`).join('')}</ol>` : '';
-  const naka = [...zen, ...sasshi].map(i => `<article data-n="${i.n}"${at({ 'data-sasshi': i.b === 3 })}><header><p>${i.bunrui}</p><h2>${nb(esc(i.t))}</h2></header><section>${i.midashi ? `<h3>${i.midashi}</h3>` : ''}${i.bun.map(b => `<p>${b}</p>`).join('')}</section><nav aria-label="目次">${mokuji(i)}</nav><footer>${a(i.href, '本文を読む', 'hd-yomu')}</footer></article>`).join('\n')
-    + `\n<article data-n="hakushi"><header><p></p><h2></h2></header><section><p class="hd-iu"><label for="hd-q">${nb(DAI)}</label></p></section><nav><textarea id="hd-q" maxlength="60" rows="5" autocomplete="off" enterkeyhint="done" aria-describedby="hd-chui"></textarea></nav><footer><a class="hd-yomu" href="contact.html#form" data-p="contact" data-okuru-kara="#hd-q">お問い合わせ</a><p id="hd-chui">${CHUI}</p></footer></article>`;
+  const naka = [...zen, ...sasshi].map(i => `<article data-hon="${i.n}"${at({ 'data-sasshi': i.b === 3 })}><header><p>${i.bunrui}</p><h2>${nb(esc(i.t))}</h2></header><p data-sub>${nb(esc(i.sub))}</p><section>${i.midashi ? `<h3>${i.midashi}</h3>` : ''}${i.bun.map(b => `<p>${b}</p>`).join('')}</section><nav aria-label="目次">${mokuji(i)}</nav><footer>${a(i.href, '本文を読む', 'hd-yomu')}</footer></article>`).join('\n')
+    + `\n<article data-hon="hakushi"><header><p></p><h2></h2></header><section><p class="hd-iu"><label for="hd-q">${nb(DAI)}</label></p></section><nav><textarea id="hd-q" maxlength="60" rows="5" autocomplete="off" enterkeyhint="done" aria-describedby="hd-chui"></textarea></nav><footer><a class="hd-yomu" href="contact.html#form" data-p="contact" data-okuru-kara="#hd-q">お問い合わせ</a><p id="hd-chui">${CHUI}</p></footer></article>`;
   return `<!--hondana-->
-<section class="hd" data-hd data-shitate="${k.shitate || 'nuno'}" style="--naga:${naga.toFixed(1)}" aria-label="代表ノートの本棚">
-<div class="hd-mado"><div class="hd-heya"><i class="hd-kabe" aria-hidden="true"></i><i class="hd-ita" aria-hidden="true"></i><ul class="hd-retsu">${tana}</ul><i class="hd-heri" aria-hidden="true"></i></div></div>
+<section class="hd" data-hd data-shitate="${k.shitate || 'nuno'}" style="--_naga:${naga.toFixed(1)}" aria-label="代表ノートの本棚">
+<div class="hd-mado"><div class="hd-heya"><i class="hd-ita" aria-hidden="true"></i><ul class="hd-retsu">${tana}</ul></div></div>
 <div class="hd-kore" aria-hidden="true"><p class="hd-dai">${nb(esc(h1.t))}</p><p class="hd-sub">${nb(esc(h1.sub))}</p></div>
 <template>${naka}</template>
 </section>
@@ -79,7 +79,26 @@ export function tsukuru(k) {
 }
 
 // ── 色の表 → CSS の変数 ───────────────────────────
-const irotachi = k => Object.entries(k.iro || {}).flatMap(([n, v]) => Array.isArray(v) ? v.map((x, i) => `--hd-${n}${i}:${x}`) : [`--hd-${n}:${v}`]).join(';');
+// nuno（布）は、色だけでも、「織りのグラデーション, 色」でもよい。折り返しに使う1色（ni）は、最後の色から取る。kabe（壁）は、色でもグラデーションでもよい
+const irotachi = k => Object.entries(k.iro || {}).flatMap(([n, v]) => Array.isArray(v) ? v.flatMap((x, i) => [`--hd-${n}${i}:${x}`, ...(n === 'nuno' ? [`--hd-ni${i}:${(x.match(/#[0-9a-f]{3,8}(?!.*#)/i) || [x])[0]}`] : [])]) : [`--hd-${n}:${n === 'kabe' && !/gradient|url/.test(v) ? `linear-gradient(${v} 0 0)` : v}`]).join(';');
+
+// ── 案へ写すときに、注釈と空白だけを落とす（読むのも直すのも、hondana/ の元のほう） ──────
+const karuku = {
+  css: s => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/ *([{};]) */g, '$1').replace(/;}/g, '}').replace(/\btransparent\b/g, '#0000').replace(/rgb\(255 255 255\/(\.\d+)\)/g, (m, x) => '#ffffff' + Math.round(x * 255).toString(16).padStart(2, '0')).replace(/\) (?=rgb\(|rotate|calc\(|var\(|linear|\d|#)/g, ')'),
+  js: s => {
+    let o = '', i = 0; const ireko = [], made = (j, owari) => { while (!owari(j)) j += s[j] === '\\' ? 2 : 1; return j; }, utsusu = j => { o += s.slice(i, j); i = j; };   // ireko：テンプレートの ${ } の深さ
+    while (i < s.length) {
+      const c = s[i], d = s[i + 1];
+      if (c === '/' && d === '/') i = made(i, j => j >= s.length || s[j] === '\n');
+      else if (c === "'" || c === '"') utsusu(made(i + 1, j => s[j] === c) + 1);
+      else if (c === '`' || c === '}' && ireko.at(-1) === 0) { if (c === '}') ireko.pop(); const j = made(i + 1, j => s[j] === '`' || s[j] === '$' && s[j + 1] === '{'); if (s[j] === '$') ireko.push(0); utsusu(s[j] === '$' ? j + 2 : j + 1); }
+      else if (c === '/' && /[=(,:!&|?{};>\n]/.test(o.at(-1))) { let hako = false; utsusu(made(i + 1, j => { if (s[j] === '[') hako = true; if (s[j] === ']') hako = false; return s[j] === '/' && !hako; }) + 1); }
+      else if (/\s/.test(c)) { const j = made(i, j => !/\s/.test(s[j] || 'x')), a = o.at(-1) || ';', b = s[j] || '', gyou = s.slice(i, j).includes('\n'); if (gyou ? !/[;{(,\n]/.test(a) : /[\w$]/.test(a) && /[\w$]/.test(b) || a === b && /[+-]/.test(a)) o += gyou ? '\n' : ' '; i = j; }
+      else { if (ireko.length) ireko[ireko.length - 1] += c === '{' ? 1 : c === '}' ? -1 : 0; if (c === '}' && o.at(-1) === ';') o = o.slice(0, -1); utsusu(i + 1); }
+    }
+    try { new Function(o); return o; } catch { return s; }        // もし読めない形になったら、元のまま使う
+  },
+};
 
 // ── 差し込む。何度書き出しても、二重にならない ──────────────────
 // 場所：①型に <!--hondana:koko--> があれば、そこ ②hondana.json の ireru（この文字列のすぐ前。「後:」で始めると、すぐ後ろ） ③h1 のある <header> のすぐ後ろ ④main の先頭
@@ -95,10 +114,10 @@ export function hondanaIreru(html, dir, name) {
   try {
     const na = path.basename(dir), K = yomu('hondana.json'), k0 = K[na] || K[na.slice(0, 2)]; if (!k0) return html;
     const k = { ...K.kitei, ...k0, iro: { ...L(K.kitei).iro, ...k0.iro } };
-    let t = html.replace(/<!--hondana-->[\s\S]*?<!--\/hondana-->\n?/g, '').replace(/<(link|script|style)\b[^>]*\bdata-hondana\b[^>]*>(?:[\s\S]*?<\/\1>)?\n?/g, m => /^<link/.test(m) ? m.replace(/^<link[^>]*>\n?/, '') : '');
+    let t = html.replace(/\n?<!--hondana-->[\s\S]*?<!--\/hondana-->\n?/g, '').replace(/<link\b[^>]*\sdata-hondana>\n?/g, '').replace(/<(script|style)\b[^>]*\sdata-hondana>[\s\S]*?<\/\1>\n?/g, '');
     const i = basho(t, k); if (i < 0) return html;
     t = t.slice(0, i) + '\n' + tsukuru(k) + '\n' + t.slice(i);
-    for (const x of ['css', 'js']) { fs.mkdirSync(path.join(dir, x), { recursive: true }); fs.copyFileSync(path.join(KOKO, `hondana/hondana.${x}`), path.join(dir, `${x}/hondana.${x}`)); }
+    for (const x of ['css', 'js']) { fs.mkdirSync(path.join(dir, x), { recursive: true }); fs.writeFileSync(path.join(dir, `${x}/hondana.${x}`), karuku[x](fs.readFileSync(path.join(KOKO, `hondana/hondana.${x}`), 'utf8'))); }
     return t.replace('</head>', () => `<link rel="stylesheet" href="css/hondana.css" data-hondana>\n<style data-hondana>.hd,.hd-te{${irotachi(k)}}${k.css || ''}</style>\n<script src="js/hondana.js" defer data-hondana></script>\n</head>`);
   } catch (e) { console.error('本棚を差し込めない：' + String(e.message || e).slice(0, 200)); return html; }
 }
