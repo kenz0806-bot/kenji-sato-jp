@@ -193,6 +193,13 @@ dialog::backdrop{background:rgb(16 20 29/.6)}
 .kuwashii dt,.kuwashii dd{margin:0;padding:8px 0;border-top:1px solid var(--sen)}.kuwashii dt{color:var(--ai);font-weight:700}.kuwashii dd{word-break:auto-phrase;text-wrap:pretty}
 @media(max-width:900px){.a.dai1{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.dai1 .e,.dai1>:not(.e){grid-column:1;grid-row:auto}.dai1 .i{order:-1}}
 @media(max-width:760px){.jun .a{grid-row:span 5}.jun .dare{display:block}.jun .a.dai1{grid-row:auto}}
+.kura{margin:0;display:grid;gap:8px}.kura dt{font-weight:700;font-size:13px;line-height:1.5;color:var(--ai)}.kura div+div dt{color:var(--sumi3)}.kura dd{margin:0;word-break:auto-phrase;text-wrap:pretty}.sp .dare .kura{display:none}
+.dai1 .dare .kura{gap:0}.dai1 .dare .kura div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:0 14px;padding:8px 0;border-top:1px solid var(--sen)}.dai1 .dare .kura dt{font-size:15px;line-height:inherit}
+.jun .ima.dai1{border-top:2px solid var(--sumi);padding-top:26px}.ima.dai1 .i{font:400 clamp(21px,2.1vw,29px)/1.4 var(--h);color:var(--sumi)}.ima.dai1 .na h2{color:var(--sumi)}
+.soba .kura,.nara .kura{gap:12px;margin:0 0 20px;font-size:15px;line-height:1.75}
+.dai.yoko{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:none}.dai.yoko.sp{max-width:760px}.yoko figure{margin:0}.yoko img{display:block;width:100%;box-shadow:0 0 0 1px var(--sen)}.yoko figcaption{padding-top:8px;font-size:15px;color:var(--sumi2)}
+.te :is(button,a){white-space:nowrap;flex:none}.te select{min-width:0}@media(min-width:761px){.sp .te{gap:8px}}
+@media(max-width:760px){.dai.yoko:not(.sp){grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -226,6 +233,7 @@ const e=(n,p='top',v=st.vp)=>`e/${n}${p==='hoka'?'-hoka':''}-${v}.webp`, ookii=(
 if(window.SETSUMEI)$('#setsumei').innerHTML=window.SETSUMEI;
 if(CZ&&DAN[1])$('#tobuba').insertAdjacentHTML('beforeend',`<nav aria-label="このページの中"><p class="tobu"><a href="#dan0">${esc(DAN[0].na)}</a><a href="#chizu">${CZ.dai}</a><a href="#yakata">3つの館</a><a href="#dan1">${esc(DAN[1].na)}</a></p></nav>`);
 const kuwa=a=>a.kaisha?`<dl class="kuwashii">${KUWA.map(([k,t])=>`<dt>${t}</dt><dd>${k==='mail'?`「${esc(a.mail)}」`:Array.isArray(a[k])?a[k].map(esc).join('<i>→</i>'):esc(a[k])}</dd>`).join('')}</dl>`:'';
+const kura=a=>{ const n=a.n==='now'; return a.katsu?`<dl class="kura"><div><dt>${n?'良い所':'良くなる所'}</dt><dd>${esc(a.katsu)}</dd></div><div><dt>${n?'足りない所':'弱くなる所'}</dt><dd>${esc(a.make)}</dd></div></dl>`:''; }, juni=a=>a.i?a.i+'位':a.aida?`${Math.floor(a.aida)}位と${Math.ceil(a.aida)}位の間`:'';
 const na=(k,p)=>(p.find(x=>x[0]===k)||[])[1];
 const seg=(k,ti,ps,id='')=>`<fieldset><legend>${ti}</legend><div class="seg">${ps.map(([v,t])=>`<label><input type="radio" name="${id}${k}" value="${v}"${st[k]===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>`;
 
@@ -252,9 +260,9 @@ ya.addEventListener('click',ev=>{ const b=ev.target.closest('[data-kumi]'); if(!
 const men=$('#men'), chizu=$('#chizu');
 const TOP=JUN?(DAN[0]?.made||0):0;
 men.innerHTML=DAN.map((d,x)=>`<div class="dan" id="dan${x}" data-x="${x}"><h3>${esc(d.na)}</h3><p>${esc(d.bun)}</p></div>`).join('')+AN.map((a,i)=>`<article class="a${a.n==='now'?' ima':''}" data-n="${a.n}">
-${JUN?`<p class="i">${a.i?`<b>${a.i}</b>位`:''}</p>`:''}<button type="button" class="e" aria-label="${esc(a.na)}を大きく見る"><img src="${e(a.n)}" alt="" width="720" height="450"${i>7?' loading="lazy"':''}></button>
+${JUN?`<p class="i">${a.i?`<b>${a.i}</b>位`:juni(a)}</p>`:''}<button type="button" class="e" aria-label="${esc(a.na)}を大きく見る"><img src="${e(a.n)}" alt="" width="720" height="450"${i>7?' loading="lazy"':''}></button>
 <div class="na">${a.n==='now'?'':`<b>${a.n}</b>`}<h2>${a.kaki?`<small>${esc(a.kaki)}</small>`:''}<span>${esc(a.na).replace(/、/g,"、<wbr>")}</span></h2><span class="ten">${a.ten?ten(a.ten.g):''}</span>${a.rafu?'<span class="osusume">トップ中心</span>':''}</div>
-<p class="dare">${esc(a.dare)}</p>
+<div class="dare">${esc(a.dare)}</div>
 ${a.i&&a.i<=TOP?kuwa(a):''}
 <div class="te">${a.n==='now'?'':`<button type="button" class="nokosu" aria-pressed="false" aria-label="${esc(a.na)}を残す">残す</button>${okuSen(a)}`}<a href="${esc(a.url)}" target="_blank" rel="noopener" aria-label="${esc(a.na)}を別の画面で開く">開く</a></div></article>`).join('')+'<p class="kara" id="kara" hidden>まだ残していません。「残す」を押すと、ここに集まります。</p>';
 const FUDA=new Map($$('.a',men).map(x=>[x.dataset.n,x]));
@@ -293,10 +301,10 @@ function kaku(kae_){
   men.classList.toggle('sp',st.vp==='sp');
   const nk=new Set(st.nk); let jun=[...AN];
   if(st.narabi==='ten')jun.sort((a,b)=>(b.ten?.g??0)-(a.ten?.g??0));
-  const oj=!!JUN&&st.nara==='jun'; if(oj)jun.sort((a,b)=>(a.i??99)-(b.i??99)); men.classList.toggle('jun',oj);
+  const oj=!!JUN&&st.nara==='jun'; if(oj)jun.sort((a,b)=>(a.i??a.aida??99)-(b.i??b.aida??99)); men.classList.toggle('jun',oj);
   let miru=0;
   const narabe=[]; if(oj)DAN.forEach((d,x)=>d.el=$(`.dan[data-x="${x}"]`,men));
-  jun.forEach((a,i)=>{ const x=FUDA.get(a.n), on=nk.has(a.n); if(oj)DAN.forEach((d,y)=>{ if(a.i===(DAN[y-1]?.made||0)+1)narabe.push(d.el); }); narabe.push(x); if(oj&&a.i===TOP)narabe.push(chizu,ya); x.classList.toggle('nk',on); x.classList.toggle('dai1',oj&&st.vp==='pc'&&a.i<=TOP); if(JUN){ $('.i',x).hidden=!oj; $('.dare',x).textContent=oj&&a.wa?a.wa:a.dare||''; } const b=$('.nokosu',x); if(b)b.setAttribute('aria-pressed',on); const kn=KAN.find(([k])=>st.kan[k]===a.n), ba=$('.na b',x); if(ba){ if(kn)ba.dataset.kan=kn[1]; else delete ba.dataset.kan; }
+  jun.forEach((a,i)=>{ const x=FUDA.get(a.n), on=nk.has(a.n); if(oj)DAN.forEach((d,y)=>{ if(a.i===(DAN[y-1]?.made||0)+1)narabe.push(d.el); }); narabe.push(x); if(oj&&a.i===TOP)narabe.push(chizu,ya); x.classList.toggle('nk',on); x.classList.toggle('dai1',oj&&st.vp==='pc'&&(a.i<=TOP||!!a.aida)); if(JUN){ $('.i',x).hidden=!oj; $('.dare',x).innerHTML=oj&&a.katsu?kura(a):esc(a.dare); } const b=$('.nokosu',x); if(b)b.setAttribute('aria-pressed',on); const kn=KAN.find(([k])=>st.kan[k]===a.n), ba=$('.na b',x); if(ba){ if(kn)ba.dataset.kan=kn[1]; else delete ba.dataset.kan; }
     const miseru=st.hyoji==='zen'||on||a.n==='now'; x.hidden=!miseru; if(miseru&&a.n!=='now')miru++; if(kae_)kae($('img',x),e(a.n),Math.min(i,12)*26); });
   if(!oj)narabe.unshift(...(CZ?[chizu]:[]),ya); const nokori=$$('.dan',men).filter(d=>!narabe.includes(d)); narabe.push(...nokori,$('#kara'));
   if(narabe.some((x,i)=>men.children[i]!==x))men.append(...narabe);
@@ -316,18 +324,19 @@ function nokosu(n){ st.nk=st.nk.includes(n)?st.nk.filter(m=>m!==n):[...st.nk,n];
 $('#dake').onclick=()=>{ st.hyoji=st.hyoji==='nk'?'zen':'nk'; const r=$(`input[name=hyoji][value=${st.hyoji}]`); r.checked=true; kaku(); scrollTo({top:0,behavior:sizuka.matches?'auto':'smooth'}); };
 
 // 大きく見る
-const oo=$('#oo'); let live=null, ima=null, miru='ugoku', modoru=null;
+const oo=$('#oo'); let live=null, ima=null, miru='ugoku', miruMae=null, modoru=null;
 const bou=a=>a.ten?`<div class="jiku">${JIKU.map(([k,t])=>`<span>${t}</span><i style="--v:${a.ten[k]*10}%;--n:${(IMA?.ten?.[k]??0)*10}%"></i><b>${ten(a.ten[k])}</b>`).join('')}</div>`:'';
 const wake=a=>a.san?`<section class="wake" aria-label="コンセプトと理由"><ul>${a.san.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${a.naze?`<dl><div><dt>佐藤さんとのゆかり</dt><dd>${esc(a.yukari)}</dd></div>${(a.naze||[]).map(([k,t])=>`<div><dt>${esc(k)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>`:''}</section>`:'';
 async function tomeru(){ const l=live; live=null; try{await l?.remove?.()}catch(e){} }
 function hiraku(n){ modoru=modoru||document.activeElement; ima=n; tomeru(); const a=AN.find(x=>x.n===n), nk=st.nk.includes(n), ugoku=!!a.slug;
-  if(!ugoku&&miru==='ugoku')miru='top';
+  if(!ugoku&&(miru==='ugoku'||miru==='yoko')){ miruMae=miru; miru='top'; } else if(ugoku&&miruMae){ miru=miruMae; miruMae=null; }
   oo.innerHTML=`<div class="atama"><h2 id="ooDai">${a.n==='now'?'':`<b>${a.n}</b>`}${esc((a.kaki||'')+a.na)}</h2>${a.n==='now'?'':`<button type="button" class="bt" data-d="nokosu" aria-pressed="${nk}">${nk?'残した':'残す'}</button>${okuSen(a)}`}<a class="bt" href="${esc(a.url)}" target="_blank" rel="noopener">別の画面で開く</a><button type="button" class="bt" data-d="mae" aria-label="前の案">←</button><button type="button" class="bt" data-d="tsugi" aria-label="次の案">→</button><button type="button" class="bt shu" data-d="tojiru">閉じる</button></div>
-<form class="eran" aria-label="見るもの"><fieldset><legend class="vh">見るもの</legend><div class="seg">${[...(ugoku?[['ugoku','動かす']]:[]),...PAGE].map(([v,t])=>`<label><input type="radio" name="miru" value="${v}"${miru===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>${seg('vp','画面',VP,'oo')}</form>
-<div class="oku"><div><div class="dai${st.vp==='sp'?' sp':''}" id="dai"></div>${wake(a)}</div><div class="soba">${a.i?`<h3>${a.i}位</h3><p>${esc(a.wa)}</p>`:''}${kuwa(a)}${a.ten?`<h3>採点 ${ten(a.ten.g)}</h3>${bou(a)}<p class="chu">縦の細い線は、いまのサイトの点。</p>`:''}${a.yoi?`<h3>良い所</h3><p>${esc(a.yoi)}</p>`:''}</div></div>`;
+<form class="eran" aria-label="見るもの"><fieldset><legend class="vh">見るもの</legend><div class="seg">${[...(ugoku?[['ugoku','動かす']]:[]),...PAGE,...(n==='now'?[]:[['yoko','いまのサイトと並べる']])].map(([v,t])=>`<label><input type="radio" name="miru" value="${v}"${miru===v?' checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>${seg('vp','画面',VP,'oo')}</form>
+<div class="oku"><div><div class="dai${st.vp==='sp'?' sp':''}" id="dai"></div>${wake(a)}</div><div class="soba">${a.katsu?`<h3>${juni(a)}</h3>${kura(a)}`:''}${kuwa(a)}${a.ten?`<h3>採点 ${ten(a.ten.g)}</h3>${bou(a)}<p class="chu">縦の細い線は、いまのサイトの点。</p>`:''}${a.yoi?`<h3>良い所</h3><p>${esc(a.yoi)}</p>`:''}</div></div>`;
   if(!oo.open)oo.showModal(); oo.scrollTop=0; egaku(a);
 }
 async function egaku(a){ const d=$('#dai'); d.className='dai'+(st.vp==='sp'?' sp':''); await tomeru();
+  if(miru==='yoko'){ d.className+=' yoko'; d.innerHTML=[a,IMA].map(b=>`<figure><img ${ookii(b.n,'top')} alt="${esc(b.na)}のトップ（${na(st.vp,VP)}）"><figcaption>${b.n==='now'?esc(b.na):`${b.n}　${esc(b.na)}`}</figcaption></figure>`).join(''); return; }
   const p=miru==='ugoku'?'top':miru, alt=`${a.na}の${na(p,PAGE)}（${na(st.vp,VP)}）`;
   if(miru!=='ugoku'){ d.innerHTML=`<img ${ookii(a.n,p)} alt="${esc(alt)}">`; return; }
   d.innerHTML=`<div class="live" title="${esc(a.na)}"><img ${ookii(a.n,p)} alt="${esc(alt)}"></div>`;
@@ -341,7 +350,7 @@ oo.addEventListener('keydown',ev=>{ if(!ima||ev.target.matches('input,select'))r
 oo.addEventListener('close',()=>{ tomeru(); oo.innerHTML=''; ima=null; futa=null; modoru?.focus?.(); modoru=null; });
 oo.addEventListener('change',ev=>{ const t=ev.target;
   if(t.dataset.oku){ if(t.value){ oku(t.value,t.dataset.oku); $('option',t).textContent=na(t.value,KAN)+'に置いた'; t.value=''; } return; }
-  if(t.name==='miru'){miru=t.value;egaku(AN.find(a=>a.n===ima))}
+  if(t.name==='miru'){miru=t.value;miruMae=null;egaku(AN.find(a=>a.n===ima))}
   if(t.name==='oovp'||t.name==='oopage'){ const k=t.name.slice(2); st[k]=t.value; $(`#kiri input[name=${k}][value=${t.value}]`).checked=true; kaku(true); futa?narabu():egaku(AN.find(a=>a.n===ima)); }
   if(t.matches('select')){ futa[+t.dataset.i]=t.value; narabu(); $(`select[data-i="${t.dataset.i}"]`,oo).focus(); }
 });
@@ -351,7 +360,7 @@ let futa=null;
 $('#futatsu').onclick=()=>{ modoru=document.activeElement; const n=st.nk.slice(); futa=[n[0],n[1]||'now']; narabu(); };
 function narabu(){ const kouho=[...st.nk,...AN.map(a=>a.n).filter(n=>!st.nk.includes(n))];
   oo.innerHTML=`<div class="atama"><h2 id="ooDai">2つ並べる</h2><button type="button" class="bt shu" data-d="tojiru">閉じる</button></div><form class="eran" aria-label="見せ方">${seg('page','ページ',PAGE,'oo')}${seg('vp','画面',VP,'oo')}</form>
-<div class="nara">${futa.map((n,i)=>{const a=AN.find(x=>x.n===n);return `<div><label class="vh" for="sel${i}">${i?'右':'左'}に置く案</label><select id="sel${i}" data-i="${i}">${kouho.map(m=>{const b=AN.find(x=>x.n===m);return `<option value="${m}"${m===n?' selected':''}>${m==='now'?'':m+'　'}${esc(b.na)}</option>`}).join('')}</select><div class="dai${st.vp==='sp'?' sp':''}"><img ${ookii(n,st.page)} alt="${esc(a.na)}"></div>${bou(a)}${a.i?`<h3>${a.i}位</h3>`:''}${kuwa(a)}<a class="bt" href="${esc(a.url)}" target="_blank" rel="noopener">開く</a></div>`}).join('')}</div>`;
+<div class="nara">${futa.map((n,i)=>{const a=AN.find(x=>x.n===n);return `<div><label class="vh" for="sel${i}">${i?'右':'左'}に置く案</label><select id="sel${i}" data-i="${i}">${kouho.map(m=>{const b=AN.find(x=>x.n===m);return `<option value="${m}"${m===n?' selected':''}>${m==='now'?'':m+'　'}${esc(b.na)}</option>`}).join('')}</select><div class="dai${st.vp==='sp'?' sp':''}"><img ${ookii(n,st.page)} alt="${esc(a.na)}"></div>${bou(a)}${a.katsu?`<h3>${juni(a)}</h3>${kura(a)}`:''}${kuwa(a)}<a class="bt" href="${esc(a.url)}" target="_blank" rel="noopener">開く</a></div>`}).join('')}</div>`;
   if(!oo.open)oo.showModal();
 }
 $('#tobuba').addEventListener('click',ev=>{ const a=ev.target.closest('a[href^="#"]'); if(!a)return; if(st.nara!=='jun'||st.hyoji!=='zen'){ st.nara='jun'; st.hyoji='zen'; $$('#kiri input').forEach(r=>r.checked=st[r.name]===r.value); kaku(); } });
