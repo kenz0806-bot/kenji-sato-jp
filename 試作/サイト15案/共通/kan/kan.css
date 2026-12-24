@@ -57,6 +57,8 @@
 /* 移る間。広がるのは新しい画面だけで、前の画面は動かさない */
 html[data-kan-iku] *,html[data-kan-kita] *{view-transition-name:none!important}
 html[data-kan-kita]::view-transition{background:none}
+/* 案が自分のページの移り変わりに付けたマスクやぼかしは、館の切り替えには効かせない */
+html[data-kan-kita]::view-transition-group(root),html[data-kan-kita]::view-transition-image-pair(root),html[data-kan-kita]::view-transition-old(root),html[data-kan-kita]::view-transition-new(root){all:revert}
 html[data-kan-kita]::view-transition-group(root),html[data-kan-kita]::view-transition-image-pair(root){animation:none;isolation:auto}
 html[data-kan-kita]::view-transition-old(root){animation:none;opacity:1;mix-blend-mode:normal;display:block}
 html[data-kan-kita]::view-transition-new(root){mix-blend-mode:normal;animation:kan-hirogaru .72s cubic-bezier(.5,0,.1,1) both}
