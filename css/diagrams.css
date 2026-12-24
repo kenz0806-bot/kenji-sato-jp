@@ -88,14 +88,14 @@ main .consult-route h3 {
   margin:0 0 6px;
 }
 main .consult-route i.zn {font:500 var(--t1)/1.5 var(--en);color:var(--fg2);margin-right:var(--within)}
-main .consult-route p {margin:0;text-wrap:pretty}
+main .consult-route p {margin:0;text-wrap:var(--tw)}
 main .consult-route .nb {max-width:100%;overflow-wrap:anywhere}
 @media(min-width:960px){
   main ol.consult-route {grid-template-columns:repeat(3,minmax(0,1fr))}
   main .consult-route li {grid-template-columns:1fr;align-content:start;gap:24px}
 }
 main .reading-figure+.pp+:is(details,dl){margin-block-start:var(--between)}
-main .reading-figure figcaption,main .reading-figure+.pp p {text-wrap:pretty}
+main .reading-figure figcaption,main .reading-figure+.pp p {text-wrap:var(--tw)}
 
 main .reading-figure .part {text-wrap:balance}
 main .reading-figure .pair-text .part {letter-spacing:.015em}

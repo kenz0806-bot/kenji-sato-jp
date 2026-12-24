@@ -1,3 +1,6 @@
+/* 段の終わりを短くしない組み方。Safari では、折らない語の多い段でページごと落ちる版があるので使わない */
+:root {--tw:pretty}
+@supports (font:-apple-system-body) {:root {--tw:auto}}
 /* 同じ要素内、ひとまとまりの情報、章の境。既存の章固有の間隔は保つ。 */
 :root{--within:12px;--between:40px;--chapter:max(var(--sec),96px)}
 @media(min-width:960px){:root{--between:48px;--chapter:max(var(--sec),128px)}}
@@ -13,7 +16,7 @@ main .guide-lead{max-width:43em;margin-block:var(--between);font-family:var(--mi
 @media(max-width:639px){.guide-points>div{grid-template-columns:minmax(0,1fr);gap:4px}.guide-points>div+div{margin-top:24px}}
 main .guide-list .zi,main .guide-list .zb{min-width:0;overflow-wrap:anywhere}
 main .guide-list .zi{margin-top:6px;grid-column:1/-2}
-main .guide-list .zb{grid-column:1/-2;text-wrap:pretty}
+main .guide-list .zb{grid-column:1/-2;text-wrap:var(--tw)}
 @media(min-width:640px){
   main .guide-list .zb,main .guide-list .zi{grid-column:2/-2}
   main .guide-list .zi{grid-row:2}
@@ -21,7 +24,7 @@ main .guide-list .zb{grid-column:1/-2;text-wrap:pretty}
   main .guide-list .go,main .guide-list .zo .go{grid-column:3;grid-row:1}
 }
 @media(min-width:1200px){main .guide-list a,main .zs .guide-list a{grid-template-columns:64px minmax(0,1fr) auto}}
-main .guide-end{margin:var(--between) 0 0;max-width:100%;text-wrap:pretty}
+main .guide-end{margin:var(--between) 0 0;max-width:100%;text-wrap:var(--tw)}
 main .guide-end .ln{max-width:100%;gap:var(--within);white-space:normal;text-align:left;height:auto;min-height:44px}
 main a.guide-scene{display:flex;align-items:center;justify-content:space-between;gap:var(--within);min-height:44px;min-width:0}
 main .guide-scene .go,main .guide-end .go{flex:none}
@@ -84,7 +87,7 @@ main .guide-detail a.lk{display:inline}
 }
 main.yh .note-take{margin-top:40px;break-inside:avoid}
 main.yh .note-take h2{font:500 var(--nd-2)/1.75 var(--sans);letter-spacing:.06em;color:var(--fg2);margin:0 0 12px}
-main.yh .note-take p{font:400 var(--j-b)/2 var(--j-min);letter-spacing:.03em;text-wrap:pretty;margin:0}
+main.yh .note-take p{font:400 var(--j-b)/2 var(--j-min);letter-spacing:.03em;text-wrap:var(--tw);margin:0}
 @media screen {
   main.yh .note-take p {line-break:strict}
   main.yh .note-take .nb {display:inline-block;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
@@ -150,7 +153,7 @@ main.p-contact .ask-form .flow.sm b{grid-row:1}
 /* 業務名の位置をそろえ、相談の場面はその下または右側に置く。 */
 main .guide-list:is(.priorities,.supporting) .area{font:500 var(--t2)/1.8 var(--sans);letter-spacing:.04em;color:var(--fg2);grid-column:1/-2;grid-row:1;min-width:0;overflow-wrap:anywhere}
 main .guide-list.priorities .area .zn{margin:0 1em 0 0;opacity:1;color:var(--fg)}
-main .guide-list:is(.priorities,.supporting) .area~.zb{grid-column:1/-2;grid-row:2;margin-top:8px;text-wrap:pretty}
+main .guide-list:is(.priorities,.supporting) .area~.zb{grid-column:1/-2;grid-row:2;margin-top:8px;text-wrap:var(--tw)}
 main .guide-list:is(.priorities,.supporting) .area~.zi{grid-column:1/-2;grid-row:3}
 main .guide-list:is(.priorities,.supporting) .area~.go{grid-column:-2;grid-row:2;margin-top:12px}
 main .guide-list .area~.zb .nb{max-width:100%;white-space:normal;line-break:strict}
@@ -485,7 +488,7 @@ main .scope .choices a.lk {display:inline-flex;align-items:center;min-height:44p
 }
 @media screen and (max-width:639px) {
   footer .ft .col>a {display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border-bottom:1px solid var(--line)}
-  footer .ft .col li a {display:block;min-height:44px;padding-block:10px;margin:0;text-wrap:pretty}
+  footer .ft .col li a {display:block;min-height:44px;padding-block:10px;margin:0;text-wrap:var(--tw)}
 }
 /* タブレットでスクリプトが読み込めない場合も、メールの案内へ移動できる。 */
 @media screen and (min-width:640px) and (max-width:1099px){
@@ -515,7 +518,7 @@ main .scope .choices a.lk {display:inline-flex;align-items:center;min-height:44p
     font:500 var(--t1)/1.5 var(--sans);letter-spacing:.05em;color:var(--fg);
   }
   .guide-nav .contents-toggle:focus-visible {outline-offset:-2px}
-  .contents-place {overflow-wrap:anywhere;text-wrap:pretty}
+  .contents-place {overflow-wrap:anywhere;text-wrap:var(--tw)}
   .contents-place.here {position:relative;padding-left:var(--within)}
   .contents-place.here::before {
     content:"";position:absolute;left:0;top:.75em;transform:translateY(-50%);
@@ -677,7 +680,7 @@ main .document-pair a>span:last-child {grid-column:2;word-break:keep-all}
   main .fq summary {padding-block:24px}
   main .fq details>p {
     line-break:strict;
-    text-wrap:pretty;
+    text-wrap:var(--tw);
   }
   main .fq details>p:last-child {padding-block-end:32px}
   main .fq details>p br + a.lk:last-child {
@@ -758,6 +761,7 @@ main .document-pair a>span:last-child {grid-column:2;word-break:keep-all}
   }
   footer .ft {grid-template-columns:var(--page-columns);column-gap:var(--between)}
   footer .ft .rt {grid-template-columns:1fr 1fr 1.4fr 1fr;padding-left:0}
+  footer .legal {display:grid;grid-template-columns:var(--page-columns) auto;column-gap:var(--between)}
   footer .ft .col:not(:nth-child(3)) a {white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 }
 
@@ -977,3 +981,56 @@ html:root main.p-online .bd2>details.guide-detail>summary::after {font-size:20px
   html:root:root main#main .blk2>.bd2 {padding-bottom:0 !important;margin-bottom:0 !important}
   html:root:root main#main :is(.jh2,.dan-n) {break-after:avoid}
 }
+
+/* 触れたとき：下の線が左から静かに引かれ、矢印が少し進む。字と行の寸法は動かない */
+@media screen {
+  main :is(.zidx,.guide-list,.sample-pair,.guide-scenes)>li {position:relative}
+  main :is(.zidx,.guide-list,.sample-pair,.guide-scenes)>li:has(>a)::after {content:"";position:absolute;inset:auto 0 -1px;height:1px;background:var(--fg);transform:scaleX(0);transform-origin:left;pointer-events:none}
+}
+@media screen and (hover:hover) {
+  main :is(.zidx,.guide-list,.sample-pair,.guide-scenes)>li:has(>a:hover)::after {transform:none}
+  main a.ln:hover {background-size:100% 1px,100% 1px}
+  :is(main,footer .ft .col) a:hover>.go {transform:translateX(5px)}
+}
+@media screen and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  main :is(.zidx,.guide-list,.sample-pair,.guide-scenes)>li:has(>a)::after {transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  main a.ln {transition:background-size .7s cubic-bezier(.16,1,.3,1)}
+  :is(main,footer .ft .col) a>.go {transition:transform .5s cubic-bezier(.16,1,.3,1)}
+}
+
+/* 印刷：段の途中でも改ページし、題だけの紙や大きな空きを作らない。見出しと1行の途中では分けない。
+   画面のためだけの物（先頭へ戻る、サイト内の案内）は出さない */
+@media print {
+  html:root:root main#main :is(.blk2,.bd2,.fq,dl.rw2) {display:block !important;break-inside:auto !important}
+  html:root:root main#main :is(p,li,figure,tr,summary,dl>div) {break-inside:avoid}
+  html:root:root main#main :is(h1,h2,h3,h4,.jh2,.sh) {break-inside:avoid;break-after:avoid}
+  html:root:root main#main summary {break-after:avoid}
+  html:root:root main#main :is(p,li,dd) {orphans:3;widows:3}
+  html:root:root main#main .blk2.related-reading {break-inside:avoid !important}
+  html:root:root main#main figure.dankai {break-inside:auto}
+  html:root:root main#main :is(figure.dankai>:first-child,.blk2>.oson) {break-after:avoid}
+  /* 段に直して失われたすき間を戻す */
+  html:root:root main#main:not(.yh,.p-sample-jsox,.p-sample-closing) .blk2>*:not(:last-child) {margin-bottom:24px !important}
+  html:root:root main#main dl.rw2.yo-a>div+div {margin-top:14mm !important}
+  :root main .two.love {display:block}
+  :root main .two.love>.stk {margin-bottom:var(--between)}
+  html:root:root main#main>section:last-of-type {padding-bottom:0 !important}
+  /* 暗い画面のまま刷っても、図と題がそのまま出る */
+  :root:root main .venn .c {mix-blend-mode:multiply !important}
+  :root:root main .aa-ph .hero-t,:root:root main .aa-ph .hero-t * {text-shadow:none !important}
+  :root body>.pat {background:none !important}
+  :root body header.top {position:static !important;background:none !important}
+  :root body :is(.ptop,footer .lg-links) {display:none !important}
+  /* ロゴは1枚目の上にあるので、終わりは2行だけにし、それだけの紙を作らない */
+  :root:root body footer {break-before:avoid;break-inside:avoid;padding-top:6mm !important}
+  :root:root body footer .ft {display:none !important}
+  :root:root body footer .legal {margin-top:0 !important;padding-block:0 !important}
+}
+
+/* 見出しや短い文は、文節の途中で折らない */
+k-w {white-space:nowrap}
+/* Safari は、折れない囲みの中の分けどころで折らない。リンクの中だけ、分けどころで折れるように戻す */
+k-w>a:has(wbr) {white-space:normal;word-break:keep-all}
+/* ごく狭い画面でだけ使う分けどころ */
+wbr.sm {display:none}
+@media (max-width:340px) {wbr.sm {display:inline}}

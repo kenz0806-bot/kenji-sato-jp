@@ -103,6 +103,7 @@ main.p-services .names li>a {grid-template-columns:minmax(0,1fr) auto}
 /* お渡しする資料を、画面の表のまま。長さと間隔は字と一緒に伸びる */
 main .sheets {grid-column:1/-1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:96px;margin:56px 0 0}
 main .sheet {display:flex;flex-direction:column;color:var(--fg);text-decoration:none}
+@media (hover:hover) {main a.sheet:hover .ph-h b {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}}
 main .data {display:block;flex:1}
 main .ph-h {display:block;padding-bottom:16px;border-bottom:1px solid var(--fg2)}
 main .ph-h {break-after:avoid}

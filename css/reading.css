@@ -6,7 +6,7 @@ main figure[data-reading]:not(.process-map) {
   font:500 var(--t2)/1.8 var(--sans);
   letter-spacing:.025em;
   text-align:start;
-  text-wrap:pretty;
+  text-wrap:var(--tw);
   color:var(--fg);
   break-inside:avoid;
 }
@@ -86,7 +86,7 @@ main .process-map[data-reading="grounds"] details>div {padding-left:0}
 main .process-map[data-reading="grounds"] .gh {margin-top:0}
 main .process-map[data-reading="timeline"] .period {font:500 var(--t1)/1.7 var(--sans)}
 main .process-map[data-reading="timeline"] .phase-title {grid-template-columns:32% 1fr;gap:var(--within)}
-main .process-map[data-reading="timeline"] .phase-title>span {text-wrap:pretty}
+main .process-map[data-reading="timeline"] .phase-title>span {text-wrap:var(--tw)}
 main .process-map[data-reading="grounds"] .phase-title>span {text-wrap:balance}
 main .process-map[data-reading="grounds"]+.pp {margin-top:var(--between)}
 @container (min-width:17em) and (max-width:22em) {

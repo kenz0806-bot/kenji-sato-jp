@@ -142,7 +142,7 @@ main .nagare {grid-column:1/-1;width:100%;margin:0}
 main .nagare .nb {display:inline-block}
 main .nagare .say {margin:0 0 56px !important}
 /* この一文が節の見出し。見え方は本文の一文のまま */
-:root[data-jt] main .nagare h2.say {font-family:var(--j-min) !important;font-size:var(--j-s) !important;font-weight:500 !important;line-height:1.6 !important;letter-spacing:.05em !important;text-wrap:pretty;text-autospace:normal !important}
+:root[data-jt] main .nagare h2.say {font-family:var(--j-min) !important;font-size:var(--j-s) !important;font-weight:500 !important;line-height:1.6 !important;letter-spacing:.05em !important;text-wrap:var(--tw);text-autospace:normal !important}
 main .soro {display:flex;align-items:center;height:12px;margin:0 0 36px}
 main .soro span {display:flex;flex:0 0 66.667%;justify-content:space-between;align-items:center;padding-right:min(3.2%,28px);box-sizing:border-box}
 main .soro i {flex:none;width:9px;height:9px;box-sizing:border-box;border:1.5px solid var(--fg2);border-radius:50%}

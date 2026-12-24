@@ -27,3 +27,5 @@
   .p-sample-closing #s5 .tb td[data-th="書類"]::before{ content: none !important; }
 }
 @media print{ .top .mode2{ display: none !important; } }
+/* 予定日の列が狭い幅でだけ、曜日の前で折る */
+@media (min-width: 820px) and (max-width: 1100px){ k-w.md{ white-space: normal; word-break: keep-all; } }

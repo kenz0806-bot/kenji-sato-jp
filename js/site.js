@@ -515,18 +515,21 @@
     const arrow = a.querySelector('.go'), num = a.querySelector('.zn');
     const duration = ms('--dur-s');
     lastLink = a;
-    if (arrow) {
+    // マウスとキーボードの反応は CSS（矢印が進み、行の線が引かれる）に任せる。
+    if (arrow && tap) {
       const step = {transform:'translateX(' + (distance()/2) + 'px)'};
       play(arrow, [{transform:'none'},step,{transform:'none'}], {duration});
     }
-    if (num) {
+    if (num && tap) {
       num.classList.add('stroke-host');
       const line = ornament(num,'stroke-ink');
       play(line,draw,{duration},() => {
         if (tap || !a.matches(':hover,:focus-visible')) line.remove();
       });
     }
-    if (arrow || num || !a.matches('.ln,.lk,.bd2 p a,.bd2 dd a,.nt a,.dlead a,.ft a,.crumb a,.top nav a:not(.ob),.hero-b .eb a')) return;
+    // 自分の線を CSS で持つリンクには、もう1本を重ねない。
+    if (arrow || num || a.matches('.subnav a,.fn>p>a.lk:only-child,.registers a') || (!tap && a.matches('.ln,.ft a'))) return;
+    if (!a.matches('.ln,.lk,.bd2 p a,.bd2 dd a,.nt a,.dlead a,.ft a,.crumb a,.top nav a:not(.ob),.hero-b .eb a')) return;
     const rects = Array.from(a.getClientRects()).filter(r => r.width && r.height);
     if (!rects.length) return;
     const origin = rects[0];
@@ -549,7 +552,6 @@
       a.querySelector('.zn')?.classList.remove('stroke-host');
     }
     lines.forEach(line => {
-      line.style.transformOrigin = 'right';
       play(line,[...draw].reverse(),{duration:ms('--dur-s')},() => {
         line.remove();
         if (a !== lastLink) {

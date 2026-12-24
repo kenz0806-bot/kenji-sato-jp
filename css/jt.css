@@ -25,7 +25,7 @@
   color: var(--fg) !important; line-break: strict; text-autospace: normal;
 }
 :root[data-jt] main :is(.bd2 .pp p:not(.src), .bd2 ol.st p:not(.dv):not(.src), .bd2 dl.rw2 dd, .fq details > p, .who + .pp p){
-  text-align: justify; text-justify: auto; text-wrap: pretty;
+  text-align: justify; text-justify: auto; text-wrap:var(--tw);
   inline-size: round(down, 100%, calc(1em + var(--j-ls)));
   max-inline-size: calc(38 * (1em + var(--j-ls)));
 }
@@ -47,7 +47,7 @@
   font-family: var(--j-hl) !important; font-size: var(--j-h) !important; font-weight: 500 !important;
   line-height: 1.5 !important; letter-spacing: .06em !important; font-feature-settings: "palt" !important; text-autospace: normal !important;
 }
-:root[data-jt] main .jh2 .je{ font: 500 var(--j-t)/1.4 var(--j-en) !important; letter-spacing: .06em !important; }
+:root[data-jt] main .jh2 .je{ font: 500 15px/1 var(--j-en) !important; letter-spacing: .02em !important; }
 :root[data-jt] main :is(ol.st h3, .fq summary){
   font-family: var(--j-hs) !important; font-size: var(--j-l) !important; font-weight: 500 !important;
   line-height: 1.7 !important; letter-spacing: .04em !important; font-feature-settings: "palt" !important; text-autospace: normal !important;
@@ -112,6 +112,11 @@
   :root[data-jt] main .tb :is(th, td):last-child{ padding-right: 0 !important; }
   :root[data-jt] main .tb thead th{ padding-block: 12px 10px !important; border-bottom: 1px solid var(--line) !important; white-space: nowrap; }
   :root[data-jt] main .tb tbody th{ white-space: nowrap; line-height: calc(var(--j-b) * 1.8) !important; }
+}
+/* 右の柱がまだ狭い幅：列のあいだを詰め、項目名は文節で折って、右の列を切らない */
+@media (min-width: 980px) and (max-width: 1120px){
+  :root[data-jt] main .tb :is(th, td):not(:last-child){ padding-right: 1.25em !important; }
+  :root[data-jt] main .tb :is(thead, tbody) th{ white-space: normal; word-break: keep-all; }
 }
 @media (max-width: 639px){
   :root[data-jt] main .tb tbody th{ display: block; padding: 0 0 6px; border: 0; }
@@ -184,7 +189,7 @@
   :root[data-jt] main :is(.bd2 p:not(.src), .bd2 li, .bd2 dd, .bd2 td, .who + .pp p){ font-weight: 500 !important; }
 }
 :root[data-jt] main .subnav a{ border-color: color-mix(in srgb, var(--fg) 42%, transparent) !important; font-size: 13px !important; }
-:root[data-jt] main .jh2 .je{ opacity: 1 !important; color: var(--fg1) !important; }
+:root[data-jt] main .jh2 .je{ opacity: 1 !important; color: var(--fg2) !important; }
 :root[data-jt] main .bd2 dl.rw2 dd > span.ph{ display: block; text-align: start; }
 :root[data-jt] main .dh .dt .kl{ margin-inline-start: -.5em; }
 :root[data-jt] main .nt a.lk{ border-bottom: 0; background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--line), var(--line)); background-size: 0 1px, 100% 1px; background-position: left 100%, left 100%; background-repeat: no-repeat; padding-bottom: 2px; }

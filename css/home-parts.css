@@ -1,0 +1,78 @@
+/* トップの部品：代表の節（お名前、経歴、写真） */
+:root main .kao {grid-template-columns:minmax(0,1fr) 112px;column-gap:24px;align-items:center}
+:root main .kao .kao-na {grid-column:1;grid-row:2;align-self:center}
+main .kao p.kao-nm {margin:0;font:500 24px/1.5 var(--min) !important;letter-spacing:.1em !important;color:var(--fg)}
+main .kao p.kao-nm .rd {display:block;margin-top:1px;font:500 13px/1.7 var(--sans) !important;letter-spacing:.08em !important;color:var(--fg2)}
+main .kao p.kao-sk {margin:12px 0 0;font:500 15px/1.7 var(--sans) !important;letter-spacing:.04em !important;color:var(--fg)}
+main .kao ul.kao-l {grid-column:1/-1;list-style:none;margin:32px 0 0;padding:0}
+main .kao ul.kao-l>li {margin:0 !important;padding:0 !important;font:500 15px/1.8 var(--sans) !important;letter-spacing:.04em !important;color:var(--fg)}
+main .kao ul.kao-l>li+li {margin-top:12px !important}
+main .kao ul.kao-l>li::before {content:none !important}
+.kao-l .nb {display:inline-block;max-inline-size:100%}
+main .kao .kao-m>p.kao-a {grid-column:1/-1;margin:20px 0 0;display:flex;flex-wrap:wrap;column-gap:var(--between);row-gap:var(--within)}
+@media (min-width:640px) {
+  main .kao p.kao-nm .rd {display:inline-block;margin:0 0 0 14px}
+  main .kao p.kao-sk {margin-top:4px;font-size:16px !important}
+  main .kao ul.kao-l>li {font-size:16px !important}
+}
+@media (min-width:900px) {
+  :root main .kao {grid-template-columns:minmax(0,1fr) 160px;column-gap:var(--between)}
+}
+@media (min-width:1100px) {
+  :root main .kao {grid-template-columns:var(--page-columns) 160px;column-gap:var(--between);align-items:start}
+  :root main .kao .state {grid-area:1 / 1;margin:-9px 0 0}
+  .kao-m {display:block;grid-area:1 / 2}
+  :root main .kao .kao-na {margin-top:-6px}
+  main .kao ul.kao-l {margin-top:22px}
+  main .kao ul.kao-l>li+li {margin-top:6px !important}
+  :root main .kao figure {grid-area:1 / 3}
+}
+@media (min-width:1384px) {
+  main .kao ul.kao-l {margin-top:17px}
+  main .kao .kao-m>p.kao-a {margin-top:14px}
+}
+@media (max-width:349px) {main .kao p.kao-sk {letter-spacing:0 !important;white-space:nowrap}}
+/* 実務支援：業務名のとなりに、代表が何をするかを1行（業務内容のページの図と同じ言葉） */
+main .zs .priorities li>a .zi.sk {grid-column:1;grid-row:2;margin:6px 0 0;padding-left:28px}
+main .zs .priorities:has(.sk) li>a .zi {font:500 16px/1.75 var(--min);letter-spacing:.03em;color:var(--fg)}
+main .zs .priorities:has(.sk) li.zo .zb {line-height:1.8}
+main .zs .priorities li>a .zi.sk .nb {display:inline-block}
+main .zs .priorities li>a:has(.sk) .go {grid-row:1/3;grid-column:2;align-self:center;margin:0}
+@media (max-width:639px) {
+  main .zs .priorities li>a {padding-block:24px}
+}
+/* 1行で並べられる幅になるまでは、業務名の下に置く */
+@media (min-width:640px) and (max-width:1365px) {
+  main .zs:not(.samples) .priorities li>a:has(.sk) {grid-template-columns:minmax(0,1fr) auto}
+  main .zs:not(.samples) .priorities li>a:has(.sk) .area {grid-column:1;grid-row:1}
+  main .zs .priorities li>a .zi.sk {margin-top:4px;padding-left:40px}
+  main .zs .priorities:has(.sk) li>a .zi {font-size:17px}
+}
+@media (min-width:640px) and (max-width:1365px) {
+  main .zs .priorities:has(.sk) li.zo>a {grid-template-columns:minmax(0,1fr) auto}
+  main .zs .priorities:has(.sk) li.zo>a :is(.zb,.zi) {grid-column:1;padding-left:40px}
+  main .zs .priorities:has(.sk) li.zo>a .zb {grid-row:1}
+  main .zs .priorities:has(.sk) li.zo>a .zi {grid-row:2;margin:4px 0 0}
+  main .zs .priorities:has(.sk) li.zo>a .go {grid-column:2;grid-row:1/3;align-self:center;margin:0}
+}
+@media (min-width:960px) and (max-width:1365px) {
+  main .zs .priorities:has(.sk) li>a :is(.zi.sk,.zi,.zb) {padding-left:48px}
+}
+@media (min-width:1366px) {
+  main .zs:not(.samples) .priorities li>a:has(.sk) .area {grid-column:1;align-self:baseline}
+  main .zs .priorities li>a .zi.sk {grid-column:2;grid-row:1;align-self:baseline;margin:0 -32px 0 0;padding:0}
+  main .zs .priorities li>a:has(.sk) .go {grid-column:3;grid-row:1;margin-top:2px}
+}
+@media (min-width:1536px) {main .zs .priorities:has(.sk) li>a .zi {font-size:17px}}
+/* 印刷：画面のためのリンクは出さず、経歴までを1枚目に収める。
+   節の下は、紙の終わりで消える外側の余白にし、中身が次の紙へ送られないようにする */
+@media print {
+  main .kao p.kao-a {display:none !important}
+  html:root:root main>section.sec.gut {padding-bottom:0 !important;margin-bottom:14mm !important}
+  html:root:root main#main>section.sec.gut>.sh {margin-bottom:28px !important}
+  html:root:root main#main>section.sec.gut:last-of-type {margin-bottom:0 !important}
+  main .top-news .zidx li>a {padding-block:16px !important}
+  main .process .consult-route {row-gap:28px}
+  main .process .flow-nt {margin-top:20px}
+  html:root:root main#main>section>p.simple-l {padding-block:15mm !important}
+}
