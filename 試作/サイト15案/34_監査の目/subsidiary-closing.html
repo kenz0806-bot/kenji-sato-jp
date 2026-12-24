@@ -30,17 +30,18 @@
 .m-junban{display:flex;flex-direction:column}
 .m-junban .z-pc{display:block;background:none;border:0;padding:0;order:0}
 .m-junban svg{display:block;width:min(100%,620px);height:auto;overflow:visible}
-.m-junban circle{fill:none;stroke:currentColor;stroke-width:.9}
-.m-junban .s{fill:currentColor}
-.m-junban .tsu,.m-junban .hi{fill:none;stroke:currentColor;stroke-width:.9}
+.b-zu.m-junban circle{fill:none;stroke:currentColor;stroke-width:.9}
+.b-zu.m-junban circle.s{fill:currentColor}
+.b-zu.m-junban .tsu,.b-zu.m-junban .hi{fill:none;stroke:currentColor;stroke-width:.9}
 .m-junban .tsu{stroke-dasharray:.012 .009}
 .m-junban>p{order:1;margin-top:6px;padding-left:min(18.6%,115px);font-weight:700}
 .m-junban>ul{order:2;display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px;padding:0;border:0;list-style:none}
-.m-junban>ul>li{margin:0;padding:0;border:0;background:none}
+.m-junban>ul>li{margin:0;padding:0;background:none}
+.b-zu.m-junban>ul>li{border-width:0}
 .m-junban>ul>li::before,.m-junban>ul>li::after{content:none}
 .m-junban>ul>li:first-child::before{content:"上の段　";font-weight:400;opacity:.78}
 .m-junban>ul>li:last-child::before{content:"下の段　";font-weight:400;opacity:.78}
-.m-junban>figcaption{order:3}
+.b-zu.m-junban>figcaption{order:3;color:inherit;opacity:.86}
 </style>
 </head>
 <body>

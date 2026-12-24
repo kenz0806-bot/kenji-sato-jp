@@ -60,7 +60,7 @@
   const maku = $('.hd-maku', te), sousa = $('.hd-sousa', te), kageE = $$('.hd-kage', te), T = $$('.hd-hon', te).map((e, n) => { const p = {}; $$('.hd-f,.hd-as,.hd-me,.hd-ob,.hd-himo,.hd-tsuya,.hd-hyou', e).forEach(x => { const n = x.getAttribute('class').split(' ').pop(), k = $(':scope>u', x); p[n.slice(3)] = x; if (k) p['_' + n.slice(3)] = k; }); return { e, p, kage: kageE[n], jo: '', S: {} }; });
   let ima = null, shizuka = false, k = 3, vw = 0, vh = 0, futa = true, hx = 0, hy = 0, soto = [], jibun = KS.toki && KS.toki('hondana') || '';
   const hirogeru = () => {                                                                                          // 手に取ったときの大きさ。広い画面は見開き、狭い画面は1ページ
-    vw = innerWidth; vh = innerHeight; futa = vw >= 900 && vw > vh * 1.05; k = futa ? min((vw - 140) / 296, (vh - 146) / 214, 3.8) : min((vw - 16) / 148, vh > 560 ? (vh - 118) / 214 : 3); fu(te, 'hitotsu', !futa); te.style.setProperty('--_k', k.toFixed(3) + 'px'); k = +k.toFixed(3);
+    vw = innerWidth; vh = innerHeight; futa = vw >= 900 && vw > vh * 1.05; k = futa ? min((vw - 140) / 296, (vh - (vh < 760 ? 108 : 146)) / 214, 3.8) : min((vw - 16) / 148, vh > 560 ? (vh - 118) / 214 : 3); fu(te, 'hitotsu', !futa); te.style.setProperty('--_k', k.toFixed(3) + 'px'); k = +k.toFixed(3);
   };
   const ichi = t => { const b = t.b, r = mado.getBoundingClientRect(), tp = (t.h - (b.sa ? 0 : 6)) * k, W = 148 * k; t.i = { ox: r.left + po[0], oy: r.top + po[1], x: r.left + b.lx - mado.scrollLeft + b.d * u / 2, y: r.top + b.ty + b.h * u / 2, z: b.z.x * 148 * u }; hx = futa ? round(vw / 2) : round(vw / 2 - W / 2) + W / 2; hy = round((vh - 50) / 2 - tp / 2) + tp / 2; };
 
@@ -71,7 +71,11 @@
     for (const s of ['s0', 's1', 's3']) p[s].firstChild.innerHTML = b.sa ? '' : b.a.innerHTML; const hyou = p.hyou; hyou.replaceChildren($('p', hd).cloneNode(true), h.cloneNode(true)); hyou.insertAdjacentHTML('beforeend', '<p>佐藤健司</p>');
     $('p', hd).remove(); $('[data-sub]', c)?.remove(); if (b.n === 'hakushi') hd.remove(); const mae = [...c.children].filter(x => x !== nav && x !== ft), ue = D.createElement('div'); ue.className = 'hd-ue'; ue.append(...(futa ? [nav] : [...mae, nav])); n.replaceChildren(ue, ft); l.replaceChildren(...(futa ? mae : []));
     const q = $('textarea', e); if (q) { q.value = jibun; q.oninput = () => { jibun = q.value.replace(/\n/g, ''); KS.toki && KS.toki('hondana', jibun || null); hakushi(); }; q.onkeydown = v => { if (v.key === 'Enter' && !v.isComposing) { v.preventDefault(); q.blur(); } }; }
-    te.setAttribute('aria-label', h.textContent || $('label', e)?.textContent || '');
+    osameru(e); te.setAttribute('aria-label', h.textContent || $('label', e)?.textContent || '');
+  };
+  const osameru = e => {                                                                                            // 低い画面では、頁に収まるまで字と余白をつめる
+    const K = $$('.hd-naka', e), koeru = () => K.some(n => { const z = n.lastElementChild, u = $('.hd-ue', n); return z && z.offsetTop + z.offsetHeight > n.clientHeight - 10 * k || u && u.scrollHeight > u.clientHeight + 2; });
+    let v = 1; e.style.setProperty('--_ts', 1); while (futa && v > .77 && koeru()) e.style.setProperty('--_ts', v = +(v - .04).toFixed(2));
   };
   // 題の無い本：書いた字が、背の題になる（列の数は、字がいちばん大きくなるように決める）
   const hakushi = () => {
@@ -196,6 +200,6 @@
   // ── はじめに ───────────────────────────────
   (KS.dasu && KS.dasu('hiraita') || []).forEach(n => { const b = ho.find(o => o.n === n); if (b) fu(b.li, 'hiraita', true); });
   ho.forEach(b => b.a.tabIndex = b.deru ? 0 : -1); if (!ho.some(b => b.deru)) ho[0].a.tabIndex = 0;
-  const saisho = () => { hakaru(); hirogeru(); if (ima) { ichi(ima); } kaku(); }; if (jibun) hakushi(); kore = ho.find(b => b.deru); saisho();
+  const saisho = () => { hakaru(); hirogeru(); if (ima) { osameru(ima.e); ichi(ima); } kaku(); }; if (jibun) hakushi(); kore = ho.find(b => b.deru); saisho();
   addEventListener('resize', saisho); addEventListener('load', saisho); addEventListener('pageshow', e => { if (e.persisted && ima) { ima.S.m.x = ima.S.m.g = ima.S.m.v = 0; kaku(); } });
 })();
