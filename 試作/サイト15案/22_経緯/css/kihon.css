@@ -57,10 +57,10 @@ a[data-soto]::after, a[data-pdf]::after { margin-left: .35em; font: 400 .8125rem
 :where(.d-hon, .d-lead) :is(p, dd, dt, .b-ol > li, .b-ul > li) > a:only-child:not([class]) { padding-block: calc((45.5px - 1.45em) / 2); background-origin: content-box; background-position: 100% calc(100% + 2px), 0 calc(100% + 1px) } :where(.d-hon, .d-lead) :is(p, dd, dt, .b-ol > li, .b-ul > li) > a:only-child:not([class]):is(:hover, :focus-visible) { background-position: 0 calc(100% + 2px), 0 calc(100% + 1px) } .d-hon dd > strong > a:only-child { display: inline-block; padding-block: 9px; background-origin: content-box }
 a[data-soto]::after { content: "\2060↗" } a[data-pdf]::after { content: "\2060PDF" }
 
-/* ── 十：たて糸とよこ糸。開くと、上になる糸が入れかわる ─────────────────── */
-.juu, .t > summary::after, .b-dan summary::after, .f-bunrei > summary::after { --c: var(--sumi); flex: none; display: block; width: 21px; height: 21px; content: "";
-  background: linear-gradient(var(--c), var(--c)) 50% 50% / 2px 100% no-repeat, linear-gradient(var(--c), var(--c)) 0 50% / 7px 2px no-repeat, linear-gradient(var(--c), var(--c)) 100% 50% / 7px 2px no-repeat; transition: transform .24s var(--su) }
-[aria-expanded="true"] > .juu, details[open] > summary::after { background: linear-gradient(var(--ito), var(--ito)) 0 50% / 100% 2px no-repeat, linear-gradient(var(--sumi), var(--sumi)) 50% 0 / 2px 7px no-repeat, linear-gradient(var(--sumi), var(--sumi)) 50% 100% / 2px 7px no-repeat !important }
+/* ── 十：たて糸とよこ糸。開くと、よこ糸だけになる ─────────────────── */
+.juu, .t > summary::after, .t-rei > summary::after, .b-dan summary::after, .f-bunrei > summary::after { --c: var(--sumi); flex: none; display: block; width: 15px; height: 15px; content: "";
+  background: linear-gradient(var(--c), var(--c)) 50% 50% / 2px 100% no-repeat, linear-gradient(var(--c), var(--c)) 0 50% / 100% 2px no-repeat; transition: transform .24s var(--su) }
+[aria-expanded="true"] > .juu, details[open] > summary::after { background: linear-gradient(var(--ito), var(--ito)) 0 50% / 100% 2px no-repeat !important } .t-rei > summary::after { margin-left: auto }
 
 /* ── 頭 ───────────────────────────────────────── */
 .a { position: fixed; inset: 0 auto auto 0; z-index: 50; width: var(--W); min-height: var(--atama); display: flex; align-items: center; gap: calc(var(--dan) * 1.4); padding: 0 var(--x1); background: var(--kami); transition: min-height .36s var(--su) }
@@ -72,10 +72,11 @@ html:not([data-kami], [data-menyu]) .a { background: linear-gradient(var(--kami)
 .a-nav a { font-size: .8125rem; white-space: nowrap; background: linear-gradient(var(--ito), var(--ito)) 100% calc(100% - 9px) / 0 2px no-repeat; transition: background-size .36s var(--su), opacity .24s }
 .a-nav a:is(:hover, :focus-visible, .a-koko, [aria-current]) { background-size: 100% 2px; background-position: 0 calc(100% - 9px) }
 html[data-soudan] .a .a-soudan:not([aria-current]) { opacity: 0; visibility: hidden } [data-shurui="top"]:not([data-chijimi]) .a-nav li:last-child { display: none }
-.a-hiraku { gap: 10px; min-width: 44px; justify-content: center; margin-right: -12px } .a-menu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0 } html:not(.js) .a-hiraku { margin-right: 0 }
+.a-hiraku { gap: 8px; min-width: 44px } .a-menu { min-width: 4em; text-align: right; font-size: .8125rem; line-height: 1; white-space: nowrap }
 .a-obi { position: absolute; left: 0; bottom: 0; width: 100%; height: 10px; overflow: hidden } .a-obi canvas { width: 100%; height: 100% }
-@media (min-width: 700px) { .a-menu { position: static; width: auto; height: auto; clip-path: none; white-space: normal; opacity: 1; min-width: 2.7em; text-align: right; font: 300 1.0625rem/1 var(--m) } .a-nav a { font-size: .875rem } .a-hiraku { min-width: 0 } .a-ja { font-size: 1.0625rem } html[data-chijimi] { --atama: 48px } .a-obi { display: none } }
-@media (min-width: 1024px) { .a { gap: calc(var(--dan) * 2.6) } .a-nav li { display: block } .a-nav a { font-size: .9375rem } html[data-chijimi] .a-ima { display: block } html[data-chijimi] .a-nav { flex: none } html[data-chijimi] .a-nav li:not(:last-child) { display: none } }
+@media (max-width: 359px) { .a { gap: 10px } .a-nav a, .a-menu { font-size: .75rem } .a-hiraku { gap: 5px } }
+@media (min-width: 700px) { .a-menu { font-size: .875rem } .a-nav a { font-size: .875rem } .a-hiraku { min-width: 0 } .a-ja { font-size: 1.0625rem } html[data-chijimi] { --atama: 48px } .a-obi { display: none } }
+@media (min-width: 1024px) { .a { gap: calc(var(--dan) * 2.6) } .a-nav li { display: block } .a-nav a, .a-menu { font-size: .9375rem } html[data-chijimi] .a-ima { display: block } html[data-chijimi] .a-nav { flex: none } html[data-chijimi] .a-nav li:not(:last-child) { display: none } }
 @media (min-width: 1200px) { html:not([data-chijimi]) .a-en { display: inline } }
 
 /* ── 最初の面：紙が、たて糸の上にかぶさる ─────────────────────────
@@ -138,10 +139,8 @@ html[data-soudan] .a .a-soudan:not([aria-current]) { opacity: 0; visibility: hid
 .b-h { margin-top: calc(var(--dan) * 4.5) !important; font: 400 calc(var(--ji) * 1.16)/1.6 var(--m); font-feature-settings: "palt" } .b-h + * { margin-top: calc(var(--dan) * 1.5) !important }
 .b-in { padding: calc(var(--dan) * 1.5) 0 calc(var(--dan) * 1.5) calc(var(--ma) * .5); font: 300 calc(var(--ji) * 1.3)/1.85 var(--m); background: linear-gradient(var(--ito), var(--ito)) 0 0 / 3px 100% no-repeat }
 
-/* 段：線の左端を、たて糸が留める。上になる糸は1段ごとに入れかわる */
+/* 段：細い線で区切る */
 .b-ul > li, .b-ol > li, .b-dl > div, .b-dan > li, .b-kurabe > li, .b-saki > li, .t { position: relative; border-top: 1px solid var(--usu) }
-.b-ul > li::before, .b-ol > li::before, .b-dl > div::before, .b-dan > li::before, .b-kurabe > li::before, .b-saki > li::before, .t::before { content: ""; position: absolute; left: 0; top: -6px; width: 1.5px; height: 11px; background: var(--sumi) }
-:is(.b-ul, .b-ol, .b-dan, .b-kurabe, .b-saki) > li:nth-child(even)::before, .b-dl > div:nth-child(even)::before, .t:nth-child(even)::before { background: linear-gradient(var(--sumi) 4px, var(--kami) 4px 5px, var(--usu) 5px 6px, var(--kami) 6px 7px, var(--sumi) 7px); width: 1.5px }
 .b-ul > li, .b-ol > li { padding: calc(var(--dan) * 1) 0 calc(var(--dan) * 1) calc(var(--ji) * 1.3) } .b-ol { counter-reset: n } .b-ol > li { counter-increment: n; padding-left: calc(var(--ji) * 2.4) } .b-ol > li::after { content: counter(n); position: absolute; left: calc(var(--ji) * .8); top: calc(var(--dan) * 1); font: 300 var(--ji)/calc(var(--dan) * 3) var(--m); color: var(--sumi2) }
 .b-ul > li:last-child, .b-ol > li:last-child, .b-dl > div:last-child, .b-dan > li:last-child, .b-saki > li:last-child, .b-toi > .t:last-child { border-bottom: 1px solid var(--usu) }
 .b-dl > div { padding: calc(var(--dan) * 1.5) 0 calc(var(--dan) * 1.5) calc(var(--ji) * .9) } .b-dl dt { font-weight: 600 } .b-dl dd > * + * { margin-top: var(--dan) }

@@ -49,6 +49,4 @@
     D.addEventListener('ks:ugoki', ugokasu); var t0 = W.__tick; W.__tick = function (dt, k) { if (t0) t0(dt, k); for (var i = 0; i < (k || 1); i++) susumu(dt); };
   })();
 
-  // ── 地上：待っていれば、先に着いている ──
-  var ch = q('#chijou'); if (ch && W.IntersectionObserver) new IntersectionObserver(function (E, o) { if (!E[0].isIntersecting) return; o.disconnect(); var x = ch.__sora || W.Sora && W.Sora.hajime(ch); if (x && W.__koko && W.__koko > (D.documentElement.scrollHeight - W.innerHeight) * .96) x.jikan(1e3); }, { rootMargin: '-20% 0px' }).observe(ch);
 })();

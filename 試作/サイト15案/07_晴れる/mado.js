@@ -169,7 +169,7 @@ void main(){
  float jr=smoothstep(.10,.42,jb)*(1.-smoothstep(.52,.80,jb))*f*(.12+.88*smoothstep(-.1,.95,sh))*smoothstep(.34,.70,mura(p*.055+2.)*.6+mura(p*.15)*.4);
  // 澄んだ所：うすい水の膜でゆがむ
  vec2 wa=vec2(mura(vec2(p.x*.10,p.y*.012))-.5,mura(vec2(p.x*.02,p.y*.05)+9.)-.5)*(we*(1.-f1))*3.2/uVp;
- vec3 su=kei(q+wa,.3+f1*4.5);su=mix(su,vec3(.86,.94,1.),ji*f*uUsui*(.62+.76*(mura(p*vec2(.05,.016))*.6+mura(p*vec2(.35,.06))*.4)));
+ vec3 su=kei(q+wa,.3+f1*4.5);su=mix(su,vec3(.86,.94,1.),ji*f*uUsui*(j.r>.01?1.-min(j.b/j.r,1.):1.)*(.62+.76*(mura(p*vec2(.05,.016))*.6+mura(p*vec2(.35,.06))*.4)));
  if(uAto*ji>0.){vec2 y=vec2(8./uR.x,0.);float w=max(f,max(textureLod(uS,uv+y,0.).r,textureLod(uS,uv-y,0.).r));su=mix(su,vec3(.985,.993,1.),ji*(1.-smoothstep(.10,.66,w))*uAto);} // ぬぐわれた所に残る、字の白い跡（しずくの細い通り道では出さない）
  // くもり：にじんだ光＋散った光
  vec3 bo=name(q);float hi=dot(bo,vec3(.2126,.7152,.0722));vec3 ku=mix(bo,vec3(hi),uIro.w)*uKi.x+uIro.rgb*uKi.y;ku*=1.-uMura*.5+uMura*ue;ku*=1.-uChi*.38*smoothstep(.40,.92,p.y/uR.y); // 窓の下のほうは、腰壁の陰
@@ -297,13 +297,13 @@ export function mado(host, opt = {}) {
   }
   function modosu(k = O.kumori) { for (const s of S) { gl.bindFramebuffer(gl.FRAMEBUFFER, s.f); gl.clearColor(k, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); } G.length = 0; sen = []; mae = null; yogore = true; }
 
-  /* 指の字：どこに・いつ書いたかを1枚の絵にして渡す（赤＝線の中、緑＝早く書いた所ほど明るい） */
+  /* 指の字：どこに・いつ書いたかを1枚の絵にして渡す（赤＝線の中、緑＝早く書いた所ほど明るい、青＝字ではなく、ぬぐった所） */
   const jc = document.createElement('canvas');
   function kaku(x) { fude = x; kakinaosu(); }
   function kakinaosu() {
     if (!JT) return; jc.width = cv.width; jc.height = cv.height; const c = jc.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, jc.width, jc.height); c.setTransform(D, 0, 0, D, 0, 0);
     if (typeof fude === 'function') fude(c, W, H);
-    else if (fude) { c.globalCompositeOperation = 'lighten'; for (const s of fude) for (const [x, y, r, t] of s) { c.fillStyle = `rgb(255,${Math.round(255 * (1 - t))},0)`; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }
+    else if (fude) { c.globalCompositeOperation = 'lighten'; for (const s of fude) for (const [x, y, r, t] of s) { c.fillStyle = `rgb(255,${Math.round(255 * (1 - t))},${s.nuguu ? 255 : 0})`; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }
     gl.bindTexture(gl.TEXTURE_2D, JT.t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, jc); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); mipmap(JT); yogore = true;
   }
 

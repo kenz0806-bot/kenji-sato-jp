@@ -39,5 +39,5 @@ export const E = {
   sora: () => ehtml({ nagame: 'sora', m: 16.56, pc: sora(1440, 860, 27, 1010, 330), sp: sora(390, 560, 18, 262, 210) }, { ugokanai: true, class: 'e-sora', id: 'e-sora' }),
   kessan: () => ehtml({ nagame: 'kessan', m: 20, pc: kessan(1440, 620, 17, { x: 24, y: 18.2, r: 13, l: 40, kuruma: [[.06, 24, 0], [.31, 52, 1], [.58, 34, 0], [.83, 44, 0]] }), sp: kessan(390, 420, 11, { x: 12, y: 19, r: 9.4, l: 12, kuruma: [[.04, 20, 0], [.3, 40, 1], [.62, 28, 0]] }) }, { ugokanai: true, class: 'e-kessan', id: 'e-kessan' }),
   ipo: () => ehtml({ nagame: 'ipo', m: 20, pc: ipo(1440, 480, 16.4, { y1: 21.5, y2: 9.5, owari: .92, ji: 20, hon: 3, h0: 21, hk: 31 }), sp: ipo(390, 420, 6.6, { y1: 42, y2: 22, owari: .96, ji: 14, hon: 2, h0: 22, hk: 30 }) }, { ugokanai: true, class: 'e-ipo', id: 'e-ipo' }),
-  tou: () => ehtml(tou({ m: 16.56, ji: '独立' }), { ugokanai: true, id: 'e-tou' }),
+  tou: () => ehtml(tou({ m: 16.56, ji: '' }), { ugokanai: true, id: 'e-tou' }),
 };

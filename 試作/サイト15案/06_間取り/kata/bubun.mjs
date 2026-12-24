@@ -42,7 +42,7 @@ export const atama = (p, H) => {
 ${OMO.map(([n, t]) => `<a href="${n}.html"${ima(n)}><span>${t}</span></a>`).join('\n')}
 <a class="tobira ka-toi${top || p.shurui === 'nashi' ? ' kakureru' : ''}" href="contact.html#form"${p.name === 'contact' ? ' aria-current="page"' : ''}><span>お問い合わせ</span></a>
 </nav>
-${M ? `<button class="ka-ima" type="button" data-ima-zu aria-expanded="false" hidden><span class="vh">このページの間取り</span></button>\n` : ''}<a class="ka-ie" href="#ie" data-ie-aku><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 2h20v3H5v5h7v3H5v6h14v-6h-2v-3h5v12H2z"/></svg><span>全ページ</span></a>
+${M ? `<button class="ka-ima" type="button" data-ima-zu aria-expanded="false" hidden><span class="vh">このページの間取り</span></button>\n` : ''}<a class="ka-ie" href="#ie" data-ie-aku><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 2h20v3H5v5h7v3H5v6h14v-6h-2v-3h5v12H2z"/></svg><span>メニュー</span></a>
 </header>${top ? '' : `
 <div class="mokei${M ? '' : ' mokei-nashi'}" data-dai="${ookisa(p, H)}" data-mokei aria-hidden="true">
 <div class="mo-e">${M ? zu(M, { U: 96, fuda: true, id: 'mz' }) : nashi(H)}</div>
@@ -56,13 +56,13 @@ export const menyu = (p, H) => {
   if (!kaita++) { fs.mkdirSync(new URL('img/', KOKO), { recursive: true }); const Z = ie(H), U = 40; fs.writeFileSync(new URL('img/ie.svg', KOKO), zu(Z, { U, cls: 'mz-ie', yohaku: .75 }).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); }
   return `<div class="ie" id="ie" data-ie>
 <div class="ie-naka">
-<div class="ie-ue"><h2 class="ie-dai" id="ie-dai">全ページ</h2>
+<div class="ie-ue"><h2 class="ie-dai" id="ie-dai">メニュー</h2>
 <form class="ie-sagasu" role="search" action="sitemap.html" data-sagasu><label for="sagasu">探す</label><input id="sagasu" type="search" autocomplete="off" placeholder="決算短信、評価範囲"></form>
 <button class="ie-tojiru" type="button" data-ie-toji>閉じる</button></div>
 <div class="ie-zu" data-ie-zu aria-hidden="true"></div>
 <p class="ie-ima" data-ie-ima aria-hidden="true"></p>
 <div class="ie-kekka" data-kekka aria-live="polite"></div>
-<nav class="ie-ichiran" aria-label="全ページの一覧">
+<nav class="ie-ichiran" aria-label="ページの一覧">
 <div><h3>はじめ</h3><ul><li><a href="index.html" data-p="index"${p.name === 'index' ? ' aria-current="page"' : ''}>トップページ</a></li></ul></div>
 ${H.KUMI.map(g => `<div class="mune-${g.oya}"><h3>${g.na}</h3><ul>${g.p.map(([n, , t]) => `<li><a href="${n}.html" data-p="${n}"${n === p.name ? ' aria-current="page"' : ''}>${tsunagi(H.nb(t))}</a></li>`).join('')}</ul></div>`).join('\n')}
 </nav>

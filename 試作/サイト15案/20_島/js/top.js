@@ -14,7 +14,7 @@
     return z;
   }
   // 峰が水の上に出たら、名が濃くなる。水の下にある間も、名は薄く見えている
-  function namae(me) { var w = me.ima(); li.forEach(function (e, i) { var o = me.oka[i], f; if (!o) return; f = w + (shizu[i] || 0) - Math.max(o.t, me.takasa(o.x + o.w / 2, o.y + o.h / 2)); e.classList.toggle('deta', f < .35); e.classList.toggle('asai', f >= .35 && f < 6); }); }
+  function namae(me) { var w = me.ima(); li.forEach(function (e, i) { var o = me.oka[i], f; if (!o) return; f = w + (shizu[i] || 0) - Math.max(o.t, me.takasa(o.x + o.w / 2, o.y + o.h / 2)); e.classList.toggle('deta', f < .35); e.classList.toggle('asai', f >= .35 && f < 4.5); }); }
   // はじめの3秒。水の高さは変えずに、4つの峰だけが、水の下から順に持ち上がる
   function mochiagaru() {
     var t = 0, t0 = 0; function oku() { shizu = shizu.map(function (_, i) { var u = Math.max(0, Math.min(1, (t - .15 - i * .2) / 2.2)), o = S1.oka[i], s = SHIZUMI * Math.pow(1 - u, 2.2); if (o) S1.fureru('mine' + i, o.x + o.w / 2, o.y + o.h / 2, -s, o.w / 2 + (SP.matches ? 34 : 68), true); return s; }); namae(S1); }

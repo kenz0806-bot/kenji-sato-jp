@@ -60,7 +60,7 @@ addEventListener('scroll', () => { if (scrollY > 24) tobasu(); }, { passive: tru
 addEventListener('resize', () => { if (naniga) owaru(); }); addEventListener('pageshow', e => { if (e.persisted) owaru(); });
 
 /* ── 業務の壁：左に立つ人のところへ、字が下から来る ── */
-const tabi = $('.tabibito'), [tSvg, tHito] = svg('', '0 0 1000 1000'), GI = $$('.gi').map(el => ({ el, ji: $('.gi-ji', el), k: el.dataset.ji })), shashin = $('.daihyo img'), hoka = $('.hoka');
+const tabi = $('.tabibito'), [tSvg, tHito] = svg('', '0 0 1000 1000'), GI = $$('.gi').map(el => ({ el, ji: $('.gi-ji', el), k: el.dataset.ji }));
 let ashi = 0, ima = 0, tMae = '', yMae = scrollY; tabi.append(tSvg);
 /* 送った所から、人の姿（どの字の人か・歩みの進み）を決める */
 function semaiTokoro() {                                                        // 狭い画面：いま見ている字に、左から人が来る。通りすぎた字の人は、黒くなって残る
@@ -70,7 +70,6 @@ function semaiTokoro() {                                                        
 function tokoro() {
   const T = tabi.getBoundingClientRect().top, H = tabi.offsetHeight, R = GI.map(g => g.ji.getBoundingClientRect().top - T); let i = -1; R.forEach((v, k) => { if (v < H * .05) i = k; });
   GI.forEach((g, k) => { g.el.classList.toggle('tatta', R[k] < H * .05); g.el.classList.toggle('satta', R[k] < -1); });
-  const f = shashin.getBoundingClientRect().top - T; tabi.style.visibility = f <= 1 ? 'hidden' : '';
   if (i < 0) return { a: 'shin', b: 'shin', u: 0, aruku: 0 };
   const a = GI[i].k, saru = Math.max(0, -R[i]), n = GI[i + 1]; if (!n) return { a, b: a, u: 0, aruku: han(saru / H, 0, .999) * 3 };
   const u = saru / Math.max(1, saru + Math.max(0, R[i + 1])); return { a, b: n.k, u, aruku: u * 4 };
@@ -94,17 +93,19 @@ function qIku(suguni) { mono.textContent = q.value; const w = mono.offsetWidth, 
 shigoto.push(dt => { const u = qm - qx; if (Math.abs(u) < .3) { if (qp) { qx = qm; qp = 0; qKaku(0); } return false; } const v = u * Math.min(1, dt * 13); qx += v; qp += Math.abs(v) / (qSvg.clientWidth || 20) * 2.6 + .05; qKaku(Math.abs(Math.sin(qp)) * Math.min(1, Math.abs(u) / 8)); return true; });
 q.addEventListener('input', () => qIku()); $('form.k-ran').addEventListener('submit', e => { e.preventDefault(); $('.k-iku .fuda').click(); });
 
-/* ── 進め方：最後の段で、人が来る ── */
-const saigo = $('.nagare li:last-child'), todoku = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) { e.target.classList.add('kitta'); todoku.disconnect(); } }), { threshold: .45 });
 /* 頭の「お問い合わせ」は、同じ札が画面にあるあいだは引っこむ */
 new IntersectionObserver(E => C.toggle('kiiteru', E[E.length - 1].isIntersecting), { rootMargin: '-45% 0px -20% 0px' }).observe($('#contact'));
 
 /* ── 動かす／動かさない ── */
 function kirikae() {
-  const on = ugoku(); C.toggle('aruku', on); if (!on) { owaru(); GI.forEach(g => g.el.classList.remove('tatta', 'satta')); tabi.style.visibility = ''; } else { todoku.observe($('.dan-ji', saigo)); susumu(0); mawasu(); }
+  const on = ugoku(); C.toggle('aruku', on); if (!on) { owaru(); GI.forEach(g => g.el.classList.remove('tatta', 'satta')); } else { susumu(0); mawasu(); }
 }
 addEventListener('scroll', mawasu, { passive: true }); addEventListener('resize', () => { qIku(true); mawasu(); }); d.addEventListener('ks:ugoki', kirikae);
 kirikae(); qIku(true); if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => qIku(true));
-if (C.contains('mae')) { if (scrollY > 24 || !ugoku()) owaru(); else hajimeru('kuru'); }
+/* 字の場所を測るので、書体が届いてから走る。1.2秒で届かなければ、走らずに最後の姿を見せる */
+if (C.contains('mae')) {
+  const todoita = d.fonts && d.fonts.load ? d.fonts.load('900 1em "Noto Sans JP"', ko.textContent).catch(() => {}) : 0;
+  Promise.race([todoita, new Promise(r => setTimeout(r, 1200, 'osoi'))]).then(k => { if (!C.contains('mae')) return; if (k === 'osoi' || scrollY > 24 || !ugoku()) owaru(); else hajimeru('kuru'); });
+}
 window.__ready = true;
 window.__san = { maku: () => M, iu: () => ({ naniga, t }), kuru: () => hajimeru('kuru') };

@@ -146,27 +146,24 @@ function dougu() {
   f.addEventListener('submit', e => { e.preventDefault(); osu('='); });
   f.addEventListener('keydown', e => { if (!R.includes(e.target)) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); keisan(true); } return; } const k = { Enter: '=', '=': '=', '+': '+', '-': '-', '*': '*', '/': '/', Escape: 'C' }[e.key]; if (!k || k === '-' && atarashii && !op && !e.target.value) return; e.preventDefault(); osu(k); const b = $(`button[data-k="${CSS.escape(k)}"]`, kagi); if (b) { b.classList.add('is-oshi'); setTimeout(() => b.classList.remove('is-oshi'), 110); } });
   [ka, gen, uchi].forEach(e => e.addEventListener('input', () => keisan(false)));
-  D.utsusu.addEventListener('click', () => { const bun = `${ka.value.trim() || '残高'}が${D.bun.textContent}原因は${gen.value.trim() || '　　　'}、そのうち${uchi.value.trim() || '　　　'}万円。`; KS.utsusu(bun, D.utsusu).then(() => { const m = D.utsusu.textContent; D.utsusu.textContent = '写しました'; setTimeout(() => { D.utsusu.textContent = m; }, 1800); }, () => {}); });
+  D.utsusu.addEventListener('click', () => { const bun = `${ka.value.trim() || '残高'}が${D.bun.textContent}原因は${gen.value.trim() || '　　　'}、そのうち${uchi.value.trim() || '　　　'}万円。`; KS.utsusu(bun, D.utsusu).then(() => { const m = D.utsusu.textContent; D.utsusu.textContent = 'コピーしました'; setTimeout(() => { D.utsusu.textContent = m; }, 1800); }, () => {}); });
   erabu(R[1]); keisan(false);
 }
 
-// ── 読みもの：触れた鍵の題が、窓に出る
+// ── 読みもの：触れた鍵の題が、窓に出る。幅のせまい画面には窓が無く、題は鍵に出ている
 {
-  const n = $('.n'), dai = $('.n-dai'), soe = $('.n-soe'), yomuTo = $('.n-yomu'), A = $$('.n li a'), l = yomuTo.appendChild(d.createElement('a')); l.id = 'n-yomu-a'; l.setAttribute('aria-labelledby', 'n-mado-dai n-yomu-a'); let ima = null, oshita = false, suberu = false;
+  const n = $('.n'), dai = $('.n-dai'), soe = $('.n-soe'), yomuTo = $('.n-yomu'), A = $$('.n li a'), l = yomuTo.appendChild(d.createElement('a')); l.id = 'n-yomu-a'; l.setAttribute('aria-labelledby', 'n-mado-dai n-yomu-a'); let ima = null, suberu = false;
   const miseru = (a, ugoku) => { if (a === ima) return; if (ima) ima.classList.remove('is-ima'); ima = a; a.classList.add('is-ima'); dai.innerHTML = $('b', a).innerHTML; soe.textContent = a.parentNode.querySelector('p').textContent; l.href = a.getAttribute('href'); l.target = a.target; l.rel = a.target ? 'noopener' : ''; l.textContent = a.closest('.nik') ? '書く' : '読む'; if (ugoku && ugoki()) { n.classList.remove('is-iu'); void n.offsetWidth; n.classList.add('is-iu'); } };
-  A.forEach(a => { a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') miseru(a, true); }); a.addEventListener('focus', () => miseru(a, true)); a.addEventListener('pointerdown', () => { oshita = ima === a; }); a.addEventListener('click', e => { if (semai() && e.detail && !oshita) { e.preventDefault(); miseru(a, true); } }); });
+  A.forEach(a => { a.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') miseru(a, true); }); a.addEventListener('focus', () => miseru(a, true)); });
   // 見えない題と説明を、鍵の名前と説明に結ぶ。指を横にすべらせると、通った鍵の題が次々に窓へ出る
   A.forEach((a, i) => { const k = $('i', a), b = $('b', a), p = a.parentNode.querySelector('p'); if (k) k.id = 'n-kagi' + i; b.id = 'n-dai' + i; p.id = 'n-soe' + i; a.setAttribute('aria-labelledby', (k && /\d/.test(k.textContent) ? k.id + ' ' : '') + b.id); a.setAttribute('aria-describedby', p.id); });
-  n.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') return; const x = d.elementFromPoint(e.clientX, e.clientY), a = x && x.closest('.n li a'), moto = e.target.closest && e.target.closest('.n li a'); if (a && moto && (a !== moto || suberu)) { suberu = true; miseru(a, true); } });
+  n.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' || semai()) return; const x = d.elementFromPoint(e.clientX, e.clientY), a = x && x.closest('.n li a'), moto = e.target.closest && e.target.closest('.n li a'); if (a && moto && (a !== moto || suberu)) { suberu = true; miseru(a, true); } });
   for (const k of ['pointerup', 'pointercancel']) n.addEventListener(k, () => { suberu = false; });
   dai.id = 'n-mado-dai'; miseru($('.n1 a'), false);
 }
 
 // ── 一文は、お問い合わせの欄へそのまま渡る
 { const q = $('#q'), s = $('[data-ichibun-saki]'), f = $('[data-ichibun]'); if (!q.value) q.value = KS.toki('q') || ''; q.addEventListener('input', () => KS.toki('q', q.value || null)); const okuru = () => { const v = q.value.trim(); if (v) { KS.okuru($('label[for="q"]').textContent + v); KS.toki('q', null); } }; s.addEventListener('click', okuru); f.addEventListener('submit', e => { e.preventDefault(); okuru(); s.click(); }); }
-
-// 窓いっぱいの大きな電卓は、絵のどこを押しても、もう一度しゃべる
-{ const e = $('.w3 .den'), b = e && $('.den-i', e); if (b) e.addEventListener('click', v => { if (v.target !== b && getSelection().isCollapsed) b.click(); }); }
 
 // 更新で読み直されても、書きかけを残す
 const ran = () => $$('#main input').map(e => [e.id, e.value]);

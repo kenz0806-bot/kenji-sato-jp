@@ -4,8 +4,8 @@
   const d = document, KS = window.KS, URA = window.URA, $ = (s, e = d) => e.querySelector(s), $$ = (s, e = d) => [...e.querySelectorAll(s)], esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   // いまと反対の面に答えを書いて、返す。返っている途中なら、いま出てくる面を書きかえる
   const kotae = (E, html) => { const K = $('[data-kotae]', E), ura = (K.dataset.men === 'ura') !== !!K._k, f = $(ura ? ':scope>.omote' : ':scope>.ura', K); f.innerHTML = html; if (!K._k) URA.kaesu(K, ura ? 'omote' : 'ura'); const s = $(':scope>[role=status]', E), h = $('h3', f); if (s) s.textContent = [...f.querySelectorAll('h3,h3+p')].map(x => x.textContent).join(' ') || h && h.textContent || ''; };
-  const okuri = (b, na) => `<a class="tobira" href="contact.html" data-okuru="${esc(b)}">${na || 'この内容で相談する'}</a>`, utsusu = '<button type="button" class="iku" data-utsusu>写す</button>';
-  d.addEventListener('click', e => { const b = e.target.closest('[data-utsusu]'); if (!b) return; const m = $('.utsusu-moto', b.closest('.omote,.ura,.dougu')); KS.utsusu(m.innerText.trim(), m).then(() => { b.textContent = '写しました'; }, () => { b.textContent = '選んだ文を写してください'; }); });
+  const okuri = (b, na) => `<a class="tobira" href="contact.html" data-okuru="${esc(b)}">${na || 'この内容で相談する'}</a>`, utsusu = '<button type="button" class="iku" data-utsusu>コピー</button>';
+  d.addEventListener('click', e => { const b = e.target.closest('[data-utsusu]'); if (!b) return; const m = $('.utsusu-moto', b.closest('.omote,.ura,.dougu')); KS.utsusu(m.innerText.trim(), m).then(() => { b.textContent = 'コピーしました'; }, () => { b.textContent = '選んだ文をコピーしてください'; }); });
   const osu = (b, on) => b.setAttribute('aria-pressed', String(on === undefined ? b.getAttribute('aria-pressed') !== 'true' : on)), on = b => b.getAttribute('aria-pressed') === 'true';
   const data = E => JSON.parse(($(':scope>script', E) || { textContent: '{}' }).textContent), D = na => $(`[data-dougu=${na}]`);
 

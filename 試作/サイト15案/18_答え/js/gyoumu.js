@@ -24,7 +24,7 @@
     gyou.forEach(function (x) { x.addEventListener('input', function () { x.setAttribute('data-te', ''); nobasu(x); }); });
     addEventListener('resize', nobiru); (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(nobiru); nobiru();
     var ut = $('[data-san-utsusu]', S), moto = moji(ut), ok = $('[data-san-okuru]', S); ut.hidden = false;
-    ut.addEventListener('click', function () { KS.utsusu(bun(), S).then(function () { ut.textContent = '写しました'; }, function () { ut.textContent = '写せませんでした'; }).then(function () { setTimeout(function () { ut.textContent = moto; }, 2200); }); });
+    ut.addEventListener('click', function () { KS.utsusu(bun(), S).then(function () { ut.textContent = 'コピーしました'; }, function () { ut.textContent = 'コピーできませんでした'; }).then(function () { setTimeout(function () { ut.textContent = moto; }, 2200); }); });
     ok.href = 'contact.html#form'; ok.addEventListener('click', function () { var s = window.GYOUMU.sonota(); KS.okuru((s ? s + '\n\n' : '') + '会議で、次のように答えるつもりです。\n' + bun()); });
   }
 

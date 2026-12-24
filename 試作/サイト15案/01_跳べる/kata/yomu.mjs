@@ -37,7 +37,7 @@ const narabi = (p, H, a, K) => `${a}\n${H.mokujiNav(p)}\n<div class="d-hon" data
 // ── 道具の札 ──
 const saki = p => { const c = L(p.after.cta).find(b => b.type === 'links'); return c ? c.items[0].href : 'contact.html'; };
 const soudan = (p, id, t = 'この内容で相談する') => `<a class="y-oshi" href="${saki(p).split('#')[0]}#form" data-okuru-kara="#${id}">${t}</a>`;
-const utsusu = (id, t = '写す') => `<button class="y-oshi" type="button" data-y-utsusu="#${id}">${t}</button>`;
+const utsusu = (id, t = 'コピー') => `<button class="y-oshi" type="button" data-y-utsusu="#${id}">${t}</button>`;
 const kimeru = '<span class="y-kimeru">会計処理を決めるのは、貴社です。</span>';
 const futatsu = (na, a, v, o = {}) => `<span class="y-erabi" role="group" aria-label="${na}">${a.map(([k, t]) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${t}</button>`).join('')}</span>`;
 
@@ -119,7 +119,7 @@ KIJI['intercompany-balances'] = (p, H) => {
 <p class="y-kekka" id="u-kekka">12万円は集計漏れ。直すのは、連結パッケージの集計範囲です。6万円は計上時期の違い。契約条件と取引の実態を確かめます。</p>
 <p class="y-tsukau y-sousa">${utsusu('u-kekka')}${soudan(p, 'u-kekka')}${kimeru}</p></div>`;
   const tsunagu = b => `<figure class="b-zu y-tsunagu" aria-label="${H.esc(b.alt)}"><dl>${b.items.map((i, n) => `<div class="${/なし/.test(i.dd) ? 'nashi' : 'ari'}"><dt>${i.dt}</dt><dd>${i.dd}</dd></div>`).join('')}</dl></figure>`;
-  const kiku = (b, H) => hiraku('y-kakomi y-kiku')(b, H).replace(/<dd>(「[\s\S]*?」)<\/dd>/g, (m, t) => { const id = 'q-' + (++kiku.n); return `<dd><span id="${id}">${t}</span><button class="y-oshi y-sousa" type="button" data-y-utsusu="#${id}">写す</button></dd>`; }); kiku.n = 0;
+  const kiku = (b, H) => hiraku('y-kakomi y-kiku')(b, H).replace(/<dd>(「[\s\S]*?」)<\/dd>/g, (m, t) => { const id = 'q-' + (++kiku.n); return `<dd><span id="${id}">${t}</span><button class="y-oshi y-sousa" type="button" data-y-utsusu="#${id}">コピー</button></dd>`; }); kiku.n = 0;
   return narabi(p, H, atama(p, H, { mae: bou1, bun: shu(H, nuku(p, '12万円と6万円で')), e, michibiki: 1 }), {
     s1: { 'faq.detail': wakeru((x, i) => i === 2, hiraku('y-uchi')) },
     s2: { 'dl.matches': tsunagu, 'faq.detail': b => H.block(b) + dougu },

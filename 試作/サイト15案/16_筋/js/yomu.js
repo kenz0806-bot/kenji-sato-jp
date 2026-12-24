@@ -41,7 +41,7 @@
   // 道具：答えの2行と、相談の文
   Y.dogu = function (na, f) {
     var e = Y.q('[data-dogu="' + na + '"]'); if (!e) return; var a = Y.q('[data-okuru]', e), u = Y.q('.y-utsusu', e), K = Y.q('.y-kotae', e), K2 = Y.q('.y-kotae2', e), utsu = null;
-    u.hidden = false; u.addEventListener('click', function () { KS.utsusu(utsu || a.getAttribute('data-okuru'), K).then(function () { u.textContent = '写しました'; setTimeout(function () { u.textContent = '文を写す'; }, 2200); }, function () { }); });
+    u.hidden = false; u.addEventListener('click', function () { KS.utsusu(utsu || a.getAttribute('data-okuru'), K).then(function () { u.textContent = 'コピーしました'; setTimeout(function () { u.textContent = '文をコピー'; }, 2200); }, function () { }); });
     f(e, function (x, y, bun, z) { Y.kumi(K, x); K2.textContent = y; a.setAttribute('data-okuru', bun); utsu = z || null; });
   };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', hajime) : hajime();

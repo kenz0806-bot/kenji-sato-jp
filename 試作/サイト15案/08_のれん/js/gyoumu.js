@@ -98,6 +98,6 @@ void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/P;vec4 g=vec4(0);floa
 
   // 写す・道具
   D.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-utsusu]'); if (!b || !KS) return; var x = q(b.getAttribute('data-utsusu')), m = b.dataset.moto || (b.dataset.moto = b.textContent); if (!x) return;
-    var bun = x.matches('ol, ul') ? [].map.call(x.children, function (l, i) { return (i + 1) + '. ' + l.textContent.trim(); }).join('\n') : x.textContent.trim(); KS.utsusu(bun, x).then(function () { b.textContent = '写しました'; }, function () { b.textContent = '写せませんでした'; }).then(function () { setTimeout(function () { b.textContent = m; }, 2200); }); });
+    var bun = x.matches('ol, ul') ? [].map.call(x.children, function (l, i) { return (i + 1) + '. ' + l.textContent.trim(); }).join('\n') : x.textContent.trim(); KS.utsusu(bun, x).then(function () { b.textContent = 'コピーしました'; }, function () { b.textContent = 'コピーできませんでした'; }).then(function () { setTimeout(function () { b.textContent = m; }, 2200); }); });
   var dg = [].slice.call(D.querySelectorAll('[data-dougu]')); if (dg.length) import(new URL('gyoumu-dougu.js', MO).href).then(function (m) { dg.forEach(function (e) { m.default(e, GM); }); }).catch(function () { /* 見本の結果は、そのまま読める */ });
 })();

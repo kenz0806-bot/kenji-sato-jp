@@ -1,10 +1,10 @@
-/* 水盤（最初の画面・お問い合わせ）と、字のしずく */
+/* 水盤（最初の画面）と、字のしずく */
 (() => {
   'use strict';
   const D = document, R = D.documentElement, KS = window.KS, $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
   const hasami = (x, a, b) => x < a ? a : x > b ? b : x, nare = (t, a, b) => { t = hasami((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const ugoku = () => KS && KS.ugoki ? KS.ugoki() : !matchMedia('(prefers-reduced-motion:reduce)').matches, minna = [];
-  const hero = $('.t-hero'), copy = $('.t-copy'), soudan = $('.t-soudan'), ji = () => parseFloat(getComputedStyle(copy).fontSize), OKU = 'ここまで待てる人と、仕事がしたい。';
+  const hero = $('.t-hero'), copy = $('.t-copy'), ji = () => parseFloat(getComputedStyle(copy).fontSize);
 
   // ── 水盤 ──────────────────────────────
   const RAKU = .43, CAM = 1.3, takasa = t => 4.6 * t - 4.9 * t * t;   // 着くまで t 秒のしずくの高さ（m）と、のぞきこむ目の高さ
@@ -85,10 +85,6 @@
     ba.addEventListener('touchstart', v => { if (v.touches.length > 1) { osu = null; return; } s.michi.length = 0; const p = basho(v.touches[0]); s.michi.push(p); oku(p, v); }, { passive: true });
     ba.addEventListener('touchmove', v => iku(basho(v.touches[0])), { passive: true });
     ba.addEventListener('touchend', () => { s.michi.length = 0; hanasu(); }, { passive: true }); ba.addEventListener('touchcancel', () => { s.michi.length = 0; osu = null; }, { passive: true });
-    // 傾ける（許可は頼まない。許可のいる機械には、何も届かない）
-    let moto = null;
-    if (window.DeviceOrientationEvent && matchMedia('(pointer:coarse)').matches) addEventListener('deviceorientation', v => { if (v.gamma === null || !id) return; const k = [v.gamma, v.beta]; if (!moto) moto = k.slice(); const g = k.map((x, i) => { moto[i] += (x - moto[i]) * .006; return hasami((x - moto[i]) / 26, -1, 1); }), y = m.i.kata; m.i.kata = g.map((x, i) => y[i] + (x * .5 - y[i]) * .12); });
-
     new IntersectionObserver(v => { mieru = v[v.length - 1].isIntersecting; if (mieru) okiru(); else hanareru(); }).observe(ba);
     D.addEventListener('visibilitychange', () => { if (D.hidden) hanareru(); else okiru(); });
     D.addEventListener('ks:ugoki', () => { if (ugoku()) { o.shirushi('ari'); okiru(); } else { tomaru(); o.shirushi('nashi'); } });
@@ -114,11 +110,10 @@
     // 表
     const toki = (p, s) => { t.fillStyle = `rgb(${Math.round(s * 6)},0,0)`; t.fillRect(p.x - 12, p.y, p.w + 24, p.h); }, G = $$('.t-hyou p', hero); let ato = null;
     G.forEach((p, i) => { const h = k.hako(p), kei = p.classList.contains('hy-kei'), chuu = p.classList.contains('hy-chuu'); toki(h, kei ? 6.9 : chuu ? .9 : .9 + i * .39); for (const e of p.children.length ? p.children : [p]) k.moji(e, '#00f', x, 0, 0, .4);
-      if (kei) { t.fillRect(h.x - 12, h.y - 6, h.w + 24, 8); x.fillStyle = '#00f'; x.fillRect(h.x, h.y, h.w, 1); const y = h.y + h.h; x.fillRect(h.x, y - 4, h.w, 1); x.fillRect(h.x, y - 1, h.w, 1); ato = () => { const g = t.createLinearGradient(h.x, 0, h.x + h.w, 0); g.addColorStop(0, 'rgb(45,0,0)'); g.addColorStop(1, 'rgb(51,0,0)'); t.fillStyle = g; t.fillRect(h.x - 4, y - 8, h.w + 8, 12); }; }
-      if (chuu) { const f = parseFloat(getComputedStyle(p).fontSize) * 1.16, w = h.x; x.font = `500 ${f}px ${getComputedStyle(p).fontFamily}`; x.textAlign = 'left'; x.fillStyle = '#00f'; const sp = innerWidth <= 820, y = h.y + h.h - f * (sp ? 1.75 : .42), hw = x.measureText(OKU).width; x.fillText(OKU, w, y); x.strokeStyle = '#00f'; x.lineWidth = .4; x.strokeText(OKU, w, y); t.fillStyle = 'rgb(171,0,0)'; t.fillRect(w - 6, y - f * 1.2, hw + 12, f * 1.7); } }); if (ato) ato();
+      if (kei) { t.fillRect(h.x - 12, h.y - 6, h.w + 24, 8); x.fillStyle = '#00f'; x.fillRect(h.x, h.y, h.w, 1); const y = h.y + h.h; x.fillRect(h.x, y - 4, h.w, 1); x.fillRect(h.x, y - 1, h.w, 1); ato = () => { const g = t.createLinearGradient(h.x, 0, h.x + h.w, 0); g.addColorStop(0, 'rgb(45,0,0)'); g.addColorStop(1, 'rgb(51,0,0)'); t.fillStyle = g; t.fillRect(h.x - 4, y - 8, h.w + 8, 12); }; } }); if (ato) ato();
   };
   const hajimeru = () => {
-    const shirushi = v => { R.dataset.mizu = v; }, s = suiban(hero, $('.t-e', hero), { kaku: soko, hikari, shirushi, yure: .05, koma(s, h) { s.m.i.shiro = (.03 + .048 * nare(h, .4, 1.2)) * (1 - nare(h, 1.35, 2.7)); s.m.i.machi = s.sumi ? 0 : -99; if (!s.sumi && h > 1.7) { s.sumi = 1; s.m.wasureru(); s.te = Math.max(s.te, s.t); } } });
+    const shirushi = v => { R.dataset.mizu = v; }, s = suiban(hero, $('.t-e', hero), { kaku: soko, hikari, shirushi, yure: .05, koma(s, h) { s.m.i.shiro = (.03 + .048 * nare(h, .4, 1.2)) * (1 - nare(h, 1.35, 2.7)); s.m.i.machi = s.sumi ? 10 * nare(h, 9, 11) : -99; if (!s.sumi && h > 1.7) { s.sumi = 1; s.m.wasureru(); s.te = Math.max(s.te, s.t); } } });
     if (!s) return false; const z = sumu(); s.hajime = s.t; s.te = s.t + 1.2;
     AT.forEach((a, i) => s.otosu.push({ x: z.x + a[0] * z.fs, y: z.y + a[1] * z.fs, t: s.t + TEN[i], raku: RAKU, mie: [6.5, 7.5, 9.5][i], r: [13, 14, 17][i], a: [74, 84, 128][i] }));
     s.aketa = () => { s.aketa = null; shirushi('ari'); window.__ready = true; }; s.m.susumu(.001); s.m.egaku(); s.aketa(); s.okiru();
@@ -127,16 +122,11 @@
   };
 
   // ── お問い合わせ ────────────────────────
-  const ran = $('#q'), utsushi = $('.t-utsushi'); let futari = null, mae = '';
-  const awaseru = () => { if (!utsushi) return; utsushi.style.fontSize = ''; const f = parseFloat(getComputedStyle(utsushi).fontSize); for (let k = 1; k > .16 && utsushi.scrollHeight > utsushi.clientHeight + 2; k *= .86) utsushi.style.fontSize = f * k + 'px'; };
-  const soudanSoko = k => { k.moji($('.t-yoin', soudan), '#f00'); const a = [...mae], b = [...utsushi.textContent]; k.moji(utsushi, (i, h, ch) => { const atarashii = a[i] !== b[i]; if (atarashii && k.wa) k.wa.push([h.x + h.w / 2, h.y + h.h / 2, h.w]); return atarashii ? '#0f0' : '#f00'; }); k.t.fillStyle = 'rgb(255,0,0)'; };
-  const futatsume = () => {
-    if (futari || !soudan || R.dataset.mizu !== 'ari') return; let e = $('.t-mizu', soudan); if (!e) { e = D.createElement('div'); e.className = 't-mizu'; e.setAttribute('aria-hidden', 'true'); soudan.prepend(e); }
-    const wa = [], shirushi = v => { soudan.dataset.mizu = v; }; futari = suiban(soudan, e, { kaku: k => { k.wa = wa; wa.length = 0; soudanSoko(k); }, hikari, shirushi, yure: .042 }); if (!futari) { futari = 0; return; } futari.wa = wa; mae = utsushi.textContent; futari.hajime = futari.t - 9; futari.te = futari.t - 1.7; futari.kaku(); futari.m.susumu(.001); futari.m.egaku(); shirushi('ari'); futari.okiru(); if (D.fonts) D.fonts.ready.then(() => futari.kaku());
-  };
+  // 書いた字を、下に大きく映す。はみ出すときは、入る大きさまで縮める
+  const ran = $('#q'), utsushi = $('.t-utsushi');
   if (ran && utsushi) {
-    const utsusu = () => { utsushi.textContent = ran.value; awaseru(); if (!futari) return; futari.wa.length = 0; futari.kaku(); const n = futari.wa.slice(-7); futari.hajime = futari.t; n.forEach(([x, y, w], i) => futari.otosu.push({ x, y, t: futari.t + .01 + i * .05, raku: .01, mie: 1, r: hasami(w * .13 / futari.tani(), 6, 12), a: hasami(w * .32 / futari.tani(), 12, 34), sen: 1 })); mae = ran.value; futari.okiru(); };
-    ran.addEventListener('input', () => { utsusu(); if (D.fonts && D.fonts.load) D.fonts.load(`700 40px "Zen Kaku Gothic New"`, ran.value || 'あ').then(v => { if (v.length && futari) futari.kaku(); }, () => {}); }); if (ran.value) utsusu();
+    const utsusu = () => { utsushi.textContent = ran.value; utsushi.style.fontSize = ''; const f = parseFloat(getComputedStyle(utsushi).fontSize); for (let k = 1; k > .16 && utsushi.scrollHeight > utsushi.clientHeight + 2; k *= .86) utsushi.style.fontSize = f * k + 'px'; };
+    ran.addEventListener('input', utsusu); if (ran.value) utsusu();
   }
 
   // ── 字のしずく ──────────────────────────
@@ -166,6 +156,5 @@
   if (!hero || !window.JI || !window.Mizu) { R.dataset.mizu = 'nashi'; window.__ready = true; return; }
   const yaru = () => { R.dataset.mizu = 'junbi'; let y = false; try { y = hajimeru(); } catch (x) { console.warn(x); } if (!y) { R.dataset.mizu = 'nashi'; window.__ready = true; } };
   if (ugoku()) yaru(); else { R.dataset.mizu = 'nashi'; window.__ready = true; D.addEventListener('ks:ugoki', function f() { if (ugoku() && !minna.length) { D.removeEventListener('ks:ugoki', f); yaru(); } }); }
-  if (soudan) new IntersectionObserver((v, io) => { if (v[v.length - 1].isIntersecting && ugoku()) { futatsume(); if (futari) io.disconnect(); } }, { rootMargin: '700px' }).observe(soudan);
 })();
 if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-yoin,.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length && !/grid|flex/.test(getComputedStyle(e).display)) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

@@ -368,7 +368,7 @@ html[data-menyu] .ten-menyu{pointer-events:auto;color:#fff!important}
 .tonari{position:absolute;left:0;top:0;width:0;height:0;z-index:20;pointer-events:none;opacity:0;will-change:transform}
 .tonari[data-deta]{opacity:1}
 .tonari .ya{position:absolute;right:0;top:0;width:15.1px;height:24px;fill:var(--midori);max-width:none}
-.tonari[data-hanare]{position:fixed;transform:translate(26px,calc(100vh - 20px))!important;transition:transform .6s var(--te)}
+.tonari[data-hanare]{display:none}
 html[data-menyu] .tonari{visibility:hidden}
 
 /* ── 相談の入力 ── 空＝うすい面と細い線。書いている＝黒の線が左から太く。書けた＝緑の線がそろって二重線。直す所＝線が途中で切れる */
@@ -652,3 +652,6 @@ html:not(.js) .aw-gyou li:has(.aw-fuda-m) button>span{background-size:0 4px,100%
 a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}
 /* 名がカードごとに付いている並びでは、列の合わない見出しの行を見せない */
 .b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 語の途中で折らない */
+p,li,dd{text-wrap:pretty;word-break:auto-phrase}
+.t-rei-fuda,.t-rei-dai{letter-spacing:.06em}

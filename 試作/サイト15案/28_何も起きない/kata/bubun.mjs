@@ -1,6 +1,6 @@
 // 全ページ共通の、頭・メニュー・足と、ページごとの器・机の物。文は正本（H.K）と kotoba.mjs から取る
 import fs from 'node:fs';
-import { ICHIBUN, SHIKAKU, OKITA, UGOITA } from './kotoba.mjs';
+import { ICHIBUN, SHIKAKU } from './kotoba.mjs';
 import { utsuwa, chiisai, jisuu, daiji } from './utsuwa.mjs';
 export const an = {
   no: '28', na: '何も起きない', dai: ICHIBUN, mie: '闇の中、「何も、」と「起きない。」のあいだに、水の入ったコップが1つ立っている。書類の束や電話など12個の仕事の物が跳ね上がった瞬間で時間が止まり、水面だけがまっすぐなまま。',
@@ -16,7 +16,7 @@ export const atama = (p, H) => {
   return `${d ? `<script>(function(s){s.setProperty('--zn',${d.zn});s.setProperty('--zg',${d.gyou.length})})(document.documentElement.style)</script>\n` : ''}<header class="a">
 <p class="a-na"><a href="index.html" data-p="index" aria-label="${K.logo.label}"${p.name === 'index' ? ' aria-current="page"' : ''}><span class="a-ja">${K.logo.ja}</span><span class="a-shi">${SHIKAKU}　京都市</span></a></p>
 <nav class="a-nav" aria-label="${K.nav.label}"><ul>${K.nav.items.map(i => `<li>${H.link(saki(i), i.t, { ima: p.name, class: [kumi === saki(i) && 'a-koko', i.contact && 'a-soudan'].filter(Boolean).join(' ') || undefined })}</li>`).join('')}</ul></nav>
-<a class="a-hiraku" href="#menyu" aria-label="全ページの一覧">全体</a>
+<a class="a-hiraku" href="#menyu" aria-label="全ページの一覧">メニュー</a>
 </header>
 ${p.name === 'index' ? '' : utsuwa(p, H)}${m && p.name !== 'contact' ? `<img class="mono" src="img/mono/${p.name}.webp" width="${m[0]}" height="${m[1]}" alt="" style="--ashi:${m[2]}px" decoding="async" fetchpriority="low">` : ''}`;
 };
@@ -38,7 +38,7 @@ export const ashi = (p, H) => {
 <div class="z-naka">
 <div class="z-na"><p class="z-dai"><a href="index.html" data-p="index" aria-label="${K.logo.label}">${K.logo.ja}</a></p><p class="z-basho">${T.map(x => `<span class="nb">${x}</span>`).join('　')}</p>${p.shurui === 'soudan' ? '' : `<p class="z-soudan"><a class="bo" href="contact.html" data-p="contact">${K.contact}</a></p>`}</div>
 <div class="z-retsu">${K.cols.map(c => `<div><p>${H.link(saki(c), c.t, { ima: p.name })}</p><ul>${c.items.map(i => `<li><a href="${i.href}"${saki(i) === p.name && !/#/.test(i.href) ? ' aria-current="page"' : ''}>${i.t}</a></li>`).join('')}</ul></div>`).join('')}</div>
-<div class="z-shita"><p class="z-kazu" data-kazu><span>${OKITA} <b data-okita>0</b></span> <span>${UGOITA} <b>0</b></span></p><ul>${K.legal.links.map(l => `<li><a href="${l.href}"${saki(l) === p.name && !/#/.test(l.href) ? ' aria-current="page"' : ''}>${l.t}</a></li>`).join('')}<li><button type="button" class="z-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul><p class="z-c">${K.legal.by.pre}<a href="${K.legal.by.href}">${K.legal.by.t}</a>　${K.legal.copy}</p></div>
+<div class="z-shita"><ul>${K.legal.links.map(l => `<li><a href="${l.href}"${saki(l) === p.name && !/#/.test(l.href) ? ' aria-current="page"' : ''}>${l.t}</a></li>`).join('')}<li><button type="button" class="z-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul><p class="z-c">${K.legal.by.pre}<a href="${K.legal.by.href}">${K.legal.by.t}</a>　${K.legal.copy}</p></div>
 </div>
 </footer>`;
 };

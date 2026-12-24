@@ -15,7 +15,7 @@ export const atama = (p, H) => {
   return `<header class="a">
 <p class="a-na"><a href="index.html" data-p="index" aria-label="${K.logo.label}"${p.name === 'index' ? ' aria-current="page"' : ''}><span class="a-ja">${K.logo.ja}</span> <span class="a-shi">公認会計士・税理士</span></a></p>
 <nav class="a-nav" aria-label="${K.nav.label}"><ul>${K.nav.items.filter(i => !i.contact).map(i => `<li>${H.link(na(i), i.t, { ima: p.name, class: p.kumi && p.kumi.oya === na(i) ? 'a-koko' : undefined })}</li>`).join('')}</ul></nav>
-<a class="a-hiraku" href="#menyu"><span class="a-aketa">全ページ<span class="a-sagasu">・探す</span></span><span class="a-toji" aria-hidden="true">とじる</span></a>
+<a class="a-hiraku" href="#menyu"><span class="a-aketa">メニュー</span><span class="a-toji" aria-hidden="true">閉じる</span></a>
 <a class="ko a-soudan" href="contact.html" data-p="contact"${p.name === 'contact' ? ' aria-current="page"' : ''}><span class="ko-dai">${H.K.footer.contact}</span></a>
 </header>`;
 };

@@ -231,12 +231,8 @@ html:not(.js) .atama-menyu { display: none; }
 .chijimu .atama .tobira::before, .chijimu .atama .tobira::after { opacity: .9; }
 .menyu-aki .atama-obi, .menyu-aki .atama-nav, .menyu-aki .atama-koko { opacity: 0; visibility: hidden; }
 
-/* 扉が消えている間は、横の並びが右の端まで寄る */
-@media (min-width: 1000px) {
-  .js .atama-nav, .js .atama-menyu { transition: translate .45s var(--kasanaru); }
-  .js .atama:has(.tobira[data-kesu]) :is(.atama-nav, .atama-menyu), .js[data-shurui="top"]:not(.chijimu) .atama :is(.atama-nav, .atama-menyu) { translate: calc(134px + clamp(18px, 2.2vw, 34px)) 0; }
-  .js[data-shurui="top"]:not(.chijimu) .atama .tobira { opacity: 0; visibility: hidden; }
-}
+/* 扉が消えている間も、場所は空けたまま。横の並びは動かない */
+@media (min-width: 1000px) { .js[data-shurui="top"]:not(.chijimu) .atama .tobira { opacity: 0; visibility: hidden; } }
 @media (max-width: 1179px) { .atama-na [lang="en"] { display: none; } }
 @media (max-width: 999px) {
   .atama { padding-inline: 20px 12px; gap: 0 12px; }

@@ -11,10 +11,6 @@ body{position:relative}
 /* 紙の枠。描画が使えるときは、ここへ本物の紙が飛んで来る。使えないときは、これがそのまま紙になる */
 .waku{position:relative;background:var(--kami);box-shadow:var(--taka24),var(--fuchi)}
 .gl .waku{background:none;box-shadow:none}
-.waku[data-kami]::after{content:"";position:absolute;right:0;top:0;--kb:.38;width:calc(var(--kw)*var(--kb));height:calc(var(--kh)*var(--kb));background:url(../img/moji-yoko.svg) calc((var(--kmx) - var(--kx))*var(--kb)) calc((var(--kmy) - var(--ky))*var(--kb))/calc(var(--kmw)*var(--kb)) calc(var(--kmh)*var(--kb)) no-repeat;pointer-events:none}
-.gl .waku[data-kami]::after{display:none}
-/* 字が点にしかならない紙は、無地にする */
-.waku:is([data-waku=lease-accounting],[data-waku=consolidation-package],[data-waku=intercompany-balances],[data-waku=jsox-ipo],[data-waku=ipo-preparation])::after{--kb:0!important}
 
 /* ── 面：全ページの紙 ───────────────────────── */
 .men{position:relative;isolation:isolate;width:var(--mw);aspect-ratio:4638.45/2190}
@@ -28,15 +24,12 @@ html:not(.gl) .men-a>a:hover>span{opacity:1;visibility:visible}
 .gl .men>*,.gl .men::after{opacity:0}
 .gl .men-a{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .gl .men-a>a>span{inset:0;width:auto;max-width:none;padding:0;overflow:hidden;visibility:visible;box-shadow:none;background:none}
-@media (hover:none){.men-a>a>span{display:none}.gl .men-a>a>span{display:block}}
+@media (hover:none){.men-a{pointer-events:none}.men-a>a>span{display:none}.gl .men-a>a>span{display:block}}
 .gl .men-a.tsukamu,.gl .men-a.tsukamu *{cursor:grabbing}
 .gl .hanareta .men-a,.gl .hanareta .men-a *{pointer-events:none}
 /* 手前へ来た紙の題 */
 .men-dai{position:absolute;left:0;top:0;z-index:2;display:grid;align-content:center;padding:0 22px;font:800 20px/1.5 var(--mincho);font-feature-settings:"palt";text-wrap:balance;word-break:auto-phrase;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s}
 .men-dai.miseru{opacity:1;visibility:visible;transition:opacity .22s .14s}
-.men-sen{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.men-sen path{fill:none;stroke:var(--sumi);stroke-width:1;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:hiku .34s var(--tomari) forwards}
-.men-sen circle{fill:var(--sumi);opacity:0;animation:tomoru .15s forwards}
 
 /* ── 1 最初の画面 ──────────────────────────── */
 .b-top{--ue:264px;--mh:calc(100svh - var(--ue) - 76px);--mw:min(100vw - 200px,var(--mh)*2.118);min-height:calc(100svh + 72vh);padding:0 0 0 var(--a3)}
@@ -44,14 +37,14 @@ html:not(.gl) .men-a>a:hover>span{opacity:1;visibility:visible}
 /* 紙が飛ばないときは、道のりを短く */
 html:not(.js) .b-top,html[data-ugoki] .b-top,.hira .b-top{min-height:calc(100svh + 8vh)}
 @media (prefers-reduced-motion:reduce){.b-top{min-height:calc(100svh + 8vh)}}
-/* 押すには小さい紙は、絵としてだけ残す（行き先は「全体」にある） */
+/* 押すには小さい紙は、絵としてだけ残す（行き先は「メニュー」にある） */
 html:not(.gl) .men-a>a::before{content:"";position:absolute;inset:0;visibility:visible;background:inherit;box-shadow:inherit}
 html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
 @media (max-width:1263px),(max-height:859px),(max-aspect-ratio:9/10){html:not(.gl) .men-a>a{visibility:hidden}}
 .t-waki::before,.t-tsugi::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--kukan);box-shadow:0 -6px 14px 8px var(--kukan)}
 .t-dai{position:absolute;left:var(--a3);top:112px;font:800 clamp(28px,2.5vw,48px)/1.4 var(--mincho);font-feature-settings:"palt"}
 .t-ato{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.t-ato,.mi-hyou .vh,.g2 .t-rei-dai{transform:scale(0)}
+.t-ato,.mi-hyou .vh{transform:scale(0)}
 .t-waki{position:absolute;left:var(--a3);right:var(--a3);top:112px;display:grid;grid-template:auto auto auto 1fr/calc(max(50vw,640px) - var(--a3) - 48px) minmax(0,1fr);column-gap:48px}
 .t-waki>*{grid-column:2}
 .t-soba{grid-column:1;grid-row:1/5;margin-top:calc(clamp(28px,2.5vw,48px)*1.4 + 6px);max-width:39em;font-size:clamp(15px,1.1vw,18px);line-height:1.85;word-break:auto-phrase}
@@ -82,11 +75,8 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
 .g-saki dd{font:800 var(--t6)/1.5 var(--mincho);font-feature-settings:"palt"}
 .g1{width:min(100%,840px,max(72%,780px));margin-top:var(--a3)}
 @media (min-width:761px){.g-dai{font-size:min(var(--t2),6.6vw)}}
-@media (min-width:761px) and (max-width:1400px){.g1 .g-kami::after{--kb:.3}}
 .g2{width:min(960px,80%);margin:var(--a1) 0 0 auto}
-.g2 .g-kami::after,.g3 .g-kami::after{--kb:0!important}
 .g2 .g-dai{max-width:5.4em}
-.g2 .t-rei-dai{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .g3{width:min(780px,66%);margin:var(--a1) 0 0 9%}
 .g3 .g-dai{max-width:4.6em}
 /* 下に重なった、もう1枚。ふだんは端だけが見えている */
@@ -95,8 +85,8 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
 .t-rei>summary{position:relative;display:grid;grid-template-columns:7.2em minmax(0,1fr);align-items:baseline;min-height:64px;padding:23px 64px 18px 50px;list-style:none;cursor:pointer;font-size:15px;line-height:1.6}
 .t-rei>summary::-webkit-details-marker{display:none}
 .t-rei-fuda{color:var(--usuzumi)}.t-rei-dai{font-weight:500}
-.t-rei>summary::after{content:"";position:absolute;right:24px;bottom:22px;width:20px;height:20px;background:linear-gradient(225deg,transparent 33%,#9aa3c9 33% 50%,#dde2f0 50%);filter:drop-shadow(1px 2px 1.5px rgb(var(--kage)/.35));transition:transform var(--m3) var(--tomari),filter var(--m2)}
-.t-rei[open]>summary::after{background:#dde2f0;filter:none}
+.t-rei>summary::after{content:"";position:absolute;right:24px;bottom:22px;width:20px;height:20px;background:linear-gradient(currentColor 0 0) 50%/14px 1.5px no-repeat,linear-gradient(currentColor 0 0) 50%/1.5px 14px no-repeat}
+.t-rei[open]>summary::after{background:linear-gradient(currentColor 0 0) 50%/14px 1.5px no-repeat}
 .t-rei:not([open]):has(summary:hover){transform:translateY(7px)}.t-rei:not([open])>summary:active{transform:translateY(-3px)}
 .t-rei-naka{padding:10px 50px 46px}
 .t-rei:not([open])>.t-rei-naka{transform:scale(0);transition:transform 0s .5s}
@@ -125,6 +115,7 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
 
 /* ── 3 言いかけのひと言から ──────────────────────── */
 .b-dougu{padding-top:calc(var(--a1)*1.6)}
+.dg-soe{margin-top:6px}html:not(.js) .dg-soe,.dg-modoru{display:none}
 .dg{display:grid;grid-template-columns:minmax(250px,290px) minmax(0,1fr);gap:var(--a3) clamp(36px,5vw,96px);margin-top:var(--a3);align-items:start}
 .dg-kumi{margin:0 0 6px;font-size:13px;line-height:1.6;color:var(--usuzumi)}
 .dg-erabu>div+div{margin-top:var(--a6)}
@@ -166,7 +157,6 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
 .mi-dai a:focus-visible{outline:none}.mi-dai a:focus-visible::after{outline:2px solid var(--sumi);outline-offset:6px}
 .mi-soe{margin-top:6px}
 .mi1{width:min(960px,82%);margin-top:var(--a3);padding-bottom:150px}
-.mi1::after{--kb:.24!important}
 .mi-hyou{width:100%;margin-top:var(--a3);border-collapse:collapse;font-size:17px;line-height:1.7}
 .mi-hyou th,.mi-hyou td{padding:13px 16px 14px 0;text-align:left;vertical-align:baseline;font-weight:400;border-top:1px solid rgb(var(--sumi-0)/.14)}
 .mi-hyou th{width:11em;white-space:nowrap}.mi-hyou td:last-child{width:8em;color:var(--usuzumi)}
@@ -175,7 +165,6 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
 .mi-omo td:nth-child(2){font:800 var(--t6)/1.5 var(--mincho);font-feature-settings:"palt"}
 .mi-omo small{font:400 14px/1.7 var(--gothic);font-feature-settings:normal}
 .mi2{width:min(760px,64%);margin:-96px 0 0 auto}
-.mi2::after{--kb:.3!important}
 .mi2 .mi-dai{font-size:clamp(24px,2vw,30px)}
 .mi-tsuki{display:grid;grid-template-columns:1.12fr 1fr .88fr;gap:var(--a6);margin-top:72px;font-size:15px;line-height:1.75}
 .mi-tsuki dt{margin-bottom:8px;font-size:14px;color:var(--usuzumi)}
@@ -213,9 +202,8 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
 .o-taba{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#b9bfd6 transparent;padding:64px var(--mg) 72px;scroll-padding-inline:var(--mg)}
 .o-taba:focus-visible{outline-offset:-6px}
 .o-retsu{display:flex;width:max-content}
-.o-retsu>li{flex:none;width:348px;height:460px;margin-right:-48px;transition:transform var(--m3) var(--tomari)}
+.o-retsu>li{flex:none;width:348px;height:340px;margin-right:-48px;transition:transform var(--m3) var(--tomari)}
 .o-retsu>li:nth-child(3n+2){margin-top:22px}.o-retsu>li:nth-child(3n){margin-top:9px}
-.o-retsu>li::after{--kb:.2!important}
 .o-retsu a{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:0 76px 34px 32px;text-decoration:none}
 .o-retsu b{font:800 var(--t6)/1.5 var(--mincho);font-feature-settings:"palt";text-wrap:balance;word-break:auto-phrase}
 .o-retsu a>span{margin-top:12px;font-size:14px;line-height:1.8;color:var(--usuzumi)}
@@ -224,9 +212,8 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
 /* ── 8 社外監査役。離れた1枚 ─────────────────────── */
 .b-auditor{padding-top:calc(var(--a1)*2.2)}
 .k{width:min(640px,100%);margin-left:auto;padding:64px 64px 60px}
-.k::after{--kb:.34!important}
 .k-midashi{font-size:var(--t8);font-weight:500}
-.k-kotoba{margin-top:120px;font:800 var(--t4)/1.55 var(--mincho);font-feature-settings:"palt"}
+.k-kotoba{margin-top:56px;font:800 var(--t4)/1.55 var(--mincho);font-feature-settings:"palt"}
 .k-bun{margin-top:var(--a6);max-width:28em}
 
 /* ── 9 お問い合わせ。もう一度、全部がそろう ─────────────── */
@@ -287,9 +274,7 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
   html:not(.chiisai) .atama::before{inset:0 0 -12px}
   .b-works{padding-top:0}
   .g-kami{padding:28px 22px 32px}
-  .waku[data-kami]::after{--kb:.24}
   .g1,.g2,.g3{width:auto}.g1{margin-top:var(--a6)}.g2{margin:var(--a2) -8px 0}.g3{margin:var(--a2) 0 0}
-  .g1 .g-kami{padding-top:112px}.g1 .g-kami::after{--kb:.2!important}
   .g-dai{max-width:4.6em;font-size:44px}
   .g-dl{gap:16px;margin-top:var(--a3)}
   .g-dl>div{grid-template-columns:1fr;gap:2px}
@@ -309,15 +294,16 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
   .dg-kami a,.dg-1 a{min-height:148px;padding:18px 20px 18px}.dg-1 a{min-height:176px}
   .dg-na{font-size:20px}.dg-1 .dg-na{font-size:26px}
   .dg-bun{max-width:calc(100% - 92px)}
+  .dg-modoru{display:inline-flex}
   .mi-atama{display:block}
   .mi{padding:24px 20px 26px}
-  .mi1{width:auto;margin-top:var(--a6);padding:112px 20px 88px}.mi1::after{--kb:.14!important}
+  .mi1{width:auto;margin-top:var(--a6);padding:28px 20px 88px}
   .mi-dai{font-size:26px}.mi-soe{font-size:15px}
   .mi-hyou{margin-top:var(--a6);font-size:15px}.mi-hyou,.mi-hyou tbody{display:block}
   .mi-hyou tr{display:grid;grid-template-columns:7.4em 1fr;gap:0 8px;padding:10px 0 11px;border-top:1px solid rgb(var(--sumi-0)/.14)}
   .mi-hyou th,.mi-hyou td{width:auto!important;padding:0;border:0}.mi-hyou td:last-child{grid-column:2;font-size:14px}
   .mi-omo td:nth-child(2){font-size:20px}
-  .mi2{width:auto;margin:-56px -8px 0 20px;padding-top:148px}.mi2::after{--kb:.2!important}
+  .mi2{width:auto;margin:-56px -8px 0 20px}
   .mi-tsuki{grid-template-columns:1fr;gap:18px}
   .b-about{display:block;padding-top:calc(var(--a1)*1.5)}
   .a-naze{margin-top:var(--a9)}.a-naze-dai,.s-hajime-dai{font-size:min(36px,9.2vw)}.a-naze-bun,.s-hajime-bun{margin-top:var(--a12);font-size:16px}
@@ -331,11 +317,11 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
   .n-bun,.n-toki{font-size:16px}
   .o-atama{display:block}
   .o-taba{padding-block:40px 48px}
-  .o-retsu>li{width:272px;height:380px;margin-right:-34px}.o-retsu>li::after{--kb:.15!important}
+  .o-retsu>li{width:272px;height:292px;margin-right:-34px}
   .o-retsu a{padding:0 54px 24px 22px}.o-retsu b{font-size:20px}
   .b-auditor{padding-top:calc(var(--a1)*1.6)}
-  .k{padding:24px 22px 28px;margin-left:16px;width:auto}.k::after{--kb:.2!important}
-  .k-kotoba{margin-top:72px;font-size:min(26px,6.5vw)}
+  .k{padding:24px 22px 28px;margin-left:16px;width:auto}
+  .k-kotoba{margin-top:36px;font-size:min(26px,6.5vw)}
   .b-contact{--mw:min(100vw - 40px,(100svh - 200px)/1.8998);margin-top:calc(var(--a1)*1.8);padding:90px 0 96px 20px}
   .s-kami{width:auto;aspect-ratio:auto;min-height:calc((100vw - 24px)/1.7);margin:-96px 12px 0}
   .s-naka{position:static;padding:26px 20px 26px}
@@ -355,8 +341,6 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
   .t-lead{grid-column:1;grid-row:2/4;align-self:center;max-width:19em;line-height:1.75}
   .t-gyoumu{margin-top:0}
 }
-@media (min-width:761px) and (max-width:1023px){.mi1::after{--kb:.17!important}.mi2::after{--kb:.2!important}}
-@media (min-width:761px) and (max-width:899px) and (min-aspect-ratio:9/10){.mi2::after{--kb:.15!important}}
 @media (min-width:761px) and (max-width:959px) and (min-aspect-ratio:9/10){.t-gyoumu{gap:0 16px}.t-gyoumu a{font-size:18px}.t-lead{font-size:15px}}
 /* スマホを横に倒したとき。面を左いっぱいに、業務と経歴は右に */
 @media (max-height:520px) and (min-aspect-ratio:9/10){
@@ -383,11 +367,11 @@ html:not(.gl) .men-a>a:is([data-p=news],[data-p=sitemap]){visibility:hidden}
   .t-waki{left:var(--a4);right:var(--a4);top:calc(100px + var(--mh) + 16px)}
   .t-gyoumu a{font-size:22px}
   .g1,.g2,.g3{width:auto}.g3{margin-left:0}
-  .g1 .g-kami{padding-top:176px}.g1 .g-kami::after{--kb:.36!important}
   .hoka{display:block}.hoka-retsu{margin:var(--a9) 0}
+  .dg-modoru{display:inline-flex}
   .dg{grid-template-columns:1fr}.dg-erabu{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}.dg-erabu>div+div{margin-top:0}
   .mi1,.mi2{width:auto}.mi2{margin:-80px 0 0 48px}
 }
-@media print{.sora-ire,.men,.t-tsugi,.b-top::before,.t-waki::before,.s-hajime::before{display:none!important}.b-top{min-height:0}.t-dai,.t-waki{position:static;writing-mode:horizontal-tb;transform:none!important}.t-waki{display:block}.t-soba{margin:0 0 3mm}.t-ato{position:static;width:auto;height:auto;clip-path:none}.waku::after{display:none!important}.s-kami{color:#000;background:none;aspect-ratio:auto}.s-naka{position:static}}
-.gl .waku.kami-ni{background:var(--kami);box-shadow:var(--taka24),var(--fuchi)}.gl .waku.kami-ni[data-kami]::after{display:block}
+@media print{.sora-ire,.men,.t-tsugi,.b-top::before,.t-waki::before,.s-hajime::before{display:none!important}.b-top{min-height:0}.t-dai,.t-waki{position:static;writing-mode:horizontal-tb;transform:none!important}.t-waki{display:block}.t-soba{margin:0 0 3mm}.t-ato{position:static;width:auto;height:auto;clip-path:none}.s-kami{color:#000;background:none;aspect-ratio:auto}.s-naka{position:static}}
+.gl .waku.kami-ni{background:var(--kami);box-shadow:var(--taka24),var(--fuchi)}
 #q::placeholder{font-size:1rem;font-weight:400;letter-spacing:.02em;color:currentColor;opacity:.7}

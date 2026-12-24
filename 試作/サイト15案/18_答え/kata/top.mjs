@@ -13,7 +13,7 @@ const owaru = (s, ushiro = '') => { const h = n(s.replace(/。$/, '')), i = h.la
 const saki = (h, t, c = '') => `<a href="${h}"${c ? ` class="${c}"` : ''}${/^[\w-]+\.html$/.test(h) ? ` data-p="${h.slice(0, -5)}"` : ''}>${t}</a>`;
 // 黒い物の、止まっているときの絵。どこに置いても同じ1枚を使う（読むのは1回だけ）
 const E = (na, c, hayai) => `<picture><source srcset="img/${na}-index.avif 720w, img/${na}-index-2x.avif 1080w" sizes="(max-width:900px) 78vw, 43vw" type="image/avif"><img class="${c}" src="img/${na}.webp" alt="" width="720" height="1000" ${hayai ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
-// 書く欄の縁。空のあいだは、右の端が少し開いている。書くと閉じる
+// 書く欄の縁
 const fuchi = '<svg class="fuchi" aria-hidden="true"><rect pathLength="100"/></svg>';
 // 黒い物を1つ、文の床に置く。na：場所の名前、ue：上に足す物
 const mono = (na, ue = '', e = 'maru') => `<span class="mo mo-${na}${e === 'toi' ? ' mo-tatsu' : ''}" aria-hidden="true">${ue}${E(e, 'mo-s')}</span>`;
@@ -26,7 +26,7 @@ export const main = `
 <div class="t1-toi" aria-live="polite">${K.mittsu.map((w, i) => `<p${i ? ' hidden' : ''}>${owaru(w.toi)}</p>`).join('')}</div>
 ${K.hitokoto ? `<p class="t1-hito">${n(K.hitokoto)}</p>` : ''}
 <div class="t1-koto">
-<p class="t1-gyou"><span class="gyo">上場企業・上場準備企業の</span><span class="gyo g2">${K.mittsu.map((w, i) => `<button type="button" data-w="${i}" aria-pressed="${!i}">${w.mijikai}</button>`).join('、')}の</span><span class="gyo g3">実務支援。</span></p>
+<p class="t1-gyou"><span class="gyo">上場企業・上場準備企業の</span><span class="gyo g2">${K.mittsu.map((w, i, z) => { const a = `<a href="#${w.id}">${w.mijikai}</a>`; return i < z.length - 1 ? a + '、' : `<span class="nb">${a}の</span>`; }).join('')}</span><span class="gyo g3">実務支援。</span></p>
 <p class="t1-reki"><span class="nb">PwC Japan有限責任監査法人にて</span><span class="nb">約9年。</span><br>京都　公認会計士・税理士</p>
 </div>
 </section>
@@ -41,7 +41,7 @@ ${K.hitokoto ? `<p class="t1-hito">${n(K.hitokoto)}</p>` : ''}
 <form class="kt-kami" id="ktKami">
 <p class="kt-q" id="ktQ">${owaru(K.mittsu[0].toi)}</p>
 ${K.dougu.gyou.map((g, i) => `<div class="kt-gyo"><label for="kt${i}">${g}</label><span class="kt-ran"><textarea id="kt${i}" rows="1" maxlength="120" autocomplete="off" spellcheck="false" placeholder="${attr(K.dougu.kara[i])}">${K.mittsu[0].kotae[i]}</textarea>${fuchi}</span></div>`).join('\n')}
-<div class="kt-soko"><button class="kt-utsusu" type="submit">写す</button><p class="kt-shirase" id="ktShirase" aria-live="polite">${K.dougu.mamoru}</p>${za('kt')}</div>
+<div class="kt-soko"><button class="kt-utsusu" type="submit">コピー</button><p class="kt-shirase" id="ktShirase" aria-live="polite">${K.dougu.mamoru}</p>${za('kt')}</div>
 </form>
 </section>
 
@@ -93,12 +93,12 @@ ${w.dl.map(([a, b]) => `<div><dt>${a}</dt><dd>${n(b)}</dd></div>`).join('\n')}
 <div class="sm-1">
 <p class="sm-dai">${saki('sample-closing.html', '決算スケジュール表')}</p>
 <p>${n('誰が、いつまでに、誰に何を渡すか。')}</p>
-<ol class="sm-hi" aria-label="決算スケジュール表の主な日">${[[0, '3月31日', '実地棚卸'], [16, '4月16日', '単体の数値を確定'], [23, '4月23日', '連結精算表の数値を確定'], [41, '5月11日', '決算短信を発表'], [51, '5月21日', '計算書類などを承認'], [78, '6月17日', '有価証券報告書などを提出'], [85, '6月24日', '定時株主総会']].map(([x, h, t], i) => `<li style="--x:${x};--w:${Math.round(40 + 60 * i / 6)}"><svg class="wa" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" pathLength="100"/></svg><time>${h}</time><span>${n(t)}</span></li>`).join('')}</ol>
+<ol class="sm-hi" aria-label="決算スケジュール表の主な日">${[['3月31日', '実地棚卸'], ['4月16日', '単体の数値を確定'], ['4月23日', '連結精算表の数値を確定'], ['5月11日', '決算短信を発表'], ['5月21日', '計算書類などを承認'], ['6月17日', '有価証券報告書などを提出'], ['6月24日', '定時株主総会']].map(([h, t]) => `<li><svg class="wa" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" pathLength="100"/></svg><time>${h}</time><span>${n(t)}</span></li>`).join('')}</ol>
 </div>
 <div class="sm-1">
 <p class="sm-dai">${saki('sample-jsox.html', '<span class="nb">現状診断の成果物</span><span class="nb">（J-SOX）</span>')}</p>
 <p>${n('どの課題を、どの順に進めるか。')}</p>
-<ol class="sm-tsuki" aria-label="3か月の工程表の例">${[['1か月目', '退職者の権限の確認と停止の手順', 58], ['2か月目', '決算整理仕訳のレビュー記録の運用開始', 79], ['3か月目', '整えた記録で整備状況の評価を実施', 100]].map(([h, t, w]) => `<li style="--w:${w}"><svg class="wa" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" pathLength="100"/></svg><strong>${h}</strong><span>${n(t)}</span></li>`).join('')}</ol>
+<ol class="sm-tsuki" aria-label="3か月の工程表の例">${[['1か月目', '退職者の権限の確認と停止の手順'], ['2か月目', '決算整理仕訳のレビュー記録の運用開始'], ['3か月目', '整えた記録で整備状況の評価を実施']].map(([h, t]) => `<li><svg class="wa" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" pathLength="100"/></svg><strong>${h}</strong><span>${n(t)}</span></li>`).join('')}</ol>
 </div>
 </div>
 </section>
@@ -167,12 +167,12 @@ ${w.dl.map(([a, b]) => `<div><dt>${a}</dt><dd>${n(b)}</dd></div>`).join('\n')}
 <div class="ow-oku"><p class="t-okuru">${saki('contact.html#form', K.osu, 'b-urushi')}</p>
 <p class="b-chu">初回 30〜60分・オンライン<br>${n('メールでご返信し、初回のご相談の日程を調整します。')}</p></div>
 </div>
-<form class="ow-kaku" id="tsuzuki">
+<div class="ow-kaku" id="tsuzuki">
 <p class="ow-chuui b-chu" id="owChuui">${n(K.chuui)}</p>
 <label for="q">${n(K.dare)}</label>
 <span class="ow-ran"><textarea id="q" aria-describedby="owChuui" rows="1" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="続きを書く"></textarea>${fuchi}${za('ow')}</span>
-<p class="ow-soko"><button type="submit">写す</button><span id="owShirase" aria-live="polite">${K.dougu.mamoru}</span></p>
-</form>
+<p class="ow-soko"><a href="contact.html#form" data-okuru-kara="#owBun"><span class="nb">この文で</span><span class="nb">お問い合わせへ進む</span></a><span id="owBun" hidden></span></p>
+</div>
 </section>
 
 <p class="yoin">${n(K.yoin)}</p>

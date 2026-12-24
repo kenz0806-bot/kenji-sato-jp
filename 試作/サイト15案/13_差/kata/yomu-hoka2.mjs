@@ -20,7 +20,7 @@ const nittei = (p, H, s) => {
 <div class="nt-te js-dake"><fieldset><legend>見る作業</legend><label><input type="radio" name="nt" value="" checked><span>${kazu}の作業すべて</span></label><label><input type="radio" name="nt" value="kae"><span>前期から変えた${kae}つ</span></label></fieldset><p><label for="nt-ta">担当</label><select id="nt-ta"><option value="">すべて</option>${ta.map(t => `<option>${t}</option>`).join('')}</select></p><p class="nt-kazu" aria-live="polite"></p></div>
 <div class="men nt-men" data-maku><table class="nt" aria-label="${H.attr(H.text(s.title))}" data-kigen="${H.attr(JSON.stringify(KG))}"><thead><tr>${HD.map((h, i) => `<th scope="col"${[2, 3, 5].includes(i) ? ' data-narabi' : ''}>${h}</th>`).join('')}</tr></thead>
 ${F.map((f, i) => { const t = tb(f), l = f.a.find(b => b.type === 'p'); return `<tbody data-gun="${i}"><tr class="nt-g"><td colspan="6"><div class="nt-gn"><span class="su">${f.tag}</span><h3>${H.nb(f.q)}</h3><span class="su">${H.nb(f.sub)}</span></div><span class="vh">${t.caption}</span></td></tr>${l ? `<tr class="nt-mae"><td colspan="6"><p>${l.html}</p></td></tr>` : ''}${t.rows.map((r, k) => gyo(r, t.rowIds[k])).join('\n')}</tbody>`; }).join('\n')}</table>
-<div class="nt-ke js-dake" aria-live="polite"><p class="nt-ke-g"></p><p class="nt-ke-m"></p><p class="nt-ke-te"><button type="button" class="shizuka" data-nt-utsusu>この流れを写す</button></p></div></div>`) + JS('nittei');
+<div class="nt-ke js-dake" aria-live="polite"><p class="nt-ke-g"></p><p class="nt-ke-m"></p><p class="nt-ke-te"><button type="button" class="shizuka" data-nt-utsusu>この流れをコピー</button></p></div></div>`) + JS('nittei');
 };
 // 8つの書類：予定日までは2つの光が重なって白く、期限・目安までの日数だけ色が残る
 const kigen = (p, H, s) => {
@@ -54,7 +54,7 @@ const kadai = (p, H, s) => {
 };
 const kouteihyou = (p, H, s) => { const t = miru(s.blocks, 'steps'), ban = h => (/#issue-(\d+)/.exec(h) || [])[1];
   return setsu(H, s, 'y-kt', `<div class="tq-atama">${midashi(H, s)}</div><ol class="kt" aria-label="${H.attr(t.alt)}">${t.items.map(m => `<li><h3>${H.nb(m.title)}</h3><ul>${m.blocks[0].items.map(i => { const b = ban(i.html); return `<li class="kt-i in sumi${i.carry ? ' ' + i.carry : ''}"${b ? ` data-no="${b}"` : ''}>${hk('m') + hk('g')}<p>${i.html.replace(/(<a [^>]*>No\.\d+<\/a>)/, '<span class="kt-no">$1</span>')}</p></li>`; }).join('')}</ul></li>`).join('')}</ol>
-<div class="dg-kekka sumi js-dake" id="jisha"><div class="dg-bun" id="jisha-bun" aria-live="polite"></div><p class="dg-te"><button type="button" class="shizuka" data-utsusu>この工程表を写す</button><a class="shizuka" href="contact.html" data-okuru="" data-soudan-dogu>この結果を添えて相談する</a></p></div><p class="dg-chu js-dake">順番は、架空のA社の工程表のままです。</p>`) + JS('jisha');
+<div class="dg-kekka sumi js-dake" id="jisha"><div class="dg-bun" id="jisha-bun" aria-live="polite"></div><p class="dg-te"><button type="button" class="shizuka" data-utsusu>この工程表をコピー</button><a class="shizuka" href="contact.html" data-okuru="" data-soudan-dogu>この結果を添えて相談する</a></p></div><p class="dg-chu js-dake">順番は、架空のA社の工程表のままです。</p>`) + JS('jisha');
 };
 export const sampleJsox = (p, H) => {
   const s = id => S(p, id), s1 = s('s1'), s2 = s('s2'), s5 = s('s5'), U = miru(s2.blocks, 'ul').items, f2 = miru(s2.blocks, 'faq').items[0], K = f2.a[0].items, [k1, k2, k3] = K, [mae, shu] = bun(k2.html);

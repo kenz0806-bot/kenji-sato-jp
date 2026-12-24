@@ -1,10 +1,10 @@
-/* 引いた1枚を、縦長の絵（1080×1350）にして見せる
-     Katami({ bun: { no, koto, ten }, T, F, modosu }, 押したボタン)  */
-window.Katami = async (o, moto) => {
+/* 引いた1枚を、縦長の絵（1080×1350）にして保存する
+     Katami({ bun: { no, koto, ten }, T, F, modosu })  */
+window.Katami = async o => {
   'use strict';
   const D = document, W = 1080, H = 1350, X = 84, SUMI = '#15171C', USU = '#565B66', AKA = '#B4164E', JI = '#EDEEF1', MU = 'Murecho,"Hiragino Sans","Yu Gothic",sans-serif', MA = 'Manrope,Murecho,sans-serif';
   const TOI = '今年の決算も、神頼みですか。', NA = '佐藤健司公認会計士事務所', FU = ['確かめること', 'つまずきやすい点'];
-  if (D.querySelector('.n-katami')) return;
+  const K = window.Katami; if (K.ima) return; K.ima = true; setTimeout(() => { K.ima = false; }, 1500); // 続けて押しても1枚だけ
   if (D.fonts) await Promise.all([D.fonts.load('700 56px Murecho', o.bun.koto + FU.join('')), D.fonts.load('400 32px Murecho', o.bun.ten), D.fonts.load('800 40px Murecho', TOI + NA), D.fonts.load('800 400px Manrope', '0123456789')]).catch(() => 0);
   // 文節で折った行を、ブラウザの組みから読む
   const oru = (bun, f, haba) => {
@@ -30,10 +30,6 @@ window.Katami = async (o, moto) => {
     const kara = D.createElement('canvas'); kara.width = kara.height = 4;
     try { o.T.ookisa(W, H, 1); o.T.ji(1, kara); o.T.ji(0, e); if (o.T.egaku({ x: G.T.x, y: G.T.y, r: G.T.r, M: G.M, A: G.A, B: G.B, n: G.n, shiro: -9, kasane: 4 })) { o.T.gl.finish(); c.drawImage(o.T.gl.canvas, 0, 0, W, H); } } catch (x) { } finally { o.modosu(); }
   }
-  const b = await new Promise(f => e.toBlob(f, 'image/png')), u = URL.createObjectURL(b), d = D.createElement('dialog'); d.className = 'n-katami'; d.setAttribute('aria-label', o.bun.no + '　確かめること');
-  const i = D.createElement('img'), k = D.createElement('button'); i.width = W; i.height = H; i.alt = `${o.bun.no}　${o.bun.koto}　${o.bun.ten}　${TOI}　${NA}`; i.src = u; k.type = 'button'; k.className = 'n-hiku'; k.textContent = '閉じる'; d.append(i, k); D.body.append(d); await i.decode().catch(() => 0);
-  d.showModal(); k.focus({ preventScroll: true }); if (window.Negai) window.Negai.tomeru(true);
-  const p = moto && moto.closest('.n-kami'), ugoku = window.KS && window.KS.ugoki(); if (ugoku && p) { const a = p.getBoundingClientRect(), z = i.getBoundingClientRect(); i.animate([{ transform: `translate(${a.left + a.width / 2 - z.left - z.width / 2}px,${a.top + a.height / 2 - z.top - z.height / 2}px) scale(${Math.min(1, a.width / z.width)},${a.height / z.height})`, opacity: .2 }, { opacity: 1, offset: .4 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
-  const tojiru = () => d.close(); k.addEventListener('click', tojiru); d.addEventListener('click', x => { if (x.target === d) tojiru(); });
-  d.addEventListener('close', () => { URL.revokeObjectURL(u); d.remove(); if (window.Negai) window.Negai.tomeru(false); if (moto) moto.focus({ preventScroll: true }); });
+  const b = await new Promise(f => e.toBlob(f, 'image/png')); if (!b) return;
+  const a = D.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = `監査の前に確かめること_${o.bun.no}.png`; D.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4);
 };

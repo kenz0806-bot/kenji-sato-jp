@@ -16,6 +16,7 @@ html{background:var(--shiro);scroll-padding-top:84px;scrollbar-color:#A9B3C1 var
 body{position:relative;margin:0;background:var(--shiro);color:var(--sumi);font:400 17px/1.9 var(--wa);line-break:strict;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 @media (max-width:760px){body{font-size:16px;line-height:1.85}}
 p{margin:0 0 1.2em;text-wrap:pretty}
+main :is(p,li,dd){word-break:auto-phrase}
 h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.4;text-wrap:balance;word-break:auto-phrase}
 strong,b{font-weight:600}
 img,svg{max-width:100%;height:auto}
@@ -363,14 +364,10 @@ html[data-kaiteiru] .a{transform:translateY(-100%)}
 @media (max-width:760px){.f-okuru{width:100%}.f-dai{font-size:24px}.f-todoita-dai{font-size:30px}}
 
 /* ---- 足。37枚の束の断面（幅は字数の比） ---- */
-.z{position:relative;z-index:1;margin-top:120px}
+.z{position:relative;z-index:1;margin-top:72px}
 .d-tsugi+.z,main:has(.d-tsugi:last-child)+*+.z{margin-top:0}
-main:has(>.d-tsugi:last-child)~.z{margin-top:0;padding-top:88px}
-.z-taba{display:flex;align-items:flex-end;height:112px;padding:0 var(--fuchi);gap:1px;position:relative;isolation:isolate}
-.z-taba::before{content:"";position:absolute;z-index:-1;left:var(--fuchi);right:var(--fuchi);bottom:0;height:94px;background:rgba(84,96,118,.5);box-shadow:calc(var(--mx)*3px) 3px 4px var(--usukage),calc(var(--mx)*9px) 9px 14px rgba(84,96,118,.34)}
-.z-taba i{flex:var(--kj) 1 0;min-width:2px;height:96px;background:var(--k);box-shadow:inset 1px 0 0 rgba(255,255,255,.5),inset -1px 0 0 rgba(40,50,70,.2),inset 0 1px 0 rgba(255,255,255,.75);transition:height .35s var(--suu)}
-.z-taba i.yonda{height:94px}
-.z-taba i:hover,.z-taba i.ima{height:104px}
+main:has(>.d-tsugi:last-child)~.z{margin-top:0;padding-top:40px}
+.z-taba{display:none}
 .z-naka{padding:44px var(--fuchi) 40px;display:grid;grid-template-columns:var(--hida) minmax(0,1fr);gap:48px 0;font-size:14px;line-height:1.8}
 .z-naka p,.z-naka ul{margin:0;padding:0;list-style:none}
 .z-naka a{text-decoration-color:transparent;display:inline-block;padding:6px 0}
@@ -386,7 +383,7 @@ main:has(>.d-tsugi:last-child)~.z{margin-top:0;padding-top:88px}
 .z-tomeru[data-tometa]{font-weight:600;text-decoration-color:currentColor}
 .z-c{margin-left:auto!important}
 @media (max-width:1100px){.z-naka{grid-template-columns:1fr}}
-@media (max-width:760px){.z{margin-top:88px}.z-taba{height:74px;gap:0}.z-taba::before{height:56px}.z-taba i{height:58px;min-width:1px}.z-taba i.yonda{height:56px}.z-taba i:hover,.z-taba i.ima{height:66px}.z-retsu{grid-template-columns:1fr 1fr}.z-naka a,.z-tomeru{min-height:44px;line-height:32px}.z-ja a{min-height:0}.z-c{margin-left:0!important}}
+@media (max-width:760px){.z{margin-top:48px}.z-retsu{grid-template-columns:1fr 1fr}.z-naka a,.z-tomeru{min-height:44px;line-height:32px}.z-ja a{min-height:0}.z-c{margin-left:0!important}}
 
 /* ---- ページの切り替わり：灯りが真上へ上がって消え、次の面で倒れる ---- */
 @view-transition{navigation:auto}
@@ -486,3 +483,4 @@ html[data-p="services"],html[data-p="closing-improvement"],html[data-p="consolid
 /* 出典の行のリンクは、スマホで押せる高さを広げる（見た目は変わらない） */
 @media (max-width:760px){.b-shutten>a{padding-block:7px}}
 .h-reki:has(time){white-space:nowrap}
+@media(min-width:1100px){.z-basho .nb{display:block}}

@@ -107,7 +107,7 @@
   addEventListener('hashchange', function () { iku(decodeURIComponent(location.hash.slice(1)), true); }); if (location.hash) setTimeout(function () { var id = decodeURIComponent(location.hash.slice(1)), x = d.getElementById(id); if (!iku(id) && x) awaseru(x, 0).awase(14); }, 260);
 
   // ── 写す・相談へ渡す ──
-  $$('[data-utsu]').forEach(function (b) { b.addEventListener('click', function () { var t = $(b.getAttribute('data-utsu')), s = b.parentNode.querySelector('.dg-shi'); KS.utsusu(t.value, t).then(function () { s.textContent = '写しました。'; }, function () { s.textContent = '選んだ文を写してください。'; t.select(); }); setTimeout(function () { s.textContent = ''; }, 3200); }); });
+  $$('[data-utsu]').forEach(function (b) { b.addEventListener('click', function () { var t = $(b.getAttribute('data-utsu')), s = b.parentNode.querySelector('.dg-shi'); KS.utsusu(t.value, t).then(function () { s.textContent = 'コピーしました。'; }, function () { s.textContent = '選んだ文をコピーしてください。'; t.select(); }); setTimeout(function () { s.textContent = ''; }, 3200); }); });
 
   // 何段かで立っている見出しは、1段目の右の端に、次の段の最初の字がのぞかないようにする。つぶれて1本になるときは、続きとして現れる
   if (MA && MA.Gyo) { var gyoE = MA.Gyo.prototype.egaku; MA.Gyo.prototype.egaku = function () {

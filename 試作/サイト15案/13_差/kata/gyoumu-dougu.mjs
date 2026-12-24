@@ -3,7 +3,7 @@ import { GM, st, S, miru, nuki, n2 } from './gyoumu-bamen.mjs';
 import { soeru } from './kotoba.mjs';
 
 // 結果を相談の一文にして渡す所。どの道具も同じ形
-export const okuri = (H, id, bun, o = {}) => `<div class="okuri" data-soudan><p class="ok-bun" id="${id}" aria-live="polite">${bun}</p><p class="ok-osu"><a class="tobira" href="contact.html" data-okuru-kara="#${id}">この文で相談する</a><button class="shizuka" type="button" data-utsusu="#${id}" hidden>文を写す</button></p></div>`;
+export const okuri = (H, id, bun, o = {}) => `<div class="okuri" data-soudan><p class="ok-bun" id="${id}" aria-live="polite">${bun}</p><p class="ok-osu"><a class="tobira" href="contact.html" data-okuru-kara="#${id}">この文で相談する</a><button class="shizuka" type="button" data-utsusu="#${id}" hidden>文をコピー</button></p></div>`;
 const dg = (H, na, id, title, naka, o = {}) => `<section class="ba dougu dg-${na} ${o.cls || ''}" id="${id}" aria-labelledby="${id}-dai" data-dougu="${na}"><div class="dg-ue"><h2 class="s-midashi" id="${id}-dai">${H.dai(title)}</h2>${o.soe ? `<p class="dg-soe">${o.soe}</p>` : ''}</div>${naka}</section>`;
 
 // ── 決算：締めたあとに、仕訳を一つ直した。2つの書類を重ねると、ちがう桁だけに色が残る ──

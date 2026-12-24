@@ -72,6 +72,7 @@ html:not(.js) :is(.y-ire:not(.y-hizuke,.y-kigen),.y-kigen input,.y-do .f-rei,.f-
 .m [type=checkbox]:checked{background:var(--ji) content-box}
 .y-g .soroi{width:min(100%,46svh)}
 .y-soroi .soroi{height:auto;aspect-ratio:1}
+.y-kabe{overflow-x:clip}   /* 縦の大きな字で、画面が横に動かないように */
 .y-hibi b{font-weight:900;font-size:min(var(--s9),10vw);line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 /* ── 4 一覧・見本・お知らせ・地図 ── */
 .b-saki:is(.r-index,.r-map) a{align-items:center}
@@ -104,6 +105,7 @@ html:not(.js) :is(.y-ire:not(.y-hizuke,.y-kigen),.y-kigen input,.y-do .f-rei,.f-
   .y-ichi{min-height:calc(100svh - var(--ue) - var(--zs)*min(1,var(--z)) - var(--m0) - 46px - var(--ch,56px))}
   .m .y-bun>.b-hito{margin:0;gap:12px}
   .y-bun .h-reki br{display:none}.y-bun .h-reki time~time{margin-left:.7em}
+  .y-atama:has(.y-kabe) .h-reki br{display:inline}.y-atama:has(.y-kabe) .h-reki time~time{margin-left:0}   /* 右に黒い帯がある記事では、日付を2行に */
   .m .y-bun .h-e{width:36px}
   .y-bun .h-moji{font-size:var(--s0);gap:0 .8em}
   .y-ni{padding:var(--m3) var(--pad) 0}

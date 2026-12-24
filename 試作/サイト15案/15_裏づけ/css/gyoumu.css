@@ -1096,9 +1096,7 @@ code{font-family:inherit}
 .a-toi .m2{font:500 min(6.4vw,11svh)/1.1 var(--m)}
 .toi-lead{font-size:16px}
 .toi-lead>*+*{margin-top:.1em}
-.mukai-ji{transform:rotate(180deg);font:700 clamp(18px,1.7vw,26px)/1.7 var(--m);white-space:pre-wrap;overflow:hidden;max-height:min(30svh,250px);align-self:center;overflow-wrap:anywhere}
-.mukai-ji[data-n="1"]{font-size:min(5vw,9svh);line-height:1.3}
-.mukai-ji[data-n="2"]{font-size:min(3.4vw,6svh);line-height:1.4}
+.mukai-ji{display:none}
 .toi-kami .saigo>*{padding:calc(var(--s)*.45) calc(20px + var(--s)) calc(var(--s)*.95)}
 .toi-kami .f{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:12px calc(var(--s)*1.1);align-items:start}
 .toi-kami .f-ran{gap:.2em}
@@ -1260,10 +1258,6 @@ code{font-family:inherit}
 .a-toi{grid-template-columns:minmax(0,1fr);min-height:0;padding:30px 40px 18px;gap:10px}
 .a-toi .m2{font-size:min(13.4vw,8svh)}
 .toi-lead{font-size:15px;line-height:1.75}
-.mukai-ji{max-height:92px;font-size:16px;min-height:0}
-.mukai-ji[data-n="1"]{font-size:30px}
-.mukai-ji[data-n="2"]{font-size:22px}
-.mukai-ji:empty{display:none}
 .toi-kami .saigo>*{padding:16px 40px 48px}
 .toi-kami .f{grid-template-columns:minmax(0,1fr)}
 .toi-kami .f>*,.toi-kami .f>[data-ran]{grid-column:1!important;grid-row:auto!important}

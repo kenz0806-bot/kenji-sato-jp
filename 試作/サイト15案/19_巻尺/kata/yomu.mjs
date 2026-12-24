@@ -106,7 +106,7 @@ const OKU = {
   // 差の18万円を、1枚ずつ説明していく
   'intercompany-balances/s2': (p) => { const f = p.sections.find(s => s.id === 's3').blocks.find(b => b.type === 'faq').items[0].a.find(b => b.type === 'dl').items;
     return men('zandaka', '片方にだけある請求書を、1枚ずつたどる', `<div class="dg-sa" style="--v:18">${ob({ a: 0, y: 0, n: 54, h: 6, kazoe: 18, bai: 3, tane: 'sa', tsume: 0, sp: { n: 18, kazoe: 6, bai: 1 } })}<i class="y-tsume"></i><span class="dg-fuda" aria-hidden="true"></span></div>
-<div class="dg-narabi">${erabi('mai1', '12万円の請求書は、子会社の元帳に', ['期末の残高がある', '翌月に計上されている', '見当たらない'])}${erabi('mai2', '6万円の請求書は、子会社の元帳に', ['期末の残高がある', '翌月に計上されている', '見当たらない'])}</div>`, { utsusu: '尋ね方を写す', d: f.map(i => [i.dt, T(i.dd)]), chu: '説明のための数値です。' }); },
+<div class="dg-narabi">${erabi('mai1', '12万円の請求書は、子会社の元帳に', ['期末の残高がある', '翌月に計上されている', '見当たらない'])}${erabi('mai2', '6万円の請求書は、子会社の元帳に', ['期末の残高がある', '翌月に計上されている', '見当たらない'])}</div>`, { utsusu: '尋ね方をコピー', d: f.map(i => [i.dt, T(i.dd)]), chu: '説明のための数値です。' }); },
   // 金額の目盛りに、3つの例を留めておく。閾値の爪を動かすと、理由を書いてもらう所が決まる
   'consolidation-package/s2': () => men('ikichi', '閾値を動かして、理由を書いてもらう所を見る', `<div class="dg-ika"><p class="dg-ima"><span>閾値</span><output>1億円</output></p>
 <div class="dg-me">${['10万円', '100万円', '1,000万円', '1億円', '10億円'].map((t, i) => `<span style="--i:${i}">${t}</span>`).join('')}<div class="ik-ita"><div class="y-ob" data-ob="${A(JSON.stringify({ kazoe: 1e5, tane: 'ikichi' }))}"><div class="y-ita"></div></div></div><input type="range" min="0" max="400" step="1" value="300" aria-label="閾値の金額" aria-valuetext="1億円"><i class="y-tsume"></i>
@@ -122,7 +122,7 @@ const OKU = {
   'jsox-guide/s3': () => men('zesei', '是正が終わる日を動かす', `<p class="ze-hi"><span>是正が終わる日</span><output></output></p>${okuri({ koyomi: '2027-03-31', n: -31, min: -75, max: 100, tsumamu: 1, na: '是正が終わる日', tane: 'zesei', shirushi: [[0, '期末日'], [78, '提出日']], futoi: [0, 78] })}<p class="ze-osu"><button type="button" data-okuru-hi="-7">1週間前へ</button><button type="button" data-okuru-hi="7">1週間あとへ</button></p>`, { chu: '3月決算の例です。提出日は、<a href="sample-closing.html#task-21">決算スケジュール表（架空のB社）</a>の6月17日を置いています。' }),
   // 委託の前に決めること。決めた所まで、鋼が伸びる
   'jsox-outsourcing/s2': () => men('kimeru', '委託の前に、どこまで決めたか', `<div class="ki-bo" style="--v:0">${ob({ a: 0, y: 0, n: 48, h: 5, kazoe: 8, bai: 8, tane: 'kimeru', tsume: 0, sp: { n: 30, kazoe: 5, bai: 5 } })}<i class="y-tsume"></i></div>
-<ul class="ki-l">${['専門家の知識と経験', '評価の手続', '評価範囲', '対象期間', 'サンプル件数', '報告に書く内容'].map(t => `<li><label><input type="checkbox"><span>${t}</span></label></li>`).join('')}</ul>`, { utsusu: 'まだのものを写す', chu: '実施基準が挙げる、専門家を利用するときの留意事項のうち、委託前のものです。' }),
+<ul class="ki-l">${['専門家の知識と経験', '評価の手続', '評価範囲', '対象期間', 'サンプル件数', '報告に書く内容'].map(t => `<li><label><input type="checkbox"><span>${t}</span></label></li>`).join('')}</ul>`, { utsusu: 'まだのものをコピー', chu: '実施基準が挙げる、専門家を利用するときの留意事項のうち、委託前のものです。' }),
 };
 return { FUZOKU, okuri, OKU }; })();
 

@@ -195,7 +195,7 @@ function hitokoma(dt) {
     const r = g - ima;
     if (Math.abs(r) >= 1) { const j = Math.round(g); if (j !== ima) { toki(j, .85); return true; } }
     else if (Math.abs(r) > .0005) { maki(r > 0 ? ima : ima - 1); }
-    else if (ima === w && ba[w].chi) { mita += dt; if (scrollY - Y[w] > 40) { if (mita > .6) katazukeru(); return true; } }      // 読むだけの間をおいて、ひと動きで片づく
+    else if (ima === w && ba[w].chi) { mita += dt; if (mita > .6) katazukeru(); return true; }      // 着いて少し間をおき、ひとりでに片づく
   }
   if (hen) {
     const m = osae(g - hen.a, 0, 1), hanare = Math.abs(g - hen.a - hen.x), o = hanare > 1.2 ? 24 : m === 0 || m === 1 ? 11 : 17;
@@ -261,14 +261,14 @@ const dogu = { saki: '' };
   d.addEventListener('kessan-tsuki', e => { if (s.value !== String(e.detail)) { s.value = e.detail; kawaru(); } });
   wm.addEventListener('pointerdown', e => { if (!e.target.closest('select,label')) katazukeru(); }); wm.addEventListener('focusin', e => { if (e.target !== s) katazukeru(); }); s.addEventListener('keydown', katazukeru);
 }
-{ // 内部統制の6つの部屋：対角の部屋が、同時に返る
+{ // 内部統制の6つの面：押した面だけが返る
   const M = ba[ban.tosei].men, H6 = $$('.s-heya li', M), ue6 = $$('.s-na,.s-uri,.s-ima summary,.s-yuku,.s-iku', M);
-  const nuru = () => ue6.forEach(e => { const r = e.getBoundingClientRect(), x = r.left + 9, y = r.top + 9, h = H6.find(l => { const q = l.getBoundingClientRect(); return x > q.left && x < q.right && y > q.top && y < q.bottom; }); if (h) e.style.color = aika(getComputedStyle(h)) ? 'var(--ka)' : 'var(--ai)'; });
-  H6.forEach((l, i) => $('button', l).addEventListener('click', () => { const t = [l, H6[5 - i]], on = !l.classList.contains('ura'); kaeru(ban.tosei, t, () => { t.forEach(x => { if (x.classList.contains('ura') === on) return; x.classList.toggle('ura', on); x.classList.toggle('ai'); x.classList.toggle('ka'); $('button', x).setAttribute('aria-expanded', String(on)); }); nuru(); }, { j: 'x' }); }));
+  const nuru = () => ue6.forEach(e => { const r = e.getBoundingClientRect(), x = r.left + 9, y = r.top + 9, h = H6.find(l => { const q = l.getBoundingClientRect(); return x > q.left && x < q.right && y > q.top && y < q.bottom; }); if (h) e.style.color = h.classList.contains('ai') ? 'var(--ka)' : 'var(--ai)'; });
+  H6.forEach(l => $('button', l).addEventListener('click', () => { const on = !l.classList.contains('ura'); kaeru(ban.tosei, [l], () => { l.classList.toggle('ura', on); l.classList.toggle('ai'); l.classList.toggle('ka'); $('button', l).setAttribute('aria-expanded', String(on)); nuru(); }, { j: 'x' }); }));
 }
 { // ご相談の例：場面ごと2枚が返って、裏に出る
   for (const x of $$('.t-rei')) {
-    const b = x.closest('.ba'), i = ban[b.id], M = ba[i].men, s = $('summary', x), n = $('.t-rei-naka', x), m = d.createElement('i'); m.className = 'shirushi'; s.append(m);
+    const b = x.closest('.ba'), i = ban[b.id], M = ba[i].men, s = $('summary', x), n = $('.t-rei-naka', x), m = d.createElement('i'), j = d.createElement('span'); m.className = 'shirushi'; j.className = 't-rei-ji'; j.setAttribute('aria-hidden', 'true'); j.innerHTML = '<b>開く</b><b>閉じる</b>'; s.append(j, m);
     for (const c of ['p ai t-rei-b', 'p ka t-rei-a']) { const e = d.createElement('i'); e.className = c; n.prepend(e); }
     const hiraku = v => { x.open = v; M.classList.toggle('rei', v); }, h = () => { const r = M.getBoundingClientRect(), t = innerWidth <= 760, w = t ? r.width : r.width/2, g = t ? r.height/2 : r.height; return [{ left: r.left, top: r.top, width: w, height: g }, { left: r.left + (t ? 0 : w), top: r.top + (t ? g : 0), width: w, height: g }]; };
     x.addEventListener('toggle', () => { if (M.classList.contains('rei') === x.open) return; M.classList.toggle('rei', x.open); if (x.open && ba[i].chi) { katazuita = true; ba[i].chi = false; M.classList.remove('chiru'); } ba[i].ver++; });
@@ -280,9 +280,9 @@ const dogu = { saki: '' };
   const M = ba[ban.auditor].men, b = $('.k-toi', M), k = $$('.k1,.k2,.k3,.k4', M);
   b.addEventListener('click', () => kaeru(ban.auditor, k, () => { const on = M.classList.toggle('k-ura'); k.forEach(x => { x.classList.toggle('ai'); x.classList.toggle('ka'); }); b.setAttribute('aria-expanded', String(on)); }, { c: .35, n: (x, y) => (x*y > 0 ? 0 : 1), T: 1.05 }));
 }
-{ // 向かいの席
-  const q = $('#q'), F = [$('.c-kaku'), $('.c-mukai')]; if (modotta && KS && !q.value) q.value = KS.toki('hitokoto') || ''; q.addEventListener('input', () => { if (KS) KS.toki('hitokoto', q.value || null); });
-  mukai(q, $('.c-mukai b'), v => { ba[ban.contact].ver++; F.forEach(e => e.classList.toggle('ka-ita', !!v)); });
+{ // ご相談の一文
+  const q = $('#q'), F = $('.c-kaku'); if (modotta && KS && !q.value) q.value = KS.toki('hitokoto') || ''; q.addEventListener('input', () => { if (KS) KS.toki('hitokoto', q.value || null); });
+  mukai(q, null, v => { ba[ban.contact].ver++; F.classList.toggle('ka-ita', !!v); });
   $('.c-kaku').addEventListener('submit', e => { e.preventDefault(); if (KS && q.value.trim()) KS.okuru(q.value); location.href = 'contact.html#form'; });
 }
 

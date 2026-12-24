@@ -447,6 +447,9 @@ html:not(.js) .sagasu{display:none}
 
 /* ── トップの相談の例（1行だけ見せて、押すと開く） ── */
 .t-rei-dai{font:700 var(--k)/1.75 var(--go)}
+.t-rei>summary{position:relative;max-width:var(--hon);padding-right:2.6em}      /* 行の右端に＋。開くと− */
+.t-rei>summary::after{content:"";position:absolute;right:2px;top:calc(50% - 8px);width:16px;height:16px;background:linear-gradient(var(--kuro),var(--kuro)) center/100% 2px no-repeat,linear-gradient(var(--kuro),var(--kuro)) center/2px 100% no-repeat}
+.t-rei[open]>summary::after{background-size:100% 2px,0 0}
 .t-rei-fuda{display:block}
 .t-rei-naka{padding:.2em 0 var(--d2);display:grid;gap:1em;max-width:var(--hon)}
 .t-rei-michi{display:flex;flex-wrap:wrap;gap:.2em 1.5em;font-weight:700}

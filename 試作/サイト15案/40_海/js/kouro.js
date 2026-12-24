@@ -24,7 +24,7 @@
   function hakaru() {
     const m = main.getBoundingClientRect(), u = ue.getBoundingClientRect(); W = m.width; y0 = u.top + scrollY; H = shita.getBoundingClientRect().top - u.top; const w = e => { const r = e.getBoundingClientRect(); return { a: r.top - u.top, b: r.bottom - u.top, h: r.height, x: r.left - m.left }; };
     const migi = e => { const q = D.createRange(); q.selectNodeContents(e); return q.getBoundingClientRect().right - m.left; };
-    const wz = [...ue.querySelectorAll('.t-waza')].map(w), naka = w($('.t-waza > :nth-child(2)')), hk = w($('.t-hoka')), [ab, sa, no, au, fl] = ['about', 'samples', 'notes', 'auditor', 'flow'].map(i => { const e = D.getElementById(i), o = w(e), t = e.querySelector('.t-ue'); o.g = w(e.querySelector('h2')).a - o.a; if (t) { o.r = migi(t); o.u = w(t); } return o; }), h2 = w(ue.querySelector('h2')), X0 = h2.x, XL = X0 / 2, XR = W - XL, hiro = naka.x > X0 + 60, xe = hiro ? W * .74 : W * .5, p = [];
+    const wz = [...ue.querySelectorAll('.t-waza')].map(w), naka = w($('.t-waza > :nth-child(2)')), hk = w($('.t-hoka')), [ab, sa, no, au, fl] = ['about', 'samples', 'notes', 'auditor', 'flow'].map(i => { const e = D.getElementById(i), o = w(e), t = e.querySelector('.t-ue'); o.g = w(e.querySelector('h2')).a - o.a; if (t) { o.r = migi(t); o.u = w(t); } return o; }), h2 = w(ue.querySelector('h2')), X0 = h2.x, XL = X0 * (W < 700 ? .35 : .5), XR = W - XL, hiro = naka.x > X0 + 60, xe = hiro ? W * .74 : W * .5, p = [];
     L = seigen(W * .066, 44, 104); const ireru = o => max(W * .86, o.r + L * .7) < XR - 12 ? max(W * .86, o.r + L * .7) : XR;
     if (hiro) { const a = X0 + 150, b = naka.x - 26, c = (a + b) / 2, A = max((b - a) / 2 - L * .16, 4), wb = wz[2].b - (parseFloat(getComputedStyle($('.t-waza')).paddingBottom) + 8);
       p.push([W * .72, 0], [W * .52, h2.a * .42], [c + A, wz[0].a + 6]); wz.forEach((z, i) => { p.push([c - A, z.a + z.h * .46]); if (i < 2) p.push([c + A, z.b]); });
@@ -42,7 +42,7 @@
     const sy = y => hyou[seigen(Math.round(y / 8), 0, n - 1)]; naraberu = [sy(0) + L * .3, sy(wz[0].a + 40)]; hanareru = [sy(fl.b - 30), zen + L * .1];
   }
   // 小さな船の、線の上の場所と、横へのずれ
-  const yoko = s => { const a = 1 - nameraka(...naraberu, s), b = nameraka(...hanareru, s), k = L * (.115 + .06), n = k + L * (1.5 * a * a + .95 * b), u = s - L * (.18 + 1.6 * a), p = tokoro(u - 2), q = tokoro(u + 2), h = atan2(q[1] - p[1], q[0] - p[0]); return [(p[0] + q[0]) / 2 - sin(h) * n, (p[1] + q[1]) / 2 + cos(h) * n]; };
+  const yoko = s => { const a = 1 - nameraka(...naraberu, s), b = nameraka(...hanareru, s), k = L * (W < 700 ? .145 : .175), n = k + L * (1.5 * a * a + .95 * b), u = s - L * (.18 + 1.6 * a), p = tokoro(u - 2), q = tokoro(u + 2), h = atan2(q[1] - p[1], q[0] - p[0]); return [(p[0] + q[0]) / 2 - sin(h) * n, (p[1] + q[1]) / 2 + cos(h) * n]; };
   function kaku() {
     const s = ima, a = tokoro(s - L * .40), b = tokoro(s + L * .40), h = atan2(b[1] - a[1], b[0] - a[0]), k = L / 200;
     oo.setAttribute('transform', `translate(${((a[0] + b[0]) / 2).toFixed(2)} ${((a[1] + b[1]) / 2).toFixed(2)}) rotate(${(h * 180 / PI).toFixed(2)}) scale(${k.toFixed(4)})`);

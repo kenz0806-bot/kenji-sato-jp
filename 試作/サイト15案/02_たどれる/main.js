@@ -45,7 +45,7 @@ const DRIFT = .075;     // その区間で寄る割合
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .04, 900);
 let gl;
 try {
-  gl = new THREE.WebGLRenderer({ canvas: $('#stage'), antialias: true, stencil: true, powerPreference: 'high-performance' });
+  gl = new THREE.WebGLRenderer({ canvas: $('#stage'), antialias: true, stencil: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
   gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.setClearColor(0x050506);
 } catch { gl = null; }
 
@@ -202,7 +202,7 @@ function where(y) {
   let i = 0; while (i < 6 && y >= tops[i + 1]) i++;
   pulls.forEach((g, k) => { if (k !== i) g.on = g.from = k < i ? 1 : 0; });
   const end = tops[i] + hs[i], g = pulls[i]; if (i === 6 || y < end) { if (g) g.on = g.from = 0; return i + REST * clamp((y - tops[i]) / hs[i]); }
-  const t = clamp((y - end) / (tops[i + 1] - end)), reach = i === 5 ? .3 : .42, lean = i === 5 ? .07 : .34; let q;
+  const t = clamp((y - end) / (tops[i + 1] - end)), reach = i === 5 ? .1 : .42, lean = i === 5 ? .07 : .34; let q;
   if (g.on) { g.from = max(g.from, t); q = (g.from - t) / reach; if (q >= 1) { g.on = 0; g.from = t; q = 0; } }
   else { g.from = min(g.from, t); q = (t - g.from) / reach; if (q >= 1) { g.on = 1; g.from = t; q = 0; } }
   const k = lean * pow(q, 1.5); return i + REST + (1 - REST) * (g.on ? 1 - k : k);
@@ -242,11 +242,11 @@ function label(lv, at, html, show, o = {}) {
 }
 function buildLabels() {
   const n = i => levels[i].nums, b8 = bounds(outline('8')[0]), x8 = W0.items[3].x + (b8[0] + b8[2]) / 2, n1 = n(1), n0 = n(0), top2 = 10 * S2, still0 = () => smooth(2.2, OPEN, S.o);
-  const near = i => { const x = V.u - i; return V.back && i ? 0 : clamp(1 - (x < 0 ? -x : max(0, x - REST)) / .07); }, first = () => S.w < 1 ? near(0) * still0() : 0, last = () => smooth(5.94, 6, S.w), p = (i, a, b) => near(i) * smooth(a, b, prog[i]);
+  const near = i => { const x = (i === 5 ? S.w : V.u) - i; return V.back && i && i < 5 ? 0 : clamp(1 - (x < 0 ? -x : max(0, x - REST)) / .07); }, first = () => S.w < 1 ? near(0) * still0() : 0, last = () => smooth(5.94, 6, S.w), p = (i, a, b) => near(i) * smooth(a, b, prog[i]);
   label(0, () => [0, 10.2], '棚卸資産（百万円）<small>数字は架空の例です</small>', () => wide ? first() : 0, { dy: -20 });
   label(0, null, '棚卸資産 1,284 百万円<small>数字は架空の例です</small>', () => wide ? 0 : first());
   // 穴をくぐる前の問い。3回とも同じ。3つ目だけは遅く出す
-  label(0, () => [x8, -.2], '<b class="toi">その根拠は？</b>8 の穴の奥へ', () => wide ? first() : 0, { cls: 'hint', ax: .5, ay: 0, dy: 8 });
+  label(0, () => [x8, -.2], '<b class="toi">その根拠は？</b>下へ送ると、8の穴の奥へ', () => wide ? first() : 0, { cls: 'hint', ax: .5, ay: 0, dy: 8 });
   label(0, () => [x8, -.2], 'その根拠は？', () => wide || low ? 0 : first(), { cls: 'toi', ax: .5, ay: 0, dy: 8 });
   label(1, () => [levels[1].hc[0], 10], 'その根拠は？', () => wide ? p(1, .5, .7) : 0, { cls: 'toi', ax: .5, dy: -8 });
   label(1, () => [levels[1].hc[0] + 1.6, 0], 'その根拠は？', () => wide || low ? 0 : p(1, .5, .7), { cls: 'toi', ax: 1, ay: 0, dy: 1 });
@@ -258,10 +258,10 @@ function buildLabels() {
   label(3, () => [0, 16], '帳簿<b class="n">196</b>', () => p(3, 0, .12), { dy: -10 });
   label(3, () => [14, 2], '現物<b class="n">188</b>', () => p(3, .05, .2), { ax: 1, ay: 0, dy: 10, count: () => 188 * clamp(prog[3] * 1.5 / 1.28) });
   label(3, () => wide && !low ? [16, 17.4] : [15.05, 9.6], '差', () => p(3, .75, .9), { ay: .5, side: () => 0 });
-  label(4, () => [.1, -6.9], '今日', () => p(4, .75, .95), { ay: 0, dy: 10 }); label(4, () => [13.2, -6.9], '逆算', () => low && !wide ? 0 : p(4, .4, .6), { ay: 0, dy: 10, ax: .5 }); label(4, () => [25.9, -6.9], '上場審査', () => p(4, 0, .15), { ay: 0, dy: 10, ax: 1 });
-  Object.values(n(5)).forEach((m, i) => label(5, () => [m.x + .2, m.y], ['地上', '内訳', '倉庫', '現物', '期限'][i], () => wide && !low ? p(5, .1 + i * .13, .3 + i * .13) : 0, { ay: 0, dy: 7, cls: 'cap' }));
+  label(4, () => [.1, -6.9], '今日', () => p(4, .75, .95), { ay: 0, dy: 10 }); label(4, () => [13.2, -6.9], '逆算', () => wide ? p(4, .4, .6) : 0, { ay: 0, dy: 10, ax: .5 }); label(4, () => [25.9, -6.9], '上場審査まで60日', () => p(4, 0, .15), { ay: 0, dy: 10, ax: 1 });
+  Object.values(n(5)).forEach((m, i) => label(5, () => [m.x + .2, m.y], ['合計', '内訳', '倉庫', '現物', '期限'][i], () => wide && !low ? p(5, .1 + i * .13, .3 + i * .13) : 0, { ay: 0, dy: 7, cls: 'cap' }));
   label(0, () => [0, 10.2], '棚卸資産（百万円）', last, { dy: -16 });
-  [[n0.t1, '内訳', .15], [n0.t2, '倉庫', .4], [n0.t3, '現物', .65]].forEach(([m, t, k]) => label(0, () => [m.x, m.y], t, () => last() * smooth(k, k + .2, prog[6]), { ay: 0, dy: 10 }));
+  [[n0.t1, '内訳 406', .15], [n0.t2, '倉庫 196', .4], [n0.t3, '差 8', .65]].forEach(([m, t, k]) => label(0, () => [m.x, m.y], t, () => last() * smooth(k, k + .2, prog[6]), { ay: 0, dy: 10 }));
 }
 const P = new THREE.Vector3();
 function put(l, a) { // 札を立体の位置へ
@@ -338,8 +338,8 @@ let lastTone = '', lastG = -1;
 function dress(paperTop, contactTop, away) { // 文・札・目盛りの出し入れ
   if (away !== S.gone) { S.gone = away; root.classList.toggle('away', away); }
   texts.forEach((el, i) => {
-    let a, s = 1; const x = (i === 6 ? S.w : V.back ? -9 : V.u) - i, o = x - REST;
-    if (i === 6) { a = smooth(-.05, 0, x); s = 1 - clamp(-x, 0, .1) * .8; } else { a = x < 0 ? smooth(-.075, -.008, x) : 1 - smooth(.012, .085, o); s = x < 0 ? 1 + max(-.1, x) * .8 : 1 + max(0, min(.2, o)) * 2.4; }
+    let a, s = 1; const x = (i > 4 ? S.w : V.back ? -9 : V.u) - i, o = x - REST;   // 底の文は、帰り始めに静かに消える
+    if (i === 6) { a = smooth(-.05, 0, x); s = 1 - clamp(-x, 0, .1) * .8; } else { a = x < 0 ? smooth(-.075, -.008, x) : 1 - smooth(.012, .085, o); s = x < 0 ? 1 + max(-.1, x) * .8 : 1 + max(0, min(.2, o)) * (i === 5 ? -.8 : 2.4); }
     if (away || (i === 0 && S.w >= 1)) a = 0;   // 最初の画面の文は、幕開けを待たずに出ている
     const key = a.toFixed(3) + s.toFixed(3); if (el._k !== key) { el._k = key; el.style.opacity = a; el.style.transform = `scale(${s.toFixed(4)})`; el.classList.toggle('on', a > .5); }
   });

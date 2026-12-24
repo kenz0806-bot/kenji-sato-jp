@@ -16,32 +16,36 @@ function utsusu(b, x, cv) { // 大きな字を、幕に写す（位置と大き�
     const k = x.measureText(s.textContent); x.fillText(s.textContent, q.left - c.left, q.top - c.top + (q.height + k.fontBoundingBoxAscent - k.fontBoundingBoxDescent) / 2);
   }
 }
+const suso = b => b.m?.S ? b.m.S.y1 - b.m.G.sukima * (b.m.S.y1 - b.m.S.y0) : b.suso - b.z;      // いま見えている、幕のすその高さ
 const kiru = b => { // 幕の上の字は、いまのすそより下には出さない
-  if (!b.ji || b.hitori) return; const m = b.m, y = m ? m.S.y1 - m.G.sukima * (m.S.y1 - m.S.y0) : b.suso - b.z;
-  b.ji.style.clipPath = b.z > 1 || m?.G.age > 1 ? `inset(0 0 ${Math.max(0, b.tome.clientHeight - y).toFixed(1)}px)` : '';
+  if (!b.ji || b.hitori) return; const y = suso(b);
+  b.ji.style.clipPath = b.z > 1 || b.m?.G.age > 1 ? `inset(0 0 ${Math.max(0, b.tome.clientHeight - y).toFixed(1)}px)` : '';
 };
 function orosu(b) { // css の幕を、布に掛けかえる
   if (b.m || b.dame) return; const cv = document.createElement('canvas'), s = semai(); cv.className = 'maku-e'; cv.setAttribute('aria-hidden', 'true'); b.tome.append(cv);
-  const m = maku(cv, { N: b === KYAKU ? 11 : b === OWARI ? (s ? 9 : 29) : s ? 7 : 19, muki: 1, yuka: 'kuro', bai: 1.5, kaze: .017, te: s ? 70 : 120, tane: 31 + BA.indexOf(b) * 12, hako: hako(b), kaku: x => utsusu(b, x, cv), mai: () => kiru(b), kieta: () => { b.m = null; b.dame = true; cv.remove(); b.tome.classList.remove('aru'); } });
+  const m = maku(cv, { N: b === KYAKU ? 11 : b === OWARI ? (s ? 9 : 29) : s ? 7 : 19, muki: 1, yuka: 'kuro', bai: 1.5, kaze: .017, te: s ? 70 : 120, tane: 31 + BA.indexOf(b) * 12, hako: hako(b), kaku: x => utsusu(b, x, cv), mai: () => { kiru(b); obiIro(); }, kieta: () => { b.m = null; b.dame = true; cv.remove(); b.tome.classList.remove('aru'); } });
   if (!m) { cv.remove(); b.dame = true; sun(b); return; } b.m = m; b.cv = cv; b.tome.classList.add('aru');
 }
 
 const obi = $('.kami'), toguchi = $('.toguchi'), tobira = $('.tobira');
-function okuri() { // 送った分だけ、幕を上げる。帯の字の色も、下にある物に合わせる
-  if (!D.classList.contains('ugoku')) return; const V = innerHeight; let ue = false, yoru = false;
+function obiIro() { // 帯の地と字の色を、下にある物に合わせる。地が無いのは、幕が帯の下にある間だけ
+  let ue = false, yoru = false; for (const b of BA) { if (b.hitori) continue; const t = b.tome.getBoundingClientRect(); if (t.top <= (b === BA[0] ? 99 : 1) && t.bottom > 34) ue = yoru = suso(b) > 72; }
+  const a = $('#auditor').getBoundingClientRect(); if (a.top <= 30 && a.bottom > 34) { ue = false; yoru = true; }
+  obi.classList.toggle('yoru', yoru); obi.classList.toggle('kabe-ue', !ue);
+}
+function okuri() { // 送った分だけ、幕を上げる
+  if (!D.classList.contains('ugoku')) return; const V = innerHeight;
   for (const b of BA) {
     const r = b.e.getBoundingClientRect(), t = b.tome === b.e ? r : b.tome.getBoundingClientRect(); if (r.top > V * 1.4 || r.bottom < -V * .4) continue; orosu(b);
     if (b === OWARI) b.z = !na && t.top < V * .5 ? b.suso * .6 : 0; else if (!b.hitori) b.z = clamp((-r.top / Math.max(1, r.height - t.height) - b.machi) / (.84 - b.machi)) * (b.suso + 56);
     if (b.m) { const u = clamp(b.z / b.suso); b.m.G.hiro = b.waku ? .4 : .16 + .84 * u * u; b.m.ageru(b.z); } else kiru(b);
-    if (!b.hitori && t.top <= 30 && t.bottom > 34) { ue = true; yoru = b.suso - b.z > 44; }
   }
-  const a = $('#auditor').getBoundingClientRect(); if (a.top <= 30 && a.bottom > 34) ue = yoru = true;
-  obi.classList.toggle('yoru', yoru); obi.classList.toggle('kabe-ue', !ue); toguchi.classList.toggle('shimau', tobira.getBoundingClientRect().top < V);
+  obiIro(); toguchi.classList.toggle('shimau', tobira.getBoundingClientRect().top < V);
 }
 const sawaru = (x, y) => { for (const b of BA) if (b.m) { const c = b.cv.getBoundingClientRect(); x !== null && y > c.top && y < c.bottom && x >= c.left && x <= c.right ? b.m.te(x - c.left, y - c.top) : b.m.te(null); } };
 
 // ───────────────────────── 道具：日付から、止まった所を見分ける
-const Q = $('#q'), hi = $$('.hi input', Q), gen = $$('.gen', Q), yottsu = $('.yottsu', Q), hitsuNa = gen.map(e => $('h4', e).textContent), JUN = [3, 0, 1, 2];   // JUN＝重なったときに進める順
+const Q = $('#q'), hi = $$('.hi input', Q), gen = $$('.gen', Q), yottsu = $('.yottsu', Q), hitsuNa = gen.map(e => $('h4', e).lastChild.textContent), JUN = [3, 0, 1, 2];   // JUN＝重なったときに進める順
 const kaze4 = { su: [3, 7, 2, 1], naga: 1, hiita: false };
 const hizuke = s => { const [y, m, d] = s.split('-').map(Number); return y ? Date.UTC(y, m - 1, d) / 864e5 : NaN; };
 function kazoeru(koe = true) { // 日付から、4つの長さを出す
@@ -69,8 +73,8 @@ Q.addEventListener('input', () => kazoeru()); $('.hizuke', Q).addEventListener('
 $('.hiku', Q).addEventListener('click', () => { kaze4.hiita = !kaze4.hiita; kotaeru(); });
 $('.utsusu', Q).addEventListener('click', async e => { // 写す
   const { su, naga } = kaze4, b = e.currentTarget, g = gen[naga], t = [...hi.map((x, i) => $(`label[for="${x.id}"]`).textContent + '　' + (i < 4 ? x.value.replaceAll('-', '/') : x.value + '回')), '', ...hitsuNa.map((n, i) => n + '　' + su[i] + (i < 3 ? '日' : '回')), ...(g ? ['', '最初に変えること', $('.saisho span', g).textContent] : [])].join('\n');
-  try { await navigator.clipboard.writeText(t); b.textContent = '写しました'; } catch { const a = $('.kotae', Q), s = getSelection(), r = document.createRange(); r.selectNodeContents(a); s.removeAllRanges(); s.addRange(r); b.textContent = '選択しました。写してお使いください'; }
-  setTimeout(() => { b.textContent = '写す'; }, 4000);
+  try { await navigator.clipboard.writeText(t); b.textContent = 'コピーしました'; } catch { const a = $('.kotae', Q), s = getSelection(), r = document.createRange(); r.selectNodeContents(a); s.removeAllRanges(); s.addRange(r); b.textContent = '選択しました。コピーしてお使いください'; }
+  setTimeout(() => { b.textContent = 'コピー'; }, 4000);
 });
 // ───────────────────────── 貴社名を入れると、幕が下りて、名前が映る
 const nyuryoku = $('#namae'), onsha = $('.onsha-ji'); let na = '', matsu = 0;

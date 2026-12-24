@@ -112,7 +112,7 @@ html:not([data-p="index"]) .kami > .yomi { display: block; position: absolute; z
 .m-kumi h3 { height: var(--r); border-bottom: 2px solid var(--bou); box-sizing: content-box; }
 .m-kumi li a { display: grid; grid-template-columns: calc(var(--r) * 2) minmax(0, 1fr); gap: 0 calc(var(--k) * 2); min-height: 44px; font-size: 15px; line-height: 22px; }
 .m-kumi .gire { height: 100%; min-height: 44px; } .m-kumi li + li .gire { height: calc(100% - 2px); min-height: 42px; margin-top: 2px; }
-.m-kumi .kire-na { align-self: center; padding: 8px 0 6px; } .m-kumi li + li .kire-na { box-shadow: 0 -1px 0 var(--sen); align-self: stretch; display: flex; align-items: center; }
+.m-kumi .kire-na { align-self: center; padding: 8px 0 6px; word-break: auto-phrase; } .m-kumi li + li .kire-na { box-shadow: 0 -1px 0 var(--sen); align-self: stretch; display: flex; align-items: center; }
 .m-kumi [aria-current="page"] .kire-na { font-weight: 700; } .m-kumi [aria-current="page"] > .gire::before { transform: translateY(-88%); }
 @media (hover: hover) { .m-kumi a:hover .kire-na { color: var(--ai); } }
 .m-kekka { padding-top: calc(var(--r) * 1.5); display: grid; gap: var(--k) 0; max-width: calc(var(--r) * 30); } .m-kekka[hidden], .menyu.sagashite .m-cho { display: none; }
@@ -128,7 +128,7 @@ html:not([data-p="index"]) .kami > .yomi { display: block; position: absolute; z
 /* ───── 足：磨いた黒い床。上の端に、幕のすそからもれた光が1本 */
 .ashi { position: relative; padding: calc(var(--r) * 5) var(--m) calc(var(--r) * 2); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: calc(var(--r) * 2) var(--r); font-size: 15px; background: radial-gradient(76% 176px at 50% 0, rgb(214 240 233 / .26), transparent), var(--yuka); color: var(--nuki); }
 .ashi::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--akari); background: #fff; box-shadow: 0 0 26px 3px rgb(228 255 247 / .5); }
-.ashi p, .ashi li { position: static; top: auto; font-size: 15px; line-height: var(--r); } .ashi .a-yago { font: var(--futo) 26px / var(--r) var(--min); margin-bottom: var(--r); } .ashi .a-shuhi { max-width: calc(var(--r) * 15); margin-top: calc(var(--k) * 2); color: var(--yuka-ji); font-size: 14px; line-height: 24px; text-wrap: pretty; }
+.ashi p, .ashi li { position: static; top: auto; font-size: 15px; line-height: var(--r); } .ashi .a-yago { font: var(--futo) 26px / var(--r) var(--min); margin-bottom: var(--r); } .ashi .a-shuhi { max-width: calc(var(--r) * 15); margin-top: calc(var(--k) * 2); color: var(--yuka-ji); font-size: 14px; line-height: 24px; text-wrap: pretty; word-break: auto-phrase; }
 .a-saki { display: flex; gap: calc(var(--r) * 3); } .ashi li :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; } .ashi :is(.a-hito, .a-so) a { min-height: 44px; align-content: center; }
 .ashi .a-copy { grid-column: 1 / -1; margin-top: var(--r); font: var(--futo) clamp(22px, 100cqw / 24, 48px) / 1.5 var(--min); } .ashi { container-type: inline-size; } .ashi .a-c { grid-column: 1 / -1; font-size: 13px; color: var(--yuka-ji); }
 .ashi a, .a-tome { background: linear-gradient(currentColor, currentColor) 0 calc(50% + 13px) / 0 1px no-repeat; transition: background-size .32s var(--yuru), color .24s; } .a-hito a, .a-so a { display: inline-block; padding: 6px 0; margin: -6px 0; background-size: 100% 1px; background-position: 0 calc(100% - 6px); }

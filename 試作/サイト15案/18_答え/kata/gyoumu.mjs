@@ -163,7 +163,7 @@ const san = (p, H) => {
   const s = SAN[p.name]; if (!s) return '';
   return `<div class="g-san" data-san><h3 class="g-san-dai"><span class="nb">会議で、</span><span class="nb">このまま</span><span class="nb">答えられる3行</span></h3>
 ${['結論', '金額と時期', '根拠になる資料'].map((t, i) => `<div class="g-san-gyou"><label for="san-${i + 1}">${t}</label><textarea id="san-${i + 1}" rows="2" spellcheck="false" autocomplete="off">${s[i]}</textarea></div>`).join('\n')}
-<div class="g-san-soko"><p>貴社の言葉に書き換えて、写せます。${CHUUI && p.name !== 'fraud-investigation' ? `<small>${CHUUI}</small>` : ''}</p><button class="g-utsusu" type="button" data-san-utsusu hidden>3行を写す</button><a class="b-urushi" href="contact.html#${s[3]}" data-p="contact" data-san-okuru>この3行で相談する</a></div></div>`;
+<div class="g-san-soko"><p>貴社の言葉に書き換えて、コピーできます。${CHUUI && p.name !== 'fraud-investigation' ? `<small>${CHUUI}</small>` : ''}</p><button class="g-utsusu" type="button" data-san-utsusu hidden>3行をコピー</button><a class="b-urushi" href="contact.html#${s[3]}" data-p="contact" data-san-okuru>この3行で相談する</a></div></div>`;
 };
 
 const hako = (H, na, dai, setsumei, naka, p, o = {}) => `<section class="s g-dougu" id="dougu" aria-labelledby="dg-dai" data-dougu="${na}"><div class="g-dg-kashira"><h2 class="s-midashi" id="dg-dai">${H.dai(dai[0], dai[1])}</h2><p>${setsumei}</p></div>

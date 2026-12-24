@@ -340,6 +340,8 @@ a[data-pdf="fuda"]::after{content:"\2060PDF"}
    --jx＝その要素の左端から軸まで。既定は、右の列にいる要素のぶん */
 .b-dl>div,.b-dan>li,.b-kurabe>li,.b-toi>.t,.b-saki>li,.b-kubari,.as-gyo,.f-ran{--jx:calc(var(--jiku) - var(--haji));
   background:linear-gradient(to right,var(--keisen) var(--jx),transparent var(--jx),transparent calc(var(--jx) + var(--g)),var(--keisen) calc(var(--jx) + var(--g))) 0 0/100% 1px no-repeat}
+/* リンクの並びは、左の欄が空なので、右の欄にだけ引く */
+.b-saki>li{background:linear-gradient(var(--keisen),var(--keisen)) calc(var(--jx) + var(--g)) 0/100% 1px no-repeat}
 /* 軸をまたぐ部品：左の余白から右の余白まで */
 :is(.s-naka,.t-naka,.b-dl dd)>:is(.b-dl,.b-dantai,.b-danzu,.b-kurabetai,.b-kurabezu,.b-toi,.b-hyou,.b-zu,.b-saki,.b-kubari),.d-lead :is(.b-dl,.b-dantai,.b-saki),.d-kanren>:is(.b-saki,.b-h),.d-cta>*{max-width:none;margin-left:calc(-1 * (var(--migi) - var(--haji)))}
 .d-kanren>:is(.b-saki,.b-h),.d-cta>*{margin-left:var(--haji);margin-right:var(--haji)}
@@ -569,7 +571,7 @@ details:not([open])>:not(summary){opacity:0}
 .b-saki>li>a,.b-saki>li>button{position:relative;display:block;min-height:52px;width:100%;text-align:left;padding:14px 0 16px calc(var(--migi) - var(--haji));color:inherit;text-decoration:none}
 .b-saki .s-dai{font-size:1.2rem;line-height:1.75}
 .b-saki .s-soe,.b-saki .s-fuda{display:block}
-.b-saki>li>a::before,.b-saki>li>button::before{content:"";position:absolute;left:calc(var(--jiku) - var(--haji));top:calc(14px + .9em);width:.66em;height:.6em;background:currentColor;opacity:0;transition:opacity var(--t2) linear;transform-origin:0 0;-webkit-mask:var(--ten-e) 0 0/100% 100% no-repeat;mask:var(--ten-e) 0 0/100% 100% no-repeat}
+.b-saki>li>a::before,.b-saki>li>button::before{content:"";position:absolute;left:calc(var(--jiku) - var(--haji));top:calc(14px + .9em);width:.66em;height:.6em;background:currentColor;opacity:.35;transition:opacity var(--t2) linear;transform-origin:0 0;-webkit-mask:var(--ten-e) 0 0/100% 100% no-repeat;mask:var(--ten-e) 0 0/100% 100% no-repeat}
 .b-saki>li>a>*,.b-saki>li>button>*{transition:transform var(--t5) var(--kachi)}
 @media (hover:hover){.b-saki>li>a:hover::before,.b-saki>li>button:hover::before{opacity:1;animation:shizumu var(--t5) 120ms both}
   html.ugoku .b-saki>li>a:hover .s-dai{animation:kuru var(--t4) var(--kachi)}}

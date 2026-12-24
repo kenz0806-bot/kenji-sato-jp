@@ -38,7 +38,7 @@ export const atama = (p, H) => {
 <a class="atama-na" href="index.html"><span class="atama-ja">佐藤健司公認会計士事務所</span><span class="atama-en" lang="en">Kenji Sato CPA Office</span></a>
 ${koko || '<p class="koko" data-koko hidden></p>'}
 <nav class="atama-nav" aria-label="メニュー">${NAV.map(([n, t]) => `<a${H.at({ href: n + '.html', 'aria-current': p.name === n ? 'page' : oya === n ? 'true' : undefined })}>${t}</a>`).join('')}</nav>
-<a class="atama-zen" href="#zentai" data-zentai>${shukuzu(p.name)}<span>全体</span></a>
+<a class="atama-zen" href="#zentai" data-zentai>${shukuzu(p.name)}<span>メニュー</span></a>
 </div></header>
 ${p.name === 'contact' ? '' : `<aside aria-label="お問い合わせ"><a class="kuro" href="contact.html#form" data-kuro><b>お問い合わせ</b><span class="kuro-soe">初回 30〜60分・<wbr>オンライン</span></a></aside>`}`;
 };
@@ -48,7 +48,7 @@ const HAI = { about: [['office.pdf', '回覧・稟議用の概要（A4判1枚）
 export const menyu = (p, H) => {
   const li = n => `<li>${H.link(n, H.esc(H.P[n] ? H.P[n].mijikai : n), { ima: p.name })}</li>`;
   const kumi = H.KUMI.filter(k => k.oya !== 'contact').map(k => `<section class="ichi ichi-${k.oya}"><h2 class="ichi-dai">${k.na}</h2><ul>${k.p.map(x => li(x[0])).join('')}${(HAI[k.oya] || []).map(([f, t]) => `<li><a href="${f}">${t}</a></li>`).join('')}</ul></section>`).join('\n');
-  return `<section class="zentai" id="zentai" aria-label="全体"><div class="zentai-in">
+  return `<section class="zentai" id="zentai" aria-label="メニュー"><div class="zentai-in">
 <div class="zentai-zu" data-zentai-zu aria-hidden="true"></div>
 <div class="zentai-moji">
 <form class="sagasu" role="search" data-sagasu><label class="sagasu-na" for="sagasu-q">サイトの中を探す</label><input class="sagasu-q" id="sagasu-q" type="search" autocomplete="off" enterkeyhint="search"></form>

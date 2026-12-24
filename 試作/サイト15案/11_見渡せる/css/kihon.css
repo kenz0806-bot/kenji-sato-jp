@@ -116,6 +116,7 @@ a[data-soto]::after{content:"";display:inline-block;width:.62em;height:.62em;mar
 .kuro::before{content:"";position:absolute;inset:1px;z-index:-1;background:radial-gradient(120% 130% at 12% 0,#262833 0,#181921 46%,#111218 100%)}
 .kuro b{font:800 19px/1.4 var(--mincho);font-feature-settings:"palt"}
 .kuro-soe{font-size:13px;line-height:1.5;color:#c9cddd}
+.chiisai .kuro{width:140px;padding:0 0 11px 14px}.chiisai .kuro b{font-size:17px}.chiisai .kuro-soe{display:none}
 .kuro:hover,.kuro:focus-visible{transform:translate(-5px,-10px) scale(1.05);text-decoration:none;
   box-shadow:inset 1px 1px 0 rgb(255 255 255/.16),inset -1px -1px 0 rgb(0 0 0/.5),4px 10px 14px -6px rgb(24 28 64/.34),22px 46px 60px -18px rgb(34 40 92/.4),44px 92px 120px -34px rgb(40 48 110/.4)}
 .kuro:active{transform:translate(0,2px) scale(.965);transition-duration:.07s;
@@ -296,9 +297,8 @@ h4.b-h{font-size:var(--t9)}
 .t>summary::-webkit-details-marker,.b-dan details>summary::-webkit-details-marker{display:none}
 .t>summary{position:relative;padding:20px 56px 21px 0;transition:padding var(--m3) var(--tomari)}
 .t-toi{font-weight:500}.t-toi .k-dai{font:500 var(--t9)/1.8 var(--gothic)}
-.t>summary::after,.b-dan details>summary::after{content:"";position:absolute;right:6px;top:22px;width:22px;height:22px;background:linear-gradient(225deg,transparent 33%,#9aa3c9 33% 50%,#dde2f0 50%);transition:background-size var(--m3) var(--tomari),transform var(--m3) var(--tomari),filter var(--m2);filter:drop-shadow(1px 2px 1.5px rgb(var(--kage)/.35))}
-.t>summary:hover::after{transform:translate(-1px,-2px);filter:drop-shadow(2px 5px 3px rgb(var(--kage)/.4))}
-.t[open]>summary::after,.b-dan details[open]>summary::after{background:#dde2f0;transform:none;filter:none}
+.t>summary::after,.b-dan details>summary::after{content:"";position:absolute;right:6px;top:22px;width:22px;height:22px;background:linear-gradient(currentColor 0 0) 50%/14px 1.5px no-repeat,linear-gradient(currentColor 0 0) 50%/1.5px 14px no-repeat}
+.t[open]>summary::after,.b-dan details[open]>summary::after{background:linear-gradient(currentColor 0 0) 50%/14px 1.5px no-repeat}
 .b-dan details>summary{position:relative;padding-right:40px}
 .t-naka{padding:2px 56px var(--a4) 0;max-width:48em}
 .b-dan .t-naka{padding:var(--a9) 0 4px}
@@ -451,7 +451,6 @@ html:active-view-transition-type(yoko)::view-transition-new(kami){animation-name
   .js .zentai-moji{grid-area:2/1}.js .zentai-in::before{display:none}
   .zentai-zu{grid-area:1/1;position:relative;height:min(46vw,380px)}
   .zu-dai{display:none}
-  .chiisai .kuro{width:140px;padding:0 0 11px 14px}.chiisai .kuro b{font-size:17px}.chiisai .kuro-soe{display:none}
   .js .zentai-moji{padding-top:var(--a6)}
   .ichiran{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 import { KAKIDASHI, KOPII, URI } from './kotoba.mjs';
 import { IRO } from './iro.mjs';
-import { atamaE, menE, toppuBun, kageE, kakuZen, bit, tsume } from './masu.mjs';
+import { atamaE, menE, kakuZen, bit, tsume } from './masu.mjs';
 const kigou = '―ⅠⅡⅢⅥ→①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭〔〕〜％＋－．／１３５８：＝？｜';
 export const an = {
   no: '23', na: '静かな決算', dai: KOPII, mie: '焦げ茶の画面いっぱいに、このサイトの全文を1字1升にしたざらつきがある。逆の1枚が寄ってきて、ずれが0になった瞬間に無地になり、太く鳴っていた見出しが細く静まる。',
@@ -31,13 +31,12 @@ function hashira(p, H) {
 export const atama = (p, H) => {
   const K = H.K.header, top = p.name === 'index'; let e = '';
   if (top) {
-    kakuZen(H); const G = toppuBun(fs.readFileSync(path.join(H.an.dir, 'index.html'), 'utf8')), a = kageE(G, 1, 3, 4, [null, IRO.shiro]), b = kageE(G, 1, 2, 3, [null, IRO.shiro]);
-    e = `<style>:root{--kage:${a.url};--kage-s:${b.url};--kage-w:${a.w};--kage-n:${G.length}}</style>`;
+    kakuZen(H);
   } else e = hashira(p, H);
   return `<header class="a">
 <p class="a-na"><a href="index.html" data-p="index" aria-label="${K.logo.ja}　京都　公認会計士・税理士　トップへ"${top ? ' aria-current="page"' : ''}><span class="a-ja">${K.logo.ja}</span><span class="a-kata">京都　公認会計士・税理士</span></a></p>
 <nav class="a-nav" aria-label="${K.nav.label}"><ul>${K.nav.items.map(i => `<li${i.contact ? ' class="a-soudan"' : ''}>${H.link(na(i), i.t, { ima: p.name, class: [p.kumi && p.kumi.oya === na(i) && !i.contact && 'a-koko', i.contact && 'bo'].filter(Boolean).join(' ') || undefined })}</li>`).join('')}</ul></nav>
-<a class="a-hiraku" href="#menyu" role="button" aria-expanded="false" aria-controls="menyu"><span data-hiraku="一覧" data-toji="閉じる">一覧</span></a>
+<a class="a-hiraku" href="#menyu" role="button" aria-expanded="false" aria-controls="menyu"><span data-hiraku="メニュー" data-toji="閉じる">メニュー</span></a>
 </header>
 ${e}`;
 };

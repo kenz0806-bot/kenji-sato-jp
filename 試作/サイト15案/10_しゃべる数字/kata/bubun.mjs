@@ -28,14 +28,14 @@ export const atama = (p, H) => {
 <a class="at-na" href="index.html" data-p="index"><span class="at-ja"><span class="nb">佐藤健司</span><span class="nb">公認会計士事務所</span></span><span class="at-en" lang="en">Kenji Sato CPA Office</span></a>
 ${koko ? `<p class="at-ima"><span class="vh">いまのページ：</span>${k && H.P[k.oya] && k.oya !== p.name ? `<a href="${k.oya}.html" data-p="${k.oya}">${k.na}</a>` : ''}<span>${koko}</span></p>` : ''}
 <nav class="at-nav" aria-label="${H.K.header.nav.label}">${nav}</nav>
-<a class="ik at-ik" href="#menyu" data-menyu aria-label="全ページと、探す"><span class="ik-e" aria-hidden="true"></span></a>
+<a class="ik at-ik" href="#menyu" data-menyu aria-label="メニュー"><span class="ik-e" aria-hidden="true"></span></a>
 </header>
 <div class="yomi" aria-hidden="true"><i></i></div>`;
 };
 
 // 全ページの一覧と、探す窓。1ページが1つの鍵
 export const menyu = (p, H) => {
-  const one = n => { const q = H.P[n], s = SUJI[n]; if (!q) return ''; return `<li><a href="${n}.html" data-p="${n}"${s ? ` data-suji="${s.suji}" data-koto="${H.attr(bun(n))}"` : ''}${n === p.name ? ' aria-current="page"' : ''}>${s ? `<span class="mn-suji" aria-hidden="true">${yomi(n)}</span>` : ''}<span class="mn-dai">${oru(q.mijikai, H)}</span></a></li>`; };
+  const one = n => { const q = H.P[n], s = SUJI[n]; if (!q) return ''; return `<li><a href="${n}.html" data-p="${n}"${s ? ` data-suji="${s.suji}" data-koto="${H.attr(bun(n))}"` : ''}${n === p.name ? ' aria-current="page"' : ''}><span class="mn-dai">${oru(q.mijikai, H)}</span></a></li>`; };
   return `<nav class="menyu" id="menyu" aria-label="全ページ" data-menyu-hako>
 <div class="mn-ue"><a class="mn-top" href="index.html" data-p="index"${p.name === 'index' ? ' aria-current="page"' : ''}>トップページ</a><button type="button" class="ik mn-toji" data-menyu-toji aria-label="閉じる"><span class="ik-e" aria-hidden="true"></span></button></div>
 <form class="mn-mado" role="search" action="sitemap.html" data-sagasu><label for="mn-sagasu">探す</label><input id="mn-sagasu" type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="mn-kekka" aria-describedby="mn-koto"><p class="mn-koto" id="mn-koto" aria-live="polite"></p></form>

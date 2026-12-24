@@ -129,7 +129,7 @@ const fuda = (kls, jibun) => (p, s, H) => H.setsu0(p, s).replace(/<section([^>]*
 const nagare = kls => fuda('g-nagare ' + kls, true);
 // 節の本文の終わりに足す（見出しのすぐ下の段落は、もとのまま）
 const oku = (html, ato) => { const i = html.lastIndexOf('</section>'), j = Math.max(html.lastIndexOf('</div>', i), html.slice(0, i).lastIndexOf('</section>')); return html.slice(0, j) + ato + html.slice(j); };
-const okuri = (moto, bun = 'この内容で相談する') => `<p class="g-okuri"><a href="contact.html#form" data-okuru-kara="${moto}">${bun}</a><button type="button" data-utsusu data-jsdake>写す</button></p>`;
+const okuri = (moto, bun = 'この内容で相談する') => `<p class="g-okuri"><a href="contact.html#form" data-okuru-kara="${moto}">${bun}</a><button type="button" data-utsusu data-jsdake>コピー</button></p>`;
 // ── 決算・開示支援 ─────────────────────────────────────
 // 道具：締めたあとに、仕訳を一つ直した。5本の横の画（元帳・集計表・3つの案）を、2本ずつ照らす。長さは金額どおり
 Object.assign(PG['closing-improvement'], {

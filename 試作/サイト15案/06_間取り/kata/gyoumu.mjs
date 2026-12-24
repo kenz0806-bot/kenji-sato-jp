@@ -146,7 +146,7 @@ export const buhin = {
 };
 
 // ── ④ 道具。本文の答えのあと、節のいちばん後ろに置く。見本が入った状態で始まる ─────────────────
-const iro = (H, dai, soe, naka, okuru, saki, na) => `<div class="g-dou" data-dou="${na}"><h3 class="g-dou-dai">${dai}</h3><p class="g-dou-soe">${soe}</p>${naka}<div class="g-soko"><a class="sen g-okuru" href="contact.html#${saki}"${okuru}>この結果で相談する</a><button class="f-utsusu g-utsusu" type="button" hidden>写す</button><span class="g-shirase" role="status" aria-live="polite"></span></div></div>`;
+const iro = (H, dai, soe, naka, okuru, saki, na) => `<div class="g-dou" data-dou="${na}"><h3 class="g-dou-dai">${dai}</h3><p class="g-dou-soe">${soe}</p>${naka}<div class="g-soko"><a class="sen g-okuru" href="contact.html#${saki}"${okuru}>この結果で相談する</a><button class="f-utsusu g-utsusu" type="button" hidden>コピー</button><span class="g-shirase" role="status" aria-live="polite"></span></div></div>`;
 const erabu = (na, dai, L, a) => `<fieldset class="g-era"><legend>${dai}</legend>${L.map((t, i) => `<label><input type="radio" name="${na}" value="${i}"${i === a ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>`;
 const danList = (p, id) => { let r = null; const w = x => { if (!x || typeof x !== 'object' || r) return; if (x.type === 'steps' && (x.id === id || x.items?.some(i => i.id === id))) { r = x.items; return; } for (const v of Object.values(x)) w(v); }; w(p.sections); return r || []; };
 const DOU = {

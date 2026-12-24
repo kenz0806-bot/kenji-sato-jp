@@ -30,7 +30,7 @@
     s += '</div><div class="hr-hagane hg"><div class="hg-ita">' + HG.svg({ haba: haba * u, kara: 0, made: 100, koyomi: h0, kazoe: 5 }).replace('<svg ', '<svg style="--nagasa:100" ') + '</div><i class="hg-kagi" aria-hidden="true"></i></div><div class="hr-mae hg" hidden><div class="hg-ita"></div><p class="hr-mae-na"></p></div><div class="hr-shita">';
     s += '<label class="hr-t hr-z" style="--i:0;--n:0"><span class="hr-na">' + NA[0] + '</span><input type="date" value="' + o.hi + '" min="2000-01-01" max="2099-12-31" required></label>';
     for (i = 1; i < 5; i++) s += '<div class="hr-t" style="--i:' + i + ';--n:' + o.d[i] + '" role="slider" tabindex="0" aria-label="' + NA[i] + '" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="90" aria-valuenow="' + o.d[i] + '" aria-valuetext="' + HG.hizuke(h0 + o.d[i]) + '、予定日から' + o.d[i] + '日"><i class="hr-tsumami" aria-hidden="true"></i><span class="hr-na">' + NA[i] + '</span><time class="hr-h" datetime="' + iso(h0 + o.d[i]) + '">' + HG.hizuke(h0 + o.d[i]) + '</time></div>';
-    s += '</div></div><div class="hr-kekka"><p class="hr-kei"><span>' + b.kei + '</span><b></b></p><p class="hr-osu"><button type="button" class="hr-nokosu" hidden>' + (o.tsugi ? '今回と比べる' : 'この日付を、前回として残す') + '</button><button type="button" class="hr-utsusu" hidden>結果を写す</button>' + (o.soudan ? '<a class="hr-soudan" href="' + o.soudan + '">この結果を、お問い合わせに書く</a>' : '') + '</p></div>' + (o.rei ? '<p class="hr-rei">' + o.rei + '</p>' : '') + '<p class="vh hr-yomi" aria-live="polite"></p>';
+    s += '</div></div><div class="hr-kekka"><p class="hr-kei"><span>' + b.kei + '</span><b></b></p><p class="hr-osu"><button type="button" class="hr-nokosu" hidden>' + (o.tsugi ? '今回と比べる' : 'この日付を、前回として残す') + '</button><button type="button" class="hr-utsusu" hidden>結果をコピー</button>' + (o.soudan ? '<a class="hr-soudan" href="' + o.soudan + '">この結果を、お問い合わせに書く</a>' : '') + '</p></div>' + (o.rei ? '<p class="hr-rei">' + o.rei + '</p>' : '') + '<p class="vh hr-yomi" aria-live="polite"></p>';
     return '<div class="hr" id="' + o.id + '" role="group" aria-label="5つの日付で、どこで止まったかを測る" data-hr="' + JSON.stringify({ id: o.id, hi: o.hi, d: o.d, tsugi: o.tsugi }).replace(/"/g, '&quot;') + '">' + s + '</div>';
   };
   function iso(n) { var a = HG.ymd(n); return a.y + '-' + ('0' + a.m).slice(-2) + '-' + ('0' + a.d).slice(-2); }
@@ -53,7 +53,7 @@
     });
     this.hiran.addEventListener('change', function () { if (!self.hiran.value) { self.hiran.value = iso(self.h0); return; } self.h0 = HG.hi(self.hiran.value); self.hg.o.koyomi = self.h0; self.hg.suru(); self.jibun = true; self.moji(true); if (self.ugoku()) { self.dan = 'kake'; self.t = 0; HG.okosu(self); } else self.egaku(); self.yomu(); });
     this.nokosu.addEventListener('click', function () { self.maeNi(); });
-    q('.hr-utsusu').addEventListener('click', function (e) { var b = e.currentTarget; if (G.KS) G.KS.utsusu(self.bunsho(), el).then(function () { b.textContent = '写しました'; setTimeout(function () { b.textContent = '結果を写す'; }, 1800); }, function () { }); });
+    q('.hr-utsusu').addEventListener('click', function (e) { var b = e.currentTarget; if (G.KS) G.KS.utsusu(self.bunsho(), el).then(function () { b.textContent = 'コピーしました'; setTimeout(function () { b.textContent = '結果をコピー'; }, 1800); }, function () { }); });
   }
   var B = Hakaru.prototype; B.tate = false;
   B.ugoku = function () { return !G.KS || G.KS.ugoki(); };

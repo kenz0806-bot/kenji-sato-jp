@@ -29,7 +29,7 @@
   d.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-y-utsusu]'); if (!b) return; var m = $(b.getAttribute('data-y-utsusu')); if (!m) return;
     var moto = b.getAttribute('data-moto') || b.textContent; b.setAttribute('data-moto', moto);
-    KS.utsusu(m.innerText.replace(/[ \t]+/g, ' ').trim(), m).then(function () { b.textContent = '写しました'; b.classList.add('dekita'); TOBU.hazumu(b, 3); }, function () { b.textContent = '選びました'; }).then(function () { clearTimeout(b.t); b.t = setTimeout(function () { b.textContent = moto; b.classList.remove('dekita'); }, 2400); });
+    KS.utsusu(m.innerText.replace(/[ \t]+/g, ' ').trim(), m).then(function () { b.textContent = 'コピーしました'; b.classList.add('dekita'); TOBU.hazumu(b, 3); }, function () { b.textContent = '選びました'; }).then(function () { clearTimeout(b.t); b.t = setTimeout(function () { b.textContent = moto; b.classList.remove('dekita'); }, 2400); });
   });
 
   /* どちらか1つを選ぶ札 */

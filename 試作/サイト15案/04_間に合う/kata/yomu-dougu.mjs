@@ -6,7 +6,7 @@ const ita = ({ dai, soe, ran = '', kotae, bun, saki, na = 'この内容で相談
 <div class="yd-h"><h3 class="yd-d" id="yd-d">${dai}</h3><p class="yd-s">${soe}</p>${ran}</div>
 <div class="yd-k"><div class="yd-a" role="status">${kotae}</div>
 <p class="yd-b" id="yd-bun">${bun}</p>
-<p class="yd-o"><button class="bt shiro nashi" type="button" data-utsusu="#yd-bun">この文を写す</button><a class="bt ao" href="contact.html#form" data-p="contact" data-okuru-kara="#yd-bun">${na}</a></p></div>
+<p class="yd-o"><button class="bt shiro nashi" type="button" data-utsusu="#yd-bun">この文をコピー</button><a class="bt ao" href="contact.html#form" data-p="contact" data-okuru-kara="#yd-bun">${na}</a></p></div>
 </div>`;
 const fuda = (na, id, L, v) => `<span class="yd-e">${L.map((t, i) => `<label><input type="radio" name="${id}" value="${i}"${i === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</span>`;
 
@@ -78,7 +78,7 @@ export const DOUGU = {
   'sample-jsox': {
     ue: () => `<div class="kd-f" role="group" aria-label="課題の一覧の見方" hidden><p class="kd-p">${['すべて', '高', '中', '低'].map((t, i) => `<button type="button" aria-pressed="${i === 0}" data-y="${i ? t : ''}">${i ? '優先度 ' + t : t}</button>`).join('')}</p><p class="kd-u" role="status">8つの課題</p></div>`,
     shita: () => `<div class="yd zen sj" data-yd role="group" aria-labelledby="yd-d"><div class="yd-h"><h3 class="yd-d" id="yd-d"><span class="nb">自社の分だけの、</span><span class="nb">工程表にする</span></h3><p class="yd-s">自社にも当てはまる課題を押してください。月は、架空のA社の目安のままです。</p><ul class="yd-c">${[['会計上の見積り', 1], ['評価範囲', 1], ['IT全般統制', 1], ['決算・財務報告', 1], ['ITを利用した統制', 1], ['運用状況の評価', 1], ['全社的な内部統制', 1], ['文書の管理', 1]].map(([t], i) => `<li><label><input type="checkbox" data-no="${i + 1}" checked><span><small>${i + 1}</small> ${t}</span></label></li>`).join('')}</ul></div>
-<div class="yd-k"><div class="yd-a" role="status"><ol class="sj-r">${[1, 2, 3].map(m => `<li><b>${m}</b>か月目<ul></ul></li>`).join('')}</ol></div><p class="yd-b" id="yd-bun">内部統制の現状診断を相談したいです。見本の8つの課題が、自社にも当てはまりそうです。</p><p class="yd-o"><button class="bt shiro nashi" type="button" id="sj-ko">工程表を写す</button><a class="bt ao" href="contact.html#form" data-p="contact" data-okuru-kara="#yd-bun">この内容で相談する</a></p></div></div>`,
+<div class="yd-k"><div class="yd-a" role="status"><ol class="sj-r">${[1, 2, 3].map(m => `<li><b>${m}</b>か月目<ul></ul></li>`).join('')}</ol></div><p class="yd-b" id="yd-bun">内部統制の現状診断を相談したいです。見本の8つの課題が、自社にも当てはまりそうです。</p><p class="yd-o"><button class="bt shiro nashi" type="button" id="sj-ko">工程表をコピー</button><a class="bt ao" href="contact.html#form" data-p="contact" data-okuru-kara="#yd-bun">この内容で相談する</a></p></div></div>`,
   },
   journal: (H, K) => `<div class="jn-b"><div class="jn-h" aria-hidden="true"><svg viewBox="0 0 36 20" focusable="false">${K['intercompany-balances']}</svg></div>
 <div class="jn-q"><h2 class="jn-t">こんなとき、どれから読むか</h2><ul>${[['残高が合わない', 'intercompany-balances', 's2'], ['資料が届かない', 'close-faster', 's1'], ['人手が足りない', 'closing-outsourcing', 's4'], ['新しい基準に備えたい', 'accounting-changes-2027', 's6'], ['J-SOXの担当になった', 'jsox-guide', 's1'], ['上場を考え始めた', 'ipo-audit-prep', 's1']].map(([t, n, s], i) => `<li><a href="${n}.html#${s}" data-n1="${n}" data-s="${H.text(H.P[n].sections.find(x => x.id === s).title)}">${t}</a></li>`).join('')}</ul></div></div>`,

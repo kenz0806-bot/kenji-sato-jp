@@ -132,7 +132,7 @@ function kimeru(t) {                          // 決算月を決める。ペー�
   const l = r.closest('.tsuki-l'), s = r.parentElement;
   if (l.scrollWidth > l.clientWidth + 4) l.scrollTo({ left: s.offsetLeft - l.offsetLeft - (l.clientWidth - s.offsetWidth) / 2, behavior: herasu ? 'auto' : 'smooth' });
   const k = hassha(); teishaKaku(); koyomiKumu();
-  if (!herasu && kabeBan.mieru) { hirogeru(); kb.machi = 2.1; }
+  if (!herasu && kabeBan.mieru) { hirogeru(); kb.machi = 8; }
   $('#oshirase').textContent = `${t}月決算。次は${k[0].na}の${k[0].shu}、${wa(k[0].hi)}、あと${k[0].ato}日です。${k[0].kyujitsu ? '休日に当たります。' : ''}`;
   okosu();
 }
@@ -386,12 +386,12 @@ utsusuQ.addEventListener('click', () => utsusu(`佐藤健司がいれば、${sta
 $('#kabe2').addEventListener('click', () => q.focus());
 if (!herasu) miru($('#kabe2'), (m, o) => { if (m) { o.disconnect(); keijiSuru({ kanarazu: false, sugu: true }); if (!state.hitokoto) { dan2.forEach(e => kabeBan2.kaeru(e, '', { sugu: true })); dan2.forEach((e, j) => kabeBan2.kaeru(e, KARA[j], { michi: [], okure: i => 1.5 * Math.pow(jun(j, i) / MAI, 1.45) })); } okosu(); } }, '0px 0px -40% 0px');
 
-// ---------- 写す（だめなら、選んだ状態にして知らせる） ----------
+// ---------- コピー（だめなら、選んだ状態にして知らせる） ----------
 async function utsusu(t, shirase) {
   shirase.parentElement.querySelector('.utsushi')?.remove();
-  try { await navigator.clipboard.writeText(t); shirase.textContent = '写しました。'; } catch (e) {
-    const a = document.createElement('textarea'); a.className = 'utsushi'; a.readOnly = true; a.value = t; a.rows = 2; a.setAttribute('aria-label', '写す文');
-    shirase.after(a); a.style.height = a.scrollHeight + 4 + 'px'; a.focus(); a.select(); shirase.textContent = '選択しました。写してお使いください。';
+  try { await navigator.clipboard.writeText(t); shirase.textContent = 'コピーしました。'; } catch (e) {
+    const a = document.createElement('textarea'); a.className = 'utsushi'; a.readOnly = true; a.value = t; a.rows = 2; a.setAttribute('aria-label', 'コピーする文');
+    shirase.after(a); a.style.height = a.scrollHeight + 4 + 'px'; a.focus({ preventScroll: true }); a.select(); shirase.textContent = '文を選びました。コピーしてお使いください。';
   }
 }
 
@@ -422,8 +422,8 @@ async function maku() {
   await Promise.race([Promise.all([document.fonts.load('800 20px Murecho', ji), document.fonts.load('700 20px Murecho', ji), document.fonts.load('700 20px "Inter Tight"', '0123456789')]).catch(() => 0), matsu(900)]);
   for (const b of bans) b.suriNaosu();
   kabeBan.cv.style.opacity = ''; if (!herasu) kabeBan.cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });      // 灯りがともる
-  if (herasu) { dan.forEach((e, j) => kabeBan.kaeru(e, HYOJI[j], { sugu: true })); for (const b of bans) b.tick(0); }
-  else { hirogeru(true); for (const b of bans) b.tick(0); kb.machi = 0.4; okosu(); }          // 暦で埋まった壁が、最後の札から片づいていく
+  if (herasu || tateKabe.matches) { dan.forEach((e, j) => kabeBan.kaeru(e, HYOJI[j], { sugu: true })); for (const b of bans) b.tick(0); okosu(); }      // 縦に長い画面では、はじめから題だけ
+  else { hirogeru(true); for (const b of bans) b.tick(0); kb.machi = 1.6; okosu(); }          // 暦で埋まった壁が、最後の札から片づいていく
   document.fonts.ready.then(suriNaosu); jiTasu(document.body.textContent).then(m => { if (m) suriNaosu(); });
 }
 

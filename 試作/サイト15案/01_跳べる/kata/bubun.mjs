@@ -43,7 +43,7 @@ export const atama = (p, H) => {
 <a class="a-na" href="index.html"${top ? ' aria-current="page"' : ''}>${shirushi()}<b>佐藤健司公認会計士事務所</b><span lang="en">Kenji Sato CPA Office</span></a>
 <form class="a-shiki" role="search" action="sitemap.html" data-sagasu>
 <span class="a-ref" id="ref" aria-hidden="true">B4</span><span class="a-fx" aria-hidden="true">fx</span>
-<span class="a-ima" aria-hidden="true">${top ? '<span class="exp"><span class="f1" id="f1">${moshi}</span><span class="f2"><span id="f2">"${tsuzuki}")</span><i class="caret"></i></span></span>' : `=<b>${p.mijikai}</b><span data-ima></span>`}</span>
+<span class="a-ima" aria-hidden="true">${top ? `<span class="exp"><span class="f1" id="f1">${moshi}</span><span class="f2"><span id="f2">"${tsuzuki}")</span><i class="caret"></i></span></span>` : `=<b>${p.mijikai}</b><span data-ima></span>`}</span>
 <label class="vh" for="sagasu">このサイトの中を探す</label>
 <input class="a-ran" id="sagasu" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="kouho" aria-autocomplete="list">
 <button class="a-oshi" type="submit">探す</button>
@@ -53,7 +53,7 @@ export const atama = (p, H) => {
 <i class="a-yomi" aria-hidden="true"></i>
 </header>
 <nav class="tabu" id="tabs" aria-label="シートの見出し">
-<a class="tb-zen" href="#menyu" data-menyu data-s="">全ページ</a>
+<a class="tb-zen" href="#menyu" data-menyu data-s="">メニュー</a>
 <span class="tb-oya">${OYA.map(([n, s]) => `<a href="${n}.html" data-s="${s}"${ima(n, p)}>${na[n]}</a>`).join('')}</span>${nakama.length ? `
 <span class="tb-nakama" data-okuri>${nakama.map(([n, , t]) => `<a href="${n}.html" data-s=""${ima(n, p)}>${t}</a>`).join('')}</span>` : ''}
 </nav>`;

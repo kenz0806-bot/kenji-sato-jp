@@ -8,13 +8,13 @@ html:not([data-okutta],[data-menyu]) .a :focus-visible,.t-hero :focus-visible{ou
 .t-kaki{font-size:calc(var(--u)*46);line-height:1.36}
 .t-copy{font-size:calc(var(--u)*112);margin-left:-.035em}
 .t-copy .nb{display:block;position:relative;white-space:nowrap}.t-copy .nb:last-child{width:max-content}
-.t-copy .nb:last-child::after{content:"1";content:"1"/"";position:absolute;left:calc(100% - 1.7em);top:.5em;font:400 .25em/1 var(--su);letter-spacing:0;color:#9ADBCB}
+.t-copy .nb:last-child::after{content:"※";content:"※"/"";position:absolute;left:calc(100% - 1.7em);top:.5em;font:400 .25em/1 var(--su);letter-spacing:0;color:#9ADBCB}
 .t-shita{grid-area:shita;display:block;margin-top:calc(var(--u)*20)}
 .t-nani{line-height:1.75;color:var(--usu)}.t-nani .nb{display:inline-block}
 .t-nani ul{gap:0 calc(var(--u)*28);font-size:max(17px,var(--u)*20);color:var(--e-ji)}
 .t-soba{max-width:40em;margin:calc(var(--u)*16) 0 calc(var(--u)*12);font-size:1rem;line-height:1.85;color:var(--e-ji)}
 .t-osu{margin-top:calc(var(--u)*20);color:var(--e-ji)}
-.t-chuki{grid-area:chu;font-size:.8125rem;line-height:1.7;color:#A3A19D}
+.t-chuki{grid-area:chu;font-size:.8125rem;line-height:1.7;color:#A3A19D}.t-chuki .nb{white-space:nowrap}
 .t-chuki>span:first-child{margin-right:.8em;font-family:var(--su);color:#9ADBCB}
 
 /* 「目」。横は 107・536・107、縦は 90・152・88・152・88・152・88・50 */
@@ -46,9 +46,9 @@ html:not([data-okutta],[data-menyu]) .a :focus-visible,.t-hero :focus-visible{ou
 
 /* 業務3つ：仕様表。大きな業務名と、細い罫 */
 #works>h2{margin-bottom:22px}
-.t-waza{border-top:1px solid var(--sumi);grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 48px;padding:26px 0 clamp(60px,7.4vw,112px)}
+.t-waza{border-top:1px solid var(--sumi);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:baseline;gap:18px 48px;padding:26px 0 clamp(60px,7.4vw,112px)}
 .t-waza h3{font:var(--omo) clamp(2rem,3.9vw,3.5rem)/1.2 var(--h);letter-spacing:var(--tsume)}
-.t-waza .t-ue{display:grid;align-items:center;min-height:clamp(112px,11.4vw,176px);padding:20px clamp(20px,2.6vw,40px);background:#0B0B0C;color:#F3F2EF;font-size:clamp(1.375rem,2.15vw,1.9375rem);line-height:1.5;word-break:keep-all}
+.t-waza .t-ue{font-size:clamp(1.375rem,2.15vw,1.9375rem);line-height:1.5;word-break:keep-all}
 .t-waza dl{display:block;margin:26px 0 14px;font-size:1rem}
 .t-waza dl>div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:0 20px;padding:13px 0;border-top:1px solid var(--sen)}.t-waza dl>div:last-child{border-bottom:1px solid var(--sen)}
 .t-waza dt{font-size:.875rem;line-height:inherit}.t-kotowari .nb{display:inline-block}

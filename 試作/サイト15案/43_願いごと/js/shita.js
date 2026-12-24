@@ -1,61 +1,7 @@
-/* 下の場面：願いごとの字が、見出しに組み変わる。お問い合わせの横の、小さな筒 */
+/* お問い合わせの横の、小さな筒 */
 (() => {
   'use strict';
-  const D = document, $ = (s, e) => (e || D).querySelector(s), $$ = (s, e) => [...(e || D).querySelectorAll(s)], KS = window.KS;
-  const kosu = (a, b) => {
-    const r = D.createRange(), O = b.getBoundingClientRect(), L = [], w = D.createTreeWalker(a, 4);
-    for (let n; (n = w.nextNode());) for (let i = 0; i < n.length; i++) { if (/\s/.test(n.data[i])) continue; r.setStart(n, i); r.setEnd(n, i + 1); const q = r.getBoundingClientRect(); L.push({ c: n.data[i], x: q.left - O.left, y: q.top - O.top, w: q.width, h: q.height }); }
-    return L;
-  };
-
-  // 1つの業務。細い字の願いごとを大きく置いておき、着いたら、同じ字は見出しの中の居場所へ、残りは下へ
-  const kumi = hako => {
-    const negai = $('.n-negai', hako), ue = $('.t-ue', hako), oo = D.createElement('p'); let jun = 0;
-    oo.className = 'n-ookii'; oo.setAttribute('aria-hidden', 'true');
-    for (const b of $$('.nb', negai)) { const s = D.createElement('span'); s.className = 'n-bun'; for (const c of b.textContent) { const i = D.createElement('i'); i.textContent = c; s.append(i); } oo.append(s); }
-    hako.append(oo); hako.classList.add('n-mae');
-    const sumu = () => { if (jun === 2) return; jun = 2; hako.classList.remove('n-mae'); hako.classList.add('n-ato'); oo.hidden = true; };
-    const kawaru = () => {
-      if (jun) return; jun = 1;
-      const O = hako.getBoundingClientRect(), P = oo.getBoundingClientRect(), futosa = getComputedStyle(ue).fontSize, k = parseFloat(futosa) / parseFloat(getComputedStyle(oo).fontSize), saki = kosu(ue, hako), A = [];
-      const moto = $$('i', oo).map(e => { const q = e.getBoundingClientRect(); return { e, c: e.textContent, x: q.left - O.left, y: q.top - O.top, w: q.width, h: q.height }; });
-      // 見出しの頭から順に、まだ使っていない同じ字を探す。続きの字があれば、それを先に
-      let mae = -1;
-      for (const s of saki) {
-        const t = moto[mae + 1], j = t && !t.tsukau && t.c === s.c ? mae + 1 : moto.findIndex(m => !m.tsukau && m.c === s.c);
-        if (j >= 0) { moto[j].tsukau = s; mae = j; } else { s.atarashii = true; mae = -1; }
-      }
-      moto.forEach((m, n) => {
-        if (m.tsukau) {
-          const s = m.tsukau, dx = s.x + s.w / 2 - m.x - m.w / 2, dy = s.y + s.h / 2 - m.y - m.h / 2, d = Math.min(1, Math.hypot(dx, dy) / 500);
-          A.push(m.e.animate([{ transform: 'none', fontWeight: 300 }, { transform: `translate(${dx * .5}px,${dy * .5 - 10 - 26 * d}px) scale(${(1 + k) / 2})`, fontWeight: 560, offset: .5 }, { transform: `translate(${dx}px,${dy}px) scale(${k})`, fontWeight: 800 }], { duration: 820, delay: 140 + saki.indexOf(s) * 26, easing: 'cubic-bezier(.45,.02,.2,1)', fill: 'both' }));
-        } else {
-          const z = (n * 37) % 11;
-          A.push(m.e.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .25 }, { transform: `translateY(${m.h * 1.15 + z * 3}px) rotate(${(z - 5) * 2.2}deg)`, opacity: 0 }], { duration: 640, delay: z * 26, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'both' }));
-        }
-      });
-      saki.forEach((s, n) => {
-        if (!s.atarashii) return;
-        const e = D.createElement('b'); e.textContent = s.c; e.style.cssText = `left:${s.x + O.left - P.left}px;top:${s.y + O.top - P.top}px;height:${s.h}px;line-height:${s.h}px;font-size:${futosa}`; oo.append(e);
-        A.push(e.animate([{ opacity: 0, fontWeight: 300, transform: 'translateY(-.18em)' }, { opacity: 1, fontWeight: 800, transform: 'none' }], { duration: 560, delay: 430 + n * 26, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' }));
-      });
-      Promise.all(A.map(a => a.finished)).then(sumu, sumu);
-    };
-    return { ue, kawaru, sumu };
-  };
-  const K = KS.ugoki() && 'animate' in Element.prototype && 'IntersectionObserver' in window ? $$('.t-waza>div').filter(e => $('.n-negai', e)).map(kumi) : [];
-  if (K.length) {
-    const io = new IntersectionObserver(L => {
-      for (const x of L) {
-        const s = K.find(y => y.ue === x.target);
-        if (x.isIntersecting) { io.unobserve(x.target); setTimeout(s.kawaru, 420); } else if (x.boundingClientRect.bottom < 0) { io.unobserve(x.target); s.sumu(); }
-      }
-    }, { rootMargin: '0px 0px -30% 0px', threshold: [0, 1] });
-    const hajime = () => K.forEach(s => io.observe(s.ue));
-    if (D.fonts) Promise.race([D.fonts.ready, new Promise(f => setTimeout(f, 2500))]).then(hajime); else hajime();
-    D.addEventListener('ks:ugoki', () => { if (!KS.ugoki()) K.forEach(s => s.sumu()); }); addEventListener('beforeprint', () => K.forEach(s => s.sumu()));
-  }
-
+  const D = document, $ = s => D.querySelector(s);
   // お問い合わせ：書き始めると、1本入る
   const q = $('#q'); if (!q) return;
   const f = q.form, ko = D.createElement('span'); ko.className = 'n-ko'; ko.setAttribute('aria-hidden', 'true');

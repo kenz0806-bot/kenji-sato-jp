@@ -11,7 +11,7 @@
   var OWARI = '自社の場合について、ご相談します。';
 
   // 結果を写す
-  $$('[data-utsusu]').forEach(function (b) { var t = b.textContent, k = 0; b.addEventListener('click', function () { var m = $('#' + b.getAttribute('data-utsusu')); KS.utsusu(m.textContent, $('#' + b.getAttribute('data-utsusu').replace(/-bun$/, ''))).then(function () { b.textContent = '写しました'; }, function () { b.textContent = '選んだ文を、写してください'; }); clearTimeout(k); k = setTimeout(function () { b.textContent = t; }, 1800); }); });
+  $$('[data-utsusu]').forEach(function (b) { var t = b.textContent, k = 0; b.addEventListener('click', function () { var m = $('#' + b.getAttribute('data-utsusu')); KS.utsusu(m.textContent, $('#' + b.getAttribute('data-utsusu').replace(/-bun$/, ''))).then(function () { b.textContent = 'コピーしました'; }, function () { b.textContent = '選んだ文を、コピーしてください'; }); clearTimeout(k); k = setTimeout(function () { b.textContent = t; }, 1800); }); });
   // 目次の輪：黒い物の上に来た輪だけ、白く返す（輪の胴は、直径の.24〜.4）
   var mk = null; if (matchMedia('(min-width:901px)').matches) KS.yomi(function () {
     if (!mk || !mk.length) mk = $$('.d-mokuji .wa'); if (!mk.length) return;

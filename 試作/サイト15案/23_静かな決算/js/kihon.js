@@ -1,4 +1,4 @@
-/* 全ページ共通の動き：頭が縮む・メニュー・探す・リンクの下線・頭の柱（読んだ節が消える）・ページの上へ */
+/* 全ページ共通の動き：頭が縮む・メニュー・探す・頭の柱（読んだ節が消える）・ページの上へ */
 (function () {
   'use strict';
   var D = document, R = D.documentElement, W = window, KS = W.KS || {}, q = function (s, e) { return (e || D).querySelector(s); }, Q = function (s, e) { return [].slice.call((e || D).querySelectorAll(s)); };
@@ -8,14 +8,6 @@
   // ── 頭が縮む ──
   var tanomi = 0; function okuri() { tanomi = 0; if (W.scrollY > 24) R.setAttribute('data-susunda', ''); else R.removeAttribute('data-susunda'); }
   W.addEventListener('scroll', function () { if (!tanomi) tanomi = requestAnimationFrame(okuri); }, { passive: true }); okuri();
-
-  // ── リンクの下線は、漢字の下にだけ引く（漢字の無い言葉は、ぜんぶに引く） ──
-  var kan; try { kan = new RegExp('(\\p{Script=Han}+)', 'u'); } catch (e) { kan = /([\u3400-\u9fff\u3005]+)/; }
-  Q('main p a,main dd a,main td a,main .b-ul a,main .b-ol a,main figcaption a').forEach(function (a) {
-    if (a.className || q('img,svg,strong', a) || !kan.test(a.textContent)) return; a.classList.add('kl');
-    var w = D.createTreeWalker(a, NodeFilter.SHOW_TEXT), L = [], n; while ((n = w.nextNode())) L.push(n);
-    L.forEach(function (t) { var b = t.data.split(kan); if (b.length < 2) return; var f = D.createDocumentFragment(); b.forEach(function (x, i) { if (!x) return; if (i % 2) { var s = D.createElement('span'); s.className = 'kj'; s.textContent = x; f.appendChild(s); } else f.appendChild(D.createTextNode(x)); }); t.parentNode.replaceChild(f, t); });
-  });
 
   // ── 頭の柱：触れるとその節の名、押すとそこへ。読んだ節は消える ──
   var ha = q('.ha'), nafuda = q('.ha-na');

@@ -10,28 +10,33 @@
   };
   addEventListener('resize', soroe, { passive: true });
 
-  /* 2px → 16px → 128px → 面。最後に境目が寄って止まる */
-  const T = [250, 600, 1000, 1900], owaru = () => { R.dataset.ten = 'men'; E.style.removeProperty('--zx'); E.style.removeProperty('--zy'); soroe(); window.__ready = true; };
+  /* 開いたあと、白と黒の境目が寄って止まる */
+  const NAGASA = 900, owaru = () => { R.dataset.tsuita = ''; E.style.removeProperty('--zx'); E.style.removeProperty('--zy'); soroe(); window.__ready = true; };
   const tomeru = () => matchMedia('(prefers-reduced-motion: reduce)').matches || R.hasAttribute('data-ks-tomeru') || R.dataset.ugoki === 'tomeru';
   if (tomeru()) owaru();
   else {
-    const kita = performance.now(), haba = innerWidth > 820 ? 1 : .6; let t0 = 0, dan = 0;
+    let t0 = 0;
     const koma = () => {
-      const t = performance.now() - t0, n = T.findIndex(x => t < x);
-      if (n < 0 || tomeru()) return owaru();
-      if (n !== dan) { dan = n; R.dataset.ten = n > 2 ? 'men' : n; }
-      if (n > 2) { const a = (1 - (t - T[2]) / (T[3] - T[2])) ** 4; E.style.setProperty('--zx', 48 * haba * a + 'px'); E.style.setProperty('--zy', 32 * haba * a + 'px'); }
+      const t = (performance.now() - t0) / NAGASA; if (t >= 1 || tomeru()) return owaru();
+      const a = (1 - Math.max(0, t)) ** 4; E.style.setProperty('--zx', `calc(var(--zx0)*${a})`); E.style.setProperty('--zy', `calc(var(--zy0)*${a})`);
       requestAnimationFrame(koma);
     };
     const ji = D.fonts ? D.fonts.load('700 100px "IBM Plex Sans JP"', D.querySelector('.t-dai').textContent).catch(() => 0) : 0;
-    Promise.race([ji, new Promise(r => setTimeout(r, 600))]).then(() => { soroe(); t0 = Math.max(kita, performance.now() - 130); requestAnimationFrame(koma); });
+    Promise.race([ji, new Promise(r => setTimeout(r, 600))]).then(() => { soroe(); t0 = performance.now(); requestAnimationFrame(koma); });
   }
 
   /* 窓の問い */
   if (mado) {
-    const q = mado.querySelectorAll('.t-mado-toi>p'), a = mado.querySelector('a'); let n = 0;
+    const $ = s => mado.querySelector(s), q = mado.querySelectorAll('.t-mado-toi>p'), kazu = $('.t-mado-kazu'); let n = 0, toki = 0;
+    const WAKE = ['資産が、<wbr>特定されて<wbr>いないためです。', '経済的利益の<wbr>ほとんど<wbr>すべてを得る<wbr>権利が、<wbr>自社に<wbr>ないためです。', '使用を<wbr>指図する<wbr>権利が、<wbr>自社に<wbr>ないためです。', '原則として、<wbr>資産と負債に<wbr>計上します。'];
+    const susumu = m => { q[n].classList.remove('ima'); q[n = m].classList.add('ima'); mado.dataset.n = n; kazu.textContent = n > 2 ? '答え' : n + 1 + '/3'; toki = performance.now(); };
+    mado.addEventListener('click', e => { if (performance.now() - toki < 350) { e.preventDefault(); e.stopPropagation(); } }, true);   // 続けて押したときに、出たばかりのボタンまで押さない
+    const kotae = (fukumu, w) => { $('.t-kekka').innerHTML = `リースを<wbr>${fukumu ? '含む' : '含まない'}<wbr>見込みです。`; $('.t-wake').innerHTML = WAKE[w] + '<wbr>'; susumu(3); $('a').focus({ preventScroll: true }); };
     for (const b of mado.querySelectorAll('button')) b.addEventListener('click', () => {
-      if (n > 2) return; q[n].classList.remove('ima'); q[++n].classList.add('ima'); mado.dataset.n = n; if (n > 2) a.focus({ preventScroll: true });
+      if (b.matches('.t-saisho')) { susumu(0); $('button').focus({ preventScroll: true }); }
+      else if (b.matches('[data-iie]')) kotae(false, n);
+      else if (n === 2) kotae(true, 3);
+      else susumu(n + 1);
     });
   }
 })();

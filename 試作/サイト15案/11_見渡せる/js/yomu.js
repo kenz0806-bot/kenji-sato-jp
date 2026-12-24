@@ -69,7 +69,7 @@
   }
   YOMU.awaseru = function (el, html) { var t = d.createElement(el.nodeName); t.innerHTML = html; [].slice.call(el.attributes).forEach(function (a) { t.setAttribute(a.name, a.value); }); awaseru(el, t); };
   YOMU.shiraseru = function (b, bun) { var m = b.getAttribute('data-moto') || b.textContent; b.setAttribute('data-moto', m); b.textContent = bun; clearTimeout(b.__t); b.__t = setTimeout(function () { b.textContent = m; }, 2000); };
-  YOMU.utsuseru = function (b, f) { if (!b) return; b.addEventListener('click', function () { var x = f(); KS.utsusu(x.bun, x.el).then(function (ok) { YOMU.shiraseru(b, ok === false ? '選んだ文を写してください' : '写しました'); }, function () { YOMU.shiraseru(b, '選んだ文を写してください'); }); }); };
+  YOMU.utsuseru = function (b, f) { if (!b) return; b.addEventListener('click', function () { var x = f(); KS.utsusu(x.bun, x.el).then(function (ok) { YOMU.shiraseru(b, ok === false ? '選んだ文をコピーしてください' : 'コピーしました'); }, function () { YOMU.shiraseru(b, '選んだ文をコピーしてください'); }); }); };
   YOMU.nani = function (el) { var s = {}; $$('input,select,textarea', el).forEach(function (i) { if (!i.name) return; if (i.type === 'radio') { if (i.checked) s[i.name] = i.value; } else s[i.name] = i.type === 'checkbox' ? i.checked : i.value; }); return s; };
   function dougu() {
     if (!window.DOUGU) return;

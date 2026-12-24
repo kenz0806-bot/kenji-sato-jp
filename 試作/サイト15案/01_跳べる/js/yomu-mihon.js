@@ -25,7 +25,7 @@
     var f = d.createElement('button'); f.type = 'button'; f.className = 'h-utsusu'; f.hidden = true; h.appendChild(f);
     function fuda(sumi) {
       var r = api.han(), w = $('.h-waku', h); if (!r.length || root.clientWidth <= 900) { f.hidden = true; return; } f.hidden = false; var n = r.length, m = Math.max.apply(0, r.map(function (x) { return x.length; }));
-      f.textContent = sumi ? '写しました' : n * m > 1 ? n + '行×' + m + '列を写す' : '写す'; f.classList.toggle('dekita', !!sumi);
+      f.textContent = sumi ? 'コピーしました' : n * m > 1 ? n + '行×' + m + '列をコピー' : 'コピー'; f.classList.toggle('dekita', !!sumi);
       var t = new DOMMatrixReadOnly(getComputedStyle(w).transform), s = w.style.transform.match(/-?[\d.]+/g) || [t.e, t.f], x = +s[0] + parseFloat(w.style.width), y = +s[1] + parseFloat(w.style.height); f.style.transform = 'translate(' + Math.max(0, x - f.offsetWidth - 14) + 'px,' + (y + 6) + 'px)';
     }
     function utsusu() { api.utsusu().then(function () { fuda(true); clearTimeout(sugi); sugi = setTimeout(fuda, 2000); }, function () {}); }

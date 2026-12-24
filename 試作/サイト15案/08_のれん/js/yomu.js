@@ -17,7 +17,7 @@
     var b = e.target.closest && e.target.closest('[data-utsusu]'); if (!b) return; var t = q(b.getAttribute('data-utsusu')); if (!t) return;
     var moto = b.dataset.moto || (b.dataset.moto = b.textContent), s = b.getAttribute('data-utsusu-shiki') === 'hyou' && KY.hyou ? KY.hyou(t) : t.textContent.trim().replace(/\s*\n\s*/g, '\n');
     var ato = function (m) { b.textContent = m; clearTimeout(b.__t); b.__t = setTimeout(function () { b.textContent = moto; }, 2600); };
-    if (KS.utsusu) KS.utsusu(s, t).then(function () { ato('写しました'); }, function () { ato('文を選んだ状態にしました'); });
+    if (KS.utsusu) KS.utsusu(s, t).then(function () { ato('コピーしました'); }, function () { ato('文を選んだ状態にしました'); });
   });
 
   // 日付（暦日。端末の時計の地域に左右されない）

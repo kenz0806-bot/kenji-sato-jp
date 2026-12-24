@@ -22,7 +22,7 @@
   YOMU.ori = function (h) { return h.split(/(<[^>]*>)/).map(function (x, i) { return i % 2 ? x : x.replace(TANI, '<h-n>$&</h-n>'); }).join(''); };
   YOMU.dogu = function (id) {
     var el = d.getElementById(id), K = $('.dg-kekka', el), bun = $('.dg-bun', el), u = $('[data-utsusu]', el), so = $('[data-soudan-dogu]', el), moto = u.textContent, utsu = '', mae = null;
-    u.addEventListener('click', function () { KS.utsusu(utsu || bun.innerText.replace(/\n{2,}/g, '\n'), bun).then(function () { u.textContent = '写しました'; }, function () { u.textContent = '選んだ状態にしました'; }).then(function () { setTimeout(function () { u.textContent = moto; }, 2200); }); });
+    u.addEventListener('click', function () { KS.utsusu(utsu || bun.innerText.replace(/\n{2,}/g, '\n'), bun).then(function () { u.textContent = 'コピーしました'; }, function () { u.textContent = '選んだ状態にしました'; }).then(function () { setTimeout(function () { u.textContent = moto; }, 2200); }); });
     return { el: el, dasu: function (html, soudan, utsushi, shurui) {
       html = YOMU.ori(html); if (bun.innerHTML !== html) bun.innerHTML = html; so.setAttribute('data-okuru', soudan); utsu = utsushi || '';
       if (mae !== null && mae !== shurui && KS.ugoki()) { K.classList.remove('kawatta'); void K.offsetWidth; K.classList.add('kawatta'); } mae = shurui === undefined ? '' : shurui;

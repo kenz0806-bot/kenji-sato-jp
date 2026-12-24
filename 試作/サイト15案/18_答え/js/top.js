@@ -21,7 +21,7 @@
     f.T = P[n - 1][0]; f.saki = P[n - 1][1]; f.gyaku = function (t) { var l = 0, h = f.T, u = f(h) > f(0); for (var i = 0; i < 24; i++) { var c = (l + h) / 2; if ((f(c) < t) === u) l = c; else h = c; } return (l + h) / 2; }; return f;
   }
   // 閉じる：ゆっくりほどけて、尾を引きこみ、最後にきゅっと閉じる。　開く：輪がゆるんで、立ち上がる
-  var TOJIRU = michi([[0, 0], [.36, .05], [.72, .17], [1, .34], [1.14, .56], [1.25, .78], [1.36, .92], [1.56, 1]]), HIRAKU = michi([[0, 1], [.12, .985], [.32, .86], [.54, .5], [.74, .17], [.98, 0]]), HANBUN = michi([[0, 0], [.36, .05], [.72, .17], [1.04, .36], [1.4, .5]]);
+  var TOJIRU = michi([[0, 0], [.36, .05], [.72, .17], [1, .34], [1.14, .56], [1.25, .78], [1.36, .92], [1.56, 1]]), HIRAKU = michi([[0, 1], [.12, .985], [.32, .86], [.54, .5], [.74, .17], [.98, 0]]);
 
   // ── 物1つ ────────────────────────────────
   var zenbu = [];
@@ -77,8 +77,8 @@
   // ── 最初の画面 ─────────────────────────────
   var t1 = $('.t1'), oo = null, ima = 0, tsugi = 0, jotai = '', machi = 0, osite = false, kaeta = true, toi = $$('.t1-toi p');
   function joutai(x) { jotai = x; t1.setAttribute('data-u', x); }
-  // 問いを替える。最初の画面・道具・両方の押す所が、いっしょに替わる
-  function toiKae(i) { ima = i; kaeta = true; toi.forEach(function (p, k) { p.hidden = k !== i; }); $$('.t1-gyou button, .kt-erabu button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-w') === i)); }); if (dougu) dougu.kaeru(i); }
+  // 問いを替える。最初の画面と道具が、いっしょに替わる
+  function toiKae(i) { ima = i; kaeta = true; toi.forEach(function (p, k) { p.hidden = k !== i; }); $$('.kt-erabu button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-w') === i)); }); if (dougu) dougu.kaeru(i); }
   function tojiru() { joutai('tojiru'); oo.muki = 1; oo.nagasu(TOJIRU); }
   function hodoku(i) {
     tsugi = i; if (!oo || !oo.aru || !ugoki() || t1.getBoundingClientRect().bottom < 80) { toiKae(i); return; }
@@ -110,7 +110,6 @@
       te.addEventListener('pointerleave', function () { if (jotai === 'owari' && !oo.nagare) oo.ni(1, true); });
       return oo.yonda;
     };
-    $$('.t1-gyou button').forEach(function (b) { b.addEventListener('click', function () { hodoku(+b.getAttribute('data-w')); }); });
   }
 
   // ── 道具：問いを選ぶと見本が入り、書きかえて、写せる。根拠の行が空いているあいだは、閉じきらない ──────
@@ -127,7 +126,7 @@
     bt.forEach(function (b, i) { b.addEventListener('click', function () { hodoku(i); if (i0 !== i) toiKae(i); }); });
     kami.addEventListener('submit', function (e) {
       e.preventDefault(); var na = $$('label', kami).map(function (l) { return l.textContent; }), t = q.textContent + '\n' + ran.map(function (x, k) { return na[k] + '：' + x.value.trim(); }).join('\n');
-      KS.utsusu(t, ran[0]).then(function () { iu.textContent = aru(2) ? '写しました。' : '写しました。根拠になる資料が、まだ空いています。'; if (!aru(2)) ran[2].focus({ preventScroll: true }); }, function () { iu.textContent = '写せませんでした。文字を選んで、写してください。'; });
+      KS.utsusu(t, ran[0]).then(function () { iu.textContent = aru(2) ? 'コピーしました。' : 'コピーしました。根拠になる資料が、まだ空いています。'; if (!aru(2)) ran[2].focus({ preventScroll: true }); }, function () { iu.textContent = 'コピーできませんでした。文字を選んで、コピーしてください。'; });
     });
     return {
       kaeru: function (i) {
@@ -139,15 +138,14 @@
     };
   })();
 
-  // ── 終わり：一文の続きを書くほど、「？」が閉じる。送信も保存もしない ───────────────
+  // ── 終わり：一文の続きを書くほど、「？」が閉じる。書いた文は、お問い合わせの欄へ渡す ───────────────
   var tz = $('#tsuzuki'), owari = null;
   if (tz) owari = (function () {
-    var x = $('#q'), iu = $('#owShirase'), motoIu = iu.textContent, dare = $('label', tz).textContent, m = null;
+    var x = $('#q'), okuru = $('.ow-soko a', tz), watasu = $('#owBun'), dare = $('label', tz).textContent, m = null;
     function bun() { return x.value.replace(/[\s。．.]+$/, '').replace(/\s*\n\s*/g, ''); }
     function katachi() { var n = bun().length; return n ? Math.min(1, .3 + n * .1) : 0; }
-    function sei() { var n = x.value.length; tz.setAttribute('data-naga', n > 24 ? 2 : n > 9 ? 1 : 0); if (!CSS.supports('field-sizing', 'content')) { x.style.height = 'auto'; x.style.height = x.scrollHeight + 'px'; } iu.textContent = motoIu; if (m) { if (ugoki()) m.ni(katachi()); else m.okeru(katachi()); } }
-    x.addEventListener('input', sei); x.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); if (tz.requestSubmit) tz.requestSubmit(); } });
-    tz.addEventListener('submit', function (e) { e.preventDefault(); if (!bun()) { x.focus(); return; } KS.utsusu(dare + bun() + '。', x).then(function () { iu.textContent = '写しました。このまま、お問い合わせの欄に貼れます。'; }, function () { iu.textContent = '写せませんでした。文字を選んで、写してください。'; }); });
+    function sei() { var n = x.value.length, b = bun(); tz.setAttribute('data-naga', n > 24 ? 2 : n > 9 ? 1 : 0); if (!CSS.supports('field-sizing', 'content')) { x.style.height = 'auto'; x.style.height = x.scrollHeight + 'px'; } watasu.textContent = b ? dare + b + (/[？！?!]$/.test(b) ? '' : '。') : ''; if (m) { if (ugoki()) m.ni(katachi()); else m.okeru(katachi()); } }
+    x.addEventListener('input', sei); x.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); okuru.focus(); } });      // 書き終えたら、進む所へ
     if (x.value) sei();
     return { tsukuru: function () { m = new Mono($('.mo-ow', tz), katachi()); return m; } };
   })();
@@ -173,9 +171,9 @@
         m.tatsu = false; m.muki = dx < 0 ? -1 : 1; m.nagasu(TOJIRU, { tochuu: function (s) { if (s.t < .5) return false; s.yuka = 0; s.Y = s.taka(); s.hako = { a: dx, k: 0, T: Math.sqrt(2 * Math.max(10, -dy) / OCHI) * 1.04 }; return true; } });
       } });
     });
-    var km = $('.mo-kime'); if (km) { var mk = new Mono(km, 0, HIROI ? .075 : 0); new Oshi(mk, km.closest('.gyo') || km.parentNode, function () { return mk.u * .012; }); mk.yonda.then(function () { if (!HIROI && ugoki()) mk.okeru(.68); }); matsu.push({ el: km.closest('.kime'), m: mk, line: .62, sugu: function () { mk.okeru(1); }, hajime: function () { mk.nagasu(TOJIRU); } }); }      // せまい画面では、立つと上の行に当たるので、丸まりかけから
-    // 進め方：同じ床に、立った姿・丸まりかけ・座った姿
-    $$('.mo-fl').forEach(function (el, i) { var m = new Mono(el, 0), li = el.closest('li'); matsu.push({ el: li, m: m, line: .5, okure: i * 170, sugu: function () { m.okeru(i / 2); }, hajime: function () { if (i) m.nagasu(i === 1 ? HANBUN : TOJIRU); } }); });
+    // 「貴社です」は問いでないので、はじめから閉じた輪。進め方は、立った姿・丸まりかけ・閉じた輪で置く
+    var km = $('.mo-kime'); if (km) new Mono(km, 1);
+    $$('.mo-fl').forEach(function (el, i) { new Mono(el, i / 2); });
     if (dougu) dougu.tsukuru(); if (owari) owari.tsukuru();
     Promise.all(zenbu.map(function (m) { return m.yonda; })).then(kuru, function () { }); KS.yomi(kuru);
   }

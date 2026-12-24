@@ -68,9 +68,13 @@
 .t-waza::before{content:"";grid-column:1/-1;height:var(--atsu);margin:0 calc(var(--x)*-1) 30px 0;background:linear-gradient(rgb(255 255 255/.62),rgb(255 255 255/.46)) 0 0/100% calc(var(--atsu)*.17 + 1px) no-repeat,linear-gradient(transparent 50%,rgb(30 24 22/.34)),#737170 url(../img/hari.webp) 0 0/max(1440px,100vw) auto;box-shadow:0 22px 26px -18px rgb(96 56 52/.6)}
 .t-waza:nth-of-type(1){--atsu:clamp(36px,4.6vw,66px)}.t-waza:nth-of-type(2){--atsu:clamp(19px,2.3vw,34px)}.t-waza:nth-of-type(3){--atsu:clamp(8px,.8vw,12px)}
 
+/* 相談の題は、「で、」のあとで折る */
+.t-soudan .t-ue .nb{display:inline-block}
 /* 相談の欄が、幅の広い書体で横へはみ出さないように */
 .t-soudan form{grid-template-columns:minmax(0,1fr)}.t-soudan input{width:100%;min-width:0}
 /* 横長のタブレット：右の列の、経歴とボタンのあいだを空ける */
 @media(min-width:900px) and (max-width:1080px) and (min-height:600px) and (orientation:landscape){.t-osu{padding-top:16px}}
+/* 成果物と記事の説明を、語の途中で折らない */
+.t-futatsu a{word-break:auto-phrase}
 /* 文節で折る指定が効かないブラウザでは、題を読点で折る */
 @supports not (word-break:auto-phrase){:is(.t-ue,.t-yoin,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}@media(max-width:560px){#auditor .t-ue{font-size:min(1.875rem,7vw)}}}

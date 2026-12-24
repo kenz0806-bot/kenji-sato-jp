@@ -7,7 +7,8 @@ import { TOOI_NAMAE, tooi, KIGA_NAMAE, kiga, KAI, kaidan, kaigishitsu, iriguchi,
 const $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [...o.querySelectorAll(s)];
 const kagiri = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const name = (a, b, v) => { v = kagiri((v - a) / (b - a)); return v * v * (3 - 2 * v); };
-const seishi = matchMedia('(prefers-reduced-motion: reduce)').matches; // 動きを減らす設定
+const seishi = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.getAttribute('data-ugoki') === 'tomeru'; // 動きを減らす設定と、足の「動きを止める」
+document.documentElement.classList.toggle('seishi', seishi);
 const nezumi = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const machi = $('#machi'), men = $('#men');
 
@@ -25,9 +26,7 @@ const TATEJI = haru(25, 73, [[tate('よく、', 9, 2, { 'く、': 1 }), 15, 5], 
 const MA = [0, 0, 33, 39, 46, 48, 49, 56, 56, 63, 63, 74, 77, 83, 84, 91, 94, 95, 97, 111, 118]; // 明かりの束が消えていく間（コマ）
 const top = (() => {
   const sec = $('#top'), ko = $('#koushi'), SHIZUKA = ['kara', 'hikidashi'].map(n => TOOI_NAMAE.indexOf(n)); let s, k, nk = 0, tate, t, maku = null, mae = -1; const modori = new Map();
-  const kyouNoMado = () => { const n = Math.round((Date.UTC(kyou.y, kyou.m - 1, kyou.d) - Date.UTC(kyou.y - (kyou.m < 4 ? 1 : 0), 3, 1)) / 864e5) % 365, a = n % 73, b = n / 73 | 0; return tate ? a * 25 + b : b * 73 + a; };
-  const naraberu = () => { t.ji(tate ? TATEJI : YOKOJI, 0, 0); if (maku) return; for (let i = 0; i < t.n; i++) t.sugu(i, !!t.M[i]); temoto(); };
-  const temoto = () => { const i = kyouNoMado(); if (!t.M[i]) t.temoto(i, 1); };
+  const naraberu = () => { t.ji(tate ? TATEJI : YOKOJI, 0, 0); if (maku) return; for (let i = 0; i < t.n; i++) t.sugu(i, !!t.M[i]); };
   const o = {
     waku: () => [0, s.y, W, s.h], hikari: [1.06, 1.15, .9, .84], sudare: .16,
     masu: () => { const [c, r] = tate ? [25, 73] : [73, 25]; return { x: k.x, y: k.y - s.y, w: k.w / c, h: k.h / r, retsu: c, dan: r }; },
@@ -41,12 +40,12 @@ const top = (() => {
   const hajimeru = () => {
     maku = { t: 0, t0: performance.now() }; const L = []; for (let i = 0; i < t.n; i++) { t.sugu(i, true); if (!t.M[i]) { const c = i % t.m.retsu, r = i / t.m.retsu | 0; L.push([tate ? r + (t.rnd() - .5) * 17 + c * .25 : c + (t.rnd() - .5) * 17 + r * .25, i]); } }
     L.sort((a, b) => a[0] - b[0]); const n = MA.length + 1; L.forEach(([, i], j) => { const g = j * n / L.length | 0; if (!g) { if (t.rnd() < .5) t.sugu(i, false); else t.tomosu(i, false, .03 + t.rnd() * .5); } else t.tomosu(i, false, MA[g - 1] / 60 + .02 + t.rnd() * .16); });
-    temoto(); kamera(0);
+    kamera(0);
   };
-  // さわった窓と、同じ列で等しく離れた窓が応える
+  // さわった窓が、1つだけ点く。字になっている窓は変えない
   const sawaru = i => {
-    if (i < 0 || i === mae || maku) return; mae = i; const { retsu: C, dan: R } = t.m, c = i % C, r = i / C | 0;
-    for (let y = 0; y < 5; y++) { const j = tate ? r * C + (c % 5) + y * 5 : ((r % 5) + y * 5) * C + c, d = Math.abs(y - (tate ? c / 5 | 0 : r / 5 | 0)); if (d && t.M[j]) continue; t.tomosu(j, d ? .62 : !t.M[j], d * .05); modori.set(j, 1.5 + d * .05); }
+    if (i === mae || maku) return; if (mae >= 0) { modori.delete(mae); t.tomosu(mae, false); mae = -1; }
+    if (i >= 0 && !t.M[i]) { mae = i; t.tomosu(i, true); modori.set(i, 1.5); }
   };
   if (!seishi) for (const n of ['pointerdown', 'pointermove']) sec.addEventListener(n, e => { if (!t || (e.pointerType !== 'mouse' && n === 'pointermove' && !e.isPrimary)) return; const p = machi.getBoundingClientRect(); sawaru(t.sasu(e.clientX - p.left, e.clientY - p.top - s.y)); okiru(); }, { passive: true });
   return { o, sec, hajimeru, get t() { return t; }, owaru() { maku = null; t.cam = t.hikiCam(); naraberu(); },
@@ -76,9 +75,9 @@ const yoru = (() => {
   const hiraku = (i, sugu) => { ima = i; yotta = true; sec.classList.add('yotta'); miseru(); matsu.length = 0; if (t) { t.heyaKae(i, kiga(KIGA_NAMAE[i], t.hw, jikoku())); t.yoru(i, { ...yo, sugu: sugu || seishi }); } iu($('h3', L[i]).textContent + '。' + $('.asa', L[i]).textContent); okiru(); };
   const hiku = () => { yotta = false; const f = sec.contains(document.activeElement); sec.classList.remove('yotta'); miseru(); t?.hiku({ sugu: seishi }); if (f && !owari.hidden) $('#mou').focus({ preventScroll: true }); else if (f) B[ima].focus({ preventScroll: true }); if (tatenaga() && sec.getBoundingClientRect().top < -40) sec.scrollIntoView({ behavior: seishi ? 'auto' : 'smooth' }); okiru(); };
   const tomoru = (i, on) => { kie[on ? 'delete' : 'add'](i); if (t) seishi ? t.sugu(i, on) : t.tomosu(i, on); teTo[i] = on ? 1 : te[i]; };
-  const osu = () => { // スイッチ。消すと、手元の灯りがひと呼吸だけ残り、それから引く
+  const osu = () => { // スイッチ。消すと、手元の灯りがひと呼吸だけ残って消える。引くのは「ほかの窓を見る」を押したときと、すべて消えたとき
     jidou = false; matsu.length = 0; const on = kie.has(ima); tomoru(ima, on); miseru(); iu(on ? '明かりがつきました' : '明かりが消えました'); okiru(); if (on) return;
-    const i = ima; ato(seishi ? 0 : 1.25, () => { teTo[i] = 0; }); if (!tatenaga() || !nokori()) ato(seishi ? .1 : 1.7, hiku);
+    const i = ima; ato(seishi ? 0 : 1.25, () => { teTo[i] = 0; }); if (!nokori()) ato(seishi ? .1 : 1.7, hiku);
   };
   const zenbuKesu = () => { jidou = false; const N = [...L.keys()].filter(i => !kie.has(i)); matsu.length = 0; hiku(); N.forEach((i, j) => ato(.9 + j * .17, () => { tomoru(i, false); teTo[i] = te[i] = 0; if (!nokori()) miseru(); B[i].classList.add('kie'); })); };
   suichi.addEventListener('click', () => { if (hori === 2) { hori = 0; return; } osu(); });
@@ -87,8 +86,8 @@ const yoru = (() => {
   $('#hiki').addEventListener('click', () => { jidou = false; matsu.length = 0; if (kie.has(ima)) teTo[ima] = 0; hiku(); });
   $('#mou').addEventListener('click', () => { matsu.length = 0; L.forEach((_, i) => ato(i * .09 + .02, () => { tomoru(i, true); if (!kie.size) miseru(); B[i].classList.remove('kie'); })); okiru(); B[ima].focus({ preventScroll: true }); });
   $('#utsusu').addEventListener('click', async e => {
-    const li = L[ima], b = e.currentTarget, moto = 'この一つを写す', p = $('.asa-b', li), s = `今夜、気がかりなこと：${$('h3', li).textContent}\n明日の朝、最初に確かめること：${p.textContent}\n佐藤健司公認会計士事務所 ${$('a', li).href}`;
-    try { await navigator.clipboard.writeText(s); b.textContent = '写しました。'; iu('写しました。'); } catch { const r = document.createRange(); r.selectNodeContents(p); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = '選択しました。写してお使いください'; iu(b.textContent); }
+    const li = L[ima], b = e.currentTarget, moto = 'この一つをコピー', p = $('.asa-b', li), s = `今夜、気がかりなこと：${$('h3', li).textContent}\n明日の朝、最初に確かめること：${p.textContent}\n佐藤健司公認会計士事務所 ${$('a', li).href}`;
+    try { await navigator.clipboard.writeText(s); b.textContent = 'コピーしました。'; iu('コピーしました。'); } catch { const r = document.createRange(); r.selectNodeContents(p); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = '選択しました。コピーしてお使いください'; iu(b.textContent); }
     setTimeout(() => { b.textContent = moto; }, 4000);
   });
   kabe.addEventListener('keydown', e => { const i = B.indexOf(document.activeElement), d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 3, ArrowUp: -3 }[e.key]; if (i < 0 || !d) return; e.preventDefault(); B[(i + d + 12) % 12].focus(); });
@@ -226,7 +225,7 @@ const c1 = () => tatenaga() ? W / 25 : W / 73, hashi = () => tatenaga() ? Math.m
   });
   q.addEventListener('input', () => { utsu.hidden = !q.value; kaku(); yomu(); }); q.addEventListener('focus', okiru); q.addEventListener('blur', okiru);
   $('#form-q').addEventListener('submit', e => { e.preventDefault(); q.blur(); });
-  utsu.addEventListener('click', async () => { const s = $('#form-q label').textContent + q.value; try { await navigator.clipboard.writeText(s); utsu.textContent = '写しました。'; } catch { q.focus(); q.select(); utsu.textContent = '選択しました。写してお使いください'; } $('#koe').textContent = utsu.textContent; setTimeout(() => { utsu.textContent = 'この一文を写す'; }, 4000); });
+  utsu.addEventListener('click', async () => { const s = $('#form-q label').textContent + q.value; try { await navigator.clipboard.writeText(s); utsu.textContent = 'コピーしました。'; } catch { q.focus(); q.select(); utsu.textContent = '選択しました。コピーしてお使いください'; } $('#koe').textContent = utsu.textContent; setTimeout(() => { utsu.textContent = 'この一文をコピー'; }, 4000); });
   window.__q = { get atai() { return q.value; }, set atai(v) { q.value = v || ''; utsu.hidden = !v; } };
 }
 { // 1階の入口：近づくと、扉が開く
@@ -269,7 +268,8 @@ window.__tick = (dt, n = 1) => { while (n--) susumu(dt); };
 
 // ---------------------------------------------------------------- はじめる
 function start(moto) {
-  yoru.modosu(moto?.yoru); window.__q.atai = moto?.q; hakaru(); if (!bu) egara();
+  yoru.modosu(moto?.yoru); window.__q.atai = moto?.q || window.KS?.toki('kaita'); hakaru(); if (!bu) egara();
+  if (window.KS?.toki('ashi')) { history.scrollRestoration = 'auto'; scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); } window.KS?.toki('kaita', null); window.KS?.toki('ashi', null);
   const hajime = performance.now(), matsu = () => { // シェーダーの用意ができてから
     if (!bu || bu.dame) { egara(); return owari(); } if (!bu.jun) return setTimeout(matsu, 16);
     if (!seishi && window.scrollY < VH * .5 && performance.now() - hajime < 1200) top.hajimeru(); susumu(.001); owari(); okiru();
@@ -278,6 +278,8 @@ function start(moto) {
   let w0 = W, h0 = innerHeight; addEventListener('resize', () => { if (machi.clientWidth === w0 && Math.abs(innerHeight - h0) < 130) return; w0 = machi.clientWidth; h0 = innerHeight; hakaru(); okiru(); });
   document.fonts?.ready.then(() => { hakaru(); okiru(); }); new ResizeObserver(() => { hakaru(); okiru(); }).observe($('#main')); // 書体が届いて行の数が変わったら、測り直す
 }
+// 足の「動きを止める」「動きを戻す」：設定を読み直すため、開き直す。書いた文と、ボタンの見える所は残す
+document.addEventListener('ks:ugoki', () => { const b = $('[data-ks-tomeru]').getBoundingClientRect(); KS.toki('kaita', window.__q.atai || null); if (b.top < innerHeight && b.bottom > 0) { KS.toki('ashi', 1); history.scrollRestoration = 'manual'; } location.reload(); });
 window.claude?.hot?.snapshot?.(() => ({ yoru: yoru.joutai, q: window.__q.atai }));
 addEventListener('pointermove', e => { ex = e.clientX / innerWidth; ey = e.clientY / innerHeight; }, { passive: true });
 for (const n of ['scroll', 'pointermove', 'visibilitychange']) (n === 'visibilitychange' ? document : window).addEventListener(n, okiru, { passive: true });

@@ -163,7 +163,7 @@ html:not([data-futari=shiro]) .tonari{visibility:hidden}
   .hoka{display:block}.hoka-l{display:block}.m .hoka-l a{min-height:60px;font-size:16px}
   .kimeru{font-size:30px;padding:0;margin-top:96px}.kimeru-chu{padding:0}
   .m .oo a{display:block;padding:22px 0}.oo strong{display:block;font-size:20px}.oo span{font-size:15px}
-  .ba-hito{padding-top:128px}.ba-hito>img{margin-left:-28px;width:calc(100% + 28px);max-width:none;margin-top:16px}.hi-uri{margin:0 0 32px}.hi-dai{font-size:calc(var(--c)*.92)}.hi-setsu{font-size:16px;margin-top:16px}.hi-moji{padding:24px 0 0}.hi-koe{font-size:19px}
+  .ba-hito{padding-top:128px}.ba-hito>img{margin-left:-28px;width:calc(100% + 28px);max-width:none;margin-top:16px}.hi-uri{margin:24px 0 32px}.hi-dai{font-size:calc(var(--c)*.92)}.hi-setsu{font-size:16px;margin-top:16px}.hi-moji{padding:24px 0 0}.hi-koe{font-size:19px}
   .su{display:block}.su li{padding:18px 0 28px}
   .tanomu{display:block;margin-top:128px;padding:0;background:none;min-height:0}
   .ta-dai{background:var(--midori);text-align:left;font-size:38px;padding:64px 20px 32px 28px}.ta-migi{background:var(--menkuro);padding:36px 20px 56px 28px;max-width:none}.ta-migi .btn{width:100%;min-width:0}.ta-f label{font-size:18px}.ta-f input{height:60px;font-size:17px}
@@ -183,3 +183,7 @@ html[data-menyu][data-p=index]:not([data-ten]) .ten{z-index:70}
 /* 背の低いパソコンの画面：説明と下のリンク、左の実績と注の行を重ねない */
 @media (min-width:1000px) and (min-height:560px) and (max-height:690px){.soba{width:calc(var(--s)*7);font-size:14px;line-height:1.6}.hg{bottom:16px}.hk,.hk-reki{line-height:1.5}}
 #q::placeholder{font-size:1rem;font-weight:400;letter-spacing:.02em;color:currentColor;opacity:.7}
+/* 押せる題に、下線を引いておく */
+.m .hoka-l a,.oo strong{text-decoration:underline;text-decoration-color:var(--midori);text-decoration-thickness:2px;text-underline-offset:.35em}
+/* 小さい札の字間 */
+.wa-dl dt{letter-spacing:.06em}

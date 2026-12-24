@@ -18,10 +18,10 @@ const ZU = Object.fromEntries(!fs.existsSync(path.join(KOKO, 'zu.css')) ? [] : f
 const ZU_ME = { 'r-map': /class="b-zu b-danzu r-map"[^]*?<svg viewBox="0 0 100 44"/ }; // 名の前に別の札が付く図
 const zuIreru = (html, css, no) => { const k = Object.keys(ZU).filter(k => k !== 'moto' && !ZU[k].nai.includes(String(no)) && (ZU_ME[k] || new RegExp(`class="b-zu ${k}["\\s]`)).test(html) && !css.includes('.' + k) && !new RegExp(`<style[^>]*>[^<]*\\.${k}`).test(html)), m = k.filter(k => ZU[k].shita).map(k => '.' + k);
   const s = [...(m.length ? [ZU.moto.css.replaceAll('ZU', m.join())] : []), ...k.map(k => ZU[k].css)].join('\n'); return s ? html.replace('</head>', () => `<style>\n${s}\n</style>\n</head>`) : html; };
-// 途中で折らない： 「J-SOX」と、文の終わりのひとまとまり（行の終わりに1〜2文字だけ残るのを防ぐ）。
+// 途中で折らない： 「J-SOX」「PwC Japan」「有価証券報告書」と、文の終わりのひとまとまり（行の終わりに1〜2文字だけ残るのを防ぐ）。
 // 見出し・ボタン・表・図の中と、折れないように組んである字（.nb）は、そのまま。<o-n> は「折らない」だけの印で、見た目も意味も持たない
 const TOBASU = '<(script|style|svg|h[1-4]|button|title|option|textarea|select|label|nav|code|table)\\b[^>]*>[\\s\\S]*?<\\/\\1>';
-const JSOX = new RegExp(TOBASU + '|<span class="nb">[^<]*<\\/span>|<[^>]*>|J-SOX', 'g');
+const JSOX = new RegExp(TOBASU + '|<span class="nb">[^<]*<\\/span>|<[^>]*>|J-SOX|PwC Japan|有価証券報告書', 'g');
 const OWARI = new RegExp(TOBASU + '|<figure\\b[\\s\\S]*?(?=<figcaption|<\\/figure>)|([^<>]{2,})((?:<\\/(?:span|strong|em|a)>)*<(?:\\/(p|dd|li|figcaption|summary)|br\\s*\\/?)>)', 'g');
 const shu = c => /[ァ-ヶー]/.test(c) ? 1 : /[ぁ-ん]/.test(c) ? 2 : /[一-龥々]/.test(c) ? 3 : /[0-9A-Za-z]/.test(c) ? 4 : 5;
 const kugiri = o => { const c = [...o], n = c.length; for (let i = n - 4; i >= n - 10 && i > 0; i--) if (shu(c[i]) !== shu(c[i - 1]) && shu(c[i]) !== 2 && shu(c[i]) !== 5 && shu(c[i - 1]) !== 5) return c.slice(i).join(''); return shu(c[n - 5]) === 3 ? '' : c.slice(-5).join(''); };
@@ -40,7 +40,7 @@ const hodoku = html => { const tsumi = [{ ko: 0, on: [] }], nuku = []; let m; TA
 const FUDA = /(<a\b[^>]*)(>(?:(?!<\/?a\b)[^])*<\/a>(?:<\/(?:span|strong|em|b|small|cite)>)*)(?=[）」』】〉》、。，．・])/g;
 const ON = 'o-n{display:contents!important;white-space:nowrap}';
 const fudaToji = html => { const h = html.replace(FUDA, '$1 data-ts$2'); return h === html ? h : h.replace(ON, () => ON + 'a[data-ts]:is([data-pdf],[data-soto])::after{display:inline!important}'); };
-const orenai = html => { const i = html.indexOf('<body'); return html.slice(0, i) + hodoku(html.slice(i).replace(JSOX, m => m === 'J-SOX' ? '<o-n>J-SOX</o-n>' : m).replace(OWARI, (z, _, bun, ato, tag) => owari(z, bun, ato, tag))); };
+const orenai = html => { const i = html.indexOf('<body'); return html.slice(0, i) + hodoku(html.slice(i).replace(JSOX, m => m[0] === '<' ? m : `<o-n>${m}</o-n>`).replace(OWARI, (z, _, bun, ato, tag) => owari(z, bun, ato, tag))); };
 const yomu = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const L = x => x || [];
 
@@ -248,14 +248,15 @@ async function main() {
 }
 
 // 探すための索引。n 名前、t 題、k 種類、s [{i id, t 見出し, x 本文, q 質問か}]
+const sakuinBun = s => s.replace('Accounting by Design. 情報を整理すると、もっと自由になれる。 ', '').replace('構造を見つけるKeyStructure足さないKeep itSimple', '構造を見つける。足さない。');
 export function sakuin() {
   const o = [];
   for (const n of ['index', ...JUN]) {
-    const p = P[n]; if (!p) continue; const s = [{ i: '', t: text(p.hero.h1 || p.mijikai), x: moji(p.hero.lead).slice(0, 400) }];
+    const p = P[n]; if (!p) continue; const s = [{ i: '', t: text(p.hero.h1 || p.mijikai), x: sakuinBun(moji(p.hero.lead)).slice(0, 400) }];
     for (const x of p.setsu) {
       const toi = []; const nuku = b => { if (b.type === 'faq') { b.items.forEach(i => toi.push({ i: i.id || x.id || (x.oya && x.oya.id) || '', t: text(i.q), x: moji(i.a).slice(0, 500), q: 1 })); return false; } return true; };
       const nokori = L(x.blocks).filter(nuku), id = x.id || (x.oya && x.oya.id) || '';
-      if (x.title || nokori.length) s.push({ i: id, t: text(x.title || p.mijikai), x: moji(nokori).slice(0, 700) });
+      if (x.title || nokori.length) s.push({ i: id, t: text(x.title || p.mijikai), x: sakuinBun(moji(nokori)).slice(0, 700) });
       s.push(...toi);
     }
     o.push({ n, t: p.mijikai, k: SHURUI_NA[p.shurui] || '', s });

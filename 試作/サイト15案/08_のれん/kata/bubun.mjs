@@ -49,7 +49,7 @@ export const ashi = (p, H) => {
 <div class="a-na"><p class="a-yago">${f.logo.ja}</p>
 <p class="a-hito">${f.legal.by.pre}<a href="${f.legal.by.href}">${f.legal.by.t}</a></p>
 <p class="a-so">${jijitsu(H, 'office', '登録').replace(' ／ ', '<br>')}</p>
-<p class="a-shuhi">${jijitsu(H, 'terms', '守秘義務')}</p></div>
+<p class="a-shuhi">${jijitsu(H, 'terms', '守秘義務').replace('（第38条）により、', '<span class="nb">$&</span>')}</p></div>
 <nav class="a-saki" aria-label="主なページ"><ul>${f.cols.map(c => a(c.href, c.t)).join('')}${a('contact.html', f.contact)}</ul><ul>${f.legal.links.map(l => a(l.href, l.t)).join('')}<li><button type="button" class="a-tome" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul></nav>
 <p class="a-copy">${KAKIDASHI}<span class="nb">${TSUZUKI[0]}</span><span class="nb">${TSUZUKI[1]}</span></p>
 <p class="a-c">${f.legal.copy}</p>

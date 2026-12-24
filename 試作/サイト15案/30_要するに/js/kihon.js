@@ -7,8 +7,8 @@
   const men = $('#menyu'), hiraku = $('.a-hiraku'), ran = $('#sagasu'), kekka = $('#n-kekka'), kazu = $('.n-kazu'), hyou = $('.n-hyou');
   if (men && hiraku) {
     const soto = () => $$('main, footer, .skip'); hiraku.setAttribute('role', 'button'); hiraku.setAttribute('aria-expanded', 'false'); hiraku.setAttribute('aria-controls', 'menyu');
-    const kae = on => { R.toggleAttribute('data-menyu', on); hiraku.setAttribute('aria-expanded', on); hiraku.setAttribute('aria-label', on ? '全ページの一覧をとじる' : '全ページの一覧と、サイト内を探す'); soto().forEach(e => e.inert = on); if (on) setTimeout(() => ran.focus({ preventScroll: true }), KS.ugoki() ? 160 : 0); else if (men.contains(D.activeElement)) hiraku.focus({ preventScroll: true }); };
-    hiraku.setAttribute('aria-label', '全ページの一覧と、サイト内を探す');
+    const kae = on => { R.toggleAttribute('data-menyu', on); hiraku.setAttribute('aria-expanded', on); hiraku.setAttribute('aria-label', on ? '閉じる' : 'メニュー'); soto().forEach(e => e.inert = on); if (on) setTimeout(() => ran.focus({ preventScroll: true }), KS.ugoki() ? 160 : 0); else if (men.contains(D.activeElement)) hiraku.focus({ preventScroll: true }); };
+    hiraku.setAttribute('aria-label', 'メニュー');
     hiraku.addEventListener('click', e => { e.preventDefault(); kae(!R.hasAttribute('data-menyu')); }); hiraku.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); hiraku.click(); } });
     addEventListener('keydown', e => { if (e.key === 'Escape' && R.hasAttribute('data-menyu')) { if (ran.value) { ran.value = ''; dasu(); } else kae(false); } if (e.key === '/' && !e.metaKey && !e.ctrlKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(D.activeElement.tagName)) { e.preventDefault(); kae(true); } });
     men.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.hash && a.pathname === location.pathname) kae(false); }); addEventListener('pageshow', e => e.persisted && kae(false));
@@ -52,7 +52,7 @@
     const tobu = () => { if (location.hash.length > 1) { const e = D.getElementById(decodeURIComponent(location.hash.slice(1))); if (R.dataset.nagasa === 'ichi') { $('[value=zen]', ran3).checked = true; kae('zen'); } akeru(e); } }; addEventListener('hashchange', tobu); hon.addEventListener('focusin', e => akeru(e.target));
     addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'f' && R.dataset.nagasa && R.dataset.nagasa !== 'zen') { $('[value=zen]', ran3).checked = true; kae('zen'); } });
     addEventListener('beforeprint', () => { R.dataset.nagasa = 'zen'; });
-    const u = $('.utsusu'); if (u) u.addEventListener('click', async () => { const moto = u.textContent, t = `${$$('.o-ichi').map(e => e.textContent).join('') || ichi.textContent}\n${$('h1').textContent}\n${($('link[rel=canonical]') || location).href}`; await KS.utsusu(t, ichi); u.textContent = '写しました'; setTimeout(() => u.textContent = moto, 1810); });
+    const u = $('.utsusu'); if (u) u.addEventListener('click', async () => { const moto = u.textContent, t = `${$$('.o-ichi').map(e => e.textContent).join('') || ichi.textContent}\n${$('h1').textContent}\n${($('link[rel=canonical]') || location).href}`; await KS.utsusu(t, ichi); u.textContent = 'コピーしました'; setTimeout(() => u.textContent = moto, 1810); });
   }
   if (!R.dataset.p || R.dataset.p !== 'index') window.__ready = true;
 })();

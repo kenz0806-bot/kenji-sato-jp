@@ -62,7 +62,7 @@
     ukiMine = k; if (k) { k.a.classList.add('uku'); S1.fureru('m' + k.i, k.x, k.y, Math.max(3, S1.ima() - S1.takasa(k.x + k.w * .8, k.y) + 2), Math.max(70, k.w * 1.25)); }
   }
 
-  // ── 紙の縁と入り江 ── 節の境に、上の紙の縁。左の余白に、まだ読んでいない字数と同じ割合の水
+  // ── 紙の縁 ── 節の境に、上の紙の縁
   var hon = $('.d-hon'), nag = null, SETSU = [], zenbu = 1, nami = 0;       // nami＝いまの水位（本文）
   function hakaru() {
     if (!hon) return; SETSU = $$('.d-hon>[data-setsu]').map(function (e) { return { e: e, n: e._n || (e._n = mojisuu(e)), y: 0, h: 0 }; });
@@ -72,25 +72,9 @@
   function nagisa() {
     if (!hon || !S || !SETSU.length || K.nagisaNashi) return;
     if (!nag) { nag = d.createElementNS('http://www.w3.org/2000/svg', 'svg'); nag.setAttribute('class', 'k-nagisa'); nag.setAttribute('aria-hidden', 'true'); hon.insertBefore(nag, hon.firstChild); }
-    var W = hon.clientWidth, x0 = parseFloat(getComputedStyle(hon).paddingLeft) || 20, hiroi = x0 > 150, atari = 0, o = '';
+    var W = hon.clientWidth, o = '';
     SETSU.forEach(function (s, i) {
       var n1 = s.n1 || (s.n1 = S.yuragi(koko + i)), p = [], x; for (x = -40; x <= W + 60; x += 44) p.push([x, s.y + n1(x / 330, .3) * 9 + n1(x / 105, 4) * 2.6]); var L = sen(p);
-      atari += s.n; var nokori = Math.max(0, 1 - atari / zenbu), r = Math.sqrt(nokori), fue = 1 + nami / 20 * .55;
-      if (nokori > .01) {
-        var migi = !hiroi, R = (hiroi ? Math.min(x0 * .6, 268) : W * .34) * r * (hiroi ? Math.min(fue, 1.3) : 1), A = (hiroi ? 212 : 34) * r * (hiroi ? fue : 1), KA = hiroi ? 7 : 4;
-        // 形が揺れても、決めた広さは変えない。本文に届くほど張り出す時は、縦へ逃がす
-        var kata = function (u, k) { return Math.pow(1 - u * u, .62) * (.86 + .52 * n1(u * 1.55 + 9, 2.2 + k * .05) + .1 * n1(u * 4.6 + 3, 7 + k * .04)); }, tate = function (u) { return u + n1(u * 1.4, 11) * .16; }, me = 0, tsu = 0, j;
-        for (j = -14; j < 14; j++) { var ka = kata(j / 14, 0), kb = kata((j + 1) / 14, 0); me += (ka + kb) / 2 * (tate((j + 1) / 14) - tate(j / 14)); tsu = Math.max(tsu, kb); }
-        R *= 1.28 / Math.max(.5, me); var oshi = Math.min(1, (hiroi ? x0 - 56 : W * .5) / Math.max(1, R * tsu)); R *= oshi; A /= Math.max(.7, oshi);
-        var cy = s.y + (hiroi ? 96 + A * .62 : 6);
-        for (var k = 0; k < KA; k++) {
-          var q = [], a = A * Math.pow(1 - k / KA, .72), b = R * Math.pow(1 - k / KA, .8), t;
-          for (t = -14; t <= 14; t++) { var u = t / 14, bb = kata(u, k) * b, yy = cy + tate(u) * a; q.push([migi ? W - bb : bb, yy]); }
-          q.unshift([migi ? W + 30 : -30, cy - a]); q.push([migi ? W + 30 : -30, cy + a]);
-          var D = sen(q, 1); if (!k) o += '<path d="' + D + '" fill="none" stroke="#c4d9f0" stroke-width="7"/><path d="' + D + '" fill="none" stroke="#fcfcfd" stroke-width="5"/>';
-          var c = S.mizuiro(k * (hiroi ? 1.7 : 1.6) * (.5 + .5 * r) + .2 + nami * .12).map(function (v) { return Math.round(v * 255); }); o += '<path d="' + D + '" fill="rgb(' + c + ')"' + (k ? ' stroke="#fff" stroke-opacity=".32" stroke-width=".8"' : ' stroke="#fff" stroke-width="1.4"') + '/>';
-        }
-      }
       o += '<path d="' + L + '" fill="none" stroke="#1d5084" stroke-opacity=".035" stroke-width="9" transform="translate(2 6)"/><path d="' + L + '" fill="none" stroke="#1d5084" stroke-opacity=".08" stroke-width="3" transform="translate(1 2)"/><path d="' + L + '" fill="none" stroke="#98b9df" stroke-width="1"/>';
     });
     nag.innerHTML = '<g transform="translate(0 60)">' + o + '</g>';

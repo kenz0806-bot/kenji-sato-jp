@@ -132,7 +132,7 @@ export const setsu = (P, s, H) => {
 const dogu = (na, dai, soe, naka, kotae, soeB, bun) => `<section class="y-dogu dg-${na}" id="dogu" data-dogu="${na}" aria-labelledby="dg-dai">
 <h2 class="y-dogu-dai" id="dg-dai">${dai}</h2>\n<p class="y-dogu-soe">${soe}</p>\n${naka}
 <div class="y-kekka" aria-live="polite"><p class="y-kotae">${kotae}</p><p class="y-kotae2">${soeB}</p></div>
-<div class="y-okuru"><a class="b-botan" href="contact.html#form" data-okuru="${q(bun)}">この内容で相談する</a><button type="button" class="y-utsusu" hidden>文を写す</button><p>会計処理を決めるのは、貴社です。</p></div>\n</section>`;
+<div class="y-okuru"><a class="b-botan" href="contact.html#form" data-okuru="${q(bun)}">この内容で相談する</a><button type="button" class="y-utsusu" hidden>文をコピー</button><p>会計処理を決めるのは、貴社です。</p></div>\n</section>`;
 const era = (na, n, dai, I, on) => `<fieldset class="y-era"><legend>${dai}</legend>${I.map(([v, t]) => `<label class="y-e"><input type="radio" name="${na}${n}" value="${v}"${v === on ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>`;
 HASAMU['close-faster#s1'] = P => {
   const D = [['受領予定日', 12], ['受領日', 12], ['着手日', 14], ['完成日', 15], ['確定した日', 15]], A = ['資料の受領待ち', '業務の集中', '作業時間', '完成後の修正'], N = [0, 2, 1, 0];

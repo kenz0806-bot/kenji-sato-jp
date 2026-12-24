@@ -24,7 +24,7 @@
   var KIRE = [2, 2, 1, 2, 2, 2, 1, 2, 2], JUN = ['最初に読む', '次に確かめる', '手元に残す'], eranda = 0;
   function dougu() {
     var ba = $('[data-erabu]'); if (!ba) return; var mae = '';
-    ba.innerHTML = KIGAKARI.map(function (k, i) { var h = (k[0] !== mae ? (mae ? '</div>' : '') + '<div><p class="dg-kumi">' + k[0] + '</p>' : '') + '<label><input type="radio" name="kigakari" value="' + i + '"' + (i ? '' : ' checked') + '><span>' + k[2].split('/').slice(0, KIRE[i]).join('') + '</span></label>'; mae = k[0]; return h; }).join('') + '</div>';
+    ba.innerHTML = KIGAKARI.map(function (k, i) { var h = (k[0] !== mae ? (mae ? '</div>' : '') + '<div><p class="dg-kumi">' + k[0] + '</p>' : '') + '<label><input type="radio" name="kigakari" value="' + i + '"' + (i ? '' : ' checked') + '><span>' + k[2].split('/').slice(0, KIRE[i]).join('').replace(/[、。]$/, '') + '…</span></label>'; mae = k[0]; return h; }).join('') + '</div>';
     // 指やマウスで選んで、答えが画面の下に隠れているときは、答えまで送る（矢印キーで選んでいる間は、送らない）
     var yubi = false; ba.addEventListener('pointerdown', function () { yubi = true; }); ba.addEventListener('keydown', function () { yubi = false; });
     ba.addEventListener('change', function (e) {
@@ -35,7 +35,7 @@
     u.addEventListener('click', function () {
       var k = KIGAKARI[eranda], s = k[2].replace(/\//g, '') + '\n' + JUN.map(function (j, i) { return j + '：' + k[3 + i][2] + '（' + k[3 + i][3].replace('　', '「') + '」）'; }).join('\n') + '\nhttps://www.kenji-sato.jp/';
       var o = $('[data-shirase]'), iu = function (t) { return function () { o.textContent = t; clearTimeout(o.t); o.t = setTimeout(function () { o.textContent = ''; }, 2600); }; };
-      Promise.resolve(KS.utsusu(s, $('[data-kotae]'))).then(iu('写しました。'), iu('選んだ状態にしました。'));
+      Promise.resolve(KS.utsusu(s, $('[data-kotae]'))).then(iu('コピーしました。'), iu('選んだ状態にしました。'));
     });
   }
   function erabu(i, shizuka, okure) {
@@ -49,7 +49,7 @@
 
   // ── 描く場 ──────────────────────────────────
   var cv = $('#sora'), G = null, W = 0, H = 0, M = 0, f = 1500, tate = false, Q, A, Z, saigo = 0, hashiri = 1, bai = 1, L = [], waku = [], na = {}, sy = 0, kukan = [238 / 255, 240 / 255, 246 / 255];
-  var menA = $('[data-men="a"]'), menZ = $('[data-men="z"]'), ue = $('#top'), taba = $('[data-taba]'), dai, senE;
+  var menA = $('[data-men="a"]'), menZ = $('[data-men="z"]'), ue = $('#top'), taba = $('[data-taba]'), dai;
   var YONDA = {}, kaeri = null; function yonda() { var Y = KS.yonda(); YONDA = {}; [].forEach.call(Y, function (n) { YONDA[n] = n !== 'contact' && n !== 'index'; }); }
   var KM = { yoko: 0, tate: 0, vy: 0, vt: 0, my: 0, mt: 0 }, maku = { t: 0, naga: 2.1, owari: false, tomaru: 0 }, tsuka = null, hov = null, oshi = null, ZU = {};
   function rnd(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h += 0x6D2B79F5; var t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -68,8 +68,8 @@
     L.forEach(function (s) { s.F = s.F.filter(function (F) { return F.sari && s.w[F.id] > .002; }); s.sugi = undefined; }); waku = [];
     var tx = taba ? taba.scrollLeft : 0;
     $$('.waku').forEach(function (e, i) {
-      var dk = e.closest('.dg-kami'), s = na[e.dataset.waku]; if (!s) return; if (dk) { s = kotae[kumi][[].indexOf.call(dk.children, e)]; s.k = K.k[e.dataset.waku]; } var b = basho(e), t = taba && taba.contains(e), kb = e.hasAttribute('data-kami') ? parseFloat(getComputedStyle(e, '::after').getPropertyValue('--kb')) || 0 : 0;
-      var o = { e: e, id: (e.__w || (e.__w = 'w' + i)) + (dk ? kumi : ''), x: b.x + (t ? tx : 0), y: b.y, w: b.w, h: b.h, kb: kb, taba: t, up: e.__up || 0, usui: !e.hasAttribute('data-kami') && !e.closest('.dg-kami') };
+      var dk = e.closest('.dg-kami'), s = na[e.dataset.waku]; if (!s) return; if (dk) { s = kotae[kumi][[].indexOf.call(dk.children, e)]; s.k = K.k[e.dataset.waku]; } var b = basho(e), t = taba && taba.contains(e);
+      var o = { e: e, id: (e.__w || (e.__w = 'w' + i)) + (dk ? kumi : ''), x: b.x + (t ? tx : 0), y: b.y, w: b.w, h: b.h, taba: t, up: e.__up || 0, usui: !e.hasAttribute('data-kami') && !e.closest('.dg-kami') };
       s.F.push(o); waku.push(o);
     });
     var j = 0; waku.forEach(function (o, i) { o.d = o.taba ? 1 - j * .008 : 1 - i * .0012; if (o.taba) j++; }); oku();
@@ -81,7 +81,7 @@
 
   // 奥で待つ紙の置き場所。空間に直に置いた文の裏には、置かない
   function oku() {
-    var T = $$('.ba-dai,.hoka-dai,.hoka-saki,.hoka-retsu,.kimeru,.kansa,.dg-erabu,.dg-ima,.dg-soudan,.mi-kotowari,.a-naze,.a-kotoba,.a-e,.a-hito,.a-saki,.n-dan>li>*,.n-saki,.o-atama,.b-contact', $('#main')).map(function (e) { var g = d.createRange(); g.selectNodeContents(e); var b = g.getBoundingClientRect(); return [b.left - 20, b.top + scrollY - 20, b.right + 20, b.bottom + scrollY + 20]; }).filter(function (b) { return b[2] - b[0] > 50; });
+    var T = $$('.ba-dai,.hoka-dai,.hoka-saki,.hoka-retsu,.kimeru,.kansa,.dg-soe,.dg-erabu,.dg-ima,.dg-soudan,.mi-kotowari,.a-naze,.a-kotoba,.a-e,.a-hito,.a-saki,.n-dan>li>*,.n-saki,.o-atama,.b-contact', $('#main')).map(function (e) { var g = d.createRange(); g.selectNodeContents(e); var b = g.getBoundingClientRect(); return [b.left - 20, b.top + scrollY - 20, b.right + 20, b.bottom + scrollY + 20]; }).filter(function (b) { return b[2] - b[0] > 50; });
     var mi = tate ? 1 : 0, jiyu = [];
     L.forEach(function (s) {
       var q = s.k[mi], r = rnd('oku' + s.n + s.F.length); s.V = [];
@@ -92,7 +92,7 @@
       s.F.forEach(function (F) {
         var D = 2.3 + r() * .6, g = A.s * 1.9 / D, w = q[2] * g, h = q[3] * g, m = F.e.hasAttribute('data-kami') && !F.taba, X, Y;
         for (var c = 0; c < 14; c++) { X = tate ? W * (.66 + r() * .24) : clamp(F.x + F.w * (.2 + r() * .6 + c * .03), W * .2, W * .92); Y = F.y - H * (.46 - r() * .22); if (!T.some(function (b) { return b[0] < X + w / 2 && b[2] > X - w / 2 && b[1] < Y + h / 2 + H * .1 && b[3] > Y - h / 2 - H * .1; })) break; }
-        s.V.push(uku(X, Y, D, w, h, katamuki(r, 44), katamuki(r, 26), m ? .4 : 1));
+        var v = uku(X, Y, D, w, h, katamuki(r, 44), katamuki(r, 26), m ? .4 : 1); if (c > 13) v.sumi = 0; s.V.push(v);   // 空いた所が見つからない紙は、白いまま待つ（字のそばに、字のかけらを置かない）
       });
       if (!s.F.length) jiyu.push(s);
       var D = 3 + r() * 2, g = A.s * 1.5 / D; s.V.push(uku(W * (.04 + r() * .92), Z.c + H * (r() - .5) * 1.4, D, q[2] * g, q[3] * g, katamuki(r, 50), katamuki(r, 34), 1));
@@ -146,7 +146,7 @@
       var F = s.F[i], y0 = F.y - H, w1 = F.sari || F.matsu > 0 ? 0 : oso(ramp(sy, y0 - H * (F.usui ? .3 : .62), y0 + H * .1)) * (1 - ramp(sy, F.y + F.h - Math.min(H * .06, 44), F.y + F.h + H * .16)), key = F.id;
       var wf = s.w[key] = dt === null ? w1 : ou(s.w[key] || 0, w1, dt, s.hoka ? 10.5 : 8.5); if (wf < .0005) continue;
       F.up = F.e.__up = dt === null ? 0 : ou(F.up || 0, F.e.__hv || 0, dt, 12); var up = F.up * 7, x = F.x - (F.taba ? taba.scrollLeft : 0);
-      mazeru(P, { x: x - up * 1.3, y: F.y - up * 1.6, w: F.w + up * 1.9, h: F.h + up * 1.9, d: F.d - F.up * .02, yoko: 0, tate: 0, ex: W / 2, ey: now, dz: 0, kb: F.kb || .3, ox: F.w + up * 1.9 - a[2] * (F.kb || .3), oy: 0, sumi: F.kb ? 1 : 0, kiri: 0, yuka: 1, taka: (F.usui ? .3 : 1) * (1 + F.up * .35) }, wf);
+      mazeru(P, { x: x - up * 1.3, y: F.y - up * 1.6, w: F.w + up * 1.9, h: F.h + up * 1.9, d: F.d - F.up * .02, yoko: 0, tate: 0, ex: W / 2, ey: now, dz: 0, kb: .3, ox: F.w + up * 1.9 - a[2] * .3, oy: 0, sumi: 0, kiri: 0, yuka: 1, taka: (F.usui ? .3 : 1) * (1 + F.up * .35) }, wf);
     }
     // 押した紙が、次のページになる。戻って来たときは、そのページの紙が、元の場所へ帰る
     if (oshi && oshi.n === s.n || kaeri && kaeri.n === s.n) { var g = oshi ? oso(oshi.t) : 1 - KH.suitsuku(kaeri.t), hb = Math.min(1080, W - 2 * (W > 1100 ? clamp(W * .125, 120, 240) : W > 760 ? 40 : 8)); mazeru(P, { x: (W - hb) / 2, y: sy + (W > 760 ? 112 : 96), w: hb, h: H * 1.2, d: .3, yoko: 0, tate: 0, ex: W / 2, ey: now, dz: 0, kb: .38, ox: hb - a[2] * .38, oy: 0, sumi: 1, kiri: 0, yuka: 1, taka: 1 }, g); }
@@ -197,24 +197,18 @@
     KM.yoko += KM.vy * dt; KM.tate += KM.vt * dt; if (!tsuka && Math.abs(KM.yoko) + Math.abs(KM.tate) + Math.abs(KM.my) + Math.abs(KM.mt) < .004 && Math.abs(KM.vy) + Math.abs(KM.vt) < .02) { KM.yoko = KM.tate = KM.vy = KM.vt = KM.my = KM.mt = 0; }
   }
 
-  // 手前へ来た紙の題と、関係のあるページへの線
+  // 手前へ来た紙の題
   var KAN = null;
   function daiMiru() {
     var s = hov && na[hov]; if (!dai) return; if (!s || !s.dai || s.lift < .2) { dai.classList.remove('miseru'); if (!s) dai.dataset.n = ''; return; }
     var b = s.dai; if (dai.dataset.n !== hov) { dai.dataset.n = hov; var a = $('a[data-p="' + hov + '"]>span', menA); dai.textContent = a ? a.textContent : ''; dai.style.fontSize = clamp(b.w / 13, 16, 24) + 'px'; }
     dai.style.width = b.w + 'px'; dai.style.height = b.h + 'px'; dai.style.transform = 'translate(' + b.x.toFixed(1) + 'px,' + b.y.toFixed(1) + 'px)'; dai.classList.add('miseru');
   }
-  function sen(n) {
-    if (!senE) return; senE.innerHTML = ''; if (!n || !KAN || !KAN[n]) return; var mi = tate ? 1 : 0, b = temae(n), X = b.x + b.w / 2, Y = b.y + b.h / 2;
-    senE.innerHTML = KAN[n].slice(0, 4).filter(function (m) { return K.k[m] && m !== 'contact'; }).map(function (m, i) {
-      var p = K.k[m][mi], x = A.x + (p[0] + p[2] / 2) * A.s, y = A.y + (p[1] + p[3] / 2) * A.s, t = Math.min(1, 1 / Math.max(Math.abs(x - X) / (b.w / 2 + 2), Math.abs(y - Y) / (b.h / 2 + 2))); if (t > .96) return ''; var a = mix(X, x, t), c = mix(Y, y, t);
-      return '<path d="M' + a.toFixed(1) + ' ' + c.toFixed(1) + 'L' + x.toFixed(1) + ' ' + y.toFixed(1) + '" style="--l:' + Math.ceil(Math.hypot(x - a, y - c)) + ';animation-delay:' + (120 + i * 50) + 'ms"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.6" style="animation-delay:' + (330 + i * 50) + 'ms"/>'; }).join('');
-  }
   function ue_ni(e) { if (!hov) return false; var b = temae(hov), x = e.clientX, y = e.clientY + scrollY; return x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h; }
-  function fureru(n) { if (n === hov) return; hov = n; sen(n); okosu(); }
+  function fureru(n) { if (n === hov) return; hov = n; okosu(); }
 
   function te() {                                       // 指とカーソル
-    dai = d.createElement('div'); dai.className = 'men-dai'; dai.setAttribute('aria-hidden', 'true'); senE = d.createElementNS('http://www.w3.org/2000/svg', 'svg'); senE.setAttribute('class', 'men-sen'); senE.setAttribute('aria-hidden', 'true'); ue.appendChild(senE); ue.appendChild(dai);
+    dai = d.createElement('div'); dai.className = 'men-dai'; dai.setAttribute('aria-hidden', 'true'); ue.appendChild(dai);
     var px = null, py = 0, hoka = 0, hiita = false, mt = 0;
     menA.addEventListener('dragstart', function (e) { e.preventDefault(); });
     menA.addEventListener('pointerdown', function (e) { if (e.button || !root.classList.contains('gl')) return; tsuka = { id: e.pointerId, x: e.clientX, y0: e.clientY, a: KM.yoko, b: KM.tate, y: KM.yoko, t: KM.tate, on: false }; hiita = false; });
@@ -251,7 +245,7 @@
       if (yoi) { ima.tabIndex = -1; ima = yoi[0]; ima.tabIndex = 0; ima.focus({ preventScroll: true }); fureru(ima.getAttribute('data-p')); }
     });
   }
-  function iku(n, href) { fureru(null); sen(null); oshi = { n: n, t: 0, href: href }; okosu(); setTimeout(function () { if (oshi && !oshi.itta) { oshi.itta = true; location.href = href; } }, 900); }
+  function iku(n, href) { fureru(null); oshi = { n: n, t: 0, href: href }; okosu(); setTimeout(function () { if (oshi && !oshi.itta) { oshi.itta = true; location.href = href; } }, 900); }
 
   // ── お問い合わせ：黒い紙が、空いている1か所へ収まる ────────────────
   function toi() {

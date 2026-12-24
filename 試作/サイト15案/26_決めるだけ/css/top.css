@@ -61,7 +61,7 @@
 .t-waza{border:0;padding:0;gap:3px;margin-bottom:3px;grid-template-columns:20fr 80fr}.t-waza:nth-of-type(2){grid-template-columns:23fr 77fr}.t-waza:nth-of-type(3){grid-template-columns:28fr 72fr}
 .t-waza>*,.t-hoka{padding:clamp(24px,2.7vw,40px) clamp(20px,2.8vw,42px);border-radius:6px;box-shadow:0 0 0 1.5px var(--mizo),inset 0 1px var(--fuchi),inset -1px 0 var(--fuchi)}
 .t-waza h3{font-size:1.1875rem}.t-hoka{margin:0}
-@media(max-width:820px){.t-waza,.t-waza:nth-of-type(n){grid-template-columns:minmax(0,1fr)}.t-waza>h3{justify-self:start;width:50%;padding-block:14px}.t-waza:nth-of-type(2)>h3{width:58%}.t-waza:nth-of-type(3)>h3{width:70%}}
+@media(max-width:820px){.t-waza,.t-waza:nth-of-type(n){grid-template-columns:minmax(0,1fr)}.t-waza>h3{box-shadow:none;padding:30px 0 6px}}
 /* 横向きのスマホなど低い画面でも、題の升目をつぶさない */
 @media(max-height:520px){.t-hero{--u:min(calc(100cqw / 10.25),74px)}}
 @media(max-width:820px) and (max-height:520px){.t-hero{--u:min(calc(100cqw / 5.5),56px)}}

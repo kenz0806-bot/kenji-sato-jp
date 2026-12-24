@@ -114,7 +114,7 @@
     o = o || {}; if (el.KASANE) return el.KASANE;
     var tsukami = null, B = $$('[data-u-kasaneru]', el.parentNode).concat($$('[data-u-kasaneru]', el)).filter(function (b, i, a) { return a.indexOf(b) === i; });
     function kaku(x, tomatta) {
-      el.style.setProperty('--hanare', x.toFixed(4)); var k = x < .02; if (k !== el.hasAttribute('data-kasanatta')) { el.toggleAttribute('data-kasanatta', k); B.forEach(function (b) { b.setAttribute('aria-pressed', String(k)); var s = b.getAttribute('data-u-kasaneru').split('|'); if (s.length > 1) b.textContent = k ? s[1] : s[0]; }); }
+      el.style.setProperty('--hanare', x.toFixed(4)); var k = x < .02; if (k !== el.hasAttribute('data-kasanatta')) { el.toggleAttribute('data-kasanatta', k); B.forEach(function (b) { var s = b.getAttribute('data-u-kasaneru').split('|'); if (s.length > 1) b.textContent = k ? s[1] : s[0]; else b.setAttribute('aria-pressed', String(k)); }); }
       if (o.kawatta) o.kawatta(x, !!tomatta);
     }
     var x0 = o.saisho === undefined ? +(el.getAttribute('data-hajime') || 1) : o.saisho, b = KASANE.bane(x0, kaku, o.bane);

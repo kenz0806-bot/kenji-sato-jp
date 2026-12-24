@@ -29,8 +29,6 @@
     addEventListener('scroll', function () { if (KI.sumaho()) { if (F.sugata() === 'hajime' && scrollY > 4) F.chijimeru(); F.okuri(); return; } if (scrollY > 6 && /hajime|men/.test(F.sugata())) F.chijimeru(px === null ? undefined : px, py === null ? undefined : py); }, { passive: true });
     d.addEventListener('keydown', function (e) { if (/^(Shift|Control|Alt|Meta)$/.test(e.key) || KI.sumaho()) return; if (/hajime|men/.test(F.sugata())) F.chijimeru(px === null ? undefined : px, py === null ? undefined : py); });
     d.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') { if (/hajime|men/.test(F.sugata()) && !KI.sumaho()) F.chijimeru(e.clientX, e.clientY); } });
-    // 窓の外へ出ると、2つの面に戻って待つ。帰ってくると、また縮む（最初の画面にいる間だけ）
-    root.addEventListener('mouseleave', function () { if (pc() && ue() && scrollY < 40 && F.sugata() === 'shiro' && !root.hasAttribute('data-menyu') && !root.hasAttribute('data-hanare')) { idou = -40; F.hirogeru(); } });
     KI.resize = function () { F.resize(); };
   }
   KI.saki = '.ba-dai,.wa-uri,.kimeru,.hi-uri p:first-child,.ba-chuu';

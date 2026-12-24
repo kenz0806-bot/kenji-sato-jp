@@ -9,9 +9,9 @@
 
   // 置くもの
   const cv = tsukuru('<canvas class="n-e"></canvas>'), tsumami = tsukuru('<div class="n-tsumami"></div>'), kage = tsukuru('<i class="n-kagebou" aria-hidden="true"></i>'), bou = tsukuru('<i class="n-bou" aria-hidden="true"></i>');
-  const dougu = tsukuru('<div class="n-dougu"><div class="n-te"><button type="button" class="n-hiku">1本、引く</button><p class="n-nokori">残り<b>20</b>本</p><p class="n-hoka"><button type="button" class="n-moji n-furu" hidden>スマホを振って引く</button><button type="button" class="n-moji n-saisho" hidden>はじめから</button></p></div></div>');
+  const dougu = tsukuru('<div class="n-dougu"><div class="n-te"><button type="button" class="n-hiku">1本、引く</button><p class="n-nokori">監査の前に確かめること、残り<b>20</b></p><p class="n-hoka"><button type="button" class="n-moji n-furu" hidden>スマホを振って引く</button><button type="button" class="n-moji n-saisho" hidden>はじめから</button></p></div></div>');
   const ban = tsukuru('<button type="button" class="n-ban"><b>00</b>確かめること</button>');
-  const kami = tsukuru('<div class="n-kami" role="region" aria-label="確かめること"><i class="n-jiku" aria-hidden="true"></i><div class="n-men"><p class="n-no">00</p><div class="n-bun" aria-live="polite"><p class="n-fuda">確かめること</p><p class="n-koto"></p><p class="n-fuda">つまずきやすい点</p><p class="n-ten"></p><p class="n-saki"><a href="services.html"></a></p></div><div class="n-soko"><p class="n-nokori">残り<b>20</b>本</p><button type="button" class="n-moji n-eni">この1枚を絵に</button><button type="button" class="n-moji n-toji">閉じる</button></div></div><p class="n-pdf"><a href="https://www.kenji-sato.jp/closing-controls-check.pdf" target="_blank" rel="noopener">期末前・監査前の20項目（PDF）</a></p></div>');
+  const kami = tsukuru('<div class="n-kami" role="region" aria-label="確かめること"><i class="n-jiku" aria-hidden="true"></i><div class="n-men"><p class="n-no">00</p><div class="n-bun" aria-live="polite"><p class="n-fuda">確かめること</p><p class="n-koto"></p><p class="n-fuda">つまずきやすい点</p><p class="n-ten"></p><p class="n-saki"><a href="services.html"></a></p></div><div class="n-soko"><p class="n-nokori">残り<b>20</b></p><button type="button" class="n-moji n-eni">画像で保存</button><button type="button" class="n-moji n-toji">閉じる</button></div></div><p class="n-pdf"><a href="https://www.kenji-sato.jp/closing-controls-check.pdf" target="_blank" rel="noopener">期末前・監査前の20項目（PDF）</a></p></div>');
   ma.append(cv); butai.append(ban, kami); hero.append(tsumami, kage, bou, dougu); kami.inert = true;
   const te = $('.n-te', dougu), hiku = $('.n-hiku', dougu), saisho = $('.n-saisho', dougu), furuBo = $('.n-furu', dougu);
 
@@ -27,10 +27,12 @@
     const q = parseFloat(getComputedStyle(toi).fontSize), tx = toi.offsetLeft, ty = toi.offsetTop, by = b.top - o.top, bx = b.left - o.left, gyou = q * 1.16;
     if (!sp) {
       const sita = by + b.height + 8, ue = ($('.a') || mei).offsetHeight + 8; r = kiru(Math.min(W * .080, H * .130, (sita - ue) / 4.04), 58, 150); hero.style.removeProperty('--s');
-      BA = { tatsu: [Math.min(tx + q * 6.86 - r * .1, W - r * 1.28), ty + gyou + r * .22, -.1], furu: [tx + q * 5.36, ty + gyou * 1.02, PI + .24], sumu: [W - bx * .55 - r * 1.42, Math.min(by + b.height * .5 - r * .16, sita - r * 2.02), PI + .22] };
+      const mi = (tx + q * 6.3 + W) / 2; // 題の右の外の、まん中
+      BA = { tatsu: [mi, ty + gyou + r * .22, -.1], furu: [mi, ty + gyou * 1.02, PI + .12], sumu: [W - bx * .55 - r * 1.42, Math.min(by + b.height * .5 - r * .16, sita - r * 2.02), PI + .22] };
     } else {
-      const at = ($('.a') || mei).offsetHeight; r = kiru(Math.min(W * .095, (by + b.height - at) / 4.04), 33, 84); hero.style.setProperty('--s', kiru((W * .5 + 84 > 300 ? Math.min(W * .049, 22) : 16) / q, .1, .5).toFixed(4));
-      BA = { tatsu: [Math.min(tx + q * 3.35, W - r * 1.28), ty + q * 1.12 * 1.35, -.1], furu: [tx + q * 2.5, ty + q * 1.12 * 2.05, PI + .22], sumu: [W - 4 - r * 1.24, at + 8 + r * 2.0, PI - .18] };
+      const at = ($('.a') || mei).offsetHeight; r = kiru(Math.min(W * .09, (by + b.height - at) / 4.04), 33, 84); hero.style.setProperty('--s', kiru((W * .5 + 84 > 300 ? Math.min(W * .049, 22) : 16) / q, .1, .5).toFixed(4));
+      const mi = W - r * 1.2 - 2;
+      BA = { tatsu: [mi, ty + q * 1.12 * 1.35, -.1], furu: [mi, ty + q * 1.12 * 2.05, PI + .12], sumu: [W - 4 - r * 1.24, at + 8 + r * 2.0, PI - .18] };
     }
     k = Math.min(devicePixelRatio || 1, 1.5) * komakasa;
     if (T) T.ookisa(W, H, k);
@@ -99,7 +101,7 @@
   const kamiHiraku = no => { kaki2(no); hero.setAttribute('data-kami', ''); hero.setAttribute('data-hiraita', ''); hiraita = true; kami.inert = false; utsusuAto = [.12, .3, .62]; shizuT = 0; if (!F.nokori) setTimeout(kara, 500); if (!iki()) seishi(); };
   const kamiTatamu = () => { hero.removeAttribute('data-hiraita'); hiraita = false; kami.inert = true; utsusuAto = [.3]; };
   const kamiTojiru = () => { kamiTatamu(); hero.removeAttribute('data-kami'); utsusuAto = [.3, .9]; if (!iki()) seishi(); };
-  const kara = () => { if ($('.n-kara', te) || F.nokori) return; const p = tsukuru('<p class="n-kara" role="status"></p>'); te.prepend(p); setTimeout(() => { p.innerHTML = '<span>もう、引くものがありません。</span><span>お願いすることも、たぶん。</span>'; p.setAttribute('data-deta', ''); }, 60); };
+  const kara = () => { if ($('.n-kara', te) || F.nokori) return; const p = tsukuru('<p class="n-kara" role="status"></p>'); te.prepend(p); setTimeout(() => { p.innerHTML = '<span>もう、引くものがありません。</span><span>お願いすることも、もう残っていないはずです。</span>'; p.setAttribute('data-deta', ''); }, 60); };
 
   // 引く
   const hikuyo = () => {
@@ -116,9 +118,9 @@
   let buru = 0, yubi = false;
   hiku.addEventListener('click', hikuyo); $('.n-toji', kami).addEventListener('click', () => { kamiTojiru(); hiku.focus({ preventScroll: true }); });
   ban.addEventListener('click', () => { if (tobi || saishoNo < 0) return; kamiHiraku(saishoNo); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && hiraita && !$('dialog[open]')) { const naka = kami.contains(D.activeElement); kamiTojiru(); if (naka) hiku.focus({ preventScroll: true }); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && hiraita) { const naka = kami.contains(D.activeElement); kamiTojiru(); if (naka) hiku.focus({ preventScroll: true }); } });
   saisho.addEventListener('click', () => { kamiTojiru(); hajime(); hiku.focus({ preventScroll: true }); });
-  $('.n-eni', kami).addEventListener('click', e => { if (window.Katami && BUN[kamiNo]) window.Katami({ bun: BUN[kamiNo], T, F, modosu: () => { hakaru(); utsusuToi(); utsusu(); seishi(); } }, e.currentTarget); });
+  $('.n-eni', kami).addEventListener('click', () => { if (window.Katami && BUN[kamiNo]) window.Katami({ bun: BUN[kamiNo], T, F, modosu: () => { hakaru(); utsusuToi(); utsusu(); seishi(); } }); });
 
   // つかんで振る
   let mochiban = null, maeT = 0, tomaruT = 0;
@@ -130,13 +132,13 @@
   let mx = 0, my = 0; hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const [x, y] = basho(e); mx = kiru(x / W * 2 - 1, -1, 1); my = kiru(y / H * 2 - 1, -1, 1); }, { passive: true });
 
   // 機械を振る
-  const DM = window.DeviceMotionEvent; let jt = 0;
-  const furi = e => { const a = e.acceleration && e.acceleration.x !== null ? e.acceleration : null; if (!a) return; const t = performance.now(), dt = Math.min(.05, (t - jt) / 1000 || .016); jt = t; yureru = Math.max(Math.hypot(a.x, a.y, a.z || 0), yureru * Math.exp(-dt * 7)); if (ba === 'kotae' && iki()) F.yusuru(a.x, a.y, a.z || 0, dt); };
-  const furuHajime = () => { F.yure = true; furuBo.setAttribute('data-yure', ''); furuBo.disabled = true; addEventListener('devicemotion', furi); };
+  const DM = window.DeviceMotionEvent; let jt = 0, kita = false;
+  const furi = e => { const a = e.acceleration && e.acceleration.x !== null ? e.acceleration : null; if (!a) return; const t = performance.now(), dt = Math.min(.05, (t - jt) / 1000 || .016); jt = t; kita = true; yureru = Math.max(Math.hypot(a.x, a.y, a.z || 0), yureru * Math.exp(-dt * 7)); if (ba === 'kotae' && iki()) F.yusuru(a.x, a.y, a.z || 0, dt); };
+  const furuYame = () => { F.yure = false; delete furuBo.dataset.ari; furuBo.hidden = true; }, furuHajime = () => { F.yure = true; furuBo.setAttribute('data-yure', ''); furuBo.disabled = true; furuBo.textContent = 'スマホを振ると、1本出ます'; addEventListener('devicemotion', furi); setTimeout(() => { if (!kita) furuYame(); }, 2500); };
   if (DM && matchMedia('(pointer:coarse)').matches && T) {
     const ari = () => { furuBo.dataset.ari = '1'; if (ba) furuDasu(); };
     if (typeof DM.requestPermission === 'function') ari(); else { const tamesu = e => { if (e.acceleration && e.acceleration.x !== null) { removeEventListener('devicemotion', tamesu); ari(); } }; addEventListener('devicemotion', tamesu); }
-    furuBo.addEventListener('click', async () => { if (typeof DM.requestPermission === 'function') { try { if (await DM.requestPermission() !== 'granted') throw 0; } catch (e) { delete furuBo.dataset.ari; furuBo.hidden = true; return; } } furuKazu = hikiKazu; furuHajime(); });
+    furuBo.addEventListener('click', async () => { if (typeof DM.requestPermission === 'function') { try { if (await DM.requestPermission() !== 'granted') throw 0; } catch (e) { furuYame(); return; } } furuKazu = hikiKazu; furuHajime(); });
   }
 
   // 描く
@@ -159,7 +161,7 @@
     if (utsusuAto.length) { utsusuAto = utsusuAto.map(x => x - dt); if (utsusuAto[0] <= 0) { utsusuAto.shift(); utsusu(); } }
   };
   let raf = 0, mae = 0, mieru = true, osoi = 0, kazoe = 0, deta1 = false, nibui = 0;
-  const iki = () => KS.ugoki() && !!T && T.yoi && !tomete; let tomete = false;
+  const iki = () => KS.ugoki() && !!T && T.yoi;
   const koma = t => {
     raf = 0; if (!iki() || !mieru || D.hidden) { mae = 0; return; } raf = requestAnimationFrame(koma);
     const shizuka = ba === 'kotae' && toki > 4.2 && !F.mochi && !F.isogashii && !tobi && toiUgoku <= 0 && !utsusuAto.length && Math.hypot(F.T.vx, F.T.vy) < F.T.r * .5; if (shizuka && mae && t - mae < 30) return;
@@ -197,7 +199,7 @@
     if (KS.ugoki()) hajime(); else { ba = 'kotae'; owari(); }
   });
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(() => { if (ba && T && T.yoi) { for (const f in ASC) delete ASC[f]; narasu(); if (!iki()) egaku(); } });
-  window.Negai = { F, T, kumu, tomeru: on => { tomete = on; if (!on) mawasu(); } };
+  window.Negai = { F, T, kumu };
 })();
 /* 文節で折れないブラウザでは、題を読点の後で折る */
 if (!CSS.supports('word-break', 'auto-phrase')) document.querySelectorAll('main :is(.t-ue:not(.fuki),.t-futatsu b,.yo-mono b)').forEach(e => { if (!e.children.length) e.innerHTML = e.innerHTML.replace(/[、。](?=.)/g, '$&<wbr>'); });

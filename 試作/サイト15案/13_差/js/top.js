@@ -24,17 +24,16 @@
     var au = hikari.hasAttribute('data-kasanatta') && !narabi; if (au === hikari.hasAttribute('data-dan')) return;
     if (!au) { michi++; dan(null); } else if (KS.ugoki() && !hikari.hasAttribute('data-sugu')) tadoru(hajimete ? 1 : .5); else { kazu(0); dan(0); }
   }
-  var U = K.utsushi(hikari, { saisho: KS.ugoki() ? 1 : 0, muki: 1, haba: function () { return sp.matches ? 48 : $('.t-han').clientWidth / 18 * 4; }, bane: { kata: 34, buru: 10.4 }, kawatta: kimeru });
+  var U = K.utsushi(hikari, { tataku: false, saisho: KS.ugoki() ? 1 : 0, muki: 1, haba: function () { return sp.matches ? 48 : $('.t-han').clientWidth / 18 * 4; }, bane: { kata: 34, buru: 10.4 }, kawatta: kimeru });
   d.addEventListener('ks:ugoki', function (e) { if (!e.detail) { michi++; narabi = false; U.ni(0); kazu(0); dan(0); } });
-  /* 残った帯か、その理由に触れると、光が文の下まで届く。面に触れると、つかめることが分かるだけ、わずかにずれる */
+  /* 残った帯か、その理由に触れると、光が文の下まで届く */
   if (matchMedia('(hover: hover)').matches) {
     hikari.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch' || hikari.getAttribute('data-dan') !== '0') { hikari.removeAttribute('data-sasu'); return; }
       var r = hikari.getBoundingClientRect(), y = (e.clientY - r.top) / r.height * 135.6, k = e.target.closest('.ri.a') || y > 44.9 && y < 56.9 ? 'a' : e.target.closest('.ri.b') || y > 122 && y < 135.6 ? 'b' : '';
       if (k !== (hikari.getAttribute('data-sasu') || '')) { if (k) hikari.setAttribute('data-sasu', k); else hikari.removeAttribute('data-sasu'); }
     });
-    hikari.addEventListener('pointerenter', function () { if (hikari.getAttribute('data-dan') === '0') U.he(.017); });
-    hikari.addEventListener('pointerleave', function () { hikari.removeAttribute('data-sasu'); if (hikari.hasAttribute('data-dan')) U.he(0); });
+    hikari.addEventListener('pointerleave', function () { hikari.removeAttribute('data-sasu'); });
   }
   /* はじめの1回だけ：紅紫の光が、1行ずつ寄る。最後の1行が重なったら、合った行が消えていく */
   function narabe() {
@@ -53,17 +52,12 @@
     });
   }
 
-  /* ── 残った行：理由を開いた分だけ、色と数が減る ── */
-  var kei = $('.n-kei'), gyo = $$('.n-gyo');
-  function nokori() { var n = gyo.reduce(function (s, x) { return s + (x.open ? 0 : +x.getAttribute('data-kin')); }, 0); kei.firstElementChild.textContent = n ? 'まだ説明できない差' : '説明できない差'; $('b', kei).textContent = n; }
-  kei.setAttribute('aria-live', 'polite'); gyo.forEach(function (x) { x.addEventListener('toggle', nokori); }); nokori();
-
   /* ── 業務3つ：場面に入ってくる深さだけ、光が寄る。重なったら、そのまま止まる ── */
   $$('[data-kumi]').forEach(function (w) {
     var saki = 1, b = K.bane(1, function (x) { w.style.setProperty('--hanare', Math.max(0, x).toFixed(4)); }, { kata: 70, buru: 17 });
     if (!KS.ugoki()) { b.ni(0); return; } b.ni(1);
     function miru() {
-      if (!saki) return; var r = w.getBoundingClientRect(), H = innerHeight, p = Math.min(1, Math.max(0, (H * .94 - r.top) / Math.min(r.height * .9, H * .62)));
+      if (!saki) return; var r = w.getBoundingClientRect(), H = innerHeight, p = Math.min(1, Math.max(0, (H * (sp.matches ? 1.3 : .94) - r.top) / Math.min(r.height * .9, H * .62)));
       var h = 1 - p * p * (3 - 2 * p); if (h < saki) { saki = h < .02 ? 0 : h; b.he(saki); }
     }
     addEventListener('scroll', miru, { passive: true }); addEventListener('resize', miru); miru();
@@ -74,7 +68,7 @@
 
   /* ── 差の一覧を写す ── */
   var utsusu = $('#utsusu'), ato = $('#utsushita');
-  function utsushi(b, bun, shirase) { KS.utsusu(bun, shirase).then(function () { shirase.textContent = '写しました。'; }, function () { shirase.textContent = bun; }).then(function () { setTimeout(function () { if (shirase.textContent === '写しました。') shirase.textContent = ''; }, 2600); }); }
+  function utsushi(b, bun, shirase) { KS.utsusu(bun, shirase).then(function () { shirase.textContent = 'コピーしました。'; }, function () { shirase.textContent = bun; }).then(function () { setTimeout(function () { if (shirase.textContent === 'コピーしました。') shirase.textContent = ''; }, 2600); }); }
   if (utsusu) { utsusu.hidden = false; utsusu.addEventListener('click', function () { utsushi(utsusu, '差の一覧\n請求書番号\t親会社の買掛金\t子会社が報告した売掛金\t差\t理由\n2047\t120,000\t\t120,000\t集計漏れ\n2086\t60,000\t\t60,000\t計上時期の違い\n合計\t1,280,000\t1,100,000\t180,000\t説明できない差 0', ato); }); }
 
   /* ── 手元の明細：2つの面に貼って、照らし合わせる。この画面の中だけで計算する ── */
@@ -99,7 +93,7 @@
         var t = d.createElement('table'); t.innerHTML = '<thead><tr><th scope="col">請求書番号</th><th scope="col">親会社</th><th scope="col">子会社</th><th scope="col">差</th><th scope="col"></th></tr></thead>'; var tb = t.createTBody();
         r.nokori.forEach(function (x) { var tr = tb.insertRow(), th = d.createElement('th'); th.scope = 'row'; th.textContent = x.no; tr.className = x.shurui; tr.appendChild(th); [mi(x.g), mi(x.m), mi(x.sa), { g: '親会社だけにある', m: '子会社だけにある', gm: '金額がちがう' }[x.shurui]].forEach(function (s) { tr.insertCell().textContent = s; }); bun.push([x.no, SHOGO.en(x.g), SHOGO.en(x.m), SHOGO.en(x.sa)].join('\t')); });
         var tr = tb.insertRow(), th = d.createElement('th'); th.scope = 'row'; th.textContent = '合計'; tr.appendChild(th); [mi(r.g), mi(r.m), mi(r.sa), ''].forEach(function (s) { tr.insertCell().textContent = s; }); bun.push(['合計', SHOGO.en(r.g), SHOGO.en(r.m), SHOGO.en(r.sa)].join('\t')); R.appendChild(t);
-        var q = d.createElement('p'), bt = d.createElement('button'), s = d.createElement('span'); q.className = 'n-soko'; bt.type = 'button'; bt.className = 'shizuka'; bt.textContent = '差の一覧を写す'; bt.addEventListener('click', function () { utsushi(bt, bun.join('\n'), s); }); q.appendChild(bt); q.appendChild(s); R.appendChild(q);
+        var q = d.createElement('p'), bt = d.createElement('button'), s = d.createElement('span'); q.className = 'n-soko'; bt.type = 'button'; bt.className = 'shizuka'; bt.textContent = '差の一覧をコピー'; bt.addEventListener('click', function () { utsushi(bt, bun.join('\n'), s); }); q.appendChild(bt); q.appendChild(s); R.appendChild(q);
       }
       var yo = a.yomenai.concat(b.yomenai); if (yo.length) p('読めなかった行：' + yo.slice(0, 5).join('／') + (yo.length > 5 ? ' ほか' : ''));
       K.maku(R);

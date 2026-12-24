@@ -7,7 +7,7 @@ const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, KS = window.KS, ug
 
 // ---------------------------------------------------------------- 最初の画面
 const top = $('#top'), cv = $('#ita'), hb = $('.h-b'), hc = $('.h-c'), iu = [$('.h-hi'), $('.h-mi')], ma = $('.ma'), TO = $$('.ma > .to');
-let kaki = null, M = null, m = {}, t = 0, muki = 1, owari = false, raf = 0, zen = 0, osoi = 0, tame = 0;
+let kaki = null, M = null, m = {}, t = 0, owari = false, raf = 0, zen = 0, osoi = 0;
 const hiraku = kankyu(.3, .02, .1, 1);
 /** できあがりの壁を、css で置いた四角から読む。画面の形が変わっても、同じ式で建つ */
 function hakaru() {
@@ -24,12 +24,10 @@ function maku() {                                                               
   const pad = 14 * m.u; iu[0].style.transform = `translateX(${(Math.max(0, m.x - d + pad - m.I[0].a) * (1 - h)).toFixed(2)}px)`; iu[1].style.transform = `translateX(${(Math.min(0, m.x + d - pad - m.I[1].b) * (1 - h)).toFixed(2)}px)`;
   TO.forEach((e, i) => { const k = (t - T.hanasu - .5 - i * .1) / .78; e.style.visibility = k > 0 ? 'visible' : 'hidden'; e.style.setProperty('--k', hiraku(clamp(k)).toFixed(4)); });
 }
-function oeru() { owari = true; muki = 1; t = T.owari; ne.classList.add('owari'); for (const e of [hb, hc, ...iu]) e.style.transform = ''; TO.forEach(e => e.removeAttribute('style')); }
+function oeru() { owari = true; t = T.owari; ne.classList.add('owari'); for (const e of [hb, hc, ...iu]) e.style.transform = ''; TO.forEach(e => e.removeAttribute('style')); }
 function susumu(dt) {
   if (owari) return false;
-  if (tame > 0) tame -= dt; else t += dt * (muki > 0 ? 1 : 1.9);
-  if (muki < 0) { t -= dt * 1.9 * 2; if (t <= T.tsuku) { t = T.tsuku; muki = 1; tame = .1; } }
-  if (t >= T.owari) { oeru(); return false; } maku(); return true;
+  t += dt; if (t >= T.owari) { oeru(); return false; } maku(); return true;
 }
 function koma(n) {
   raf = 0; const dt = zen ? (n - zen) / 1000 : 1 / 60; zen = n; if (window.__manual || document.hidden) { zen = 0; if (!window.__manual) raf = requestAnimationFrame(koma); return; }
@@ -37,13 +35,10 @@ function koma(n) {
   if (susumu(Math.min(dt, .05))) raf = requestAnimationFrame(koma); else zen = 0;
 }
 const okosu = () => { if (!raf && !window.__manual) raf = requestAnimationFrame(koma); };
-/** 言葉を押すと、もう一度。途中で押しても、そこから戻る */
-function mouichido() { if (!kaki || !ugoki()) return; if (owari) { owari = false; hakaru(); t = T.owari; ne.classList.remove('owari'); } muki = -1; tame = 0; osoi = 0; maku(); okosu(); }
 function hajimeru() {
   if (!ugoki() || scrollY > 40 || location.hash || document.hidden || !(kaki = egakite(cv))) { kaki = kaki || egakite(cv); return oeru(); }
   try { hakaru(); maku(); okosu(); } catch (e) { oeru(); }
 }
-for (const e of [hb, hc]) e.addEventListener('click', mouichido);
 addEventListener('resize', () => { if (!owari && kaki) oeru(); });
 document.addEventListener('ks:ugoki', () => { if (!ugoki() && !owari) oeru(); });
 
@@ -89,7 +84,7 @@ function egaku(hajime) {                                                        
   $$('.g-heya', heyas).forEach((h, i) => { h.toggleAttribute('data-hitori', G.some(g => g.length === 1 && g[0] === i)); h.toggleAttribute('data-mado', i === w); const b = h.children[1]; b.textContent = namae(A[i]); b.setAttribute('aria-label', `${n.shigoto[i]}の担当　${namae(A[i])}`); });
   $$('.g-kabe', heyas).forEach((k, i) => k.toggleAttribute('data-ari', A[i] !== A[i + 1]));
   [...hyo.children].forEach((r, i) => { const f = $('input', r); if (document.activeElement !== f) f.value = S.namae[A[i]] ?? ''; f.setAttribute('aria-label', n.shigoto[i] + 'の担当の名前'); r.children[2].textContent = tsugi(i); });
-  gna.innerHTML = nb(y.replace('、', '、｜')); gmado.hidden = !aru || S.nagare === 'shiwake'; gmado.setAttribute('aria-pressed', w >= 0); gmado.textContent = w >= 0 ? '窓をはずす' : '窓（確かめる人）をつける';
+  gna.innerHTML = nb(y.replace('、', '、｜')); gmado.hidden = !aru || S.nagare === 'shiwake'; gmado.setAttribute('aria-pressed', w >= 0); gmado.textContent = w >= 0 ? '窓（確かめる人）をはずす' : '窓（確かめる人）をつける';
   $('#g-tashika').innerHTML = [...(w >= 0 ? [MADO] : []), ...n.bun].map(b => `<p>${nb(b)}</p>`).join('') + `<a class="sen" href="${w >= 0 ? 'subsidiary-closing.html' : n.moto}"><span>${nb(w >= 0 ? NAGARE.okane.dai : n.dai)}</span></a>`;
   $('.g-soudan').href = n.saki; if (!hajime) live.textContent = `${y}。${A.map((p, i) => `${n.shigoto[i]}は${namae(p)}`).join('、')}。`;
 }
@@ -101,7 +96,7 @@ heyas.addEventListener('keydown', e => { const L = $$('.g-heya button', heyas), 
 gmado.addEventListener('click', () => { S.mado[S.nagare] = !(madoNoHeya() >= 0); egaku(); });
 $('.g-utsusu').addEventListener('click', async () => {
   const n = NAGARE[S.nagare], A = tan(), s = $('.g-utsushita'), bun = [`いまの分担（${n.na}）　${yobina()}`, ...A.map((p, i) => `${n.shigoto[i]}：${namae(p)}　次に確かめる人：${tsugi(i)}`), '', ...(madoNoHeya() >= 0 ? [MADO] : []), ...n.bun, SITE + n.moto].map(hira).join('\n');
-  try { await navigator.clipboard.writeText(bun); s.textContent = '写しました。'; } catch { const x = $('.g-moji'); x.hidden = false; x.value = bun; x.focus(); x.select(); s.textContent = '選択しました。写してお使いください。'; }
+  try { await navigator.clipboard.writeText(bun); s.textContent = 'コピーしました。'; } catch { const x = $('.g-moji'); x.hidden = false; x.value = bun; x.focus(); x.select(); s.textContent = '選択しました。コピーしてお使いください。'; }
 });
 
 // ---------------------------------------------------------------- お問い合わせ：書いた長さだけ、板のあいだが開く
@@ -115,5 +110,5 @@ function start(data) {
   egaku(true); aki(); const F = document.fonts ? document.fonts.ready : Promise.resolve(); let hajimeta = false, go = () => { if (hajimeta) return; hajimeta = true; m.I0 = hb.offsetLeft; hajimeru(); aki(); window.__ready = true; };
   F.then(go); setTimeout(go, 900);
 }
-window.__tick = (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) if (!owari && kaki && M) susumu(dt); }; window.__ma = { get t() { return t; }, mouichido };
+window.__tick = (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) if (!owari && kaki && M) susumu(dt); }; window.__ma = { get t() { return t; } };
 window.claude?.hot?.snapshot?.(() => ({ S })); if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});

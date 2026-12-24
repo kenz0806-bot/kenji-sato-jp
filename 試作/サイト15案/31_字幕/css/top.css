@@ -9,7 +9,7 @@
 .t-dai{font-weight:700;font-feature-settings:normal;letter-spacing:0;line-height:1;white-space:nowrap}
 .t-dai>*,.t-koe,.t-jimaku{position:absolute;left:calc(220*var(--u));pointer-events:auto}
 .t-mei{top:calc(114*var(--u));font-size:max(12px,calc(14*var(--u)));line-height:1.2;color:#E3E7E3}
-.t-kaki,.t-copy{margin:0;font-size:calc(100*var(--u));line-height:1;cursor:pointer}
+.t-kaki,.t-copy{margin:0;font-size:calc(100*var(--u));line-height:1}
 .t-kaki{top:calc(140*var(--u))}.t-copy{top:calc(252*var(--u))}
 .t-kaki,.t-copy,.t-jimaku{color:var(--ki);text-shadow:0 0 .42em rgba(255,222,140,.30),0 0 .06em rgba(9,13,12,.55);transition:color .08s linear,text-shadow .3s}
 .t-koe{top:calc(11*var(--u));font:600 max(15px,calc(20*var(--u)))/1.5 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;color:#C4CAC5;white-space:nowrap}
@@ -27,7 +27,7 @@
 .t-shita{position:relative;z-index:1;grid-area:2/1;padding:22px calc(48*var(--u)) 28px calc(220*var(--u));grid-template-columns:auto minmax(0,1fr);gap:0 calc(72*var(--u));align-items:start}
 .t-nani{display:contents}.t-nani>p{font-size:clamp(.8125rem,.97cqw,1rem);line-height:1.7;color:#C9CFCA}
 .t-soba{grid-area:1/1/3/2;max-width:none;font-size:clamp(.875rem,1.04cqw,1.125rem);line-height:1.85}.t-soba span{display:block;white-space:nowrap}
-.t-nani>p:first-child{grid-area:1/2}.t-nani ul{grid-area:2/2;gap:0 clamp(18px,2.1cqw,40px);font-size:clamp(1.0625rem,1.39cqw,1.625rem)}.t-nani ul+p{grid-area:3/2}
+.t-nani>p:first-child{grid-area:1/2}.t-nani ul{grid-area:2/2;gap:0 clamp(18px,2.1cqw,40px);font-size:clamp(1.0625rem,1.39cqw,1.625rem)}.t-nani ul+p{grid-area:3/2}.t-nani ul+p .nb{display:inline-block}
 .t-nani li a{text-decoration-color:rgba(245,246,243,.5)}.t-nani li a:hover{color:var(--ki);text-decoration-color:currentColor}
 .t-nani>.t-osu{grid-area:3/1/5/2;margin-top:10px;font-size:1rem;color:inherit}.t-osu .bo{--bo:#F5F6F3;--bo-ji:#0F1716;min-height:48px}.t-osu .bo:hover{background:var(--ki);color:#0F1716}.t-osu .bo2{min-height:48px}
 [data-p=index]:not([data-okutta],[data-menyu]) .a-soudan{background:none;color:inherit;box-shadow:inset 0 0 0 1px currentColor}[data-p=index]:not([data-okutta],[data-menyu]) .a-soudan:hover{background:#F5F6F3;color:#0F1716}
@@ -40,12 +40,12 @@
 .t-dai>*,.t-koe,.t-jimaku{left:calc(24*var(--u))}
 .t-koe{top:calc(13*var(--u));width:calc(342*var(--u));font-size:calc(16*var(--u));line-height:1.5;white-space:normal}
 .t-jimaku{top:calc(68*var(--u));font-size:calc(22*var(--u))}
-.t-mei{top:calc(112*var(--u));font-size:calc(12*var(--u))}
+.t-mei{top:calc(107*var(--u));font-size:calc(12*var(--u))}
 .t-kaki{top:calc(129*var(--u));font-size:calc(38*var(--u))}
 .t-copy{top:calc(171.5*var(--u));font-size:calc(57*var(--u));line-height:calc(66/57)}.t-copy .nb{display:block}
 .t-shita{grid-template-columns:minmax(0,1fr);padding:14px calc(24*var(--u)) 20px}
 .t-soba,.t-nani>p:first-child,.t-nani ul,.t-nani ul+p,.t-nani>.t-osu{grid-area:auto}
-.t-soba{font-size:.875rem;line-height:1.7}.t-soba span{display:inline;white-space:normal}.t-nani>p{font-size:.8125rem;line-height:1.6}.t-nani>p:first-child{margin-top:8px}.t-nani ul{font-size:1rem;gap:0 22px}.t-nani>.t-osu{margin-top:8px}
+.t-soba{font-size:.875rem;line-height:1.7;word-break:auto-phrase}.t-soba span{display:inline;white-space:normal}.t-nani>p{font-size:.8125rem;line-height:1.6}.t-nani>p:first-child{margin-top:8px}.t-nani ul{font-size:clamp(.8125rem,calc(15*var(--u)),.9375rem);gap:0 min(14px,calc(14*var(--u)))}.t-nani>.t-osu{margin-top:8px}
 }
 
 /* 業務3つ：黒い面の、下から3分の1の高さに、業務名と、その字幕 */

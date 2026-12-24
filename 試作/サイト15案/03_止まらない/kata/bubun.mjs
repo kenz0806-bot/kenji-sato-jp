@@ -39,7 +39,7 @@ export const menyu = (p, H) => {
 
 // トップに見えている字が、kotoba.mjs の言葉と同じかを確かめる。ちがえば、書き出しのときに知らせる
 const awaseru = () => {
-  const t = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ''), moji = x => x.replace(/<[^>]+>|\s+/g, '');
+  const t = readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ''), moji = x => x.replace(/<[^>]+>|&nbsp;|\s+/g, '');
   const h1 = (/<h1\b[\s\S]*?<\/h1>/.exec(t) || [''])[0], yomi = (/<h1\b[^>]*aria-label="([^"]*)"/.exec(t) || [])[1];
   const nai = [...(moji(h1).includes(kaki + tsuzuki) ? [] : [`h1 が「${kaki}${tsuzuki}」でない（いまは「${moji(h1)}」）`]), ...(yomi === undefined || yomi.includes(kaki + tsuzuki) ? [] : ['h1 の aria-label も同じ文にする']), ...uri.filter(u => !moji(t).includes(moji(u))).map(u => `「${u}」が見えない`)];
   if (nai.length) console.log(`  ！ トップの言葉が kata/kotoba.mjs とちがう：${nai.join('／')}`);

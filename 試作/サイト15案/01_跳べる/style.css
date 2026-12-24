@@ -84,7 +84,7 @@ html.tatsu .message{scroll-margin-top:calc(-1*(var(--bar) + var(--g)))}#kessan{s
 .ato,.contact h2,.owari p{font-weight:900;font-size:calc(var(--haba)*.0703);line-height:1.1;letter-spacing:-.035em;font-feature-settings:"palt";font-kerning:none;white-space:nowrap}
 .ato{margin-left:-.03em!important;transition:color var(--t6) var(--shizuka)}.ato wbr{display:none}.work .ato{grid-area:1/2/2/4}
 @media (min-width:901px){.work .ato{font-size:calc(var(--haba)*.066)}}
-.mada .ato{color:var(--sumi2);transition:none}
+.work.mada .ato{color:var(--sumi2);transition:none}
 .ato i,.contact h2 i{font-style:normal;display:inline-block}
 .wake{font-size:var(--j1);line-height:36px;font-weight:500;max-width:43em}.work .wake{grid-area:3/2/4/4;margin-top:var(--g)}
 /* 「いま」の1マス。底は、平らな網の線の上 */
@@ -98,8 +98,6 @@ html.tatsu .message{scroll-margin-top:calc(-1*(var(--bar) + var(--g)))}#kessan{s
 html:not(.js) .work .noru::after,html:not(.js) .contact form::after{content:"";grid-area:2/1/3/4;align-self:end;margin:0 calc(50% - 50vw) calc(var(--gyo)*3px);border-bottom:3px solid var(--ai)}html:not(.js) .contact form::after{grid-area:1/1}
 html[data-p="index"] .work .t-rei{grid-area:5/2/6/4;margin:16px 0 0;width:fit-content;max-width:100%}
 .work .t-rei-naka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:0 32px;width:100%;padding:24px 32px;margin-top:8px}
-/* 「いま」と同じ文なので、開く前の1行には題だけを見せる（読み上げには残す） */
-#example-control .t-rei-dai{position:absolute;left:-9999px;white-space:nowrap}#example-control .t-rei-fuda{display:inline;font-size:15px;font-weight:700}
 #main .t-rei-naka>*+*{margin-top:12px}#main .t-rei-naka>.t-rei-soudan{margin-top:0}
 .work .t-rei-michi{grid-column:1/-1}.work .t-rei-saki{grid-area:2/2/4/3}.work .t-rei-naka>.t-rei-soudan{grid-column:2}
 
@@ -139,7 +137,7 @@ section:is(.others,.samples,.flow,.notes) h2{font-size:var(--j6);line-height:cal
 /* ─────────── 代表 ─────────── */
 .about{display:grid;grid-template-columns:480px 1fr;gap:var(--m3);align-items:end;padding-block:var(--m6)!important}
 .about img{display:block;width:100%;height:auto}
-.about .vh{top:0;left:0}.tx .ato{font-size:calc(var(--haba)*.0525);line-height:1.2}.tx .wake{margin-top:24px}
+.about .vh{top:0;left:0}.tx .ato{font-size:calc(var(--haba)*.0525);line-height:1.2}.tx .wake{margin-top:24px!important}
 .say{grid-column:1/-1;font-weight:900;font-size:var(--j6);line-height:1.34;letter-spacing:-.02em;font-feature-settings:"palt"}
 .na{margin-top:calc(var(--g)*1.5)!important;display:flex;align-items:baseline;gap:20px}
 .na b{font-weight:900;font-size:var(--j3);line-height:40px}
@@ -173,7 +171,7 @@ section:is(.others,.samples,.flow,.notes) h2{font-size:var(--j6);line-height:cal
 @media (hover:hover){.toi:hover{background:var(--shu2)}}
 
 /* ─────────── いちばん下：上は全部空けて、網だけを細く残す ─────────── */
-.owari{position:relative;display:flex;align-items:flex-end;width:var(--haba);margin-inline:auto;height:calc(100vh - var(--tabs));height:calc(100svh - var(--tabs));padding-bottom:calc(var(--gyo)*3px)}
+.owari{position:relative;display:flex;align-items:flex-end;width:var(--haba);margin-inline:auto;padding-top:var(--m6);padding-bottom:calc(var(--gyo)*3px)}
 .owari p{position:relative;z-index:2;width:fit-content}
 html[data-p="index"] .o-naka{padding-top:var(--m3)}html[data-p="index"] .o-na{font-size:var(--j6)}
 
@@ -263,4 +261,5 @@ html[data-p="index"] .o-naka{padding-top:var(--m3)}html[data-p="index"] .o-na{fo
   #main :is(h2,h3),#main dd{line-height:1.4!important}.work{padding-block:8mm;break-inside:avoid}.work,.contact form{grid-template-rows:none!important}.ato{margin-bottom:4mm!important}.ima{width:auto!important;margin:4mm 0!important}.owari{height:auto!important;padding-block:10mm!important}.soba{position:static;transform:none;margin-top:4mm!important;white-space:normal}
   .auditor{background:none!important;color:#000!important;border-block:1px solid #000}.auditor .ku{color:#000}section:is(.others,.samples,.flow,.about,.notes,.contact){break-inside:avoid}
 }
+#main :is(.gyou a,.notes li b .nb,.t-rei-soudan a,.t-rei-saki .nb){text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.3em}
 #q::placeholder{font-size:1rem;font-weight:400;letter-spacing:.02em;color:currentColor;opacity:.7}

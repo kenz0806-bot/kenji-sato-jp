@@ -5,7 +5,7 @@
   function kyou() { return HG.hi(window.__kyou || new Date(Date.now() + 324e5).toISOString().slice(0, 10)); }      // 日本時間のきょう
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function dasu(m, dai, bun, okuru) { var k = q('.dg-kekka', m); k.innerHTML = '<strong>' + dai + '</strong>' + (bun || []).map(function (b) { return '<p>' + b + '</p>'; }).join(''); var a = q('.dg-okuru', m); if (a) a.setAttribute('data-okuru', okuru); }
-  function utsusu(t, b) { if (b.kari) return; var mae = b.textContent; function deru(x) { b.kari = 1; b.style.minWidth = b.offsetWidth + 'px'; b.textContent = x; setTimeout(function () { b.textContent = mae; b.kari = 0; }, 1800); } KS.utsusu(t).then(function () { deru('写しました'); }, function () { deru('写せませんでした'); }); }
+  function utsusu(t, b) { if (b.kari) return; var mae = b.textContent; function deru(x) { b.kari = 1; b.style.minWidth = b.offsetWidth + 'px'; b.textContent = x; setTimeout(function () { b.textContent = mae; b.kari = 0; }, 1800); } KS.utsusu(t).then(function () { deru('コピーしました'); }, function () { deru('コピーできませんでした'); }); }
   function ymd(y, m, x) { return HG.hi(y + '-' + m + '-' + x); } function matsujitsu(y, m) { return HG.hi((m === 12 ? y + 1 : y) + '-' + (m === 12 ? 1 : m + 1) + '-1') - 1; } function nen(n) { return HG.hizuke(n, { nen: 1, youbi: false }); }
   function ato(n) { var k = n - kyou(); return k > 0 ? 'きょうから、あと' + k.toLocaleString() + '日です。' : k === 0 ? 'きょうです。' : ''; }
   var iso = function (n) { return new Date(n * 864e5).toISOString().slice(0, 10); };

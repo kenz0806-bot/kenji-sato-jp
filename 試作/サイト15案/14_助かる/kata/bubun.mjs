@@ -39,9 +39,8 @@ export const menyu = (p, H) => {
 };
 
 export const ashi = (p, H) => {
-  const K = H.K.footer, T = [hirou(H, /京都市/), hirou(H, /公認会計士登録番号 \d+/), hirou(H, /[^\s"\\／>]+税理士会 所属/)].filter(Boolean), taba = ['index', ...H.KUMI.flatMap(k => k.p.map(x => x[0])), '404'].filter((n, i, a) => H.P[n] && a.indexOf(n) === i);
+  const K = H.K.footer, T = [hirou(H, /京都市/), hirou(H, /公認会計士登録番号 \d+/), hirou(H, /[^\s"\\／>]+税理士会 所属/)].filter(Boolean);
   return `<footer class="z">
-<div class="z-taba" aria-hidden="true">${taba.map(n => `<i data-p="${n}"${n === p.name ? ' class="ima"' : ''}></i>`).join('')}</div>
 <div class="z-naka">
 <div class="z-na"><p class="z-ja"><a href="index.html" data-p="index" aria-label="${K.logo.label}">${K.logo.ja}</a></p><p class="z-basho">${T.map(x => `<span class="nb">${x}</span>`).join(' ')}</p>${p.shurui === 'soudan' || p.name === 'index' ? '' : `<p class="z-soudan"><a href="contact.html" data-p="contact">${K.contact}</a></p>`}</div>
 <div class="z-retsu">${K.cols.map(c => `<div><p>${H.link(na(c), c.t, { ima: p.name })}</p><ul>${c.items.map(i => `<li><a href="${i.href}"${na(i) === p.name && !/#/.test(i.href) ? ' aria-current="page"' : ''}>${i.t}</a></li>`).join('')}</ul></div>`).join('')}</div>

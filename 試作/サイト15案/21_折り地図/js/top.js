@@ -17,11 +17,11 @@
   }
   erabu.addEventListener('change', erabinaosu);
   e.addEventListener('click', function (x) { var l = x.target.closest('[data-tsuki]'); if (l && l.getAttribute('data-tsuki') !== erabu.value) { erabu.value = l.getAttribute('data-tsuki'); erabinaosu(); } });
-  $('.n-utsusu').addEventListener('click', function () { var b = this.firstElementChild; KS.utsusu(ORI.nitteiBun(d), this).then(function (y) { if (y === false) return; b.textContent = '写しました'; setTimeout(function () { b.textContent = '日程を写す'; }, 1800); }); });
+  $('.n-utsusu').addEventListener('click', function () { var b = this.firstElementChild; KS.utsusu(ORI.nitteiBun(d), this).then(function (y) { if (y === false) return; b.textContent = 'コピーしました'; setTimeout(function () { b.textContent = '日程をコピー'; }, 1800); }); });
   suru();
 
   /* ---- 書く一文 ---- */
-  var q = $('#q'), qb = $('.t-utsusu'); if (q && qb) { qb.addEventListener('click', function () { var b = this.firstElementChild; KS.utsusu(D.querySelector('label[for=q]').textContent + q.value, q).then(function (y) { if (y === false) return; b.textContent = '写しました'; setTimeout(function () { b.textContent = '写す'; }, 1800); }); }); q.form.addEventListener('submit', function (x) { x.preventDefault(); $('.t-osu .osu').click(); }); }
+  var q = $('#q'), qb = $('.t-utsusu'); if (q && qb) { qb.addEventListener('click', function () { var b = this.firstElementChild; KS.utsusu(D.querySelector('label[for=q]').textContent + q.value, q).then(function (y) { if (y === false) return; b.textContent = 'コピーしました'; setTimeout(function () { b.textContent = 'コピー'; }, 1800); }); }); q.form.addEventListener('submit', function (x) { x.preventDefault(); $('.t-osu .osu').click(); }); }
 
   /* ---- 子会社の数：増やすと、包みが厚くなる。居場所も、引く回数も変わらない ---- */
   var sha = 4, ran = $('.maku-kazu'), KB = [].slice.call(D.querySelectorAll('.maku-kazu button'));
@@ -47,7 +47,7 @@
       var o = 1 - ORI.nameraka(.16, .5, Math.max(p, scrollY / R)); mon.style.opacity = o; mon.style.visibility = o <= 0 ? 'hidden' : ''; H.classList.toggle('susunda', p > .4); tsu.style.setProperty('--fuda', Math.max(0, 1 - p / .03).toFixed(2)); butai.style.setProperty('--kura', ORI.nameraka(.1, .8, p).toFixed(3));
     },
     owatta: function (p) { okuri = false; fuda(); },
-    shin: { hiita: function (p) { tameshi = null; okuri = false; scrollTo(0, Math.round(p * R)); }, hanashita: function (a) { okuru(a ? 1 : 0, 5); }, oshita: function () { okuru(S.p < .5 ? 1 : 0); }, oku: function (p) { okuru(p, 8); } }
+    shin: { hiita: function (p) { tameshi = null; okuri = false; scrollTo(0, Math.round(p * R)); }, hanashita: function (a) { okuru(a ? 1 : 0, 5); }, oshita: function () { if (S.p < .5) okuru(1); }, oku: function (p) { okuru(p, 8); } }
   });
   if (!S) { hira(); return; }
   function okuru(p, w) { tameshi = null; okuri = true; S.mokuhyou(p, w || (p ? 3.6 : 4.6)); tsu.setAttribute('aria-expanded', String(p > .5)); }
@@ -57,8 +57,8 @@
   addEventListener('scroll', function () { if (okuri || tsu.classList.contains('nigiri')) return; if (scrollY > 2) tameshi = null; if (!tameshi) S.mokuhyou(ORI.hasami(scrollY / R, 0, 1), 9.5); }, { passive: true });
   function hakaru() { R = innerHeight * 1.2; tsu.classList.add('ugoku'); if (S.hakaru() !== false) fuda(); ba.style.visibility = 'hidden'; }
   addEventListener('resize', function () { if (innerWidth === haba && semai()) return; var a = semai() !== (haba < 1200); haba = innerWidth; if (a) suru(); hakaru(); S.suru(); });
-  // 幕のあいだは、頭の帯を敷かない（紙が主役）
-  var owari = null; function obi() { var a = maku.getBoundingClientRect().bottom < 90; if (a !== owari) { owari = a; H.classList.toggle('makuato', a); } } addEventListener('scroll', obi, { passive: true }); obi();
+  // 幕のあいだは、頭の帯を敷かない（紙が主役）。紙が上へ動き始めたら、字が重ならないように、すぐ敷く
+  var owari = null; function obi() { var a = maku.getBoundingClientRect().bottom < innerHeight - 1; if (a !== owari) { owari = a; H.classList.toggle('makuato', a); } } addEventListener('scroll', obi, { passive: true }); obi();
   if ('IntersectionObserver' in W) new IntersectionObserver(function (E) { S.miseru(E[0].isIntersecting); }).observe(butai);
 
   /* ---- 幕開け：角がひとりでに少し引かれて、また静かにたたまれる（引けることが、見て分かる）。触ったら、すぐ譲る ---- */

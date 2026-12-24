@@ -62,7 +62,7 @@
     });
   };
   // どの布の糸も、横に引ける。途中で放すと戻る。引ききると抜けて、ひと呼吸おいて、次の1本が同じ道を通って入る。
-  // osu(段) があれば、押しただけの時に呼ぶ（触れた時の色も、ここで受け持つ）
+  // osu(段) があれば、押しただけの時に呼ぶ。乗せただけでは、何も動かさない
   KI.hikeru = function (n, osu) {
     var c = n.cv, m = null, v = 0;
     function kawari(D) { setTimeout(function () { if (D.nk && D.nk.p === 1 && n.D.indexOf(D) >= 0) n.ireru(D, { byou: KS.ugoki() ? 1.3 : .01 }).okiru(); }, 1000); }                   // 抜けた道へ、次の1本
@@ -70,7 +70,7 @@
     function basho(e) { return n.danNo(e.clientY - c.getBoundingClientRect().top); }
     c.addEventListener('pointerdown', function (e) { var i = basho(e); n.hiita = false; if (i < 0 || e.button) return; v = 0; m = { x: e.clientX, tx: e.clientX, tt: performance.now(), id: e.pointerId, D: n.D[i] }; });
     c.addEventListener('pointermove', function (e) {
-      if (!m) { if (osu && e.pointerType === 'mouse') { var i = basho(e); n.fureru(i >= 0 && !n.D[i].nk ? i : -1); n.okiru(); c.style.cursor = i >= 0 ? 'grab' : ''; } return; }
+      if (!m) { if (osu && e.pointerType === 'mouse') c.style.cursor = basho(e) >= 0 ? 'grab' : ''; return; }
       if (e.pointerId !== m.id) return; var dx = e.clientX - m.x, N = m.D.nk, t = performance.now();
       if (!n.te) { if (Math.abs(dx) < 8) return; n.hiita = true; if (N && N.p === 1) return; m.muki = N && N.p > 0 ? N.muki : dx > 0 ? 1 : -1; m.p = N ? N.p : 0; n.te = true; n.fureru(-1); c.style.cursor = 'grabbing'; if (c.setPointerCapture) c.setPointerCapture(m.id); }
       if (t > m.tt) { v = .6 * v + .4 * Math.max(0, (e.clientX - m.tx) * m.muki / n.W / (t - m.tt) * 1000); m.tx = e.clientX; m.tt = t; }
@@ -81,7 +81,7 @@
       if (n.te) { if (N.p > .45 || v > .8) n.nukikiru(D, m.muki, kagiru((1 - N.p) / Math.max(v, 1), .35, 1)); else n.nuku(D, { made: 0, byou: KS.ugoki() ? .7 : .01 }).okiru(); } else if (osu && e.type === 'pointerup') osu(D);
       n.te = false; m = null;
     }
-    c.addEventListener('pointerup', hanasu); c.addEventListener('pointercancel', hanasu); if (osu) c.addEventListener('pointerleave', function () { if (!m) { n.fureru(-1); n.okiru(); } });
+    c.addEventListener('pointerup', hanasu); c.addEventListener('pointercancel', hanasu);
   };
   // 段に触れた時の札。dare(段) → {t: 文, id: 行き先}
   KI.fuda = function (n, dare) {

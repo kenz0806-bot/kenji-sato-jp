@@ -129,14 +129,6 @@ function kabeKumu(aki) {                                                        
   kabe.forEach((k, i) => { k.hakaru(); if (aki) { k.isogu = true; } if (aki) ji.then(() => { k.kidou = true; MA.okosu(); }); else { const m = new IntersectionObserver(r => { if (r.some(e => e.isIntersecting)) { m.disconnect(); ji.then(() => { k.kidou = true; k.hayame = .45; k.t = 0; MA.okosu(); }); } }, { rootMargin: `0px 0px -${hosoi.matches ? i ? 8 : 26 : 34}% 0px` }); m.observe(k.el); } });      // 目の前に来てから開く
 }
 
-// ── 開いた行の、添える資料 ─────────────────────────
-const soe = $('#soe'), soeL = $('.soe-l'), aketa = new Map();
-d.addEventListener('ma:hiraku', e => {
-  const li = e.detail && e.detail.li; if (!li || aketa.has(li)) return; const b = $('.kb-gyo', li).textContent.trim(), s = $('.kb-shi', li).textContent.trim(); aketa.set(li, { b, s });
-  const l = tsukuru('li', '', soeL); tsukuru('b', '', l).textContent = s; tsukuru('span', '', l).textContent = b;
-});
-$('.soe-oshi button', soe).addEventListener('click', () => { const s = $('[role=status]', soe); KS.utsusu([...aketa.values()].map(x => `${x.s}（${x.b}）`).join('\n'), soeL).then(() => { s.textContent = '写しました。'; }, () => { s.textContent = '選んだ所を写してください。'; }); });
-
 // ── 行と行間の並び（実務支援・代表ノート・書く欄） ──────────────────
 // kumi [{ el 動かす箱, gyo 行の箱, moji 行の文, aida 行間の箱, naka その中身 }]
 class Narabi {
@@ -196,7 +188,7 @@ function kaku() {
   let m0 = 0, mx = 0;
   if (window.IntersectionObserver) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { ma.classList.add('mita'); o.disconnect(); } }, { threshold: .6 }).observe(ma);   // 見えたら、しるしの線が4回だけ点滅する
   const hiroge = () => {
-    const n = q.value.length, on = d.activeElement === q; q.style.height = 'auto'; q.style.height = '0px'; const naka = q.scrollHeight; q.style.height = ''; const G = hasami(Math.max(naka + 36, m0 * (n || on ? 1.18 : 1)), m0, mx);
+    const n = q.value.length, on = d.activeElement === q; q.style.paddingTop = '0px'; q.style.height = '0px'; const naka = q.scrollHeight; q.style.height = ''; const G = hasami(Math.max(naka + 36, m0 * (n || on ? 1.18 : 1)), m0, mx);
     q.style.paddingTop = px(Math.max(0, (G - naka) / 2)); N.G = [G, 0]; N.aki = 0; N.neru(); if (!MA.ugoki()) N.k.ochitsuku(); N.mada = true; MA.okosu();
   };
   naosu.push(() => { const W = f.clientWidth, sp = hosoi.matches; N.x.forEach(x => x.ji.hakaru(W)); m0 = sp ? 118 : 138; mx = sp ? 250 : 300; const a = W / N.x[0].ji.ws[0][0] * 100 / 1.5, b = Math.max(56, W / N.x[1].ji.ws[0][0] * 100 / 1.75), T = Math.round(a + b + m0); N.oku(T, [a * (1 + m0 / (a + b)), b * (1 + m0 / (a + b))], [Math.min(20, a * .5), Math.max(44, b * .3)], [m0, 0]); N.aki = 0; hiroge(); N.k.ochitsuku(); });
@@ -216,14 +208,11 @@ function rei() {
   naosu.push(() => { if (k.sp !== hosoi.matches) k.kumitate(); else if (k.W !== el.clientWidth || k._j !== j) { k._j = j; k.hakaru(); } });
 }
 
-// 上の「お問い合わせ」は、同じ言葉が画面に無いときだけ出す
-function annai() { const m = new Set(), io = new IntersectionObserver(r => { r.forEach(e => e.isIntersecting ? m.add(e.target) : m.delete(e.target)); root.classList.toggle('deta', !m.size); }, { rootMargin: '-60px 0px 0px' }); $$('.ha-oshi,.so-f,.ashi').forEach(e => io.observe(e)); }
-
 // 動かない小さな壁（成果物の例）。行の高さは CSS
 $$('.mi-ka b').forEach(b => MA.hira(b, [b.textContent.trim()]));
 
 // ── はじめる ─────────────────────────────────
-kabeKumu(location.hash && location.hash !== '#top' || scrollY > innerHeight * .6); butai(); rei(); nooto(); kaku(); annai();
+kabeKumu(location.hash && location.hash !== '#top' || scrollY > innerHeight * .6); butai(); rei(); nooto(); kaku();
 const zenbu = () => { if (katachi !== (hosoi.matches ? 's' : 'h')) kabeKumu(true); else kabe.forEach(k => { if (k.el.clientWidth !== k.W || k.jiban !== kabe.jiban || !hosoi.matches && k.vh !== innerHeight) { k.jiban = kabe.jiban; k.vh = innerHeight; k.hakaru(); } }); naosu.forEach(f => f()); };
 d.addEventListener('ma:ji', () => { kabe.jiban = (kabe.jiban || 0) + 1; }); d.addEventListener('ma:naoshita', zenbu); if (daimei) naosu.push(() => { daimei.hakaru(); daimei.okuru(); }); naosu.forEach(f => f()); MA.naosu();
 kabe9.removeAttribute('data-matsu'); (d.fonts ? d.fonts.ready : Promise.resolve()).then(() => setTimeout(() => { window.__ready = true; }, 80));

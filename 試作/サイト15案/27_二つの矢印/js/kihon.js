@@ -115,7 +115,7 @@
     if (y) T.iku(y);
   };
   function tomatta() { clearTimeout(nemuru); nemuru = setTimeout(KI.tonari, 300); }
-  function hanare(on) { if (!T) return; if (on) T.hanareru(); else { T.modoru(); KI.tonari(); } root.toggleAttribute('data-hanare', on); KS.shimau('hanare', !!on); $$('[data-hanare]').forEach(function (b) { if (b.tagName === 'BUTTON') { b.textContent = on ? 'となりに戻ってもらう' : '少し離れてもらう'; b.setAttribute('aria-pressed', String(on)); } }); }
+  function hanare(on) { if (!T) return; if (on) T.hanareru(); else { T.modoru(); KI.tonari(); } root.toggleAttribute('data-hanare', on); KS.shimau('hanare', !!on); $$('[data-hanare]').forEach(function (b) { if (b.tagName === 'BUTTON') { b.textContent = on ? '矢印の案内を出す' : '矢印の案内を止める'; b.setAttribute('aria-pressed', String(on)); } }); }
   KI.hanare = hanare;
 
   // ── 入力欄 ──

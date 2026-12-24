@@ -16,7 +16,7 @@ const NAV = [['services', '業務内容'], ['about', '事務所について'], [
 
 // トップに見えている字が、kotoba.mjs の言葉と同じかを確かめる。ちがえば、書き出しのときに知らせる
 function awaseru() {
-  const moji = x => x.replace(/<[^>]+>|\s+/g, ''), t = moji(fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ''));
+  const moji = x => x.replace(/<[^>]+>|&nbsp;|\s+/g, ''), t = moji(fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8').replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, ''));
   const nai = TOP.filter(s => !t.includes(moji(s))); if (nai.length) console.log(`  × トップの言葉が kata/kotoba.mjs とちがう：${nai.join('／')}`);
 }
 
@@ -30,7 +30,7 @@ export function atama(p, H) {
 ${NAV.map(([n, t]) => `<li>${H.link(n, t, { at: { 'aria-current': n === p.name ? 'page' : n === o ? 'true' : undefined } })}</li>`).join('\n')}
 </ul></nav>
 ${top ? '' : `<p class="at-ima" aria-hidden="true"><span class="at-mae">${oya(p) === '佐藤健司公認会計士事務所' ? '' : oya(p)}</span>${chiisaiTen}<span class="at-ato">${H.esc(p.mijikai)}</span></p>`}
-<a class="at-zen" href="#menyu" role="button" aria-expanded="false" aria-controls="menyu"><span class="az-a">全ページ</span><span class="az-b">閉じる</span></a>
+<a class="at-zen" href="#menyu" role="button" aria-expanded="false" aria-controls="menyu"><span class="az-a">メニュー</span><span class="az-b">閉じる</span></a>
 <a class="at-sou" href="contact.html#form"${soudan ? ' aria-current="page"' : ''}>お問い合わせ</a>
 </header>
 <span class="susumi" aria-hidden="true">${chiisaiTen}</span>`;

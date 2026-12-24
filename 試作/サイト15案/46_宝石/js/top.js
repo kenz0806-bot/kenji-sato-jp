@@ -10,7 +10,7 @@
     // 境目：名前・列・下へ動かしたときの仕訳・上へ動かしたときの仕訳
     const S = [['流動資産と固定資産の境目', 0, '（借）現金預金　（貸）土地', '（借）機械装置　（貸）現金預金'], ['流動負債と固定負債の境目', 1, '（借）長期借入金　（貸）1年内返済予定の長期借入金', '（借）短期借入金　（貸）長期借入金'], ['固定負債と純資産の境目', 1, '（借）退職給付費用　（貸）退職給付引当金', '（借）新株予約権付社債　（貸）資本金'], ['いちばん上のふち', 2, '（借）買掛金　（貸）現金預金', '（借）商品　（貸）買掛金'], ['いちばん下のふち', 2, '（借）売掛金　（貸）売上高', '（借）給料手当　（貸）現金預金']]
       .map(([na, r, shita, ue]) => ({ na, r, bun: [shita, ue], e: mei('div', 'h-sakai', { role: 'slider', tabindex: 0, 'aria-orientation': 'vertical', 'aria-label': na, 'data-r': r }), p: 0, v: 0, g: 0 }));
-    const shiwake = mei('p', 'h-shiwake', { 'aria-live': 'polite' }); for (const s of S) waku.append(s.e); waku.append(shiwake);
+    const shiwake = mei('p', 'h-shiwake', { 'aria-live': 'polite' }); for (const s of S) waku.append(s.e); const soe = mei('p', 'h-soe'); soe.textContent = '境目を引くと、色の割合が変わります。'; waku.append(shiwake, soe);
     // 境目を d だけ動かす（下へが正）。どの石も8%より小さくしない。動いたぶんを返す
     const ZEN = I.ZEN, SAI = .08, ugokasu = (j, d) => {
       const v = K.v, T = K.zentai(), m = Math.ceil(T * SAI), ku = (lo, hi) => { d = Math.round(kiru(d, Math.min(0, lo), Math.max(0, hi))) || 0; };
@@ -35,13 +35,12 @@
       const P = {}; for (const L of [['ca', 'fa'], ['cl', 'fl', 'eq']]) { let a = 100; for (const n of L) a -= P[n] = Math.floor(v[n] / zentai * 100); for (const n of [...L].sort((i, j) => v[j] / zentai * 100 % 1 - v[i] / zentai * 100 % 1).slice(0, a)) P[n]++; }
       const T = [[P.fa, `流動資産${P.ca}%、固定資産${P.fa}%`], [P.fl, `流動負債${P.cl}%、固定負債${P.fl}%`], [P.eq, `固定負債${P.fl}%、純資産${P.eq}%`], [zen, `左右とも${zen}`], [200 - zen, `左右とも${zen}`]];
       S.forEach((s, i) => { s.e.style.transform = `translateY(${(y[i] - k.k.y).toFixed(1)}px)`; if (s.t !== T[i][1]) { s.t = T[i][1]; s.e.setAttribute('aria-valuemin', 0); s.e.setAttribute('aria-valuemax', 200); s.e.setAttribute('aria-valuenow', T[i][0]); s.e.setAttribute('aria-valuetext', T[i][1]); } });
-      shiwake.style.transform = `translateY(${(k.y1 - k.k.y + (YOKO.matches ? 12 : 3)).toFixed(1)}px)`;
+      soe.style.transform = shiwake.style.transform = `translateY(${(k.y1 - k.k.y + (YOKO.matches ? 12 : 3)).toFixed(1)}px)`;
     }; K.egaku(true);
     // 光は、指やマウスのある方に
     const hikaru = (x, y) => { if (!ugoki() || S.some(s => s.tsukami) || K.shigoto.has('ha')) return; const r = waku.getBoundingClientRect(); K.hikari(kiru((x - r.left - r.width / 2) / (r.width * .72), -1.5, 1.5), kiru((y - r.top - r.height / 2) / (r.height * .72), -1.5, 1.5)); };
     hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') hikaru(e.clientX, e.clientY); }); hero.addEventListener('pointerleave', () => ugoki() && K.hikari(.84, -.54));
     waku.addEventListener('touchmove', e => hikaru(e.touches[0].clientX, e.touches[0].clientY), { passive: true }); waku.addEventListener('touchstart', e => hikaru(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
-    let moto = null; if (matchMedia('(pointer:coarse)').matches && !(window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission)) addEventListener('deviceorientation', e => { if (e.gamma == null || !K.mie || !ugoki()) return; moto ||= [e.gamma, e.beta]; const x = kiru((e.gamma - moto[0]) / 24, -1, 1), y = kiru((e.beta - moto[1]) / 24, -1, 1); if (Math.hypot(.84 + x - K.ht[0], -.54 + y - K.ht[1]) > .05 && !K.shigoto.has('ha') && !K.shigoto.has('to')) K.hikari(.84 + x, -.54 + y); });
     // すべり込み → そろう → 光る → 色が落ちる
     const HAIRI = YOKO.matches ? [['shita', .2, .92], ['shita', .52, .86], null, ['ue', .34, .8], ['migi', .46, .84], ['shita', .6, .9]] : [['hidari', .2, .86], ['hidari', .44, .86], null, ['migi', .3, .84], ['migi', .46, .84], ['migi', .6, .9]];
     const owari = () => { K.shigoto.clear(); K.zure = K.zure.map(() => [0, 0]); K.aka = K.otosu = K.nobi = 1; K.obi = [-3, .2, 0]; K.egaku(true); };

@@ -24,7 +24,7 @@
   function utsusu() {
     $$('[data-utsusu]').forEach(function (b) {
       var moto = b.textContent; b.hidden = false;
-      b.addEventListener('click', function () { var e = $(b.getAttribute('data-utsusu')); if (!e) return; KS.utsusu(e.textContent.trim(), e).then(function () { b.textContent = '写しました'; }, function () { b.textContent = '文を選びました'; }).then(function () { setTimeout(function () { b.textContent = moto; }, 2200); }); });
+      b.addEventListener('click', function () { var e = $(b.getAttribute('data-utsusu')); if (!e) return; KS.utsusu(e.textContent.trim(), e).then(function () { b.textContent = 'コピーしました'; }, function () { b.textContent = '文を選びました'; }).then(function () { setTimeout(function () { b.textContent = moto; }, 2200); }); });
     });
   }
 

@@ -9,7 +9,7 @@
   W.Sora = { hajime: hajime }; W.__tick = function (dt, k) { if (W.Ten) Ten.tick(dt, k); };
   var E = Q('.sora[data-sora]'), sora = E[0] ? hajime(E[0]) : null;
   // 2つめからの空は、近づいてから始める
-  if (E.length > 1) { var ioS = new IntersectionObserver(function (L) { L.forEach(function (x) { if (x.isIntersecting) { ioS.unobserve(x.target); hajime(x.target); } }); }, { rootMargin: '30% 0px' }); E.slice(1).forEach(function (x) { ioS.observe(x); }); }
+  if (E.length > 1) { var ioS = new IntersectionObserver(function (L) { L.forEach(function (x) { if (x.isIntersecting) { ioS.unobserve(x.target); hajime(x.target); } }); }, { rootMargin: '100% 0px' }); E.slice(1).forEach(function (x) { ioS.observe(x); }); }
   if (R.getAttribute('data-shurui') !== 'top') { if (sora) sora.deki.then(function () { W.__ready = true; }, function () { W.__ready = true; }); else W.__ready = true; }
 
   // ── 送り：頭が縮む・いまの高さ ──
@@ -23,7 +23,7 @@
   if (W.ResizeObserver) new ResizeObserver(hakaru).observe(D.body); hakaru(); okuri();
   // 目盛りの上の小さな物
   var hito = q('.me-hito'), koko = 0, HAYA = (W.Ten ? Ten.HAYA : .045) * Math.min(W.innerHeight, W.innerWidth * .66);
-  if (hito) setInterval(function () { if (D.hidden || !ugoki() || W.__manual) return; koko = Math.min(mP, koko + HAYA * .5); hito.style.transform = 'translateY(' + (koko / mP * mM).toFixed(1) + 'px)'; W.__koko = koko; }, 500);
+  if (hito) setInterval(function () { if (D.hidden || !ugoki() || W.__manual) return; koko = Math.min(mP, koko + HAYA * .5); hito.style.transform = 'translateY(' + (koko / mP * mM).toFixed(1) + 'px)'; }, 500);
 
   // ── メニュー（上から下りる幕） ──
   var n = q('#menyu'), h = q('.a-hiraku'), ji = q('.a-hiraku span'), aketa = false, soto = Q('main,.z,.me,.a-na,.a-nav');
@@ -46,7 +46,7 @@
   Q('a[href="#top"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); if (sora && sora.noboru) sora.noboru(); W.scrollTo({ top: 0, behavior: ugoki() ? 'smooth' : 'auto' }); q('.a-na a').focus({ preventScroll: true }); }); });
 
   // ── ページの移り方：高さの差だけ、上か下へ流れる ──
-  var T = {}; Q('#menyu a[data-p]').forEach(function (a) { var m = q('.n-m', a); if (m) T[a.getAttribute('data-p')] = +(m.textContent.replace(/,/g, '') || 0); });
+  var T = {}; Q('#menyu a[data-p]').forEach(function (a) { var m = a.getAttribute('data-m'); if (m !== null) T[a.getAttribute('data-p')] = +m; });
   function kimeru(muki, byou) { R.style.setProperty('--muki', muki); R.style.setProperty('--ido', byou + 's'); }
   try { var j = JSON.parse(sessionStorage.getItem('ten-ido') || 'null'); if (j) { sessionStorage.removeItem('ten-ido'); kimeru(j[0], j[1]); } } catch (e) {}
   D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-p]'); if (!a || e.metaKey || e.ctrlKey || a.target) return; var x = T[R.getAttribute('data-p')], y = T[a.getAttribute('data-p')]; if (y === undefined) y = 0; if (x === undefined) x = 8421; var sa = x - y, b = +(.25 + .25 * Math.min(1, Math.abs(sa) / 8421)).toFixed(2); kimeru(sa >= 0 ? 1 : -1, b); try { sessionStorage.setItem('ten-ido', JSON.stringify([sa >= 0 ? 1 : -1, b])); } catch (x2) {} });

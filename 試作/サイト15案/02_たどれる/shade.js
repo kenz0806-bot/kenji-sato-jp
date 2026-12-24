@@ -136,6 +136,7 @@ void main(){
   c=vec3(.010,.011,.013)+pool*vec3(.085,.09,.102)*mix(1.,mix(1.,.30,inS),m);
   c+=slope*smoothstep(.1,.95,dot(rd,uKey))*vec3(.92,.95,1.)*(.35+.65*pool);
   c-=slope*max(-dot(rd,uKey),0.)*.06;
+  c+=m*vec3(.28,.30,.34);                                          // 彫った字の内側を、まわりの壁より明るく
 #else
   float s=shadow(p); vec2 q=p-uPool.xy; float pool=exp(-dot(q,q)/(uPool.z*uPool.z));
   #if TONE==0

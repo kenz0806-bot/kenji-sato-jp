@@ -29,7 +29,7 @@ body { margin: 0; background: var(--kami); color: var(--sumi); font: 400 17px/1.
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; border: 0 }
 ul, ol { list-style: none }
 h1, h2, h3, h4 { font-weight: 300; line-height: 1.35; font-feature-settings: "palt"; text-wrap: balance; word-break: auto-phrase }
-p, li, dd { text-wrap: pretty }
+p, li, dd { text-wrap: pretty; word-break: auto-phrase }
 img, svg { max-width: 100%; height: auto; vertical-align: middle }
 button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit }
 button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation }
@@ -342,7 +342,7 @@ main.m:not(:has(> .d-mokuji)) > :is(.d-kanren, .d-cta, .d-tsugi) { grid-column: 
 .d-tsugi .s-dai, .d-tsugi strong { display: block; font-size: 22px; font-weight: 300 }
 
 /* いまいる所：右の端の折り図。面＝節。kihon.js が作る */
-.orizu { position: fixed; z-index: 20; right: 20px; top: 50%; width: 44px; transform: translateY(-50%) }
+.orizu { display: none; position: fixed; z-index: 20; right: 20px; top: 50%; width: 44px; transform: translateY(-50%) }
 .orizu svg { display: block; width: 44px; height: auto; overflow: visible }
 .orizu path { stroke: var(--enji-aka); stroke-width: .8; fill: var(--ura); transition: fill var(--chu) }
 .orizu .mada { fill: #fff }
@@ -352,9 +352,10 @@ main.m:not(:has(> .d-mokuji)) > :is(.d-kanren, .d-cta, .d-tsugi) { grid-column: 
 
 /* ---- ご相談の例（トップ） ---- */
 .t-rei > summary { padding: 14px 40px 14px 0; display: flex; gap: 12px; align-items: baseline; font-size: 15px; line-height: 1.7 }
+.t-rei-dai .nb { text-decoration: underline 1px rgba(100, 29, 53, .34); text-underline-offset: .35em } .t-rei-saki .nb { display: inline }
 .t-rei-naka { padding: 0 0 24px; font-size: 16px }
 .t-rei-naka > * + * { margin-top: 1em }
-.t-rei-michi { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--sumi2) }
+.t-rei-michi { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; color: var(--sumi2) } .t-rei-michi span + span::before { content: "→"; margin-right: 12px }
 .t-rei-saki > li { padding: 4px 0 }
 .t-rei-soudan { padding: 16px 20px; background: var(--ura-usu); font-size: 15px }
 
@@ -438,7 +439,7 @@ html:not(.js) :is(.menyu-toji, .sagasu) { display: none }
 .js .menyu-naka { min-height: 100%; padding: 20px var(--yo) 40px; position: relative }
 .js .menyu .sagasu { display: grid; grid-template-columns: max-content minmax(0, calc(5 * var(--w))) 1fr; gap: 0 20px; align-items: center; max-width: calc(100% - 100px); margin-bottom: 28px }
 .js .menyu .sagasu .sagasu-kazu { align-self: center; padding-top: 6px }
-.js .menyu-toji { position: absolute; right: var(--yo); top: 30px; min-height: 44px; font-size: 14px; border-bottom: 1px solid rgba(255, 255, 255, .5) }
+.js .menyu-toji { position: absolute; right: var(--yo); top: 30px; min-height: 44px; font-size: 14px; text-decoration: underline 1px rgba(255, 255, 255, .5); text-underline-offset: .35em }
 .js .menyu-chizu { display: block; position: relative; margin: 0 auto; perspective-origin: 50% 40% }
 .js .menyu-chizu li { position: absolute; transform-origin: 0 0; backface-visibility: visible; will-change: transform; background: var(--enji-omo) }
 .js .menyu-chizu.tomatta li { will-change: auto }
@@ -472,8 +473,8 @@ html:not(.js) :is(.menyu-toji, .sagasu) { display: none }
 .ashi-saki { display: flex; flex-wrap: wrap; gap: 0 30px; margin: 30px 0 24px }
 .ashi-saki a { display: flex; align-items: center; min-height: 44px }
 .ashi-soko { display: flex; flex-wrap: wrap; gap: 6px 30px; align-items: center; font-size: 14px }
-.tomeru { min-height: 44px; border-bottom: 1px solid rgba(255, 255, 255, .5); font-size: 14px }
-.tomeru[data-tometa] { background: #fff; color: var(--enji); padding: 0 12px }
+.tomeru { min-height: 44px; text-decoration: underline 1px rgba(255, 255, 255, .5); text-underline-offset: .35em; font-size: 14px }
+.tomeru[data-tometa] { background: #fff; color: var(--enji); padding: 0 12px; text-decoration-color: rgba(100, 29, 53, .34) }
 .ue { position: absolute; right: 0; bottom: -60px; width: 96px; height: 96px; background-image: none !important }
 .ue i { --kado: 60px; position: absolute; right: 0; bottom: 0; width: var(--kado); height: var(--kado); background: linear-gradient(135deg, #fff 0, var(--ura) 26%, #b98a99 49%, var(--kami) 50.5%); transition: --kado var(--chu) var(--haru); box-shadow: -5px -5px 14px rgba(38, 3, 15, .35) }
 @media (hover: hover) { .ue:hover i { --kado: 88px } }

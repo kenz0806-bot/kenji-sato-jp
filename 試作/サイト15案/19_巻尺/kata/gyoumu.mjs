@@ -42,7 +42,7 @@ const ATAMA = {
     const gyo = (i, k) => { const n = i.href.replace(/\.html.*/, ''), f = H.P[n].fun * 4; return `<li style="--n:${f};--i:${k}"><a href="${i.href}"><span class="sv-ima">${H.nb(i.cols[0].v)}</span><span class="sv-hg">${gi({ haba: 4, made: f, kazoe: 4, bai: 4, tane: n, usui: 1 })}<strong class="sv-dai">${i.title}</strong><i class="sv-tsume" aria-hidden="true"></i><span class="sv-fun">約${H.P[n].fun}分</span></span><span class="sv-saki">${H.nb(i.cols[2].v)}</span><span class="sv-sato">${H.nb(i.cols[1].v)}</span></a></li>`; };
     return atama(p, H, 'ima', `${na(p, H)}<p class="sv-kotoba">${H.dai(z.html, z.kire)}</p>
 <div class="sv"><p class="sv-kashira">${c.head.map(h => `<span>${h.t}</span>`).join('')}</p><ol>${c.items.map(gyo).join('\n')}</ol></div>`,
-      `<div class="d-lead">${H.blocks(p.hero.lead.filter(b => b.role === 'lead'))}<p class="b-chu">鋼の長さは、そのページを読み終わるまでの時間です。</p></div>${H.block(p.hero.lead.find(b => b.type === 'person'))}`);
+      `<div class="d-lead">${H.blocks(p.hero.lead.filter(b => b.role === 'lead'))}<p class="b-chu">巻尺の長さは、そのページを読み終わるまでの時間の目安です。</p></div>${H.block(p.hero.lead.find(b => b.type === 'person'))}`);
   },
   // 決算・開示：5つの支援のたびに、手元に残る紙が1枚ずつ、鋼の上に立つ
   'closing-improvement'(p, H) {
@@ -188,7 +188,7 @@ const basho = p => { let z; for (const s of p.sections) z = z || sagasu(s, b => 
 const hashi = (i, H, g) => `<li><p class="bs-moji"><strong>${i.title}</strong><span>${H.nb(i.sub)}</span></p><div class="bs-hg">${g}<b class="bs-tag">${i.tag || ''}</b></div></li>`;
 
 // ── 道具。見本が入った状態で始まり、結果はそのまま相談の一文になる ─────────────
-const saigo = (ask, t = 'この結果を、お問い合わせに書く') => `<p class="dg-saki"><a class="b-osu" href="contact.html${ask}" data-okuru="">${t}</a><button class="f-utsusu" type="button" data-dg-utsusu>結果を写す</button></p>`;
+const saigo = (ask, t = 'この結果を、お問い合わせに書く') => `<p class="dg-saki"><a class="b-osu" href="contact.html${ask}" data-okuru="">${t}</a><button class="f-utsusu" type="button" data-dg-utsusu>結果をコピー</button></p>`;
 const waku = (id, dai, setsu, naka, cls = '', f = 'shiraberu') => `<section class="dg dg-${id}${cls}" id="${id}" data-dg="${id}" aria-labelledby="${id}-d"><h3 class="dg-dai" id="${id}-d">${dai}</h3><p class="dg-setsu">${setsu}</p>${naka}</section><script src="js/gyoumu-${f}.js" defer></script>`;
 const DOUGU = {
   // 決算：3つの数字を、鋼の先で見くらべる。ずれた所から、確かめる順番が決まる
@@ -243,7 +243,7 @@ const mitsukeru = (x, id) => { if (!x || typeof x !== 'object') return null; if 
 const yomuNaga = (href, H) => { const m = /^([a-z0-9-]+)\.html(?:#(.+))?$/.exec(href), q = m && m[1] !== 'contact' && H.P[m[1]]; if (!q) return 0; const x = m[2] ? mitsukeru(q.sections, m[2]) : null; return Math.max(1, Math.round((x ? jisuu(x) : q.jisuu) / 150)); };
 const yn = n => `<span class="yn" style="--n:${n}"><b>${n < 3 ? n * 15 + '秒' : `約${Math.max(1, Math.round(n / 4))}分`}</b></span>`;
 const tasuYn = (h, H) => h.replace(/(<a href="([^"]+)"[^>]*>)(<span class="s-dai">[\s\S]*?<\/span>)(?=<span class="s-soe"|<\/a>)/g, (m, a, href, d) => { const n = yomuNaga(href, H); return n ? a + d + yn(n) : m; });
-const YS = '<p class="yn-setsu">鋼の長さは、読み終わるまでの時間です。</p>';
+const YS = '<p class="yn-setsu">巻尺の長さは、読み終わるまでの時間の目安です。</p>';
 const kanren = (p, H) => tasuYn(H.kanren(p).replace('class="d-kanren"', 'class="d-kanren y2 hiroi"').replace('</h2>', '</h2>' + YS), H);
 
 // ── 節の見せ方 ─────────────────────────────

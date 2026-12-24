@@ -32,7 +32,7 @@
     });
   }
 
-  /* 2　200件の点。鳴った数と見逃した数は、いまの線で毎回かぞえる */
+  /* 2　200件の点。確かめる数と見逃した数は、いまの線で毎回かぞえる */
   const z2 = D.querySelector('[data-wz=ten]'); if (z2) {
     const men = z2.querySelector('.wz-men'), T = men.dataset.ten.split(';').map((q, i) => { const [y, x, g] = q.split(',').map(Number); return { y: y / 1000, x: x / 1000, g, b: (i + .5) / 200, i }; }), p = c => men.querySelector('.' + c), tsu = p('wz-tsumamu'), [naru, minu] = z2.querySelectorAll('.wz-kazu b'), mou = z2.querySelector('.wz-mou'), iu = p('wz-iu'), wakatta = new Set();
     let futatsu = false, X = 0, L = .62, X1 = 0, L1 = .62, u = 0, u1 = 0;
@@ -40,7 +40,7 @@
     const egaku = () => {
       const na = t => t.y > L && (X <= .001 || t.x > X), A = T.filter(na), G = T.filter(t => t.g && !na(t)), W = T.filter(t => wakatta.has(t) || (futatsu && t.g && u > .8)); p('wz-p1').setAttribute('d', d(A)); p('wz-p0').setAttribute('d', d(T.filter(t => !na(t)))); for (const c of ['wz-w1', 'wz-w2', 'wz-w3']) p(c).setAttribute('d', d(W.filter(t => t.g)));
       p('wz-sen').setAttribute('d', X > .001 ? `M${X * 1000} 0V${1000 - L * 1000}H1000` : `M0 ${1000 - L * 1000}H1000`); tsu.style.left = (futatsu ? X * 100 : 94) + '%'; tsu.style.top = 100 - L * 100 + '%'; if (naru.textContent !== String(A.length)) naru.textContent = A.length; if (minu.textContent !== String(G.length)) minu.textContent = G.length;
-      tsu.setAttribute('aria-valuenow', Math.round(L * 100)); tsu.setAttribute('aria-valuetext', `鳴った${A.length}回、見逃した${G.length}件`);
+      tsu.setAttribute('aria-valuenow', Math.round(L * 100)); tsu.setAttribute('aria-valuetext', `確かめる${A.length}件、見逃した${G.length}件`);
     };
     const susumu = mawasu(s => { X = nobiru(8, X, X1, s); L = nobiru(14, L, L1, s); if (Math.abs(L - L1) < .0015) L = L1; if (Math.abs(X - X1) < .0015) X = X1; u += hasamu(-s / 1.1, s / 1.1, u1 - u); egaku(); return X !== X1 || L !== L1 || Math.abs(u - u1) > .0005; });
     const kawaru = () => { if (ugoku()) susumu(); else { X = X1; L = L1; u = u1; egaku(); } };

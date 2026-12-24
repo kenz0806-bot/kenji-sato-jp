@@ -40,6 +40,6 @@
   kumi(); sp.addEventListener('change', kumi);
   function tobu() { var m = /^#task-(\d+)$/.exec(location.hash); if (!m || !M[m[1]]) return; var r = M[m[1]]; if (r.hidden) { F[0].checked = true; S.value = ''; miseru(); } if (r._b === r.parentNode) hiraku(r._b, true); erabu(+m[1]); r.scrollIntoView({ block: 'center' }); }
   addEventListener('hashchange', tobu); T.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#task-"]'); if (a && a.hash === location.hash) setTimeout(tobu, 0); });
-  var u = d.querySelector('[data-nt-utsusu]'), um = u.textContent; u.addEventListener('click', function () { KS.utsusu(utsu, km).then(function () { u.textContent = '写しました'; }, function () { u.textContent = '選んだ状態にしました'; }).then(function () { setTimeout(function () { u.textContent = um; }, 2200); }); });
+  var u = d.querySelector('[data-nt-utsusu]'), um = u.textContent; u.addEventListener('click', function () { KS.utsusu(utsu, km).then(function () { u.textContent = 'コピーしました'; }, function () { u.textContent = '選んだ状態にしました'; }).then(function () { setTimeout(function () { u.textContent = um; }, 2200); }); });
   miseru(); erabu(moto); tobu();
 })();

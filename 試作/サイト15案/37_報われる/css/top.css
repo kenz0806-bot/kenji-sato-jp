@@ -45,7 +45,8 @@
   .t-nani ul{position:absolute;left:calc(var(--hi) + .4128 * var(--H) + 18px);top:calc(var(--ue) + 2px);display:block;font-size:16px}
   .t-nani .nb{display:inline-block}.t-nani .t-osu{margin-top:12px}.t-osu>a{min-height:50px}
 }
-@media(max-width:560px){.t-hero{--hi:20px}}
+/* スマホ：お問い合わせのボタンまで、最初の画面に入れる */
+@media(max-width:560px){.t-hero{--hi:20px;--H:clamp(240px,calc(100svh - var(--ue) - 112 * var(--k) - 274px),92vw)}}
 
 /* 業務3つ。黄の柱に、大きな数字 */
 #works{padding-left:0;counter-reset:waza}#works>h2,#works>.t-hoka{padding-left:var(--x)}
@@ -62,6 +63,8 @@
   #works .t-waza>div{padding:26px 0 56px var(--x)}
 }
 .t-futatsu b{text-wrap:balance;word-break:auto-phrase}
+/* 成果物と記事の説明を、語の途中で折らない */
+.t-futatsu a{word-break:auto-phrase}
 @media print{.t-hero{--e-men:#fff;--e-ji:#000}}
 
 /* 語の途中で折らず、読点で折る */

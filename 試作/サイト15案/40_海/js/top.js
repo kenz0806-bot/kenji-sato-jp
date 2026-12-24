@@ -23,7 +23,7 @@
   const tokoro = (m, s) => { const o = m.o; let a = 0, b = o.length - 1; s = seigen(s, 0, m.L); while (b - a > 1) { const c = a + b >> 1; o[c][2] <= s ? a = c : b = c; } const d = o[b][2] - o[a][2] || 1, t = (s - o[a][2]) / d; return [o[a][0] + (o[b][0] - o[a][0]) * t, o[a][1] + (o[b][1] - o[a][1]) * t, atan2(o[b][1] - o[a][1], o[b][0] - o[a][0])]; };
 
   // 文のある所（船は、ここへは入らない）
-  let bun = [], yoke = [], ana = null, x1v = 0;
+  let bun = [], yoke = [], ana = null, kabe = null, x1v = 0;
   function hakaru() {
     const h = hero.getBoundingClientRect(); W = h.width; H = h.height; const sp = W < 700;
     const waku = (e, m) => { const q = D.createRange(); q.selectNodeContents($(e)); const r = q.getBoundingClientRect(); return [r.left - h.left - m, r.top - h.top - m, r.right - h.left + m, r.bottom - h.top + m]; };
@@ -35,6 +35,8 @@
     // 船の大きさは、題と本文のあいだで、ひと回りできるだけ
     const obi = min(nani[1], soba[1]) - y1, Lb = min(W * .145, min(H, innerHeight) * .24), Lo = (obi - fs * .06 - 16) / 1.31, Lr = (W - x1v - 22) / 2.3, migi = !sp && Lo < Lb * .88 && Lr > 90; L = seigen(sp ? Lb : min(Lb, migi ? Lr : max(Lo, 118)), 90, 240); V0 = L * .42;
     Object.assign(O, { L, B: L * .15 }); Object.assign(K, { L: L * .175, B: L * .05 });
+    // 題と、その上の行。左と上へは抜けられないので、ひと続きの囲いにして、船は右か下を通る
+    kabe = [-1e4, -1e4, ana[2], ana[3] + O.B * .5];
     const m = V0 * (FUNE_M / L) / HAYASA; S.g = 9.80665 * (L / FUNE_M) * m * m;
     const ym = (y0 + y1) / 2, w = x1v - x0, Bh = O.B * .5;
     // 触らないとき：右へ出て大きく回り、本文の上を左へ、題の下を右へ。曲がりきれない高さのときは、両はしでふくらんで回る（せまい画面では、沈んで見える本文の下も通る）
@@ -67,18 +69,20 @@
     f.del += seigen(d - f.del, -1.5 * dt, 1.5 * dt); f.r += (KIKI * f.del / LV - f.r) / (.46 * LV) * dt; f.psi = maku(f.psi + f.r * dt);
     f.chi = maku(f.psi - .30 * f.r * LV); const vt = V0 * (1 + .55 * c) * (1 - .2 * min(1, (f.r * LV) ** 2)) * f.osoku; f.v += (vt - f.v) * (1 - exp(-dt / 1.1));
     f.x += cos(f.chi) * f.v * dt; f.y += sin(f.chi) * f.v * dt; f.awa += ((.72 + .4 * c + .25 * min(1, abs(f.r * LV))) - f.awa) * (1 - exp(-dt / .35));
+    // 題の下のふちに寄りすぎたら、そっと下へ流す
+    { const a = cos(f.psi) * f.L * .5, b = sin(f.psi) * f.L * .5; let u = 0; for (let j = -1; j < 2; j++) if (f.x + a * j < kabe[2] && f.y + b * j > (dai.y0 + dai.y1) / 2) u = max(u, kabe[3] - f.y - b * j); f.y += u * (1 - exp(-dt / .15)); }
   }
   // 数秒先まで読む。方位 mu へ向かう（または舵 d のままの）ときの道と、外れぐあい（w ふち、a 浅い所）
   function yomi(mu, d) {
     let x = O.x, y = O.y, p = O.psi, q = O.r, e = O.del, w = 0, a = 0; const v = max(O.v, V0 * .5), LV = L / v, m = [], h = .15;
     for (let i = 0; i < 38; i++) { const o = d ?? seigen(1.6 * maku(mu - p) - .82 * q * LV, -.61, .61); e += seigen(o - e, -1.5 * h, 1.5 * h); q += (KIKI * e / LV - q) / (.46 * LV) * h; p += q * h; const c = p - .30 * q * LV; x += cos(c) * v * h; y += sin(c) * v * h; m.push([x, y]);
       const cp = cos(p) * L * .5, sp = sin(p) * L * .5; { const s = max(L * .06 - x, x - W + L * .06, 0) / L; w += s * s * 4; const yb = max(y + abs(sp) - H + 12, 0) / L; w += yb * yb * 4; }
-      for (let n = 0; n < (jidou ? yoke.length + 1 : yoke.length); n++) { const z = yoke[n] || ana; for (let j = -1; j < 2; j++) { const X = x + cp * j, Y = y + sp * j, u = min(X - z[0], z[2] - X, Y - z[1], z[3] - Y) + O.B * .5; if (u > 0) { const q = min(u, L * .6) / L; w += .05 * q + q * q; } } }
+      for (let n = 0; n < yoke.length + 1; n++) { const z = yoke[n] || kabe; for (let j = -1; j < 2; j++) { const X = x + cp * j, Y = y + sp * j, u = min(X - z[0], z[2] - X, Y - z[1], z[3] - Y) + O.B * .5; if (u > 0) { const q = min(u, L * .6) / L; w += (.05 * q + q * q) * (yoke[n] ? 1 : 8); } } }
       for (const z of asase) { const r = z.r + L * .19, k = hypot(z.x - x, z.y - y) / r; if (k < 1) a += (1 - k) * (i < 24 ? 1 : .4); } }
     return { m, w, a };
   }
   // 向かう方位を決める。そのままで外れるときだけ、いちばんましな方位を選ぶ
-  let mae = null, jidou = false, mawaru = 0;
+  let mae = null, mawaru = 0;
   function kimeru(mu, del) {
     const o = yomi(mu, del); if (o.w < .004 && o.a < .05) { mae = null; return { mu, del, m: o.m, a: 0 }; }
     let b = null, t = 1e9, u = 0; for (let j = -9; j < 10; j++) { const z = maku(mu + j * PI / 9.5), k = yomi(z), n = k.w * 26 + k.a * 5 + abs(maku(z - mu)) * .5 + (mae === null ? 0 : abs(maku(z - mae)) * .35); if (n < t) { t = n; b = k; u = z; } }
@@ -93,7 +97,7 @@
     K.saki += ((saki ? 1 : 0) - K.saki) * (1 - exp(-dt / .55)); const mokuhyou = K.gawa * 1.40; let f = mokuhyou; if (K.saki > .5) f = (K.fi >= 0 ? 1 : -1) * 2.9;
     { const dx = K.x - O.x, dy = K.y - O.y, fa = atan2((-dx * s + dy * c) / (O.B * .5 + K.B * .5 + L * .078), -(dx * c + dy * s) / (L * .76)), z = seigen(f - K.fi, -2.6 * dt, 2.6 * dt), n = K.fi + z; if (abs(n - fa) < .75 || abs(n - fa) < abs(K.fi - fa)) K.fi = n; }
     const a = L * (.76 + .42 * K.saki), b = O.B * .5 + K.B * .5 + L * .078, sn = sin(K.fi), ax = -cos(K.fi) * a, ay = sign(sn) * Math.pow(abs(sn), .55) * b, sk = m ? m[min(m.length - 1, 15)] : null, h = O.psi + (sk ? seigen(maku(atan2(sk[1] - O.y, sk[0] - O.x) - O.psi), -1.1, 1.1) * K.saki : 0), ch = cos(h), sh = sin(h);
-    let gx = O.x + ch * ax - sh * ay, gy = O.y + sh * ax + ch * ay; for (const z of yoke) { const m = 14, u = [gx - z[0] + m, z[2] + m - gx, gy - z[1] + m, z[3] + m - gy], d = min(...u); if (d > 0) { const i = u.indexOf(d); if (i < 2) gx += i ? d : -d; else gy += i > 2 ? d : -d; } } const ox = cos(O.chi) * O.v, oy = sin(O.chi) * O.v;
+    let gx = O.x + ch * ax - sh * ay, gy = O.y + sh * ax + ch * ay; for (const z of [...yoke, kabe]) { const m = 14, u = [gx - z[0] + m, z[2] + m - gx, gy - z[1] + m, z[3] + m - gy], d = min(...u); if (d > 0) { const i = u.indexOf(d); if (i < 2) gx += i ? d : -d; else gy += i > 2 ? d : -d; } } const ox = cos(O.chi) * O.v, oy = sin(O.chi) * O.v;
     const w = 2.9; let axx = w * w * (gx - K.x) + 2 * .86 * w * (ox - K.vx), ayy = w * w * (gy - K.y) + 2 * .86 * w * (oy - K.vy); const am = hypot(axx, ayy), lim = L * 6; if (am > lim) { axx *= lim / am; ayy *= lim / am; }
     K.vx += axx * dt; K.vy += ayy * dt; { const u = K.vx * cos(O.chi) + K.vy * sin(O.chi), z = min(O.v * .3, V0 * .3); if (u < z) { K.vx += cos(O.chi) * (z - u); K.vy += sin(O.chi) * (z - u); } } const v = hypot(K.vx, K.vy), vm = V0 * 3.4; if (v > vm) { K.vx *= vm / v; K.vy *= vm / v; } K.x += K.vx * dt; K.y += K.vy * dt; K.v = min(v, vm);
     // 大きな船には、ぶつからない
@@ -107,18 +111,18 @@
     if (S.t < T0) { S.umi += dt; return; }
     if (S.t < T1) { const [s, v] = susumi(S.t), z = tokoro(michi, s); O.x = z[0]; O.y = z[1]; O.r = maku(tokoro(michi, s + L * .15)[2] - tokoro(michi, s - L * .15)[2]) / (L * .3) * v; O.psi = O.chi = z[2]; O.v = v; O.haya = max(1, v / V0); O.awa = .95; S.umi += dt * O.haya; return; }
     O.haya = 1; S.umi += dt; O.osoku = te.itsu > 0 || te.kagiItsu > 0 ? 1 : .34 + .54 * nameraka(T1 + 2.2, T1 + 4.8, S.t);
-    const sawaru = S.t - te.itsu < 3.2 || te.osu, kagi = te.kagi || S.t - te.kagiItsu < 2.2; let mu, c = 0, del, michibiki = 0; jidou = !sawaru && !kagi && S.t > T1;
+    const sawaru = (S.t - te.itsu < 3.2 || te.osu) && !(te.x < kabe[2] && te.y < kabe[3]), kagi = te.kagi || S.t - te.kagiItsu < 2.2; let mu, c = 0, del, michibiki = 0;
     if (kagi) { mu = O.psi + te.kagi * 1.1; del = te.kagi * .61; c = .15; }
-    else if (sawaru) { const gx = seigen(te.x, L * .2, W - L * .2), gy = seigen(te.y, 72 + L * .2, H - L * .2), d = hypot(gx - O.x, gy - O.y); mu = d < L * .75 ? O.psi + O.r * .3 : atan2(gy - O.y, gx - O.x); c = te.osu ? 1 : seigen((d - L * 1.2) / (L * 3), 0, .55); }
+    else if (sawaru) { const gx = seigen(te.x, L * .2, W - L * .2), gk = seigen(te.y, 72 + L * .2, H - L * .2), gy = gx < kabe[2] + O.B ? max(gk, kabe[3] + L * .3) : gk, d = hypot(gx - O.x, gy - O.y); mu = d < L * .75 ? O.psi + O.r * .3 : atan2(gy - O.y, gx - O.x); c = te.osu ? 1 : seigen((d - L * 1.2) / (L * 3), 0, .55); }
     else { let s = wa.s, b = 1e9; if (!mawaru) { mawaru = 1; if (S.t > T1 + .3) for (let i = 0; i < wa.L; i += 12) { const z = tokoro(wa, i), d = hypot(z[0] - O.x, z[1] - O.y) + L * .8 * abs(maku(z[2] - O.chi)); if (d < b) { b = d; s = i; } } wa.s = s; b = 1e9; } for (let i = 0; i < 40; i++) { const q = mawatta(wa, wa.s + i * 9), z = tokoro(wa, q), d = hypot(z[0] - O.x, z[1] - O.y); if (d < b) { b = d; s = q; } } wa.s = s; const T = q => tokoro(wa, mawatta(wa, q)), z = T(s), y = -(O.x - z[0]) * sin(z[2]) + (O.y - z[1]) * cos(z[2]);
       if (abs(y) < L * .5 && abs(maku(z[2] - O.chi)) < 1.2) { const n = s + L * .40 + O.v * .3, k = maku(T(n + L * .16)[2] - T(n - L * .16)[2]) / (L * .32), LV = L / max(O.v, 4), h = T(s)[2] - seigen(y / L * .8, -.6, .6); del = seigen(k * L / KIKI * .7 + .9 * maku(h - O.chi) - .4 * (O.r - k * O.v) * LV, -.61, .61); mu = h; michibiki = 1; }
       else { const z = T(s + L * .95); mu = atan2(z[1] - O.y, z[0] - O.x); } }
-    if (sawaru || kagi) mawaru = 0; te.ugokasu = !!(sawaru || kagi);
+    if (sawaru || kagi) mawaru = 0;
     if (michibiki) { const m = []; for (let i = 1; i < 39; i++) m.push(tokoro(wa, mawatta(wa, wa.s + O.v * .15 * i))); let a = 0; for (const z of asase) for (const q of m) a = max(a, 1 - hypot(q[0] - z.x, q[1] - z.y) / (z.r + L * .24)); if (a > 0) K.made = S.t + 1.4; kaji(O, mu, c, dt, del); chiisana(dt, S.t < K.made, m); return; }
     const k = kimeru(mu, del); if (k.a > .3) K.made = S.t + 1.4; kaji(O, k.mu, c, dt, k.del); chiisana(dt, S.t < K.made, k.m);
   }
   let amari = 0;
-  function susumeru(dt) { S.kake = nameraka(T1 + 3.4, T1 + 5.4, S.t); amari += min(dt, .3); while (amari > 1 / 120) { const d = min(amari, 1 / 60); ippo(d); amari -= d; if (O.x > -9000) U.nokosu(0, O, S.umi); if (K.x > -9000) U.nokosu(1, K, S.umi); if (S.t > T1) shirusu(d); } }
+  function susumeru(dt) { S.kake = nameraka(T1 + 3.4, T1 + 5.4, S.t); amari += min(dt, .3); while (amari > 1 / 120) { const d = min(amari, 1 / 60); ippo(d); amari -= d; if (O.x > -9000) U.nokosu(0, O, S.umi); if (K.x > -9000) U.nokosu(1, K, S.umi); } }
 
   // いちばん下の海。大きな船は1そうで沖へ、小さな船は引き返す
   const sou = $('.t-soudan'), oku2 = D.createElement('div'); if (sou) { oku2.className = 't-e'; oku2.setAttribute('aria-hidden', 'true'); sou.prepend(oku2); }
@@ -140,46 +144,6 @@
   function susumeru2(dt) { amari2 += min(dt, .3); while (amari2 > 1 / 120) { const d = min(amari2, 1 / 60); ippo2(d); amari2 -= d; if (O2.x > -9000) U.nokosu(0, O2, S2.umi); if (K2.x > -9000) U.nokosu(1, K2, S2.umi); } }
   if (window.Kouro) window.Kouro.yobu(on => { if (on && ba && !deta) { deta = 1e-6; if (osoi) { S2.t = 0; tomaru(); } } });
 
-  // 航海の記録。はじめて舵に触れた時から、実際に動いた分だけを数える（長さはメートル）
-  const ki = { on: 0, te: 0, zen: 0, michi: 0, kaji: 0, muki: 0, asa: 0, chikai: 0, hanare: 0, x: 0, y: 0, ten: [] };
-  function shirusu(dt) {
-    if (!ki.on) { if (!te.ugokasu) return; ki.on = 1; }
-    const m = FUNE_M / L; ki.zen += dt; ki.michi += O.v * dt * m; ki.x += cos(O.chi) * O.v * dt * m; ki.y += sin(O.chi) * O.v * dt * m; ki.tx = ki.x - cos(O.psi) * FUNE_M * .45; ki.ty = ki.y - sin(O.psi) * FUNE_M * .45; { const z = ki.ten[ki.ten.length - 1]; if (!z || hypot(ki.tx - z[0], ki.ty - z[1]) > 7) ki.ten.push([ki.tx, ki.ty]); }
-    if (te.ugokasu) { ki.te += dt; if (abs(O.del) < .07) ki.muki = 0; else if (abs(O.del) > .2 && sign(O.del) !== ki.muki) { ki.muki = sign(O.del); ki.kaji++; } }
-    const a = S.t < K.made ? 1 : 0; if (a && !ki.chikai) ki.asa++; ki.chikai = a;
-    const c = cos(O.psi), s = sin(O.psi), dx = K.x - O.x, dy = K.y - O.y; if (K.kita >= 1 && hypot(max(abs(dx * c + dy * s) - L * .5, 0), max(abs(-dx * s + dy * c) - O.B * .5, 0)) > L * .9) ki.hanare += dt;
-    if (ki.te >= 20) kiroku();
-  }
-  let hako = null, dds = null, kakiItsu = -9;
-  function kiroku() {
-    if (!hako) {
-      hako = D.createElement('div'); hako.className = 't-kiroku'; hako.innerHTML = '<p>航海の記録</p><dl>' + ['航程', '舵を切った', '浅い所に寄った', '小さな船が横にいた時間'].map(x => `<div><dt>${x}</dt><dd></dd></div>`).join('') + '</dl><button type="button">この航跡を1枚に</button>';
-      dds = hako.querySelectorAll('dd'); hako.querySelector('button').addEventListener('click', ichimai); hero.append(hako); okuKiroku(); requestAnimationFrame(() => requestAnimationFrame(() => { hako.dataset.mieru = ''; }));
-    }
-    if (S.t - kakiItsu < .5) return; kakiItsu = S.t;
-    [(ki.michi / KAIRI).toFixed(1) + '海里', ki.kaji + '回', ki.asa + '回', ki.hanare === 0 ? 'すべて' : (100 * (1 - ki.hanare / ki.zen)).toFixed(0) + '%'].forEach((x, i) => { if (dds[i].textContent !== x) dds[i].textContent = x; });
-  }
-  // 記録の置き場所：広い画面では本文の下、せまい画面では本文のすぐ上
-  function okuKiroku() { if (!hako) return; const h = hero.getBoundingClientRect(); hako.style.bottom = W < 821 ? h.bottom - $('.t-soba').getBoundingClientRect().top + 8 + 'px' : ''; const r = hako.getBoundingClientRect(); bun[4] = [r.left - h.left - 14, r.top - h.top - 2, r.right - h.left + 14, r.bottom - h.top + 2]; if (!ba) shirase(); }
-
-  // 通ってきた道を、1枚の絵にする
-  let waku1 = null;
-  function ichimai() {
-    kakiItsu = -9; kiroku();
-    const w = 1200, h = 1500, m = L / FUNE_M, p = ki.ten.concat([[ki.tx, ki.ty], [ki.x, ki.y]]), xs = p.map(z => z[0]), ys = p.map(z => z[1]), x0 = min(...xs), x1 = max(...xs), y0 = min(...ys), y1 = max(...ys), s = min(900 / max(x1 - x0, 1), 980 / max(y1 - y0, 1), 1.1), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, gx = w / 2, gy = 640, X = z => (z[0] - cx) * s + gx, Y = z => (z[1] - cy) * s + gy; p.pop();
-    const C = [cx * m - gx * m / s, cy * m - gy * m / s, m / s, 0], f = [{ ...O, x: ki.x * m, y: ki.y * m }, { ...K, x: ki.x * m + K.x - O.x, y: ki.y * m + K.y - O.y }], base = { t: S.t, umi: S.umi, hikari: .55, C }, umi = U.shashin(w, h, { ...base, fune: f.map(a => ({ ...a, al: 0 })) }), fune = U.shashin(w, h, { ...base, fune: f, funeDake: 1 });
-    if (!waku1) { waku1 = D.createElement('dialog'); waku1.className = 't-ichimai'; waku1.setAttribute('aria-label', 'この航跡を1枚に'); waku1.innerHTML = '<canvas width="1200" height="1500" role="img" aria-label="この航跡の絵"></canvas><dl></dl><button type="button" class="bo">閉じる</button>'; waku1.querySelector('button').addEventListener('click', () => waku1.close()); waku1.addEventListener('click', e => { if (e.target === waku1) waku1.close(); }); waku1.addEventListener('close', hashiru); D.body.append(waku1); }
-    waku1.querySelector('dl').innerHTML = hako ? hako.querySelector('dl').innerHTML : '';
-    const c = waku1.querySelector('canvas'), q = c.getContext('2d'), futo = seigen(O.B / m * s * .30, 3.2, 11), kyo = [0]; for (let i = 1; i < p.length; i++) kyo.push(kyo[i - 1] + hypot(X(p[i]) - X(p[i - 1]), Y(p[i]) - Y(p[i - 1])));
-    const zen = max(kyo[kyo.length - 1], 1), hi = new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date());
-    // 航跡：細く始まって、だんだん太くなる1本の線
-    const sen1 = l => { q.lineCap = 'round'; q.strokeStyle = '#F6FBFC'; let x = X(p[0]), y = Y(p[0]); for (let i = 1; i < p.length && kyo[i - 1] < l; i++) { const t = min(1, (l - kyo[i - 1]) / (kyo[i] - kyo[i - 1] || 1)), a = p[i - 1], b = p[i], u = X(a) + (X(b) - X(a)) * t, v = Y(a) + (Y(b) - Y(a)) * t; q.beginPath(); q.moveTo(x, y); q.lineTo(u, v); q.lineWidth = futo * (.22 + .78 * Math.pow(kyo[i] / zen, .7)); q.stroke(); x = u; y = v; } };
-    const kasane = D.createElement('canvas'); kasane.width = w; kasane.height = h; { const k = kasane.getContext('2d'); k.drawImage(umi, 0, 0); k.fillStyle = 'rgba(2,18,31,.30)'; k.fillRect(0, 0, w, h); }
-    const egaku = u => { const v = u * u * (3 - 2 * u); q.drawImage(kasane, 0, 0); q.save(); q.shadowColor = 'rgba(64,190,200,.34)'; q.shadowBlur = futo * 4; sen1(zen * v); q.restore(); if (u >= 1) q.drawImage(fune, 0, 0);
-      const F = getComputedStyle(D.body).fontFamily; q.fillStyle = '#F2F8F9'; q.textAlign = 'right'; q.font = `700 36px ${F}`; q.fillText('佐藤健司がいれば、', 1118, 1322); q.font = `900 66px ${F}`; q.fillText('沖へ、出られる。', 1140, 1400); q.font = `400 26px ${F}`; q.fillText(hi, 1102, 1446); };
-    waku1.showModal(); if (!(KS.ugoki ? KS.ugoki() : 1)) { egaku(1); return; } const t0 = performance.now(), k = n => { const u = seigen((n - t0) / 2400, 0, 1); egaku(u); if (u < 1 && waku1.open) requestAnimationFrame(k); }; egaku(0); requestAnimationFrame(k);
-  }
-
   const yomu = e => { if (ba) return; const h = hero.getBoundingClientRect(); te.x = e.clientX - h.left; te.y = e.clientY - h.top; te.itsu = S.t; };
   addEventListener('pointermove', e => { if (S.t > T1) yomu(e); }, { passive: true });
   addEventListener('pointerdown', e => { if (S.t > T1 && !ba && hero.contains(e.target)) { yomu(e); te.osu = 1; } }, { passive: true });
@@ -187,14 +151,11 @@
   addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && S.t > T1 && !ba) { te.kagi = e.key === 'ArrowLeft' ? -1 : 1; te.kagiItsu = S.t; } });
   addEventListener('keyup', e => { if (/^Arrow(Left|Right)$/.test(e.key)) { te.kagi = 0; te.kagiItsu = S.t; } });
 
-  // 傾けて舵を取る（ことわりなしで傾きが届く機械だけ）
-  let moto = null; if (window.DeviceOrientationEvent) addEventListener('deviceorientation', e => { if (e.gamma === null || S.t < T1 || ba) return; const g = abs(screen.orientation && screen.orientation.angle || 0) === 90 ? e.beta : e.gamma; if (moto === null) moto = g; moto += (g - moto) * .004; const k = seigen((g - moto) / 24, -1, 1); if (abs(k) > .3) { te.kagi = k; te.kagiItsu = S.t; te.katamuki = 1; } else if (te.katamuki) { te.kagi = te.katamuki = 0; } });
-
   // 回す・止める
   let mk = 0, raf = 0, mieru = true, kazoe = 0, wa1 = 0, osoi = false, oso = [];
   const ugoku = () => !osoi && (KS.ugoki ? KS.ugoki() : true);
   const susumi1 = dt => ba ? susumeru2(dt) : susumeru(dt);
-  const koma = n => { raf = 0; if (!ugoku() || !mieru || D.hidden || waku1 && waku1.open) return; raf = requestAnimationFrame(koma); const jitsu = (n - mk) / 1000 || 0, dt = min(.25, jitsu); mk = n;
+  const koma = n => { raf = 0; if (!ugoku() || !mieru || D.hidden) return; raf = requestAnimationFrame(koma); const jitsu = (n - mk) / 1000 || 0, dt = min(.25, jitsu); mk = n;
     // 絵を描く力が足りない機械では、終わりの姿を1枚だけ描いて止まる
     if (oso.length < 14) { oso.push(jitsu); const o = oso.slice(2), g = o.reduce((a, b) => a + b, 0) / o.length; if (o.length >= 4 && o.filter(x => x > .17).length >= o.length - 1 && g > .2 || o.length === 12 && g > .12) { osoi = true; raf = 0; tomaru(); return; } }
     susumi1(dt); const T = ba ? S2 : S; U.susumu(dt, T); U.egaku(T);
@@ -208,11 +169,11 @@
   // 海の絵は1枚。見えている場面へ移す
   function utsuru(n) { if (n === ba || !sou) return; ba = n; (n ? oku2 : oku).append(cv); if (n) { hajime2(); U.okisa(W2, H2, bairitsu()); U.asase([]); U.bun(bun2); } else { U.okisa(W, H, bairitsu()); shirase(); O.bx = K.bx = undefined; } U.kesu(); if (ugoku()) { U.egaku(n ? S2 : S); hashiru(); } else { R.dataset.umi = 'machi'; if (!n) hajime(); tomaru(); } }
   // 海をなぞっているあいだに、字が選ばれないように
-  hero.addEventListener('mousedown', e => { if (!e.target.closest('a,button,.t-shita p,.t-kiroku')) e.preventDefault(); });
+  hero.addEventListener('mousedown', e => { if (!e.target.closest('a,button,.t-shita p')) e.preventDefault(); });
   let naosu = 0, w0 = innerWidth; const tsukuru = () => { okisa(); hajime(); };
-  function hakariNaosu() { const h = hero.getBoundingClientRect(), a = h.width / W, b = h.height / H, n = ba; w0 = innerWidth; if (n) { ba = 0; oku.append(cv); } okisa(); okuKiroku(); for (const f of [O, K]) if (f.x > -9000) { f.x *= a; f.y *= b; f.bx = undefined; } wa.s = 0; mawaru = 0; U.kesu(); if (n) utsuru(1); else if (!ugoku()) { R.dataset.umi = 'machi'; tsukuru(); tomaru(); } }
+  function hakariNaosu() { const h = hero.getBoundingClientRect(), a = h.width / W, b = h.height / H, n = ba; w0 = innerWidth; if (n) { ba = 0; oku.append(cv); } okisa(); for (const f of [O, K]) if (f.x > -9000) { f.x *= a; f.y *= b; f.bx = undefined; } wa.s = 0; mawaru = 0; U.kesu(); if (n) utsuru(1); else if (!ugoku()) { R.dataset.umi = 'machi'; tsukuru(); tomaru(); } }
   addEventListener('resize', () => { clearTimeout(naosu); naosu = setTimeout(() => { if (innerWidth !== w0 || abs(hero.getBoundingClientRect().height - H) >= 2) hakariNaosu(); }, 140); });
-  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); ban++; cancelAnimationFrame(raf); raf = 1; R.dataset.umi = 'nai'; if (hako) hako.hidden = true; });
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); ban++; cancelAnimationFrame(raf); raf = 1; R.dataset.umi = 'nai'; });
   const ji = D.fonts && D.fonts.ready || Promise.resolve(), haba = () => nb.map(e => { const z = e.getBoundingClientRect(); return [z.left, z.width, z.top + scrollY].map(Math.round); }).join();
   Promise.race([ji, new Promise(f => setTimeout(f, 700))]).then(() => {
     tsukuru(); const h0 = haba(); if (ugoku()) S.t = min(T0 - .1, performance.now() / 1000);

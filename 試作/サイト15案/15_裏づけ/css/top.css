@@ -85,7 +85,7 @@ html:not(.js) .d-moto li>*{padding:26px var(--s)} html:not(.js) .d-koto{font:700
 .s1{--w:66.6667%;--g2:41.6667%} .s2{--l:66.6667%;--w:33.3333%;--g2:41.6667%} .s3{--t:41.6667%;--w:50%;--g2:16.6667%} .s4{--t:41.6667%;--l:50%;--w:50%;--g2:16.6667%} .s5{--t:58.3333%;--w:33.3333%;--g2:41.6667%} .s6{--t:58.3333%;--l:33.3333%;--w:66.6667%;--g2:41.6667%}
 .s-heya button{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:calc(var(--s) - .5em) var(--s);font:700 var(--j5)/1.6 var(--g)} .s-heya button .shirushi{margin-bottom:.35em} .s-heya button:focus-visible{outline-offset:-8px}
 .s-heya dl{position:absolute;left:var(--s);right:calc(var(--s) + 34px);bottom:calc(var(--s) - .5em);pointer-events:none;display:none;gap:.5em 2.4em;flex-wrap:wrap} .s-heya dt{font-size:var(--j6);line-height:1.6} .s-heya dd{font:700 20px/1.5 var(--m)}
-.s-heya .ura dl{display:flex} .s-heya .ura button>span{visibility:hidden} html:not(.js) .s-heya dl{display:flex;bottom:auto;top:calc(var(--s)*.4)} html:not(.js) :is(.s1,.s2,.s6) dl{display:none}
+.s-heya .ura{box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 38%,transparent)} .s-heya .ura dl{display:flex} .s-heya .ura button>span{visibility:hidden} html:not(.js) .s-heya dl{display:flex;bottom:auto;top:calc(var(--s)*.4)} html:not(.js) :is(.s1,.s2,.s6) dl{display:none}
 .men .s-na{position:absolute;z-index:2;left:var(--s);top:calc(var(--s) - var(--j2)*.12);font:700 var(--j2)/1.12 var(--m);pointer-events:none;letter-spacing:-.03em;white-space:nowrap} .s-na span{font-size:.5em;letter-spacing:0}
 .s-ima summary{position:absolute;z-index:2;left:calc(66.6667% + var(--s));top:calc(var(--s) - .5em)}
 .s-uri{position:absolute;left:var(--s);top:calc(var(--s) + 136*var(--px));white-space:nowrap}
@@ -138,24 +138,25 @@ html:not(.js) .d-moto li>*{padding:26px var(--s)} html:not(.js) .d-koto{font:700
 .k2{display:flex;align-items:flex-end} .k-koto{font:700 var(--j4)/1.75 var(--m);margin-bottom:-.35em} .k-koto .nb,.k-uke .nb,.k-kotae .nb{display:block}
 .k-uke{font:700 max(17px,calc(22*var(--px)))/1.85 var(--m)} .k4 .k-uke{margin-top:-.45em}
 .k3{display:flex;flex-direction:column;justify-content:flex-end} .k-saki{position:absolute;left:calc(var(--s) - 100% + var(--hw));bottom:calc(var(--s) - 12px);display:flex;gap:2.4em}
-.k-toi{display:flex;align-items:flex-end;justify-content:space-between;gap:.5em;width:100%;min-height:44px;font:700 calc(56*var(--px))/1.36 var(--m);letter-spacing:-.02em;text-align:left;margin-bottom:-.18em} .k-toi .nb{display:block} .k-toi .shirushi{width:32px;height:32px;border-width:2px;margin-bottom:calc(14*var(--px))}
+.k-toi{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;width:100%;min-height:44px;font:700 calc(56*var(--px))/1.36 var(--m);letter-spacing:-.02em;text-align:left;margin-bottom:-.18em} .k-toi .nb{display:block} .k-toi .shirushi{width:32px;height:32px;border-width:2px;margin-bottom:calc(14*var(--px))}
 :is(.k-ura,html:not(.js)) .k-toi{font:700 var(--j5)/1.7 var(--g);letter-spacing:0;justify-content:flex-start;gap:1.2em;margin:0} :is(.k-ura,html:not(.js)) .k-toi .nb{display:inline} :is(.k-ura,html:not(.js)) .k-toi .shirushi{width:18px;height:18px;border-width:1.5px;margin-bottom:.35em}
 .k-kotae{display:none;font:700 calc(42*var(--px))/1.42 var(--m);margin-bottom:-.24em} :is(.k-ura,html:not(.js)) .k-kotae{display:block}
+.k-ake{flex:none;margin:0 0 calc(14*var(--px) + 5px) auto;font:700 14px/1.6 var(--g);letter-spacing:0;white-space:nowrap} .k-ake b+b,.k-ura .k-ake b:first-child,html:not(.js) .k-ake{display:none} .k-ura .k-ake{margin:0 -.4em 2px 0} .k-ura .k-ake b+b{display:inline}
 
-/* 11　向かいの席。上が奥（藍）、下が手前（紙） */
-.seki{position:absolute;inset:0} .c-oku{--g2:50%} .c-temae{--t:50%;--g2:50%}
+/* 11　ご相談。上が藍、下が紙。上の面は、札と見出しを上に、言葉を下にそろえる */
+.seki{position:absolute;inset:0} .c-oku{--g2:50%;display:flex;align-items:flex-end;justify-content:space-between;gap:calc(var(--s)*1.2);padding:0 var(--s) calc(var(--s)*.62)} .c-temae{--t:50%;--g2:50%}
 .c-fuda{position:absolute;left:var(--s);top:calc(var(--s)*.8);width:var(--f);height:60px;display:grid;place-items:center;font-weight:700;white-space:nowrap}
 .men .c-oku h2{position:absolute;right:var(--s);top:calc(var(--s)*.8 + 30px);transform:translateY(-50%)}
-.c-kaku,.c-mukai{position:absolute;left:var(--s);right:var(--s);top:calc(var(--s)*.62)} .c-mukai{top:auto;bottom:calc(var(--s)*.62);transform:rotate(180deg)}
-.c-kaku label,.c-mukai span{font:700 var(--j3)/1.2 var(--m);letter-spacing:-.01em;display:block;margin-left:-.03em}
-.c-kaku input,.c-mukai b{display:block;width:100%;height:calc(124*var(--px));font:700 calc(100*var(--px))/calc(122*var(--px)) var(--m);border-bottom:2px solid;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;background:none} .c-kaku::before,.c-mukai::before{content:"";position:absolute;left:3px;bottom:calc(21*var(--px));width:2px;height:calc(80*var(--px));background:currentColor;animation:matsu 1.2s steps(1) infinite;pointer-events:none} :is(.c-kaku,.c-mukai).ka-ita::before,.c-kaku:focus-within::before{content:none} @keyframes matsu{50%{opacity:0}}
+.c-kaku{position:absolute;left:var(--s);right:var(--s);top:calc(var(--s)*.62)}
+.c-kaku label{font:700 var(--j3)/1.2 var(--m);letter-spacing:-.01em;display:block;margin-left:-.03em}
+.c-kaku input{display:block;width:100%;height:calc(124*var(--px));font:700 calc(100*var(--px))/calc(122*var(--px)) var(--m);border-bottom:2px solid;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;background:none} .c-kaku::before{content:"";position:absolute;left:3px;bottom:calc(21*var(--px));width:2px;height:calc(80*var(--px));background:currentColor;animation:matsu 1.2s steps(1) infinite;pointer-events:none} .c-kaku.ka-ita::before,.c-kaku:focus-within::before{content:none} @keyframes matsu{50%{opacity:0}}
 .c-kaku input:focus{outline:0;box-shadow:0 5px 0 currentColor}
-.c-kaku [data-n="2"],.c-mukai [data-n="2"]{font-size:var(--j3);letter-spacing:0} .c-kaku [data-n="3"],.c-mukai [data-n="3"]{font-size:var(--j4);letter-spacing:0}
+.c-kaku [data-n="2"]{font-size:var(--j3);letter-spacing:0} .c-kaku [data-n="3"]{font-size:var(--j4);letter-spacing:0}
 .c-soko{position:absolute;left:var(--s);right:var(--s);bottom:calc(var(--s)*.8);display:flex;align-items:flex-end;justify-content:space-between;gap:2em} .c-soko p{line-height:1.75} .c-soko p:last-child{margin-bottom:-.4em} .c-soko .tobira{width:var(--f);flex:none}
 
 /* ご相談の例。ふだんは題だけ。押すと場面ごと返って、裏に出る（裏は、いつも左が紙、右が藍） */
-.t-rei summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto auto 1fr;justify-content:start;align-items:end;column-gap:.7em;min-height:44px} .t-rei summary::-webkit-details-marker{display:none} .t-rei:not([open])>.t-rei-naka{display:none}
-.t-rei-fuda{font-size:var(--j6);line-height:1.7;grid-column:1} .t-rei-dai{font-weight:700;line-height:1.7;grid-column:1/4;grid-row:2} .t-rei summary .shirushi{grid-row:1;grid-column:2;width:16px;height:16px;margin-bottom:.25em} @media (hover:hover){.t-rei summary:hover .shirushi{transform:rotateY(180deg)}}
+.t-rei summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto auto auto 1fr;justify-content:start;align-items:end;column-gap:.7em;min-height:44px} .t-rei summary::-webkit-details-marker{display:none} .t-rei:not([open])>.t-rei-naka{display:none}
+.t-rei-fuda{font-size:var(--j6);line-height:1.7;grid-column:1} .t-rei-dai{font-weight:700;line-height:1.7;grid-column:1/5;grid-row:2} .t-rei-ji{grid-row:1;grid-column:2;font-size:var(--j6);line-height:1.7;white-space:nowrap} .t-rei-ji b+b,.t-rei[open] .t-rei-ji b:first-child{display:none} .t-rei[open] .t-rei-ji b+b{display:inline} .t-rei summary .shirushi{grid-row:1;grid-column:3;width:16px;height:16px;margin-bottom:.25em} @media (hover:hover){.t-rei summary:hover .shirushi{transform:rotateY(180deg)}}
 .t-rei-dai .nb{display:inline-block} .t-rei:not([open]) .t-rei-dai{max-width:15em} :is(.w-rei,.s-ima) .t-rei:not([open]) .t-rei-dai{max-width:13.3em}
 .t-rei[open] summary{position:absolute;z-index:6;left:var(--s);right:auto;top:calc(var(--s) - .5em);bottom:auto;width:calc(50% - 2*var(--s));margin:0;color:var(--ai)} .t-rei[open] .t-rei-dai{font:700 var(--j4)/1.6 var(--m);text-wrap:balance} .t-rei[open] .shirushi{transform:scaleX(-1)}
 .t-rei-naka{position:absolute;inset:0;z-index:5;color:var(--ka);background:linear-gradient(90deg,var(--ka) 50%,var(--ai) 50%);padding:calc(var(--s) - .5em) var(--s) 0 calc(50% + var(--s))} .t-rei-naka>.p{z-index:-1;--w:50%} .t-rei-b{--l:50%}
@@ -170,7 +171,7 @@ html:not(.js) .t-rei summary::after{content:"";grid-row:1;grid-column:2;width:16
 @media (max-height:690px) and (min-width:761px){.w-hi p{font-size:13px;line-height:1.4} .men .s-na{font-size:calc(108*var(--px))} .s-yuku{font-size:calc(46*var(--px));line-height:1.36}
   .j-mono{line-height:1.6} .j-yuku{font-size:calc(42*var(--px))} :is(.j1,.j2) .j-mono{bottom:calc(var(--k) + 8px)} .j-iku{top:calc(var(--k0) + 3.4em)} .j-rei summary{top:calc(var(--k0) + 3.4em + 46px)} .j-rei .t-rei-fuda{line-height:1.35} .n-tana small{white-space:normal} .k-ura .k-toi{margin-top:-12px}
   .t-rei-naka>p{font-size:15px;line-height:1.62} .t-rei-naka>p+p{margin-top:.5em} .t-rei-saki{bottom:calc(var(--s) + 36px)} .men .t-rei-saki a{min-height:44px}
-  .c-kaku input,.c-mukai b{height:calc(132*var(--px));line-height:calc(130*var(--px))} .c-fuda{height:48px} .c-soko .tobira{min-height:48px} .men .c-oku h2{top:calc(var(--s) + 24px)} .n-tana small{font-size:13px} .c-soko p br~*{display:none}}
+  .c-kaku input{height:calc(132*var(--px));line-height:calc(130*var(--px))} .c-fuda{height:48px} .c-soko .tobira{min-height:48px} .men .c-oku h2{top:calc(var(--s) + 24px)} .n-tana small{font-size:13px} .c-soko p br~*{display:none}}
 
 /* 縦に長い板 */
 @media (min-width:761px) and (max-width:1100px){.k-saki{flex-direction:column;gap:0} .a-na small{display:block;margin:.6em 0 0} .pdf{font-size:13px;padding:.05em .15em .1em} .men .w-45{justify-self:end;justify-items:end;width:max-content;padding:0 6px 0 0;font-size:13px} .w-hi b{font-size:13px} .s-ima .t-rei:not([open]) .t-rei-dai{max-width:9.2em}}
@@ -233,22 +234,22 @@ html:not(.js) .t-rei summary::after{content:"";grid-row:1;grid-column:2;width:16
   .f-dan li:nth-child(1){--x:42%} .f-dan li:nth-child(2){--x:50%} .f-dan li:nth-child(3){--x:58%} .f1,.f2,.f3{--l:0;--w:var(--x);--g2:33.3334%} .f4,.f5,.f6{--l:var(--x);--w:calc(100% - var(--x));--g2:33.3334%} .f1,.f4{--t:0} .f2,.f5{--t:33.3333%} .f3,.f6{--t:66.6666%}
   .f-dan .p{padding:18px 14px 14px 20px;font-size:14.5px;line-height:1.68} .f-dan .p p{text-wrap:wrap;word-break:normal} .f4,.f5,.f6{padding-left:16px!important} .men .f-dan h3{font-size:calc(34*var(--px));line-height:1.36} .f1,.f2,.f3{padding-bottom:12px!important} .men .f-dai{top:14px;font:700 15px/1.6 var(--g)} .f-toki{font-size:calc(21*var(--px));margin:-.2em 0 .4em}
   /* 9　寝かせて積んだ10冊 */
-  .n1,.n2,.n3,.n4{--g2:8%} .n3,.n4{--t:92%} .n1,.n2,.n3{padding:0 20px;gap:.6em} .n2{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;line-height:1.4;padding-left:16px} .n2 p{font-size:13px} .men .n1 h2,.men .n2 h2{font-size:20px;line-height:1.4}
+  .n1,.n2,.n3,.n4{--g2:8%} .n3,.n4{--t:92%} .n1,.n2,.n3{padding:0 20px;gap:.6em} .n2{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;line-height:1.4;padding-left:16px} .men .n1 h2,.men .n2 h2{font-size:20px;line-height:1.4}
   .n-tana{inset:8% 0;grid-template-columns:minmax(0,1fr);grid-template-rows:118fr 150fr 122fr 150fr 160fr 160fr 150fr 122fr 150fr 118fr} .n-tana a{writing-mode:horizontal-tb;padding:0 20px;gap:0} .n-tana b{font-size:calc(17*var(--px));line-height:1.45} .n-tana b .nb{display:inline} .n-tana small{font-size:13px;line-height:1.5} .pdf{font-size:13px;padding:.05em .25em .1em;margin:0 0 0 .6em;vertical-align:.05em}
   /* 10 */
   #auditor .p{padding:16px 20px} #auditor h2{font-size:calc(50*var(--px));margin:0} .k2,.k4{padding:0!important} .k-koto{position:absolute;z-index:2;left:calc(20px - 50vw - var(--hw)/2);top:calc(26px + 60*var(--px));font-size:calc(23*var(--px));line-height:1.6;margin:0;white-space:nowrap}
   .k-uke{position:absolute;z-index:2;left:20px;top:calc(100% - var(--h)/2 + var(--hw)*2/3 + 14px);font-size:max(13px,calc(15*var(--px)));line-height:1.65;white-space:nowrap} .k4 .k-uke{margin:0}
-  .k3{align-items:flex-start;justify-content:flex-start;padding:calc(26px + 75*var(--px)) 0 6px!important} .k3>*{margin-left:calc(20px - 50vw + var(--hw)/2)!important} .k-saki{position:static;margin-top:auto;gap:22px} .k-saki .iku{font-size:14px;white-space:nowrap} .k-toi{width:auto;font-size:calc(22*var(--px));line-height:1.5;gap:.7em;margin:0} .k-toi .shirushi{width:20px;height:20px;margin-bottom:.4em} :is(.k-ura,html:not(.js)) .k-toi{font-size:14px;gap:.8em} .k-kotae{font-size:calc(21*var(--px));line-height:1.5;margin-bottom:0}
+  .k3{align-items:flex-start;justify-content:flex-start;padding:calc(26px + 75*var(--px)) 0 6px!important} .k3>*{margin-left:calc(20px - 50vw + var(--hw)/2)!important} .k-saki{position:static;margin-top:auto;gap:22px} .k-saki .iku{font-size:14px;white-space:nowrap} .k-toi{width:auto;font-size:calc(22*var(--px));line-height:1.5;gap:.7em;margin:0} .k-toi .shirushi{width:20px;height:20px;margin-bottom:.4em} .k-ake{margin:0 -.4em calc(9*var(--px) - 2px) 0} .k-toi{max-width:calc(100vw - 40px)} :is(.k-ura,html:not(.js)) .k-toi{font-size:13px;gap:.8em} .k-kotae{font-size:calc(21*var(--px));line-height:1.5;margin-bottom:0}
   /* ご相談の例。裏は上が紙、下が藍 */
   .h-ten{display:none} .t-rei-fuda{font-size:13px} .t-rei-dai{font-size:14px;line-height:1.6} .t-rei:not([open]) .t-rei-dai{max-width:none} .t-rei summary .shirushi{width:15px;height:15px;justify-self:start} .t-rei:not([open]) .t-rei-fuda{font-weight:700;font-size:14px}
-  .s-ima .t-rei:not([open]) .t-rei-fuda{display:none} .s-ima .t-rei:not([open]) .t-rei-dai{grid-column:1;grid-row:1} .s-ima .t-rei:not([open]) .t-rei-dai .nb{display:inline-block} .s-ima .t-rei:not([open]) .t-rei-dai{max-width:14em}
+  .s-ima .t-rei:not([open]) .t-rei-fuda{display:none} .s-ima .t-rei:not([open]) .t-rei-dai{grid-column:1;grid-row:1} .s-ima .t-rei:not([open]) .t-rei-dai .nb{display:inline-block} .s-ima .t-rei:not([open]) .t-rei-dai{max-width:13.3em}
   .t-rei[open] summary{left:20px;right:20px;top:12px;width:auto;color:var(--ai)} .t-rei[open] .t-rei-dai{font-size:calc(22*var(--px));line-height:1.45}
   .t-rei-naka{background:linear-gradient(var(--ka) 50%,var(--ai) 50%);padding:calc(44px + 66*var(--px)) 20px 0;color:var(--ai)} .t-rei-naka>.p{--w:100%;--g2:50%} .t-rei-b{--l:0;--t:50%} .t-rei-naka>p{font-size:calc(14.5*var(--px));line-height:1.68} .t-rei-naka>p+p{margin-top:.45em}
   .men .t-rei-michi{left:20px;top:calc(50% + 12px);bottom:auto;color:var(--ka);font-size:calc(25*var(--px));line-height:1.42} .t-rei-saki{left:20px;right:20px;bottom:50px;color:var(--ka)} .men .t-rei-saki a{min-height:44px;grid-template-columns:5.2em minmax(0,1fr)} .t-rei-saki .s-fuda{font-size:13px} .t-rei-saki .s-dai{font-size:16px;line-height:1.35} .men .t-rei-soudan{left:20px;bottom:4px;color:var(--ka)} .t-rei-soudan a{font-size:15px}
   /* 11 */
-  .c-fuda{top:18px;height:48px;font-size:15px} .men .c-oku h2{right:auto;left:20px;top:78px;transform:none;line-height:1.5} .c-kaku,.c-mukai{top:14px} .c-mukai{top:auto;bottom:14px} .c-kaku label,.c-mukai span{font-size:calc(30*var(--px));line-height:1.4}
-  .c-kaku input,.c-mukai b{height:66px;font-size:calc(38*var(--px));line-height:64px;letter-spacing:0} .c-kaku [data-n="2"],.c-mukai [data-n="2"]{font-size:20px} .c-kaku [data-n="3"],.c-mukai [data-n="3"]{font-size:16px}
-  .c-kaku::before,.c-mukai::before{height:40px;bottom:12px}
+  .c-fuda{top:18px;height:48px;font-size:15px} .men .c-oku h2{right:auto;left:20px;top:78px;transform:none;line-height:1.5} .c-kaku{top:14px} .c-kaku label{font-size:calc(30*var(--px));line-height:1.4}
+  .c-kaku input{height:66px;font-size:calc(38*var(--px));line-height:64px;letter-spacing:0} .c-kaku [data-n="2"]{font-size:20px} .c-kaku [data-n="3"]{font-size:16px}
+  .c-kaku::before{height:40px;bottom:12px}
   .c-soko{flex-direction:column;align-items:stretch;gap:12px;bottom:18px} .c-soko p{font-size:14px;line-height:1.65;margin:0} .c-soko p:last-child{margin:0} .c-soko .tobira{align-self:flex-end;min-height:48px}
 }
 @supports (height:round(down,1px,1px)){@media (max-width:760px){[data-p=index]{--h:round(down,var(--H) - 112px,8px)}}}
@@ -278,7 +279,7 @@ html:not(.js) .t-rei summary::after{content:"";grid-row:1;grid-column:2;width:16
 /* 動く版：場面を重ねて置き、スクロールの長さだけを .ba が持つ */
 .ugoku .ba{height:var(--naga,86svh)} .ugoku #works{--naga:150svh} .ugoku #dogu{--naga:105svh} .ugoku .men{position:fixed;top:var(--b);left:0;right:0;bottom:var(--b);height:auto;opacity:0;pointer-events:none} .ugoku .ima>.men{opacity:1;pointer-events:auto;z-index:1}
 .ugoku main{padding-bottom:0} .ugoku .ba:last-child{height:calc(100svh - var(--b))} :is(.ugoku[data-ba=contact],.shimai:not(.ugoku)) .toi{background:var(--ai) var(--kami-ai) 0 0/210px;color:rgb(241 240 236/0);pointer-events:none} :is(.ugoku[data-ba=contact],.shimai:not(.ugoku)) .toi:focus-visible{color:var(--ka)} :is(.ugoku[data-ba=contact],.shimai:not(.ugoku)) .obi-ue .na{background:none;color:var(--ai)} .ugoku .ashi{position:relative;z-index:3}
-@media (min-width:761px){.ashi{min-height:50svh}}
+@media (min-width:761px){.ashi{min-height:calc(100svh - var(--b))}}
 @supports not (height:100svh){[data-p=index]{--H:max(100vh,560px)} @media (max-width:760px){[data-p=index]{--H:max(100vh,620px)}} .ugoku .ba{height:var(--naga,86vh)}}
 @supports not (overflow:clip){.men{overflow:hidden}}
 .e{position:fixed;left:0;top:0;z-index:35;pointer-events:none;visibility:hidden;opacity:1;transform:rotate(.001deg)} .e.on{visibility:visible} .e.kie{opacity:0;transition:opacity .14s}
@@ -287,21 +288,23 @@ html:not(.js) .t-rei summary::after{content:"";grid-row:1;grid-column:2;width:16
 [data-p=index] .obi .na:hover{transform:none;box-shadow:none}
 .t-bun{font:500 max(15px,calc(17*var(--px)))/1.75 var(--g);z-index:2;pointer-events:none}
 .t-toki :is(b,span){display:block} .t-toki span{font:500 max(15px,calc(17*var(--px)))/1.75 var(--g);margin-top:.3em}
-:is(.s-bun,.j-bun,.a-naze,.c-uri,.c-bun){position:absolute} .men:has(.s1.ura) .s-bun{visibility:hidden} .a-naze small{display:block;font-size:max(14px,.84em);margin-top:.5em}
+:is(.s-bun,.j-bun,.a-naze){position:absolute} .men:has(.s1.ura) .s-bun{visibility:hidden} .a-naze small{display:block;font-size:max(14px,.84em);margin-top:.5em}
 .c-chui{position:absolute;left:0;top:100%;margin-top:8px;font-size:14px;line-height:1.6}
 .ashi .yoin{grid-column:1/-1;display:grid;place-content:center;grid-auto-flow:column;min-height:40svh;font:700 clamp(20px,6.6vw,64px)/1.4 var(--m);letter-spacing:-.01em}
 @media (min-width:761px){
   .t-bun{word-break:auto-phrase} .t-toki{right:calc(33.3333% + 24px)} #dogu .d-dai{right:calc(var(--s)*.6)}
   .w-bun{grid-area:5/2/7/7;align-self:start;margin-left:calc(9*var(--px));max-width:31em}
-  .men :is(.s-na,.j-dai){top:calc(var(--s) - 14*var(--px));font-size:calc(112*var(--px))} :is(.s-uri,.j-uri){top:calc(var(--s) + 110*var(--px))} :is(.s-bun,.j-bun){left:var(--s);top:calc(var(--s) + 165*var(--px));width:36em}
+  .men :is(.s-na,.j-dai){top:calc(var(--s) - 14*var(--px));font-size:calc(112*var(--px))} :is(.s-uri,.j-uri){top:calc(var(--s) + 122*var(--px))} :is(.s-bun,.j-bun){left:var(--s);top:calc(var(--s) + 177*var(--px));width:36em}
   .s-bun{width:min(38em,calc(66.6667% - 2*var(--s) - 170px))} .s1 button{justify-content:flex-end;gap:1.2em}
-  #jojo{--k0:calc(var(--s) + 240*var(--px))} .j-iku{top:calc(var(--k0) + 3.6em)} .j-rei summary{top:calc(var(--k0) + 3.6em + 50px)}
+  #jojo{--k0:calc(var(--s) + 252*var(--px))} .j-iku{top:calc(var(--k0) + 3.6em)} .j-rei summary{top:calc(var(--k0) + 3.6em + 50px)}
   .t-uri.a-uri{font-size:calc(50*var(--px))} .a-naze{left:calc(var(--hw)/2 + var(--s)*1.6);right:var(--s);top:calc(var(--s) + 58*var(--px));font-size:max(15px,calc(18*var(--px)));line-height:1.8}
-  #contact{--k0:calc(var(--s)*.8 + 60px + 14*var(--px))} .c-uri{left:var(--s);top:var(--k0);font-size:var(--j4);line-height:1.4;white-space:nowrap} .c-bun{left:calc(var(--s) + var(--j4)*15.2);right:var(--s);top:var(--k0);max-width:44em}
-  .c-kaku label,.c-mukai span{font-size:calc(56*var(--px))} .c-kaku input,.c-mukai b{height:calc(100*var(--px));font-size:calc(82*var(--px));line-height:calc(98*var(--px))} .c-kaku::before,.c-mukai::before{height:calc(66*var(--px));bottom:calc(17*var(--px))}
+  .c-uri{flex:none;margin:0 0 -.18em -.03em;font-size:calc(48*var(--px));white-space:nowrap} .c-bun{max-width:36em;margin-bottom:-.45em}
+  .c-kaku label{font-size:calc(56*var(--px))} .c-kaku input{height:calc(100*var(--px));font-size:calc(82*var(--px));line-height:calc(98*var(--px))} .c-kaku::before{height:calc(66*var(--px));bottom:calc(17*var(--px))}
 }
 @media (min-width:761px) and (min-height:801px){.j-iku{top:calc(var(--k0) + 4.2em)} .j-rei summary{top:calc(var(--k0) + 4.2em + 58px)}}
-@media (min-width:761px) and (max-height:800px){#contact{--k0:calc(var(--s)*.5 + 48px + 8*var(--px))} .c-fuda{top:calc(var(--s)*.5);height:48px} .men .c-oku h2{top:calc(var(--s)*.5 + 24px)} .c-kaku input,.c-mukai b{height:calc(90*var(--px));line-height:calc(88*var(--px))}}
+@media (min-width:761px) and (max-height:800px){.men :is(.s-na,.j-dai){font-size:calc(104*var(--px))} :is(.s-uri,.j-uri){top:calc(var(--s) + 110*var(--px))} :is(.s-bun,.j-bun){top:calc(var(--s) + 165*var(--px))} #jojo{--k0:calc(var(--s) + 240*var(--px))} .c-fuda{top:calc(var(--s)*.5);height:48px} .men .c-oku h2{top:calc(var(--s)*.5 + 24px)} .c-kaku input{height:calc(90*var(--px));line-height:calc(88*var(--px))}}
+@media (min-width:761px) and (max-height:760px){.j-dan .j1 .j-mono{font-size:15px}}
+@media (min-width:761px) and (max-width:1200px) and (max-height:690px){.j-rei .t-rei:not([open]) .t-rei-dai{display:none}}
 @media (min-width:761px) and (max-height:690px){.t-bun{font-size:14px;line-height:1.6} .t-toki{top:calc(var(--s) - .7em);line-height:1.4} .t-toki span{font-size:14px;line-height:1.5;margin-top:1px}}
 @media (min-width:761px) and (max-height:500px){#top{--d:min(15vw,calc(var(--H)*.27))} .t-toki{top:calc(var(--s) - 1em);line-height:1.4} .t-toki span{font-size:14px;line-height:1.5;margin-top:0} .t-kaki{font-size:30px}}
 @media (min-width:761px) and (max-width:1100px){.j-ima,.j-niwa{font-size:14px} .t-dogu{left:var(--s);bottom:calc(var(--s) + 92px)}}
@@ -311,12 +314,12 @@ html:not(.js) .t-rei summary::after{content:"";grid-row:1;grid-column:2;width:16
   .t-bun{font-size:max(13px,calc(14*var(--px)));line-height:1.6} .t-toki span{font-size:max(13px,calc(14*var(--px)));line-height:1.55;margin-top:.25em}
   .w-uri{margin-top:calc(4*var(--px))} .w-bun{grid-area:4/1/6/8;align-self:start;margin:calc(-18*var(--px)) 20px 0} .w-niwa{grid-area:5/1/7/8;margin-top:calc(14*var(--px))}
   .s1{--g2:38%} .s2{--t:38%;--g2:9%} .s3{--t:47%;--g2:9%} .s4{--t:56%;--g2:9%} .s5{--t:65%;--g2:9%} .s6{--t:74%;--g2:26%}
-  .s-bun{left:20px;right:20px;top:calc(14px + 97*var(--px))} .s-ima summary{top:calc(14px + 166*var(--px))} .s-yuku{top:calc(74% + 12px);font-size:calc(28*var(--px))} .s6 button{padding-bottom:52px} .men:has(.s1.ura) .s-yuku{visibility:hidden} .men:has(.s1.ura) .s-ima .t-rei:not([open]) summary{top:calc(14px + 104*var(--px))}
+  .s-bun{left:20px;right:20px;top:calc(14px + 97*var(--px))} .s-ima summary{top:calc(14px + 166*var(--px))} .s-yuku{top:calc(74% + 12px);font-size:calc(28*var(--px))} .s6 button{padding-bottom:52px} .men:has(.s6.ura) .s-yuku{visibility:hidden} .men:has(.s1.ura) .s-ima .t-rei:not([open]) summary{top:calc(14px + 104*var(--px))}
   .j-dan .j1{--g:42%} .j-dan .j2{top:42%;--g:14%} .j-dan .j3{top:56%;--g:14%} .j-dan .j4{top:70%;--g:30%}
   .j-uri{font-size:calc(19*var(--px))} .j-bun{left:calc(12.5% + 16px);right:16px;top:calc(12px + 83*var(--px))} .j-ima{top:calc(12px + 155*var(--px))} .j-niwa{top:calc(12px + 155*var(--px) + 1.7em)}
   .t-uri.a-uri{top:calc(12px + 34*var(--px))} .a-naze{left:20px;right:20px;top:calc(-100% + 12px + 117*var(--px));color:var(--ai)} .a-naze small{font-size:13px;margin-top:.3em}
   .a-kotoba{z-index:4;top:calc(100% + var(--hw)*2/3 + 12px);color:var(--ka);font-size:calc(16*var(--px));line-height:1.6} .a-migi{padding-top:calc(var(--hw)*2/3 + 22px + 52*var(--px))}
-  .men .c-oku h2{top:74px;font-size:calc(21*var(--px));white-space:nowrap} .c-uri{left:20px;top:calc(74px + 35*var(--px));font-size:calc(24*var(--px))} .c-bun{left:20px;right:20px;top:calc(74px + 71*var(--px))}
+  .men .c-oku h2{top:74px;font-size:calc(21*var(--px));white-space:nowrap} .c-oku{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:calc(8*var(--px));padding:0 20px 18px} .c-uri{font-size:calc(30*var(--px));line-height:1.38}
   .c-chui{font-size:13px;line-height:1.5;margin-top:5px}
   .ashi{grid-template-rows:auto minmax(calc(50svh - var(--b)),auto) minmax(calc(50svh - var(--b)),auto)}
 }
@@ -328,8 +331,9 @@ html:not(.js) .t-rei summary::after{content:"";grid-row:1;grid-column:2;width:16
   .s-ima .t-rei:not([open]) .t-rei-fuda{display:inline} .s-ima .t-rei:not([open]) .t-rei-dai{display:none} .s-yuku{top:calc(74% + 6px);font-size:20px;line-height:1.4} .s6 button{padding-bottom:46px}
   .j-uri{font-size:18px;top:calc(10px + 52*var(--px))} .j-bun{top:calc(10px + 84*var(--px))} .j-ima,.j-niwa{font-size:13px;line-height:1.6;top:calc(10px + 151*var(--px))} .j-niwa{top:calc(10px + 151*var(--px) + 1.6em)} .j-dan .j2 .j-mono{top:8px} .j-dan .j3 .j-mono{top:calc(9px + 34*var(--px));line-height:1.38}
   .a-hidari h2{top:8px} .t-uri.a-uri{top:calc(8px + 30*var(--px));font-size:calc(26*var(--px))} .a-naze{top:calc(-100% + 10px + 102*var(--px))} .a-kotoba{top:calc(100% + var(--hw)*2/3 + 8px);font-size:14.5px;line-height:1.5} .a-migi{padding-top:calc(var(--hw)*2/3 + 58px)}
-  .c-fuda{top:10px;height:40px} .men .c-oku h2{top:52px} .c-uri{top:calc(52px + 33*var(--px));line-height:1.35} .c-bun{top:calc(52px + 67*var(--px))} .c-kaku{top:10px} .c-mukai{bottom:10px} .c-kaku label,.c-mukai span{font-size:calc(27*var(--px))} .c-kaku input,.c-mukai b{height:52px;line-height:50px;font-size:calc(32*var(--px))} .c-kaku::before,.c-mukai::before{height:32px;bottom:10px} .c-chui{line-height:1.45;margin-top:3px} .c-soko br{display:none}
+  .c-fuda{top:10px;height:40px} .men .c-oku h2{top:52px} .c-oku{padding-bottom:12px} .c-kaku{top:10px} .c-kaku label{font-size:calc(27*var(--px))} .c-kaku input{height:52px;line-height:50px;font-size:calc(32*var(--px))} .c-kaku::before{height:32px;bottom:10px} .c-chui{line-height:1.45;margin-top:3px} .c-soko br{display:none}
 }
 @media (max-width:379px) and (max-height:700px),(max-width:760px) and (max-height:619px){[data-p=index]{--H:780px}}
 @media (max-width:359px){.t-dogu .iku{font-size:12px}}
+#q:placeholder-shown{text-indent:14px}
 #q::placeholder{font-size:1rem;font-weight:400;letter-spacing:.02em;color:currentColor;opacity:.7}

@@ -56,7 +56,7 @@
       var kk = $('.g-kekka', o), a = $('.g-okuru', o), u = $('.g-utsusu', o), s = $('.g-shirase', o), bun = '', f = D[o.getAttribute('data-dou')], saki = a.getAttribute('href').split('#')[0];
       if (f) f(o, function (h, okuru, utsusu, id) { kk.innerHTML = h; if (okuru) a.setAttribute('data-okuru', okuru); if (id) a.setAttribute('href', saki + '#' + id); bun = utsusu || ''; u.hidden = !bun; s.textContent = ''; });
       if (o.getAttribute('data-dou') === 'shime') { bun = '照らす順\n1 修正後の元帳と、転記元の集計表\n2 集計表と、決算短信の案\n3 集計表と、計算書類の案、有価証券報告書の案'; u.hidden = false; }
-      u.addEventListener('click', function () { var t = bun || kk.innerText; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { s.textContent = '写しました。'; }, function () { var r = d.createRange(); r.selectNodeContents(kk); var g = getSelection(); g.removeAllRanges(); g.addRange(r); s.textContent = '結果を選びました。そのまま写せます。'; }); });
+      u.addEventListener('click', function () { var t = bun || kk.innerText; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { s.textContent = 'コピーしました。'; }, function () { var r = d.createRange(); r.selectNodeContents(kk); var g = getSelection(); g.removeAllRanges(); g.addRange(r); s.textContent = '結果を選びました。そのままコピーできます。'; }); });
     });
   };
   if (d.readyState === 'complete') hajime(); else addEventListener('DOMContentLoaded', hajime);

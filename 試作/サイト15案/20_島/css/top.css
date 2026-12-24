@@ -17,7 +17,9 @@ html:not(.js) .t-ue{height:auto}
 .t-mine b{display:block;font-weight:400}.t-mine .deta b{font-weight:500}
 .t-mine small{display:block;font:400 14px/1.4 var(--su)}.t-mine .deta small{color:var(--ji2)}
 html:not(.js) .t-mine li,html:not(.js) .t-mine small{color:#fff}
-.t-kaku{position:absolute;z-index:3;right:var(--yo);bottom:74px;color:var(--ji2);font-size:14px;line-height:1.6}
+.t-kaku{position:absolute;z-index:3;right:var(--yo);bottom:74px;width:12.4em;color:var(--ji2);font-size:15px;line-height:1.6}
+.t-kaku>span{display:block;transition:opacity var(--t12)}
+.t-mine:has(li:nth-child(n+5).deta) .t-iro{opacity:0}   /* 水が引いて、青い所も島になったら、色の説明は消す */
 /* 下の陸。何を頼めるか・だれか */
 .t-riku{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:18px var(--yo) 24px;display:grid;grid-template-columns:1fr auto;gap:2px 40px;align-items:end;color:var(--ji)}
 html:not(.mizu) .t-riku{background:var(--kami);padding-top:22px}
@@ -26,7 +28,7 @@ html:not(.mizu) .t-riku{background:var(--kami);padding-top:22px}
 .t-dare .nb+.nb{margin-left:1.6em}
 .t-e{grid-column:2;grid-row:1/3}
 .t-e a{position:relative;display:flex;align-items:center;min-height:48px;padding-right:38px;font-size:17px;text-decoration:none}
-.t-e a::after{content:"";position:absolute;right:6px;top:50%;width:18px;height:9px;margin-top:-4px;border:solid var(--m9);border-width:0 0 1px;border-radius:0 0 50% 50%/0 0 100% 100%;transition:transform var(--t12) var(--hiku)}
+.t-e a::after{content:"↓";position:absolute;right:6px;top:50%;margin-top:-.5em;line-height:1;color:var(--m9);transition:transform var(--t12) var(--hiku)}
 .t-e a:hover::after{transform:translateY(5px)}
 
 /* 場面の頭の言葉。どの場面でも、同じ大きさ */
@@ -47,8 +49,8 @@ html:not(.mizu) .t-riku{background:var(--kami);padding-top:22px}
 .t-rei{margin:26px 0 0;border-top:1px solid var(--m1);border-bottom:1px solid var(--m1);max-width:var(--hon)}
 .t-rei>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;min-height:56px;padding:12px 40px 12px 0;position:relative;line-height:1.6;font-size:16px}
 .t-rei>summary::-webkit-details-marker{display:none}
-.t-rei>summary::after{content:"";position:absolute;right:8px;top:50%;width:18px;height:9px;margin-top:-4px;border:solid var(--m9);border-width:1px 0 0;border-radius:50% 50% 0 0/100% 100% 0 0;transform:scaleY(-1);transition:transform var(--t12) var(--hiku)}
-.t-rei[open]>summary::after{transform:none}
+.t-rei>summary::after{content:"＋";position:absolute;right:0;top:50%;width:1em;transform:translateY(-50%);font-size:20px;line-height:1;text-align:center;color:var(--m9)}
+.t-rei[open]>summary::after{content:"−"}
 .t-rei-fuda{font-size:14px;color:var(--ji3);flex:none}
 .t-rei-naka{padding:4px 0 28px}
 .t-rei-naka>*+*{margin-top:1em}
@@ -79,15 +81,16 @@ html:not(.mizu) .t-riku{background:var(--kami);padding-top:22px}
 @media (max-width:1180px){.t-mine li{font-size:15px}.t-sub{max-width:22em}.t-mine li:nth-child(3){--x:74!important}}
 @media (max-width:760px){
   .t-ue{height:185svh}
-  .t-men{min-height:560px}
-  .t-dai{bottom:calc(208px + 5svh);right:var(--yo)}
+  /* 島・説明・主役の言葉は、上から順に置く。低い画面でも重ならないように、足りない分だけ下へ伸ばす */
+  .t-men{--h:max(1svh,6.6px);min-height:calc(33.1*var(--h) + 545px);top:min(0px,100svh - 33.1*var(--h) - 545px)}
+  .t-dai{top:calc(33.1*var(--h) + 76px);bottom:auto;right:var(--yo)}
   .t-h1a{font-size:clamp(20px,5.9vw,25px);margin-bottom:.3em}
   .t-h1b{font-size:clamp(38px,11.3vw,50px)}
-  .t-sub{max-width:none;margin-top:13px;font-size:15px;line-height:1.8}
-  .t-mine li{left:calc(var(--sx)*1%);top:calc((var(--sy)*.69 + 1.6)*1svh);font-size:14px}
+  .t-sub{max-width:none;margin-top:11px;font-size:14px;line-height:1.7;text-wrap:pretty}
+  .t-mine li{left:calc(var(--sx)*1%);top:calc((var(--sy)*.69 + 1.6)*var(--h));font-size:14px}
   .t-mine small{display:none}
-  .t-kaku{bottom:22px;font-size:13px}
-  .t-riku{grid-template-columns:1fr;padding-top:22px;padding-bottom:12px}
+  .t-kaku{top:calc(33.1*var(--h) + 20px);right:var(--yo);bottom:auto;left:var(--yo);width:auto;font-size:13px;line-height:1.55;color:#fff;text-shadow:0 0 9px var(--m14),0 0 3px var(--m14)}
+  .t-riku{grid-template-columns:1fr;padding-top:28px;padding-bottom:6px}
   .t-gyou{font-size:17px;line-height:1.75}
   .t-dare{font-size:14px;line-height:1.75}
   .t-dare .nb+.nb{margin-left:0}.t-dare .nb{display:block}
@@ -99,9 +102,10 @@ html:not(.mizu) .t-riku{background:var(--kami);padding-top:22px}
 }
 @media (max-width:760px) and (max-height:700px){
   .t-men{min-height:720px;top:min(0px,100svh - 720px)}
-  .t-mine li:nth-child(n+5){display:none}
-  .t-dai{bottom:244px}
-  .t-sub{font-size:14px;line-height:1.75}
+  .t-mine li:nth-child(n+5),.t-ato{display:none}
+  .t-kaku{top:calc(24.4*var(--h) + 42px)}
+  .t-kaku>span{display:inline}
+  .t-dai{top:calc(24.4*var(--h) + 82px)}
 }
 @media print{.t-ue{height:auto}.t-men{position:static;height:auto;min-height:0;background:none;color:#000}.t-dai,.t-sub,.t-riku,.t-mine li,.t-kaku{position:static;max-width:none;text-shadow:none!important;transform:none;color:#000;opacity:1!important}.t-shima canvas{display:none}}
 /* 低い画面（横にしたスマートフォンなど）：峰の名どうしが重ならないように、縦の間をあける */

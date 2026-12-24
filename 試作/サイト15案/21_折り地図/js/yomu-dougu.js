@@ -6,7 +6,7 @@
   var P2 = function (n) { return (n < 10 ? '0' : '') + n; }, hi = function (s) { var a = String(s).split('-'); return new Date(Date.UTC(+a[0], a[1] - 1, +a[2])); }, tuki = function (d) { return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日'; }, nen = function (d) { return d.getUTCFullYear() + '年' + tuki(d); }, iso = function (d) { return d.getUTCFullYear() + '-' + P2(d.getUTCMonth() + 1) + '-' + P2(d.getUTCDate()); }, nichi = function (a, b) { return Math.round((b - a) / 864e5); }, T = function (d, f) { return '<time datetime="' + iso(d) + '">' + (f || nen)(d) + '</time>'; };
   var $ = function (s, r) { return r.querySelector(s); }, $$ = function (s, r) { return [].slice.call(r.querySelectorAll(s)); };
   // 結果の下：写す・相談の一文にする
-  var ato = function (na, bun, saki, link) { return '<div class="y-dg-ato"><p class="y-dg-bun" id="bun-' + na + '">' + bun + '</p><p class="y-dg-te2"><button type="button" class="y-dg-utsu" data-utsu><span>写す</span></button><a href="contact.html#' + saki + '" data-okuru-kara="#bun-' + na + '">' + link + '</a></p></div>'; };
+  var ato = function (na, bun, saki, link) { return '<div class="y-dg-ato"><p class="y-dg-bun" id="bun-' + na + '">' + bun + '</p><p class="y-dg-te2"><button type="button" class="y-dg-utsu" data-utsu><span>コピー</span></button><a href="contact.html#' + saki + '" data-okuru-kara="#bun-' + na + '">' + link + '</a></p></div>'; };
   function tsukuru(na, z) {      // z: dai, hajime 見本, te(状態) 触る所, kekka(状態) 答え, bun(状態), saki, link, yomu(箱, 状態), ato(箱)
     YD[na] = {
       dai: z.dai, z: z, html: function () { var s = z.hajime(); return '<div class="y-dg-te">' + z.te(s) + '</div><div class="y-dg-kekka" aria-live="polite">' + z.kekka(s) + '</div>' + ato(na, z.bun(s), z.saki, z.link); },
@@ -114,5 +114,5 @@
 
   if (!D) return;
   $$('[data-dougu]', D).forEach(function (e) { var y = YD[e.getAttribute('data-dougu')]; if (y) y.tsukau(e); });
-  D.addEventListener('click', function (x) { var b = x.target.closest('[data-utsu]'); if (!b) return; var t = b.closest('.y-dg-ato').querySelector('.y-dg-bun'), s = b.firstElementChild; KS.utsusu(t.textContent, t).then(function (y) { if (y === false) return; s.textContent = '写しました'; setTimeout(function () { s.textContent = '写す'; }, 1800); }); });
+  D.addEventListener('click', function (x) { var b = x.target.closest('[data-utsu]'); if (!b) return; var t = b.closest('.y-dg-ato').querySelector('.y-dg-bun'), s = b.firstElementChild; KS.utsusu(t.textContent, t).then(function (y) { if (y === false) return; s.textContent = 'コピーしました'; setTimeout(function () { s.textContent = 'コピー'; }, 1800); }); });
 })();

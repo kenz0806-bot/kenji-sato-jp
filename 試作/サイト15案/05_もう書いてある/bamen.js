@@ -128,52 +128,39 @@ function koutei(zu) {
   okuriDe(zu, 0.45, 0.01, p => { if (p > 0.5) zu.classList.remove('bara'); });
 }
 
-// ── 代表ノート：文の中の2つの言葉の真下に、目盛りを立てる。触れると、縮む・重なる・たどる ──
-const FUTATSU = [['届いた日', 3, '始めた日', 3], ['計上日', 1, '何と', 0], ['契約', 0.5, '入金', 0.5]];
-function awase(a, i) {
-  const e = zokusei(tsukuruE('span', { className: 'awase a' + i }, tsukuruE('b'), tsukuruE('i'), tsukuruE('i')), { 'aria-hidden': 'true' }), ooki = $('.ooki', a); a.append(e);
-  return () => {
-    const s = bunsetsu(ooki).join(''), [p, n, q, m] = FUTATSU[i], x0 = e.getBoundingClientRect().left;
-    const x = (t, n) => { let j = s.indexOf(t) + Math.floor(n), w = document.createTreeWalker(ooki, NodeFilter.SHOW_TEXT), r = document.createRange(); for (let o; o = w.nextNode(); j -= o.length) if (j < o.length) { r.setStart(o, j); r.setEnd(o, j + 1); const c = r.getBoundingClientRect(); return Math.round((n % 1 ? c.right : (c.left + c.right) / 2) - x0); } };
-    zokusei(e, { style: `--a:${x(p, n)}px;--b:${x(q, m)}px` });
-  };
-}
-
 // ── 最後の1本：続きを書く ──
 function saigo(utsusu) {
   const q = $('#q'), hyoji = zokusei(tsukuruE('div', { className: 'kakiji' }), { 'aria-hidden': 'true' }), tobira = $('.tobira'), shirase = $('.q-shirase');
   q.before(hyoji); q.form.addEventListener('submit', e => e.preventDefault());
-  const utsusuB = tsukuruE('button', { type: 'button', textContent: '写す', hidden: true }); tobira.append(utsusuB);
+  const utsusuB = tsukuruE('button', { type: 'button', textContent: 'コピー', hidden: true }); tobira.append(utsusuB);
   let i = 0;
   const kumi = () => {
     const s = q.value, W = hyoji.clientWidth, V = innerHeight, bou = V * (semai ? 0.1 : 0.15), l = q.labels[0];
     const aki = q.form.getBoundingClientRect().bottom - $('.hajime').getBoundingClientRect().bottom - l.offsetHeight - parseFloat(getComputedStyle(l).marginBottom) - (semai ? 34 : 44);      // 上の文から線までの、使ってよい高さ
     utsusuB.hidden = !s.trim(); shirase.textContent = '';
-    if (!s) { hyoji.replaceChildren(zokusei(tsukuruE('span', { className: 'gyo' }, tsukuruE('i', { className: 'bou matsu' })), { style: `font-size:${bou}px;line-height:1` })); return; }
+    if (!s) { hyoji.replaceChildren(zokusei(tsukuruE('span', { className: 'gyo' }, tsukuruE('i', { className: 'bou matsu' }), tsukuruE('span', { className: 'mihon', textContent: q.placeholder })), { style: `font-size:${bou}px;line-height:1` })); return; }
     const g = hakaru(wakeru(s)), k = kumu(g, W, { mato: aki * 0.92, jogen: aki, saidai: Math.min(W * 0.3, bou * 1.25), saisho: semai ? 24 : 44, ma: semai ? 6 : 12 });
     hyoji.replaceChildren(...gyoWo(g, k, null, i));
   };
   const r = kakeru(q, hyoji, (s, k) => { i = document.activeElement === q ? k : [...s].length; kumi(); });
   shirase.moto = () => hyoji;
   utsusuB.addEventListener('click', () => utsusu(q.value, shirase));
-  $('a', tobira).addEventListener('click', () => { if (q.value.trim()) utsusu(q.value, shirase); });      // 書いた文は、写してから次のページへ
   new IntersectionObserver(l => document.body.classList.toggle('o-nakushi', l[0].isIntersecting)).observe($('a', tobira));
   return { kumi, kaku(s) { r.naru(s); r.owari(); } };
 }
 
 export function shita({ utsusu }) {
   const fu = mitsu($('.mitsu')), ni = nittei($('.zu')); koutei($('.zu2'));
-  const aw = $$('#notes li a').map(awase), sai = saigo(utsusu), ooki = $$('.ooki').filter(e => !e.closest('.men')), na = $('.jimusho2');
+  const sai = saigo(utsusu), ooki = $$('.ooki').filter(e => !e.closest('.men')), na = $('.jimusho2');
   const t = $('#flow li:nth-child(2)');
   okuriDe(t, 0.8, 0.45, p => { t.style.setProperty('--p', hasami(p * 1.7)); t.style.setProperty('--q', hasami(p * 2 - 1)); });
   okuriDe(na, 0.7, 0.3, p => { na.style.setProperty('--p', hasami(p * 2)); na.style.setProperty('--q', hasami(p * 2 - 1)); });
   kuwaeru(null, { tick: okuriWo }); addEventListener('scroll', okiru, { passive: true });
-  if (matchMedia('(hover: none)').matches) { const m = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' }); $$('#notes li a').forEach(a => m.observe(a)); }
   return {
     resize(s) {
       semai = s;
       for (const e of ooki) e.replaceChildren(...hameru(e, gyoNi(e), Infinity, semai ? 6 : 12));
-      fu(); ni(); for (const f of aw) f(); sai.kumi(); hakariOkuri();
+      fu(); ni(); sai.kumi(); hakariOkuri();
     },
     kaku: sai.kaku, get q() { return $('#q').value; },
   };

@@ -1,5 +1,5 @@
 /* トップ。題の2行めが一度だけすべって、点で止まる。点は動かない。
-   「ほかの文で試す」の文は、引く・矢印・点を押す、のどれでも動く */
+   読点の場面の文は、引く・矢印・点を押す、のどれでも動く */
 (function () {
   'use strict';
   const D = document, $ = s => D.querySelector(s), KS = window.KS || {}, KH = window.KH;
@@ -26,7 +26,7 @@
     oku(); naosu.push(oku); sube.addEventListener('pointerdown', () => { mada = false; });
   }
 
-  /* ---------- ほかの文で試す ---------- */
+  /* ---------- 読点の場面 ---------- */
   const bun = $('#bun'), oten2 = $('#oten2'), imi = $('#imi .ato-n'), usui = $('.t-usui');
   if (bun && oten2) {
     const BUN = { mon: '三月に届いた請求書を計上した', kugiri: [3, 10], imi: ['計上した日。', '届いた日。'], mae: '三月なのは、' };

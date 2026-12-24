@@ -31,8 +31,8 @@ main.t { isolation: isolate; overflow-x: clip }
 .maku-tsumami > span { font-size: 16px; left: var(--nx, 0); right: auto; top: var(--ny, 0) }      /* 名札は「子会社の数」のとなり。狭い画面では、そのすぐ下 */
 .maku-tsumami > span { opacity: var(--fuda, 1); transition: none }      /* 引いた分だけ、名札が消える */
 .hiraita .maku-tsumami > span { opacity: 0 }
-/* 子会社の数：増やすと、包みが厚くなる */
-.maku-kazu { grid-column: 8 / -2; grid-row: 2; align-self: end; justify-self: end; display: flex; align-items: center; margin: 0 172px 24px 0; font-size: 16px; white-space: nowrap }
+/* 子会社の数：出さない。場所だけ残して、名札の置き場所を決める */
+.maku-kazu { visibility: hidden; grid-column: 8 / -2; grid-row: 2; align-self: end; justify-self: end; display: flex; align-items: center; margin: 0 172px 24px 0; font-size: 16px; white-space: nowrap }
 .maku-kazu > span { margin-right: 10px } .maku-kazu output { min-width: 2.6em; text-align: center; font-size: 21px; font-weight: 300 }
 .maku-kazu button { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; cursor: pointer } .maku-kazu button[disabled] { opacity: .35; cursor: default }
 .maku-kazu i { width: 30px; height: 30px; border: 1px solid rgba(255, 255, 255, .5); background: linear-gradient(currentColor, currentColor) 50% / 12px 1px no-repeat } .maku-kazu [data-sa="1"] i { background: linear-gradient(currentColor, currentColor) 50% / 12px 1px no-repeat, linear-gradient(currentColor, currentColor) 50% / 1px 12px no-repeat }
@@ -70,7 +70,7 @@ html[data-p=index] :is(.atama-nav, .atama-menyu) { transition: transform var(--c
 .t-hoka { display: grid; grid-template-columns: subgrid; margin-top: calc(var(--w) * .7) }
 .t-hoka h3 { grid-column: span 4; font-size: 27px }
 .t-hoka ul { grid-column: span 8; columns: 2; column-gap: calc(.5 * var(--w)); border-top: 1px solid var(--sen) }
-.t-hoka li { break-inside: avoid; border-bottom: 1px solid var(--sen) } .t-hoka li a { display: block; padding: 14px 0; line-height: 1.6; text-decoration: none }
+.t-hoka li { break-inside: avoid; border-bottom: 1px solid var(--sen) } .t-hoka li a { display: block; padding: 14px 0; line-height: 1.6 }
 .t-hoka .t-iku { grid-column: 5 / span 8; margin-top: 14px }
 .t-kimeru { font-size: clamp(27px, 3.4vw, 54px); font-weight: 200; line-height: 1.5; font-feature-settings: "palt"; margin-top: calc(var(--w) * .8) }
 /* 成果物：それぞれのページの、本物の包み */

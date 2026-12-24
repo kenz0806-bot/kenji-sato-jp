@@ -63,12 +63,8 @@
   }
   function aita() { root.classList.remove('mada'); window.__owatta = true; try { localStorage.setItem('ks24:mita', new Date().toDateString()); } catch (e) { /* 使えなくても困らない */ } }
 
-  // ── 時刻の目盛り。1分に1回だけ動く ───────────────────────
-  var ima = d.createElement('span'); ima.className = 'yo-ima'; t1.appendChild(ima);
-  function tokei() { var n = new Date(), h = n.getHours() + n.getMinutes() / 60, r = Math.min(18, Math.max(0, (h - 9) * 2)); ima.style.top = Math.min(H - 2, r < 6 ? r * am : r < 8 ? tate(6) + (r - 6) / 2 * (gogo - tate(6)) : tate(r)) + 'px'; }
-
   function hajime() {
-    hakaru(); egakuOku(); tokei(); setInterval(tokei, 6e4); addEventListener('resize', function () { if (naka) naka.shimai(true); hakaru(); egakuOku(); tokei(); });
+    hakaru(); egakuOku(); addEventListener('resize', function () { if (naka) naka.shimai(true); hakaru(); egakuOku(); });
     if (!root.classList.contains('mada')) { window.__ready = true; return; }
     var ji = '読み合わせ（3回目）差し戻しの説明再提出の準備監査法人臨時', f = d.fonts ? Promise.all([d.fonts.load('700 40px "BIZ UDPGothic"', ji), d.fonts.load('600 30px Figtree', '12/29:')]) : Promise.resolve(), jikan = new Promise(function (ok) { setTimeout(ok, 700); });
     Promise.race([f, jikan]).catch(function () { }).then(function () { nuku(function () { aita(); window.__ready = true; }); ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, function tobu() { if (naka) naka.shimai(true); removeEventListener(n, tobu); }, { passive: true }); }); });

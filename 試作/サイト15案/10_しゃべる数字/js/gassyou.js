@@ -286,7 +286,8 @@ export function gassyou(canvas, { basho, narabi, yuka }) {
     cam.d = yoru ? cam.d0 : 0; cam.v = 0; cam.yuku = false; const a = yoru ? .5 : .3; let t = a + (yoru ? 1.42 : .7);
     ato(a, () => { iu(O[0], { te: .034, ts: .3 }); if (yoru) O[0].hv = 0; }); hikuT = yoru ? B.W < 700 ? .8 : .86 : 0; if (yoru) ato(hikuT, () => { cam.yuku = true; });
     ato(t, () => { if (maeNo < 0) warau({ nozoku: 0 }); }); t += 1.34;
-    for (let i = 1; i < O.length; i++) { const o = O[i]; ato(t, () => { iu(o); if (maeNo < 0) { o.nt = 1; ato(.42, () => { o.nt = 0; }); } }); t += MA[i - 1] || 0; }
+    const semai = B.W < 700;                                  // せまい画面では、まわりの台の字が小さすぎて読めない。数字のまま、まん中の1台だけがしゃべる
+    for (let i = 1; i < O.length; i++) { const o = O[i]; if (!semai) ato(t, () => { iu(o); if (maeNo < 0) { o.nt = 1; ato(.42, () => { o.nt = 0; }); } }); t += MA[i - 1] || 0; }
     t += 3; O.slice().sort((x, y) => y.p.oku - x.p.oku).forEach((o, i) => ato(t + i * .09, () => { if (maeNo !== o.i) modosu(o); })); ugoku = true;
   }
   function mae(i) {

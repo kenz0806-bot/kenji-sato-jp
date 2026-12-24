@@ -132,7 +132,7 @@
     const h = min(1, max(0, (t - .35) / .9)), pk = exp(-(pn - hikaru) / 420) * (pn > hikaru ? 1 : 0); if (h) { const g = B.sema ? .8 : 1; F.nijimi(x, B.sx, B.sy, (11 + 9 * pk) * g, h * (.7 + .3 * pk)); F.nijimi(x, B.sx, B.sy, (34 + 40 * pk) * g, h * (.09 + .22 * pk)); F.ten(x, B.sx, B.sy, (2 + .6 * pk) * g, h); }
     // きょうの点
     if (t >= T1) { const p = t < U.t3 ? tobu(t) : kei(t < U.owari ? kaku(t) : C.kei * DEG), [X, Y] = sha(...p), g = B.sema ? .86 : 1; x.globalCompositeOperation = 'destination-out'; F.ten(x, X, Y, 7.2 * g, 1); x.globalCompositeOperation = 'lighter'; F.nijimi(x, X, Y, 18 * g, .55, F.AO); x.globalCompositeOperation = 'source-over'; F.ten(x, X, Y, 4 * g, 1, F.AO); x.globalCompositeOperation = 'lighter'; }
-    if (!te.hasAttribute('data-on') && t > U.owari - .5) te.setAttribute('data-on', ''); yubiSasou(t);
+    if (!te.hasAttribute('data-on') && t > U.owari - .5) te.setAttribute('data-on', '');
     return !tomatta && KS.ugoki() && (t < U.owari + 3 || !hoshiOwari || hiite || kiete || tama.length || noboru.length || pk > .01 || yure || nz.on || nz.a > .01 || yubi.matches);
   }
 
@@ -167,24 +167,23 @@
   const kazoeru = () => { const n = tama.filter(o => o.shurui === 'mawaru' && !o.kieru).length; kazuFuda.innerHTML = n ? `<span class="nb">いま ${n}${n < 10 ? 'つ' : '個'}、</span><span class="nb">回っています。</span>` : ''; orosu.hidden = !n; kageru(); };
   const shimau = () => KS.shimau('tama', tama.filter(o => o.shurui === 'mawaru' && !o.kieru).map(o => [o.x, o.y, o.vx, o.vy, o.t]));
   function hanatsu(x, y, vx, vy, t = M.ima(), deta = t) {
-    const tomaru = !KS.ugoki(), o = Object.assign(M.uchidasu(x, y, vx, vy, 0, MU, HIKARI), { t, deta: tomaru ? t - 9e3 : deta }); if (tomaru) { tomeIma = 0; if (o.shurui !== 'mawaru') { kazoeru(); mawasu(); return o; } } tama.push(o); sasou(false);
+    const tomaru = !KS.ugoki(), o = Object.assign(M.uchidasu(x, y, vx, vy, 0, MU, HIKARI), { t, deta: tomaru ? t - 9e3 : deta }); if (tomaru) { tomeIma = 0; if (o.shurui !== 'mawaru') { kazoeru(); mawasu(); return o; } } tama.push(o);
     const L = tama.filter(p => p.shurui === 'mawaru' && !p.kieru); if (L.length > 12) L[0].kieru = M.ima(); kazoeru(); D.dispatchEvent(new CustomEvent('uchidashi')); mawasu(); return o;
   }
   const hakaruMichi = () => { const [x, y] = hiite.p, [a, b] = modosu(hiite.x, hiite.y); let vx = HAYASA * (x - a), vy = HAYASA * (y - b); const v = hypot(vx, vy), m = 2.6 * sqrt(MU / hypot(x, y)); if (v > m) { vx *= m / v; vy *= m / v; } hiite.o = M.uchidasu(x, y, vx, vy, 0, MU, HIKARI); };
-  function hajimeru(id, X, Y) { const p = modosu(X, Y); if (hypot(...p) < HIKARI * 1.3) return; hiite = { id, x: X, y: Y, x0: X, y0: Y, p, akarusa: .34 }; kiete = null; hero.setAttribute('data-hiku', ''); sasou(false); try { hero.setPointerCapture(id); } catch (er) { /* つかめなくても続ける */ } hakaruMichi(); mawasu(); akaruku(); }
+  function hajimeru(id, X, Y) { const p = modosu(X, Y); if (hypot(...p) < HIKARI * 1.3) return; hiite = { id, x: X, y: Y, x0: X, y0: Y, p, akarusa: .34 }; kiete = null; hero.setAttribute('data-hiku', ''); try { hero.setPointerCapture(id); } catch (er) { /* つかめなくても続ける */ } hakaruMichi(); mawasu(); akaruku(); }
   // 閉じる道になった瞬間、線が明るくなる
   let ak = 0; function akaruku() { cancelAnimationFrame(ak); if (!hiite) return; const m = hiite.o.shurui === 'mawaru' ? .86 : .34; hiite.akarusa += (m - hiite.akarusa) * .3; ak = requestAnimationFrame(akaruku); }
   function owaru(yameru) { if (!hiite) return; const h = hiite; hiite = null; hero.removeAttribute('data-hiku'); kiete = KS.ugoki() ? { ...h, owari: performance.now() } : null; if (!yameru) { hanatsu(h.o.x, h.o.y, h.o.vx, h.o.vy); shimau(); } mawasu(); }
-  let machi = null; const yamete = () => { if (machi) clearTimeout(machi.t); machi = null; };
+  // 引いて打ち出せるのは、マウスだけ。指の画面では、ボタンを押したときだけ
   const aki = ev => ev.isPrimary && ev.button < 1 && !ev.target.closest('a,button') && !ataru(...basho(ev), 6);
-  hero.addEventListener('pointerdown', ev => { if (hiite || !aki(ev)) return; const [X, Y] = basho(ev); if (ev.pointerType === 'mouse') { ev.preventDefault(); return hajimeru(ev.pointerId, X, Y); } machi = { id: ev.pointerId, X, Y, t: setTimeout(() => { const m = machi; machi = null; if (m) hajimeru(m.id, m.X, m.Y); }, 240) }; });
+  hero.addEventListener('pointerdown', ev => { if (hiite || ev.pointerType !== 'mouse' || !aki(ev)) return; ev.preventDefault(); hajimeru(ev.pointerId, ...basho(ev)); });
   hero.addEventListener('pointermove', ev => { const [X, Y] = basho(ev);
     if (hiite && ev.pointerId === hiite.id) { hiite.x = X; hiite.y = Y; hakaruMichi(); return mawasu(); }
-    if (machi && ev.pointerId === machi.id) { const dx = X - machi.X, dy = Y - machi.Y; if (Math.abs(dx) > 9 && Math.abs(dx) > Math.abs(dy) * 1.2) { const m = machi; yamete(); hajimeru(m.id, m.X, m.Y); if (hiite) { hiite.x = X; hiite.y = Y; hakaruMichi(); } } else if (Math.abs(dy) > 12) yamete(); return; }
-    if (ev.pointerType === 'mouse' && KS.ugoki()) { K.ma = .13 * (Y / B.H * 2 - 1); K.mb = .16 * (X / B.W * 2 - 1); const ok = aki(ev), l = hypot(...modosu(X, Y)); nz.on = ok && l > .06 && l < 1.02 && byou() > U.owari; if (nz.on) { nz.m = l; if (nz.a < .02) nz.r = l; } mawasu(); sasou(ok, X, Y); } });
-  hero.addEventListener('pointerup', ev => { if (hiite && ev.pointerId === hiite.id) owaru(false); else if (machi && ev.pointerId === machi.id) { const p = modosu(machi.X, machi.Y); yamete(); if (hypot(...p) > HIKARI * 1.3) hanatsu(...p, 0, 0); } });
-  hero.addEventListener('pointercancel', () => { yamete(); owaru(true); }); hero.addEventListener('touchmove', ev => { if (hiite && ev.cancelable) ev.preventDefault(); }, { passive: false }); hero.addEventListener('contextmenu', ev => { if (hiite) ev.preventDefault(); });
-  hero.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse' && !hiite) { K.ma = K.mb = 0; nz.on = false; sasou(false); mawasu(); } }); addEventListener('keydown', ev => { if (ev.key === 'Escape' && hiite) owaru(true); });
+    if (ev.pointerType === 'mouse' && KS.ugoki()) { K.ma = .13 * (Y / B.H * 2 - 1); K.mb = .16 * (X / B.W * 2 - 1); const ok = aki(ev), l = hypot(...modosu(X, Y)); nz.on = ok && l > .06 && l < 1.02 && byou() > U.owari; if (nz.on) { nz.m = l; if (nz.a < .02) nz.r = l; } mawasu(); } });
+  hero.addEventListener('pointerup', ev => { if (hiite && ev.pointerId === hiite.id) owaru(false); });
+  hero.addEventListener('pointercancel', () => owaru(true)); hero.addEventListener('contextmenu', ev => { if (hiite) ev.preventDefault(); });
+  hero.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse' && !hiite) { K.ma = K.mb = 0; nz.on = false; mawasu(); } }); addEventListener('keydown', ev => { if (ev.key === 'Escape' && hiite) owaru(true); });
   // ひとつ打ち上げる：ボタンから昇って、ちょうど輪になる速さで乗る
   const NAGASA = [.62, .4, .82, .5, .72, .3, .92, .56, .34, .77, .45, .67]; let ban_ = innerWidth <= 820 ? 2 : 0;
   uchi.addEventListener('click', () => {
@@ -194,17 +193,10 @@
       noboru.push({ t: performance.now(), T, basho: q => { const u = .4 * q + (2.2 - s1) * q * q + (s1 - 1.6) * q ** 3, k = 1 - u; return [0, 1].map(i => k ** 3 * a[i] + 3 * k * k * u * p1[i] + 3 * k * u * u * p2[i] + u ** 3 * z[i]); } }); }
     hanatsu(...z, v * w[0], v * w[1], n + T * 1000, n - 9e3); shimau(); });
   orosu.addEventListener('click', () => { const n = M.ima(), L = tama.filter(o => o.shurui === 'mawaru'); noboru.length = 0; for (const o of L) { const p = o.basho((n - o.t) / 1000); tama.splice(tama.indexOf(o), 1); if (o.t <= n) hanatsu(...p, 0, 0, n, n - 9e3); } kazoeru(); shimau(); uchi.focus({ preventScroll: true }); });
-  // 手を止めた人にだけ、ひと言
-  const saso = D.createElement('span'); saso.className = 't-saso'; saso.setAttribute('aria-hidden', 'true'); saso.textContent = '引いて、離す'; hero.append(saso); let st = 0;
-  // 指の人には、見せ場のあとに一度だけ、輪の中で
-  let ichido = false; const yubiSasou = t => { if (ichido || !yubi.matches || t < U.owari + 1.1 || t > U.owari + 2) return; ichido = true; if (tama.length || hiite) return; saso.style.transform = `translate(${B.sx - saso.offsetWidth / 2}px,${B.sy - B.r * .56}px)`; saso.setAttribute('data-on', ''); st = setTimeout(() => saso.removeAttribute('data-on'), 3800); };
-  function sasou(on, X, Y) { clearTimeout(st); saso.removeAttribute('data-on'); if (!on || hiite || tama.length) return; st = setTimeout(() => { if (byou() < U.owari || tama.length) return; saso.style.transform = `translate(${min(X + 16, B.W - 90)}px,${Y + 14}px)`; saso.setAttribute('data-on', ''); }, 700); }
 
-  /* すみの2行 */
-  const hiraita = M.ima() - performance.now(), fu = n => Math.floor(n).toLocaleString('ja-JP'); let kyou = 0, KM;
-  const nokori = () => { const k = M.ki(2000, 4, 3, M.ima()); if (k.kyou !== kyou) { kyou = k.kyou; sumi.innerHTML = `<span>3月決算なら、期末まであと<b>${k.nokori}</b>日。</span><span>このページを開いてから、</span><span>地球は <b></b>km 進みました。</span>`; KM = sumi.querySelectorAll('b')[1]; } };
-  let kazuMae = 0; const susumu = shiyou => { if (D.hidden || (!miete && !shiyou)) return; const n = performance.now(); if (R.dataset.ugoki === 'tomeru' && KM.textContent) return; if (!shiyou && !KS.ugoki() && n - kazuMae < 5000) return; kazuMae = n; nokori(); KM.textContent = fu(M.michinori(hiraita, M.ima())); };
-  nokori(); susumu(true); setInterval(susumu, 100);
+  /* すみの1行 */
+  let kyou = 0; const nokori = () => { const k = M.ki(2000, 4, 3, M.ima()); if (k.kyou !== kyou) { kyou = k.kyou; sumi.innerHTML = `<span>3月決算なら、期末まであと<b>${k.nokori}</b>日。</span>`; } };
+  nokori(); setInterval(() => { if (!D.hidden) nokori(); }, 60000);
 
   /* はじめる */
   const mukashi = KS.dasu('tama'); hakaru();

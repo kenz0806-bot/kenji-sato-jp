@@ -22,10 +22,10 @@ export const SOE = {
   'closing-improvement': '決算を、結論から話す。', 'jsox-ipo': '統制の話も、重要な順に。', 'ipo-preparation': '長い課題表の、最初の1行を。',
   contact: '長いままで。短くするのは、そのあとで。', about: '短く言うために、長く見てきた。',
 };
-export const NAGAI = '長い話を、1行に';                    // 道具の入口
+export const NAGAI = '長いまま、相談する';                    // 道具の入口
 export const ZENBUN = '上に動かすと、全文';                    // 縁のつまみの札
 export const NAGASA = ['要するに', '要点', '全文'];        // 読む長さ
-export const UTSUSU = 'この1行を写す';
+export const UTSUSU = 'この1行をコピー';
 export const CHUUI = '公表前の情報、顧客・取引先の名称、関係者の氏名は書かずにお送りください。';
 // 「要するに、」を付けないページ。人を語る3枚は、要約しない。残りは、続きの文と合わない
 export const YOU_NASHI = new Set(['about', 'profile', 'candidate', 'journal', 'sample-jsox']);

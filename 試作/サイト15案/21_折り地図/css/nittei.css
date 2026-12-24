@@ -49,7 +49,7 @@
   /* 日付は1列目の中に収め、作業の名は、ジグザグの折り目を越えた所から始める */
   .n-shuu time, .n-shuu .n-aida { width: calc(var(--u) + var(--v) * .21256 + 3px); padding-left: 7px; font-size: min(calc(var(--u) / 6.75), 16px); color: #ecd9df; flex: none }
   .n-shuu .n-na { font-size: min(calc(var(--u) / 5.6), 18px) }
-  .n-shuu .n-aida { width: auto; opacity: .82 }
+  .n-shuu .n-aida { width: auto; visibility: hidden }
   .n-shuu .n-ten { position: static; width: 9px; height: 9px; margin-left: 8px; flex: none }
   .n-te { left: 0; right: 0; top: 0; width: auto; height: 100%; pointer-events: none }
   .n-te > * { pointer-events: auto }

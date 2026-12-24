@@ -5,33 +5,25 @@
   radial-gradient(ellipse calc(760*var(--q)) calc(210*var(--q)) at calc(var(--gx) + 900*var(--q)) calc(var(--mizu) + 205*var(--q)),rgba(120,140,152,.20),rgba(120,140,152,0)),
   linear-gradient(#0E1114 0,#0E1114 34svh,#151B1F var(--mizu),#0A0D0F var(--mizu),#141A1E calc(var(--mizu) + 7svh),#36434B calc(var(--mizu) + 24svh),#29333A calc(var(--mizu) + 31svh),#151B1F calc(var(--mizu) + 42svh),#0E1114 100svh)}
 .m,.k{position:absolute;left:calc(var(--gx) + var(--x)*var(--q));top:calc(var(--mizu) + var(--y)*var(--q));width:calc(var(--w)*var(--q));height:calc(var(--h)*var(--q));background-repeat:no-repeat;background-position:calc(var(--u)*-1*var(--q)) calc(var(--v)*-1*var(--q))}
-.m-denwa{--x:935;--y:1.5;--w:526.5;--h:183.5;--u:255.5;--v:256}.k-denwa{--x:824;--y:141;--w:708;--h:230;--u:642;--v:302}:is(.m-denwa,.k-denwa){--t:0.53s;--j:9.4;--r:1.2deg}
-.m-taba{--x:-140;--y:25.5;--w:572.5;--h:243.5;--u:388.5;--v:4}.k-taba{--x:-140;--y:173;--w:732;--h:278;--u:12;--v:12}:is(.m-taba,.k-taba){--t:0.9s;--j:0;--r:0deg}
-.m-dentaku{--x:693.5;--y:13.5;--w:247.5;--h:184;--u:4;--v:256}.k-dentaku{--x:567;--y:187;--w:558;--h:264;--u:756;--v:12}:is(.m-dentaku,.k-dentaku){--t:0.59s;--j:48.3;--r:-5deg}
-.m-sasshi{--x:1222;--y:0;--w:380.5;--h:248;--u:4;--v:4}.k-sasshi{--x:1062;--y:191;--w:618;--h:260;--u:12;--v:302}:is(.m-sasshi,.k-sasshi){--t:0.64s;--j:26.9;--r:-3deg}
-.m-zemu1{--x:1127;--y:149.5;--w:112.5;--h:32.5;--u:111.5;--v:587}.k-zemu1{--x:1061;--y:259;--w:250;--h:54;--u:970;--v:792}:is(.m-zemu1,.k-zemu1){--t:0.875s;--j:95.6;--r:-20deg}
-.m-hochi{--x:932.5;--y:148.5;--w:250.5;--h:100.5;--u:696.5;--v:444}.k-hochi{--x:828;--y:257;--w:450;--h:176;--u:12;--v:792}:is(.m-hochi,.k-hochi){--t:0.765s;--j:27.9;--r:-6deg}
-.m-fusen{--x:3;--y:97.5;--w:249;--h:134;--u:272;--v:444}.k-fusen{--x:-67;--y:247;--w:410;--h:204;--u:540;--v:574}:is(.m-fusen,.k-fusen){--t:0.795s;--j:70;--r:-8deg}
-.m-keshi{--x:699;--y:143.5;--w:167.5;--h:114;--u:525;--v:444}.k-keshi{--x:621;--y:261;--w:318;--h:184;--u:1318;--v:574}:is(.m-keshi,.k-keshi){--t:0.82s;--j:41.7;--r:10deg}
-.m-wkuri2{--x:279.5;--y:34;--w:112;--h:152;--u:786;--v:256}.k-wkuri2{--x:168;--y:251;--w:344;--h:200;--u:962;--v:574}:is(.m-wkuri2,.k-wkuri2){--t:0.73s;--j:100.8;--r:13deg}
-.m-zemu2{--x:859;--y:214.5;--w:103.5;--h:42.5;--u:4;--v:587}.k-zemu2{--x:801;--y:281;--w:228;--h:110;--u:730;--v:792}:is(.m-zemu2,.k-zemu2){--t:0.69s;--j:42.8;--r:16deg}
-.m-pen2{--x:110;--y:114;--w:264;--h:139;--u:4;--v:444}.k-pen2{--x:-56;--y:245;--w:516;--h:206;--u:12;--v:574}:is(.m-pen2,.k-pen2){--t:0.86s;--j:72.5;--r:8deg}
-.m-zemu3{--x:281.5;--y:189.5;--w:100;--h:65.5;--u:951;--v:444}.k-zemu3{--x:222;--y:285;--w:244;--h:154;--u:474;--v:792}:is(.m-zemu3,.k-zemu3){--t:0.885s;--j:47;--r:14deg}
+.m-denwa{--x:935;--y:1.5;--w:526.5;--h:183.5;--u:255.5;--v:256}.k-denwa{--x:824;--y:141;--w:708;--h:230;--u:642;--v:302}:is(.m-denwa,.k-denwa){--j:9.4;--r:1.2deg}
+.m-taba{--x:-140;--y:25.5;--w:572.5;--h:243.5;--u:388.5;--v:4}.k-taba{--x:-140;--y:173;--w:732;--h:278;--u:12;--v:12}:is(.m-taba,.k-taba){--j:0;--r:0deg}
+.m-dentaku{--x:693.5;--y:13.5;--w:247.5;--h:184;--u:4;--v:256}.k-dentaku{--x:567;--y:187;--w:558;--h:264;--u:756;--v:12}:is(.m-dentaku,.k-dentaku){--j:48.3;--r:-5deg}
+.m-sasshi{--x:1222;--y:0;--w:380.5;--h:248;--u:4;--v:4}.k-sasshi{--x:1062;--y:191;--w:618;--h:260;--u:12;--v:302}:is(.m-sasshi,.k-sasshi){--j:26.9;--r:-3deg}
+.m-zemu1{--x:1127;--y:149.5;--w:112.5;--h:32.5;--u:111.5;--v:587}.k-zemu1{--x:1061;--y:259;--w:250;--h:54;--u:970;--v:792}:is(.m-zemu1,.k-zemu1){--j:95.6;--r:-20deg}
+.m-hochi{--x:932.5;--y:148.5;--w:250.5;--h:100.5;--u:696.5;--v:444}.k-hochi{--x:828;--y:257;--w:450;--h:176;--u:12;--v:792}:is(.m-hochi,.k-hochi){--j:27.9;--r:-6deg}
+.m-fusen{--x:3;--y:62;--w:249;--h:134;--u:272;--v:444}.k-fusen{--x:-67;--y:211.5;--w:410;--h:204;--u:540;--v:574}:is(.m-fusen,.k-fusen){--j:70;--r:-8deg}
+.m-keshi{--x:699;--y:143.5;--w:167.5;--h:114;--u:525;--v:444}.k-keshi{--x:621;--y:261;--w:318;--h:184;--u:1318;--v:574}:is(.m-keshi,.k-keshi){--j:41.7;--r:10deg}
+.m-wkuri2{--x:262;--y:4;--w:112;--h:152;--u:786;--v:256}.k-wkuri2{--x:150.5;--y:221;--w:344;--h:200;--u:962;--v:574}:is(.m-wkuri2,.k-wkuri2){--j:100.8;--r:13deg}
+.m-zemu2{--x:859;--y:214.5;--w:103.5;--h:42.5;--u:4;--v:587}.k-zemu2{--x:801;--y:281;--w:228;--h:110;--u:730;--v:792}:is(.m-zemu2,.k-zemu2){--j:42.8;--r:16deg}
+.m-pen2{--x:110;--y:36;--w:264;--h:139;--u:4;--v:444}.k-pen2{--x:-56;--y:167;--w:516;--h:206;--u:12;--v:574}:is(.m-pen2,.k-pen2){--j:72.5;--r:8deg}
+.m-zemu3{--x:296;--y:128;--w:100;--h:65.5;--u:951;--v:444}.k-zemu3{--x:236.5;--y:223.5;--w:244;--h:154;--u:474;--v:792}:is(.m-zemu3,.k-zemu3){--j:47;--r:14deg}
 .m{background-image:url(../img/mono.webp);background-size:calc(1080*var(--q)) auto}.k{background-image:url(../img/kage.webp);background-size:calc(1800*var(--q)) auto}
 .t-koppu{position:absolute;left:calc(var(--gx) + 422.7*var(--q));top:calc(var(--mizu) - 81.7*var(--q));width:calc(282.4*var(--q));max-width:none;height:auto}
 .t-men{position:absolute;left:calc(var(--gx) + 448*var(--q));top:calc(var(--mizu) - 12*var(--q));width:calc(232*var(--q));height:calc(14*var(--q));max-width:none}
 
-/* 0.2秒の静けさ → 上から次々に落ちて机に着く → 束が着いた0.9秒に、いっせいに跳ねて、いちばん高い所で止まる */
-.js .t-e :is(.m,.k){visibility:hidden;animation:t-deru 1ms 4s forwards}
-.js.t-hajime .t-e .m{visibility:visible;animation:t-ochiru .26s cubic-bezier(.33,0,.67,.33) calc(var(--t) - .26s) backwards,t-haneru .3s cubic-bezier(.33,.67,.67,1) .9s backwards}
-.js.t-hajime .t-e .k{visibility:visible;animation:t-kage .16s ease-in calc(var(--t) - .16s) backwards,t-utsuru .3s cubic-bezier(.33,.67,.67,1) .9s backwards}
-@keyframes t-deru{to{visibility:visible}}
-@keyframes t-ochiru{from{translate:0 -104svh}}
-@keyframes t-haneru{from{transform:translateY(calc(var(--j)*var(--q))) rotate(var(--r))}}
-@keyframes t-kage{from{opacity:0}}
-@keyframes t-utsuru{from{transform:translateY(calc(var(--j)*-.55*var(--q)))}}
-.js.t-tomaru .t-e :is(.m,.k),html:is([data-ugoki="tomeru"],[data-ks-tomeru]) .t-e :is(.m,.k){visibility:visible!important;animation:none!important}
-@media(prefers-reduced-motion:reduce){.js .t-e :is(.m,.k){visibility:visible!important;animation:none!important}}
+/* 物は、机の上に静かに置いてある */
+.t-e .m{transform:translateY(calc(var(--j)*var(--q))) rotate(var(--r))}
+.t-e .k{transform:translateY(calc(var(--j)*-.55*var(--q)))}
 
 /* 題 */
 .t-dai{font-weight:400;line-height:1.2}
@@ -73,7 +65,7 @@
 .t-nani>.t-osu{order:3;margin-top:6px}
 .t-nani>p:nth-of-type(2){order:4;align-self:start;margin-top:10px;font-size:13.5px;line-height:1.7}
 .t-nani>p:first-child{order:5;font-size:13.5px;line-height:1.7;padding-top:8px}
-.m-dentaku{--x:698;--y:15.5}.k-dentaku{--x:571.5;--y:189}:is(.m-hochi,.k-hochi){display:none}:is(.m-sasshi,.k-sasshi){display:none}.m-keshi{--x:696;--y:183.5}.k-keshi{--x:618;--y:301}.m-zemu1{--x:778;--y:245.5}.k-zemu1{--x:712;--y:355}:is(.m-zemu2,.k-zemu2){display:none}:is(.m-fusen,.k-fusen){display:none}.m-pen2{--x:160;--y:114}.k-pen2{--x:-6;--y:245}.m-wkuri2{--x:302;--y:38}.k-wkuri2{--x:190.5;--y:255}.m-zemu3{--x:264;--y:199.5}.k-zemu3{--x:204.5;--y:295}.m-taba{--x:-105;--y:25.5}.k-taba{--x:-105;--y:173}:is(.m-denwa,.k-denwa){display:none}
+.m-dentaku{--x:698;--y:15.5}.k-dentaku{--x:571.5;--y:189}:is(.m-hochi,.k-hochi){display:none}:is(.m-sasshi,.k-sasshi){display:none}.m-keshi{--x:696;--y:150}.k-keshi{--x:618;--y:267.5}.m-zemu1{--x:772;--y:168}.k-zemu1{--x:706;--y:277.5}:is(.m-zemu2,.k-zemu2){display:none}:is(.m-fusen,.k-fusen){display:none}.m-pen2{--x:160;--y:52}.k-pen2{--x:-6;--y:183}.m-wkuri2{--x:292;--y:8}.k-wkuri2{--x:180.5;--y:225}.m-zemu3{--x:264;--y:148}.k-zemu3{--x:204.5;--y:243.5}.m-taba{--x:-105;--y:25.5}.k-taba{--x:-105;--y:173}:is(.m-denwa,.k-denwa){display:none}
 }
 
 /* 業務3つ：1本の水面が、3つの器を通って、画面の端から端まで続く */
@@ -109,3 +101,5 @@
 @media(min-width:821px) and (max-width:1080px){.t-nani>p:first-child{word-break:auto-phrase;text-wrap:balance}}
 /* 文節で折る指定が効かないブラウザでは、題を読点で折る */
 @supports not (word-break:auto-phrase){:is(.t-ue,.t-yoin,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}@media(max-width:560px){#auditor .t-ue{font-size:min(1.875rem,7vw)}}}
+/* そのほかの支援の列を、上の3つの業務の列とそろえる */
+#works .t-hoka ul{gap:0 var(--ma)}

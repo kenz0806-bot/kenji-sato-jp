@@ -36,7 +36,7 @@ export const atama = (p, H) => {
 <p class="doko">${top ? '' : `<span>${p.mijikai}</span><span class="setsu" aria-hidden="true"></span>`}</p>
 <nav class="omo" aria-label="サイトの案内">${omo}</nav>
 <button class="kigen" type="button" aria-expanded="false" aria-controls="kigen-fuda">次の期限</button>
-<button class="zentai" type="button" aria-expanded="false" aria-controls="menyu">全ページ${masu}</button>
+<button class="zentai" type="button" aria-expanded="false" aria-controls="menyu">メニュー${masu}</button>
 </header>
 <div class="kigen-fuda ai" id="kigen-fuda" role="group" aria-label="次の期限">
 <label>決算月<select id="kigen-tsuki">${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${i === 2 ? ' selected' : ''}>${i + 1}月</option>`).join('')}</select></label>

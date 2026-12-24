@@ -9,7 +9,7 @@
   --ha:#D5D8D7; --ha-u:#DBDDDC; --ha-y:#B1B3B3;
   /* 寸法。1コマ＝46px。画面は5列（月・火・水・木・金） */
   --W:100vw; --obi:var(--a); --koma:46px; --c1:.0625; --c2:.6875; --c3:.791667; --c4:.895833; --retsu:.104167;
-  --x1:calc(var(--W)*var(--c1)); --x2:calc(var(--W)*var(--c2)); --naka:calc(var(--W)*.027778); --hon:calc(var(--x1) + var(--naka));
+  --x1:calc(var(--W)*var(--c1)); --x2:calc(var(--W)*var(--c2)); --naka:max(calc(var(--W)*.027778),40px); --hon:calc(var(--x1) + var(--naka));
   --moji:"BIZ UDPGothic","Hiragino Sans","Noto Sans CJK JP",sans-serif; --suu:Figtree,"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
   /* 動き。始まりは速く、止まり際は長い */
   --nuke:cubic-bezier(.55,.02,.85,.35); --tomari:cubic-bezier(.16,.84,.24,1); --shizuka:cubic-bezier(.22,.61,.21,1);

@@ -28,7 +28,7 @@ export const tenken = (p, H, s, kazu = 20) => {
 
 // 道具の枠：題 → 動かす所 → 結果（白い所）→ 写す・相談に渡す
 export const dogu = (H, o) => `<section class="y-ba y-dg ${o.cls || ''}" id="${o.id}" data-dogu data-setsu aria-labelledby="${o.id}-dai"${o.awaseru ? ' data-awaseru' : ''}><div class="dg-atama"><h2 class="dg-dai" id="${o.id}-dai">${H.dai(o.dai)}</h2>${o.soe ? `<div class="dg-soe">${o.soe}</div>` : ''}</div>${o.naka}
-<div class="dg-kekka sumi"><div class="dg-bun" id="${o.id}-bun" aria-live="polite">${o.kekka}</div><p class="dg-te"><button type="button" class="shizuka" data-utsusu>${o.utsusu || 'この結果を写す'}</button><a class="shizuka" href="${o.saki || 'contact.html'}" data-okuru="${H.attr(o.okuru || '')}" data-soudan-dogu>この結果を添えて相談する</a></p></div>
+<div class="dg-kekka sumi"><div class="dg-bun" id="${o.id}-bun" aria-live="polite">${o.kekka}</div><p class="dg-te"><button type="button" class="shizuka" data-utsusu>${o.utsusu || 'この結果をコピー'}</button><a class="shizuka" href="${o.saki || 'contact.html'}" data-okuru="${H.attr(o.okuru || '')}" data-soudan-dogu>この結果を添えて相談する</a></p></div>
 <p class="dg-chu">${o.chu ? H.nb(o.chu) + '<br>' : ''}会計処理を決めるのは、貴社です。</p></section>`;
 export const js = n => `<script defer src="js/yomu-${n}.js"></script>`;
 

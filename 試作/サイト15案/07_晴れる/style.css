@@ -45,7 +45,7 @@ p{text-wrap:pretty}
 .hare .fuki{position:absolute;left:calc(var(--s)*2.35);top:calc(var(--s)*.62);width:calc(var(--s)*3.55);height:calc(var(--s)*3.55);margin:0;stroke-width:160}
 .hare .z-sp{display:none}
 .js .hare{visibility:hidden}.js.nogl .hare{visibility:visible}
-.nogl .hare svg,html:not(.js) .hare svg{stroke:#b9d6f1}.nogl .hare .fuki,html:not(.js) .hare .fuki{stroke:#1f66b4}
+.nogl .hare svg,html:not(.js) .hare svg{stroke:#e8f2fc}.nogl .hare .fuki,html:not(.js) .hare .fuki{stroke:#1f66b4}
 html:not(.js) .kekka{display:none}
 .fumoto{position:absolute;z-index:1;left:var(--yo);width:max(calc(var(--s)*2.24),300px);bottom:clamp(24px,4.4svh,48px);text-shadow:0 0 14px rgba(20,40,62,.38)}
 .fumoto p{font-size:14px;line-height:1.85}
@@ -67,14 +67,11 @@ html:not(.js) .kekka{display:none}
 .koshi :focus-visible{outline-offset:-6px;outline-color:#fff;box-shadow:inset 0 0 0 3px var(--ao)}
 .nogl canvas.mado{display:none}
 .koshi:not(.eari) .hareta button,.nogl .koshi .hareta button{background:linear-gradient(var(--ao),#1f66b4)}
-.kekka{display:flex;align-items:flex-end;gap:clamp(20px,3vw,48px);margin-top:clamp(28px,5svh,48px)}
-.kakusu{flex:none;width:220px;height:112px;fill:none;stroke:var(--sen);stroke-width:74;stroke-linecap:round;stroke-linejoin:round}
-.kakusu .koi{stroke:var(--ao);stroke-dasharray:1 2;stroke-dashoffset:1.12;transition:stroke-dashoffset .6s var(--tome)}
-.kakusu .kaita{stroke-dashoffset:0}
+.kekka{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(20px,3vw,48px);margin-top:clamp(28px,5svh,48px)}
 .kazu{flex:1;display:flex;flex-wrap:wrap;gap:0 2.4em;font-size:17px;line-height:1.2;align-items:baseline}
 .kazu b{display:inline-block;min-width:1.1em;margin-left:.22em;font-weight:500;font-size:72px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .mieta{color:var(--ao)}
-.utsusu{padding:0 4px;font-size:16px}
+.utsusu{flex:none;padding:0 4px;font-size:16px;white-space:nowrap}
 .ichiran{margin-top:clamp(56px,9svh,96px);border-top:1px solid var(--sen)}
 .ichiran li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 40px;align-items:center;padding:14px 0;border-bottom:1px solid var(--sen)}
 .ichiran p{font-size:17px;line-height:1.7;word-break:auto-phrase}
@@ -261,6 +258,7 @@ html[data-p="index"] .ashi::before,html[data-p="index"] .ashi::after{display:non
   .hare .fuki{left:calc(var(--s)*.85);top:calc(var(--s)*1.06);width:calc(var(--s)*2.7);height:calc(var(--s)*2.7)}
   .fumoto{width:auto;right:var(--yo)}
 }
+@media (min-width:768px) and (max-width:1199px) and (orientation:landscape){#top .tatsu{left:calc(var(--yo) - 1.1vw + var(--s)*2.56)}}
 @media (min-width:768px) and (max-width:1199px){
   :root{--yo:64px}
   .js .tosei .ima,.js .tosei .mezasu{top:42svh}
@@ -305,7 +303,6 @@ html[data-p="index"] .ashi::before,html[data-p="index"] .ashi::after{display:non
   .koshi .hareta button{font-size:15px;line-height:1.65}
   .kekka{flex-wrap:wrap;gap:8px 18px}
   .utsusu{margin-left:auto;white-space:nowrap}
-  .kakusu{width:118px;height:60px}
   .kazu{gap:0;font-size:15px;flex-direction:column}
   .kazu b{font-size:44px;min-width:1.2em}
   .ichiran li{grid-template-columns:1fr;padding:18px 0 12px}
@@ -389,7 +386,7 @@ html[data-p="index"] .ashi::before,html[data-p="index"] .ashi::after{display:non
 
 /* ---------- 紙：点検の結果を1枚に ---------- */
 @media print{
-  body>*:not(main),main>*:not(#tenken),.koshi,.utsusu,.tsugi,.yukisaki,.kakusu,#tenken .keireki{display:none!important}
+  body>*:not(main),main>*:not(#tenken),.koshi,.utsusu,.tsugi,.yukisaki,#tenken .keireki{display:none!important}
   #tenken{padding:0}html,body{background:#fff}
   .ichiran{margin-top:24px}.ichiran li{display:block;padding:8px 0}
 }

@@ -95,7 +95,7 @@ const nokori = (p, H, o = {}) => `${o.mae || ''}${o.mokuji === false ? '' : H.mo
 // ── 図の中の小さな幕。n ひだ、a 上がり（0〜100）
 const mk = (n, a = 0, o = '') => `<i class="mk" style="--n:${n};--a:${a}"${o} aria-hidden="true"></i>`;
 const zu = (cls, h, cap, at = '') => `<figure class="b-zu z ${cls}"${at}>${h}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
-const watasu = (id, t = 'この文を、お問い合わせの欄へ入れる') => `<p class="dg-okuru"><a href="contact.html" data-okuru-kara="#${id}">${t}</a><button type="button" class="dg-utsusu" data-utsusu="#${id}">この文を写す</button></p>`;
+const watasu = (id, t = 'この文を、お問い合わせの欄へ入れる') => `<p class="dg-okuru"><a href="contact.html" data-okuru-kara="#${id}">${t}</a><button type="button" class="dg-utsusu" data-utsusu="#${id}">この文をコピー</button></p>`;
 const dougu = (na, dai, setsumei, naka) => ({ type: 'html', html: `<div class="dg dg-${na}" id="dougu" data-dougu="${na}"><h3 class="b-h">${dai}</h3>\n<p class="dg-setsumei">${setsumei}</p>\n${naka}</div>` });
 
 // ── 道具。見本が入った状態で始まり、結果はそのまま相談の一文になる

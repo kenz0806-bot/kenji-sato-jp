@@ -134,7 +134,7 @@
     });
     var moto = u.textContent, t0 = 0;
     u.addEventListener('click', function () {
-      KS.utsusu(bun, $('.dm', z)).then(function () { u.textContent = '写しました'; }, function () { u.textContent = '選びました'; }).then(function () { clearTimeout(t0); t0 = setTimeout(function () { u.textContent = moto; }, 2400); });
+      KS.utsusu(bun, $('.dm', z)).then(function () { u.textContent = 'コピーしました'; }, function () { u.textContent = '選びました'; }).then(function () { clearTimeout(t0); t0 = setTimeout(function () { u.textContent = moto; }, 2400); });
     });
   };
 })();

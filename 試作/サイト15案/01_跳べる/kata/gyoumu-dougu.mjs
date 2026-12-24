@@ -17,7 +17,7 @@ const D = {
     return waku('closing', '締めたあとに、仕訳を一つ直した', '会社も金額も、説明のための架空のものです。どの数字とどの数字を照らすかで、分かることが変わります。',
       ita(l.map((x, i) => ({ s: i ? 0 : 1, h: `<button type="button" aria-pressed="${i === 1 || i === 2}"><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></button>` }))),
       `<div class="g-ke" role="status">${futari(['分かること', '集計表と決算短信の案は、同じ数字です。'], ['まだ分からないこと', 'どちらも、修正前の数字かもしれません。'])}</div>
-      <div class="g-soko"><div><h3 class="b-h">照らす順番</h3><ol class="g-jun">${jun.map(x => `<li>${x}</li>`).join('')}</ol></div>${mochidasu('closing', bun(H, 'ask-close-2') + '\n\n照らす順番\n' + jun.map((x, i) => i + 1 + ' ' + x).join('\n'), '順番を写す')}</div>`);
+      <div class="g-soko"><div><h3 class="b-h">照らす順番</h3><ol class="g-jun">${jun.map(x => `<li>${x}</li>`).join('')}</ol></div>${mochidasu('closing', bun(H, 'ask-close-2') + '\n\n照らす順番\n' + jun.map((x, i) => i + 1 + ' ' + x).join('\n'), '順番をコピー')}</div>`);
   } },
   // いま、どこまでありますか：上から見て、最初に欠けている段階が返る
   'jsox-ipo': { ato: 'shien', f(p, H, b) {
@@ -43,7 +43,7 @@ const D = {
     return waku('teishutsu', '連結パッケージの提出日を決める', '架空のB社の日程です。期末は3月31日です。',
       `<div class="g-mijun">${l.map((x, i) => `<label><span class="g-mj-na"><strong>${x[0]}</strong><small>${x[1]}</small></span><output>4月${x[2]}日</output><input type="range" aria-label="${x[0]}" min="1" max="30" value="${x[2]}" style="--v:${x[2]}" aria-valuetext="4月${x[2]}日"></label>`).join('')}<span class="g-haba" aria-hidden="true"></span></div>`,
       `<div class="g-ke" role="status">${futari(['提出日にできる幅', '4月13日から15日まで'], ['親会社で待つ日数', '2日'])}<p class="g-ichi">取引先ごとの内訳をそえて、4月13日までにご提出ください。</p></div>
-      <div class="g-soko"><div></div>${mochidasu('teishutsu', bun(H, 'ask-close-4'), '依頼の1行を写す')}</div>`);
+      <div class="g-soko"><div></div>${mochidasu('teishutsu', bun(H, 'ask-close-4'), '依頼の1行をコピー')}</div>`);
   } },
   // いつから・契約を1件、確かめて残す
   'lease-accounting': { ato: 'shien', f(p, H) {
@@ -57,7 +57,7 @@ const D = {
 2 経済的利益のほとんどすべてを得る権利が、自社にあるか：分からない　根拠：
 3 使用を指図する権利が、自社にあるか：はい　根拠：
 使っている部門へ：この契約で使う場所や設備から得られる利益は、ほとんどすべて当社のものですか。</div><p class="g-ichi">会計処理を決めるのは、貴社です。</p></div>
-      <div class="g-soko"><div></div>${mochidasu('lease', bun(H, 'ask-lease-1'), '下書きを写す')}</div>`);
+      <div class="g-soko"><div></div>${mochidasu('lease', bun(H, 'ask-lease-1'), '下書きをコピー')}</div>`);
   } },
   // 会議の資料を減らす：3つの問いに1つでも「はい」なら残す
   'outside-cfo': { ato: 'shien', f(p, H) {
@@ -68,7 +68,7 @@ const D = {
       `<div class="g-ke" role="status"><p class="g-ato"><span>次の会議に載せる数字</span><b><span class="g-nichi">3</span>つ</b></p><div class="g-shita" id="shita">売上高　見た人が決められる／動いたら手を打つと決めている
 現金及び預金　見た人が決められる／動いたら手を打つと決めている／手を打ったことがある
 売掛金　手を打ったことがある</div></div>
-      <div class="g-soko"><p class="g-dg-soe">外すのは、会議の資料からです。帳簿や試算表には残ります。</p>${mochidasu('kaigi', bun(H, 'ask-cfo-2'), '一覧を写す')}</div>`);
+      <div class="g-soko"><p class="g-dg-soe">外すのは、会議の資料からです。帳簿や試算表には残ります。</p>${mochidasu('kaigi', bun(H, 'ask-cfo-2'), '一覧をコピー')}</div>`);
   } },
 };
 export const dougu = (p, s, kind, H) => { const x = D[p.name]; if (!x || x.ato !== kind) return ''; const b = L(s.blocks).concat(...L(s.children).map(c => L(c.blocks))).find(o => o.type === 'steps' && o.role === 'dankai'); return x.f(p, H, b); };
@@ -77,4 +77,4 @@ export const dougu = (p, s, kind, H) => { const x = D[p.name]; if (!x || x.ato !
 export const shuunin = (l, H) => waku('shuunin', '就任前に確かめること', '就任できるかどうかの判定はしません。まだの事項の説明を、1枚にまとめます。',
   `<ol class="g-nana">${l.map((x, i) => `<li><button type="button" aria-pressed="${i < 2}"><i class="g-shi" aria-hidden="true"></i><span>${x[0]}</span><small>${i < 2 ? '確かめた' : 'まだ'}</small></button><p class="g-bun" hidden>${x[1]}</p></li>`).join('')}</ol>`,
   `<div class="g-ke" role="status"><p class="g-ato"><span>これから確かめる事項</span><b><span class="g-nichi">5</span>つ</b></p><div class="g-shita" id="shita">${l.slice(2).map(x => x[0] + '\n' + x[1]).join('\n\n')}</div></div>
-  <div class="g-soko"><div></div>${mochidasu('shuunin', bun(H, 'ask-auditor'), '1枚を写す')}</div>`);
+  <div class="g-soko"><div></div>${mochidasu('shuunin', bun(H, 'ask-auditor'), '1枚をコピー')}</div>`);

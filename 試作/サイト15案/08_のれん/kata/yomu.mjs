@@ -178,7 +178,7 @@ const osu = (na, v, t, on) => `<button type="button" data-k="${na}" data-v="${v}
 const dg = (na, dai, te, e, bun, soe, o = {}) => `<section class="y-dg y-dg-${na}" data-dg="${na}" aria-labelledby="dg-${na}"><h3 class="y-dg-dai" id="dg-${na}">${dai}</h3>
 ${te ? `<div class="y-dg-te">${te}</div>` : ''}${e ? `<div class="y-dg-e" aria-hidden="true">${e}</div>` : ''}${o.ato || ''}
 <p class="y-dg-bun" id="dg-${na}-bun" aria-live="polite">${bun}</p>${soe ? `<p class="y-dg-soe">${soe}</p>` : ''}
-<p class="y-dg-saki"><button type="button" data-utsusu="#dg-${na}-bun">この文を写す</button><a href="contact.html" data-okuru-kara="#dg-${na}-bun">この内容を持って相談する</a></p></section>`;
+<p class="y-dg-saki"><button type="button" data-utsusu="#dg-${na}-bun">この文をコピー</button><a href="contact.html" data-okuru-kara="#dg-${na}-bun">この内容を持って相談する</a></p></section>`;
 const KESSAI = '会計処理を決めるのは、貴社です。';
 const DOUGU = {
   'close-faster s1': (p, H) => {

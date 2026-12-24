@@ -146,7 +146,7 @@ const F = {
   f2: (b, H) => { const c = b.blocks[0].items, t = c.map(x => x.title); return `<figure class="b-zu zen f-f2" aria-label="${H.attr(b.alt)}"><div class="vh">${b.html}</div><div class="f2" aria-hidden="true"><p class="f2-hi f2-0">決算日</p><p class="f2-hi f2-1">確認日</p><p class="f2-hi f2-2">公表の承認日</p><div class="gy f2-a">${futa(H, t[0], 99, 5)}<span class="vh">${t[0]}</span></div><div class="ki f2-k"><span class="ki-n">確認日の後、<span class="nb">公表の承認日まで</span></span></div><div class="gy f2-b">${futa(H, t[1], 99, 8)}<span class="vh">${t[1]}</span></div></div>${chu(b)}</figure>`; },
 };
 // 道具の足。結果の文を、お問い合わせへ渡す・写す
-const ashi = (id, t = 'この内容で相談する') => `<div class="dg-ashi" data-js><a class="oshi" href="contact.html#form" data-okuru-kara="#okuru-${id}">${t}</a><button type="button" class="dg-utsu" data-utsu="#okuru-${id}">文を写す</button><p class="dg-shi" role="status"></p><textarea class="dg-bun" id="okuru-${id}" rows="3" aria-label="お問い合わせに入る文"></textarea></div>`;
+const ashi = (id, t = 'この内容で相談する') => `<div class="dg-ashi" data-js><a class="oshi" href="contact.html#form" data-okuru-kara="#okuru-${id}">${t}</a><button type="button" class="dg-utsu" data-utsu="#okuru-${id}">文をコピー</button><p class="dg-shi" role="status"></p><textarea class="dg-bun" id="okuru-${id}" rows="3" aria-label="お問い合わせに入る文"></textarea></div>`;
 
 // ── 部品の置きかえ ──
 const ryou = (H, x) => H.text(JSON.stringify(x)).replace(/[a-z":{}\[\],#=\/.\\_<>-]/gi, '').length;

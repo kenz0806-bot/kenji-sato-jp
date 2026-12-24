@@ -39,7 +39,7 @@
     for (const b of B) { const s = tsukuru('span', 'k1-iro'); s.setAttribute('aria-hidden', 'true'); s.append(...$$('.k1-na,.k1-su', b).map(x => x.cloneNode(true))); b.append(s); }
     const someru = n => { if (String(n) === '3') k1.dataset.soroi = ''; kumi(n).forEach(b => { b.dataset.some = ''; }); }, zenbu = () => { T.tomeru(); [0, 1, 2, 3, 4].forEach(someru); };
     k1.dataset.yoi = '';
-    if (!ugoki()) zenbu(); else mietara(k1, .45, () => { [0, 1, 2, 4].forEach((n, i) => T.ato(350 + i * 380, () => someru(n))); T.ato(3000, () => { k1.dataset.soroi = ''; }); T.ato(3850, () => someru(3)); });
+    if (!ugoki()) zenbu(); else mietara(k1, .45, () => { [0, 1, 2, 4].forEach((n, i) => T.ato(350 + i * 380, () => someru(n))); T.ato(1500, () => { k1.dataset.soroi = ''; }); T.ato(2100, () => someru(3)); });
     const sawaru = n => { if (n === null) { delete k1.dataset.sawaru; B.forEach(b => delete b.dataset.koko); return; } k1.dataset.sawaru = ''; B.forEach(b => b.toggleAttribute('data-koko', b.dataset.k === n)); someru(n); };
     let osu = null; for (const b of B) { b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sawaru(b.dataset.k); }); b.addEventListener('focus', () => { if (b.matches(':focus-visible')) sawaru(b.dataset.k); }); b.addEventListener('blur', () => { osu = null; sawaru(null); }); b.addEventListener('click', () => { osu = osu === b.dataset.k ? null : b.dataset.k; if (matchMedia('(hover:none)').matches) sawaru(osu); }); }
     k1.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') sawaru(null); }); D.addEventListener('ks:ugoki', () => { if (!ugoki()) zenbu(); });
@@ -51,14 +51,14 @@
     const B = $$('button', k2), kotae = $('.k2-kotae', k2), NA = B.map(b => b.lastElementChild.textContent), HITO = 'ABCD', T = narabi();
     const TONARI = [[0, 1], [0, 4], [1, 2], [1, 3], [1, 4], [2, 3], [2, 8], [3, 4], [3, 6], [3, 8], [4, 5], [4, 6], [5, 6], [5, 7], [6, 7], [6, 8], [7, 8]];
     const s = B.map(b => +b.dataset.t), hito = B.map(b => { const t = tsukuru('span', 'k2-tonari'), h = tsukuru('span', 'k2-hito'); t.innerHTML = '<span class="nb">同じ人が、</span><span class="nb">続けて受け持っています。</span>'; b.append(t, h); return h; });
-    const kaku = i => { hito[i].innerHTML = `<span class="vh">受け持ち</span>${HITO[s[i]]}`; };
+    const fuda = t => `<span>受け持ち</span> ${HITO[t]}`, kaku = i => { hito[i].innerHTML = fuda(s[i]); };
     const miru = () => {
       const O = TONARI.filter(([x, y]) => s[x] === s[y]); B.forEach((b, i) => b.toggleAttribute('data-tonari', O.some(p => p[0] === i) && !O.some(p => p[1] === i)));
       kotae.innerHTML = O.length ? `<span class="vh">${O.map(p => NA[p[0]] + 'と' + NA[p[1]]).join('、')}。同じ人が、続けて受け持っています。</span>押すと、受け持つ人が替わります。` : 'どの仕事にも、別の目が入りました。'; k2.toggleAttribute('data-sorotta', !O.length);
     };
     const nuru = (i, t, x, y) => {
       const b = B[i]; if (b.owaru) b.owaru(); s[i] = t; const owaru = () => { b.owaru = null; b.dataset.t = t; kaku(i); if (m) m.remove(); miru(); }; let m = null; if (!ugoki()) return owaru();
-      const w = b.offsetWidth, h = b.offsetHeight; x ??= w / 2; y ??= h / 2; m = tsukuru('span', 'k2-iro'); m.setAttribute('aria-hidden', 'true'); m.dataset.t = t; m.append(...[...b.children].filter(e => !e.matches('.k2-iro,.k2-tonari')).map(e => e.cloneNode(true))); m.lastElementChild.textContent = HITO[t]; b.append(m); b.owaru = owaru;
+      const w = b.offsetWidth, h = b.offsetHeight; x ??= w / 2; y ??= h / 2; m = tsukuru('span', 'k2-iro'); m.setAttribute('aria-hidden', 'true'); m.dataset.t = t; m.append(...[...b.children].filter(e => !e.matches('.k2-iro,.k2-tonari')).map(e => e.cloneNode(true))); m.lastElementChild.innerHTML = fuda(t); b.append(m); b.owaru = owaru;
       m.animate([{ clipPath: `inset(${y}px ${w - x}px ${h - y}px ${x}px)` }, { clipPath: 'inset(0px 0px 0px 0px)' }], { duration: 560, easing: 'cubic-bezier(.3,.7,.1,1)' }).onfinish = () => { if (b.owaru === owaru) owaru(); };
     };
     if (ugoki()) { [[1, 0], [0, 0], [7, 1]].forEach(([i, t]) => { s[i] = t; B[i].dataset.t = t; }); mietara(k2, .5, () => { T.ato(2300, () => nuru(0, 2)); T.ato(4700, () => nuru(7, 2)); }); }

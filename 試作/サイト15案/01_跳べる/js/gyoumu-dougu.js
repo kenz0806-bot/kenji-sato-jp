@@ -86,7 +86,7 @@
   });
   d.addEventListener('click', function (v) {
     var b = v.target.closest('[data-utsusu]'); if (!b) return; var e = b.closest('.g-dg'), na = b.getAttribute('data-utsusu'), s = $('.g-shita', e), moto = b.getAttribute('data-moto') || b.textContent, t = BUN[na] ? BUN[na]() : s ? s.textContent : $$('.g-jun li', e).map(function (l, i) { return i + 1 + ' ' + l.textContent; }).join('\n'); b.setAttribute('data-moto', moto);
-    KS.utsusu(t, s).then(function () { b.textContent = '写しました'; T.hazumu(b, 6); }, function () { b.textContent = '写せませんでした'; }).then(function () { setTimeout(function () { b.textContent = moto; }, 2400); });
+    KS.utsusu(t, s).then(function () { b.textContent = 'コピーしました'; T.hazumu(b, 6); }, function () { b.textContent = 'コピーできませんでした'; }).then(function () { setTimeout(function () { b.textContent = moto; }, 2400); });
   });
 
 })();

@@ -76,8 +76,10 @@ img,svg{max-width:100%}
 .km-nav a[aria-current]::after{transform:none}
 .km-mado{display:flex;align-items:center;gap:14px;min-height:48px;font-size:15px;font-weight:500;cursor:pointer}
 .km-mado .komado{width:64px;height:44px}
-.km-moji{transition:opacity .3s}
-.sagaru .km-moji{opacity:0;visibility:hidden}
+/* 下へ送ったあとも「メニュー」の字を残す。どこに重なっても読めるよう、うしろに白い地を敷く */
+.km-mado::before{content:"";position:absolute;z-index:-1;inset:-4px -4px -4px -16px;background:var(--shiro);box-shadow:0 0 0 1px var(--waku-sen);opacity:0;transition:opacity .3s}
+.sagaru .km-mado{color:var(--sumi)}
+.sagaru .km-mado::before{opacity:1}
 html:not(.js) .kamoi{position:absolute}
 @media (hover:hover){.km-nav a:hover::after{transform:none}}
 @media (max-width:1239px){.km-en{display:none}}

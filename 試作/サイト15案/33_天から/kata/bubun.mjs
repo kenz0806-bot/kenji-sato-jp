@@ -18,13 +18,13 @@ export const atama = (p, H) => {
 <header class="a">
 <p class="a-na"><a href="index.html" data-p="index" aria-label="${K.logo.label.replace(K.logo.ja, K.logo.ja + ' 公認会計士・税理士　京都')}"${p.name === 'index' ? ' aria-current="page"' : ''}><img class="a-shirushi" src="img/shirushi.svg" alt="" width="34" height="34"><span class="a-ja">${K.logo.ja}</span><span class="a-kata">公認会計士・税理士　京都</span></a></p>
 <nav class="a-nav" aria-label="${K.nav.label}"><ul>${K.nav.items.map(i => `<li${i.contact ? ' class="a-soudan"' : ''}>${H.link(na(i), i.t, { ima: p.name, class: [p.kumi && p.kumi.oya === na(i) && !i.contact && 'a-koko', i.contact && 'bo'].filter(Boolean).join(' ') || undefined })}</li>`).join('')}</ul></nav>
-<a class="a-hiraku" href="#menyu" role="button" aria-expanded="false" aria-controls="menyu"><span lang="en" data-hiraku="${K.menu.t}" data-toji="${K.menu.open}">${K.menu.t}</span><i aria-hidden="true"></i></a>
+<a class="a-hiraku" href="#menyu" role="button" aria-expanded="false" aria-controls="menyu"><span data-hiraku="メニュー" data-toji="閉じる">メニュー</span><i aria-hidden="true"></i></a>
 </header>
-${e}${t.ue !== t.shita ? `<nav class="me-waku" aria-label="いまの高さ"><a class="me" href="sitemap.html" data-p="sitemap" data-ue="${t.ue}" data-shita="${t.shita}"${p.name === 'sitemap' ? ' aria-current="page"' : ''}><span class="me-naka" aria-hidden="true"><i class="me-hito"></i><span class="me-ima"><b>${keta(t.ue)}</b><small>m</small></span></span><span class="vh">サイトマップ</span></a></nav>` : ''}`;
+${e}`;
 };
 
 export const menyu = (p, H) => {
-  const gyou = (n, t) => `<li>${H.link(n, `<span class="n-m" aria-hidden="true">${n === 'sitemap' ? '' : keta(takasa(H, n).ue)}</span><span>${t || H.P[n].mijikai}</span>`, { ima: p.name })}</li>`;
+  const gyou = (n, t) => `<li>${H.link(n, t || H.P[n].mijikai, { ima: p.name, at: n === 'sitemap' ? {} : { 'data-m': takasa(H, n).ue } })}</li>`;
   return `<nav id="menyu" class="n" aria-label="全ページの一覧"><div class="n-naka">
 <div class="n-sagasu" role="search"><label for="sagasu">サイト内を探す</label><input id="sagasu" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="n-kekka"><p class="n-kazu" role="status" aria-live="polite"></p></div>
 <ul class="n-kekka" id="n-kekka" hidden></ul>

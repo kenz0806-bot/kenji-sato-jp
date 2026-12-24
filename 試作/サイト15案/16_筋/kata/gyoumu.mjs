@@ -64,7 +64,7 @@ const KAO = {
   // 3つの日。そろう日と照合する日のあいだに、提出日を置く
   'consolidated-closing': (p, H) => ({ html: `${na(p, H)}
 <div class="r3" id="r3"><p class="r3-t">4月</p><ol>${[['内訳がそろう日', 13], ['提出日', 13], ['照合する日', 15]].map(([t, n], k) => `<li><span class="r3-na" id="r3-${k}">${t}</span><span class="r3-s"><button type="button" class="r3-b" data-d="-1" aria-label="${t}を1日早める" hidden>−</button><strong class="r3-n">${n}</strong><button type="button" class="r3-b" data-d="1" aria-label="${t}を1日遅らせる" hidden>＋</button></span></li>`).join('')}</ol><div class="r3-me" aria-hidden="true">${[...Array(30)].map((_, k) => `<i>${k + 1}</i>`).join('')}</div></div>
-<div class="kotae"><p class="kt-bun" aria-live="polite">提出日は、13日から15日のあいだで決められます。</p><p class="kt-fumi" id="r3-f">子会社への依頼文　4月13日までに、連結パッケージをご提出ください。</p><p class="kt-iku"><button class="f-utsusu" type="button" data-utsusu="#r3-f" hidden>依頼文を写す</button>${okuru('#ask-close-4', '間に合わない所を相談する')}</p><p class="b-chu">日付は説明のための例です。</p></div>` }),
+<div class="kotae"><p class="kt-bun" aria-live="polite">提出日は、13日から15日のあいだで決められます。</p><p class="kt-fumi" id="r3-f">子会社への依頼文　4月13日までに、連結パッケージをご提出ください。</p><p class="kt-iku"><button class="f-utsusu" type="button" data-utsusu="#r3-f" hidden>依頼文をコピー</button>${okuru('#ask-close-4', '間に合わない所を相談する')}</p><p class="b-chu">日付は説明のための例です。</p></div>` }),
   // 計画・実施・報告。線の上が当事務所、下が貴社
   'internal-audit': (p, H) => {
     const t = sagasu(p, b => b.type === 'table'), R = t.rows, m = p.sections.flatMap(s => s.blocks).find(b => b.role === 'sum' || /誰も悪者/.test(b.html || ''));

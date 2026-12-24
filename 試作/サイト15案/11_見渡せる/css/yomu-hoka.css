@@ -98,7 +98,7 @@ html.js .hy [data-toji]>tr:not(.hy-ku){display:none}
 /* 課題の表 */
 .hk>summary{position:relative;list-style:none;cursor:pointer;padding:2px 34px 6px 0}.hk>summary::-webkit-details-marker{display:none}
 .hk>summary>b,.hk>summary>span{display:block}.hk>summary>span{font-size:15px;line-height:1.7}
-.hk>summary::after{content:"";position:absolute;right:0;top:6px;width:20px;height:20px;background:linear-gradient(225deg,transparent 33%,#9aa3c9 33% 50%,var(--awa) 50%);filter:drop-shadow(1px 2px 1.5px rgb(var(--kage)/.35))}.hk[open]>summary::after{width:0;height:0}
+.hk>summary::after{content:"";position:absolute;right:0;top:6px;width:20px;height:20px;background:linear-gradient(currentColor 0 0) 50%/14px 1.5px no-repeat,linear-gradient(currentColor 0 0) 50%/1.5px 14px no-repeat}.hk[open]>summary::after{width:0;height:0}
 .hk>summary:hover b{text-decoration:underline 1px;text-underline-offset:.28em}
 .hk .b-dl{margin-top:8px}.hk .b-dl>div{padding-block:12px}.hk .b-dl dt{font:500 14px/1.8 var(--gothic);color:var(--usuzumi)}.hk .b-dl dd{font-size:15px;line-height:1.85}
 .yu-high,.yu-mid,.yu-low{font-family:var(--mincho);font-weight:800;line-height:1.2}.yu-high{font-size:var(--t4)}.yu-mid{font-size:var(--t6)}.yu-low{font-size:var(--t8)}

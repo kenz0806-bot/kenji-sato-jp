@@ -5,7 +5,7 @@ export const TSUZUKI = ['何も、', '起きない。'];                   // �
 export const ICHIBUN = KAKIDASHI + TSUZUKI.join('');
 export const NA = '佐藤健司公認会計士事務所', SHIKAKU = '公認会計士・税理士', BASHO = '京都市';
 // 数の札
-export const OKITA = 'この画面で起きたこと', UGOITA = '水面が動いたこと', MOUICHIDO = 'もう一度';
+export const MOUICHIDO = 'もう一度';
 // 場面の言葉
 export const WAKE = '何も起きないのは、先に手を打ってあるから。';
 export const HI = ['発表の日も、', '監査の日も、', '審査の日も、'], ITSUMO = 'いつもどおり。';
