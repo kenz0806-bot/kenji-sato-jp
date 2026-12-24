@@ -37,40 +37,42 @@ main .kao .kao-m>p.kao-a {grid-column:1/-1;margin:20px 0 0;display:flex;flex-wra
 @media (max-width:349px) {main .kao p.kao-sk {letter-spacing:0 !important;white-space:nowrap}}
 /* 実務支援：業務名のとなりに、代表が何をするかを1行（業務内容のページの図と同じ言葉） */
 main .zs .priorities li>a .zi.sk {grid-column:1;grid-row:2;margin:6px 0 0;padding-left:28px}
-main .zs .priorities:has(.sk) li>a .zi {font:500 16px/1.75 var(--min);letter-spacing:.03em;color:var(--fg)}
-main .zs .priorities:has(.sk) li.zo .zb {line-height:1.8}
+main .zs .priorities.priorities li>a .zi {font:500 16px/1.75 var(--min);letter-spacing:.03em;color:var(--fg)}
+main .zs .priorities.priorities li.zo .zb {line-height:1.8}
 main .zs .priorities li>a .zi.sk .nb {display:inline-block}
-main .zs .priorities li>a:has(.sk) .go {grid-row:1/3;grid-column:2;align-self:center;margin:0}
+main .zs .priorities li:not(.zo)>a .go {grid-row:1/3;grid-column:2;align-self:center;margin:0}
 @media (max-width:639px) {
   main .zs .priorities li>a {padding-block:24px}
 }
 /* 1行で並べられる幅になるまでは、業務名の下に置く */
 @media (min-width:640px) and (max-width:1365px) {
-  main .zs:not(.samples) .priorities li>a:has(.sk) {grid-template-columns:minmax(0,1fr) auto}
-  main .zs:not(.samples) .priorities li>a:has(.sk) .area {grid-column:1;grid-row:1}
+  main .zs:not(.samples) .priorities li:not(.zo)>a {grid-template-columns:minmax(0,1fr) auto}
+  main .zs:not(.samples) .priorities li:not(.zo)>a .area {grid-column:1;grid-row:1}
   main .zs .priorities li>a .zi.sk {margin-top:4px;padding-left:40px}
-  main .zs .priorities:has(.sk) li>a .zi {font-size:17px}
+  main .zs .priorities.priorities li>a .zi {font-size:17px}
 }
 @media (min-width:640px) and (max-width:1365px) {
-  main .zs .priorities:has(.sk) li.zo>a {grid-template-columns:minmax(0,1fr) auto}
-  main .zs .priorities:has(.sk) li.zo>a :is(.zb,.zi) {grid-column:1;padding-left:40px}
-  main .zs .priorities:has(.sk) li.zo>a .zb {grid-row:1}
-  main .zs .priorities:has(.sk) li.zo>a .zi {grid-row:2;margin:4px 0 0}
-  main .zs .priorities:has(.sk) li.zo>a .go {grid-column:2;grid-row:1/3;align-self:center;margin:0}
+  main .zs .priorities.priorities li.zo>a {grid-template-columns:minmax(0,1fr) auto}
+  main .zs .priorities.priorities li.zo>a :is(.zb,.zi) {grid-column:1;padding-left:40px}
+  main .zs .priorities.priorities li.zo>a .zb {grid-row:1}
+  main .zs .priorities.priorities li.zo>a .zi {grid-row:2;margin:4px 0 0}
+  main .zs .priorities.priorities li.zo>a .go {grid-column:2;grid-row:1/3;align-self:center;margin:0}
 }
 @media (min-width:960px) and (max-width:1365px) {
-  main .zs .priorities:has(.sk) li>a :is(.zi.sk,.zi,.zb) {padding-left:48px}
+  main .zs .priorities.priorities li>a :is(.zi.sk,.zi,.zb) {padding-left:48px}
 }
 @media (min-width:1366px) {
-  main .zs:not(.samples) .priorities li>a:has(.sk) .area {grid-column:1;align-self:baseline}
+  main .zs:not(.samples) .priorities li:not(.zo)>a .area {grid-column:1;align-self:baseline}
   main .zs .priorities li>a .zi.sk {grid-column:2;grid-row:1;align-self:baseline;margin:0 -32px 0 0;padding:0}
-  main .zs .priorities li>a:has(.sk) .go {grid-column:3;grid-row:1;margin-top:2px}
+  main .zs .priorities li:not(.zo)>a .go {grid-column:3;grid-row:1;margin-top:2px}
 }
-@media (min-width:1536px) {main .zs .priorities:has(.sk) li>a .zi {font-size:17px}}
+@media (min-width:1536px) {main .zs .priorities.priorities li>a .zi {font-size:17px}}
 /* 印刷：画面のためのリンクは出さず、経歴までを1枚目に収める。
    節の下は、紙の終わりで消える外側の余白にし、中身が次の紙へ送られないようにする */
 @media print {
   main .kao p.kao-a {display:none !important}
+  /* どちらの画面から印刷しても、お名前の左端と高さをそろえる */
+  :root:root main .hero.aa .hero-t {padding:44px 0 0 !important}
   html:root:root main>section.sec.gut {padding-bottom:0 !important;margin-bottom:14mm !important}
   html:root:root main#main>section.sec.gut>.sh {margin-bottom:28px !important}
   html:root:root main#main>section.sec.gut:last-of-type {margin-bottom:0 !important}
@@ -78,4 +80,37 @@ main .zs .priorities li>a:has(.sk) .go {grid-row:1/3;grid-column:2;align-self:ce
   main .process .consult-route {row-gap:28px}
   main .process .flow-nt {margin-top:20px}
   html:root:root main#main>section>p.simple-l {padding-block:15mm !important}
+}
+
+/* 冒頭の左下の1行：誰の、何を引き受けるか */
+@media screen {:root main .hero.aa .hero-b .eb.rv {font-size:18px;line-height:1.75;letter-spacing:.06em;max-width:none}}
+@media screen and (min-width:1001px) and (max-width:1439px) {:root main .hero.aa .hero-b .eb.rv {max-width:31em}}
+@media screen and (max-width:1000px) {:root main .hero.aa .hero-b .eb.rv {font-size:17px;letter-spacing:.05em}}
+@media screen and (max-width:639px) {:root main .hero.aa .hero-b .eb.rv {font-size:16px;line-height:1.7}}
+@media screen and (max-width:349px) {:root main .hero.aa .hero-b .eb.rv {font-size:14px}}
+/* 下の帯とのあいだを空ける */
+@media screen and (max-width:639px) {
+  :root main .hero.aa .hero-b {padding-top:12px;gap:12px}
+}
+/* 暗い画面の冒頭も、明るい画面と同じ左端・高さ・折り方にする */
+@media screen {
+  :root[data-tone="dark"] main .hero.aa .hero-t {padding-left:0}
+}
+@media screen and (min-width:1001px) {
+  :root[data-tone="dark"] main .hero.aa .aa-ph {--stage:clamp(500px,100svh - 226px,760px)}
+  :root[data-tone="dark"] main .hero.aa .aa-ph picture {width:100%}
+  :root[data-tone="dark"] main .hero.aa .hero-t {padding:clamp(36px,8vh,84px) 0 0}
+  :root[data-tone="dark"] main .hero.aa .aa-t {margin-top:clamp(26px,6vh,64px)}
+  :root[data-tone="dark"] main .hero.aa .aa-j {margin-top:18px;font-size:clamp(16px,1.45vw,21px);line-height:1.85;letter-spacing:.14em}
+  :root[data-tone="dark"] main .hero.aa .aa-j .nw {display:block}
+  :root[data-tone="dark"] main .hero.aa .aa-j wbr {display:none}
+  /* 写真が地へ溶ける所：濃さの変わり目に縦の筋が見えないよう、なだらかに終える */
+  :root[data-tone="dark"] .aa-ph::after {
+    --k:var(--bg);
+    background:linear-gradient(to right,var(--k),
+      color-mix(in srgb,var(--k) 91%,transparent) 18%,color-mix(in srgb,var(--k) 81%,transparent) 32%,color-mix(in srgb,var(--k) 71%,transparent) 42%,
+      color-mix(in srgb,var(--k) 62%,transparent) 48%,color-mix(in srgb,var(--k) 50%,transparent) 54%,color-mix(in srgb,var(--k) 38%,transparent) 59%,
+      color-mix(in srgb,var(--k) 26%,transparent) 64%,color-mix(in srgb,var(--k) 15%,transparent) 69%,color-mix(in srgb,var(--k) 7%,transparent) 74%,
+      color-mix(in srgb,var(--k) 2.5%,transparent) 79%,transparent 86%);
+  }
 }

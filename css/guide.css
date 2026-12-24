@@ -176,7 +176,7 @@ main .guide-lead+.directory{margin-top:var(--between)}
  main .guide-list:is(.priorities,.supporting) .area~.go{grid-column:3;grid-row:1;margin-top:6px}
 }
 @media print{main .directory{display:none}}
-main .guide-points a.guide-example{display:table;width:fit-content;max-width:100%;margin-top:var(--within);line-height:1.9;text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.3em;text-decoration-color:currentColor}
+main .guide-points a.guide-example{display:table;width:fit-content;max-width:100%;margin-top:var(--within);line-height:1.9;text-decoration:none}
 :root:not(.js) main .bd2>.guide-scene-tip{display:none}
 /* 文例の選択肢は入力欄のすぐ手前で開く。 */
 main.p-contact #form{margin-top:0}
@@ -987,6 +987,11 @@ html:root main.p-online .bd2>details.guide-detail>summary::after {font-size:20px
   main :is(.zidx,.guide-list,.sample-pair,.guide-scenes)>li {position:relative}
   main :is(.zidx,.guide-list,.sample-pair,.guide-scenes)>li:has(>a)::after {content:"";position:absolute;inset:auto 0 -1px;height:1px;background:var(--fg);transform:scaleX(0);transform-origin:left;pointer-events:none}
 }
+@media screen {
+  main :is(.zidx,.guide-list,.sample-pair,.guide-scenes)>li:has(>a:focus-visible)::after {transform:none}
+  main a.ln:focus-visible {background-size:100% 1px,100% 1px}
+  :is(main,footer .ft .col) a:focus-visible>.go {transform:translateX(5px)}
+}
 @media screen and (hover:hover) {
   main :is(.zidx,.guide-list,.sample-pair,.guide-scenes)>li:has(>a:hover)::after {transform:none}
   main a.ln:hover {background-size:100% 1px,100% 1px}
@@ -1034,3 +1039,7 @@ k-w>a:has(wbr) {white-space:normal;word-break:keep-all}
 /* ごく狭い画面でだけ使う分けどころ */
 wbr.sm {display:none}
 @media (max-width:340px) {wbr.sm {display:inline}}
+/* スマホ：見出しが3行になっても、行の間をそろえる */
+@media (max-width:639px) {:root[data-jt] main#main.yh .dh .dt,:root[data-jt] main#main.yh .dh .dt .l {line-height:1.72 !important} :root main.yh .dh .dt .l {padding-bottom:0}}
+/* 図が端まで広がるページでも、横に動かないように */
+:root main#main {overflow-x:clip}

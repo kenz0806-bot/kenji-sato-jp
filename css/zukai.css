@@ -120,7 +120,7 @@ main .bd2 ol.shindan li:not(:last-child):after {content:"";position:absolute;lef
 }
 /* 段の区切りでも、線は一続き */
 @media (min-width:900px) {main .dankai .dan+.dan details:first-of-type .d-s:before {top:-46px}}
-@media (min-width:1100px) {main .mata details.guide-detail:nth-last-child(2) {border-bottom:1px solid var(--line)}}
+@media (min-width:1100px) {main .mata details.guide-detail:nth-last-child(2) {border-bottom:1px solid var(--line)} main .mata details.guide-detail[open]:nth-last-child(2)+details.guide-detail {border-top-color:transparent}}
 /* 開いた中身は、代表の列に。線は途切れない */
 main #s6 .tbw+.pp {margin-top:28px}
 @media (min-width:900px) {
@@ -207,7 +207,6 @@ main .tsugi>details.guide-detail {margin-top:36px !important}
 main#main .guide-detail .sds > .sd + .sd {margin-left:0}
 /* 最後の質問の線は、節の区切り線と重なって空の帯に見えるので引かない */
 :root[data-jt] main#main .fq > details:last-child {border-bottom:0}
-/* 2026-12-23 夜：確認役の指摘 */
 main .dankai .mb.mo {position:static;width:auto;height:auto;clip-path:none;white-space:normal;color:var(--fg2)}
 @media (min-width:900px) {
   main .dankai.wait .dan.seen details .d-s:before {transition:transform .4s linear}
