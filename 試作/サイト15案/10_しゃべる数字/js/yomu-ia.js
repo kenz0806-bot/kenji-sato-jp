@@ -16,7 +16,7 @@ window.KY.dougu('ia', function (z, o) {
     var r = document.querySelector('.hd [data-kirei]'); if (r) r.textContent = tsuki + '月決算で、' + na + 'に申請する場合の例';
     o.kaku(o.$('[data-ia-a]'), a);
     var nn = sugi ? 'N-2期に入ってから、期首にさかのぼって監査を依頼すること（遡及監査）は、難しい場合が多いとされています。' : '監査証明が必要な2期は、' + k(D[1][0]) + 'から' + k(D[2][1]) + 'までです。';
-    o.dasu({ o: sugi ? 'N-2期は、もう始まっています。' : 'N-2期の期首までに、内部管理の体制を整えます。', n: nn, yomi: na + 'に申請する場合、N-2期の開始日は' + a + 'です。' + nn,
+    o.dasu({ o: sugi ? 'N-2期は、もう始まっています。' : 'N-2期の期首までに、内部管理の体制を整えます。', n: nn.replace(/([年月])(?=\d)/g, '$1\u2060'), yomi: na + 'に申請する場合、N-2期の開始日は' + a + 'です。' + nn,
       bun: tsuki + '月決算で、' + na + 'の上場申請を考えています。N-2期の開始日は' + a + 'です。' + nn });
   }
   K.forEach(function (b, i) { b.addEventListener('click', function () { var mae = tsuki; tsuki = i + 1; if (mae !== tsuki) saisho(); kaku(); }); });

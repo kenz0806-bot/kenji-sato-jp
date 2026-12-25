@@ -87,12 +87,12 @@ const wariai = (items, gyaku) => {
   const r = items.map(i => { const io = L(i.io), [A, B] = gyaku ? [io[1], io[0]] : io, a = kazu(A && A.v), b = kazu(B && B.v); return a + b ? a / (a + b) : .5; }), n = r.length;
   return r.map((v, i) => { const x = 50 + (v - r[n - 1 - i]) * 26; return F(Math.max(34, Math.min(66, x))); });       // 上から i 番目と下から i 番目を足すと、いつも100
 };
-const ORE = { '関連当事者取引の整理': ['関連', '当事者取引の', '整理'], '連結キャッシュ・フロー計算書': ['連結', 'キャッシュ・', 'フロー計算書'], '決算・開示支援': ['決算・', '開示支援'], '内部統制・J-SOX': ['内部統制・', 'J-SOX'], '不正調査・不正対応': ['不正調査・', '不正対応'], '3点セットの作成': ['3点セットの', '作成'], '監査法人との協議': ['監査法人との', '協議'], '経営会議用の資料': ['経営会議用の', '資料'], '金融機関の見方': ['金融機関の', '見方'] };
+const ORE = { '関連当事者取引の整理': ['関連当事者', '取引の整理'], '連結キャッシュ・フロー計算書': ['連結', 'キャッシュ・', 'フロー計算書'], '決算・開示支援': ['決算・', '開示支援'], '内部統制・J-SOX': ['内部統制・', 'J-SOX'], '不正調査・不正対応': ['不正調査・', '不正対応'], '3点セットの作成': ['3点セットの', '作成'], '監査法人との協議': ['監査法人との', '協議'], '経営会議用の資料': ['経営会議用の', '資料'], '金融機関の見方': ['金融機関の', '見方'] };
 const shienGyou = (st, o = {}) => {
   const X = o.x || wariai(st.items, o.gyaku); let g = null;
   const gyou = (i, k) => {
     const io = L(i.io), [a, b] = o.gyaku ? [io[1], io[0]] : [io[0], io[1]], toi = L(i.blocks).find(x => x.role === 'toi'), hoka = L(i.blocks).filter(x => x !== toi), kumiDai = !o.mure && i.group && (i.group !== g || i.groupStart) ? i.group : ''; g = i.group;
-    const mg = x => x ? `<span class="gyou-io">${x.k ? `<small>${H.nb(x.k)}</small>` : ''}${x.v}</span>` : '';
+    const mg = x => x ? `<span class="gyou-io">${x.k ? `<small>${H.nb(x.k)}</small>` : ''}${x.v.replace(/されているか/g, 'されて<wbr>いるか').replace(/(?:監査計画|工程表)の案/g, '<span class="nw">$&</span>')}</span>` : '';      // せまい札で、終わりの1字だけが次の行に落ちないように
     return `<li${H.at({ id: i.fold ? undefined : i.id })}>${H.mado(i.ids)}<details${H.at({ class: 't gyou', id: i.fold ? i.id : undefined })}><summary style="--x:${X[k]}%"><span class="ai">${kumiDai ? `<small class="gyou-kumi">${kumiDai}</small>` : ''}<strong class="m4">${i.no ? `<span class="ou g-no">${+i.no}</span>` : ''}${H.dai(i.title, ORE[i.title])}</strong>${i.sub ? `<span class="gyou-soe">${i.sub}</span>` : ''}${b ? mg(a) : ''}</span><span class="ka">${mg(b || a)}${masu}</span></summary>
 <div class="t-naka"><div class="gyou-toi m4">${toi ? `<p class="r-toi">${ou(H.dai(toi.html))}</p>` : ''}${o.zu && o.zu[i.id] || ''}</div><div class="gyou-hon">${i.html ? `<p>${i.html}</p>` : ''}${H.blocks(hoka)}</div></div></details></li>`;
   };
@@ -155,7 +155,7 @@ export const buhin = {};
 // 語の途中で折れると読みにくい言葉を、つなぐ（タグの中は触らない）
 // 文節のまとまりを、n個目で2行に分ける
 const futaGyou = (h, n) => { let k = 0; return '<span class="gyo">' + h.replace(/<span class="nb">/g, m => (k++ === n ? '</span><span class="gyo">' : '') + m) + '</span>'; };
-const NW = /近畿税理士会 所属|ときの分担|J-SOX|N-[123]期?|PwC Japan|有価証券(?:報告書|届出書|上場規程)|有限責任監査法人|[ⅠⅡⅢⅣ] ?\d+\.\(\d+\)(?:の\d+)?|https?:\/\/www\.kenji-sato\.jp\/?|M&amp;A|R601\.6項|東京証券取引所|第\d+条(?:の\d+)?(?:第\d+項)?(?:第\d+号)?|第\d+[項号]|\d+年\d+月(?:\d+日|期)?|\d+月\d+日|約?\d[\d,.]*(?:[〜～]\d+)?(?:年度|年間?|か月|週間|営業日|日間?|時間|分|人|件|枚|社|回|段階|つ|％|円|期)(?:以内|以上|以下|前|後)?/g;
+const NW = /近畿税理士会 所属|\d+分の\d+|\d+〜\d+ページ|ときの分担|J-SOX|N-[123]期?|PwC Japan|有価証券(?:報告書|届出書|上場規程)|有限責任監査法人|[ⅠⅡⅢⅣ] ?\d+\.\(\d+\)(?:の\d+)?|https?:\/\/www\.kenji-sato\.jp\/?|M&amp;A|R601\.6項|東京証券取引所|第\d+条(?:の\d+)*(?:第\d+項)?(?:第\d+号)?|第\d+[項号]|\d+年\d+月(?:\d+日|期)?|\d+月\d+日|約?\d[\d,.]*(?:[〜～]\d+)?(?:年度|年間?|か月|週間|営業日|日間?|時間|分|人|件|枚|社|回|段階|つ|％|円|期)(?:以内|以上|以下|前|後)?/g;
 const tsunagu = h => h.split(/(<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<select[\s\S]*?<\/select>|<textarea[\s\S]*?<\/textarea>|<[^>]+>)/).map(t => t[0] === '<' ? t : t.replace(NW, m => `<span class="nw">${m}</span>`)).join('');
 // 質問の題は、文節で折る
 const toiOri = h => h.replace(/(<strong class="k-dai">)([\s\S]*?)(<\/strong>)/g, (m, a, t, z) => a + H.nb(t, { nagasa: 12 }) + z);
@@ -297,8 +297,10 @@ PG['outside-cfo'] = p => {
 // 道具：会議の資料を減らす
 const douguShiryou = () => {
   const K = [['売上高', [1, 1, 1]], ['売上総利益', [1, 0, 0]], ['旅費交通費', [0, 0, 0]], ['消耗品費', [0, 0, 0]], ['現金預金', [0, 1, 0]], ['雑収入', [0, 0, 0]]], T3 = ['見た人が、何かを決められる', '「ここまで動いたら手を打つ」と決めている', '過去に、手を打ったことがある'];
+  // 列の見出しは、せまい画面でも、この切れ目だけで折れる（つなぐと T3 と同じ文）
+  const T4 = ['いま|載せている|数字', '見た人が、|何かを|決められる', '「ここまで|動いたら|手を|打つ」と|決めている', '過去に、|手を|打った|ことがある'].map(t => `<th scope="col">${t.split('|').map(x => `<span class="nb">${x}</span>`).join('')}</th>`).join('');
   return dougu({ na: 'shiryou', dai: '会議の資料を減らす', x: 58,
-    ire: `<p class="g-chu">架空の会社の資料です。名前は書き換えられます。</p><table class="shiryou"><thead><tr><th scope="col">いま載せている数字</th>${T3.map(t => `<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${K.map(([n, a], r) => `<tr><td><input type="text" value="${n}" maxlength="16" aria-label="${r + 1}行目の数字の名前"></td>${a.map((v, c) => `<td><button type="button" class="hai" aria-pressed="${!!v}" aria-label="${n}：${T3[c]}">${masu}</button></td>`).join('')}</tr>`).join('')}</tbody></table>`,
+    ire: `<p class="g-chu">架空の会社の資料です。名前は書き換えられます。</p><table class="shiryou"><thead><tr>${T4}</tr></thead><tbody>${K.map(([n, a], r) => `<tr><td><input type="text" value="${n}" maxlength="16" aria-label="${r + 1}行目の数字の名前"></td>${a.map((v, c) => `<td><button type="button" class="hai" aria-pressed="${!!v}" aria-label="${n}：${T3[c]}">${masu}</button></td>`).join('')}</tr>`).join('')}</tbody></table>`,
     kotae: `<p class="kotae-ue">次の会議に載せる数字</p><h3 class="m3">3つに絞れます</h3><ul class="nokoru"><li>売上高</li><li>売上総利益</li><li>現金預金</li></ul><p class="kotae-shita">${okuri(bun68('ask-cfo-2'))}</p>` });
 };
 
@@ -387,7 +389,7 @@ const douguWakeru = () => dougu({ na: 'wakeru', dai: '分かったことと、�
 
 // ── 人のページ。写真は切らない・重ねない・動かさない ───────────────────
 const shashin = (cls = '') => `<img class="${cls}" src="img/profile.jpg" width="480" height="640" alt="佐藤 健司" fetchpriority="high">`;
-const tcy = h => String(h).replace(/(<[^>]+>)|(\d{1,2})(?!\d)/g, (m, t, n) => t || `<span class="tcy">${n}</span>`);
+const tcy = h => String(h).replace(/(<[^>]+>)|(約?)(\d{1,2})(?!\d)([年月日人社件名]?)/g, (m, t, a, n, z) => t || (a || z ? `<span class="nw">${a}<span class="tcy">${n}</span>${z}</span>` : `<span class="tcy">${n}</span>`));      // 数と、すぐ前後の字は離さない
 
 // 事務所について：2つの文のあいだに、本人がいる。藍と紙は、写真のまわりを鍵の形に回る
 PG['about'] = p => {
@@ -397,7 +399,7 @@ PG['about'] = p => {
   const abU = (k, n, b, kire) => { const t = T(pm.filter(x => !x.role)[n - 1].html).split(/(?<=。)/)[b]; return `<a class="ab-oshi" href="#message" data-kaesu="#ab${k}"><span class="tategaki">${H.dai(t, kire)}</span>${masu}</a>`; };
   const men = [
     { c: 'ai', pc: [0, 0, 63.7, 16], sp: [0, 0, 74, 33], cls: 'hito-dai', n: `${michi(p)}<h1><span class="en-chi" lang="en">About</span><span class="vh">　</span><span class="nb">佐藤健司<small>（さとうけんじ）</small>と</span><br><span class="nb">事務所について</span></h1>${soeru(p)}` },
-    { ...futae('ka', ab(1, 'バックオフィスは、|単なるコストセンターでは|ありません。', `${H.mado([me.id, ...L(me.ids)].filter(Boolean))}`), abU(1, 4, 1, ['管理部門という', '土台があるからこそ、', '会社は挑戦できます。']), { id: 'ab1', tsui: 'ab2', jiku: 'tate' }), pc: [63.7, 0, 36.3, 84], sp: [74, 0, 26, 67], cls: 'kaesu futa-bun' },
+    { ...futae('ka', ab(1, 'バックオフィスは、|単なるコストセンターでは|ありません。'), abU(1, 4, 1, ['管理部門という', '土台があるからこそ、', '会社は挑戦できます。']), { id: 'ab1', tsui: 'ab2', jiku: 'tate' }), pc: [63.7, 0, 36.3, 84], sp: [74, 0, 26, 67], cls: 'kaesu futa-bun' },
     { c: 'ai', pc: [36.3, 16, 27.4, 34], sp: [26, 33, 48, 17] }, { c: 'ka', pc: [36.3, 50, 27.4, 34], sp: [26, 50, 48, 17] },
     { c: 'ka', pc: [36.3, 16, 27.4, 68], sp: [26, 33, 48, 34], ue: true, cls: 'shashin', n: shashin() },
     { ...futae('ai', ab(2, '高く跳ぶための|セーフティーネットです。'), abU(2, 6, 0, ['挑戦し続ける人が', '安心して眠れる状態を、', '作る。']), { id: 'ab2', tsui: 'ab1', jiku: 'tate' }), pc: [0, 16, 36.3, 84], sp: [0, 33, 26, 67], cls: 'kaesu futa-bun shimo' },
@@ -408,11 +410,11 @@ PG['about'] = p => {
   const hitoB = pf.blocks.find(b => b.type === 'person'), pl = pf.blocks.filter(b => b !== hitoB), [k1, k2] = pf.children, sub = c => c.blocks.find(b => b.role === 'sub'), noko2 = c => c.blocks.filter(b => b.role !== 'sub');
   const kami = (i, k, na) => `<div class="koto ${k ? 'ka' : 'ai'}"><p class="koto-en" lang="en">${na}</p><h3 class="m4">${i.title}</h3><p>${i.html}</p></div>`;
   return atama + mokuji(p) + hon([
-    `<section class="s g-s" data-setsu aria-label="${T(me.title)}"><div class="tegami"><div class="ai tegami-dai"><h2 class="m3 tategaki">${H.dai(me.title, me.kire)}</h2></div><div class="ka tegami-hon">${pm.map(b => tcy(H.block(b))).join('')}</div></div>${nimen(mida(ko), H.blocks(ko.blocks), { x: 50, c: 'ka', ca: 'naka-shita', cb: 'yori-hon' })}</section>`,
+    `<section class="s g-s"${H.at({ id: me.id })} data-setsu aria-label="${T(me.title)}">${H.mado(L(me.ids).filter(Boolean))}<div class="tegami"><div class="ai tegami-dai"><h2 class="m3 tategaki">${H.dai(me.title, me.kire)}</h2></div><div class="ka tegami-hon">${pm.map(b => tcy(H.block(b))).join('')}</div></div>${nimen(mida(ko), H.blocks(ko.blocks), { x: 50, c: 'ka', ca: 'naka-shita', cb: 'yori-hon' })}</section>`,
     setsu(pr, `<div class="ooki ai design"><p class="m2" lang="en">${en.html.replace(/^(.*?) (by .*)$/, '<span class="nb">$1</span> <span class="nb">$2</span>')}</p><p class="m4">${H.dai(ja.html)}</p></div><div class="ka gensoku-dai">${mida(pr)}</div><div class="kasanari" role="group" aria-label="Key Structure（構造を見つける）と Keep it Simple（足さない）">${kami(cr[0], 0, 'Key Structure')}${kami(cr[1], 1, 'Keep it Simple')}<i class="masu" aria-hidden="true"></i></div><div class="seiri ai"><p class="m2">${H.dai(say.html, ['整理は、', '本来、', '楽しい。'])}</p></div><div class="shi ka">${shi.map(b => H.block(b)).join('')}</div>`),
     setsu(pf, `<div class="nimen" style="--x:50%"><div class="ka aida">${mida(pf)}<div class="na-ooki"><p class="na-ji">${hitoB.name}</p><p>${hitoB.yomi}</p><p>${hitoB.title}<br>${hitoB.extra}</p></div></div><div class="ai naka-shita">${H.blocks(pl)}</div></div><div class="nenrin"><div class="ai"><h3 class="m4">${k1.title}</h3><p class="m3">${H.dai(sub(k1).html, ['PwC Japan', '有限責任監査法人', '約9年間'])}</p></div><div class="ka">${H.blocks(noko2(k1))}</div><div class="ka"><h3 class="m4">${k2.title}</h3></div><div class="ai">${H.blocks(k2.blocks)}</div></div>`),
     setsu(of, `<div class="nimen" style="--x:44%"><div class="ai naka-shita">${mida(of)}</div><div class="ka">${H.blocks(of.blocks)}</div></div>`),
-    setsu(te, `<div class="nimen hikui" style="--x:55%"><div class="ka">${H.blocks(te.blocks)}</div><div class="ai naka-shita">${mida(te)}</div></div>`),
+    setsu(te, `<div class="nimen hikui dai-migi" style="--x:55%"><div class="ai naka-shita">${mida(te)}</div><div class="ka">${H.blocks(te.blocks)}</div></div>`),
   ].join('\n')) + owari(p);
 };
 
@@ -486,15 +488,15 @@ PG['auditor'] = p => {
 PG['outside-auditor'] = p => {
   const [s3, s5, s6] = p.sections, ld = p.hero.lead, I = s3.blocks.find(b => b.type === 'ul').items, fq = s3.blocks.find(b => b.type === 'faq').items[0], A = fq.a, G = [[50, 0], [75, 0], [0, 1], [25, 1], [50, 1], [75, 1], [0, 2]], hito = s6.blocks.find(b => b.type === 'person'), k0 = [30, 40, 30];
   const men = [{ c: 'ai', pc: [0, 0, 50, 33.33], sp: [0, 0, 100, 24], cls: 'dai-men sj-dai', n: `${michi(p)}<h1 class="m2">${H.dai(p.hero.h1, ['社外監査役の', '就任のご相談'])}<span class="vh" lang="en"> ${p.hero.en}</span></h1>` }];
-  I.forEach((i, k) => { const [x, y] = G[k], c = iro(x / 25, y, 'ai'), id = 'sj' + k; men.push({ ...futae(c, `<a class="fuda-oshi" href="#auditor-liability" data-kaesu="#${id}"><strong class="m4">${H.dai(i.html)}</strong>${masu}</a>`, `<div class="fuda-ura"><small>${T(i.html)}</small>${H.block(A[k])}<button type="button" data-kaesu="#${id}" class="modosu" aria-label="${T(i.html)}：表に戻す">${masu}</button></div>`, { id }), li: k, pc: [x, F(33.33 * y), 25, 33.34], sp: [50 * (k % 2), F(24 + 13.5 * (k >> 1)), 50, 13.5] }); });
-  men.push({ c: 'ka', pc: [25, 66.67, 25, 33.33], sp: [50, 64.5, 50, 13.5], cls: 'naka-shita sj-iku', n: H.block(ld[2]) }, { c: 'ka', pc: [50, 66.67, 50, 33.33], sp: [0, 78, 100, 22], cls: 'shu-men', n: `<p class="m4">${futaGyou(H.dai(ld[1].html, ['就任の可否は、', '会社との関係や', '期待される役割を', '確認したうえで', '判断します。']), 2)}</p>` });
+  I.forEach((i, k) => { const [x, y] = G[k], c = iro(x / 25, y, 'ai'), id = 'sj' + k; men.push({ ...futae(c, `<a class="fuda-oshi" href="#auditor-liability" data-kaesu="#${id}"><strong class="m4">${H.dai(i.html)}</strong>${masu}</a>`, `<div class="fuda-ura"><small>${T(i.html)}</small>${H.block(A[k])}<button type="button" data-kaesu="#${id}" class="modosu" aria-label="${T(i.html)}：表に戻す">${masu}</button></div>`, { id }), li: k, pc: [x, F(33.33 * y), 25, 33.34], sp: [k === 5 ? 0 : k > 3 ? 50 : 50 * (k % 2), F(24 + 13.5 * (k >> 1)), 50, 13.5] }); });      // スマホは2列：同じ色の札が縦に続かないように置く
+  men.push({ c: 'ka', pc: [25, 66.67, 25, 33.33], sp: [0, 64.5, 50, 13.5], cls: 'naka-shita sj-iku', n: H.block(ld[2]) }, { c: 'ka', pc: [50, 66.67, 50, 33.33], sp: [0, 78, 100, 22], cls: 'shu-men', n: `<p class="m4">${futaGyou(H.dai(ld[1].html, ['就任の可否は、', '会社との関係や', '期待される役割を', '確認したうえで', '判断します。']), 2)}</p>` });
   men[men.length - 2].c = 'ka'; if (iro(1, 2, 'ai') !== 'ka') men[men.length - 2].c = iro(1, 2, 'ai');
   // 就任までの道：3つは一緒に、そこから先の4つは貴社で
   const D = [['ご相談', 0], ['就任前の確認', 0], ['お引き受けの可否', 0], ['選任議案への同意', 1], ['株主総会の決議', 1], ['就任の承諾', 1], ['変更の登記', 1]];
   const michi7 = `<div class="michi7" aria-hidden="true"><p class="ka">貴社と確かめます</p><p class="ai">その後は、貴社で</p>${D.map(([t, k], n) => `<span class="${k ? 'ai' : 'ka'}" style="--n:${n}"><b>${n + 1}</b>${t}</span>`).join('')}</div>`;
   return kumu(men, { tag: 'header', cls: 'atama a-shuunin', na: '頭', henSp: true, narabi: 'ul' }) + `<div class="soe ka">${H.block(ld[0])}</div>` + mokuji(p) + hon([
-    setsu(s3, `<div class="nimen hikui" style="--x:38%"><div class="ai naka-shita">${mida(s3)}</div><div class="ka"><h3 class="m4">${fq.q}</h3><ol class="jouken" id="${fq.id}">${A.map((b, k) => `<li><strong>${I[k].html}</strong>${H.block(b)}</li>`).join('')}</ol></div></div>`),
-    setsu(s5, michi7 + taiwa(s5, { x: [40, 50, 60] })),
+    setsu(s3, `<div class="nimen hikui" style="--x:38%"><div class="ai naka-shita">${mida(s3)}</div><div class="ka"><h3 class="m4">${fq.q}</h3><ol class="jouken" id="${fq.id}">${A.map((b, k) => `<li><strong>${I[k].html}</strong>${H.block(b)}</li>`).join('')}</ol></div></div>` + michi7),
+    setsu(s5, taiwa(s5, { x: [40, 50, 60] })),
     setsu(s6, `<div class="nimen hikui" style="--x:62%"><div class="ka naka-shita">${mida(s6)}<p class="na-ji">${hito.name}</p><p>${hito.yomi}</p></div><div class="ai naka-shita">${H.blocks(s6.blocks.filter(b => b !== hito))}</div></div>`),
   ].join('\n')) + owari(p);
 };

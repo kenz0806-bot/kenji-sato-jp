@@ -351,7 +351,7 @@ const kumu = (p, H) => {
   return `${atama[p.name](p, H)}\n${H.mokujiNav(p)}\n<div class="d-hon" data-yomu>${hajime(p, H)}\n${honbun(p, H)}</div>\n${owari}`;
 };
 // 仕上げ：日付と、数字に付く単位を、行の途中で離さない。短い出典のリンクも、途中で折らない
-const TANI = /第\d+条(?:の\d+)*(?:\s?第\d+項)?(?:第\d+号)?|\d{4}年(?:\d{1,2}月(?:\d{1,2}日(?:に確認。)?|期)?)?|\d{1,2}月(?:\d{1,2}日)?|(?:約\s?|第)?\d[\d,.]*(?:億|万)?(?:円|日|人|名|件|社|年|か月|営業日|時間|分|本|枚|項目|%|期|回|つ|ページ|条|項|号|段階|種類)|J-SOX|N-\d期|架空の[AB]社|連結精算表|(?:連結)?キャッシュ・フロー計算書|内部監査部|IT全[般社]統制/g;
+const TANI = /\d+分の\d+|\d+〜\d+ページ|第\d+条(?:の\d+)*(?:\s?第\d+項)?(?:第\d+号)?|\d{4}年(?:\d{1,2}月(?:\d{1,2}日(?:に確認。)?|期)?)?|\d{1,2}月(?:\d{1,2}日)?|(?:約\s?|第)?\d[\d,.]*(?:億|万)?(?:円|日|人|名|件|社|年|か月|営業日|時間|分|本|枚|項目|%|期|回|つ|ページ|条|項|号|段階|種類)|J-SOX|N-\d期|架空の[AB]社|連結精算表|(?:連結)?キャッシュ・フロー計算書|内部監査部|IT全[般社]統制/g;
 const shiage = s => s.split(/(<(?:svg|select|script|style|h1|nav|output|button)\b[\s\S]*?<\/(?:svg|select|script|style|h1|nav|output|button)>|<a\b[^>]*\bclass=[\s\S]*?<\/a>)/).map((x, i) => i % 2 ? x : x
   .replace(/<a (?![^>]*\bclass=)(?=[^>]*\bhref="(?:https?:|[^"]*\.pdf))[^>]*>[^<]{1,10}<\/a>/g, a => a.replace('<a ', '<a style="white-space:nowrap" '))
   .replace(/<(p|dt)( class="b-shutten")?>(<a (?![^>]*\bclass=)(?:(?!<\/a>)[\s\S])*<\/a>)<\/\1>/g, (m, t, c, a) => `<${t} class="${c ? 'b-shutten ' : ''}y-hitori">${a}</${t}>`)

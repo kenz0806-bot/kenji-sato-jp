@@ -387,6 +387,16 @@
   KS.hiraku = function (el) { for (var x = el; x; x = x.parentElement) if (x.tagName === 'DETAILS') x.open = true; };
   function tobisaki() { var h = decodeURIComponent((location.hash || '').slice(1)); if (!h) return; var el = h === 'examples' && d.getElementById('consultChoices') || d.getElementById(h); if (!el) return; var toji = el.closest('details:not([open])'); KS.hiraku(el); if (toji) el.scrollIntoView(); shiraseru('ks:tobisaki', el); }
   addEventListener('hashchange', tobisaki);
+
+  // ── つまみ：線の上に指を置いて画面を送っただけなら、値は変えない ──────
+  // （触れた所へすぐ動いてしまう端末がある。横へ引いたか、その場で離した時に、初めて伝える）
+  var tsumami = null;
+  function tsutaeru() { var t = tsumami; tsumami = null; if (t && t.r.value !== t.v) t.r.dispatchEvent(new Event('input', { bubbles: true })); }
+  d.addEventListener('pointerdown', function (e) { var r = e.target; if (e.pointerType !== 'mouse' && r.matches && r.matches('input[type=range]')) tsumami = { r: r, v: r.value, x: e.clientX, y: e.clientY }; }, true);
+  d.addEventListener('pointermove', function (e) { if (tsumami && Math.abs(e.clientX - tsumami.x) > Math.max(4, Math.abs(e.clientY - tsumami.y))) tsutaeru(); }, true);
+  d.addEventListener('pointerup', tsutaeru, true);
+  d.addEventListener('pointercancel', function () { if (tsumami) { tsumami.r.value = tsumami.v; tsumami = null; } }, true);
+  d.addEventListener('input', function (e) { if (tsumami && e.isTrusted && e.target === tsumami.r) e.stopImmediatePropagation(); }, true);
   var tojita = [];
   addEventListener('beforeprint', function () { tojita = [].slice.call(d.querySelectorAll('details:not([open])')); tojita.forEach(function (x) { x.open = true; }); });
   addEventListener('afterprint', function () { tojita.forEach(function (x) { x.open = false; }); tojita = []; });

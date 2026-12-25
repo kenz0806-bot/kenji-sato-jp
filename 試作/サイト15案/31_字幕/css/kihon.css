@@ -17,12 +17,12 @@ button,input,textarea{font:inherit;color:inherit;border-radius:0}button{backgrou
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .b-id{display:block;height:0}
 ::selection{background:var(--sashi);color:var(--sashi-ji)}
-:focus-visible{outline:3px solid var(--sashi);outline-offset:3px}
+:focus-visible{outline:3px solid var(--sashi);outline-offset:3px} .a-na a:focus-visible{outline-offset:0}
 .skip{position:fixed;left:16px;top:0;transform:translateY(-110%);z-index:90;padding:12px 22px;background:var(--sumi);color:var(--ji)}.skip:focus{top:12px;transform:none}
 a{color:inherit;text-decoration:none}
 main :is(p,dd,dt,td,th,li,figcaption) a:not([class]):not(:has(.s-dai,.k-dai)){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;transition:text-decoration-thickness .2s}
 main :is(p,dd,dt,td,th,li,figcaption) a:not([class]):not(:has(.s-dai,.k-dai)):hover{text-decoration-thickness:3px}
-a[data-soto]::after{content:"\2060↗";font-size:.8em}a[data-pdf]::after{content:"PDF";display:inline-block;margin-left:.45em;padding:0 .4em;font:700 .75rem/1.6 var(--su);border:1px solid currentColor}
+a[data-soto]::after{content:"\2060↗";font-size:.8em}a[data-pdf]:where(:not([data-mei]))::after{content:"PDF";display:inline-block;margin-left:.45em;padding:0 .4em;font:700 .75rem/1.6 var(--su);border:1px solid currentColor}
 
 /* 押すもの */
 .bo,.f-okuru,.r-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 30px;background:var(--bo,var(--sumi));color:var(--bo-ji,var(--ji));font:700 1.0313rem/1.5 var(--h);transition:background .25s,color .25s,transform .25s var(--kan)}

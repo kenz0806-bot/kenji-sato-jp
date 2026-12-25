@@ -25,12 +25,13 @@
   // 見出しに使う札は館ごとに違うので、文字と、すぐ前の見出しで照らし合わせる
   const DAI = /^H[1-4]$/, BUN = /^(H[1-6]|P|LI|D[DT]|T[DH]|FIGCAPTION|SUMMARY|LEGEND|LABEL)$/, HAKO = /^(DIV|SECTION|ARTICLE|UL|OL|DL|TABLE|TBODY|TR|FORM|FIGURE|HEADER|FOOTER|DETAILS|A)$/;
   const yomitoru = () => {
-    let mae = ''; const L = [];
+    let mae = '', setsu = ''; const L = [];
     for (const el of $$('*', $('main') || document.body)) {
       const dai = DAI.test(el.tagName); if (el.closest('nav,script,style,template,svg,.hd-ho,.kan' + (dai ? '' : ',.vh'))) continue;
       const moji = soroe(el.textContent.slice(0, 400)).slice(0, 48);
-      if (moji.length > (dai ? 1 : 4)) L.push({ el, moji, mae, dai });
+      if (moji.length > (dai ? 1 : 4)) L.push({ el, moji, mae, setsu, dai });
       if (dai) mae = moji;
+      if (el.tagName === 'H2') setsu = moji;
     }
     return L;
   };
@@ -50,7 +51,7 @@
     }
     K.sort((a, b) => a.ten - b.ten);
     const mazu = K[0], koko = mazu ? L.findIndex(x => x.el === mazu.el) : L.findLastIndex(x => deru(x.el) && x.el.getBoundingClientRect().top < me);
-    const kaku = x => ({ el: x.el, tag: x.el.tagName, moji: x.moji, mae: x.mae, y: x.y, ban: onaji(L, o => o.moji === x.moji && o.mae === x.mae).findIndex(g => g.some(o => o.el === x.el)) });
+    const kaku = x => ({ el: x.el, tag: x.el.tagName, moji: x.moji, mae: x.mae, setsu: x.setsu, y: x.y, ban: onaji(L, o => o.moji === x.moji && o.mae === x.mae).findIndex(g => g.some(o => o.el === x.el)) });
     return [...K.slice(0, 8), ...L.slice(0, koko + 1).filter(x => x.dai).reverse().slice(0, 6)].map(kaku);      // 後ろの6つは、読んでいる所より前の見出し（近い順。画面に出ていなければ y は無い）
   }
   function sagasu(b, L) {
@@ -58,7 +59,7 @@
     const erabu = au => onaji(L, au).map((g, i) => {
       const x = g.filter(o => deru(o.el)).sort((p, q) => omosa(q.el) - omosa(p.el))[0], tojita = !x && g.find(o => o.el.closest('details:not([open])')), z = L.indexOf(g.at(-1)) + 1;
       const tsugi = !x && !tojita && L.slice(z, z + 60).find(o => omosa(o.el) && deru(o.el));      // 隠し見出しなら、そのすぐ下の見える文へ
-      return { el: (x || tojita || tsugi || {}).el, ten: (x ? 8 : 5) + (g.some(o => nita(o.mae, b.mae)) ? 4 : 0) + nita((x || g[0]).moji, b.moji) * 16 - Math.abs(i - b.ban) * .1 };
+      return { el: (x || tojita || tsugi || {}).el, ten: (x ? 8 : 5) + (g.some(o => nita(o.mae, b.mae)) ? 4 : 0) + (b.setsu && g.some(o => nita(o.setsu, b.setsu)) ? 3 : 0) + nita((x || g[0]).moji, b.moji) * 16 - Math.abs(i - b.ban) * .1 };
     }).filter(m => m.el).sort((p, q) => q.ten - p.ten)[0]?.el;
     return erabu(o => o.moji === b.moji) || erabu(o => { const n = nita(o.moji, b.moji); return n > .6 || n > .4 && nita(o.mae, b.mae) }) || null;
   }
@@ -117,7 +118,7 @@
       if (okutta != null && Math.abs(scrollY - okutta) > 240) { fureta = true; return }      // 自分で送り始めた人を、引き戻さない
       if (!el?.isConnected) { el = null; const L = S.bun.length ? yomitoru() : []; for (const [i, b] of S.bun.entries()) if (el = sagasu(b, L)) { mazu = !i && b.y != null; y = b.y ?? (parseFloat(getComputedStyle(H).scrollPaddingTop) || 96); break } }
       if (!el) { if (!S.ue) scrollTo({ top: S.hi * (H.scrollHeight - innerHeight), behavior: 'instant' }); return }
-      const d = el.closest('details:not([open])'); if (d && el.tagName !== 'SUMMARY') d.open = true;
+      for (let d = el.closest('details:not([open])'); d; d = d.parentElement.closest('details:not([open])')) if (el.closest('summary')?.parentElement !== d) d.open = true;      // 行の頭の字に着いた時は、行を開けない
       if (!S.ue) { scrollTo({ top: scrollY + el.getBoundingClientRect().top - y, behavior: 'instant' }); okutta = scrollY }
     };
     const hajimeru = vt => {

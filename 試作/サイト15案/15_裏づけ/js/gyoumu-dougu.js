@@ -12,7 +12,7 @@
   // 締めたあとに、仕訳を一つ直したら：2枚を見くらべる
   let E = D('shiwake'); if (E) { const E1 = E, M = $$('.gaku', E1), J = data(E1); let jun = M.filter(on);
     M.forEach(b => b.addEventListener('click', () => {
-      if (on(b)) { if (jun.length < 2) return; osu(b, false); jun = jun.filter(x => x !== b); return; }
+      if (on(b)) { if (jun.length < 2) return; osu(b, false); jun = jun.filter(x => x !== b); kotae(E1, `<p class="kotae-ue">いま選んでいる資料：${esc($('span', jun[0]).firstChild.textContent)}</p><h3 class="m3"><span class="nb">もう1つ選ぶと、</span><span class="nb">見くらべられます</span></h3>`); return; }
       if (jun.length > 1) osu(jun.shift(), false); osu(b, true); jun.push(b); if (jun.length < 2) return;
       const [x, y] = M.filter(on), k = [x, y].map(z => +z.dataset.k), kata = k[0] === 0 ? (k[1] === 1 ? 'ms' : 'mk') : k[0] === 1 ? 'sk' : 'kk', t = J[kata], a = [x, y].map(z => $('b', z).textContent), onaji = a[0] === a[1];
       kotae(E1, `<p class="kotae-ue">${[x, y].map(z => esc($('span', z).firstChild.textContent)).join('と、')}</p><h3 class="m3">${onaji ? '同じ金額です' : '20の差があります'}</h3><dl class="b-dl"><div><dt>分かること</dt><dd>${t[0]}</dd></div><div><dt>まだ分からないこと</dt><dd>${t[1]}</dd></div><div><dt>次に見くらべるもの</dt><dd>${t[2]}</dd></div></dl><p class="kotae-shita">${okuri(J.b)}</p>`);

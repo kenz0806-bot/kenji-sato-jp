@@ -1,6 +1,7 @@
 // 読む側：journal・記事10本・見本2つ・news・sitemap・404
 // 1. 道具　2. 頭の絵（1ページに1枚）　3. 本文の図　4. 本文の部品と節　5. 手を動かす所　6. 一覧・見本・知らせ・地図・404　7. 組み立て
 import { SUJI, yomi, bun } from './suji.mjs';
+import { pdfFuda } from './bubun.mjs';
 import { den, mado, kagi } from './douguya.mjs';
 import { gaso, MADO } from '../js/dentaku.js';
 
@@ -173,7 +174,7 @@ HD['jsox-outsourcing'] = (p, H) => {
   const f = p.hero.figure, [kei, sen] = f.blocks[0].items, [ol, ya] = kei.blocks, le = p.hero.lead[1].html, k = le.indexOf('<a ');
   return hd(p, H, 'jo', mo(p, H, `${daiG(p, H, ['J-SOXの評価を、外部に委託するとき'], { h: 51 })}
 ${H.block(p.hero.lead[0])}<p class="hd-shu"><span class="hd-mae">${H.nb(le.slice(0, k))}</span><b class="hd-dai">${H.nb(le.slice(k))}</b></p>${oriru('取り決めを書く', '#dougu')}`) +
-    zb('z-ita', { w: 1440, h: 690, mae: '<rect class="men" x="-900" y="564" width="3240" height="900"/>', b: [[244, 450, 326, 36, 0, { i: 0 }], [436, 538, 150, 36, 90, { i: 1 }], [848, 538, 150, 36, 90, { i: 3 }], [1016, 450, 268, 36, 0, { i: 4 }], [1264, 450, 200, 36, 0, { i: 2 }]], ato: '<path class="yaji" d="M418 606L436 626L454 606M830 494L848 474L866 494"/>' },
+    zb('z-ita', { w: 1440, h: 690, mae: '<rect class="men" x="-900" y="564" width="3240" height="900"/>', b: [[244, 450, 326, 36, 0, { i: 0 }], [436, 538, 150, 36, 90, { i: 1 }], [848, 538, 150, 36, 90, { i: 3 }], [1016, 450, 268, 36, 0, { i: 4 }], [1264, 450, 200, 36, 0, { i: 2 }]], ato: '<path class="yaji" d="M418 606L436 626L454 606M830 470L848 450L866 470"/>' },
       { w: 390, h: 392, mae: '<rect class="men" x="-20" y="136" width="440" height="88"/>', b: [[106, 62, 172, 16, 0, { i: 0 }], [40, 104, 58, 16, 90, { i: 1 }], [40, 254, 58, 16, 90, { i: 3 }], [106, 318, 172, 16, 0, { i: 4 }], [106, 374, 172, 16, 0, { i: 2 }]], ato: '<path class="yaji" d="M31 128L40 138L49 128M31 278L40 288L49 278"/>' },
       `<figure class="zb-f" id="outline-figure" role="group" aria-label="${H.attr(f.alt)}"><ul class="kara-ul"><li>${fu(kei.title, [78, 344], [20, -2], { cls: 'zd' })}<ol class="kara-ul">${ol.items.map((i, n) => fu(i.html, [[80, 394], [884, 394], [1166, 394]][n], [[22, 30], [22, 289], [22, 342]][n], { tag: 'li', cls: 'ko' })).join('')}</ol>
 <ul class="kara-ul">${ya.items.map((i, n) => fu(i.html, [[468, 510], [880, 510]][n], [[60, 92], [60, 242]][n], { tag: 'li', cls: 'ko ko-s' })).join('')}</ul></li>
@@ -317,7 +318,7 @@ const zuKonkyo = (b, H) => `<figure class="kk" role="group" aria-label="${H.attr
 const zuTsuki = (b, H) => `<figure class="tk" role="group" aria-label="${H.attr(b.alt)}"><ol class="tk-o" data-kami="yoko">${b.items.map(i => `<li>${kagiT(i, H, `<span class="k-toki">${H.nb(i.time)}</span>`)}</li>`).join('')}</ol></figure>`;
 
 // 経営者 → 報告書 → 監査人
-const zuNagare = (b, H) => `<figure class="ng" role="group" aria-label="${H.attr(b.alt)}"><ol>${b.items.map((i, n) => `<li class="ng-${n}">${i.kind ? `<span class="ng-k">${i.kind}</span>` : ''}<strong>${H.nb(i.title)}</strong>${i.html ? `<p>${i.html}</p>` : ''}</li>`).join('')}</ol>${b.source ? `<figcaption>${H.block(b.source)}</figcaption>` : ''}</figure>`;
+const zuNagare = (b, H) => `<figure class="ng" role="group" aria-label="${H.attr(b.alt)}"><ol>${b.items.map((i, n) => `<li class="ng-${n}">${i.kind ? `<span class="ng-k">${i.kind}</span>` : ''}<strong>${H.nb(i.title)}</strong>${i.html ? `<p>${i.html}</p>` : ''}</li>`).join('')}</ol></figure>`;
 
 // 借手のリース期間：足した長さが、下の棒と同じ
 const zuF3 = (b, H) => { const [u, t] = b.blocks; return `<figure class="zf z3" role="group" aria-label="${H.attr(b.alt)}"><ul>${u.items.map((i, n) => `<li class="z3-${i.on ? 'on' : 'off'}"><span>${H.nb(i.html)}</span>${bou(i.on ? '' : 'bou-w')}</li>`).join('')}</ul><p class="z3-t">${bou()}<b>${t.html}</b></p><figcaption>${b.caption}</figcaption></figure>`; };
@@ -378,7 +379,7 @@ const DG = {
   'closing-outsourcing': { ato: 's3', f: (p, H) => dg('co', '委託する作業を、1行で書く', '作業を1つ選び、3つの欄を書きます。空いた欄は、まだ決まっていないことです。', `<div class="co"><fieldset class="co-s"><legend>作業</legend><div class="co-k">${['親子間の残高照合', '決算整理の計算', '税効果の計算', '勘定科目の増減の分析', '連結パッケージの確認', '連結精算表の作成', '連結キャッシュ・フロー計算書の作成', '注記の案の作成', '決算短信の原稿の作成', '数値の照合', '監査法人に提出する資料の準備', '質問への回答の案の作成'].map((t, n) => ek(H.nb(t), ` data-co-s="${t}"`, !n)).join('')}</div></fieldset>
 <div class="co-r">${ran('co-0', '元資料', '同じ基準日の、売掛金と買掛金の明細')}${ran('co-1', '成果物', '片方の明細にだけ載っている取引の一覧')}${ran('co-2', '社内で確認する人', '連結担当者')}</div>
 <div class="co-q"><fieldset><legend>${H.nb(hiku('誰がやっても同じ結論になり、やり方がマニュアルで決まっている') + 'か')}</legend><div class="eks" data-co-q="a">${ek('決まっている', ' data-v="1"', true)}${ek('これから決める', ' data-v="0"')}</div></fieldset><fieldset><legend>${H.nb('どの判断をとるかで、数字が大きく変わるか')}</legend><div class="eks" data-co-q="b">${ek('変わらない', ' data-v="0"', true)}${ek('変わる', ' data-v="1"')}</div></fieldset></div></div>
-${kotae(3, 1, 'つとも書けた', '外部に任せてよい仕事です。', '<p data-dm-n></p>')}`) },
+${kotae(3, 1, 'か所とも書けた', '外部に任せてよい仕事です。', '<p data-dm-n></p>')}`) },
   // 増減：金額のものさしの上に、3つの例が立つ
   'consolidation-package': { ato: 's2', f: (p, H) => dg('cp', '閾値を動かして、3つの例を分ける', '金額の閾値を動かすと、理由を書いてもらう例が変わります。金額と率は、説明のための数値です。', `<div class="cp"><div class="cp-b" aria-hidden="true"><span class="cp-s"></span>${[['zan', 80], ['jin', 600], ['uri', 30000]].map(([k, m]) => `<i class="cp-i cp-${k}" style="--x:${R1(Math.log10(m / 10) / 4 * 100)}"></i>`).join('')}</div><input class="rg" type="range" min="0" max="80" value="60" aria-label="金額の閾値" data-cp><p class="cp-j" aria-hidden="true"><span>10万円</span><span>100万円</span><span>1,000万円</span><span>1億円</span><span>10億円</span></p>
 <ul class="cp-u">${[['zan', '残高', '100万円 → 20万円', '率 80%', '金額 80万円'], ['jin', '人件費', '人員も給与も減っているのに増えた', '率 20%', '金額 600万円'], ['uri', '売上', '100億円 → 103億円', '率 3%', '金額 3億円']].map(([k, a, b, c, d]) => `<li data-cp-r="${k}"><b>${a}</b><span>${H.nb(b)}</span><span class="cp-k">${c}　${d}</span><p data-cp-k></p></li>`).join('')}</ul></div>
@@ -408,7 +409,7 @@ ${kotae(4, 1, 'つとも決まった', '委託前に決める欄が、そろい�
 ${kotae(2, 2, 'つの論点', '次の所から、確かめます。', '')}<div class="b-hyou ic-h js-dake"><table><caption>論点の一覧（たたき台）</caption><thead><tr><th scope="col">記録</th><th scope="col">確かめること</th><th scope="col">担当者</th><th scope="col">期限</th></tr></thead><tbody data-ic-t></tbody></table></div>`) },
   // 決算スケジュール表：作業を1つ選ぶと、使う作業をたどって灯る
   'sample-closing': { ato: 's3', f: (p, H) => dg('sk', '作業を1つ選んで、行き着く先を見る', '番号を押すと、その資料を使う作業が、表の「次に使う作業」をたどって灯ります。', `<div class="sk"><div class="sk-b" data-sk>${Array.from({ length: 22 }, (_, k) => `<button type="button" class="ek" data-no="${k + 1}" aria-pressed="${k === 5}">${k + 1}</button>`).join('')}</div><p class="sk-n"><b data-sk-n></b></p></div>
-${kotae(9, 2, 'つの作業', 'No.6の結果は、9つの作業で使います。', '<ul class="sk-u" data-sk-u></ul>')}`, { chu: 'うしろの作業の日付は、動かしません。' }) },
+${kotae(9, 2, '件の作業', 'No.6の結果は、9件の作業で使います。', '<ul class="sk-u" data-sk-u></ul>')}`, { chu: 'うしろの作業の日付は、動かしません。' }) },
   // 現状診断：当てはまる課題だけの、一覧と工程表
   'sample-jsox': { ato: 's4', f: (p, H) => { const K = L(setsuNo(p, 's3').blocks).find(b => b.role === 'issue').items; return dg('sj', '自社にも当てはまる課題を選ぶ', '番号を押して外すと、上の一覧と工程表から、その課題がうすくなります。', `<div class="sj" data-sj>${K.map(i => `<button type="button" class="ek" data-no="${i.no}" data-z="i${i.no}" aria-pressed="true"><span class="k-no">${i.no}</span>${H.nb(i.q)}</button>`).join('')}</div>
 ${kotae(8, 1, '件', '8つとも選んでいます。', '<ol class="sj-u" data-sj-u></ol>')}`); } },
@@ -466,11 +467,12 @@ export const page = (p, H) => {
   // 文節の切れ目が言葉の中に入った所を、つなぎ直す
   const tsunagu = h => h.split(/(<svg[\s\S]*?<\/svg>|<script[\s\S]*?<\/script>)/).map((x, n) => n % 2 ? x : x
     .replace(/(規程ど|全体|連結[決精計]|>た)<\/span><span class="nb">(?=おり|像が|算|どれる)/g, '$1')
+    .replace(/(<a href="#[^>]*>)経営者の評価と内部統制監査(?=<\/a>)/g, '$1<span>経営者の評価と<wbr><span data-o>内部統制監査</span></span>')
     .replace(/(<a [^>]*\.pdf[^>]*)>(?=[^<]{1,9}<\/a>)/g, '$1 data-o>')
     .replace(/(<span class="s-bangou">\d+)<|(?=<span class="s-en")/g, (m, a) => a ? a + ' <' : ' ')
-    .replace(/>([^<]+)</g, m => m.replace(/\d{1,2}月\d{1,2}日(?:（[月火水木金土日]）)?[。、]?|N-[123]期|（架空の[AB]社）/g, '<span data-o>$&</span>'))).join('');
+    .replace(/>([^<]+)</g, m => m.replace(/(?:\d{4}年)?\d{1,2}月\d{1,2}日(?:（[月火水木金土日]）)?[。、]?|\d{4}年\d{1,2}月期?|N-[123]期|（架空の[AB]社）/g, '<span data-o>$&</span>'))).join('');
   // 説明の付いた図は、図のまま読ませる
-  return (mitame(p) + HD[p.name](p, H) + tsunagu(`
+  return pdfFuda(mitame(p) + HD[p.name](p, H) + tsunagu(`
 ${uchi ? '' : H.mokujiNav(p)}
 <div class="d-hon d-hon-${p.shurui}" data-yomu>${HON[p.name] ? HON[p.name](p, H) : H.setsuZenbu(p)}</div>
 ${H.kanren(p)}
@@ -485,8 +487,8 @@ const MITAME = {
 .jn-lead { margin-top: calc(14 * var(--u)); } .jn-lead p { font: inherit; }
 .jn { top: calc(318 * var(--u) + var(--ma)); width: calc(1050 * var(--u)); height: calc(352 * var(--u)); display: grid; grid-template-columns: 1fr calc(92 * var(--u)); gap: calc(22 * var(--u)); }
 .jn-mado { display: grid; align-content: space-between; padding: calc(28 * var(--u)) calc(40 * var(--u)); border-width: calc(16 * var(--u)); border-radius: calc(30 * var(--u)); }
-.jn-mado > div { display: grid; gap: calc(12 * var(--u)); } .jn-l { font: 500 max(14px, 16 * var(--u))/1.5 var(--f-hon); }
-.jn-ba { font: 400 max(24px, 54 * var(--u))/1.3 var(--f-mado); } .jn-shu { font: 500 max(15px, 20 * var(--u))/1.7 var(--f-hon); }
+.jn-mado > div { grid-area: 2/1; display: grid; gap: calc(12 * var(--u)); } @media (min-width: 860px) { .jn-mado > .tame { display: none; } } .jn-l { font: 500 max(14px, 16 * var(--u))/1.5 var(--f-hon); }
+.jn-ba { font: 400 max(24px, 45 * var(--u))/1.3 var(--f-mado); } .jn-shu { font: 500 max(15px, 20 * var(--u))/1.7 var(--f-hon); }
 .jn-saki a { display: inline-grid; gap: 2px; text-decoration: none; } .jn-saki b { font: 800 max(17px, 24 * var(--u))/1.5 var(--f-hon); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .3em; } .jn-mi { font: 500 max(14px, 16 * var(--u))/1.6 var(--f-hon); } .jn-saki a:hover b { text-decoration-thickness: 6px; }
 .jn-okuri { order: 2; display: grid; gap: calc(20 * var(--u)); } .jn-okuri .kagi { padding: 0; min-height: 0; } .jn-okuri .kagi::before { content: ""; width: calc(34 * var(--u)); height: calc(24 * var(--u)); background: var(--sumi); clip-path: polygon(50% 0, 100% 100%, 0 100%); } .jn-okuri .kagi + .kagi::before { transform: scaleY(-1); }
 html:not(.js) .jn-okuri { visibility: hidden; }
@@ -513,7 +515,7 @@ html:not(.js) .jn-okuri { visibility: hidden; }
 @media (max-width: 859px) {
   .jn-den { left: auto; right: var(--fuchi); top: 34px; width: 46px; } .jn-den :is(.den-gyou, .den-i) { display: none; } .jn-den .den-kazu { visibility: visible !important; } .jn-den .den-g { animation: none !important; } .jn-lead { padding-right: 62px; }
   .jn { position: relative; left: auto; top: auto; width: auto; height: auto; grid-template-columns: 1fr; gap: 16px; margin: 22px var(--fuchi) 0; }
-  .jn-mado { padding: 16px 18px; border-width: 10px; border-radius: 22px; gap: 12px; min-height: 330px; align-content: start; } .jn-mado > div { gap: 12px; } .jn-ba { font-size: 25px; }
+  .jn-mado { padding: 14px 14px 16px; border-width: 10px; border-radius: 22px; gap: 10px; align-content: start; } .jn-mado > div { gap: 10px; align-content: start; } .jn-ba { font-size: 23px; }
   .jn-okuri { grid-template-columns: 1fr 1fr; gap: 14px; } .jn-okuri .kagi { min-height: 56px; } .jn-okuri .kagi::before { width: 26px; height: 18px; }
   .hd-jn .d-mokuji { position: static; padding: 24px var(--fuchi) 30px; } .hd-jn .d-mokuji ol { gap: 12px 10px; } .hd-jn .d-mokuji a { padding-inline: 14px; }
   .jb-ban { grid-template-columns: 1fr; gap: var(--a4); padding: 22px 14px 26px; border-radius: 24px; margin-inline: -8px; } .jb .jk-ban { grid-template-columns: 1fr; gap: 14px; }
@@ -563,7 +565,7 @@ html:not(.js) .mp-mado { position: static; }
 @media (max-width: 389px) { .mp-n { --mb: 5px; --mk: 3px; } }
 `,
   404: `
-.d-hon-nashi { padding-top: var(--a5); } .nf-s { display: grid; gap: var(--a2); max-width: 860px; } .nf-s[hidden] { display: none; }
+.d-hon-nashi { padding-block: var(--a5); } .nf-s { display: grid; gap: var(--a2); max-width: 860px; } .nf-s[hidden] { display: none; }
 .nf-l { font: 800 19px/1.6 var(--f-hon); } .nf-m { border-width: 10px; border-radius: 18px; } .nf-m input { display: block; width: 100%; min-height: 60px; padding: 8px 20px; border: 0; background: none; color: inherit; font: 400 22px/1.5 var(--f-mado); outline: 2px solid transparent; } .nf-m:focus-within { box-shadow: 0 0 0 4px var(--kami), 0 0 0 8px var(--sumi); }
 .nf-k { min-height: 1.9em; font-size: 15px; } .nf-r:empty { display: none; }
 `,

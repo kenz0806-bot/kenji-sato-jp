@@ -24,9 +24,9 @@ const zuIreru = (html, css, no) => { const k = Object.keys(ZU).filter(k => k !==
 // 見出し・ボタン・表・図の中と、折れないように組んである字（.nb）は、そのまま。<o-n> は「折らない」だけの印で、見た目も意味も持たない
 const TOBASU = '<(script|style|svg|h[1-4]|button|title|option|textarea|select|label|nav|code|table)\\b[^>]*>[\\s\\S]*?<\\/\\1>';
 const JSOX = new RegExp(TOBASU + '|<span class="nb">[^<]*<\\/span>|<o-n>[^<]*<\\/o-n>|<[^>]*>|J-SOX|PwC Japan|佐藤健司(?!公認会計士事務所)|有価証券報告書|キャッシュ・フロー|(?<=キャッシュ・フロー)計算書|セーフティーネット|コストセンター|リースの識別|オンラインにも', 'g');
-const OWARI = new RegExp(TOBASU + '|<figure\\b[\\s\\S]*?(?=<figcaption|<\\/figure>)|([^<>]{2,})((?:<\\/(?:span|strong|em|a)>)*<(?:\\/(p|dd|li|figcaption|summary)|br\\s*\\/?)>)', 'g');
+const OWARI = new RegExp(TOBASU + '|<figure\\b[^>]*>(?=<p>)|(?<=<figure\\b[^>]*><p>(?:(?!<\\/?p>)[\\s\\S])*<\\/p>)[\\s\\S]*?(?=<figcaption|<\\/figure>)|<figure\\b[\\s\\S]*?(?=<figcaption|<\\/figure>)|([^<>]{2,})((?:<\\/(?:span|strong|em|a)>)*<(?:\\/(p|dd|li|figcaption|summary)|br\\s*\\/?)>)', 'g');
 const shu = c => /[ァ-ヶー]/.test(c) ? 1 : /[ぁ-ん]/.test(c) ? 2 : /[一-龥々]/.test(c) ? 3 : /[0-9A-Za-z]/.test(c) ? 4 : 5;
-const kugiri = o => { const c = [...o], n = c.length; for (let i = n - 4; i >= n - 10 && i > 0; i--) if (shu(c[i]) !== shu(c[i - 1]) && shu(c[i]) !== 2 && shu(c[i]) !== 5 && shu(c[i - 1]) !== 5) return c.slice(i).join(''); return shu(c[n - 5]) === 3 ? '' : c.slice(-5).join(''); };
+const kugiri = o => { const d = /でしょうか。?$/.exec(o); if (d) return d[0]; const c = [...o], n = c.length; for (let i = n - 4; i >= n - 10 && i > 0; i--) if (shu(c[i]) !== shu(c[i - 1]) && shu(c[i]) !== 2 && shu(c[i]) !== 5 && shu(c[i - 1]) !== 5) return c.slice(i).join(''); return shu(c[n - 5]) === 3 ? '' : c.slice(-5).join(''); };
 const owari = (z, bun, ato, tag) => { const s = (bun || '').trimEnd(), n = [...s].length; if (!bun || /[&\n]/.test(s.slice(-14)) || tag === 'li' && !s.endsWith('。')) return z;
   const k = kiru(s); let o = k.pop(); while (k.length && [...o].length < 4) o = k.pop() + o; if ([...o].length > 10) o = kugiri(o); o = o.trimStart();
   return n < 11 && !s.endsWith('。') || o.length < 2 || /[0-9A-Za-z]$/.test(s.slice(0, s.length - o.length)) && /^[0-9A-Za-z]/.test(o) ? z : s.slice(0, s.length - o.length) + '<o-n>' + o + '</o-n>' + bun.slice(s.length) + ato; };
@@ -41,13 +41,16 @@ const hodoku = html => { const tsumi = [{ ko: 0, on: [] }], nuku = []; let m; TA
 // リンクのすぐ後ろに「）」「、」などが続く所の印（data-ts）。PDFや外部の札が箱のままだと、その字だけが次の行の頭に落ちるので、札を文字と同じ扱いにする
 const FUDA = /(<a\b[^>]*)(>(?:(?!<\/?a\b)[^])*<\/a>(?:<\/(?:span|strong|em|b|small|cite)>)*)(?=[）」』】〉》、。，．・])/g;
 const ON = 'o-n{display:contents!important;white-space:nowrap}';
-const fudaToji = html => { const h = html.replace(FUDA, '$1 data-ts$2'); return h === html ? h : h.replace(ON, () => ON + 'a[data-ts]:is([data-pdf],[data-soto])::after{display:inline!important}'); };
+// 文に「PDF」とあるリンクの印（data-mei）。案の css は、この印のあるリンクに「PDF」の札を重ねない
+const MEI = /(<a\b(?![^>]*\sdata-mei)[^>]*\sdata-pdf)([^>]*>)((?:(?!<\/?a\b)[^])*)(?=<\/a>)/g, mei = html => html.replace(MEI, (m, a, b, n) => /PDF/.test(n.replace(/<[^>]+>/g, '')) ? `${a} data-mei${b}${n}` : m);
+const SEN = /(?<!<span class="j-fuda">)(<a\b(?![^>]*\sdata-mei)[^>]*\sdata-pdf data-ts>)((?:(?!<\/?a\b)[^])*)(?=<\/a>)/g;
+const fudaToji = (html, an) => { let h = mei(html).replace(FUDA, '$1 data-ts$2'); if (an.fudaSen) h = h.replace(SEN, '$1<span class="sn">$2</span>'); return h === html ? h : h.replace(ON, () => ON + 'a[data-ts]:is([data-pdf],[data-soto])::after{display:inline!important}'); };
 // 候補者のページの題： 名前と肩書きが「佐藤 健司社外監査役」とくっつかないように、名前のあとで行を変える
 const NAMAE = /(<h1\b[^>]*>\s*<span class="nb)(">佐藤 健司 ?<\/span>)(?=(?:<wbr>)?<span class="nb">)/;
 const namae = html => html.replace(NAMAE, '$1" style="display:block$2');
 // 言葉の一覧（oranai.mjs）も使う案（設定に oranai）では、札の中と、もう包んである所はそのままにして、札のすぐ後ろの助詞は札の中へ入れる
 const FUDA_O = '<span (?:class="(?:nw|kz|owari)[^"]*"|data-o(?:="")?)>', FUDA_JO = new RegExp(`(${FUDA_O}[^<]{1,24})</span>(${JO.slice(0, -1)})`, 'g');
-const KUWASHIKU = new RegExp(TOBASU.replace('|table', '') + `|<span class="nb">[^<]*</span>|<o-n>[^<]*</o-n>|${FUDA_O}[^<]*</span>|<[^>]*>|(?:一時差異|たどり(?:ます)?|たどれる)|${ORANAI}`, 'g');
+const KUWASHIKU = new RegExp(TOBASU.replace('|table', '') + `|<span class="nb">[^<]*</span>|<o-n>[^<]*</o-n>|${FUDA_O}[^<]*</span>|<[^>]*>|(?:一時差異|たどり(?:ます)?|たどれる|いくつか|その後(?:[のにもはで]|から)?|段階\\d\\d|食い違(?:う|い|って|った)|受け持(?:って|った|つ|ち)|担当部門(?:が|の|に|を|は|と)?|\\d+か月前(?:ごろ)?に?)|${ORANAI}`, 'g');
 const kuwashiku = html => html.replace(/<main\b[^]*?<\/main>/, z => z.replace(FUDA_JO, '$1$2</span>').replace(KUWASHIKU, m => m[0] === '<' ? m : m.split(/(?<=フロー)(?=計算書)/).map(x => `<o-n>${x}</o-n>`).join('<wbr>')));
 const orenai = (html, an) => { const i = html.indexOf('<body'), k = an.oranai ? kuwashiku : h => h; return html.slice(0, i) + (an.oranai ? h => h : hodoku)(k(bunsetsu(html.slice(i))).replace(JSOX, m => m[0] === '<' ? m : `<o-n>${m}</o-n>`).replace(OWARI, (z, _, bun, ato, tag) => owari(z, bun, ato, tag))); };
 // お問い合わせの頭の2文と、入力欄の案内は、言葉の途中で折れないように、文節ごとに印を付ける（「|」の所だけで折れる）
@@ -252,7 +255,7 @@ async function main() {
     let naka, ue, naka2, shita; try { naka = (kata.page ? kata.page(p, H) : null) ?? H.main(p); ue = bubun.atama ? naosu(bubun.atama(p, H)) : ''; naka2 = bubun.menyu ? naosu(bubun.menyu(p, H)) : ''; shita = bubun.ashi ? naosu(bubun.ashi(p, H)) : ''; } catch (e) { dame.push(`${n}：${decodeURIComponent(e.stack.split('\n').slice(0, 3).join(' ').replace(/file:\/\/\S*\//g, '')).slice(0, 260)}`); continue; }
     const iro = kata.an ? { ...an, ...(typeof kata.an === 'function' ? kata.an(p) : kata.an) } : an;   // 地の色などを、ページごとに変えたい案だけ
     const t = `<!DOCTYPE html>\n<html${zokusei(p, an)}>\n<head>\n${head(p, iro, H, css, js)}\n</head>\n<body>\n<a class="skip" href="#main">本文へ</a>\n<span id="top"></span>\n${ue}\n<main id="main" class="m m-${p.shurui}">\n${naosu(naka)}\n</main>\n${naka2}\n${shita}\n<script>0</script>\n</body>\n</html>\n`;
-    fs.writeFileSync(path.join(dir, n + '.html'), iikae(fudaToji(namae(orenai(zuIreru(hondanaIreru(rogoIreru(t, dir), dir, n), anCss, an.no), an))))); kaita++;
+    fs.writeFileSync(path.join(dir, n + '.html'), iikae(fudaToji(namae(orenai(zuIreru(hondanaIreru(rogoIreru(t, dir), dir, n), anCss, an.no), an)), an))); kaita++;
   }
   // 担当への知らせ：全ページの土台（kihon.css）に、見た目がまだ無い既定の部品
   if (gawa !== 'gyoumu' && gawa !== 'yomu') {

@@ -242,7 +242,7 @@ const live = d.createElement('p'); live.className = 'vh'; live.setAttribute('ari
 const dogu = { saki: '' };
 { // 一言と、その裏づけ
   const M = ba[ban.dogu].men, L0 = $$('.d-moto li', M).map(li => ({ koto: $('.d-koto', li).innerHTML, ura: $('.d-ura p', li).textContent, a: $('.d-ura a', li) })), S = [{ n: 0, ura: false }, { n: L0.length - 1, ura: true }]; let tsugi = 1;
-  const E = S.map(() => { const e = d.createElement('div'); M.append(e); return e; }), Z = S.map(() => { const e = d.createElement('i'); M.append(e); return e; }), nagasa = h => Math.max(...h.split('<br>').map(t => t.replace(/<[^>]+>/g, '').length)); M.append(live);
+  const E = S.map(() => { const e = d.createElement('div'); M.append(e); return e; }), Z = S.map(() => { const e = d.createElement('i'); M.append(e); return e; }), nagasa = h => Math.max(...h.split('<br>').map(t => { t = t.replace(/<[^>]+>/g, ''); return t.length + (/[、。]$/.test(t) ? 0 : .5); })); M.append(live);
   const kaku = i => {
     const s = S[i], m = L0[s.n], e = E[i]; if (!i) { const h = $('.d-dai', M); h.classList.toggle('o', !s.ura); h.classList.toggle('u', s.ura); } e.className = 'd-hako p ' + (s.ura ? 'ai' : 'ka'); Z[i].className = `d-kado p d-k${i + 1} ` + (s.ura ? 'ka' : 'ai');
     if (!s.ura) { e.innerHTML = '<button class="d-osu" type="button"><span></span><i class="shirushi"></i></button>'; $('span', e).innerHTML = m.koto; $('button', e).style.setProperty('--n', nagasa(m.koto)); return; }

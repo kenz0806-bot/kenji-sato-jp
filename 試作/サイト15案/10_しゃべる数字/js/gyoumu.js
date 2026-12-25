@@ -83,7 +83,8 @@
   GY.shuninBun = function (na, v) {
     var mada = na.filter(function (x, n) { return !v[n]; }), s = na.length - mada.length;
     return { kotae: mada.length ? na.length + 'つのうち' + (s ? s + 'つを確かめました。' : '、まだ1つも確かめていません。') + '次は「' + mada[0] + '」です。' : na.length + 'つとも確かめました。就任の可否は、会社との関係や期待される役割を確認したうえで判断します。',
-      soudan: '社外監査役の就任について相談したいです。' + (mada.length ? 'まだ確かめていないのは、' + mada.join('、') + 'です。' : '就任前に確かめる' + na.length + 'つの事項は、社内で確かめました。') };
+      soudan: '社外監査役の就任について相談したいです。' + (mada.length ? 'まだ確かめていないのは、' + mada.join('、') + 'です。' : '就任前に確かめる' + na.length + 'つの事項は、社内で確かめました。'),
+      kagi: mada.length ? 'まだの事項から相談する' : '就任について相談する' };
   };
 
   if (typeof module === 'object' && module.exports) { module.exports = GY; return; }
@@ -107,6 +108,7 @@
   $$('[data-ba]').forEach(function (b) {
     var m = $('.ba-mado span', b); function miru(e) { var a = e.target.closest && e.target.closest('a[data-bun]'); if (a && b.contains(a)) { utsu(m, a.dataset.bun); $$('a[data-bun]', b).forEach(function (x) { x.toggleAttribute('data-hajime', x === a); }); } }
     on(b, 'pointerover', miru); on(b, 'focusin', miru);
+    KH.kasaneru($('.ba-mado', b), $$('a[data-bun]', b).map(function (a) { var s = d.createElement('span'); s.textContent = a.dataset.bun; return s; }));
   });
   // 図と段の対：片方に触れると、もう片方が応える
   $$('.ct-obi a, .rn a, .ip-k a').forEach(function (a) { var s = d.getElementById(a.hash.slice(1)), li = s && s.closest('.dk-i'); if (!li) return; ['pointerenter', 'focus'].forEach(function (t) { on(a, t, function () { li.classList.add('is-ima'); }); }); ['pointerleave', 'blur'].forEach(function (t) { on(a, t, function () { li.classList.remove('is-ima'); }); }); });
@@ -144,10 +146,10 @@
     function miru() {
       var m = +t.value, n = +y.value, K = GY.ki(m, n), kyou = GY.kyou();
       K.forEach(function (x, i) { var a = GY.sa(kyou, x); utsu($('[data-v=nen]', k[i]), String(x.y)); utsu($('[data-v=gp]', k[i]), x.m + '月' + x.d + '日'); $('[data-v=ato]', k[i]).textContent = a > 0 ? 'あと' + a.toLocaleString() + '日' : '始まっています'; k[i].toggleAttribute('data-sumi', a <= 0); });
-      $('[data-v=ki]', e).textContent = m + '月期'; utsu($('[data-v=kotae]', e), GY.kiBun(m, n, kyou)); oku(e, GY.kiSoudan(m, n));
+      q.setAttribute('aria-disabled', String(y.selectedIndex >= y.options.length - 1)); $('[data-v=ki]', e).textContent = m + '月期'; utsu($('[data-v=kotae]', e), GY.kiBun(m, n, kyou)); oku(e, GY.kiSoudan(m, n));
     }
     on(t, 'change', miru); on(y, 'change', miru);
-    on(q, 'click', function () { var n = y.selectedIndex + 1; y.selectedIndex = n >= y.options.length ? 0 : n; miru(); if (!ugoku()) return; q.classList.add('is-tooru'); clearTimeout(toki); toki = setTimeout(function () { q.classList.remove('is-tooru'); }, 900); });
+    on(q, 'click', function () { if (y.selectedIndex >= y.options.length - 1) return; y.selectedIndex++; miru(); if (!ugoku()) return; q.classList.add('is-tooru'); clearTimeout(toki); toki = setTimeout(function () { q.classList.remove('is-tooru'); }, 900); });
     miru();
   });
 
@@ -165,12 +167,20 @@
   });
 
   // 対応地域：文字盤・つまみが動く
-  $$('[data-tk],[data-os]').forEach(function (e) { var B = $$('button[data-ichi]', e); B.forEach(function (b) { on(b, 'click', function () { e.dataset.ichi = b.dataset.ichi; erabu(B, +b.dataset.ichi); }); }); });
+  $$('[data-tk],[data-os]').forEach(function (e) {
+    var B = $$('button[data-ichi]', e), yoko = e.hasAttribute('data-tk'), z = $(yoko ? '.tk-ban' : '.os-mizo', e), t = $('.os-te', e) || z, moto = null, hiita = false;
+    function ido(n) { e.dataset.ichi = n; erabu(B, n); } function doko(v) { return yoko ? v.clientX : v.clientY; }
+    B.forEach(function (b) { on(b, 'click', function () { ido(+b.dataset.ichi); }); });
+    on(z, 'pointerdown', function (v) { moto = doko(v); hiita = false; });
+    on(window, 'pointermove', function (v) { if (moto === null) return; var s = doko(v) - moto; if (Math.abs(s) < 24) return; ido(s > 0 ? 1 : 0); moto = null; hiita = true; });
+    ['pointerup', 'pointercancel'].forEach(function (k) { on(window, k, function () { moto = null; }); });
+    on(z, 'click', function (v) { if (hiita) { hiita = false; return; } var r = t.getBoundingClientRect(), a = doko(v); ido(a < (yoko ? r.left : r.top) ? 0 : a > (yoko ? r.right : r.bottom) ? 1 : 1 - e.dataset.ichi); });
+  });
 
   // 就任のご相談：確かめた分だけ、画素が点く
   $$('[data-hc]').forEach(function (e) {
     var B = $$('.hc-ji button', e), na = B.map(function (b) { return b.textContent.trim(); }), k = $('[data-v=kotae]', e);
-    B.forEach(function (b) { on(b, 'click', function () { osu(b, b.getAttribute('aria-pressed') !== 'true'); var r = GY.shuninBun(na, B.map(function (x) { return x.getAttribute('aria-pressed') === 'true'; })); utsu(k, r.kotae); oku(e, r.soudan); }); });
+    B.forEach(function (b) { on(b, 'click', function () { osu(b, b.getAttribute('aria-pressed') !== 'true'); var r = GY.shuninBun(na, B.map(function (x) { return x.getAttribute('aria-pressed') === 'true'; })); utsu(k, r.kotae); oku(e, r.soudan); utsu($('.soudan span', e), r.kagi); }); });
   });
 
   // ── 道具 ──
@@ -201,7 +211,7 @@
   if (p === 'contact') (function () {
     var f = $('#askForm'); if (!f || !KS.fomu) return; var b = $('.f-okuru', f), moji = b.innerHTML, ta = $('#f-message', f), hako = {};
     $$('.f-ran', f).forEach(function (r) { hako[r.dataset.ran] = r; });
-    function nobiru() { ta.style.height = 'auto'; ta.style.height = Math.min(Math.max(ta.scrollHeight + 4, ta.dataset.min || 0), 460) + 'px'; }
+    function nobiru() { var y = scrollY; ta.style.height = ta.style.minHeight = '0'; var n = ta.scrollHeight; ta.style.minHeight = ''; ta.style.height = Math.min(Math.max(n + 4, ta.dataset.min || 0), 460) + 'px'; if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' }); }
     KS.fomu(f, {
       kawatta: function (s) { Object.keys(hako).forEach(function (k) { hako[k].toggleAttribute('data-aru', !!s.atai[k].trim()); }); f.toggleAttribute('data-yoi', s.sorotta); if (s.nagasa) nobiru(); },
       machigai: function (el) { var r = el.closest('.f-ran'); r.setAttribute('data-machigai', ''); }, naotta: function (el) { el.closest('.f-ran').removeAttribute('data-machigai'); },
@@ -209,6 +219,9 @@
       okurichuu: function (x) { b.innerHTML = x ? '<span class="f-machi">送信しています</span>' : moji; }
     });
     ta.dataset.min = ta.offsetHeight; if (ta.value) nobiru();
+    // 「文例を選ぶ」：開いても閉じても、押した鍵は同じ所にある
+    var br = $('.fb-aida > .f-bunrei', f), bs = br && $('summary', br);
+    if (bs) bs.addEventListener('click', function () { var y = bs.offsetTop; requestAnimationFrame(function () { br.style.marginTop = ''; var z = y - bs.offsetTop; if (br.open && z > 0) br.style.marginTop = z + 'px'; }); });
     // 文例を選んだら、欄が頭の帯に隠れている時だけ、欄の頭まで送る
     on(f, 'click', function (e) {
       if (!e.target.closest('[data-ask]')) return;

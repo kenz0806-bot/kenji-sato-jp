@@ -21,8 +21,8 @@ window.KY.dougu('sk', function (z, o) {
     R.forEach(function (r) { r.classList.toggle('is-moto', no(r) === n); r.classList.toggle('is-saki', !!q.dan[no(r)]); });
     o.$('[data-sk-n]').textContent = 'No.' + n + '　' + s.na + '（' + s.hi + '・' + s.dare + '）'; U.textContent = '';
     q.J.filter(function (k) { return SAKI[k]; }).forEach(function (k) { var l = U.appendChild(d.createElement('li')), a = l.appendChild(d.createElement('a')); a.href = '#task-' + k; a.textContent = 'No.' + k + ' ' + SAKI[k][0]; l.appendChild(d.createElement('b')).textContent = (k === 13 ? '目安まで' : '期限まで') + sa(SAKI[k][1] || SAKI[k][0]); });
-    var oo = q.J.length ? 'No.' + n + 'の結果は、' + q.J.length + 'つの作業で使います。' : '表に、次に使う作業は書いてありません。';
-    o.dasu({ suji: q.J.length, tani: 'つの作業', o: oo, bun: '見本の決算日程表で、No.' + n + ' ' + s.na + '（' + s.hi + '）を選びました。' + (q.J.length ? 'たどれる作業は、No.' + q.J.join('、') + 'です。' : oo) });
+    var oo = q.J.length ? 'No.' + n + 'の結果は、' + q.J.length + '件の作業で使います。' : '表に、次に使う作業は書いてありません。';
+    o.dasu({ suji: q.J.length, tani: '件の作業', o: oo, bun: '見本の決算日程表で、No.' + n + ' ' + s.na + '（' + s.hi + '）を選びました。' + (q.J.length ? 'たどれる作業は、No.' + q.J.join('、') + 'です。' : oo) });
   }
   B.forEach(function (b, i) { b.addEventListener('click', function () { kaku(i + 1); }); });
   o.$('[data-sk]').addEventListener('keydown', function (e) { var k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key], i = B.indexOf(d.activeElement); if (!k || i < 0) return; e.preventDefault(); var b = B[(i + k + 22) % 22]; b.focus(); b.click(); });
@@ -31,7 +31,7 @@ window.KY.dougu('sk', function (z, o) {
   var oya = d.querySelector('#s3 .b-toi'), T = $$('.t', oya), A = {};
   R.forEach(function (r) { r.children[3].textContent.split(/、|（/).forEach(function (x) { x = x.replace(/[）\s].*$/, '').replace(/^子会社.*/, '子会社'); if (x) (A[x] = A[x] || []).push(r); }); });
   var N = Object.keys(A).filter(function (k) { return A[k].length > 1; });
-  KY.narabi(oya, '担当と並べ方', [
+  var P = KY.narabi(oya, '担当と並べ方', [
     ['担当', ['すべての担当'].concat(N.map(function (k) { return k + ' ' + A[k].length; })), function (i) {
       var M = A[N[i - 1]]; R.forEach(function (r) { r.hidden = !!M && M.indexOf(r) < 0; });
       T.forEach(function (t) { var n = $$('tr[id]:not([hidden])', t).length; t.hidden = !n; if (M && n) t.open = true; });
@@ -40,4 +40,6 @@ window.KY.dougu('sk', function (z, o) {
       KY.suberu(R, function () { R.slice().sort(function (p, q) { return i && p.children[3].textContent.localeCompare(q.children[3].textContent, 'ja') || no(p) - no(q); }).forEach(function (r) { r.parentNode.appendChild(r); }); });
     }]
   ]);
+  // 行き先の行が、絞り込みで隠れているときは、すべての担当にもどしてから移る
+  d.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#task-"]'), r = a && d.getElementById(a.hash.slice(1)); if (r && r.hidden) $$('.ek', P)[0].click(); }, true);
 });

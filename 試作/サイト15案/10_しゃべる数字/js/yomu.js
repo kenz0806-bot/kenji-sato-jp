@@ -63,7 +63,7 @@
   // 鍵の列と1枚の紙：1つ開くと、ほかは閉じる
   $$('[data-kami]').forEach(function (z) {
     var T = $$('.t', z), hiroi = matchMedia('(min-width: 860px)'), RO = new ResizeObserver(taka);
-    function taka() { var o = T.filter(function (t) { return t.open; })[0], n = o && $('.t-naka', o); if (n) z.style.setProperty('--th', n.offsetHeight + 'px'); }
+    function taka() { var o = T.filter(function (t) { return t.open; })[0], n = o && $('.t-naka', o), s = T[T.length - 1], h; if (!n) return; h = n.offsetHeight; z.style.setProperty('--th', h + 'px'); if (!z.dataset.kami) z.style.setProperty('--ty', Math.max(0, Math.min(o.offsetTop, s.offsetTop + s.offsetHeight - h - 26)) + 'px'); }
     T.forEach(function (t) {
       $('summary', t).addEventListener('click', function (e) { if (hiroi.matches && t.open) e.preventDefault(); });
       t.addEventListener('toggle', function () { if (!hiroi.matches || !t.open) return; T.forEach(function (x) { if (x !== t) x.open = false; }); taka(); });
@@ -103,11 +103,11 @@
   KY.narabi = function (mae, na, kumi) {
     var P = d.createElement('div'); P.className = 'sk-f'; P.setAttribute('role', 'group'); P.setAttribute('aria-label', na);
     kumi.forEach(function (k) {
-      if (k[0]) P.appendChild(d.createElement('span')).textContent = k[0];
-      var B = k[1].map(function (t, i) { var b = P.appendChild(d.createElement('button')); b.type = 'button'; b.className = 'ek'; b.textContent = t; b.addEventListener('click', function () { erabu(B, b); k[2](i); }); return b; });
+      var G = P.appendChild(d.createElement('div')); G.className = 'sk-g'; if (k[0]) G.appendChild(d.createElement('span')).textContent = k[0];
+      var B = k[1].map(function (t, i) { var b = G.appendChild(d.createElement('button')); b.type = 'button'; b.className = 'ek'; b.textContent = t; b.addEventListener('click', function () { erabu(B, b); k[2](i); }); return b; });
       erabu(B, B[0]);
     });
-    mae.parentNode.insertBefore(P, mae);
+    mae.parentNode.insertBefore(P, mae); return P;
   };
   // 並べかえたものが、元の場所からすべって移る
   KY.suberu = function (I, f) {

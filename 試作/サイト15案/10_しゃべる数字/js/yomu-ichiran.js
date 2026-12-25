@@ -11,6 +11,11 @@
       ['ba', 'shu', 'dai', 'mi'].forEach(function (k) { iu($('[data-' + k + ']', jn), x[k]); });
       $('[data-saki]', jn).href = x.href; K.forEach(function (a) { a.classList.toggle('is-ima', a.getAttribute('href') === saki); });
     };
+    var naka = $('[data-ba]', jn).parentNode;
+    window.KH.kasaneru(naka.parentNode, D.map(function (x) {
+      var c = naka.cloneNode(true); c.removeAttribute('aria-live'); $('a', c).removeAttribute('href'); $('a', c).removeAttribute('data-saki');
+      ['ba', 'shu', 'dai', 'mi'].forEach(function (k) { var e = $('[data-' + k + ']', c); e.textContent = x[k]; e.removeAttribute('data-' + k); }); return c;
+    }));
     $('[data-okuru-mae]', jn).addEventListener('click', function () { okuru(i - 1); });
     $('[data-okuru-tsugi]', jn).addEventListener('click', function () { okuru(i + 1); });
     jn.addEventListener('keydown', function (e) { var k = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (k) { e.preventDefault(); okuru(i + k); } });

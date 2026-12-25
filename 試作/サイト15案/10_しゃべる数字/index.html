@@ -195,7 +195,7 @@
 <section id="koe" class="ko" data-ji="lemon" aria-label="代表あいさつから">
 <div class="k-waku">
 <div class="k-kami">
-<p><span class="nb">PwC&nbsp;Japan有限責任監査法人に、</span><span class="nb">約9年在籍しました。</span><span class="nb">監査する側が</span><span class="nb">何を根拠に判断するのかを、</span><span class="nb">そこで学びました。</span></p>
+<p><span class="nb">PwC&nbsp;Japan<wbr>有限責任監査法人に、</span><span class="nb">約9年在籍しました。</span><span class="nb">監査する側が</span><span class="nb">何を根拠に判断するのかを、</span><span class="nb">そこで学びました。</span></p>
 <p><span class="nb">クライアントの</span><span class="nb">ホントの課題の解決に</span><span class="nb">時間を使いたい。</span><span class="nb">そう考えたことが、</span><span class="nb">独立のいちばん大きな理由です。</span></p>
 <p><span class="nb">仕組みを考え、</span><span class="nb">形にして、</span><span class="nb">使ってみる。</span><span class="nb">そこで見えてきた課題を、</span><span class="nb">また見直す。</span><span class="nb">私は、この過程そのものが</span><span class="nb">好きです。</span></p>
 <p><span class="nb">何のために、</span><span class="nb">この数字を確かめるのか。</span><span class="nb">その理由に納得できると、</span><span class="nb">もっといい方法を</span><span class="nb">自分で考えたくなる。</span><span class="nb">私自身がそうです。</span></p>
@@ -214,16 +214,16 @@
 <div class="d-ki">
 <div class="d-mado"><p class="d-suji" aria-hidden="true"></p><output class="d-koto" for="d-zen d-tou d-iki" aria-live="polite"><span class="nb">売掛金が</span><span class="nb">3,000万円増えた。</span></output></div>
 <div class="d-san">
-<label for="d-zen"><span>前期</span><input id="d-zen" type="text" inputmode="decimal" maxlength="11" value="9,000"><small>万円</small></label>
-<label for="d-tou"><span>当期</span><input id="d-tou" type="text" inputmode="decimal" maxlength="11" value="12,000"><small>万円</small></label>
-<label for="d-iki"><span>閾値</span><input id="d-iki" type="text" inputmode="decimal" maxlength="11" value="1,000"><small>万円</small></label>
+<label for="d-zen"><span>前期</span><input id="d-zen" type="text" inputmode="decimal" maxlength="10" value="9,000"><small>万円</small></label>
+<label for="d-tou"><span>当期</span><input id="d-tou" type="text" inputmode="decimal" maxlength="10" value="12,000"><small>万円</small></label>
+<label for="d-iki"><span>閾値</span><input id="d-iki" type="text" inputmode="decimal" maxlength="10" value="1,000"><small>万円</small></label>
 </div>
 <div class="d-kagi" role="group" aria-label="電卓の鍵"></div>
 </div>
 <div class="d-kami" id="d-kami">
 <dl class="d-san-kekka"><div><dt>増減額</dt><dd data-d="gaku">＋3,000<small>万円</small></dd></div><div><dt>率</dt><dd data-d="ritsu">33.3<small>%</small></dd></div></dl>
 <p class="d-hantei" data-d="hantei"><span class="nb">閾値を超えています。</span><span class="nb">原因と、その金額まで</span><span class="nb">書いてあれば足ります。</span></p>
-<p class="d-ichigyou"><input id="d-ka" aria-label="科目" type="text" maxlength="12" value="売掛金"><span class="nb">が</span><b data-d="bun">3,000万円増えた。</b><br><label class="nb" for="d-gen">原因は</label><span class="d-tsu"><input id="d-gen" type="text" maxlength="40" value="3月のA社への大口の出荷">、</span><label class="nb" for="d-uchi">そのうち</label><input id="d-uchi" type="text" inputmode="decimal" maxlength="9" value="2,800"><span class="nb">万円。</span></p>
+<p class="d-ichigyou"><input id="d-ka" aria-label="科目" type="text" maxlength="12" value="売掛金"><span class="nb" data-d="ga">が</span><b data-d="bun">3,000万円増えた。</b><br><span class="d-riyu"><label class="nb" for="d-gen">原因は</label><span class="d-tsu"><input id="d-gen" type="text" maxlength="40" value="3月のA社への大口の出荷">、</span><label class="nb" for="d-uchi">そのうち</label><input id="d-uchi" type="text" inputmode="decimal" maxlength="9" value="2,800"><span class="nb">万円。</span></span></p>
 <p class="d-nokori"><span>残り</span> <b data-d="nokori">200</b><small>万円</small></p>
 <p class="d-ato"><button type="button" class="kagi" data-d="utsusu">この1行をコピー</button><a href="consolidation-package.html" data-p="consolidation-package">連結パッケージの増減分析を、どう設計するか</a></p>
 <p class="d-chu">説明のための数値です。入れた数字は、送信も保存もしません。</p>
@@ -232,9 +232,9 @@
 </section>
 
 <!-- 読みもの：数字の鍵が代表ノート、記号の鍵が見本と配布物 -->
-<div class="n" data-ji="sumi">
+<div class="n" id="notes" data-ji="sumi">
 <div class="n-mado" aria-live="polite"><p class="n-dai"></p><p class="n-soe"></p><p class="n-yomu"></p></div>
-<section id="notes" aria-labelledby="n-h">
+<section class="n-note" aria-labelledby="n-h">
 <h2 id="n-h">代表ノート</h2>
 <ul>
 <li class="n7"><a href="jsox-outsourcing.html" data-p="jsox-outsourcing"><i aria-hidden="true">7</i> <b><span class="nb">J-SOXの評価を、</span><span class="nb">外部に</span><span class="nb">委託するとき</span></b></a><p>会社に残る責任と、報告を受けたあとの確かめ方。</p></li>

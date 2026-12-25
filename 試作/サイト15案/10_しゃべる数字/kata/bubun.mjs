@@ -16,9 +16,17 @@ export const an = {
 const KIRE = { '連結決算の支援': '連結決算の|支援', '新リース会計基準の対応支援': '新リース|会計基準の|対応支援', 'AUP業務（合意された手続）': 'AUP業務|（合意された|手続）' };
 const oru = (t, H) => KIRE[t] ? KIRE[t].split('|').map(x => `<span class="nb">${x}</span>`).join('') : H.nb(t);
 
+// PDFの札（css の a[data-pdf]::after）：札は文字の続きに置き、下線は文だけに引く（.sn）。短いリンクは、札ごと折らない（data-o）。文に「PDF」とあるリンクには付けない（data-mei。共通の道具が付ける）
+export const pdfFuda = html => html.replace(/<a (?![^<>]*class=)([^<>]*href="[^"]*\.pdf[^"]*"[^<>]*)>((?:(?!<\/a>)[\s\S])*)<\/a>/g, (m, z, naka) => {
+  const t = naka.replace(/<[^>]+>/g, '');
+  if (/PDF/.test(t) || / data-tan\b/.test(' ' + z)) return m;
+  naka = naka.replace(/<span class="owari">([^<>]*)<\/span>$/, '$1');
+  return `<a ${z.replace(/ data-owari\b/, '')}${t.length < 13 && !/ data-o(?=[ >]|$)/.test(' ' + z) ? ' data-o' : ''}><span class="sn">${naka}</span></a>`;
+});
+
 // 頭：事務所の名・いまいる所・主なリンク・全体を開く鍵
 export const atama = (p, H) => {
-  const k = p.kumi, top = p.name === 'index', koko = top ? '' : p.mijikai;
+  const k = p.kumi, top = p.name === 'index', koko = top ? '' : p.crumbs?.at(-1)?.t || p.mijikai;
   const nav = H.K.header.nav.items.map(i => {
     const n = i.contact ? 'contact' : i.href.replace('.html', ''), kumi = H.KUMI.find(x => x.oya === n);
     const ima = p.name === n ? ' aria-current="page"' : kumi && k === kumi ? ' data-ima' : '';

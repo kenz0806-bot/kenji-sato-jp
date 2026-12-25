@@ -33,7 +33,7 @@ export const atama = (p, H) => {
   }).join('');
   return `<header class="obi obi-ue ka">
 <a class="na" href="index.html"${top ? ' aria-current="page"' : ''}>${H.K.header.logo.ja}</a>
-<p class="doko">${top ? '' : `<span>${p.mijikai}</span><span class="setsu" aria-hidden="true"></span>`}</p>
+<p class="doko">${top ? '' : `<span>${p.crumbs?.at(-1)?.t || p.mijikai}</span><span class="setsu" aria-hidden="true"></span>`}</p>
 <nav class="omo" aria-label="サイトの案内">${omo}</nav>
 <button class="kigen" type="button" aria-expanded="false" aria-controls="kigen-fuda">次の期限</button>
 <button class="zentai" type="button" aria-expanded="false" aria-controls="menyu">メニュー${masu}</button>
@@ -48,11 +48,15 @@ export const atama = (p, H) => {
 </div>`;
 };
 
+// 全体の一覧の升は、せまい。折ってよい所だけに印を付け、語の途中では折らない（8字を超えるかたまりは、ここで分ける）
+const WAKE = { '内部統制・J-SOX': '内部統制・|J-SOX', '新リース会計基準の': '新リース|会計基準の', '連結パッケージの': '連結|パッケージの', '2027年4月から、': '2027年|4月から、', 'ショートレビューと': 'ショート|レビューと', '決算スケジュール表': '決算|スケジュール表', '（説明用サンプル）': '（説明用|サンプル）' };
+const masuji = (t, H) => H.kiru(t).flatMap(k => (WAKE[k] || k).split('|')).join('<wbr>').replace('<wbr>J-SOX', '<wbr><i class="nb">J-SOX</i>');
+
 // 全体の一覧。36枚＝9列×4行。組の頭だけ、大きな縦書き
 export const menyu = (p, H) => {
   const oru = (t, n) => n ? `<i class="nb">${t.slice(0, n)}</i><i class="nb">${t.slice(n)}</i>` : t;      // 縦書きの題を、語の切れ目で2行に
   const li = (n, t, oya) => `<li${oya ? ' class="oya"' : ''}><a href="${n}.html"${n === p.name ? ' aria-current="page"' : ''}>${t}</a></li>`;
-  const masume = [li('index', oru('トップページ', 3), true), ...H.KUMI.flatMap(k => k.p.map(([n, , t], i) => li(n, i ? t : oru(k.na, { お問い合わせ: 3, 事務所について: 3 }[k.na]), !i)))];
+  const masume = [li('index', oru('トップページ', 3), true), ...H.KUMI.flatMap(k => k.p.map(([n, , t], i) => li(n, i ? masuji(t, H) : oru(k.na, { お問い合わせ: 3, 事務所について: 3 }[k.na]), !i)))];
   return `<div class="menyu" id="menyu">
 <div class="sagasu ka" role="search"><label for="sagasu">探す</label><input id="sagasu" type="search" autocomplete="off" enterkeyhint="search" placeholder="連結パッケージ"><button class="toji" type="button">閉じる</button></div>
 <nav aria-label="全ページ"><ul class="ichimatsu">

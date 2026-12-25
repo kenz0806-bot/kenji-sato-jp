@@ -1,7 +1,7 @@
 // 新リース会計基準の道具：いつから適用か／契約を1件、確かめて残す
 import { hi, bun, kyou } from './kigen.js';
 const KS = window.KS, URA = window.URA, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const kotae = (E, html) => { const K = $('[data-kotae]', E), ura = (K.dataset.men === 'ura') !== !!K._k, f = $(ura ? ':scope>.omote' : ':scope>.ura', K); f.innerHTML = html; if (!K._k) URA.kaesu(K, ura ? 'omote' : 'ura'); const s = $(':scope>[role=status]', E); if (s) s.textContent = f.innerText.slice(0, 90); };
+const kotae = (E, html) => { const K = $('[data-kotae]', E), ura = (K.dataset.men === 'ura') !== !!K._k, f = $(ura ? ':scope>.omote' : ':scope>.ura', K); f.innerHTML = html; if (!K._k) URA.kaesu(K, ura ? 'omote' : 'ura'); const s = $(':scope>[role=status]', E); if (s) s.textContent = $$('.itsu-hi,.itsu-ato,.utsusu-moto>p', f).map(x => x.innerText.replace(/\s+/g, ' ')).join(' '); };
 const okuri = b => `<a class="tobira" href="contact.html" data-okuru="${esc(b)}">この内容で相談する</a>`;
 
 const A = $('[data-dougu=itsukara]');

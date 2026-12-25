@@ -47,7 +47,7 @@
   };
   d.addEventListener('click', e => {
     const b = e.target.closest('[data-kaesu]'); if (!b) return;
-    const saki = b.getAttribute('data-kaesu'); kaesu(saki ? $(saki) : b.closest('.kaesu,.orime'));
+    const saki = b.getAttribute('data-kaesu'), M = saki ? $$(saki) : [b.closest('.kaesu,.orime')]; M.forEach(x => kaesu(x)); if (M.length > 1 && b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', String(M[0].dataset.men === 'ura'));
   });
   // 段落の折り目：<div class="orime"><p class="orime-omote">…</p><div class="orime-ura">…</div></div> と書けば、三角が付く
   $$('.orime').forEach((el, i) => {
@@ -61,9 +61,28 @@
     if (!ugoki()) hiraku.forEach(el => { el.dataset.men = 'ura'; });
     else Promise.race([d.fonts ? d.fonts.ready : 0, new Promise(r => setTimeout(r, 800))]).then(() => setTimeout(() => hiraku.forEach(el => kaesu(el, 'ura')), 260));
   }
+  // 行を開け閉めする間、押した行を画面の同じ高さに留める（ブラウザの送りの調整は、下にある別の題を基準にして、行を画面の外へ飛ばすことがある）
+  const KARADA = ['wheel', 'touchmove', 'keydown', 'pointerdown'];
+  const todomeru = (s, ms) => {
+    const y = s.getBoundingClientRect().top, made = performance.now() + ms; let tome = true; const yame = () => { tome = false; };
+    R.style.overflowAnchor = 'none'; KARADA.forEach(n => addEventListener(n, yame, { passive: true }));
+    const f = () => {
+      if (tome) { const z = s.getBoundingClientRect().top - y; if (Math.abs(z) > .5) scrollBy({ top: z, behavior: 'instant' }); if (performance.now() < made) { requestAnimationFrame(f); return; } }
+      R.style.overflowAnchor = ''; KARADA.forEach(n => removeEventListener(n, yame));
+    };
+    requestAnimationFrame(f);
+  };
+  // 市松の組（.e）の行の高さは、比で決まる。中の行を開いた時に、ほかの面まで同じ比で伸びないように、閉じた時の高さで止めておく
+  const kumi = $$('.e:not(.atama)').filter(E => $('details', E)), hiroi = matchMedia('(min-width:1001px)');
+  const tomeoku = () => kumi.forEach(E => {
+    E.style.gridTemplateRows = ''; if (!hiroi.matches) return;
+    const A = $$('details[open]', E); A.forEach(x => { x.open = false; }); const r = getComputedStyle(E).gridTemplateRows; A.forEach(x => { x.open = true; });
+    E.style.gridTemplateRows = r.split(' ').map(v => `minmax(min-content,${v})`).join(' ');
+  });
+  if (kumi.length) { let matsu = 0; tomeoku(); if (d.fonts) d.fonts.ready.then(tomeoku); addEventListener('load', tomeoku); addEventListener('resize', () => { cancelAnimationFrame(matsu); matsu = requestAnimationFrame(tomeoku); }); }
   // 質問：開くと、答えの紙が上の辺から開く。閉じるときは同じ辺へ戻る
   d.addEventListener('click', e => {
-    const s = e.target.closest('summary'), t = s && s.parentElement; if (!t || !t.classList.contains('t') || !ugoki()) return;
+    const s = e.target.closest('summary'), t = s && s.parentElement; if (s && s.closest('main') && !top && !e.target.closest('a')) todomeru(s, ugoki() ? 640 : 160); if (!t || !t.classList.contains('t') || !ugoki()) return;
     const n = $('.t-naka', t); if (!n) return; e.preventDefault(); if (t._a) t._a.forEach(a => a.cancel());
     const ake = !t.open; if (ake) t.open = true; const h = n.offsetHeight, o = { duration: ake ? 520 : 260, easing: ake ? 'cubic-bezier(.2,.7,.1,1)' : 'cubic-bezier(.5,0,.9,.5)' };
     const K = [{ transform: 'perspective(1400px) rotateX(-94deg)', filter: 'brightness(.55)' }, { transform: 'perspective(1400px) rotateX(0)', filter: 'none' }], T = [{ marginBottom: -h + 'px' }, { marginBottom: '0px' }];

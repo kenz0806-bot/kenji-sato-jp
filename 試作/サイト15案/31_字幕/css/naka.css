@@ -123,7 +123,7 @@ html:not([data-ugoki=tomeru]) .j-tomo{animation:j-tomoru 1.15s .55s both}html:no
 .d-tsugi{background:var(--kuro)}.d-tsugi a{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;padding:22px var(--x);font-size:.9375rem;font-weight:400;color:var(--sumi2)}.d-tsugi .s-dai{font-size:.9375rem;font-weight:400}.d-tsugi .s-fuda{display:inline}.d-tsugi a:hover{color:var(--ki);background:none}
 
 /* 本文の言葉と、下に出る字幕 */
-main o-n:has(>.ji){display:inline!important}.j-fuda{white-space:nowrap}main .j-fuda a[data-pdf]::after{display:inline-block!important}
+main o-n:has(>.ji){display:inline!important}.j-fuda{white-space:nowrap}main .j-fuda a[data-pdf]::after{display:inline-block!important}main a[data-ts]:has(>.sn){text-decoration-line:none!important}.sn{text-decoration:underline;text-decoration-thickness:inherit;text-underline-offset:.3em}
 .ji{white-space:nowrap;transition:color .2s,background-color .2s,text-shadow .2s}.ji[data-ima]{color:var(--ki);text-shadow:0 0 .5em rgba(255,222,140,.4)}.j-kami .ji[data-ima]{color:inherit;text-shadow:none;background:#FFE58F}
 .j-obi{position:fixed;z-index:24;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;justify-items:center;min-width:min(30rem,calc(100vw - 32px));max-width:calc(100vw - 32px);padding:11px 74px 14px;background:var(--kuro);box-shadow:0 0 0 1px rgba(255,255,255,.13);color:var(--ki);text-align:center;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s;--ki:#FFF1C2}
 .j-obi:not([data-osu]){pointer-events:none}.j-obi[data-deta]{opacity:1;visibility:visible;transition:opacity .12s}.j-obi[data-kitta] .j-obi-koe{font:inherit;font-size:.875rem;line-height:1.6}
@@ -164,6 +164,7 @@ html[data-menyu] .j-obi,html[data-kaiteiru] .j-obi{opacity:0;visibility:hidden}
 /* 大阪のページは、題が長い。灯りを題の右へ離す */
 @media(min-width:821px){[data-p=osaka] .j-e img{transform:scale(1.2);transform-origin:0 100%}}
 @media(max-width:340px){[data-p=lease-accounting] .j-moji .d-dai{font-size:1.9rem}}
+@media(min-width:821px){[data-p=lease-accounting] .d-atama{position:relative;z-index:1}[data-p=lease-accounting] .j-moji .t[open]{margin-bottom:-84px}}
 @media(max-width:480px){.j-naga{--p:clamp(56px,100svh - 586px,150px);--s:38px}[data-p=osaka] .j-naga{--s:74px}[data-p=lease-accounting] .j-naga{--s:30px}[data-p=aup] .j-naga{--p:150px}
 .j-naga .j-moji{padding-bottom:var(--p)}.j-naga .j-e img{object-position:50% calc(100% + var(--s) + 150px - var(--p))}
 .j-naga .j-e::after{background:linear-gradient(var(--kuro) 70px,transparent 230px),linear-gradient(rgba(2,3,3,.72),rgba(2,3,3,.62) 52%,rgba(2,3,3,.1) 74%,transparent)}}

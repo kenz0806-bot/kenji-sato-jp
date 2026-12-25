@@ -123,20 +123,24 @@ function dougu() {
   function utsusu() { t.forEach(clearTimeout); t = []; const s = String(yomu(ima)); if (s.length > 10) { iu('けたが、|あふれました。'); return; } const w = 700, h = 150, m = { x: 0, y: 0, w, h }, G = gaso(s.slice(0, 10), m, { takasa: .74 }), c = MADO.eki, on = G.filter(q => q.on); suji.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMaxYMid meet"><path fill="${c.kie}" d="${G.filter(q => !q.on).map(q => q.d).join('')}"/><path fill="${c.kage}" transform="translate(3 4)" d="${on.map(q => q.d).join('')}"/><path fill="${c.ten}" d="${on.map(q => q.d).join('')}"/></svg>`; ki.classList.add('is-suji'); ki.classList.remove('is-iu'); }
   function iu(bun) { koto.innerHTML = nb(bun); if (!ugoki()) { ki.classList.remove('is-suji'); return; } t.push(setTimeout(() => { ki.classList.remove('is-suji'); ki.classList.add('is-iu'); }, ki.classList.contains('is-suji') ? 260 : 60)); ki.classList.remove('is-iu'); }
   // けたが増えたら字を縮め、長い名は欄を広げる
-  const chijimeru = e => { if (e.value.length > 4 || e.style.fontSize) { e.style.fontSize = ''; const n = [...e.value].reduce((a, c) => a + (/[ -~]/.test(c) ? .5 : 1), 0), f = parseFloat(getComputedStyle(e).fontSize), w = e.clientWidth - 2; if (w > 0 && n * f > w) e.style.fontSize = Math.max(16, w / n).toFixed(1) + 'px'; } }, nobasu = (e, m) => { const n = [...e.value].reduce((a, c) => a + (/[ -~]/.test(c) ? .62 : 1), .8); e.style.width = n > m ? n.toFixed(2) + 'em' : ''; };
+  const chijimeru = e => { if (e.value.length > 4 || e.style.fontSize) { e.style.fontSize = e.style.letterSpacing = ''; const n = [...e.value].reduce((a, c) => a + (/[ -~]/.test(c) ? .5 : 1), 0), f = parseFloat(getComputedStyle(e).fontSize), w = e.clientWidth - 2; if (w > 0 && n * f > w) { e.style.fontSize = Math.max(16, w / n).toFixed(1) + 'px'; if (w < n * 16) e.style.letterSpacing = Math.max(-1.5, (w - n * 16) / e.value.length).toFixed(2) + 'px'; } } }, nobasu = (e, m) => { const n = [...e.value].reduce((a, c) => a + (/[ -~]/.test(c) ? .62 : 1), .8); e.style.width = n > m ? n.toFixed(2) + 'em' : ''; };
+  const kaita = { gen: gen.value !== gen.defaultValue, uchi: uchi.value !== uchi.defaultValue }; for (const k in kaita) $('#d-' + k, f).addEventListener('input', () => { kaita[k] = true; });
   function keisan(hanasu) {
-    R.forEach(chijimeru); nobasu(ka, 5); nobasu(gen, 12.2);
     const a = yomu(R[0]), b = yomu(R[1]), i = Math.abs(yomu(R[2])), v = Math.round((b - a) * 1e4) / 1e4, r = a ? v / Math.abs(a) * 100 : null, na = ka.value.trim() || '残高', ue = Math.abs(v) >= i && v !== 0;
-    D.gaku.innerHTML = `${fugo(v) || '0'}<small>万円</small>`; D.ritsu.innerHTML = r === null ? '—' : `${(r < 0 ? '−' : '') + (Math.round(Math.abs(r) * 10) / 10)}<small>%</small>`; D.bun.textContent = v === 0 ? '増減はない。' : `${ketasu(Math.abs(v))}万円${v > 0 ? '増えた' : '減った'}。`;
+    // 書きかえていない見本の文は、数字に合わせる
+    if (!kaita.gen) gen.value = v < 0 ? '3月のA社からの大口の入金' : '3月のA社への大口の出荷'; if (!kaita.uchi && v) uchi.value = ketasu(Math.min(2800, Math.abs(v)));
+    R.forEach(chijimeru); nobasu(ka, 5); nobasu(gen, 12.2);
+    D.gaku.innerHTML = `${fugo(v) || '0'}<small>万円</small>`; D.ritsu.innerHTML = r === null ? '—' : `${(r < 0 ? '−' : '') + (Math.round(Math.abs(r) * 10) / 10)}<small>%</small>`; D.ga.textContent = v === 0 ? 'に' : 'が'; kami.toggleAttribute('data-nashi', !ue); D.bun.textContent = v === 0 ? '増減はない。' : `${ketasu(Math.abs(v))}万円${v > 0 ? '増えた' : '減った'}。`;
     D.hantei.innerHTML = v === 0 ? nb('増減は、|ありません。') : ue ? nb('閾値を超えています。|原因と、その金額まで|書いてあれば足ります。') : nb('閾値に届いていません。|詳しい説明までは|求めません。'); const n = Math.round((Math.abs(v) - yomu(uchi)) * 1e4) / 1e4; D.nokori.textContent = ketasu(Math.max(0, n));
     if (hanasu) { iu(v === 0 ? '増減は、|ありません。' : `${na}が|${ketasu(Math.abs(v))}万円${v > 0 ? '増えた' : '減った'}。`); if (ugoki()) { kami.classList.remove('is-insatsu'); void kami.offsetWidth; kami.classList.add('is-insatsu'); } }
   }
   let mae = '';                                                 // さっき＝を押したときの欄の中身
   const hiku = (a, b, o) => o === '+' ? a + b : o === '-' ? a - b : o === '*' ? a * b : a / b;
+  const maru = v => { const n = 10 ** Math.max(0, Math.min(4, 7 - String(Math.trunc(Math.abs(v))).length)); return Math.round(v * n) / n; };   // 8けたの窓に入るように丸める
   // 割れない・あふれるときは、もとの数にもどして、窓が言う
-  const toku = () => { const v = hiku(hidari, yomu(ima), op), dame = !isFinite(v) ? '0では、|割れません。' : Math.abs(v) >= 1e10 ? 'けたが、|あふれました。' : ''; ima.value = ketasu(dame ? hidari : Math.round(v * 1e4) / 1e4); if (!dame) return true; op = null; atarashii = true; utsusu(); keisan(false); iu(dame); return false; };
+  const toku = () => { const v = hiku(hidari, yomu(ima), op), dame = !isFinite(v) ? '0では、|割れません。' : Math.abs(v) >= 1e8 ? 'けたが、|あふれました。' : ''; ima.value = ketasu(dame ? hidari : maru(v)); if (!dame) return true; op = null; atarashii = true; utsusu(); keisan(false); iu(dame); return false; };
   function osu(k) {
-    if (/^\d+$|^\.$/.test(k)) { let s = atarashii ? '' : String(ima.value).replace(/,/g, ''); if (k === '.' && s.includes('.')) return; s = (s === '0' && k !== '.' ? '' : s) + k; if (s === '.') s = '0.'; if (s.replace(/\D/g, '').length > 10) return; ima.value = /\.\d*$/.test(s) ? s : ketasu(+s); atarashii = false; utsusu(); keisan(false); }
+    if (/^\d+$|^\.$/.test(k)) { let s = atarashii ? '' : String(ima.value).replace(/,/g, ''); if (k === '.' && s.includes('.')) return; s = (s === '0' && k !== '.' ? '' : s) + k; if (s === '.') s = '0.'; if (s.replace(/\D/g, '').length > 8) return; ima.value = /\.\d*$/.test(s) ? s : ketasu(+s); atarashii = false; utsusu(); keisan(false); }
     else if (k === 'BS') { let s = String(ima.value).replace(/,/g, '').slice(0, -1); ima.value = s && s !== '-' ? /\.\d*$/.test(s) ? s : ketasu(+s) : '0'; atarashii = false; utsusu(); keisan(false); }
     else if (k === 'C') { ima.value = '0'; op = null; atarashii = true; utsusu(); keisan(false); }
     else if (/^[+\-*/]$/.test(k)) { if (op && !atarashii && !toku()) return; hidari = yomu(ima); op = k; atarashii = true; utsusu(); keisan(false); }
@@ -146,7 +150,7 @@ function dougu() {
   f.addEventListener('submit', e => { e.preventDefault(); osu('='); });
   f.addEventListener('keydown', e => { if (!R.includes(e.target)) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); keisan(true); } return; } const k = { Enter: '=', '=': '=', '+': '+', '-': '-', '*': '*', '/': '/', Escape: 'C' }[e.key]; if (!k || k === '-' && atarashii && !op && !e.target.value) return; e.preventDefault(); osu(k); const b = $(`button[data-k="${CSS.escape(k)}"]`, kagi); if (b) { b.classList.add('is-oshi'); setTimeout(() => b.classList.remove('is-oshi'), 110); } });
   [ka, gen, uchi].forEach(e => e.addEventListener('input', () => keisan(false)));
-  D.utsusu.addEventListener('click', () => { const bun = `${ka.value.trim() || '残高'}が${D.bun.textContent}原因は${gen.value.trim() || '　　　'}、そのうち${uchi.value.trim() || '　　　'}万円。`; KS.utsusu(bun, D.utsusu).then(() => { const m = D.utsusu.textContent; D.utsusu.textContent = 'コピーしました'; setTimeout(() => { D.utsusu.textContent = m; }, 1800); }, () => {}); });
+  D.utsusu.addEventListener('click', () => { const bun = `${ka.value.trim() || '残高'}${D.ga.textContent}${D.bun.textContent}` + (kami.hasAttribute('data-nashi') ? '' : `原因は${gen.value.trim() || '　　　'}、そのうち${uchi.value.trim() || '　　　'}万円。`); KS.utsusu(bun, D.utsusu).then(() => { const m = D.utsusu.textContent; D.utsusu.textContent = 'コピーしました'; setTimeout(() => { D.utsusu.textContent = m; }, 1800); }, () => {}); });
   erabu(R[1]); keisan(false);
 }
 
@@ -159,6 +163,7 @@ function dougu() {
   A.forEach((a, i) => { const k = $('i', a), b = $('b', a), p = a.parentNode.querySelector('p'); if (k) k.id = 'n-kagi' + i; b.id = 'n-dai' + i; p.id = 'n-soe' + i; a.setAttribute('aria-labelledby', (k && /\d/.test(k.textContent) ? k.id + ' ' : '') + b.id); a.setAttribute('aria-describedby', p.id); });
   n.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' || semai()) return; const x = d.elementFromPoint(e.clientX, e.clientY), a = x && x.closest('.n li a'), moto = e.target.closest && e.target.closest('.n li a'); if (a && moto && (a !== moto || suberu)) { suberu = true; miseru(a, true); } });
   for (const k of ['pointerup', 'pointercancel']) n.addEventListener(k, () => { suberu = false; });
+  KH.kasaneru($('.n-mado'), A.map(a => { const q = d.createElement('div'), x = q.appendChild(d.createElement('p')), y = q.appendChild(d.createElement('p')); x.className = 'n-dai'; x.innerHTML = $('b', a).innerHTML; y.className = 'n-soe'; y.textContent = a.parentNode.querySelector('p').textContent; return q; }));
   dai.id = 'n-mado-dai'; miseru($('.n1 a'), false);
 }
 
@@ -170,4 +175,4 @@ const ran = () => $$('#main input').map(e => [e.id, e.value]);
 if (window.claude?.hot?.snapshot) window.claude.hot.snapshot(() => ({ ran: ran() }));
 const start = st => { (st?.ran || []).forEach(([id, v]) => { const e = d.getElementById(id); if (e) e.value = v; }); hajimeru(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
-void DAI; void KH;
+void DAI;

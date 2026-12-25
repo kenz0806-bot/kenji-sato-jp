@@ -10,7 +10,7 @@
   // ページの切り替わりは、止める設定のときは出さない
   addEventListener('pagereveal', function (e) { if (e.viewTransition && !KS.ugoki()) e.viewTransition.skipTransition(); });
 
-  // ── 頭：下へ読み進めると縮む。縮むと中身が 24px 上がるので、戻る境目は、縮む境目より上に置く（同じ高さだと、伸び縮みをくり返す）
+  // ── 頭：下へ読み進めると縮む。縮んだ分は css が帯の下の間で埋めるので、中身は動かない。戻る境目は、縮む境目より上に置く（同じ高さだと、伸び縮みをくり返す）
   var atama = $('[data-atama]'), na = $('.at-na'), chiisai = null;
   function chijimu() {
     var c = scrollY > (chiisai ? 100 : 140); if (!atama || c === chiisai) return; chiisai = c;
@@ -60,6 +60,8 @@
   };
 
   // ── 印字：画面に入った瞬間に、一度だけ上から出る。入る前も読める状態のまま
+  // 触れるたびに文が替わる窓に、入る文を全部、見えない形で重ねておく。窓の高さがいつもいちばん長い文に合うので、下の鍵が、指の下で動かない
+  KH.kasaneru = function (mado, L) { L.forEach(function (x) { x.classList.add('tame'); x.setAttribute('aria-hidden', 'true'); mado.appendChild(x); }); };
   KH.insatsu = function (els) {
     if (!('IntersectionObserver' in window)) return;
     var o = new IntersectionObserver(function (E) { E.forEach(function (x) { if (!x.isIntersecting) return; o.unobserve(x.target); if (ugoku()) { x.target.classList.add('is-utsu'); x.target.addEventListener('animationend', function f(e) { if (e.target !== x.target) return; x.target.classList.remove('is-utsu'); x.target.removeEventListener('animationend', f); }); } }); });
@@ -69,15 +71,6 @@
   // ── 表：見出しを鍵にして、押した列を濃くする
   KH.hyou = function (h) {
     var t = $('table', h), M = $$('thead th', h); if (!t || !M.length) return;
-    M.forEach(function (th, i) {
-      if ($('a,button', th)) return; var b = d.createElement('button'); b.type = 'button'; b.className = 'hy-kagi'; b.setAttribute('aria-pressed', 'false');
-      while (th.firstChild) b.appendChild(th.firstChild); th.appendChild(b);
-      b.addEventListener('click', function () {
-        var on = b.getAttribute('aria-pressed') !== 'true';
-        $$('.hy-kagi', h).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); $$('.is-koi', h).forEach(function (x) { x.classList.remove('is-koi'); });
-        b.setAttribute('aria-pressed', String(on)); if (on) $$('tbody tr', t).forEach(function (r) { if (r.children[i]) r.children[i].classList.add('is-koi'); });
-      });
-    });
     function hakaru() { h.classList.remove('is-osamaru'); if (h.scrollWidth <= h.clientWidth + 2) h.classList.add('is-osamaru'); }
     hakaru(); addEventListener('resize', hakaru); if (d.fonts) d.fonts.ready.then(hakaru);
   };
