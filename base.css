@@ -1065,3 +1065,4 @@ html:not(.js) .top .menu { display: none; }
 :root[data-ex] .ex-mk circle{ transform: none !important; }
 :root[data-ex] .ex-light{ opacity: .55; transform: translateX(18%); }}
 @media print{.ex-mk,.ex-light,.ex-dup{ display: none !important; }}
+@media print{ a[target="_blank"]:not(.ln)::after, a[target="_blank"]:not(.ln) > .nw:last-child::after{ content: none !important; display: none !important; } }

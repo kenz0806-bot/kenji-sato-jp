@@ -1,0 +1,105 @@
+/* 切り下げる額。帯の長さは、金額に比例 */
+main#main figure.kasane.zu1 {margin:64px 0 0;width:min(100%,360px)}
+main#main .kasane.zu1 svg {display:block;width:112.5%;max-width:none;margin-left:-6.25%;height:auto;font-family:var(--sans);color:var(--fg);letter-spacing:normal;overflow:visible}
+main#main .kasane.zu1 figcaption {margin:0;font:500 .8125rem/1.8 var(--sans);letter-spacing:.03em;color:var(--fg2)}
+main#main .kasane.zu1 figcaption .nb {display:inline-block}
+main#main .kasane.zu1 figcaption p {margin:0;font:inherit;letter-spacing:inherit;color:inherit}
+main#main .kasane .obi {transform-box:fill-box;transform-origin:left center}
+main#main .kasane .sa {opacity:1}
+main#main .kasane.wait svg:not(.seen) .obi {transform:scaleX(0)}
+main#main .kasane.wait svg:not(.seen) .sa {opacity:0}
+main#main .kasane.wait svg.seen .zen {transition:transform 1.6s cubic-bezier(.4,0,.2,1) .4s}
+main#main .kasane.wait svg.seen .gigi {transition:transform 1.4s cubic-bezier(.4,0,.2,1) 1.5s}
+main#main .kasane.wait svg.seen .chu {transition:transform .8s ease 2.8s}
+main#main .kasane.wait svg.seen .sa {transition:opacity .6s ease 3.2s}
+main#main .doc>.blk2:first-child {padding-top:var(--ys)!important}
+@media (max-width:700px) {main#main figure.kasane.zu1 {margin-top:48px}}
+/* 4つの理由 */
+:root[data-jt] main.yh#main .bd2 .riyu {margin:24px 0 0;padding:0}
+:root[data-jt] main.yh#main .bd2 .riyu>div {padding:18px 0;border-top:1px solid var(--line2)}
+:root[data-jt] main.yh#main .bd2 .riyu>div:last-child {border-bottom:1px solid var(--line2)}
+:root[data-jt] main.yh#main .bd2 .riyu dt {font:500 1rem/1.7 var(--j-sans);letter-spacing:.03em;color:var(--fg)}
+:root[data-jt] main.yh#main .bd2 .riyu dd {margin:6px 0 0;font:400 .9375rem/1.9 var(--j-sans) !important;letter-spacing:.02em !important;color:var(--fg1)}
+:root[data-jt] main.yh#main .bd2 .riyu+.p-src {margin-top:16px}
+:root[data-jt] main.yh#main .bd2 .riyu+.p-src+.pp {margin-top:36px}
+main#main .guide-detail>div>dl.rw2+p {margin-top:36px}
+:root[data-jt] main.yh#main .bd2 .guide-detail {margin-top:40px !important}
+:root[data-jt] main.yh#main .bd2 .guide-detail:not(.genbun)+.guide-detail:not(.genbun) {margin-top:0 !important}
+:root[data-jt] main.yh#main section.blk2 .bd2 .guide-detail>div>dl.rw2:first-child {margin-top:0 !important}
+:root[data-jt] main.yh#main section.blk2 .bd2 .guide-detail>div>dl.rw2:first-child>div:first-child {padding-top:8px !important;border-top:0 !important}
+@media print {main#main figure.kasane.zu1 {break-inside:avoid;width:345px;margin-top:32px} main#main .guide-detail {break-inside:auto} main#main .guide-detail>summary,main#main .guide-detail h3 {break-after:avoid} main#main .riyu>div,main#main .guide-detail dl>div,main#main .guide-detail p {break-inside:avoid} main#main .guide-detail p:has(+ .p-src) {break-after:avoid} main#main .bd2 .pp p:has(+ .p-src) {break-after:avoid} main#main .bd2 .p-src {break-before:avoid;break-inside:avoid}}
+/* 原文の抜粋：出典の続きとして、押すとその場で開く。左端は、出典の名前の列にそろえる */
+:root[data-jt] main.yh#main .bd2 .guide-detail.genbun {margin:0 !important;padding-left:calc(var(--j-t)*2.2 + var(--j-n)*.9);border:0}
+:root[data-jt] main.yh#main .bd2 .genbun>summary {display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0;margin:0}
+:root[data-jt] main.yh#main .bd2 .genbun>summary>span {font:400 var(--j-n)/1.7 var(--j-sans) !important;letter-spacing:.03em !important;color:var(--fg1) !important;text-decoration:underline 1px var(--fg3);text-underline-offset:.45em}
+:root[data-jt] main.yh#main .bd2 .genbun>summary:is(:hover,:focus-visible,:active) {text-decoration:none}
+:root[data-jt] main.yh#main .bd2 .genbun>summary:is(:hover,:focus-visible,:active)>span {text-decoration-color:currentColor}
+:root[data-jt] main.yh#main .bd2 .guide-detail .sd+.sd {margin-left:0}
+:root[data-jt] main.yh#main .bd2 .genbun>summary::after {position:static;font:400 1rem/1 var(--j-sans)}
+:root[data-jt] main.yh#main .bd2 .genbun>div {padding:8px 0 16px}
+:root[data-jt] main.yh#main .bd2 .genbun .nk+.nk {margin-top:40px}
+:root[data-jt] main.yh#main .bd2 .genbun .sd+.sd {margin-top:10px}
+:root[data-jt] main.yh#main .bd2 .genbun .nk .p-src {margin-top:10px !important}
+:root[data-jt] main.yh#main .bd2 .genbun .nk .nk-m+.p-src {margin-top:4px !important}
+:root[data-jt] main.yh#main .bd2 .genbun .nk .nk-d+.p-src {margin-top:16px !important}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-m {font:500 .875rem/1.7 var(--j-sans);letter-spacing:.04em;color:var(--fg)}
+:root[data-jt] main.yh#main .bd2 .genbun blockquote {margin:8px 0 0;padding:0;border:0}
+:root[data-jt] main.yh#main .bd2 .genbun blockquote p {margin:0 !important;font-size:15px !important;line-height:1.95 !important}
+:root[data-jt] main.yh#main .bd2 .genbun blockquote .nb {display:inline}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-d {margin:12px 0 0 !important;padding:0;border:0}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-d>div {display:grid;grid-template-columns:3.4em minmax(0,1fr);row-gap:12px;padding:0;border:0}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-d>div+div {margin-top:20px}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-d dt {grid-column:1;font:500 .875rem/1.7 var(--j-sans);letter-spacing:.04em;color:var(--fg)}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-d dd {grid-column:2;margin:0;font:400 .875rem/1.7 var(--j-sans) !important;letter-spacing:.03em !important;color:var(--fg1) !important}
+:root[data-jt] main.yh#main .bd2 .genbun .nk-d dd b {display:block;font-weight:500;color:var(--fg)}
+:root[data-jt] main.yh#main .bd2 .genbun+.guide-detail {margin-top:28px !important}
+@media print {:root[data-jt] main.yh#main .bd2 .guide-detail.genbun {break-inside:auto} :root[data-jt] main.yh#main .bd2 .genbun:not([open]) {display:none !important} :root[data-jt] main.yh#main .bd2 .genbun .nk {break-inside:avoid} :root[data-jt] main.yh#main .bd2 .genbun>summary {display:block;min-height:0;break-after:avoid}}
+/* 開く欄の中でも、出典のあとに続く文は、上を空ける（出典がどちらの文のものか分かるように） */
+:root[data-jt] main.yh#main .bd2 .guide-detail>div>.p-src+p {margin-top:32px !important}
+
+/* 年齢表の図 */
+main#main .nenreizu .ko {fill:var(--fg1)}
+/* 濃い所（3か月を超えた分）が見えてから、引当金の帯が伸びる */
+main#main .nenreizu.wait svg:not(.seen) .furu {opacity:0}
+main#main .nenreizu.wait svg.seen .furu {transition:opacity .6s ease 1.9s}
+main#main .nenreizu.wait svg.seen .gigi {transition-delay:2.4s}
+main#main .nenreizu.wait svg.seen .chu {transition-delay:3.7s}
+main#main .nenreizu.wait svg.seen .sa {transition-delay:4.2s}
+/* いまの1行と、書き足す4つ */
+:root[data-jt] main.yh#main .bd2 .riyu.ichi {margin-top:20px}
+:root[data-jt] main.yh#main .bd2 .riyu.ichi dt {font-size:.875rem;color:var(--fg2)}
+:root[data-jt] main.yh#main .bd2 .riyu.ichi dd {margin-top:2px;font:400 1.0625rem/1.9 var(--min) !important;color:var(--fg)}
+:root[data-jt] main.yh#main .bd2 .riyu.ichi+.pp {margin-top:28px}
+:root[data-jt] main.yh#main .bd2 .riyu+.pp {margin-top:28px}
+:root[data-jt] main.yh#main .bd2 .riyu+.pp+.p-src {margin-top:16px}
+/* 一覧のすぐ下に欄が続く所は、線を1本にまとめる */
+:root[data-jt] main.yh#main .bd2 .riyu:has(+ .guide-detail)>div:last-child {padding-bottom:28px;border-bottom:0}
+:root[data-jt] main.yh#main .bd2 .riyu+.guide-detail {margin-top:0 !important}
+/* 実施基準の原文 */
+:root[data-jt] main.yh#main .bd2 .gen2 .nk {margin-top:32px}
+:root[data-jt] main.yh#main .bd2 .gen2 .nk+.nk {margin-top:36px}
+:root[data-jt] main.yh#main .bd2 .gen2 .nk-m {margin:0 !important;font:500 .9375rem/1.7 var(--j-sans) !important;letter-spacing:.03em !important;color:var(--fg) !important}
+:root[data-jt] main.yh#main .bd2 .gen2 blockquote {margin:8px 0 0;padding:0;border:0}
+:root[data-jt] main.yh#main .bd2 .gen2 blockquote p {margin:0 !important;font-size:15px !important;line-height:1.95 !important}
+:root[data-jt] main.yh#main .bd2 .gen2 blockquote .nb {display:inline}
+:root[data-jt] main.yh#main .bd2 .gen2 .nk .p-src {margin-top:10px !important}
+/* 1行の表（欄の名前と中身を、線で区切って並べる） */
+:root[data-jt] main.yh#main .bd2 .gyou {margin:20px 0 0;padding:0;border-top:1px solid var(--line2)}
+:root[data-jt] main.yh#main .bd2 .gyou>div {margin:0;padding:12px 0 13px;border-bottom:1px solid var(--line2)}
+:root[data-jt] main.yh#main .bd2 .gyou dt {margin:0;font:500 .875rem/1.8 var(--j-sans);letter-spacing:.03em;color:var(--fg2)}
+:root[data-jt] main.yh#main .bd2 .gyou dd {margin:1px 0 0;font:400 .9375rem/1.9 var(--j-sans) !important;letter-spacing:.02em !important;color:var(--fg1)}
+:root[data-jt] main.yh#main .bd2 .gyou+.p-src {margin-top:20px}
+:root[data-jt] main.yh#main .bd2 .guide-detail>div>p+.p-src {margin-top:12px}
+:root[data-jt] main.yh#main .bd2 .gyou:last-child>div:last-child {border-bottom:0;padding-bottom:0}
+@media (min-width:640px) {:root[data-jt] main.yh#main .bd2 .gyou>div {display:grid;grid-template-columns:12em 1fr;gap:0 24px;align-items:baseline} :root[data-jt] main.yh#main .bd2 .gyou dd {margin:0}}
+@media print {main#main .gyou>div {break-inside:avoid}}
+/* 年齢表の計算 */
+:root[data-jt] main.yh#main .bd2 .nenrei {width:100%;border-collapse:separate;border-spacing:0;margin:0 0 20px}
+:root[data-jt] main.yh#main .bd2 .nenrei th,:root[data-jt] main.yh#main .bd2 .nenrei td {padding:11px 0;border-bottom:1px solid var(--line2);font:400 .9375rem/1.6 var(--j-sans);letter-spacing:.02em;color:var(--fg1);text-align:left;vertical-align:baseline}
+:root[data-jt] main.yh#main .bd2 .nenrei thead th {font-weight:500;font-size:.875rem;color:var(--fg)}
+:root[data-jt] main.yh#main .bd2 .nenrei td,:root[data-jt] main.yh#main .bd2 .nenrei thead th+th {text-align:right;padding-left:14px;font-variant-numeric:tabular-nums}
+:root[data-jt] main.yh#main .bd2 .nenrei th {word-break:keep-all}
+:root[data-jt] main.yh#main .bd2 .nenrei td {white-space:nowrap}
+:root[data-jt] main.yh#main .bd2 .nenrei .kei th,:root[data-jt] main.yh#main .bd2 .nenrei .kei td {font-weight:500;color:var(--fg)}
+@media (max-width:359px) {:root[data-jt] main.yh#main .bd2 .nenrei th,:root[data-jt] main.yh#main .bd2 .nenrei td,:root[data-jt] main.yh#main .bd2 .nenrei thead th {font-size:.8125rem;letter-spacing:0} :root[data-jt] main.yh#main .bd2 .nenrei td,:root[data-jt] main.yh#main .bd2 .nenrei thead th+th {padding-left:8px}}
+@media print {main#main .nenrei {break-inside:avoid}}
