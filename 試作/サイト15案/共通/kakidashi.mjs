@@ -245,7 +245,8 @@ async function main() {
       continue;
     }
     let naka, ue, naka2, shita; try { naka = (kata.page ? kata.page(p, H) : null) ?? H.main(p); ue = bubun.atama ? naosu(bubun.atama(p, H)) : ''; naka2 = bubun.menyu ? naosu(bubun.menyu(p, H)) : ''; shita = bubun.ashi ? naosu(bubun.ashi(p, H)) : ''; } catch (e) { dame.push(`${n}：${decodeURIComponent(e.stack.split('\n').slice(0, 3).join(' ').replace(/file:\/\/\S*\//g, '')).slice(0, 260)}`); continue; }
-    const t = `<!DOCTYPE html>\n<html${zokusei(p, an)}>\n<head>\n${head(p, an, H, css, js)}\n</head>\n<body>\n<a class="skip" href="#main">本文へ</a>\n<span id="top"></span>\n${ue}\n<main id="main" class="m m-${p.shurui}">\n${naosu(naka)}\n</main>\n${naka2}\n${shita}\n<script>0</script>\n</body>\n</html>\n`;
+    const iro = kata.an ? { ...an, ...(typeof kata.an === 'function' ? kata.an(p) : kata.an) } : an;   // 地の色などを、ページごとに変えたい案だけ
+    const t = `<!DOCTYPE html>\n<html${zokusei(p, an)}>\n<head>\n${head(p, iro, H, css, js)}\n</head>\n<body>\n<a class="skip" href="#main">本文へ</a>\n<span id="top"></span>\n${ue}\n<main id="main" class="m m-${p.shurui}">\n${naosu(naka)}\n</main>\n${naka2}\n${shita}\n<script>0</script>\n</body>\n</html>\n`;
     fs.writeFileSync(path.join(dir, n + '.html'), iikae(fudaToji(namae(orenai(zuIreru(hondanaIreru(rogoIreru(t, dir), dir, n), anCss, an.no)))))); kaita++;
   }
   // 担当への知らせ：全ページの土台（kihon.css）に、見た目がまだ無い既定の部品
