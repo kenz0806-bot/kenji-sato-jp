@@ -48,20 +48,41 @@
   }
   (function () {
     if (!window.CSS || !window.Intl || !Intl.Segmenter || CSS.supports('word-break', 'auto-phrase')) return;
-    var S = new Intl.Segmenter('ja', { granularity: 'word' }), w = d.createTreeWalker(d.body, 4), L = [], t, e, c, o, k, haba, tate = Math.min(1, Math.min(screen.width, screen.height) / innerWidth);
-    while ((t = w.nextNode())) {
-      if (t.data.trim().length < 5 || !/[ぁ-んァ-ヶ一-龠]/.test(t.data)) continue;
-      e = t.parentElement; c = getComputedStyle(e);
-      if (c.getPropertyValue('--bun').trim() !== '1' || c.wordBreak !== 'normal' || c.whiteSpace === 'nowrap' || c.writingMode !== 'horizontal-tb' || e.closest('svg,textarea,select,script,style,noscript,o-n,[data-ks-tomeru]')) continue;
-      for (o = e; o.parentElement && /^(inline|contents)$/.test((k = getComputedStyle(o)).display);) o = o.parentElement;
-      haba = o.clientWidth - parseFloat(k.paddingLeft) - parseFloat(k.paddingRight) || innerWidth * .8;
-      L.push([t, haba * .72 * tate / parseFloat(c.fontSize)]);
+    var S = new Intl.Segmenter('ja', { granularity: 'word' }), tate = Math.min(1, Math.min(screen.width, screen.height) / innerWidth);
+    function ji(n) { if (n.nodeType === 3) return [n]; var w = d.createTreeWalker(n, 4), T = [], t; while ((t = w.nextNode())) T.push(t); return T; }
+    function tsutsumu(T) {
+      var L = [], c, o, k, haba;
+      T.forEach(function (t) {
+        if (t.data.trim().length < 2 || !/[ぁ-んァ-ヶ一-龠]/.test(t.data)) return;
+        var e = t.parentElement; if (!e || !e.isConnected) return; c = getComputedStyle(e);
+        if (c.getPropertyValue('--bun').trim() !== '1' || c.wordBreak !== 'normal' || c.whiteSpace === 'nowrap' || c.writingMode !== 'horizontal-tb' || e.closest('svg,textarea,select,script,style,noscript,[data-ks-tomeru]')) return;
+        for (o = e; o.parentElement && /^(inline|contents)$/.test((k = getComputedStyle(o)).display);) o = o.parentElement;
+        haba = (o.clientWidth || innerWidth * .8) - parseFloat(k.paddingLeft) - parseFloat(k.paddingRight);   // 閉じている欄は幅が分からないので、画面の幅から見込む
+        if (o.clientWidth && haba < 14 * parseFloat(c.fontSize) && /pretty/.test(k.textWrapStyle || k.textWrap)) o.style.textWrap = 'wrap';   // せまい欄で、1語ごとに折れるのを避ける
+        L.push([t, Math.max(haba * .72 * tate / parseFloat(c.fontSize), e.closest('td,th') ? 8 : 0), /flex|grid/.test(k.display)]);   // 表の欄は、中の言葉に合わせて広がる
+      });
+      L.forEach(function (x) {
+        var t = x[0], N = [], mae = fuda(t.previousSibling), ato = fuda(t.nextSibling), f = d.createDocumentFragment(), n;
+        wakeru(S, t.data, x[1]).forEach(function (b) {
+          (b.length > x[1] * 1.28 ? b.replace(/て(?=い[るたま])|[くすうるむぶぐぬつ](?=もの|こと|ため)/g, '$&\n').split('\n') : [b]).forEach(function (b) { if (!b.trim() || b.length > x[1] * 1.28) n = d.createTextNode(b); else (n = d.createElement('o-n')).textContent = b; N.push(f.appendChild(n)); });
+        });
+        var hito = mae && !x[2] && tsuzuki(mae.textContent, t.data), futa = ato && !x[2] && tsuzuki(t.data, ato.textContent);
+        t.parentNode.replaceChild(f, t);
+        if (hito) hitotsu(mae, N[0], x[1]); if (futa) hitotsu(N[N.length - 1], ato, x[1]);
+      });
     }
-    L.forEach(function (x) {
-      var f = d.createDocumentFragment();
-      wakeru(S, x[0].data, x[1]).forEach(function (b) { if (!b.trim() || b.length > x[1] * 1.28) f.appendChild(d.createTextNode(b)); else f.appendChild(d.createElement('o-n')).textContent = b; });
-      x[0].parentNode.replaceChild(f, x[0]);
+    // すでにある「折らない札」の、すぐ前と後ろの字。言葉の途中で札が切れている時は、同じ行に置く
+    function fuda(e) { if (!e || !/^(O-N|SPAN)$/.test(e.nodeName)) return null; var c = getComputedStyle(e); return c.whiteSpace === 'nowrap' && /^(inline|contents)$/.test(c.display) ? e : null; }
+    function tsuzuki(a, b) { var n = 0; return !/\s$/.test(a) && !/^\s/.test(b) && !wakeru(S, a + b, 99).some(function (x) { return (n += x.length) === a.length; }); }
+    function hitotsu(a, b, naga) { if (!b.textContent.trim() || a.parentNode !== b.parentNode || a.textContent.length + b.textContent.length > naga * 1.28) return; var o = d.createElement('o-m'); o.style.whiteSpace = 'nowrap'; a.parentNode.insertBefore(o, a); o.appendChild(a); o.appendChild(b); }
+    tsutsumu(ji(d.body));
+    // 押したあとに差し替わった文も、同じように包む
+    if (!window.MutationObserver) return;
+    var mi = new MutationObserver(function (A) {
+      var T = []; A.forEach(function (x) { (x.type === 'characterData' ? [x.target] : [].slice.call(x.addedNodes)).forEach(function (n) { if (n.nodeType === 1 || n.nodeType === 3) ji(n).forEach(function (t) { if (T.indexOf(t) < 0) T.push(t); }); }); });
+      tsutsumu(T); mi.takeRecords();
     });
+    mi.observe(d.body, { childList: true, characterData: true, subtree: true });
   })();
 
   // ── 動きを止める ────────────────────────────
@@ -248,14 +269,14 @@
       var a = d.createElement('a'); a.href = '#mailAlternative'; a.textContent = f; msg.textContent = ''; msg.append(t.slice(0, i), a, t.slice(i + f.length));
     }
     // 文例：空か、入れたままの文例なら入れかえる。書きかけの文があるときは残して、末尾に加えるボタンを出す
-    var keshi = form.querySelector('#clearExample'), tasu = form.querySelector('#appendExample'), kouho = null;
+    var keshi = form.querySelector('#clearExample'), tasu = form.querySelector('#appendExample'), tasuNa = tasu ? tasu.textContent : '', kouho = null;
     function osu(k) { rei = k; form.querySelectorAll('[data-ask]').forEach(function (b) { var on = b.getAttribute('data-ask') === k; b.setAttribute('aria-pressed', String(on)); if (on && b.closest('li')) b.closest('li').hidden = false; }); if (keshi) keshi.hidden = !k; }
-    function ireru(bun, k) { el.message.value = bun; reiBun = k ? bun : ''; toki('f:message', bun); toki('f:rei', k || null); osu(k || null); if (tasu) tasu.hidden = true; if (el.message.getAttribute('aria-invalid') === 'true') miru('message'); kawatta(); }
+    function ireru(bun, k, kara) { el.message.value = bun; reiBun = k ? bun : ''; toki('f:message', bun); toki('f:rei', k || null); toki('f:iri', kara ? bun : null); osu(k || null); if (tasu) tasu.hidden = true; if (el.message.getAttribute('aria-invalid') === 'true') miru('message'); kawatta(); }
     function erabu(k) {
       if (okurichuu) return Promise.resolve(); return KS.bunrei().then(function (B) {
         var r = B.filter(function (x) { return x.k === 'ask-' + k; })[0]; if (!r) return; var ima = el.message.value;
-        if (!ima.trim() || ima === reiBun) { ireru(r.b, k); if (o.haitta) o.haitta({ bun: r.b, midashi: r.m, dokokara: 'bunrei' }); }
-        else { kouho = { k: k, b: r.b }; osu(k); if (keshi) keshi.hidden = true; if (tasu) tasu.hidden = ima.indexOf(r.b) >= 0; }
+        if (!ima.trim() || ima === reiBun) { ireru(r.b, k, true); if (o.haitta) o.haitta({ bun: r.b, midashi: r.m, dokokara: 'bunrei' }); }
+        else { kouho = { k: k, b: r.b }; osu(k); if (keshi) keshi.hidden = true; if (tasu) { tasu.textContent = tasuNa; tasu.hidden = ima.indexOf(r.b) >= 0; } }
       });
     }
     form.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-ask]'); if (b && form.contains(b)) erabu(b.getAttribute('data-ask')); });
@@ -264,7 +285,7 @@
     Object.keys(el).forEach(function (k) {
       if (!el[k]) return; var mae = toki('f:' + k); if (mae && !el[k].value) el[k].value = mae;
       function naoshi(ev) { if (!ev.isComposing && (el[k].getAttribute('aria-invalid') === 'true' || koeta(k, el[k].value))) { sawatta[k] = 1; miru(k); } }
-      el[k].addEventListener('input', function (ev) { toki('f:' + k, el[k].value); if (k === 'message' && el[k].value !== reiBun) { reiBun = ''; if (keshi) keshi.hidden = true; } naoshi(ev); form.removeAttribute('data-okurenai'); kawatta(); });
+      el[k].addEventListener('input', function (ev) { toki('f:' + k, el[k].value); if (k === 'message' && el[k].value !== reiBun) { reiBun = ''; if (keshi) keshi.hidden = true; } if (k === 'message' && el[k].value !== toki('f:iri')) { toki('f:iri', null); toki('f:rei', null); } naoshi(ev); form.removeAttribute('data-okurenai'); kawatta(); });
       el[k].addEventListener('compositionend', naoshi);
       el[k].addEventListener('blur', function () { if (k === 'email') { var v = totonoeru(el[k].value); if (v !== el[k].value) { el[k].value = v; toki('f:' + k, v); } } if (el[k].value) sawatta[k] = 1; miru(k); });
     });
@@ -288,7 +309,7 @@
       iu(t, true); var x = k && el[k] || btn; if (x) x.focus({ preventScroll: true }); (k && el[k] || msg || form).scrollIntoView({ behavior: KS.ugoki() ? 'smooth' : 'auto', block: 'center' }); if (o.okurenai) o.okurenai(t, k ? el[k] : null);
     }
     function todoita() {
-      if (msg) msg.textContent = ''; ireta.atai = atai(); Object.keys(el).forEach(function (k) { toki('f:' + k, null); }); toki('okuru', null); toki('f:rei', null); form.removeAttribute('data-okurenai');
+      if (msg) msg.textContent = ''; ireta.atai = atai(); Object.keys(el).forEach(function (k) { toki('f:' + k, null); }); toki('okuru', null); toki('f:rei', null); toki('f:iri', null); form.removeAttribute('data-okurenai');
       if (o.okutta && o.okutta(ireta.atai) === false) return;
       var s = d.getElementById('askDone'); if (s) { form.hidden = true; s.hidden = false; s.focus(); s.scrollIntoView({ block: 'center' }); }
     }
@@ -337,6 +358,7 @@
     });
     try { if (history.state && history.state.askPending === true) { fumei = true; iu('送信結果を確認できなかったお問い合わせは、すでに届いている可能性があります。' + MAIL, true); } } catch (x) { /* 使えなくても書ける */ }
 
+    [].forEach.call(d.querySelectorAll('a[href="#form"]'), function (a) { var t = a.querySelector('.s-dai') || a; if (t.textContent.trim() === 'メールアドレスを確認する') t.textContent = '相談内容を入力する'; });   // 欄が使える時は、いまのサイトと同じく、行の文を替える
     var ko = d.getElementById('copyAddr'), ad = d.getElementById('addr');
     if (ko && ad) { ko.hidden = false; var moto = ko.textContent; ko.addEventListener('click', function () { KS.utsusu(ad.textContent.trim(), ad).then(function () { ko.textContent = 'コピーしました'; }, function () { ko.textContent = 'コピーできませんでした'; }).then(function () { setTimeout(function () { ko.textContent = moto; }, 2200); }); }); }
     // このページの中のリンクで文例が選ばれたとき（#ask-close など）と、「お問い合わせ」をもう一度押したとき：書きかけを残したまま、欄へ
@@ -346,9 +368,15 @@
       if (ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return; var a = ev.target.closest && ev.target.closest('a[href="contact.html"],a[href="contact.html#form"],a[href="#form"]');
       if (!a || a.target || koko !== 'contact' || a.closest('#consultChoices')) return; ev.preventDefault(); setTimeout(ranHe, 0);
     });
+    // ほかのページで選んだ文・書いたひと言を受け取る。渡された文のままなら、新しい文に入れかえる。自分で書いた文があれば残して、「末尾に加える」を出す
     KS.uketoru().then(function (u) {
-      if (u && el.message && (!el.message.value || u.dokokara === 'bunrei')) { var k = u.dokokara === 'bunrei' ? decodeURIComponent(location.hash).slice(5) : null; if (!el.message.value || el.message.value === toki('okuru') || toki('f:rei')) { ireru(u.bun, k); if (o.haitta) o.haitta(u); } }
-      kawatta();
+      var ima = el.message ? el.message.value : '', iri = toki('f:iri'), k = u && u.dokokara === 'bunrei' ? decodeURIComponent(location.hash).slice(5) : null, nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (ima && ima === iri && toki('f:rei')) { reiBun = ima; osu(toki('f:rei')); }
+      if (u && el.message && !(ima.trim() && nav && nav.type !== 'navigate')) {
+        if (!ima.trim() || ima === iri) { ireru(u.bun, k, true); if (o.haitta) o.haitta(u); }
+        else if (tasu && ima.indexOf(u.bun) < 0) { kouho = { k: k, b: u.bun }; var a = u.bun.split('\n')[0]; tasu.textContent = '「' + (a.length > 15 ? a.slice(0, 14) + '…' : a.replace(/[。、]$/, '')) + '」を末尾に加える'; tasu.hidden = false; }
+      }
+      toki('okuru', null); kawatta();
     }, kawatta);
     form.__ks = { o: o, kaeri: { el: el, atai: atai, soroi: soroi, ireru: ireru, miru: miru, erabu: erabu } }; return form.__ks.kaeri;
   };
@@ -357,7 +385,7 @@
 
   // ── 閉じた所への飛び先・印刷・更新 ─────────────────────
   KS.hiraku = function (el) { for (var x = el; x; x = x.parentElement) if (x.tagName === 'DETAILS') x.open = true; };
-  function tobisaki() { var h = decodeURIComponent((location.hash || '').slice(1)); if (!h) return; var el = d.getElementById(h); if (!el) return; var toji = el.closest('details:not([open])'); KS.hiraku(el); if (toji) el.scrollIntoView(); shiraseru('ks:tobisaki', el); }
+  function tobisaki() { var h = decodeURIComponent((location.hash || '').slice(1)); if (!h) return; var el = h === 'examples' && d.getElementById('consultChoices') || d.getElementById(h); if (!el) return; var toji = el.closest('details:not([open])'); KS.hiraku(el); if (toji) el.scrollIntoView(); shiraseru('ks:tobisaki', el); }
   addEventListener('hashchange', tobisaki);
   var tojita = [];
   addEventListener('beforeprint', function () { tojita = [].slice.call(d.querySelectorAll('details:not([open])')); tojita.forEach(function (x) { x.open = true; }); });

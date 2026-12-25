@@ -94,7 +94,7 @@
       if (on) { M.scrollTop = 0; setTimeout(() => (matchMedia('(hover:hover)').matches ? ran : $('.toji', M)).focus({ preventScroll: true }), 40); } else akeru.focus({ preventScroll: true });
     };
     akeru.addEventListener('click', () => hiraki(true)); $('.toji', M).addEventListener('click', () => hiraki(false));
-    addEventListener('keydown', e => { if (e.key === 'Escape' && R.classList.contains('menyu-ake')) { if (ran.value) { ran.value = ''; sagasu(); } else hiraki(false); } });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !e.isComposing && R.classList.contains('menyu-ake')) { if (ran.value) { ran.value = ''; sagasu(); } else hiraki(false); } });
     addEventListener('pageshow', () => hiraki(false));
     M.addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.pathname === location.pathname) { hiraki(false); } });
     // 矢印キーで升を渡る

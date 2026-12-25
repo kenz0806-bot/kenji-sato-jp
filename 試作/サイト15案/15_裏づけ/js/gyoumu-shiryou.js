@@ -17,7 +17,7 @@
 
   // 分かったことと、まだのことを分ける
   if (E = D('wakeru')) { const E1 = E, B = $$('.shirushi', E1), b0 = $('.tobira', E1).dataset.okuru;
-    B.forEach(b => b.addEventListener('click', () => { osu(b); $('[data-ko]', b).textContent = on(b) ? '確認できた事実' : 'まだ確かめていないこと'; const na = x => esc($('span', x).firstChild.textContent), F = B.filter(on).map(na), M = B.filter(x => !on(x)).map(na), ya = on(B[2]);
+    B.forEach(b => b.addEventListener('click', () => { osu(b); $('[data-ko]', b).textContent = on(b) ? '確認できた事実' : 'まだ確かめていないこと'; const na = x => esc([...$('span', x).childNodes].filter(y => y.nodeName !== 'SMALL').map(y => y.textContent).join('').trim()), F = B.filter(on).map(na), M = B.filter(x => !on(x)).map(na), ya = on(B[2]);
       kotae(E1, ya ? `<p class="kotae-ue">もう一度、記録にあたります</p><h3 class="m3">それだけでは、いえません</h3><p>それだけで、承認を受けずに変更したとはいえません。承認の記録が、ほかの資料にないかを確かめます。</p><p class="kotae-shita">${okuri(b0)}</p>` : `<div class="utsusu-moto"><h3 class="kotae-ue">確認できた事実</h3><ul class="nokoru">${F.map(x => `<li>${x}</li>`).join('') || '<li>まだありません</li>'}</ul><p class="kotae-ue">次に整理すること</p><p>いつ単価が変わり、どの取引にその単価が使われたか。どの資料で承認の有無を確かめられるか。</p></div><p class="kotae-shita">${okuri(b0)}${utsusu}</p>`); })); }
 
   // 明細の照合：同じ番号が、両側で1組ずつ合っていく。片方にだけ載っている1件が残る

@@ -50,7 +50,7 @@ small{font-size:var(--j6)}
 .masu{display:block;flex:none;width:18px;height:18px;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transition:transform var(--t2) var(--okiru)}
 .g-no{font-size:.82em;margin-right:.7em;font-weight:500}
 .ln{font-weight:700}
-main :is(p,dd,dt,td,.b-ul>li)>a:only-child:not([class]),.ln{border-block:10px solid transparent;background-clip:padding-box}
+main :is(p,dd,dt,td,.b-ul>li)>a:only-of-type:not([class]),.ln{border-block:10px solid transparent;background-clip:padding-box}
 :is(.m3,.m4,.omo) a:not([class]){background:none!important;text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.24em;transition:text-decoration-thickness var(--t1)}
 @media (hover:hover){
 :is(.m3,.m4) a:not([class]):hover{text-decoration-thickness:.14em;color:inherit!important}
@@ -655,7 +655,7 @@ code{font-family:inherit}
 .shorui .m4+.m4{padding-top:8px}
 .mitsuwari{grid-template-columns:minmax(0,1fr)}
 .mitsuwari>div{padding:26px var(--s) 30px}
-.shiryou th+th{font-size:14px;padding-right:4px;line-height:1.35;width:23%;word-break:break-all}
+.shiryou th+th{font-size:14px;padding-right:4px;line-height:1.35;width:23%}
 .shiryou th{padding-right:6px}
 .sagasu-jun>li{padding-left:44px}
 .sagasu-jun>li::before{font-size:26px}

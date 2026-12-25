@@ -18,7 +18,15 @@ export function kiru(bun) {
     s += c[i];
   }
   if (s) out.push(s);
-  return naosu(out);
+  return naosu(warazu(out));
+}
+// 点数表が途中で切ってしまう言葉。中に切れ目があれば、前につなぐ
+const WARANAI = /連結[一-龠ァ-ヴー]{1,4}|規程どおり|予定どおり|そのとおり|そのほか|さかのぼ|たどれ|たどり|たどる|さと ?うけんじ|さとう けんじ|だれにでも|全体像|笑顔|手順書|関連当事者|関連文書|関係会社|株主資本等変動計算書|直前々期|後発事象|年度末|法的判断|一つずつ|よくある/g;
+function warazu(a) {
+  const naka = new Set(), o = []; let n = 0;
+  for (const m of a.join('').matchAll(WARANAI)) for (let i = 1; i < m[0].length; i++) naka.add(m.index + i);
+  for (const x of a) { if (o.length && naka.has(n)) o[o.length - 1] += x; else o.push(x); n += x.length; }
+  return o;
 }
 // 切りすぎ・割ってはいけない所を直す
 const ATAMA = /^[、。，．・：；？！）」』】〕〉》ー々ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ%％)\]〜]/;

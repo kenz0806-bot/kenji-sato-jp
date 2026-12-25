@@ -125,7 +125,7 @@
     $('[data-sagasu]', hako).addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(toki); sagasu(); ato(160, function () { var a = $('a', kekka); if (a) a.focus(); }); });
     // キーボード：Esc で閉じる、Tab は中で回る、矢印で鍵を移る
     hako.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.preventDefault(); menyu(false); return; }
+      if (e.key === 'Escape' && !e.isComposing) { e.preventDefault(); menyu(false); return; }
       var F = $$('a,button,input', hako).filter(function (x) { return x.offsetParent; }), i = F.indexOf(d.activeElement);
       if (e.key === 'Tab') { if (e.shiftKey && i <= 0) { e.preventDefault(); F[F.length - 1].focus(); } else if (!e.shiftKey && i === F.length - 1) { e.preventDefault(); F[0].focus(); } return; }
       if (/^Arrow/.test(e.key) && d.activeElement !== ran || e.key === 'ArrowDown') {

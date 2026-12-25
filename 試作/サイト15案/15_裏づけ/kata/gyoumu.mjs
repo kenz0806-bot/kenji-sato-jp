@@ -160,9 +160,9 @@ const tsunagu = h => h.split(/(<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>|<se
 // 質問の題は、文節で折る
 const toiOri = h => h.replace(/(<strong class="k-dai">)([\s\S]*?)(<\/strong>)/g, (m, a, t, z) => a + H.nb(t, { nagasa: 12 }) + z);
 // 外へ出る行き先の印は、最後の2字と離さない
-const sotoJirushi = h => h.replace(/(<a\b[^>]*href="https?:[^>]*>)([\s\S]*?)(<\/a>)/g, (m, a, t, z) => a + t.replace(/([^<>&;\s]{1,2})((?:\s*<\/[a-z]+>)*)$/, '<span class="nw soto">$1</span>$2') + z);
+const sotoJirushi = h => h.replace(/(<a\b[^>]*href="https?:[^>]*>)([\s\S]*?)(<\/a>)/g, (m, a, t, z) => a + t.replace(/(（[^<>&;（）]{1,16}）|[^<>&;\s]{1,2})((?:\s*<\/[a-z]+>)*)$/, '<span class="nw soto">$1</span>$2') + z);
 // 表のみじかい欄は1行に。項目名の長い言葉は、意味の切れ目で折る
-const hyouOri = h => h.replace(/(<th scope="row"[^>]*>|<td[^>]*>)([^<]{3,9})(?=<\/t[hd]>)/g, '$1<span class="nw">$2</span>').replace('<dt>内部統制報告書の記載', '<dt>内部統制<wbr>報告書の記載');
+const hyouOri = h => h.replace(/(<th scope="row"[^>]*>|<td[^>]*>)([^<]{3,9})(?=<\/t[hd]>)/g, '$1<span class="nw">$2</span>').replace('<dt>内部統制報告書の記載', '<dt>内部統制<wbr>報告書の記載').replaceAll('ポジションペーパー（', 'ポジション<wbr>ペーパー（').replaceAll('決算スケジュール表、', '決算<wbr>スケジュール表、');
 export const page = (p, h) => { H = h; P = p; return tsunagu(hyouOri(sotoJirushi(toiOri(uraDuke(PG[p.name] ? PG[p.name](p) : H.main(p)))))); };
 
 // ── 組のちがい：進め方・場面・質問・支援 ───────────────────

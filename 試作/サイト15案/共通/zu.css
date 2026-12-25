@@ -113,6 +113,7 @@
 .b-zu.b-zu.m-jiku>ul>li>ul{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:6px}
 .b-zu.b-zu.m-jiku>ul>li+li>ul{justify-content:space-between}
 .b-zu.b-zu.m-jiku>ul>li+li>ul>li:last-child{margin-left:auto}
+@media(max-width:700px){.b-zu.b-zu.m-jiku>ul>li+li>ul>li:last-child{margin-left:0}}
 
 /* @m-itaku + !02 !03 !04 !07 !15 !19 !21 !22 外部への委託：会社と委託先の受け渡し */
 .b-zu.b-zu.m-itaku>ul{display:grid;grid-template-columns:3fr 2fr;gap:52px;max-width:var(--zu-haba);margin:0}

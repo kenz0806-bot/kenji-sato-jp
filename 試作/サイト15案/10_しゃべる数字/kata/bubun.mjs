@@ -9,7 +9,7 @@ export const an = {
   themeColor: '#FFEC98', colorScheme: 'light',   // --lemon-a と同じ
   bg: '#FFFDF7}</style>\n<link rel="expect" href="#menyu" blocking="render">\n<style>:root{',   // ページが替わるとき、本文がそろってから1枚目を描く
   fonts: ['https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=M+PLUS+1p:wght@400;500;800&display=swap'],
-  css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],
+  css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'], oranai: true,
 };
 
 // 題の切れ目。道具の割り方で、語の途中が折れるものだけを、ここで決める

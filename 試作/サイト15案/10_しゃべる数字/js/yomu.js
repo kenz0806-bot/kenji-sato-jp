@@ -118,7 +118,7 @@
   KY.dougu = function (fuda, f) {
     var z = $('[data-dougu="' + fuda + '"]'); if (!z) return;
     var bun = '', ne = 0, u = $('[data-dg-utsusu]', z), a = $('[data-dg-okuru]', z), yomi = $('[data-dg-yomi]', z), hajimete = true;
-    function kaku(e, t) { if (!e || e.textContent === t) return; e.textContent = t; e.innerHTML = e.innerHTML.replace(/\d+月\d+日|N-\d期/g, '<span class="nb">$&</span>'); if (!hajimete && ugoku()) { e.classList.remove('is-iu'); void e.offsetWidth; e.classList.add('is-iu'); } }
+    function kaku(e, t) { if (!e || e.textContent === t) return; e.textContent = t; e.innerHTML = e.innerHTML.replace(/\d+月\d+日|N-\d期|内部管理の|内部統制は/g, '<span class="nb">$&</span>'); if (!hajimete && ugoku()) { e.classList.remove('is-iu'); void e.offsetWidth; e.classList.add('is-iu'); } }
     f(z, {
       $: function (s) { return $(s, z); }, $$: function (s) { return $$(s, z); }, kaku: kaku,
       erabu: erabu,

@@ -15,7 +15,7 @@
   // 場面：触れた場面の相談文が、右の紙に返って出る
   $$('.bamen').forEach(b => {
     const k = $('.ba-migi', b), A = $$('.ba', b); let ima = 0; if (!k) return;
-    const dasu = i => { if (i === ima || k._k) return; ima = i; const ura = k.dataset.men === 'ura', saki = $(ura ? '.omote p' : '.ura p', k), t = $('.ba-bun', A[i]); saki.textContent = t ? t.textContent : ''; URA.kaesu(k, ura ? 'omote' : 'ura'); };
+    const dasu = i => { if (i === ima || k._k) return; ima = i; const ura = k.dataset.men === 'ura', saki = $(ura ? '.omote p' : '.ura p', k), t = $('.ba-bun', A[i]); saki.innerHTML = t ? t.innerHTML : ''; URA.kaesu(k, ura ? 'omote' : 'ura'); };
     A.forEach((a, i) => { a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dasu(i); }); a.addEventListener('focus', () => dasu(i)); });
   });
 })();

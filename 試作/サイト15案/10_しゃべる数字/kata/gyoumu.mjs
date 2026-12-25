@@ -388,7 +388,7 @@ const totonoe = html => {
   }).join('')
     .replace(/<(p|dd|dt)((?: [^<>]*)?)>((?:<span class="b-id"[^<>]*><\/span>)?)<a (?![^<>]*class=)([^<>]*)>((?:(?!<a |<\/p>|<\/d[dt]>|<br|<small|class="s-)[\s\S])*?)<\/a>(。?)<\/\1>/g, '<$1$2>$3<a data-tan $4><span>$5</span></a>$6</$1>')
     .replace(/(<ol class="b-ol[^"]*"[^<>]*>)([\s\S]*?)(<\/ol>)/g, (m, x, y, z) => x + y.replace(/<li><a (?![^<>]*class=)([^<>]*)>([^<>]*)<\/a><\/li>/g, '<li><a data-tan $1><span>$2</span></a></li>') + z)
-    .replace(/(<a (?![^<>]*class=)[^<>]*href="https?:[^<>]*)>([^<>]{6,}?)([^<>]{4})<\/a>/g, '$1 data-owari>$2<span class="owari">$3</span></a>')
+    .replace(/(<a (?![^<>]*class=)[^<>]*href="https?:[^<>]*)>([^<>]{6,}?)(（[^<>（）]{1,14}）|[^<>]{4})<\/a>/g, '$1 data-owari>$2<span class="owari">$3</span></a>')
     .replace(/<code>https:\/\/([^<\/]+)\/([^<]+)<\/code>/g, '<code>https://$1/<wbr>$2</code>')
     .replace('候補者プロフィール</span></h1>', '候補者<wbr>プロフィール</span></h1>')
     .replace(/<div class="d-hon[\s\S]*$/, m => m.replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" '));

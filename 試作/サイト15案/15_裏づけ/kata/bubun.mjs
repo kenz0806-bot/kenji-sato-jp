@@ -8,7 +8,7 @@ export const an = {
   mie: '藍と紙の2色の面が、画面の対角で一対になって並ぶ。押すと、その面が裏返って、根拠や答えが読める。',
   themeColor: '#f1f0ec', bg: '#f1f0ec', colorScheme: 'light',
   fonts: ['https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Old+Mincho:wght@500;700&display=swap'],
-  css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'],
+  css: ['css/kihon.css'], js: ['js/kyotsu.js', 'js/kihon.js'], oranai: true,
 };
 
 // 明朝の見出しの中の欧文と数字を <span class="ou"> で包む（漢字と背丈をそろえる）。タグの中は触らない

@@ -95,7 +95,7 @@
   var on = function (e, t, f, o) { if (e) e.addEventListener(t, f, o); };
   var ugoku = function () { return KS.ugoki() && !d.hidden; };
   // 文を入れかえて、左から印字する
-  function utsu(el, t, html) { if (!el) return; if ((html ? el.innerHTML : el.textContent) === t) return; if (html) el.innerHTML = t; else el.textContent = t; if (!ugoku()) return; el.classList.remove('is-utsu2'); void el.offsetWidth; el.classList.add('is-utsu2'); }
+  function utsu(el, t, html) { if (!el) return; if ((html ? el._t : el.textContent) === t) return; if (html) { el._t = t; el.innerHTML = t; } else el.textContent = t; if (!ugoku()) return; el.classList.remove('is-utsu2'); void el.offsetWidth; el.classList.add('is-utsu2'); }
   // 数字の列に、値を入れる（右づめ）
   function suji(el, v) { if (!el) return; var k = $$('.k7', el), s = String(v); k.forEach(function (x, n) { var c = s[n - (k.length - s.length)]; x.dataset.v = c === undefined ? '' : c; }); }
   function oku(e, bun) { var a = $('[data-okuru]', e); if (a) a.setAttribute('data-okuru', bun); }
@@ -209,6 +209,11 @@
       okurichuu: function (x) { b.innerHTML = x ? '<span class="f-machi">送信しています</span>' : moji; }
     });
     ta.dataset.min = ta.offsetHeight; if (ta.value) nobiru();
+    // 文例を選んだら、欄が頭の帯に隠れている時だけ、欄の頭まで送る
+    on(f, 'click', function (e) {
+      if (!e.target.closest('[data-ask]')) return;
+      KS.bunrei().then(function () { setTimeout(function () { if (hako.message.getBoundingClientRect().top < $('.atama').getBoundingClientRect().bottom + 14) hako.message.scrollIntoView({ behavior: ugoku() ? 'smooth' : 'auto', block: 'start' }); }, 60); }, function () {});
+    });
   })();
   void KH;
 })(typeof window !== 'undefined' ? window : globalThis);

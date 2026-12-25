@@ -61,6 +61,7 @@ export function tsukuru(uwagaki = {}, H0) {
   // uwagaki.steps = (b, H, moto) => … moto(b) で既定の形。H0 は案の型に渡す道具 H
   const dai = (s, kire) => H0 && H0.dai ? H0.dai(s, kire) : kirenb(s, kire);
   const naka = i => [i.html && `<p>${i.html}</p>`, i.blocks && blocks(i.blocks)].filter(Boolean).join('\n');
+  const soe = (b, ue) => !b.caption || !!b.captionTop !== ue ? '' : !ue ? `<p class="b-chu">${b.caption}</p>` : /[。？]$/.test(text(b.caption)) ? `<p>${b.caption}</p>` : `<p class="b-h">${b.caption}</p>`;   // 添え書き。元のページで一覧の上にある文は、上に置く
   const B = {
     p: b => { const s = `<p${at({ class: r('', b), id: b.id, lang: b.lang })}>${mado(b.ids)}${b.html}</p>`; return b.role === 'quote' ? `<blockquote class="b-in">${s}</blockquote>` : s; },
     h: b => `<h${b.level}${at({ class: r('b-h', b), id: b.id, lang: b.lang })}>${mado(b.ids)}${dai(b.html, b.kire)}</h${b.level}>`,
@@ -91,7 +92,7 @@ export function tsukuru(uwagaki = {}, H0) {
       let n = b.start || 1;
       const body = g.map(x => { const s = `${x.g ? `<p class="b-kumi">${x.g}</p>` : ''}<${tag}${at({ class: 'b-dan', start: tag === 'ol' && n > 1 ? n : undefined })}>${x.i.map(one).join('\n')}</${tag}>`; n += x.i.length; return s; }).join('\n');
       const head = b.head ? `<p class="b-kashira">${b.head.map(h => `<span>${h.t}<small>${h.sub || ''}</small></span>`).join('')}</p>` : '';
-      const s = `${head}${body}${b.caption ? `<p class="b-chu">${b.caption}</p>` : ''}`;
+      const s = `${soe(b, true)}${head}${body}${soe(b, false)}`;
       return b.figure ? `<figure${at({ class: r('b-zu b-danzu', b), id: b.id, role: 'group', 'aria-label': b.alt })}>${mado(b.ids)}${s}</figure>` : `<div${at({ class: r('b-dantai', b), id: b.id })}>${mado(b.ids)}${s}</div>`;
     },
     compare: b => {
@@ -102,7 +103,7 @@ export function tsukuru(uwagaki = {}, H0) {
         return `<li${at({ id: i.id })}>${mado(i.ids)}${i.href ? `<a${at({ href: i.href, 'aria-label': i.label })}>${s}</a>` : s}</li>`;
       };
       const head = b.head ? `<p class="b-kashira">${b.head.map(h => `<span>${h.t}${h.sub ? `<small>${h.sub}</small>` : ''}</span>`).join('')}</p>` : '';
-      const s = `${head}<ul class="b-kurabe">${b.items.map(one).join('\n')}</ul>${b.caption ? `<p class="b-chu">${b.caption}</p>` : ''}`;
+      const s = `${soe(b, true)}${head}<ul class="b-kurabe">${b.items.map(one).join('\n')}</ul>${soe(b, false)}`;
       return b.figure ? `<figure${at({ class: r('b-zu b-kurabezu', b), id: b.id, role: 'group', 'aria-label': b.alt })}>${mado(b.ids)}${s}</figure>` : `<div${at({ class: r('b-kurabetai', b), id: b.id })}>${mado(b.ids)}${s}</div>`;
     },
     faq: b => {

@@ -60,7 +60,8 @@
 .hd-sasshi .hd-ten{border-width:0;border-radius:0;background:var(--hd-koguchi)} .hd-sasshi .hd-hidari{background:linear-gradient(270deg,rgb(var(--_kg)/.14),rgb(var(--_kg)/.03)),var(--_hada),var(--_nu)}
 
 /* 選んでいる本の題と、1行 */
-.hd-kore{padding:18px var(--hd-fuchi,24px) 0;min-height:7.6em}
+.hd-kore{padding:18px var(--hd-fuchi,24px) 0;min-height:7.6em;cursor:pointer} @media(hover:hover){.hd-kore:hover .hd-dai{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}}
+.hd-te .hd-yomu[data-pdf]::after{content:none!important}
 .hd .hd-dai{font:var(--hd-futosa,700) clamp(19px,1.9vw,27px)/1.5 var(--_hm)} .hd .hd-sub{font:500 16px/1.8 var(--_hg);margin-top:.35em}
 
 /* ── 手に取った本 ─────────────────────────────── */
@@ -112,7 +113,7 @@
 .hd-pe{width:var(--_wp);height:var(--_tp);color:var(--hd-ji);background:linear-gradient(var(--_m,90deg),rgb(var(--_kg)/.42) 0,rgb(var(--_kg)/.16) 2.4%,rgb(var(--_kg)/.05) 6.5%,transparent 14%,rgb(255 255 255/.4) 25%,transparent 46%,transparent 88%,rgb(var(--_kg)/.05)),var(--_hada),var(--hd-kami)} .hd-p3,.hd-p4{--_m:270deg}
 .hd-p0,.hd-p1,.hd-p2{transform:translate3d(0,var(--_q),0)} .hd-p3,.hd-p4{transform:translate3d(var(--_wp),var(--_q),0) rotateY(180deg)}
 .hd-p2{width:var(--_wp);height:var(--_tp);background:linear-gradient(90deg,rgb(var(--_kg)/.4),transparent 10%),var(--hd-mikaeshi)}
-.hd-p0,.hd-p1,.hd-p4{width:calc(var(--_wp) - var(--_kw));--_kw:calc(var(--_o)*.055)} .hd-p4{transform:translate3d(calc(var(--_wp) - var(--_kw)),var(--_q),0) rotateY(180deg)}
+.hd-p0,.hd-p1,.hd-p4{width:calc(var(--_wp) - var(--_kw));--_kw:calc(var(--_o)*.055)} .hd-p4{transform:translate3d(calc(var(--_wp) - var(--_kw)),var(--_q),0) rotateY(180deg);pointer-events:none}
 .hd-kasane{--_kw:calc(var(--_o)*.055);width:var(--_kw);height:var(--_tp);transform:translate3d(calc(var(--_wp) - var(--_kw)),var(--_q),0);background:linear-gradient(90deg,rgb(var(--_kg)/.26),transparent 40%),repeating-linear-gradient(90deg,rgb(var(--_kg)/.24) 0 .7px,transparent .7px 2px),var(--hd-koguchi)}
 .hd-himo{position:absolute;left:0;top:0;width:calc(var(--_k)*20);height:calc(var(--_k)*220);max-width:none;overflow:visible;transform-origin:35% 0;pointer-events:none;fill:none;stroke:var(--hd-himo);stroke-width:1.7} .hd-himo path+path{stroke:rgb(var(--_kg));stroke-width:.4;opacity:.28;transform:translateX(.65px)}
 .hd-hon[data-ura]>:is(.hd-s0,.hd-s1,.hd-s2,.hd-s3,.hd-s4),.hd-sasshi>.hd-himo{visibility:hidden}

@@ -1,0 +1,65 @@
+/* 代表ノートの一覧・記事・見本・お知らせ・サイトマップ・404 */
+/* 記事の頭：左に題と文、右に机の上の資料、その下の黒い帯に2行 */
+.j-yoko{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-content:start;min-height:0;padding:0;background:var(--kuro)}.j-yoko::before{content:none}
+.j-yoko .j-moji{grid-area:1/1;min-height:calc(54vw/1.62);align-content:center;padding:76px clamp(24px,3.2vw,56px) clamp(28px,3vw,44px) var(--x)}
+.j-yoko .j-e{grid-area:1/2;min-height:0}.j-yoko .j-e img{object-position:50% 76%}
+.j-yoko .j-e::after{background:linear-gradient(90deg,var(--kuro),rgba(4,7,7,.55) 11%,transparent 30%),linear-gradient(rgba(2,3,3,.42),transparent 22%,transparent 80%,rgba(2,3,3,.62))}
+.j-yoko .j-maku{grid-area:2/1/3/3;min-height:clamp(112px,9.4vw,140px)}
+.j-yoko .d-dai{font-size:clamp(1.75rem,2.75vw,2.75rem);line-height:1.45;margin-top:2px;text-shadow:none}
+.j-yoko .d-lead{margin-top:clamp(18px,1.9vw,28px);line-height:1.9}.j-yoko .d-lead>*+*{margin-top:.55em}
+.j-yoko h2.r-take{font:400 .875rem/1.7 var(--f);color:var(--sumi2)}.j-yoko p.r-take{font-weight:700;color:var(--iro-ji)}
+.j-yoko .b-hito{margin-top:clamp(20px,2vw,30px);gap:16px}.j-yoko .h-e{width:46px}.j-yoko .h-moji{font-size:.8125rem;line-height:1.7;color:var(--sumi2)}.j-yoko .h-na{font-size:.9375rem;color:var(--iro-ji)}.j-yoko .h-moji a:hover .h-na{color:var(--ki)}
+@media(prefers-reduced-motion:no-preference){html:not([data-ugoki=tomeru]) .j-akari{animation:j-akari 1.15s .55s both}@keyframes j-akari{0%{filter:brightness(.34)}14%{filter:brightness(1.25)}100%{filter:brightness(1)}}}
+
+/* 題のあとに続く文と図 */
+.j-michibiki{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(40px,5.4vw,96px);align-items:center;padding:clamp(44px,4.8vw,76px) var(--x) clamp(52px,5.6vw,88px);background:var(--kuro);border-top:1px solid var(--sen)}
+.j-michibiki>:only-child{grid-column:1/-1;width:min(100%,60rem);margin-inline:auto}.j-tate :is(svg,figcaption){margin-inline:auto;text-align:center}.j-tate figcaption{word-break:auto-phrase;--bun:1}
+/* 箱が6つ以上ならぶ図は、文の下に、横いっぱいで */
+.j-yokonaga{grid-template-columns:minmax(0,1fr)}.j-yokonaga>.j-yomu{max-width:52rem}.j-yomu>*+*{margin-top:1.1em}.j-yomu p{word-break:auto-phrase;--bun:1}
+
+/* 本文 */
+@media(min-width:1080px){.s2:not(.j-hiro)>.s-midashi{font-size:min(2.28vw,2.1rem)}}.s-midashi .s-bangou{display:block;margin:0 0 4px;font:400 .9375rem/1.6 var(--su);color:var(--sumi2)}
+/* 日程：日付を左にそろえ、1本の線でつなぐ */
+.r-dates .b-dan>li{position:relative;padding:0 0 24px;border:0}.r-dates .b-dan .k{display:grid;grid-template-columns:8.4em minmax(0,1fr);gap:0 46px;padding:0!important}.r-dates .b-dan .k-toki{text-align:right;font-variant-numeric:tabular-nums}.r-dates .b-dan .k>:not(.k-toki){grid-column:2}
+.r-dates .b-dan>li::before{content:"";position:absolute;left:calc(8.4em + 18px);top:.62em;width:9px;height:9px;border:1px solid var(--sumi);border-radius:50%;background:var(--ji);z-index:1}.r-dates .b-dan>li:not(:last-child)::after{content:"";position:absolute;left:calc(8.4em + 22px);top:.9em;bottom:-.7em;width:1px;background:var(--sumi)}
+
+/* 終わりの誘い */
+.d-cta .b-in{padding:clamp(20px,2.6vw,40px) var(--x) 0;border:0;text-align:center;font:600 clamp(1.125rem,1.7vw,1.5rem)/1.8 var(--min);color:var(--koe)}.d-cta .b-in p{word-break:auto-phrase;--bun:1}.d-cta .j-ku{display:inline-block}
+.d-cta .r-state{padding:clamp(18px,2.4vw,36px) 20px 0;text-align:center;font:700 min(clamp(1.5rem,2.9vw,2.625rem),7.4vw)/1.5 var(--h);color:var(--ki);text-shadow:var(--hikari)}
+.d-cta .r-ask{display:grid;justify-items:center;padding:6px 20px clamp(52px,6vw,92px)}.d-cta .r-ask a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:9px 29px;border:1px solid var(--hai);transition:background .25s,color .25s}.d-cta .r-ask .s-dai{font-size:1.0313rem;color:inherit}
+.d-cta .r-ask a:hover{padding:9px 29px;background:var(--sashi);color:var(--sashi-ji);border-color:transparent}.d-cta .r-ask a:hover .s-dai{text-decoration:none;color:inherit}
+
+/* お知らせ・サイトマップ */
+[data-p=news] .b-dl dt{font:400 .9375rem/2.08 var(--su);color:var(--sumi2)}
+[data-p=sitemap] .s-naka{max-width:none}[data-p=sitemap] .s-naka .b-saki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3.4vw,56px)}[data-p=sitemap] .s-naka .b-saki>li{border-bottom:0}[data-p=sitemap] .s-naka a{padding:13px 0}[data-p=sitemap] .s-naka .s-dai{font-weight:400;font-size:1.0313rem}
+
+/* 見つからない時：灯りの落ちた部屋に、題だけが点く */
+.j-nai{display:grid;grid-template-rows:minmax(220px,1fr) auto;align-content:stretch;min-height:calc(100svh - var(--a));padding:0;background:var(--kuro)}.j-nai::before{content:none}.j-nai>*{grid-area:auto;min-height:0}
+.j-nai .j-e img{object-position:50% 92%}.j-nai .j-e::after{background:linear-gradient(rgba(2,3,3,.5),transparent 24%,transparent 80%,var(--kuro))}
+.j-nai .j-moji{position:static;justify-items:center;text-align:center;padding-top:14px;padding-bottom:clamp(34px,4.6vw,68px)}.j-nai .d-michi{position:absolute;z-index:1;top:22px;left:var(--x)}
+.j-nai .d-label{order:-2}.j-nai .d-en{order:-1;margin-top:4px;font:600 clamp(1.25rem,2.1vw,1.875rem)/1.5 var(--min);color:#fff}
+.j-nai .d-dai{margin:10px 0 0;font:700 clamp(1.5rem,3.2vw,2.875rem)/1.5 var(--h);color:var(--ki);text-shadow:var(--hikari)}.j-nai .d-dai .nb:first-child{display:block}
+.j-nai .r-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;margin-top:14px}.j-nai .r-acts>li{border:0}.j-nai .r-acts a{padding:9px 0}.j-nai .r-acts .s-dai{font-size:1rem;color:var(--iro-ji);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}.j-nai .r-acts a:hover .s-dai{color:var(--ki)}
+
+@media(max-width:900px){
+.j-yoko{grid-template-columns:minmax(0,1fr)}.j-yoko .j-e{grid-area:1/1;height:min(56vw,40svh)}.j-yoko .j-maku{grid-area:2/1;min-height:0;padding:12px 12px 18px}.j-yoko .j-moji{grid-area:3/1;min-height:0;padding:4px var(--x) 34px}.j-yoko .d-michi{position:static;margin-bottom:8px}
+.j-yoko .j-e::after{background:linear-gradient(transparent 62%,rgba(2,3,3,.7))}.j-yoko .d-dai{font-size:min(clamp(1.75rem,7.6vw,2.375rem),8.4vw)}
+.j-michibiki{grid-template-columns:minmax(0,1fr);padding-top:36px}
+}
+@media(max-width:560px){.r-dates .b-dan .k{grid-template-columns:4.4em minmax(0,1fr);gap:0 38px}.r-dates .b-dan>li::before{left:calc(4.4em + 14px)}.r-dates .b-dan>li:not(:last-child)::after{left:calc(4.4em + 18px)}[data-p=sitemap] .s-naka .b-saki{grid-template-columns:minmax(0,1fr)}.j-nai .d-dai{font-size:min(1.5rem,6.6vw)}.j-nai .d-michi{top:12px}.j-nai .r-acts{column-gap:22px}.j-nai .d-lead{font-size:.9375rem}}
+@media print{.d-cta .r-state,.j-nai .d-dai,.j-nai .d-en{color:#000!important;text-shadow:none!important}.j-michibiki{padding-block:20px}}
+@media(max-width:560px){[data-p=news] .b-dl>div{grid-template-columns:minmax(0,1fr);gap:0;padding:14px 0 16px}[data-p=news] .b-dl dt{font-size:.875rem;line-height:1.8}}
+.r-dates .b-dan .k-toki{grid-row:1/span 4}.r-dates .b-dan .k{grid-template-rows:auto auto auto 1fr}
+/* 時の目盛りの図：いつからかを、言葉でも出す */
+.j-itsu{display:block;font-size:.875rem;color:var(--sumi2)}
+/* 見本の日程（スマホ）：1件を、題と、名の付いた短い行にまとめる */
+@media(max-width:700px){[data-p=sample-closing]{--na:6.9rem}
+[data-p=sample-closing] .b-hyou tbody tr{position:relative;padding:15px 0 17px;border-top:1px solid var(--sen)}[data-p=sample-closing] .b-hyou tbody tr:first-child{border-top:2px solid var(--sumi)}[data-p=sample-closing] .b-hyou tbody tr:last-child{border-bottom:1px solid var(--sen)}[data-p=sample-closing] details .b-hyou:last-child tbody tr:last-child{border-bottom:0}
+[data-p=sample-closing] .b-hyou td[data-k]{position:relative;padding:2px 0 2px var(--na)}[data-p=sample-closing] .b-hyou td[data-k]::before{position:absolute;left:0;top:.36em;width:calc(var(--na) - .6rem)}
+[data-p=sample-closing] .b-hyou td:is([data-k="作業"],[data-k="書類"]){padding:0 0 5px;font-weight:700;font-size:1rem}[data-p=sample-closing] .b-hyou td[data-k="作業"]{padding-left:2.1rem}[data-p=sample-closing] .b-hyou td[data-k="No."]{position:absolute;left:0;top:15px;padding:0;font:400 .9375rem/1.87 var(--su);color:var(--sumi2)}
+[data-p=sample-closing] .b-hyou td:is([data-k="No."],[data-k="作業"],[data-k="書類"])::before{content:none!important}}
+/* 見本の課題一覧：優先度の値を目立たせ、開いた中は、どの課題も同じ並べ方にする */
+[data-p=sample-jsox] .t .k-io{color:var(--sumi);font-weight:700}[data-p=sample-jsox] .t .k-io small{color:var(--sumi2)}
+@media(max-width:560px){[data-p=sample-jsox] .t .b-dl>div{grid-template-columns:minmax(0,1fr);gap:0;padding:14px 0 16px}[data-p=sample-jsox] .t .b-dl dt{line-height:1.8}}
+/* 題がまん中に来る行と、番号の付いた課題の行：「＋」を題の高さにそろえる */
+:is(#closing-policy,#closing-timing,#closing-format,#closing-automation)>summary::after{top:calc(50% - 7px)}[data-p=sample-jsox] .t>summary{--ue:23px}
