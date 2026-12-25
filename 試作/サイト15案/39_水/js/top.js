@@ -24,7 +24,7 @@
         // el の字を、1字ずつ、見えている場所に刷る
         moji(el, iro, g = x, dx = 0, dy = 0, futo = 0) {
           const k = getComputedStyle(el), w = D.createTreeWalker(el, NodeFilter.SHOW_TEXT), r = D.createRange(); g.font = `${k.fontWeight} ${k.fontSize} ${k.fontFamily}`; g.textAlign = 'left'; const a = g.measureText('国').fontBoundingBoxAscent || parseFloat(k.fontSize) * .88; let n = 0, i = 0;
-          while (n = w.nextNode()) { let p = 0; for (const ch of n.data) { r.setStart(n, p); r.setEnd(n, p += ch.length); const h = hako(r.getBoundingClientRect()), f = typeof iro === 'function' ? iro(i, h, ch) : iro; i++; if (f && ch.trim() && h.w) { const X = h.x + dx + (/\d/.test(ch) ? (h.w - g.measureText(ch).width) / 2 : 0), Y = h.y + a + dy; g.fillStyle = f; g.fillText(ch, X, Y); if (futo) { g.strokeStyle = f; g.lineWidth = futo; g.strokeText(ch, X, Y); } } } }
+          while (n = w.nextNode()) { let p = 0; for (const ch of n.data) { r.setStart(n, p); r.setEnd(n, p += ch.length); const h = hako([...r.getClientRects()].pop() || r.getBoundingClientRect()), f = typeof iro === 'function' ? iro(i, h, ch) : iro; i++; if (f && ch.trim() && h.w) { const X = h.x + dx + (/\d/.test(ch) ? (h.w - g.measureText(ch).width) / 2 : 0), Y = h.y + a + dy; g.fillStyle = f; g.fillText(ch, X, Y); if (futo) { g.strokeStyle = f; g.lineWidth = futo; g.strokeText(ch, X, Y); } } } }
         }
       });
       m.soko(B, T);
@@ -89,7 +89,7 @@
     D.addEventListener('visibilitychange', () => { if (D.hidden) hanareru(); else okiru(); });
     D.addEventListener('ks:ugoki', () => { if (ugoku()) { o.shirushi('ari'); okiru(); } else { tomaru(); o.shirushi('nashi'); } });
     c.addEventListener('webglcontextlost', v => { v.preventDefault(); tomaru(); o.shirushi('nashi'); });
-    new ResizeObserver(() => { if (ba.clientWidth === s.W && Math.abs(ba.offsetHeight - s.H) < 2) return; clearTimeout(mt); mt = setTimeout(() => { okisa(); if (!id) m.egaku(); okiru(); }, 140); }).observe(ba);
+    new ResizeObserver(() => { if (ba.clientWidth === s.W && Math.abs(ba.offsetHeight - s.H) < 2) return; clearTimeout(mt); mt = setTimeout(() => { okisa(); m.egaku(); okiru(); }, 140); }).observe(ba);
     Object.assign(s, { kaku, okisa, okiru, fureta, hosoku, tani: () => tani }); okisa(); minna.push(s); return s;
   };
 

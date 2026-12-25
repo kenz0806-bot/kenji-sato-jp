@@ -361,7 +361,7 @@ function draw() { // 紙に隠れている間は描かない
 let prev = 0, slow = 0, raf = 0; const cost = window.__cost = [];
 function loop(now) {
   const gap = now - prev; prev = now; const t = performance.now(); for (let left = clamp(gap / 1000, 0, .6); left > 1e-4; left -= 1 / 30) advance(min(left, 1 / 30)); const seen = draw(); cost.push(performance.now() - t); if (cost.length > 240) cost.shift();
-  if (gap < 200) { slow = slow * .95 + gap * .05; if (slow > 24 && dpr > 1 && S.t > 4) { dpr = max(1, dpr - .25); gl.setPixelRatio(dpr); gl.setSize(vw, vh, false); slow = 16; } } // 重いときは画素を減らす
+  if (gap < 200) { slow = slow * .95 + gap * .05; if (slow > 24 && dpr > 1 && S.t > 4) { dpr = max(1, dpr - .25); gl.setPixelRatio(dpr); gl.setSize(vw, vh, false); slow = 16; draw(); } } // 重いときは画素を減らす（大きさを変えた面は空になるので、すぐ描き直す）
   raf = seen ? requestAnimationFrame(loop) : 0;
 }
 function wake() { if (!raf && !document.hidden && root.classList.contains('is3d')) { prev = performance.now(); raf = requestAnimationFrame(loop); } }

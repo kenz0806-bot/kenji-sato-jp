@@ -6,7 +6,7 @@ export default function ({ $, E }) {
   const d = document, g = d.createRange(), naoshita = new Set(), tsutsumi = new Set(), sty = e => getComputedStyle(e); let haba = 0;
   const KOMOJI = /[ぁぃぅぇぉっゃゅょァィゥェォッャュョー々、。）」]/g, HITOJI = /[一-龠々ァ-ヶーA-Za-z0-9]{1,6}[ぁ-ん][、。]/g;
   const WARENAI = /(?:J-SOX|\d点セット|第\d+[号項条章節回期](?:の\d+)*|N-\d期|(?:\d+年)?\d+月(?:\d+日(?:（[月火水木金土日]）)?|期)|\d[\d,.]*(?:年度?|か?月|営?業?日|期|条|社|[万億]?円|％|%|分|時間|か所|回|人|項目|段階|枚|本|つ|ページ)(?:以内|間)?)[、。]?/g;
-  const waku = (n, i) => { g.setStart(n, i); g.setEnd(n, i + 1); return g.getBoundingClientRect(); };
+  const waku = (n, i) => { g.setStart(n, i); g.setEnd(n, i + 1); return [...g.getClientRects()].pop() || g.getBoundingClientRect(); };
   const ji = oya => { const w = d.createTreeWalker(oya, NodeFilter.SHOW_TEXT), L = []; for (let n; (n = w.nextNode());) if (n.length > 3) L.push(n); return L; };
   // i 文字目と j 文字目が、べつの行にあるか
   const wareru = (n, i, j) => { const a = waku(n, i); return !!a.height && waku(n, j).top > a.top + a.height * .6; };

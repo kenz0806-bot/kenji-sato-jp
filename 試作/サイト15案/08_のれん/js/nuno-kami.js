@@ -74,7 +74,7 @@ export default function kakeru(dai) {
     // 題：字の1つずつを、画面と同じ場所に染め抜く
     const e = document.createElement('canvas'), s = Math.min(m, 2048 / G.w, 2); e.width = Math.round(G.w * s); e.height = Math.round(G.h * s); const x = e.getContext('2d'); x.scale(s, s); x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.textAlign = 'center';
     const tate = c.writingMode.startsWith('vertical'), w = document.createTreeWalker(dai, NodeFilter.SHOW_TEXT); let n;
-    while ((n = w.nextNode())) { const f = parseFloat(getComputedStyle(n.parentElement).fontSize); x.font = `900 ${f}px ${c.fontFamily}`; const asc = x.measureText('永').fontBoundingBoxAscent; let i = 0; for (const ch of n.data) { const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i += ch.length); if (!ch.trim()) continue; const q = g.getClientRects()[0]; if (!q) continue; const cx = (tate ? q.left + q.width / 2 : q.left + x.measureText(ch).width / 2) - b.left, ty = q.top - b.top;
+    while ((n = w.nextNode())) { const f = parseFloat(getComputedStyle(n.parentElement).fontSize); x.font = `900 ${f}px ${c.fontFamily}`; const asc = x.measureText('永').fontBoundingBoxAscent; let i = 0; for (const ch of n.data) { const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i += ch.length); if (!ch.trim()) continue; const L = g.getClientRects(), q = L[L.length - 1]; if (!q) continue; const cx = (tate ? q.left + q.width / 2 : q.left + x.measureText(ch).width / 2) - b.left, ty = q.top - b.top;
       if (!tate) x.fillText(ch, cx, ty + asc);
       else if ('ー（）「」〜～—'.includes(ch)) { x.save(); x.translate(cx, ty + f / 2); x.rotate(Math.PI / 2); if (ch === 'ー') x.scale(1, -1); x.fillText(ch, 0, f * .38); x.restore(); }
       else if ('、。'.includes(ch)) x.fillText(ch, cx + f * .62, ty + f * .26);
@@ -147,7 +147,7 @@ export default function kakeru(dai) {
     mawaru = 0; if (!ikiteru()) return; const d = Math.min(.1, (t - mae0) / 1000 || KOTEI); mae0 = t; nokori = Math.min(nokori + d, KOTEI * 4); let n = 0; const hima = t - katsu; while (nokori >= KOTEI) { iki += ((hima < 800 ? 1 : 0) - iki) * .075; susumu(); nokori -= KOTEI; n++; }
     koma++; if (n && (hima < 800 || koma % 2)) kaku();
     if (hima > 1300 && iki < .05 && (hima > 2100 || shizuka() < .06)) { iki = 0; kaku(); return yasumu(); }
-    if (koma > 20 && koma < 90) { osoi += d; if (koma === 89) { const m = osoi / 68; if (m > .034 && G.otosu > .7) { G.otosu *= .75; koma = 0; osoi = 0; hakaru(); } else if (m > .05) return tomeru(); } }
+    if (koma > 20 && koma < 90) { osoi += d; if (koma === 89) { const m = osoi / 68; if (m > .034 && G.otosu > .7) { G.otosu *= .75; koma = 0; osoi = 0; hakaru(); for (let i = 0; i < 30; i++) susumu(); kaku(); } else if (m > .05) return tomeru(); } }
     mawaru = requestAnimationFrame(maru);
   }
   const mawase = () => { if (!mawaru && ikiteru()) { mae0 = performance.now(); mawaru = requestAnimationFrame(maru); } };

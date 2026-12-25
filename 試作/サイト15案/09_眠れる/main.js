@@ -247,7 +247,7 @@ function seishiGa() { return !!window.__egara; }
 function egara() { const c = document.documentElement.classList; c.remove('js'); c.add('egara'); men.hidden = $('#juni-mado').hidden = $('#sousa').hidden = true; $('#juni').hidden = false; } // WebGL が使えないときは、作り置きの絵と、文だけの組みにする
 function hakaru() {
   W = machi.clientWidth; VH = innerHeight; hisashi = $('#hisashi').offsetHeight; yohaku = Math.round(VH * .14); sy = window.scrollY; for (const b of bamen) b.hakaru();
-  if (bu) { men.style.height = VH + yohaku * 2 + 'px'; bu.resize(W, VH + yohaku * 2); sy = -1; }
+  if (bu) { men.style.height = VH + yohaku * 2 + 'px'; bu.resize(W, VH + yohaku * 2); sy = -1; if (kita) susumu(.001); }       // 大きさを変えた面は、描くまで黒い。同じコマのうちに描く
 }
 let raf = 0, mt = 0, nemu = 0, kita = false;
 function susumu(dt) {

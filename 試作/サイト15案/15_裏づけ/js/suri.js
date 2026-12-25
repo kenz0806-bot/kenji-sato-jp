@@ -46,7 +46,7 @@ export function suri(x, ne, { W, H, D }) {
       let i = 0;
       for (const c of n.data) {
         const a = i; i += c.length; if (/\s/.test(c)) continue;
-        g.setStart(n, a); g.setEnd(n, i); const r = g.getClientRects()[0]; if (!r || !r.width || !r.height) continue;
+        g.setStart(n, a); g.setEnd(n, i); const r = [...g.getClientRects()].pop(); if (!r || !r.width || !r.height) continue;  // Safari は、折り返した行の最初の字に、前の行の終わり（幅0）と本当の場所の2つを返す。使うのは後ろ
         const cx = (r.left + r.right)/2, cy = (r.top + r.bottom)/2, fs = st.fs;
         if (st.sakai) { const y = r.top + (r.height - st.as - st.ds)/2 + st.as; for (const [a, b, q] of [[0, st.sakai, st.c], [st.sakai, H, st.shita]]) { x.save(); x.beginPath(); x.rect(0, a, W, b - a); x.clip(); x.fillStyle = q; x.fillText(c, r.left, y); x.restore(); } continue; }
         if (!st.tate) { x.fillText(c, r.left, r.top + (r.height - st.as - st.ds)/2 + st.as); continue; }

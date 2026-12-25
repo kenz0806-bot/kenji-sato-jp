@@ -49,7 +49,7 @@
         else if (n.nodeType === 3 && /\S/.test(n.data) && !(e instanceof SVGElement)) {
           var f = g.fontStyle + ' ' + g.fontWeight + ' ' + g.fontSize + ' ' + g.fontFamily; x.font = f; x.fillStyle = g.color; if (!tate[f]) { var m = x.measureText('永'); tate[f] = [m.fontBoundingBoxAscent, m.fontBoundingBoxDescent]; }
           var a = tate[f][0], d = tate[f][1], t = n.data;
-          for (var i = 0; i < t.length; i++) { var u = t.codePointAt(i) > 65535 ? 2 : 1; if (/\s/.test(t[i])) continue; han.setStart(n, i); han.setEnd(n, i + u); var q = han.getClientRects()[0]; if (q && q.width) x.fillText(t.substr(i, u), q.left, q.top + a * q.height / (a + d)); i += u - 1; }
+          for (var i = 0; i < t.length; i++) { var u = t.codePointAt(i) > 65535 ? 2 : 1; if (/\s/.test(t[i])) continue; han.setStart(n, i); han.setEnd(n, i + u); var L = han.getClientRects(), q = L[L.length - 1]; if (q && q.width) x.fillText(t.substr(i, u), q.left, q.top + a * q.height / (a + d)); i += u - 1; }
         }
       }
     })(el);

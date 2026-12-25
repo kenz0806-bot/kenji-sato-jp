@@ -52,7 +52,7 @@
     for (const n of el.childNodes) {
       if (n.nodeType === 1) { kaku(c, n, o, usu); continue; } if (n.nodeType !== 3 || !n.data.trim()) continue;
       const f = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`, a = asc(c, f), sita = /underline/.test(s.textDecorationLine); c.font = f; c.fillStyle = s.color; c.globalAlpha = usu;
-      for (let i = 0; i < n.length; i++) { if (/\s/.test(n.data[i]) && n.data[i] !== '　') continue; haba.setStart(n, i); haba.setEnd(n, i + 1); const q = haba.getBoundingClientRect(); if (!q.width) continue; c.fillText(n.data[i], q.left - o.left, q.top - o.top + a); if (sita) c.fillRect(q.left - o.left, q.bottom - o.top + 1, q.width, 1); }
+      for (let i = 0; i < n.length; i++) { if (/\s/.test(n.data[i]) && n.data[i] !== '　') continue; haba.setStart(n, i); haba.setEnd(n, i + 1); const q = [...haba.getClientRects()].pop(); if (!q || !q.width) continue; c.fillText(n.data[i], q.left - o.left, q.top - o.top + a); if (sita) c.fillRect(q.left - o.left, q.bottom - o.top + 1, q.width, 1); }
     }
   };
   const utsusu = () => { // いつもの字
@@ -167,7 +167,7 @@
     const shizuka = ba === 'kotae' && toki > 4.2 && !F.mochi && !F.isogashii && !tobi && toiUgoku <= 0 && !utsusuAto.length && Math.hypot(F.T.vx, F.T.vy) < F.T.r * .5; if (shizuka && mae && t - mae < 30) return;
     const ms = mae ? t - mae : 16; mae = t; kasane = shizuka && nibui < 12 ? komakasa < .8 ? 4 : 2 : 1; if (kasane > 1) nibui = ms > 45 ? nibui + 1 : 0; toki += Math.max(0, ms / 1000 - .5); susumu(Math.min(ms / 1000, .5)); egaku(); if (!deta1) { deta1 = true; cv.setAttribute('data-deta', ''); }
     // 重い機械では、細かさを下げる
-    if (toki > 3.4 && komakasa > .5 && !shizuka) { kazoe++; if (ms > 34) osoi++; if (kazoe >= 40) { if (osoi > 24) { komakasa = Math.max(.5, komakasa * .75); narasu(); } kazoe = osoi = 0; } }
+    if (toki > 3.4 && komakasa > .5 && !shizuka) { kazoe++; if (ms > 34) osoi++; if (kazoe >= 40) { if (osoi > 24) { komakasa = Math.max(.5, komakasa * .75); narasu(); egaku(); } kazoe = osoi = 0; } }
   };
   const mawasu = () => { if (!raf && iki() && ba && mieru && !D.hidden) { mae = 0; raf = requestAnimationFrame(koma); } };
   const narasu = () => { hakaru(); utsusuToi(); toiYomu(); utsusu(); };

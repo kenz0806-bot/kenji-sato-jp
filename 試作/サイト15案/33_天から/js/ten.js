@@ -174,7 +174,7 @@ void main(){
     this.okuru = function (y) { if (y === okuri || !mieru) return; okuri = y; if (yoi && (shizuka() || manual())) { if (!raf) raf = requestAnimationFrame(function () { raf = 0; egaku(); }); } };
     this.noboru = function () { if (!KSugoki()) return; nob = 0; ugokasu(); }; this.iro = function (x) { iroTo = x; if (KSugoki()) ugokasu(); else { iro = x; egaku(); } };
     this.kaeru = function (n) { v = Object.assign({}, v, n); W = 0; hakaru(); t = 0; nob = -1; return yomikomu().then(function () { KSugoki() ? ugokasu() : saigo(); }); };
-    this.ichi = function () { return { W: W, H: H, T: T, S: S, nokori: nokori(), t: t, yoi: yoi }; }; this.atai = function (f) { f(z, T); W = 0; hakaru(); };
+    this.ichi = function () { return { W: W, H: H, T: T, S: S, nokori: nokori(), t: t, yoi: yoi }; }; this.atai = function (f) { f(z, T); W = 0; hakaru(); egaku(); };   // 大きさを入れ直した面は空になるので、すぐ描く
     this.owari = function () { ima = ima.filter(function (x) { return x !== self; }); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); cv.remove(); };
 
     var ro = new ResizeObserver(function () { if (hakaru()) egaku(); }), io = new IntersectionObserver(function (L) { var m = L[L.length - 1].isIntersecting; if (m === mieru) return; mieru = m; if (!m) hanareta = performance.now(); else { if (hanareta && !manual()) t += (performance.now() - hanareta) / 1000; if (!shizuka()) ugokasu(); else if (yoi && !manual()) saigo(); } }, { rootMargin: '80px' });

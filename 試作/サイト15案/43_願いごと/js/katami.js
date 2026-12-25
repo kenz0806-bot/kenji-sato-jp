@@ -9,7 +9,7 @@ window.Katami = async o => {
   // 文節で折った行を、ブラウザの組みから読む
   const oru = (bun, f, haba) => {
     const e = D.createElement('p'); e.lang = 'ja'; e.className = 'n-koto'; e.style.cssText = `position:absolute;left:-9999px;top:0;width:${haba}px;margin:0;font:${f};letter-spacing:-.005em;word-break:auto-phrase;text-wrap:balance;line-break:strict;font-feature-settings:normal`; D.body.append(e); window.Negai.kumu(e, bun);
-    const r = D.createRange(), L = [], w = D.createTreeWalker(e, 4); let y = null; for (let n; (n = w.nextNode());) for (let i = 0; i < n.length; i++) { r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(); if (y === null || b.top - y > 8) { L.push(''); y = b.top; } L[L.length - 1] += n.data[i]; } e.remove(); return L;
+    const r = D.createRange(), L = [], w = D.createTreeWalker(e, 4); let y = null; for (let n; (n = w.nextNode());) for (let i = 0; i < n.length; i++) { r.setStart(n, i); r.setEnd(n, i + 1); const b = [...r.getClientRects()].pop() || r.getBoundingClientRect(); if (y === null || b.top - y > 8) { L.push(''); y = b.top; } L[L.length - 1] += n.data[i]; } e.remove(); return L;
   };
   const e = D.createElement('canvas'); e.width = W; e.height = H; const c = e.getContext('2d'), kaku = (t, x, y, f, i, ls) => { c.font = f; c.fillStyle = i; c.letterSpacing = ls || '0px'; c.fillText(t, x, y); };
   c.fillStyle = JI; c.fillRect(0, 0, W, H); const g = c.createRadialGradient(330, 200, 60, 330, 200, 1200); g.addColorStop(0, 'rgba(255,255,255,.85)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);

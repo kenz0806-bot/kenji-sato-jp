@@ -209,7 +209,10 @@ function hitokoma(dt) {
 }
 function mawase() { if (mawatte || window.__manual || !ugoku) return; mawatte = true; URA.ugokasu(dt => { const t0 = performance.now(), c = hitokoma(dt); if (hen && dt < .5) hayasa.push(dt); if (!c) { mawatte = false; hakaru_hayasa(); } return c; }); }
 // 遅い端末では、紙の細かさを下げる
-function hakaru_hayasa() { if (hayasa.length > 40 || hayasa.reduce((a, b) => a + b, 0) > 1.2) { const s = hayasa.sort((a, b) => a - b)[hayasa.length >> 1]; hayasa = []; if (s > .024 && teika > .5) { teika *= s > .09 ? .5 : .72; hakaru(); } } }
+function hakaru_hayasa() { if (hayasa.length > 40 || hayasa.reduce((a, b) => a + b, 0) > 1.2) { const s = hayasa.sort((a, b) => a - b)[hayasa.length >> 1]; hayasa = []; if (s > .024 && teika > .5) { teika *= s > .09 ? .5 : .72; arakusuru(); } } }
+// 大きさを変えた絵は、次に描くまで黒い。だから、絵が消えきってから変える
+let araban = 0;
+function arakusuru() { clearTimeout(araban); araban = setTimeout(() => { if (hen || mieru) arakusuru(); else if (ugoku && hakaru()) mae_suri(); }, 300); }
 let suriban = 0;
 function mae_suri() { const n = ++suriban; (window.requestIdleCallback || (f => setTimeout(f, 60)))(() => { if (n !== suriban || hen || !ugoku || window.__manual) return; hanwo(ima); if (ima === w && ba[w].chi) hanwo(w, false); for (const j of [ima + 1, ima - 1]) if (ba[j]) { hanwo(j); if (j === w && ba[w].chi) hanwo(w, false); } }); }
 
@@ -218,7 +221,7 @@ const ichi = () => { Y = ba.map(q => q.el.offsetTop - B); L = ba.map(q => q.el.o
 function hakaru() {
   const x = R.clientWidth, h = innerHeight, b = ue.offsetHeight, s = Math.min(devicePixelRatio || 1, 2, Math.sqrt(7e6/(x*h)))*teika;
   if (x === W && h === H && b === B && Math.abs(s - D) < .001) { ichi(); return false; } if (hen) tsuku(true);
-  W = x; H = h; B = b; D = s; ichi(); narabe(); dai2.canvas.width = Math.round(W*D); dai2.canvas.height = Math.round(H*D); hansute(); G.obi = B; G.resize(W, H, D); cv.style.width = W + 'px'; cv.style.height = H + 'px'; return true;
+  W = x; H = h; B = b; D = s; ichi(); narabe(); dai2.canvas.width = Math.round(W*D); dai2.canvas.height = Math.round(H*D); hansute(); mieru = false; clearTimeout(cv._t); cv.classList.remove('on', 'kie'); G.obi = B; G.resize(W, H, D); cv.style.width = W + 'px'; cv.style.height = H + 'px'; return true;
 }
 const yoi = () => innerHeight >= (innerWidth < 380 ? 700 : innerWidth < 761 ? 620 : 560) && innerWidth >= 300 && !matchMedia('(forced-colors:active)').matches && URA.ugoki() && !/[?&]sei\b/.test(location.search);
 function iku(i, sugu) {                                 // その場面へ。途中を飛ばして、1回だけ返す

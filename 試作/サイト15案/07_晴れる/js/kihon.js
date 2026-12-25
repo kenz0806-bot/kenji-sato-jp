@@ -182,7 +182,7 @@
   // 頁に組んだ字の位置のまま、指の太さで窓に書く
   function nazoru(el, host, futoi) {
     const o = host.getBoundingClientRect(), fs = parseFloat(getComputedStyle(el).fontSize), ji = [], w = d.createTreeWalker(el, NodeFilter.SHOW_TEXT), g = d.createRange();
-    for (let n; (n = w.nextNode());) { if (n.parentElement.closest('.vh,.nugui-fuda')) continue; for (let i = 0; i < n.length; i++) { if (!n.data[i].trim()) continue; g.setStart(n, i); g.setEnd(n, i + 1); const r = g.getBoundingClientRect(); ji.push([n.data[i], r.left - o.left + r.width / 2, r.top - o.top + r.height / 2]); } }
+    for (let n; (n = w.nextNode());) { if (n.parentElement.closest('.vh,.nugui-fuda')) continue; for (let i = 0; i < n.length; i++) { if (!n.data[i].trim()) continue; g.setStart(n, i); g.setEnd(n, i + 1); const r = [...g.getClientRects()].pop() || g.getBoundingClientRect(); ji.push([n.data[i], r.left - o.left + r.width / 2, r.top - o.top + r.height / 2]); } }
     const f = futoi || (fs < 120 ? .057 + hasamu(fs - 50, 0, 70) * .00022 : .099 - .00022 * Math.min(fs, 200));      // 小さい字ほど細く（画数の多い字がつぶれない）
     const kaku = (c, iro) => ji.forEach(([t, x, y], i) => { let q = iro; if (!q) { q = c.createLinearGradient(x - fs * .5, 0, x + fs * .5, 0); q.addColorStop(0, itsu(i / ji.length)); q.addColorStop(1, itsu((i + 1) / ji.length)); } c.font = `${fs}px "Zen Kurenaido"`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = c.lineCap = 'round'; c.lineWidth = fs * f; c.fillStyle = c.strokeStyle = q; c.strokeText(t, x, y); c.fillText(t, x, y); });
     kaku.shita = ji.filter(([t, x, y]) => !/[・、。ー\-（）「」]/.test(t) && !ji.some(([, u, v]) => v > y + fs * .5 && Math.abs(u - x) < fs * .8)).sort((a, b) => a[1] - b[1]).map(([, x, y]) => [x, y + fs * .3]); // 下に字がない字。水の筋は、ここから流れる
@@ -255,7 +255,7 @@
       }
     };
     // 重い機械では、画素を減らす
-    let kazu = 0, goukei = 0, omoi = false; function hakaru(s) { if (isogi <= 0 || window.__manual) return; kazu++; goukei += s; if (kazu < 24) return; const h = goukei / kazu; kazu = goukei = 0; if (h > .07) omoi = true; if (h > .026 && m.O.bairitsu > .8) { m.O.bairitsu = Math.max(.8, m.O.bairitsu * .82); if (m.resize()) w.kaku(); } }
+    let kazu = 0, goukei = 0, omoi = false; function hakaru(s) { if (isogi <= 0 || window.__manual) return; kazu++; goukei += s; if (kazu < 24) return; const h = goukei / kazu; kazu = goukei = 0; if (h > .07) omoi = true; if (h > .026 && m.O.bairitsu > .8) { m.O.bairitsu = Math.max(.8, m.O.bairitsu * .82); if (m.resize()) { w.kaku(); m.tick(0, true, 0); } } }
     // 手：ゆっくりなら指の線、速ければ手のひら
     const saw = o.sawaru || host.closest('.d-atama') || host; let p = null;
     const hitotsu = (c, r) => { const x = c.clientX - r.left, y = c.clientY - r.top, t = c.timeStamp, yubi = c.pointerType !== 'mouse', a = yubi ? 20 : 15, b = yubi ? 42 : 62; if (y > r.height + 30) { p = null; m.hanasu(); return; } if (!p || t - p.t > 180) { p = { x, y, t, h: a }; m.hanasu(); if (yubi) m.nuguu(x, y, a); return; } const l = Math.hypot(x - p.x, y - p.y), v = l / Math.max(1, t - p.t); if (l < 1.5) return; p.h += (naka(a, b, nada(hasamu((v - .35) / 1.5, 0, 1))) - p.h) * .28; m.nuguu(x, y, p.h); p.x = x; p.y = y; p.t = t; };
@@ -268,7 +268,7 @@
     if (await ichimai() > 90 && !nashi && !window.__manual && await ichimai() > 60) { herasu(); m.tick(1 / 60, true, 0); }
     host.classList.add('deta'); if (dai) html.classList.add('madoari');
     if (ugoki() && kata === 'akarui' && !nashi) { isogi = omoi ? 2.4 : 4; setTimeout(() => { if (hito) w.hitofuki(); const K = w.shita; if (K.length) [[.24, 1], [.76, .8]].forEach(([q, k], i) => { const j = Math.floor(q * K.length); if (i && j === Math.floor(.24 * K.length)) return; const [x, y] = K[j], h = host.getBoundingClientRect(), ue = [...host.parentNode.querySelectorAll('.d-dai2,.d-en')].flatMap(jiWaku).filter(c => c.top - h.top > y && c.left - h.left - 14 < x && c.right - h.left + 14 > x).map(c => c.top - h.top - 12); m.shizuku(x, y, (sp() ? 3.4 : 4.6) * k, { hashi: 1, tomari: ue.length ? Math.min(...ue) : i ? m.H * .93 : 0 }); }); }, window.__manual ? 0 : 420); }
-    addEventListener('resize', () => { if (m.resize()) { w.kaku(); if (!ugoki()) { m.tick(0, true, 0); } isogi = 1; okosu(); } else w.kaku(); });
+    addEventListener('resize', () => { if (m.resize()) { w.kaku(); m.tick(0, true, 0); isogi = 1; okosu(); } else w.kaku(); });
     oo.add(w); host._omado = w; kaette.observe(host); okosu(); return w;
   }
 

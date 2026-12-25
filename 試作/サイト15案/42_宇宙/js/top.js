@@ -159,7 +159,7 @@
   function koma(n) { raf = 0; if (yubi.matches && !hiite && !tama.length && byou() > U.owari + 3 && n - koma30 < 30) return mawasu(); koma30 = n; if (egaku()) mawasu(); }
   new IntersectionObserver(L => { miete = L[0].isIntersecting; if (miete) { mae = performance.now(); mawasu(); } }).observe(hero);
   D.addEventListener('visibilitychange', () => { if (!D.hidden) { mae = performance.now(); mawasu(); } }); D.addEventListener('ks:ugoki', () => { hakaru(); mawasu(); });
-  let sai = 0; const saido = () => { cancelAnimationFrame(sai); sai = requestAnimationFrame(() => { hakaru(); mawasu(); }); };
+  let sai = 0; const saido = () => { cancelAnimationFrame(sai); sai = requestAnimationFrame(() => { hakaru(); egaku(); mawasu(); }); };
   new ResizeObserver(saido).observe(hero); addEventListener('resize', saido); if (D.fonts) { D.fonts.ready.then(saido); D.fonts.addEventListener && D.fonts.addEventListener('loadingdone', saido); }
 
   /* 打ち出す */

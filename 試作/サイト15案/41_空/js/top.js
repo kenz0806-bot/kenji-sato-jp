@@ -204,7 +204,7 @@ c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
     if (E.dekita) { if (ug && J.kz > 0) { fuku(min(dt, 1 / 20)); J.kz -= dt; if (J.kz <= 0 && E.Kz) for (const t of [...E.V, ...E.Kz]) { G.gl.bindFramebuffer(G.gl.FRAMEBUFFER, t.fb); G.gl.clearColor(0, 0, 0, 0); G.gl.clear(G.gl.COLOR_BUFFER_BIT); } } kaku(); if (!waku.hasAttribute('data-e')) waku.toggleAttribute('data-e', true); E.egaita = true; } else if (E.nashi) kawari();
     if (ug && E.mae && J.hajime) kakuMae(); shimesu();
     // 重い機械では、粗く描いて間に合わせる
-    if (ug && isogu && !M.osoi && dt > .034 && ++osoi > 24 && M.ara > .5 && J.c > .9) { M.ara -= .25; osoi = 0; hakaru(); } else if (dt < .022) osoi = max(0, osoi - 2);
+    if (ug && isogu && !M.osoi && dt > .034 && ++osoi > 24 && M.ara > .5 && J.c > .9) { M.ara -= .25; osoi = 0; hakaru(); if (E.dekita) kaku(); } else if (dt < .022) osoi = max(0, osoi - 2);
     if (ug) raf = requestAnimationFrame(koma); };
   const owari = $('.t-owari'), miageru = () => { const r = owari ? owari.getBoundingClientRect() : { top: 9e9 }, p = yaw01(M.h * .9, M.h * .06, r.top); J.ue = mix(yaw01(M.h * .2, M.h * .95, scrollY) * max(0, M.h * .79 - M.yh), max(0, M.h * .87 - M.yh), p); };
   // 描けない機械では、CSSの空に、同じ計算の1枚を重ねる
@@ -236,7 +236,7 @@ c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
     kami(e, w, round(h), ana, sumi, s, i); }); };
 
   // ── はじめる ──
-  const yarinaosu = () => { hakaru(); if (M.kw !== M.w) { M.kw = M.w; tsukuruKoyomi(); hakaru(); } okosu(); if (!ugoku()) { tomaru(); koma(performance.now()); tomaru(); } };
+  const yarinaosu = () => { hakaru(); if (M.kw !== M.w) { M.kw = M.w; tsukuruKoyomi(); hakaru(); } okosu(); if (!ugoku()) { tomaru(); koma(performance.now()); tomaru(); } else if (!raf && E.dekita) kaku(); };   // 大きさを変えた面は空になる。見えていない時も、1枚は描いておく
   const T0 = performance.now(), keika = () => performance.now() - T0; let deta = false;
   const nukeru = () => { deta = true; J.hajime = true; J.ct = -max(.04, .3 - keika() / 1000); kakuMae(); te.classList.add('gl'); okosu(); };
   const hodoku = (s = 1.35) => { deta = true; te.style.animation = `hareru ${s}s cubic-bezier(.5,0,.15,1) both`; J.c = 1; J.ct = 9; J.hajime = true; J.machi = !!M.osoi; okosu(); const sumu = () => { if (te.classList.contains('gl')) return; J.machi = false; te.classList.add('gl'); te.style.animation = ''; okosu(); }; te.addEventListener('animationend', sumu, { once: true }); setTimeout(sumu, s * 1000 + 500); };
