@@ -11,3 +11,9 @@ main .doc details.guide-detail p+.tbw {margin-top:24px}
 /* 開いた行でも、縦の線を中身までつなぐ */
 @media (min-width:900px) {main .dankai .dan:last-child details[open]:last-of-type .d-s:before {bottom:-20px}}
 @media (max-width:899px) {main .dankai .dan details[open] .d-s:before {bottom:.35em}}
+/* 列が狭い幅：左右に分けず、上から下へ受け渡す */
+@media (min-width:900px) and (max-width:1199px) {
+  main#main [data-reading] .pass-pair {grid-template-columns:minmax(0,1fr);row-gap:10px}
+  main#main [data-reading] .pass-pair>span {width:0;height:26px;margin:0 0 0 .5em;border-top:0;border-left:1px solid currentColor}
+  main#main [data-reading] .pass-pair>span::after {top:auto;right:auto;bottom:0;left:-.5px;transform:translateX(-50%) rotate(135deg)}
+}

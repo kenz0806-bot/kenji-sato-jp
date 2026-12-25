@@ -7,5 +7,5 @@ main#main #assurance details .p-src {margin-top:0}
 :root[data-jt] main#main #s-faq .fq {max-width:none}
 /* スマホ：比較の表の小さな見出しを読める大きさに */
 @media (max-width:899px) {:root[data-jt] main#main #assurance .tb td:before {font-size:13px !important;letter-spacing:.02em !important;color:var(--fg2) !important}}
-/* 表のすぐ下に開く欄が続く所は、線を1本に */
-:root main#main #assurance .tbw:has(+details.guide-detail) tbody tr:last-child,:root main#main #assurance .tbw:has(+details.guide-detail) tbody tr:last-child>:is(th,td) {border-bottom:0 !important}
+/* 表のすぐ下に開く欄が続く所は、線を1本に（紙では、あいだで紙が変わることがあるので残す） */
+@media screen {:root main#main #assurance .tbw:has(+details.guide-detail) tbody tr:last-child,:root main#main #assurance .tbw:has(+details.guide-detail) tbody tr:last-child>:is(th,td) {border-bottom:0 !important}}

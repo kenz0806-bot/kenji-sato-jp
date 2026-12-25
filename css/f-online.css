@@ -44,7 +44,13 @@ main:has(.basho) .zidx :is(.zb,.zi) {grid-column:1} main:has(.basho) .zidx .zi {
 main:has(.basho) .zidx+details.guide-detail {border-top:0}
 main:has(.basho) .guide-detail .zidx {border-bottom:0} main:has(.basho) .guide-detail .zidx>li:first-child {border-top:0}
 main .kotoba .oson .ort {grid-row:4}
-@media (min-width:900px) {
+@media (max-width:979px) {
+  main .kotoba #s5.oson {grid-template-rows:auto auto auto;align-content:center}
+  main .kotoba #s5.oson img {grid-row:1/4}
+  main .kotoba #s5.oson b {grid-row:1} main .kotoba #s5.oson>span:not(.vh) {grid-row:2} main .kotoba #s5.oson>span.ort {grid-row:3}
+  main .kotoba #s5.oson .go {grid-row:1/4}
+}
+@media (min-width:980px) {
   main:has(.basho)>.scope {display:grid}
   main:has(.basho)>.scope .audience {grid-column:2;display:flex;padding-top:0;margin-bottom:0}
 }

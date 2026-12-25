@@ -7,10 +7,17 @@
 .p-sample-closing #s4 .tb td, .p-sample-closing #s5 .tb td{ grid-template-columns: 9.5em minmax(0, 1fr) !important; }
 .p-sample-closing .sc-s{ color: var(--fg2); font-size: 13px; }
 @media (min-width: 820px){
+  .p-sample-closing .tb{ min-width: 0; }
   .p-sample-closing #s3 .tb{ table-layout: fixed; }
   .p-sample-closing #s3 .tb th:nth-child(1){ width: 5%; } .p-sample-closing #s3 .tb th:nth-child(2){ width: 33%; }
   .p-sample-closing #s3 .tb th:nth-child(3){ width: 13%; } .p-sample-closing #s3 .tb th:nth-child(4){ width: 13%; } .p-sample-closing #s3 .tb th:nth-child(5){ width: 17%; }
   .p-sample-closing .tb td.nc{ color: var(--fg2); }
+}
+/* 幅820〜959：予定日が隣の列に付かないように、列の幅と間を整える */
+@media (min-width: 820px) and (max-width: 959px){
+  .p-sample-closing .tb :is(th, td){ padding-inline: 10px; }
+  .p-sample-closing #s3 .tb th:nth-child(1){ width: 6%; } .p-sample-closing #s3 .tb th:nth-child(2){ width: 29%; }
+  .p-sample-closing #s3 .tb th:nth-child(3){ width: 16%; } .p-sample-closing #s3 .tb th:nth-child(4){ width: 14%; } .p-sample-closing #s3 .tb th:nth-child(5){ width: 17%; }
 }
 /* 画面で省く「変更なし」等の欄も、表を読む順番には残す。 */
 @media screen and (max-width: 819px){

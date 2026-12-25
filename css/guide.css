@@ -3,7 +3,7 @@
 @supports (font:-apple-system-body) {:root {--tw:auto}}
 /* 同じ要素内、ひとまとまりの情報、章の境。既存の章固有の間隔は保つ。 */
 :root{--within:12px;--between:40px;--chapter:max(var(--sec),96px)}
-@media(min-width:960px){:root{--between:48px;--chapter:max(var(--sec),128px)}}
+@media(min-width:980px){:root{--between:48px;--chapter:max(var(--sec),128px)}}
 @media screen and (min-width:980px) {
   :root {--heading-col:31%;--page-columns:var(--heading-col) minmax(0,1fr)}
 }
@@ -413,7 +413,7 @@ main .guide-end.acts {display:flex;align-items:center;flex-wrap:wrap;gap:var(--w
 @media screen and (max-width:979px) {
   main .guide-list.priorities li>a :is(.area~.zb,.zi) {padding-inline-start:var(--index-gutter)}
 }
-@media screen and (min-width:960px) and (max-width:1199px) {
+@media screen and (min-width:980px) and (max-width:1199px) {
   /* 導入文の隣で一覧をさらに二分すると、相談内容が数文字ごとに折り返される。 */
   .zs .zb2 {display:block}
   .zs .zb2>.zd {padding:0 0 var(--between)}
@@ -445,7 +445,7 @@ main .scope .guide-detail>summary {font:500 var(--t2)/1.6 var(--sans);letter-spa
 main .scope .choices {display:flex;align-items:center;flex-wrap:wrap;column-gap:24px;margin-top:var(--within)}
 main .scope .choices a.lk {display:inline-flex;align-items:center;min-height:44px;max-width:100%;font:500 var(--t2)/1.65 var(--sans);letter-spacing:.03em}
 /* 左は業務名と対象、右は説明と行き先。見出しと同じ列間を確保する。 */
-@media screen and (min-width:960px) {
+@media screen and (min-width:980px) {
   main>.gut:has(+ .scope)>.dh, main .scope {grid-template-columns:repeat(2,minmax(0,1fr))}
   main .scope {display:grid;column-gap:56px}
   main .scope>* {grid-column:2}
@@ -977,6 +977,8 @@ main .document-pair a>span:last-child {grid-column:2;word-break:keep-all}
 @media (min-width:768px) {html:root main#main details :is(p,li,dd):not(.d-toi) {text-align:start !important;text-justify:none}}
 main .guide-end+details.guide-detail {margin-top:32px !important}
 html:root main#main .bd2>details.guide-detail>div>dl.rw2:last-child>div:last-child {border-bottom:0}
+/* 表や一覧で終わる開く欄は、終わりの線を1本に */
+html:root main#main details.guide-detail>div>ul:last-child:not(.asks)>li:last-child,html:root main#main details.guide-detail>div>.tbw:last-child tbody tr:last-child,html:root main#main details.guide-detail>div>.tbw:last-child tbody tr:last-child>:is(th,td) {border-bottom:0 !important}
 html:root main.p-online .bd2>details.guide-detail>summary::after {font-size:20px}
 /* 印刷：節の余白を詰め、線だけの頁を作らない */
 @media print {
@@ -1011,7 +1013,7 @@ html:root main.p-online .bd2>details.guide-detail>summary::after {font-size:20px
 @media print {
   html:root:root main#main :is(.blk2,.bd2,.fq,dl.rw2) {display:block !important;break-inside:auto !important}
   html:root:root main#main :is(p,li,figure,tr,summary,dl>div) {break-inside:avoid}
-  html:root:root main#main :is(h1,h2,h3,h4,.jh2,.sh) {break-inside:avoid;break-after:avoid}
+  html:root:root main#main :is(h1,h2,h3,h4,.jh2,.sh,.gh) {break-inside:avoid;break-after:avoid}
   html:root:root main#main summary {break-after:avoid}
   html:root:root main#main :is(p,li,dd) {orphans:3;widows:3}
   html:root:root main#main .blk2.related-reading {break-inside:avoid !important}
@@ -1069,8 +1071,13 @@ wbr.sm {display:none}
 }
 /* 開く印（＋）の右端を、どの一覧でもそろえる */
 main .fq summary::before,main .fq summary::after {right:2px}
+/* 1段に積む幅でも、題・一覧・表の線の右端をそろえる。文の段は、読みやすい長さのまま */
+@media (max-width:979px) {
+  main:is(.p-candidate,.p-news,.p-office,.p-sitemap,.p-services,.p-sample-jsox) .bd2 {max-width:none}
+  main:is(.p-candidate,.p-news,.p-office,.p-sitemap,.p-services,.p-sample-jsox) .bd2>:is(p,.pp) {max-width:690px}
+}
 /* お問い合わせ：質問の一覧の幅と、見出しの下の間を、ほかのページとそろえる */
-@media (max-width:959px) {main.p-contact .jh2#faq {margin-bottom:24px}}
+@media (max-width:979px) {main.p-contact .jh2#faq {margin-bottom:24px}}
 :root:root main#main.p-contact .two>.bd2:has(>.fq) {max-width:none!important}
 /* 代表ノートの一覧：左の見出しと右の1行目の高さ */
 @media (min-width:980px) {main .note-topic>.handouts>.document-pair {margin-top:12px}}

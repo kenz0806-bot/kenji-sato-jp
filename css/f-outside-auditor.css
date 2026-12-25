@@ -3,3 +3,5 @@ main .bd2 .pp p {text-align:start !important;text-justify:none}
 main .bd2 .pp .nb {display:inline-block}
 /* 一覧のすぐ下に開く欄が続く所は、線を1本に */
 :root main#main .bd2 ul.li2:has(+details.guide-detail)>li:last-child {border-bottom:0}
+/* よくあるご質問の右端を、上と下の一覧とそろえる */
+:root[data-jt] main#main .bd2 .fq {max-width:none}

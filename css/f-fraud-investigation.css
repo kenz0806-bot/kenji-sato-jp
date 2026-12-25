@@ -1,6 +1,6 @@
 /* 初動の表：スマホでは、見出しを文の上に置き、文を行の幅いっぱいに組む */
 main #first-response .tb :is(.nb,.bun) {display:inline-block}
-@media (max-width:639px) {
+@media screen and (max-width:767px), print and (max-width:639px) {
   :root[data-jt] main #first-response .tb td {display:block !important;padding:0 !important;margin-top:14px}
   :root[data-jt] main #first-response .tb td[data-th]::before {display:block;width:auto;margin:0;font-size:.8125rem !important;font-weight:500;line-height:1.7 !important;letter-spacing:.04em !important}
   :root[data-jt] main #first-response .tb tbody th {font-size:1.0625rem !important;padding:0 !important}
@@ -12,3 +12,6 @@ main .bd2 .pp p {text-align:start !important;text-justify:none}
 main .dankai .bd2 a.lk {text-wrap:balance}
 /* 見出しを2行に分け、右の文と続けて読めないようにする */
 @media (min-width:980px) {main#main #s1>.jh2.sm>.jt {display:block;max-width:12.6em}}
+/* 開いた一覧：段の高さをそろえ、前の文から離す */
+main#main #signs ul.li {margin-top:24px}
+main#main #signs ul.li li+li {margin-top:0}

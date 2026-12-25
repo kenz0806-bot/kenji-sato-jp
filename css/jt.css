@@ -89,7 +89,7 @@
   font-feature-settings: normal !important; text-autospace: normal; text-align: left !important;
 }
 :root[data-jt] main .src .k{ flex: none; margin: 0 !important; }
-:root[data-jt] main .src .sds{ min-width: 0; }
+:root[data-jt] main .src .sds{ flex: 1 1 0; min-width: 0; }
 :root[data-jt] main .src .sd{ display: block; }
 :root[data-jt] main .guide-detail .src .sd + .sd{ margin-left: 0; }
 :root[data-jt] main .bd2 p.dv + p.src{ margin-top: 4px !important; }
@@ -106,19 +106,32 @@
 :root[data-jt] main .tbw{ border: 0 !important; border-radius: 0 !important; }
 :root[data-jt] main .bd2 .tb td{ line-height: 1.8 !important; }
 :root[data-jt] main .tb td.ph{ word-break: keep-all; overflow-wrap: anywhere; }
-@media (min-width: 640px){
+@media (min-width: 768px), print and (min-width: 640px){
   :root[data-jt] main .tb{ width: auto !important; min-width: 0 !important; border-top: 1px solid var(--line); }
   :root[data-jt] main .tb :is(th, td){ padding: 15px 2.4em 15px 0 !important; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line2); }
   :root[data-jt] main .tb :is(th, td):last-child{ padding-right: 0 !important; }
   :root[data-jt] main .tb thead th{ padding-block: 12px 10px !important; border-bottom: 1px solid var(--line) !important; white-space: nowrap; }
   :root[data-jt] main .tb tbody th{ white-space: nowrap; line-height: calc(var(--j-b) * 1.8) !important; }
 }
-/* 右の柱がまだ狭い幅：列のあいだを詰め、項目名は文節で折って、右の列を切らない */
-@media (min-width: 980px) and (max-width: 1120px){
+/* 縦に積んだ表の中のリンクは、線を字の長さに */
+@media (max-width: 767px){ :root[data-jt] main .tb td > a{ justify-self: start; } }
+/* 1段に積む幅でも、一覧・表・開く欄の右端をそろえる（文の長さは、下の 38字分の決まりのまま） */
+@media (max-width: 979px){ :root[data-jt] main .bd2{ max-width: none; } }
+/* タブレットを縦に持つ幅（768〜979）は、パソコンと同じ表に。767 までは、スマホと同じく縦に積む */
+@media (min-width: 768px) and (max-width: 979px), print and (min-width: 640px) and (max-width: 979px){
+  :root[data-jt] main .tb{ display: table; width: 100% !important; }
+  :root[data-jt] main .tb thead{ display: table-header-group; position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  :root[data-jt] main .tb tbody{ display: table-row-group; }
+  :root[data-jt] main .tb tr{ display: table-row; padding: 0; border: 0; }
+  :root[data-jt] main .tb :is(th, td){ display: table-cell; }
+  :root[data-jt] main .tb td[data-th]::before{ content: none; }
+}
+/* 列がまだ狭い幅：列のあいだを詰め、項目名は文節で折って、右の列を切らない */
+@media (min-width: 768px) and (max-width: 1120px), print and (min-width: 640px) and (max-width: 1120px){
   :root[data-jt] main .tb :is(th, td):not(:last-child){ padding-right: 1.25em !important; }
   :root[data-jt] main .tb :is(thead, tbody) th{ white-space: normal; word-break: keep-all; }
 }
-@media (max-width: 639px){
+@media screen and (max-width: 767px), print and (max-width: 639px){
   :root[data-jt] main .tb tbody th{ display: block; padding: 0 0 6px; border: 0; }
   :root[data-jt] main .tb td{ grid-template-columns: 7.5em minmax(0, 1fr) !important; }
   :root[data-jt] main .tb td::before{

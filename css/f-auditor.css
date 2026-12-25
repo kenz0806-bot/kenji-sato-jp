@@ -24,7 +24,7 @@ main #duties .guide-detail figure[data-reading] {margin-block-start:0}
 @media screen and (max-width:639px) {main .kvh.kvh.ph-auditor {padding-top:48.5px}}
 /* 経歴の節：見出しは1行のまま、右のお写真と上端をそろえる */
 main .two>.stk>h2.jh2 {margin-bottom:8px}
-@media (min-width:1200px) {main .two>.stk>h2.jh2 {width:max-content}}
+@supports selector(:has(a)) {@media (min-width:1200px) {main .two>.stk>h2.jh2 {width:max-content}}}
 /* 言葉は意味の切れ目で2行に。右の文と1行目をそろえ、題との間を詰める */
 @media (min-width:980px) {
   main .gut:has(>.subnav)+section.sec {padding-top:96px!important}

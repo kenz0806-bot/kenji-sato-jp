@@ -17,20 +17,22 @@ main#main .gen .letter p {font-size:18px!important;font-weight:500!important;lin
 }
 @media (max-width:639px) {main .gen-en {font-size:24px;line-height:1.4} main .gen-l {font-size:18px} main#main .gen .letter p {font-size:16px!important;line-height:1.9!important}}
 /* 左の題と右の文の、1行目の高さをそろえる */
-@media (min-width:960px) {main .two:has(>.letter) {align-items:first baseline}}
+@media (min-width:980px) {main .two:has(>.letter) {align-items:first baseline}}
 main .gen .gl {display:block}
 main .gen .state.q .nb {display:inline-block}
 /* 代表の言葉は明朝で */
 main .two p.intro {font-family:var(--min)!important;font-weight:400!important}
 /* 冒頭の写真：トップと同じ石庭の、整えた砂の寄り */
+main .kvh.ph-about {--suna:url(../img/suna-yori.webp)}
+@media (max-width:767px) {main .kvh.ph-about {--suna:url(../img/suna-yori-s.webp)}}
 main .kvh.ph-about::before {inset:0 0 24px max(38%,calc(var(--gx) + 400px))!important;width:auto!important;height:auto!important;
-  background:url(../img/suna-yori.webp) 60% 50%/cover no-repeat!important;
+  background:var(--suna) 60% 50%/cover no-repeat!important;
   -webkit-mask:linear-gradient(to right,transparent,#000 44%),linear-gradient(to bottom,transparent,#000 24%,#000 76%,transparent);-webkit-mask-composite:source-in;
   mask:linear-gradient(to right,transparent,#000 44%),linear-gradient(to bottom,transparent,#000 24%,#000 76%,transparent);mask-composite:intersect}
-:root[data-tone="dark"] main .kvh.ph-about::before {background:linear-gradient(to bottom left,rgb(14 14 13/0) 12%,rgb(14 14 13/.78) 82%),url(../img/suna-yori.webp) 60% 50%/cover no-repeat!important;filter:contrast(1.45) brightness(.56)}
+:root[data-tone="dark"] main .kvh.ph-about::before {background:linear-gradient(to bottom left,rgb(14 14 13/0) 12%,rgb(14 14 13/.78) 82%),var(--suna) 60% 50%/cover no-repeat!important;filter:contrast(1.45) brightness(.56)}
 main .kvh .sub .yo {font-size:.5em;letter-spacing:.02em;vertical-align:.14em}
 @media (max-width:767px) {main .kvh.ph-about::before {inset:0 0 auto 0!important;height:58%!important;-webkit-mask:linear-gradient(to bottom,transparent,#000 26%,#000 70%,transparent);mask:linear-gradient(to bottom,transparent,#000 26%,#000 70%,transparent)}}
-@media (max-width:959px) {main .pf.pf figure {width:112px}}
+@media (max-width:979px) {main .pf.pf figure {width:112px}}
 /* 紙では、原則の題と文を同じ紙に置き、間を詰める */
 @media print {main .gen {margin-top:40px!important;break-inside:avoid} main .gen-0 {break-after:avoid;margin-bottom:0}}
 /* 大きな一文のある場面では、見出しは小さな札にして、一文を主役にする */

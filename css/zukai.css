@@ -42,7 +42,7 @@ main .bd2 #closing-delegation dl.rw2 {margin-block:28px}
 main .bd2 #closing-delegation dl.rw2>div {border:0;padding-block:0 28px !important}
 main .bd2 #closing-delegation dl.rw2>div:last-child {padding-block:0 !important}
 main:has(.dankai) .kotoba .pp p {text-align:start !important;text-justify:none}
-@media (min-width:900px) {
+@media (min-width:980px) {
   main:has(.dankai)>.scope {display:grid}
   main:has(.dankai)>.scope .audience {grid-column:2;display:flex;padding-top:0;margin-bottom:0}
 }
@@ -57,28 +57,31 @@ main .dankai.wait .dan .d-s:before {transform:scaleY(0)}
 main .dankai.wait .dan.seen .d-s:before {transform:none;transition:transform .9s cubic-bezier(.3,0,.2,1)}
 main .dankai.wait .dan.seen details:last-of-type .d-s:before {transition-delay:.7s}
 /* 代表の言葉：お顔のとなりに */
-main .kotoba .oson {display:grid;justify-items:start;gap:4px;width:160px;color:var(--fg);text-decoration:none}
-main .kotoba .oson img {width:160px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;margin-bottom:12px}
-main .kotoba .oson b {font-family:var(--min);font-weight:400;font-size:1.25rem;line-height:1.5;letter-spacing:.08em}
+main .kotoba .oson {display:grid;grid-template-columns:136px 20px;justify-items:start;justify-self:start;gap:4px;width:160px;color:var(--fg);text-decoration:none}
+main .kotoba .oson img {grid-column:1/-1;width:160px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;margin-bottom:12px}
+main .kotoba .oson b {white-space:nowrap;font-family:var(--min);font-weight:400;font-size:1.25rem;line-height:1.5;letter-spacing:.08em}
 main .kotoba .oson>span:not(.vh) {font:500 .875rem/1.7 var(--sans);color:var(--fg2)}
-main .kotoba .oson .go {display:none}
-main .kotoba .oson:is(:hover,:focus-visible) b {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+main .kotoba .oson>:is(b,span) {grid-column:1}
+main .kotoba .oson .go {grid-area:2/2/span 2;align-self:center}
 /* 現状診断：3つの点 */
 main .bd2 ol.shindan {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 28px;padding:0;list-style:none;max-width:38rem}
 main .bd2 ol.shindan li {position:relative;padding:28px 12px 0 0;font:500 1.0625rem/1.7 var(--sans) !important}
 main .bd2 ol.shindan li:before {content:"";position:absolute;left:0;top:8px;width:9px;height:9px;box-sizing:border-box;border:1.5px solid var(--fg);border-radius:50%;background:var(--bg);z-index:1}
 main .bd2 ol.shindan li:last-child:before {border-color:var(--acc);background:var(--acc)}
 main .bd2 ol.shindan li:not(:last-child):after {content:"";position:absolute;left:9px;right:0;top:12px;height:1px;background:var(--fg2)}
-@media (min-width:900px) {
+@media (min-width:980px) {
   :root[data-jt] main .doc>section.kotoba {grid-template-rows:auto 1fr}
   main .kotoba>.oson {grid-column:1;grid-row:2;align-self:start;margin-top:32px}
   :root[data-jt] main:has(>.scope) .doc>section.kotoba>.bd2 {grid-row:1/3}
 }
-@media (max-width:899px) {
-  main .kotoba .oson {grid-template-columns:72px auto;grid-template-rows:1fr auto auto 1fr;column-gap:18px;width:auto;justify-self:start}
-  main .kotoba .oson img {width:72px;grid-row:1/5;margin:0}
+@media (max-width:979px) {
+  main .kotoba .oson {grid-template-columns:72px minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;column-gap:18px;width:auto;max-width:26rem;justify-self:stretch}
+  main .kotoba .oson img {width:72px;grid-area:1/1/5;margin:0}
+  main .kotoba .oson>:is(b,span) {grid-column:2}
   main .kotoba .oson b {grid-row:2} main .kotoba .oson>span:not(.vh) {grid-row:3}
+  main .kotoba .oson .go {grid-area:1/3/5}
 }
+@media (min-width:640px) and (max-width:979px) {main .kotoba .oson {max-width:18rem}}
 @media (max-width:1099px) {
   main .itoguchi .mitsu {grid-template-columns:minmax(0,1fr);margin:4px 0 0;padding-left:26px;position:relative}
   main .itoguchi .mitsu>div {position:relative;padding:0 0 28px !important}
@@ -153,6 +156,8 @@ main .nagare li {margin:0;padding:0 40px 0 0}
 main .nagare h3 {margin:0 !important;display:flex;align-items:baseline;gap:.7em;font-family:var(--min) !important;font-weight:400 !important;font-size:1.5rem !important;line-height:1.5;letter-spacing:.03em}
 main .nagare h3 i {font-style:normal;font-family:var(--en);font-size:.875rem;letter-spacing:0;min-width:1.3em}
 main .nagare dl {margin:24px 0 0;display:grid;gap:18px}
+/* 見出しが2行に折れる列があっても、下の中身は3列とも同じ高さから始める */
+@supports (grid-template-rows:subgrid) {@media (min-width:900px) {main .nagare ol {grid-template-rows:auto auto} main .nagare li {display:grid;grid-row:span 2;grid-template-rows:subgrid} main .nagare dl {align-content:start}}}
 main .nagare dt {font:500 .8125rem/1.7 var(--sans);letter-spacing:.04em;color:var(--fg2)}
 main .nagare dd {margin:2px 0 0;font-size:1.0625rem !important;line-height:1.85 !important;color:var(--fg)}
 main .nagare .owari {margin:64px 0 0;max-width:none;font-family:var(--min) !important;font-weight:400 !important;font-size:1.0625rem;line-height:2}

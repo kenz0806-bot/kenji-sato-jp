@@ -66,5 +66,8 @@ main#main .nittei.wait ol.seen:before {transition:transform 1.6s cubic-bezier(.3
   main#main .doc .bd2>.tojiru.tojiru {margin-top:3mm}
   main#main .tojiru details.guide-detail>summary {break-after:avoid}
   main#main .tojiru details.guide-detail>div {padding:0 0 3mm}
+  main#main .tojiru details.guide-detail>div:has(>.tbw:last-child) {padding-bottom:0}
+  main#main .tojiru details.guide-detail>div :is(.tb tbody tr:last-child,.tb tbody tr:last-child>:is(th,td),dl.rw2>div:last-child) {border-bottom:0 !important}
   main#main #s3 .hyo details.guide-detail>summary {grid-template-columns:42% minmax(0,1fr)}
 }
+@media print and (max-width:999px) {main#main .nittei li:last-child:after {background:#fff}}
