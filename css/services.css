@@ -19,7 +19,7 @@ main .handover .ho.of .ho-t {width:62%;grid-template-columns:repeat(3,minmax(0,1
 @media (max-width:767px) {
   main.p-services #drafts {margin-top:40px}
   main .handover {margin-bottom:48px}
-  main .handover .ho-t {grid-template-columns:62% 38%;row-gap:2px}
+  main .handover .ho-t {grid-template-columns:62% 38%;row-gap:0}
   main .handover .ho-t>span {grid-column:1}
   main .handover .ho:not(.of) .ho-t>:last-child {grid-area:1/2/span 2;padding-left:16px}
   main .handover .ho.of .ho-t {width:auto;grid-template-columns:none}
@@ -101,7 +101,8 @@ main .join.wait li:not(.seen) .j2:after {transform:scale(0)}
   main .join .go {grid-area:1/2;margin-top:8px}
 }
 /* 名前だけの2列 */
-main.p-services .names {display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+main.p-services .names {display:grid;grid-template-columns:1fr 1fr;column-gap:48px;border-bottom:0}
+main.p-services .names>li:nth-last-child(-n+2) {border-bottom:1px solid var(--line)}
 main.p-services .names li>a {grid-template-columns:minmax(0,1fr) auto}
 /* お渡しする資料を、画面の表のまま。長さと間隔は字と一緒に伸びる */
 main .sheets {grid-column:1/-1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:96px;margin:56px 0 0}
@@ -169,6 +170,7 @@ main .handover .nb {display:inline-block}
   main .open-f .go {grid-area:1/3/span 2;margin:0;align-self:center}
   main .open-p {grid-row:3;margin-top:40px;line-height:1.95}
   main.p-services .names {display:block}
+  main.p-services .names>li:nth-last-child(2) {border-bottom:0}
   main.p-services .names li>a {padding-top:22px !important;padding-bottom:22px !important}
   main .sheets {margin-top:0}
   main .sec.after-sheets {margin-top:calc(48px - var(--sec))}

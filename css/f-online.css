@@ -37,7 +37,7 @@ main .basho.wait .ho.seen .sa {opacity:1;transition:opacity .5s ease 1.3s}
 /* 段の中の並び */
 main .basho+.bd2 {margin-top:56px}
 main:has(.basho) .doc .bd2>.pp+details.guide-detail {margin-top:32px}
-main:has(.basho) .doc .bd2>dl.rw2+details.guide-detail {border-top:0}
+main:has(.basho) .doc .bd2>dl.rw2+details.guide-detail {border-top:0;border-bottom-color:var(--line2)}
 main:has(.basho) .kotoba .pp p {text-align:start !important;text-justify:none}
 main:has(.basho) .zidx a:not(.lk) {grid-template-columns:minmax(0,1fr) auto}
 main:has(.basho) .zidx :is(.zb,.zi) {grid-column:1} main:has(.basho) .zidx .zi {margin-top:4px} main:has(.basho) .zidx .zo .go {grid-column:2;grid-row:1}

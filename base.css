@@ -162,7 +162,7 @@ button{ font: inherit; color: inherit; }
 .hand .hb{ display: block; width: fit-content; max-width: 100%; margin: 16px auto 0; padding: 16px 40px; font: 500 var(--t3)/2.2 var(--min); letter-spacing: .04em; }
 .hand .hb span{ display: block; }
 .pf{ display: grid; gap: 24px; }
-.pf figure{ aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: #e6e6e6; }
+.pf figure{ aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; }
 .pf img{ width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; filter: saturate(.88) contrast(1.02); }
 .pf .cap{ display: grid; gap: 10px; }
 .pf .nm{ font: 500 var(--t5)/1.3 var(--sans); letter-spacing: .14em; }
@@ -267,7 +267,7 @@ html,body{ background: #fff; color: #000; }
 .dh .kick{ grid-area: k; margin-bottom: 40px; font: 500 var(--t1)/1 var(--en); letter-spacing: .12em; color: var(--fg2); }
 .dh .kick i{ font-style: normal; margin: 0 8px; color: var(--fg3); }
 .dh .dt{ grid-area: t; font: 500 clamp(var(--t6), 4.4vw, 64px)/1.32 var(--sans); letter-spacing: .04em; }
-.dh .dt .l{ display: block; width: fit-content; }
+.dh .dt .l{ display: block; width: fit-content; margin-left: -.12em; padding-left: .12em; }
 .dh .k2{ grid-area: e; margin-top: 16px; font-size: var(--t2); letter-spacing: .1em; color: var(--fg2); }
 .dh .den{ grid-area: e; align-self: end; margin-top: 24px; font: 700 var(--t3)/1.2 var(--en); letter-spacing: -.01em; color: var(--fg2); }
 .dh .k2 + .den{ margin-top: 56px; }

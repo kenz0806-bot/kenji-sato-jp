@@ -89,6 +89,8 @@ main .consult-route h3 {
 }
 main .consult-route i.zn {font:500 var(--t1)/1.5 var(--en);color:var(--fg2);margin-right:var(--within)}
 main .consult-route p {margin:0;text-wrap:var(--tw)}
+main .process .consult-route p .lk {text-decoration-color:color-mix(in srgb,var(--fg) var(--line-ui-a,50%),transparent)}
+main .process .consult-route p .lk:is(:hover,:active,:focus-visible) {text-decoration-color:currentColor}
 main .consult-route .nb {max-width:100%;overflow-wrap:anywhere}
 @media(min-width:980px){
   main ol.consult-route {grid-template-columns:repeat(3,minmax(0,1fr))}

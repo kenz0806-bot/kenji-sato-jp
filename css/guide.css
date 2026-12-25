@@ -976,7 +976,8 @@ main .document-pair a>span:last-child {grid-column:2;word-break:keep-all}
 :root:root:root main#main .nw.bm {white-space:nowrap !important}
 @media (min-width:768px) {html:root main#main details :is(p,li,dd):not(.d-toi) {text-align:start !important;text-justify:none}}
 main .guide-end+details.guide-detail {margin-top:32px !important}
-html:root main#main .bd2>details.guide-detail>div>dl.rw2:last-child>div:last-child {border-bottom:0}
+html:root main#main :is(.bd2,.tojiru)>details.guide-detail>div>dl.rw2:last-child>div:last-child {border-bottom:0}
+html:root main#main #consultChoices[open] {border-block-end-color:transparent}
 /* 表や一覧で終わる開く欄は、終わりの線を1本に */
 html:root main#main details.guide-detail>div>ul:last-child:not(.asks)>li:last-child,html:root main#main details.guide-detail>div>.tbw:last-child tbody tr:last-child,html:root main#main details.guide-detail>div>.tbw:last-child tbody tr:last-child>:is(th,td) {border-bottom:0 !important}
 html:root main.p-online .bd2>details.guide-detail>summary::after {font-size:20px}
@@ -1101,7 +1102,9 @@ main .fq summary::before,main .fq summary::after {right:2px}
 }
 @media (min-width:1200px) {main#main:is(.p-candidate,.p-outside-auditor,.p-profile,.p-sample-closing,.p-sample-jsox,.p-sitemap,.p-news) .dh {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:33.7px}}
 /* サイトマップ：PDFの列を、上の一覧の右の列とそろえる */
-@media (min-width:980px) {main.p-sitemap .document-pair {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px} main.p-sitemap .document-pair a[type="application/pdf"] {width:auto}}
+main.p-sitemap .document-pair {border-top-color:var(--line2)}
+@media (min-width:980px) {main.p-sitemap .document-pair {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;border-top-color:transparent;background:linear-gradient(var(--line2) 0 0) 0 0/calc(50% - 12px) 1px no-repeat border-box,linear-gradient(var(--line2) 0 0) 100% 0/calc(50% - 12px) 1px no-repeat border-box} main.p-sitemap .document-pair a[type="application/pdf"] {width:auto}}
+@media print {main.p-sitemap .document-pair {border-top-color:var(--line2);background:none}}
 /* 入口の3ページも、題の上の小さな英語の高さと、題との間を、ほかのページと同じに */
 main .kvh .cap>h1[lang="en"]+.sub {margin-top:23.5px!important}
 main .kvh.ph-about .cap>h1[lang="en"]+.sub {margin-top:25.5px!important}
