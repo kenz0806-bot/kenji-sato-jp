@@ -29,16 +29,16 @@
 <style>
 .b-zu.b-zu:is(.m-fm){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-fm) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-fm) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-fm) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-fm) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-fm) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-fm) li p{margin:0}
 .b-zu.b-zu:is(.m-fm)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-fm)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-fm)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-fm)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-fm)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-fm) :is(li,dt,dd){font-size:.9063rem}}
 .b-zu.b-zu.m-fm{--zu-maru:color-mix(in srgb,currentColor 38%,transparent)}
-.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase}
+.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase;--bun:1}
 .b-zu.b-zu.m-fm>ul:first-child>li+li{margin-top:20px}
 .b-zu.b-zu.m-fm>ul:first-child>li::after{content:"";display:block;width:min(100%,560px);aspect-ratio:330/46;margin-top:8px;--zu-fuchi:86%,currentColor 89% 97%,#0000 100%;
 background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(5.3% 38% at 20.6% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.7% 33.7% at 33.33% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.09% 29.3% at 44.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.48% 25% at 54.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.03% 21.7% at 63.33% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(2.73% 19.6% at 71.52% 50%,var(--zu-r) var(--zu-fuchi)),radial-gradient(2.27% 16.3% at 78.79% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.82% 13% at 85.45% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.36% 9.8% at 91.2% 50%,#0000 80%,currentColor 84% 95%,#0000 100%)}
@@ -93,7 +93,7 @@ background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi))
 <div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">1. 決算体制</strong><span class="k-soe">同じ人の名前が<o-n>続く作業</o-n></span></span></summary>
 <div class="t-naka"><p>決算の作業を、日付と担当者の順に<a href="sample-closing.html#s3" aria-label="1枚の表（説明用の会社の決算日程表）" data-p="sample-closing">1枚の表</a>に並べます。並べると、同じ人の名前が続く所が見えてきます。その作業には代わりの担当者を決め、手順書を作る期限を置きます。</p></div></details>
 <details class="t" id="role-split"><summary><span class="t-toi"><strong class="k-dai">2. 職務分掌</strong><span class="k-soe">人数が足りず、仕事を<o-n>分けられないとき</o-n></span></span></summary>
-<div class="t-naka"><p>誤りや不正を防ぐために、仕事を別の人に分けることです。起票と承認、現金預金の出納と記帳の2組を、同じ人が兼ねていないかを確認します。人数が足りず分けられない会社では、代わりの統制を置きます。例えば、預金の入出金明細と帳簿を、担当者以外の人又は親会社が毎月照合します。<br>金融庁のQ&amp;Aは、監査人が考慮する代わりの統制の例として、経営者や他の部署の人が、取引の報告書などを定期的かつ適時に見ること、担当者が作った残高の調整表などを確かめること、資産の実地検査や残高の外部確認を定期的に行うことを挙げています。</p>
+<div class="t-naka"><p>誤りや不正を防ぐために、仕事を別の人に分けることです。起票と承認、現金預金の出納と記帳の2組を、同じ人が兼ねていないかを確認します。人数が足りず分けられない会社では、代わりの統制を置きます。例えば、預金の入出金明細と帳簿を、担当者以外の人又は親会社が毎月<o-n>照合します。</o-n><br>金融庁のQ&amp;Aは、監査人が考慮する代わりの統制の例として、経営者や他の部署の人が、取引の報告書などを定期的かつ適時に見ること、担当者が作った残高の調整表などを確かめること、資産の実地検査や残高の外部確認を定期的に行うことを<o-n>挙げています。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 実施基準 Ⅰ．2．(3)（<a href="https://www.fsa.go.jp/news/r4/sonota/20230407/1.pdf#page=49" aria-label="金融庁　内部統制の実施基準 44ページ（PDF）" target="_blank" rel="noopener" data-pdf data-ts>44ページ</a>）<br>内部統制報告制度に関するQ&amp;A 問56（<a href="https://www.fsa.go.jp/news/r5/sonota/20230831-2/02.pdf#page=52" aria-label="金融庁　内部統制報告制度に関するQ&amp;A 問56 33〜34ページ（PDF）" target="_blank" rel="noopener" data-pdf data-ts>33〜34ページ</a>）</p></div></details>
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">3. 残高の裏付け</strong><span class="k-soe">会社の外から届く資料や、<o-n>現物との照合</o-n></span></span></summary>
 <div class="t-naka"><p>帳簿の残高を、会社の外から届く資料や、現物と<o-n>照合します。</o-n></p>
@@ -197,5 +197,6 @@ background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi))
 <linearGradient id="ks-sora" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="640"><stop offset="0" stop-color="#08499b"/><stop offset="1" stop-color="#1f69bd"/></linearGradient>
 <filter id="ks-nijimi" x="-4%" y="-12%" width="108%" height="128%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G" result="t"/><feOffset in="t" dy="1.8" result="o"/><feFlood flood-color="#fff" flood-opacity=".85"/><feComposite in2="o" operator="in" result="f"/><feMerge><feMergeNode in="f"/><feMergeNode in="t"/></feMerge></filter>
 </defs></svg>
+<script>0</script>
 </body>
 </html>

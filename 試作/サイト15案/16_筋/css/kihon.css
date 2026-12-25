@@ -107,7 +107,7 @@ html:not(.js) .ten-menyu .tm-b{display:none}
 .d-atama{padding-top:calc(1.5 * var(--m))}
 .d-michi{min-height:calc(3 * var(--m));display:flex;align-items:center;font:400 var(--ko)/1.5 var(--goshi);color:var(--sumi2)} .d-michi ol{display:flex;flex-wrap:wrap} .d-michi li{display:flex;align-items:center} .d-michi li+li::before{content:"";width:var(--m);height:1px;background:var(--usuzumi);margin:0 .6em} .d-michi a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .d-label,.d-en{font:400 var(--waki)/calc(1.5 * var(--m)) var(--goshi);color:var(--sumi2)} .d-michi+.d-label,.d-michi+.d-dai{margin-top:calc(4 * var(--m))}
-.d-dai{font-size:var(--h1);line-height:1.25;letter-spacing:-.012em;font-feature-settings:"palt";text-wrap:balance;max-width:100%} [data-shurui="mihon"] .d-dai .nb+.nb{font-size:.42em;margin-left:1em;letter-spacing:0} main,.oku{word-break:auto-phrase} .d-dai2{font-size:var(--h3);line-height:calc(2 * var(--m));margin-top:var(--m)}
+.d-dai{font-size:var(--h1);line-height:1.25;letter-spacing:-.012em;font-feature-settings:"palt";text-wrap:balance;max-width:100%} [data-shurui="mihon"] .d-dai .nb+.nb{font-size:.42em;margin-left:1em;letter-spacing:0} main,.oku{word-break:auto-phrase;--bun:1} .d-dai2{font-size:var(--h3);line-height:calc(2 * var(--m));margin-top:var(--m)}
 .d-lead{margin-top:calc(2 * var(--m));max-width:var(--hon)} .d-lead>*+*{margin-top:var(--m)} .d-atama>:is(.b-hito,.d-hi,.b-zu){margin-top:calc(2 * var(--m))} .d-hi{font-size:var(--waki);line-height:calc(1.5 * var(--m));color:var(--sumi2)}
 .d-mokuji{margin-top:calc(4 * var(--m))} .d-mokuji a{font-size:var(--waki);line-height:calc(1.25 * var(--m));min-height:44px;align-items:center;color:var(--sumi2);transition:color var(--t1)} .d-mokuji :is(.mt,.mo-no){background:var(--kami);box-shadow:0 0 0 .3em var(--kami)} .d-mokuji a[aria-current]{color:var(--sumi)} .d-mokuji .mt{min-width:0} .d-mokuji .mo-no{min-width:1.4em;text-align:right}
 .d-hon{min-width:0;max-width:var(--hon)}
@@ -164,7 +164,7 @@ a[data-yonda] :is(.s-dai,.mo-dai){background:var(--sen-usui,none) var(--yx,0) 10
 /* それぞれのページの、本当のノンブル */
 a[data-p="index"]{--no:"1"}a[data-p="services"]{--no:"2"}a[data-p="closing-improvement"]{--no:"3"}a[data-p="jsox-ipo"]{--no:"4"}a[data-p="ipo-preparation"]{--no:"5"}a[data-p="consolidated-closing"]{--no:"6"}a[data-p="internal-audit"]{--no:"7"}a[data-p="lease-accounting"]{--no:"8"}a[data-p="outside-cfo"]{--no:"9"}a[data-p="fraud-investigation"]{--no:"10"}a[data-p="aup"]{--no:"11"}a[data-p="ai"]{--no:"12"}a[data-p="online"]{--no:"13"}a[data-p="osaka"]{--no:"14"}a[data-p="journal"]{--no:"15"}a[data-p="close-faster"]{--no:"16"}a[data-p="closing-outsourcing"]{--no:"17"}a[data-p="consolidation-package"]{--no:"18"}a[data-p="intercompany-balances"]{--no:"19"}a[data-p="subsidiary-closing"]{--no:"20"}a[data-p="accounting-changes-2027"]{--no:"21"}a[data-p="jsox-guide"]{--no:"22"}a[data-p="jsox-outsourcing"]{--no:"23"}a[data-p="ipo-audit-prep"]{--no:"24"}a[data-p="ipo-internal-control"]{--no:"25"}a[data-p="sample-closing"]{--no:"26"}a[data-p="sample-jsox"]{--no:"27"}a[data-p="about"]{--no:"28"}a[data-p="profile"]{--no:"29"}a[data-p="office"]{--no:"30"}a[data-p="news"]{--no:"31"}a[data-p="auditor"]{--no:"32"}a[data-p="outside-auditor"]{--no:"33"}a[data-p="candidate"]{--no:"34"}a[data-p="contact"]{--no:"35"}a[data-p="sitemap"]{--no:"36"}
 /* 配布物・人・引用 */
-.b-kubari{padding:calc(1.5 * var(--m));box-shadow:inset 0 0 0 1.5px var(--sumi)} .b-kubari>*+*{margin-top:calc(.5 * var(--m))} .b-shutten,:is(p,li,dd):has(>a:is([data-pdf],[data-soto])){word-break:normal} .hi>a{--o:max(0px,22px - .75 * var(--m));display:inline-block;padding:var(--o) 0} :is(p,dd,dt).hi>a{margin:calc(-1 * var(--o)) 0} .b-kubari a{display:inline-block;margin:0;line-height:calc(1.75 * var(--m));padding:max(0px,22px - .875 * var(--m)) 0}
+.b-kubari{padding:calc(1.5 * var(--m));box-shadow:inset 0 0 0 1.5px var(--sumi)} .b-kubari>*+*{margin-top:calc(.5 * var(--m))} .b-shutten,:is(p,li,dd):has(>a:is([data-pdf],[data-soto])){word-break:normal;--bun:0} .hi>a{--o:max(0px,22px - .75 * var(--m));display:inline-block;padding:var(--o) 0} :is(p,dd,dt).hi>a{margin:calc(-1 * var(--o)) 0} .b-kubari a{display:inline-block;margin:0;line-height:calc(1.75 * var(--m));padding:max(0px,22px - .875 * var(--m)) 0}
 .b-hito,.b-hito>a{display:flex;align-items:flex-end;gap:calc(2 * var(--m));text-decoration:none} .b-hito>svg{display:none} .h-e{flex:none;position:relative;padding:calc(.75 * var(--m));background:linear-gradient(var(--tonbo),var(--tonbo)) 0 .75em/.5em 1px,linear-gradient(var(--tonbo),var(--tonbo)) .75em 0/1px .5em,linear-gradient(var(--tonbo),var(--tonbo)) 100% .75em/.5em 1px,linear-gradient(var(--tonbo),var(--tonbo)) calc(100% - .75em) 0/1px .5em,linear-gradient(var(--tonbo),var(--tonbo)) 0 calc(100% - .75em)/.5em 1px,linear-gradient(var(--tonbo),var(--tonbo)) .75em 100%/1px .5em,linear-gradient(var(--tonbo),var(--tonbo)) 100% calc(100% - .75em)/.5em 1px,linear-gradient(var(--tonbo),var(--tonbo)) calc(100% - .75em) 100%/1px .5em;background-repeat:no-repeat} .h-e img{width:calc(6 * var(--m));height:auto}
 .h-moji{display:flex;flex-direction:column;line-height:calc(1.5 * var(--m));font-size:var(--waki)} .h-moji>a{display:inline-flex;align-items:center;min-height:44px} .h-moji .h-na{font-size:var(--h3);line-height:calc(2 * var(--m))} .h-aisatsu{font-size:var(--m);line-height:calc(2 * var(--m))} .h-yomi,.h-soe,.h-reki,.h-mae{color:var(--sumi2)}
 .b-in{padding-left:calc(2 * var(--m));box-shadow:inset 1.5px 0 0 var(--sumi)} .r-quote{font-size:var(--h3);line-height:calc(2.25 * var(--m))}
@@ -236,18 +236,18 @@ html:active-view-transition-type(modoru)::view-transition-old(root),html:active-
   .b-hyou tbody th{min-width:7.5em}
   .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
   .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
-  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou :is(th,td){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 }
 /* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
 @media (min-width:1000px) and (max-width:1279px){
-  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
   .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
   .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
   .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
 }
 /* 列の多い表：タブレットの幅で、担当と次に使う作業を細く折らない */
 @media screen and (min-width:720px) and (max-width:999px){
-  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-right:10px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-right:10px;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
   .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
   .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
   .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}

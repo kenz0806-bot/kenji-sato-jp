@@ -4,7 +4,7 @@
 /* 色は、土台の変数から作る。線は、壁の上（--hs）と、光の上（--hk）で、濃さだけを変える */
 :root { --vh: 100vh; --akari: var(--ji); --sen-sa: color-mix(in srgb, var(--ji-shiro) 60%, black); --beni-usu: #fbd0d8; --shirushi-gk: color-mix(in srgb, var(--midori-sen) 45%, var(--sumi)); --shirushi-mk: color-mix(in srgb, var(--beni-sen) 45%, var(--sumi)); --hs3: color-mix(in srgb, var(--ji-shiro) 30%, transparent); --hs5: color-mix(in srgb, var(--ji-shiro) 50%, transparent); --hs8: color-mix(in srgb, var(--ji-shiro) 80%, transparent); --m: max(48px, calc((100% - 18 * var(--r)) / 2)); --mv: max(48px, calc((100vw - 18 * var(--r)) / 2)); }
 @supports (height: 100svh) { :root { --vh: 100svh; } }
-main.m { padding-top: 0; word-break: auto-phrase; overflow-x: clip; }
+main.m { padding-top: 0; word-break: auto-phrase; --bun: 1; overflow-x: clip; }
 h-n { white-space: nowrap; }
 :is(h-n, td, .b-shutten) > a, .y-hon a[href^="#task-"], .y-hon p > a:only-child { padding-block: 15px; } .yo-q > a { padding-block: 10px; } :is(h-n, td, .b-shutten) > a[data-soto]::after { bottom: calc(.5em + 15px); }
 /* 開閉の題は、行の長さをそろえる。罫のある部品が続くときは、間の線を1本にする */

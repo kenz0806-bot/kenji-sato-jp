@@ -16,6 +16,54 @@
   KS.shimau = shimau; KS.dasu = dasu; KS.toki = toki;
   function shiraseru(na, detail) { d.dispatchEvent(new CustomEvent(na, { detail: detail })); }
 
+  // ── 文節で折る ───────────────────────────────
+  // 題や札を、言葉の途中で次の行へ割らない決まり（word-break:auto-phrase）を知らないブラウザでは、CSS が --bun:1 と印を付けた所の字を、文節ごとに「折らない」印 <o-n> で包む
+  function wakeru(S, t, naga) {
+    var o = [], b = '', w = '';
+    function dasu() { if (b) o.push(b); b = w = ''; }
+    Array.from(S.segment(t)).forEach(function (x, i, A) {
+      x = x.segment; if (!x.trim()) { dasu(); o.push(x); return; }
+      var z = b.slice(-1), kana = /[ぁ-ん]/.test(z), kiru = false;
+      if (!b || /^[、。，．）」』】〉》！？：ー・…％%／々〜～)\]ぁぃぅぇぉっゃゅょァィゥェォッャュョヮ]/.test(x) || /[（「『【〈《(\[／〜～]/.test(z) || /キャッシュ・$/.test(b)) kiru = false;
+      else if (/[、。！？：）」』】・]/.test(z) || /^[（「『【]/.test(x) && b.length > 1) kiru = true;
+      else if (!kana) kiru = false;
+      else if (/^[ぁ-ん]/.test(x)) kiru = /^(お[^りくけきいっ]|ご(?!と)|ど[のこうん]|いつ|なぜ|なに|まず|そのま|すべて|あと|もう|まだ|もと|できる|ひとつ|とき|ところ|やり|ありが)/.test(x) || /^いま$/.test(x) && !/[てで]/.test(z) || /^[おご]$/.test(x) && A[i + 1] && /^[一-龠]/.test(A[i + 1].segment) || /^(を|では|から|まで)$/.test(w) && x.length > 2 && !/^([すしさ]|な[いるりっかくけ]|で[すも])/.test(x);
+      else kiru = w === 'を' || !/^[おご御]$/.test(w) && !/^[方目中前後先上下内外者日時所側間人毎以的性化件点際月年度期形]$/.test(x) && !(/[一-龠][ぁ-ん]{0,2}[いきぎしちびみりえけげせてべめれ]$/.test(b) && /^([取込出直替付合入続継切違掛立回抜離比渡戻返越過始終]([ぁ-ん]|$)|具合)/.test(x));
+      if (kiru) dasu();
+      b += x; w = x;
+    });
+    dasu();
+    // 1行に入りにくい長いまとまりだけ、助詞のあとや、漢字とカタカナの変わり目でも折る
+    return o.reduce(function (a, x) {
+      if (x.length <= naga) return a.concat(x);
+      var m = '', v = '';
+      Array.from(S.segment(x)).forEach(function (y) {
+        var g = x.slice(y.index);
+        if (m.length > 1 && (/^[てでのにはをがもと]$|.[てでのにはをがもとなるたい]$/.test(v) && /^([一-龠]|[ぁ-ん]{2})/.test(g) && !/^(で[すしは]|ま[すせしで]|と[はい]|には|から|より|だけ|ほど|など|の[でにかは]|な[いくか]|い[るたで]|か[をもがだ]|が[あで]|もよ|しれ|れば|け[たれ]|くく|ぼ|って|ても|[者分頃])/.test(g) || /て$/.test(m) && /^[きみ]/.test(g) || /^(ください|まま)/.test(g)
+          || /[一-龠]{2}$/.test(m) && /^([一-龠](?![のをがはにでとも])[ぁ-ん]|[ァ-ヶ][ァ-ヶー])/.test(g) || /[ァ-ヶー]{3}$/.test(m) && /^[一-龠]{2}/.test(g)) && !/キャッシュ・$/.test(m)) { a.push(m); m = ''; }
+        m += v = y.segment;
+      });
+      return a.concat(m);
+    }, []);
+  }
+  (function () {
+    if (!window.CSS || !window.Intl || !Intl.Segmenter || CSS.supports('word-break', 'auto-phrase')) return;
+    var S = new Intl.Segmenter('ja', { granularity: 'word' }), w = d.createTreeWalker(d.body, 4), L = [], t, e, c, o, k, haba, tate = Math.min(1, Math.min(screen.width, screen.height) / innerWidth);
+    while ((t = w.nextNode())) {
+      if (t.data.trim().length < 5 || !/[ぁ-んァ-ヶ一-龠]/.test(t.data)) continue;
+      e = t.parentElement; c = getComputedStyle(e);
+      if (c.getPropertyValue('--bun').trim() !== '1' || c.wordBreak !== 'normal' || c.whiteSpace === 'nowrap' || c.writingMode !== 'horizontal-tb' || e.closest('svg,textarea,select,script,style,noscript,o-n,[data-ks-tomeru]')) continue;
+      for (o = e; o.parentElement && /^(inline|contents)$/.test((k = getComputedStyle(o)).display);) o = o.parentElement;
+      haba = o.clientWidth - parseFloat(k.paddingLeft) - parseFloat(k.paddingRight) || innerWidth * .8;
+      L.push([t, haba * .72 * tate / parseFloat(c.fontSize)]);
+    }
+    L.forEach(function (x) {
+      var f = d.createDocumentFragment();
+      wakeru(S, x[0].data, x[1]).forEach(function (b) { if (!b.trim() || b.length > x[1] * 1.28) f.appendChild(d.createTextNode(b)); else f.appendChild(d.createElement('o-n')).textContent = b; });
+      x[0].parentNode.replaceChild(f, x[0]);
+    });
+  })();
+
   // ── 動きを止める ────────────────────────────
   if (dasu('tomeru')) root.setAttribute('data-ugoki', 'tomeru');
   // 押すたびに、札の字を替える（止めたあとは「戻す」）

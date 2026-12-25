@@ -11,8 +11,8 @@
 .g14,.g13{color:var(--usuzumi)}
 .gyo{display:block;width:fit-content}
 /* 行は文節で折り、最後の行を短く残さない */
-:is(.n-hon,.n-shita,.et,.mi-lead,.j-ba,.ns,.cz-l,.na) :is(p,dd,dt,li,td,th,summary,h3,label){word-break:auto-phrase;text-wrap:pretty}
-.shuyaku,.ookii,.do-bun .j24,.n-tame p,.aku-soe,.a4-toi,.e-zu figcaption p,.do-dai{word-break:auto-phrase;text-wrap:balance}
+:is(.n-hon,.n-shita,.et,.mi-lead,.j-ba,.ns,.cz-l,.na) :is(p,dd,dt,li,td,th,summary,h3,label){word-break:auto-phrase;--bun:1;text-wrap:pretty}
+.shuyaku,.ookii,.do-bun .j24,.n-tame p,.aku-soe,.a4-toi,.e-zu figcaption p,.do-dai{word-break:auto-phrase;--bun:1;text-wrap:balance}
 .skip:focus{transition:none}.skip:not(:focus){box-shadow:none}
 .tj{white-space:nowrap}
 .kugiri{word-break:keep-all!important;text-wrap:wrap!important}.shuyaku.kugiri a{display:inline;padding:7px 0;margin:0}
@@ -121,7 +121,7 @@ html:not(.js) :is(.do-ire,.do-ato .bt,.js-dake){display:none}
 .d-cta .b-saki>li{border:0!important}
 .d-cta .b-saki a{position:static;min-height:44px;padding:0;color:#fff!important;background:none!important;box-shadow:none!important}
 .d-cta .b-saki a::before{content:"";position:absolute;inset:0}
-.d-cta .s-dai{font:800 28px/1.4 var(--mincho);font-feature-settings:"palt";word-break:auto-phrase;text-wrap:balance}
+.d-cta .s-dai{font:800 28px/1.4 var(--mincho);font-feature-settings:"palt";word-break:auto-phrase;--bun:1;text-wrap:balance}
 .cta-soe{margin-bottom:auto;font-size:14px;color:#c9cddd}
 .cta-soe b{margin-right:1em;color:#fff}
 .tonari{display:none}

@@ -192,6 +192,7 @@ h4.b-h{font-size:18px;margin-top:36px}
 .k-soe{font-size:15px;color:var(--chu);line-height:1.7}
 .k-fuda{font:700 13px/1.4 var(--mi);border:2px solid var(--kuro);padding:3px 8px}
 .k-io{flex-basis:100%;font-size:15px;line-height:1.7;display:flex;gap:12px}.k-io small{font:700 13px/1.95 var(--mi);color:var(--midori);flex:none}
+@media(max-width:480px){.k-io{display:block}.k-io small{margin-right:8px}}
 .k-kara{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--chu)}
 .b-kumi{font:700 17px/1.6 var(--mi);margin:32px 0 12px}
 .b-dan details>summary{padding-right:48px}
@@ -599,7 +600,7 @@ html:not(.js) .aw-gyou li:has(.aw-fuda-m) button>span{background-size:0 4px,100%
   .b-hyou thead th:first-child{white-space:nowrap}
   .b-hyou tbody th{min-width:6em}
   .b-hyou td:is([data-k$="日"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
-  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou :is(th,td){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 }
 /* 横長のタブレット：本文の列が細いので、表は1行ずつ積む（27の表を積む） */
 @media (min-width:1000px) and (max-width:1399px){
@@ -614,7 +615,7 @@ html:not(.js) .aw-gyou li:has(.aw-fuda-m) button>span{background-size:0 4px,100%
 }
 @media (min-width:1400px){.b-hyou:has(thead th:nth-child(5)) :is(th,td){padding-right:14px}.b-hyou:has(thead th:nth-child(5)) thead th:nth-last-child(-n+2){white-space:normal}}
 /* 題とリンクの題：最後の行に1字だけ残さない */
-.s-midashi,.k-dai,.t>summary,.b-saki>li>a{text-wrap:balance;word-break:auto-phrase}
+.s-midashi,.k-dai,.t>summary,.b-saki>li>a{text-wrap:balance;word-break:auto-phrase;--bun:1}
 @media (max-width:480px){
   /* 9字の題を1行に入れる */
   html:is([data-p=sample-closing],[data-p=candidate],[data-p=closing-outsourcing],[data-p=jsox-outsourcing],[data-p=lease-accounting],[data-p=subsidiary-closing]) .d-dai{font-size:calc(var(--c)*.87)}
@@ -636,7 +637,7 @@ html:not(.js) .aw-gyou li:has(.aw-fuda-m) button>span{background-size:0 4px,100%
 .r-schedule.r-schedule>.b-dan>li>.k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .r-schedule.r-schedule .k>*{margin:0}
 .r-schedule.r-schedule .k-no{min-width:0}
-.r-schedule.r-schedule .k-dai{word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-dai{word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .r-schedule.r-schedule>.b-dan>li:has(.k-no){padding-bottom:34px}
 .r-schedule.r-schedule>.b-dan>li:has(.k-no)::after{content:"";display:block;position:absolute;left:0;right:auto;top:auto;bottom:14px;width:33.33%;height:0;margin:0;background:none;border:0;border-top:8px solid;transform:none}
 .r-schedule.r-schedule>.b-dan>li:nth-child(1)::after{width:66.66%}
@@ -647,5 +648,5 @@ a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::
 /* 名がカードごとに付いている並びでは、列の合わない見出しの行を見せない */
 .b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* 語の途中で折らない */
-p,li,dd{text-wrap:pretty;word-break:auto-phrase}
+p,li,dd{text-wrap:pretty;word-break:auto-phrase;--bun:1}
 .t-rei-fuda,.t-rei-dai{letter-spacing:.06em}

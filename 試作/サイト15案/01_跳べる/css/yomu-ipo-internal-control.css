@@ -13,7 +13,7 @@
 .td-gyou{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
 .td-gyou li{border-top:1px solid var(--sumi);padding-top:14px}
 .td-gyou b{font-weight:900;font-size:var(--j1)}
-.td-gyou label{font-size:16px;line-height:24px;word-break:auto-phrase;text-wrap:balance}
+.td-gyou label{font-size:16px;line-height:24px;word-break:auto-phrase;--bun:1;text-wrap:balance}
 @media (max-width:900px){.td-gyou{grid-template-columns:1fr;gap:16px}}
 .y-konkyo{display:grid;gap:12px}
 .y-konkyo summary{display:grid;grid-template-columns:5em minmax(0,1fr) 28px;gap:0 24px;align-items:center;min-height:96px;padding:0 24px;font-size:var(--j3);line-height:40px}

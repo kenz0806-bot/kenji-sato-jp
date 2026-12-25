@@ -241,8 +241,9 @@ const NOZOKU = /^(type|id|ids|href|src|rel|target|level|lang|mime|role|only|fold
 const jisuu = x => x == null ? 0 : typeof x === 'string' ? x.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '&').replace(/\s/g, '').length : typeof x !== 'object' ? 0 : Array.isArray(x) ? x.reduce((n, y) => n + jisuu(y), 0) : Object.entries(x).reduce((n, [k, v]) => NOZOKU.test(k) ? n : n + jisuu(v), 0);
 const mitsukeru = (x, id) => { if (!x || typeof x !== 'object') return null; if (x.id === id || L(x.ids).includes(id)) return x; for (const v of Object.values(x)) { const r = mitsukeru(v, id); if (r) return r; } return null; };
 const yomuNaga = (href, H) => { const m = /^([a-z0-9-]+)\.html(?:#(.+))?$/.exec(href), q = m && m[1] !== 'contact' && H.P[m[1]]; if (!q) return 0; const x = m[2] ? mitsukeru(q.sections, m[2]) : null; return Math.max(1, Math.round((x ? jisuu(x) : q.jisuu) / 150)); };
-const yn = n => `<span class="yn" style="--n:${n}"><b>${n < 3 ? n * 15 + '秒' : `約${Math.max(1, Math.round(n / 4))}分`}で読める</b></span>`;
-const tasuYn = (h, H) => h.replace(/(<a href="([^"]+)"[^>]*>)(<span class="s-dai">[\s\S]*?<\/span>)(?=<span class="s-soe"|<\/a>)/g, (m, a, href, d) => { const n = yomuNaga(href, H); return n ? a + d + yn(n) : m; });
+// ページ全体へのリンクは、メニューと同じ分の数にそろえる
+const yn = (n, href, H) => { const m = /^([a-z0-9-]+)\.html$/.exec(href), f = m && H.P[m[1]] ? H.P[m[1]].fun : Math.max(1, Math.round(n / 4)); return `<span class="yn" style="--n:${n}"><b>${n < 3 ? n * 15 + '秒' : `約${f}分`}で読める</b></span>`; };
+const tasuYn = (h, H) => h.replace(/(<a href="([^"]+)"[^>]*>)(<span class="s-dai">[\s\S]*?<\/span>)(?=<span class="s-soe"|<\/a>)/g, (m, a, href, d) => { const n = yomuNaga(href, H); return n ? a + d + yn(n, href, H) : m; });
 const YS = '<p class="yn-setsu">巻尺の長さは、読み終わるまでの時間の目安です。</p>';
 const kanren = (p, H) => tasuYn(H.kanren(p).replace('class="d-kanren"', 'class="d-kanren y2 hiroi"').replace('</h2>', '</h2>' + YS), H);
 
@@ -284,7 +285,7 @@ export const setsu = (p, s, H) => {
   if (s.role === 'flow') o.cls = 'fl fl-' + (NAGARE[p.name] || 'yoko');
   if (sagasu(s, b => b.role === 'scenes')) o.cls = 's-bamen';
   if (/ご質問/.test(s.title || '')) o.cls = 's-toi ' + Y;
-  if (s.id === 'related-services') { o.cls = 's-kanren ' + Y; o.naosu = h => h.replace(/<p([^>]*)>((?:<span class="b-id"[^>]*><\/span>)*)<a href="([^"]+)"([^>]*)>([^<]+)<\/a>(。?)<\/p>/g, (m, t, i, href, x, na, ten) => { const n = yomuNaga(href, H); return `<p${t} class="p-saki">${i}<a href="${href}"${x}><span class="s-dai">${na}</span>${n ? yn(n) : ''}</a>${ten}</p>`; }).replace('<div class="s-naka">', '<div class="s-naka">' + YS); }
+  if (s.id === 'related-services') { o.cls = 's-kanren ' + Y; o.naosu = h => h.replace(/<p([^>]*)>((?:<span class="b-id"[^>]*><\/span>)*)<a href="([^"]+)"([^>]*)>([^<]+)<\/a>(。?)<\/p>/g, (m, t, i, href, x, na, ten) => { const n = yomuNaga(href, H); return `<p${t} class="p-saki">${i}<a href="${href}"${x}><span class="s-dai">${na}</span>${n ? yn(n, href, H) : ''}</a>${ten}</p>`; }).replace('<div class="s-naka">', '<div class="s-naka">' + YS); }
   let b = H.naka1(p, s), men = ''; if (o.nuki) b = b.filter(x => !o.nuki(x));
   const mi = H.midashi(s, 2);
   // 代表の考え方：写真と1文めだけを、緑の帯に

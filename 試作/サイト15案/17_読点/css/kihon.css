@@ -205,7 +205,7 @@ html.yomichuu .susumi{visibility:visible}
 .d-lead{margin:calc(var(--th) * (1 - var(--soko)) + var(--m5)) var(--haji) 0 var(--migi);max-width:calc(var(--hon) * 1.06);font-size:var(--d3);line-height:1.95}
 .d-lead p+p,.d-lead .l2,.d-lead .l2>*+*{margin-top:.7em}
 /* 導入は、文節の切れ目で折り、行の長さをそろえる */
-.mj,.d-lead p,.b-in p,.s-midashi,.c-dai,.b-h,dt,th,figcaption,caption,.k-dai,.k-soe,.k-fuda,.k-toki,.k-kara,.s-dai,.s-soe,.f-soe{word-break:auto-phrase}
+.mj,.d-lead p,.b-in p,.s-midashi,.c-dai,.b-h,dt,th,figcaption,caption,.k-dai,.k-soe,.k-fuda,.k-toki,.k-kara,.s-dai,.s-soe,.f-soe{word-break:auto-phrase;--bun:1}
 .d-lead p{text-wrap:balance}
 .d-lead .b-dl,.d-lead .b-ul,.d-lead .b-saki{font-size:var(--d2)}
 .d-atama>figure{margin:var(--m5) var(--haji) 0}
@@ -856,11 +856,11 @@ html.tomeru *,html.tomeru *::before,html.tomeru *::after{animation:none!importan
   .b-hyou tbody th{min-width:7.5em}
   .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
   .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
-  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou :is(th,td){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 }
 /* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
 @media (min-width:1000px) and (max-width:1279px){
-  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
   .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
   .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
   .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
@@ -869,7 +869,7 @@ html.tomeru *,html.tomeru *::before,html.tomeru *::after{animation:none!importan
 @media screen{.as-jimusho{top:auto;bottom:calc(100% - var(--y0) + 6px);left:calc(var(--jiku) + .74em);width:auto;writing-mode:horizontal-tb}}
 /* 人の欄：名とリンクを、語の途中で折らない */
 .b-hito .h-moji a{white-space:nowrap}
-@media screen and (max-width:899px){.s-naka>.b-hito,.s-naka>.b-hito>a{grid-template-columns:minmax(0,1fr);row-gap:21px}.s-naka>.b-hito .h-e{width:180px}.s-naka>.b-hito .h-na{text-wrap:balance;word-break:keep-all}.s-naka>.b-hito .h-reki{word-break:normal}.b-hito time{white-space:nowrap}}
+@media screen and (max-width:899px){.s-naka>.b-hito,.s-naka>.b-hito>a{grid-template-columns:minmax(0,1fr);row-gap:21px}.s-naka>.b-hito .h-e{width:180px}.s-naka>.b-hito .h-na{text-wrap:balance;word-break:keep-all}.s-naka>.b-hito .h-reki{word-break:normal;--bun:0}.b-hito time{white-space:nowrap}}
 /* 左の列の見出しと、すぐ下の一覧の見出しを重ねない */
 @media screen and (min-width:900px){:is(.s-naka,.t-naka)>.b-h+.b-dl{clear:left}:is(.s-naka,.t-naka)>.b-h:has(+.b-dl){margin-bottom:.7em!important}}
 /* WebKit：和字と数字の間の自動の空きで、2けたの数字どうしが重なるのを防ぐ */
@@ -882,7 +882,7 @@ html.tomeru *,html.tomeru *::before,html.tomeru *::after{animation:none!importan
 .r-schedule.r-schedule>.b-dan>li>.k{display:contents}
 .r-schedule.r-schedule .k>*{grid-row:1;margin:0}
 .r-schedule.r-schedule .k-no{grid-column:1;min-width:0}
-.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .r-schedule.r-schedule .k-fuda{grid-column:3;justify-self:start}
 .r-schedule.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:2/-1}
 .r-schedule.r-schedule li:has(.k-no)>.k::after{content:"";grid-row:1;grid-column:4;border-top:8px solid}

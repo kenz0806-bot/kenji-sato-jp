@@ -30,12 +30,12 @@
 <style>
 .b-zu.b-zu:is(.m-fm){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-fm) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-fm) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-fm) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-fm) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-fm) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-fm) li p{margin:0}
 .b-zu.b-zu:is(.m-fm)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-fm)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-fm)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-fm)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-fm)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-fm) :is(li,dt,dd){font-size:.9063rem}}
 .m-junban{display:flex;flex-direction:column}
@@ -54,7 +54,7 @@
 .m-junban>ul>li:last-child::before{content:"下の段　";font-weight:400;opacity:.78}
 .b-zu.m-junban>figcaption{order:3;color:inherit;opacity:.86}
 .b-zu.b-zu.m-fm{--zu-maru:color-mix(in srgb,currentColor 38%,transparent)}
-.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase}
+.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase;--bun:1}
 .b-zu.b-zu.m-fm>ul:first-child>li+li{margin-top:20px}
 .b-zu.b-zu.m-fm>ul:first-child>li::after{content:"";display:block;width:min(100%,560px);aspect-ratio:330/46;margin-top:8px;--zu-fuchi:86%,currentColor 89% 97%,#0000 100%;
 background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(5.3% 38% at 20.6% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.7% 33.7% at 33.33% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.09% 29.3% at 44.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.48% 25% at 54.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.03% 21.7% at 63.33% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(2.73% 19.6% at 71.52% 50%,var(--zu-r) var(--zu-fuchi)),radial-gradient(2.27% 16.3% at 78.79% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.82% 13% at 85.45% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.36% 9.8% at 91.2% 50%,#0000 80%,currentColor 84% 95%,#0000 100%)}
@@ -254,9 +254,10 @@ background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi))
 <p class="as-basho">京都</p>
 <div class="oten" style="--hb:0.9245" data-v="0.3479 60.7 42.94" data-men="m" aria-hidden="true"><svg viewBox="0 0 925 1000"><use href="#ten-o"/></svg></div>
 <p class="as-jimusho"><a href="index.html" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo-ashi><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg></a></p>
-<p class="as-kaki"><span class="nb">公認会計士・税理士</span>　<span class="nb"><a href="about.html#profile" data-p="about">佐藤健司（さとう <o-n>けんじ）</o-n></a></span><br><span class="nb"><span class="nb">公認会計士登録番号 40449</span></span>　<span class="nb"><span class="nb">近畿税理士会 所属</span></span><br><span class="nb">公認会計士法と</span><span class="nb">税理士法に</span><span class="nb">よる</span><span class="nb">守秘義務を</span><span class="nb"><o-n>負っています。</o-n></span></p>
+<p class="as-kaki"><span class="nb">公認会計士・税理士</span>　<span class="nb"><a href="about.html#profile" data-p="about"><o-n>佐藤健司</o-n>（さとう けんじ）</a></span><br><span class="nb"><span class="nb">公認会計士登録番号 40449</span></span>　<span class="nb"><span class="nb">近畿税理士会 所属</span></span><br><span class="nb">公認会計士法と</span><span class="nb">税理士法に</span><span class="nb">よる</span><span class="nb">守秘義務を</span><span class="nb"><o-n>負っています。</o-n></span></p>
 <p class="as-copy">© 佐藤健司公認会計士事務所</p>
 </div>
 </footer>
+<script>0</script>
 </body>
 </html>

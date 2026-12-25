@@ -4,7 +4,7 @@
 .t-shita{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px 56px;align-items:end}.t-soba{max-width:32em;font-size:1.0625rem;line-height:1.9}.t-nani{font-size:.9375rem;line-height:1.8}.t-nani ul{display:flex;flex-wrap:wrap;gap:0 22px;font-weight:700;font-size:1.0625rem}.t-nani li a{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}.t-osu{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;margin-top:16px}
 @media(max-width:820px){.t-shita{grid-template-columns:minmax(0,1fr)}.t-hero{padding-bottom:26px}.t-copy{font-size:clamp(3rem,16.4vw,6.5rem)}}
 .t-ba{padding:clamp(72px,10vw,150px) var(--x) 0}.t-ba>h2{font-size:.9375rem;font-weight:700;letter-spacing:0;font-family:var(--f)}
-.t-ue{font:var(--omo) clamp(1.875rem,4.4vw,4rem)/1.32 var(--h);letter-spacing:var(--tsume);font-feature-settings:"palt";text-wrap:balance;word-break:auto-phrase;margin-top:14px}.t-uebun{max-width:36em;margin-top:22px}
+.t-ue{font:var(--omo) clamp(1.875rem,4.4vw,4rem)/1.32 var(--h);letter-spacing:var(--tsume);font-feature-settings:"palt";text-wrap:balance;word-break:auto-phrase;--bun:1;margin-top:14px}.t-uebun{max-width:36em;margin-top:22px}
 .t-waza{border-top:2px solid var(--sumi);padding:28px 0 clamp(48px,6vw,88px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 40px}.t-waza h3{font-size:1.0625rem;font-weight:700;line-height:1.6;letter-spacing:0;font-family:var(--f)}.t-waza .t-ue{font-size:clamp(1.75rem,3.7vw,3.375rem);margin-top:0}.t-waza dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:18px 32px;margin:28px 0 20px;font-size:.9375rem;line-height:1.8}.t-waza dt{font-weight:700;font-size:.8125rem;color:var(--sumi2)}.t-iku{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px}
 @media(max-width:820px){.t-waza{grid-template-columns:minmax(0,1fr)}}
 .t-rei{border-top:1px solid var(--sen);margin-top:20px;font-size:.9688rem}.t-rei-fuda{font-size:.8125rem;color:var(--sumi2);margin-right:1em}.t-rei-dai{font-weight:700}.t-rei-naka{padding-bottom:24px;display:grid;gap:14px}.t-rei-michi{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.875rem;font-weight:700}.t-rei-michi span+span::before{content:"→";margin-right:14px;font-weight:400}.t-rei-saki a{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
@@ -15,10 +15,10 @@
 .t-soudan{margin-top:clamp(72px,10vw,150px);padding:clamp(72px,9vw,130px) var(--x);background:var(--iro);color:var(--iro-ji)}.t-soudan h2{font-size:1.0625rem;font-family:var(--f);letter-spacing:0}.t-soudan form{display:grid;gap:8px;max-width:760px;margin:34px 0 26px}.t-soudan input{height:64px;padding:0 2px;background:none;border:0;border-bottom:2px solid currentColor;font-size:clamp(1.125rem,2vw,1.5rem);outline-offset:8px}.t-soudan .t-chuu{font-size:.8125rem;line-height:1.8}.t-soudan .bo{background:var(--iro-ji);color:var(--iro)}.t-soudan .bo:hover{background:var(--sashi);color:var(--sashi-ji)}
 .t-yoin{font:var(--omo) clamp(1.75rem,4.6vw,4.25rem)/1.4 var(--h);letter-spacing:var(--tsume);margin-top:clamp(64px,9vw,130px)}
 /* しめの一文・記事の題・支援の名を、語の途中で折らない */
-.t-yoin,.t-futatsu b,.t-hoka li a{word-break:auto-phrase;text-wrap:balance}
+.t-yoin,.t-futatsu b,.t-hoka li a{word-break:auto-phrase;--bun:1;text-wrap:balance}
 #q::placeholder{font-size:1rem;font-weight:400;letter-spacing:.02em;color:currentColor;opacity:.7}
-main :is(p,li,dd){word-break:auto-phrase}.t-rei-saki .nb{display:inline}
+main :is(p,li,dd){word-break:auto-phrase;--bun:1}.t-rei-saki .nb{display:inline}
 .t-futatsu b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}.t-futatsu a:hover b{text-decoration-thickness:2px}
 .t-rei>summary{text-wrap:balance}
 @media(max-width:760px){.t-rei-fuda{display:block;margin:0 0 2px}}
-.t-futatsu a{word-break:auto-phrase;text-wrap:pretty}
+.t-futatsu a{word-break:auto-phrase;--bun:1;text-wrap:pretty}

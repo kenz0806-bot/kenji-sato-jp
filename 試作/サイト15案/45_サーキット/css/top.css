@@ -53,7 +53,7 @@ html[data-osu] :is(.t-shita,.t-sumi),html[data-osu] .a :is(.a-nav,.a-hiraku,.a-s
 html:not(.js) .t-e,[data-gl=nai] .t-e{background:linear-gradient(0deg,#121B2C,rgba(18,27,44,.86) 26%,rgba(11,12,14,.32) 52%,rgba(11,12,14,.5)),url(../img/a-yoru.webp) 50% 44%/cover no-repeat}
 /* 見出しの折れ */
 .a-nw,.t-hero .t-nani p .nb{white-space:nowrap}.t-hero .t-nani>p:not(.t-osu){text-wrap:balance}
-.t-futatsu a{word-break:auto-phrase}.t-futatsu b{text-wrap:balance;font-feature-settings:"palt"}
+.t-futatsu a{word-break:auto-phrase;--bun:1}.t-futatsu b{text-wrap:balance;font-feature-settings:"palt"}
 /* お問い合わせ */
 .t-soudan{padding-bottom:clamp(40px,5vw,72px)}.t-soudan form{grid-template-columns:minmax(0,1fr)}.t-soudan input{width:100%;min-width:0}.t-soudan .a-ran{border-bottom-color:transparent}.t-soudan .a-ran:focus-visible{outline:2px solid var(--mura-y);outline-offset:6px}.a-koe-q{display:block;width:100%;height:46px;margin:-32px 0 0;pointer-events:none}
 .t-soudan .bo{background:var(--yoru-ji);color:var(--yoru)}.t-soudan .bo:hover{background:#D4D6DB;color:var(--yoru)}
@@ -63,7 +63,7 @@ html:not(.js) .t-e,[data-gl=nai] .t-e{background:linear-gradient(0deg,#121B2C,rg
 .a-ookii li{position:absolute;left:50%;top:50%;white-space:nowrap;line-height:1.2;will-change:transform}
 .a-ookii li a{text-decoration:none!important;display:flex;align-items:center;gap:.4em;min-height:max(1.72em,26px);padding:0 .62em 0 .42em;background:#111419;color:var(--yoru-ji);font-weight:700;font-family:var(--h);letter-spacing:-.02em;box-shadow:0 0 0 1px rgba(244,245,246,.34)}.a-ookii a:not(:has(i:not([hidden]))){padding-left:.62em;color:#C9CDD4}.a-ookii a:hover{background:#F4F5F6;color:#0E0F12}
 .a-ookii i{font-style:normal;font-weight:800;font-size:.82em;line-height:1.34;padding:0 .16em;background:#F4F5F6;color:#0E0F12;animation:zumi .34s var(--kan) both}@keyframes zumi{from{opacity:0;transform:scale(1.9)}}.a-ookii a:hover i{background:#0E0F12;color:#F4F5F6}
-.t-soudan .t-yoin{margin-top:clamp(36px,4.6vw,64px);text-align:center;text-wrap:balance;word-break:auto-phrase}
+.t-soudan .t-yoin{margin-top:clamp(36px,4.6vw,64px);text-align:center;text-wrap:balance;word-break:auto-phrase;--bun:1}
 @media(max-width:700px){.a-ookii{height:350px;border-radius:64px;margin-inline:-6px}}
 @media print{.a-ookii{display:none}}
 /* せまい窓で、下の段の左右の文を離す */

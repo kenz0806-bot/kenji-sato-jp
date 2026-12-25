@@ -30,16 +30,16 @@
 <style>
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) li p{margin:0}
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) :is(li,dt,dd){font-size:.9063rem}}
 .b-zu.b-zu.m-f3>ul{display:grid;grid-template-columns:4fr 3fr 3fr;max-width:var(--zu-haba);margin:0}
-.b-zu.b-zu.m-f3>ul>li{word-break:auto-phrase;min-height:76px;padding:12px;border:1px solid currentColor;background:var(--zu-koi)}
+.b-zu.b-zu.m-f3>ul>li{word-break:auto-phrase;--bun:1;min-height:76px;padding:12px;border:1px solid currentColor;background:var(--zu-koi)}
 .b-zu.b-zu.m-f3>ul>li+li{border-left:0;background:var(--zu-usu)}
 .b-zu.b-zu.m-f3>ul>li:last-child{border-style:dashed;background:none}
 .b-zu.b-zu.m-f3>p{max-width:var(--zu-haba);margin:6px 0 0;padding-right:30%;text-align:center;font-weight:700}
@@ -93,7 +93,7 @@
 <div><dt>決定：後発事象の<wbr>会計基準</dt><dd><p>2027年4月1日以後に<wbr>始まる<wbr>年度の<wbr>期首から</p>
 <p>早期適用の<wbr>定めは<wbr>ありません。過去の<wbr>年度には<wbr>さかの<wbr>ぼらず、適用した<wbr>年度の<wbr>期首から<wbr>将来に<wbr>向けて<wbr><o-n>適用します。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 企業会計基準第41号 第13項・第14項<wbr>（4ページ）、BC31項<wbr>（12〜13ページ）</p></dd></div>
-<div><dt>案：確認書への<wbr>「開示統制・手続」の追加</dt><dd><p>施行は<wbr>2027年4月1日の予定</p>
+<div><dt>案：確認書への<wbr>「開示統制・手続」の追加</dt><dd><p>施行は<wbr>2027年4月1<o-n>日の予定</o-n></p>
 <p>どの<wbr>年度の<wbr>確認書から<wbr>必要に<wbr>なるかは、公表ページと<wbr>府令案<wbr>（別紙3）には<wbr><o-n>書かれていません。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 金融庁 2026年11月13日公表<wbr>「2．<wbr>施行日」、別紙3<wbr>（70ページ）</p></dd></div>
 <div><dt>案：継続企業の<wbr>会計基準</dt><dd><p>2028年3月31日以後に<wbr>終わる<wbr>年度の<wbr>年度末から</p>
@@ -126,7 +126,7 @@
 <div class="s-naka"><p>後発事象は、決算日の<wbr>後に<wbr>発生し、財政状態や<wbr>経営成績に<wbr>影響を<wbr>及ぼす<wbr>事象です。新しい<wbr>基準では、後発事象と<wbr>して<wbr>扱う<wbr>期間の<wbr>終わりが<wbr><o-n>変わります。</o-n></p>
 <figure class="b-zu m-f2" aria-label="図。会計監査人設置会社では、会社法の計算書類は確認日まで、有価証券報告書の財務諸表は公表の承認日までの事象が対象。2つの日の間に発生した修正後発事象は、財務諸表を修正せず、重要なものを注記する"><ul><li><p><strong>会社法の<wbr>計算書類</strong></p> <ol><li>決算日</li>
 <li>確認日</li></ol></li>
-<li><p><strong>有価証券報告書の<wbr>財務諸表</strong></p> <ol><li>決算日</li>
+<li><p><strong><o-n>有価証券報告書</o-n>の<wbr>財務諸表</strong></p> <ol><li>決算日</li>
 <li>公表の<wbr>承認日</li></ol></li></ul><figcaption>確認日の<wbr>後、公表の<wbr>承認日までに<wbr>発生した<wbr>修正後発事象は、財務諸表を<wbr>修正せず、重要なものを<wbr><o-n>注記します。</o-n><br>会計監査人設置会社の<wbr><o-n>場合です。</o-n></figcaption></figure>
 <div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">評価期間</strong><span class="k-soe">原則と<wbr>して、財務諸表の<wbr>公表の<wbr>承認日まで</span></span></summary>
 <div class="t-naka"><p>これまでの<wbr>実務指針では、監査報告書日まででした。新しい<wbr>基準では、原則と<wbr>して<wbr>「財務諸表の<wbr>公表の<wbr><o-n>承認日」までです。</o-n></p>
@@ -204,7 +204,7 @@
 <li><a href="jsox-guide.html" data-p="jsox-guide"><span class="s-dai"><span class="nk"><o-n>J-SOX</o-n></span>対応の<wbr>進め方</span></a></li>
 <li><a href="jsox-outsourcing.html" data-p="jsox-outsourcing"><span class="s-dai"><span class="nk"><o-n>J-SOX</o-n></span>の<wbr>評価を、外部に<wbr>委託するとき</span></a></li></ul>
 <ul class="b-saki" aria-label="資料"><li><a href="office.html" data-p="office"><span class="s-fuda">回覧用</span><span class="s-dai">事務所案内</span></a></li></ul></section>
-<section class="d-cta" aria-label="お問い合わせ"><p class="r-state">まずは、お話を<wbr>聞かせてください。</p>
+<section class="d-cta" aria-label="お問い合わせ"><p class="r-state">まずは、お話を<wbr><o-n>聞かせてください。</o-n></p>
 <ul class="b-saki r-ask"><li><a href="contact.html#ask-lease" data-p="contact"><span class="s-dai">新会計基準の<wbr>ご相談</span></a></li></ul></section>
 <p class="d-tsugi"><a href="closing-improvement.html" data-p="closing-improvement"><span class="s-fuda">Next</span><span class="s-soe">業務内容</span><strong class="s-dai"><span class="nb">決算・</span><wbr><span class="nb">開示支援</span></strong></a></p>
 </main>
@@ -217,9 +217,10 @@
 <div class="z-kami">
 <div class="z-na"><p><a href="index.html" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo-ashi><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg></a></p><p class="z-basho"><span class="nb">京都市　</span><span class="nb">公認会計士登録番号 40449　</span><span class="nb">近畿税理士会 所属</span></p><p class="z-soudan"><a href="contact.html" class="bo" data-p="contact">お問い合わせ</a></p></div>
 <div class="z-retsu"><div><p><a href="services.html" data-p="services">業務内容</a></p><ul><li><a href="closing-improvement.html" data-p="closing-improvement">決算・開示支援</a></li><li><a href="jsox-ipo.html" data-p="jsox-ipo">内部統制・<o-n>J-SOX</o-n></a></li><li><a href="ipo-preparation.html" data-p="ipo-preparation">IPO準備支援</a></li><li><a href="fraud-investigation.html" data-p="fraud-investigation">不正調査・不正対応</a></li></ul></div><div><p><a href="about.html" data-p="about">事務所について</a></p><ul><li><a href="about.html#profile" data-p="about">プロフィール</a></li><li><a href="about.html#office" data-p="about">事務所概要</a></li><li><a href="news.html" data-p="news">お知らせ</a></li></ul></div><div><p><a href="journal.html" data-p="journal">代表ノート</a></p><ul><li><a href="close-faster.html" data-p="close-faster">決算早期化の進め方</a></li><li><a href="jsox-guide.html" data-p="jsox-guide"><o-n>J-SOX</o-n>対応の進め方</a></li><li><a href="ipo-audit-prep.html" data-p="ipo-audit-prep">上場準備で、監査を受ける前に</a></li></ul></div><div><p><a href="auditor.html" data-p="auditor">社外監査役</a></p><ul><li><a href="outside-auditor.html" data-p="outside-auditor">就任のご相談</a></li><li><a href="candidate.html" data-p="candidate">候補者プロフィール</a></li></ul></div></div>
-<div class="z-shita"><p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about">佐藤健司（さとう <o-n>けんじ）</o-n></a></p><ul><li><a href="sitemap.html" data-p="sitemap">サイトマップ</a></li><li><a href="about.html#terms" data-p="about">お取引にあたって</a></li><li><button type="button" class="z-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul><p class="z-c">© 佐藤健司公認会計士事務所</p></div>
+<div class="z-shita"><p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about"><o-n>佐藤健司</o-n>（さとう けんじ）</a></p><ul><li><a href="sitemap.html" data-p="sitemap">サイトマップ</a></li><li><a href="about.html#terms" data-p="about">お取引にあたって</a></li><li><button type="button" class="z-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul><p class="z-c">© 佐藤健司公認会計士事務所</p></div>
 <div class="z-zu"><svg class="o-zenzu" viewBox="-.1 -.1 17.2 9.2" style="aspect-ratio:17/9" role="img" aria-label="このページの織り図"><path d="M0 3.5h1M1 2.5h1M2 1.5h1M3 0.5h1M4 3.5h1M5 2.5h1M6 1.5h1M7 0.5h1M8 3.5h1M9 2.5h1M10 1.5h1M11 0.5h1M13 3.5h1M13 1.5h1M14 2.5h1M14 0.5h1M15 3.5h1M15 0.5h1M16 2.5h1M16 1.5h1M13 5.5h1M15 6.5h1M14 7.5h1M16 8.5h1"/><path transform="translate(0 5)" d="M0 0.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1M0 1.5h1m2 0h2m2 0h2m2 0h1M1 2.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1M1 3.5h2m2 0h2m2 0h2"/><path class="k" d="M0 0v4M1 0v4M2 0v4M3 0v4M4 0v4M5 0v4M6 0v4M7 0v4M8 0v4M9 0v4M10 0v4M11 0v4M12 0v4M0 0h12M0 1h12M0 2h12M0 3h12M0 4h12"/><path class="k" d="M13 0v4M14 0v4M15 0v4M16 0v4M17 0v4M13 0h4M13 1h4M13 2h4M13 3h4M13 4h4"/><path class="k" d="M13 5v4M14 5v4M15 5v4M16 5v4M17 5v4M13 5h4M13 6h4M13 7h4M13 8h4M13 9h4"/><path class="k" d="M0 5v4M1 5v4M2 5v4M3 5v4M4 5v4M5 5v4M6 5v4M7 5v4M8 5v4M9 5v4M10 5v4M11 5v4M12 5v4M0 5h12M0 6h12M0 7h12M0 8h12M0 9h12"/></svg></div>
 </div>
 </footer>
+<script>0</script>
 </body>
 </html>

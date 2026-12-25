@@ -29,12 +29,12 @@
 <style>
 .b-zu.b-zu:is(.m-kimatsu,.m-f4){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-kimatsu,.m-f4) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-kimatsu,.m-f4) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-kimatsu,.m-f4) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-kimatsu,.m-f4) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-kimatsu,.m-f4) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-kimatsu,.m-f4) li p{margin:0}
 .b-zu.b-zu:is(.m-kimatsu,.m-f4)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-kimatsu,.m-f4)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-kimatsu,.m-f4)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-kimatsu,.m-f4)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-kimatsu,.m-f4)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-kimatsu,.m-f4) :is(li,dt,dd){font-size:.9063rem}}
 .b-zu.b-zu.m-kimatsu>p:not(.z-dai){max-width:var(--zu-haba);margin:18px 0 0;text-align:center;font-weight:700}
@@ -78,7 +78,7 @@
 <nav class="d-mokuji" aria-label="このページの中" data-mokuji><ol><li><a href="#s1">遅れの原因を4つに分ける</a></li><li><a href="#s2">改善の順番</a></li><li><a href="#s3">子会社の決算の早期化</a></li><li><a href="#s4">監査法人への提出資料</a></li><li><a href="#s5">決算・開示の期限</a></li><li><a href="#s6">決算早期化の支援</a></li><li><a href="#self-check">自主点検表</a></li><li><a href="#s7">関連ノートと資料</a></li></ol></nav>
 <div class="d-hon" data-yomu><section id="s1" class="s s2" data-setsu><h2 class="s-midashi"><span class="s-bangou">01</span> <span class="nb">遅れの原因を</span><span class="nb">4つに分ける</span></h2>
 <div class="s-naka"><p>決算が遅い会社では、まず、ふだんの月次業務から見ます。何をしているのかを分解し、それぞれにどれだけ時間がかかっているかを<o-n>確かめます。</o-n></p>
-<p>次に、決算整理仕訳、連結精算表と連結キャッシュ・フロー計算書、開示の順に見ます。確かめるのは、どこまで事前に検討し、手順と様式を<o-n>決めてあるかです。</o-n></p>
+<p>次に、決算整理仕訳、連結精算表と連結<o-n>キャッシュ・フロー</o-n><o-n>計算書</o-n>、開示の順に見ます。確かめるのは、どこまで事前に検討し、手順と様式を<o-n>決めてあるかです。</o-n></p>
 <p>止まりやすいのは、決算整理仕訳の判断です。何をするのか、どれだけ時間がかかるのかを期末前に整理し、期末のあとに残る判断を<o-n>減らしておきます。</o-n></p>
 <p>資料ごとに、元資料の受領予定日、受領日、着手日、完成日を記録し、原因を次の4つに分けます。完成後に直した回数と理由も<o-n>書き添えます。</o-n></p>
 <figure class="b-zu m-f4" id="outline-figure" aria-label="図。元資料の受領予定日から受領日までが資料の受領待ち、受領日から着手日までが業務の集中、着手日から完成日までが作業時間、完成日の後が完成後の修正。前の2つは作業が止まっている時間"><ol><li>予定日</li>
@@ -89,7 +89,7 @@
 <ol><li>資料の受領待ち</li>
 <li>業務の集中</li>
 <li>作業時間</li>
-<li>完成後の修正</li></ol><figcaption>はじめの2つは、作業が止まっている時間。<br>最後の1つは、一度終えた作業への戻りです。</figcaption></figure>
+<li>完成後の修正</li></ol><figcaption>はじめの2つは、作業が<o-n>止まっている時間。</o-n><br>最後の1つは、一度終えた作業への<o-n>戻りです。</o-n></figcaption></figure>
 <div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">見分け方と、最初に<o-n>変えること</o-n></strong></span></summary>
 <div class="t-naka"><dl class="b-dl"><div><dt>資料の受領待ち</dt><dd><ul class="b-ul"><li>受領予定日から受領日までが長い。営業部門や子会社の資料が、予定の日に<o-n>届いていません。</o-n></li>
 <li>最初に変えること：届かないと次の作業が始まらない資料から、受領日を<o-n>早めます。</o-n></li></ul></dd></div>
@@ -161,7 +161,7 @@
 <div class="t-naka"><p>法律の期限とは別に、コーポレートガバナンス・コードは、<o-n>有価証券報告書</o-n>を株主総会の前に出すことを、環境づくりの例に<o-n>挙げています。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> <a href="https://www.fsa.go.jp/news/r7/singi/20260721/01.pdf" target="_blank" rel="noopener" data-pdf>東京証券取引所「コーポレートガバナンス・コード」</a>（2026年7月21日）<o-n>原則1－2</o-n><br><a href="https://www.fsa.go.jp/policy/kaiji/sokaimaekaiji_202603.pdf" target="_blank" rel="noopener" data-pdf>金融庁「2026年3月期に係る総会前開示の状況」</a>（2026年6<o-n>月末時点）</o-n></p></div></details>
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">会社法の計算書類</strong><span class="k-soe">監査報告の期限は、原則として、計算書類の<o-n>受領から4週間</o-n></span></span></summary>
-<div class="t-naka"><p>会計監査人の監査報告の期限は、原則として、計算書類を受け取ってから4週間です。続く監査役などの監査報告は1週間です。監査人などとの合意で、これより遅い日とすることもできます。連結計算書類は、合意した日があれば、その日によります。<br>計算書類などの株主総会の資料は、総会の3週間前か、招集の通知を出した日の、早いほうまでにウェブサイトへ載せます。同じ内容を入れた有価証券報告書を、それまでにEDINETで出すときは、その内容を載せなくてよい例外があります。</p>
+<div class="t-naka"><p>会計監査人の監査報告の期限は、原則として、計算書類を受け取ってから4週間です。続く監査役などの監査報告は1週間です。監査人などとの合意で、これより遅い日とすることもできます。連結計算書類は、合意した日があれば、その<o-n>日によります。</o-n><br>計算書類などの株主総会の資料は、総会の3週間前か、招集の通知を出した日の、早いほうまでにウェブサイトへ載せます。同じ内容を入れた<o-n>有価証券報告書</o-n>を、それまでにEDINETで出すときは、その内容を載せなくてよい例外が<o-n>あります。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> <a href="https://laws.e-gov.go.jp/law/418M60000010013" target="_blank" rel="noopener" data-soto>会社計算規則</a> 第130条第1項・第132条第1項、会社法 第325条の3第1項・第3項、社債、株式等の振替に関する法律 第159条の<o-n>2第1項</o-n></p></div></details></div>
 <ul class="b-saki r-end"><li><a href="sample-closing.html#s5" data-p="sample-closing"><span class="s-dai">予定日と期限・目安の照合例</span></a></li></ul></div>
 </section>
@@ -207,5 +207,6 @@
 <linearGradient id="ks-sora" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="640"><stop offset="0" stop-color="#08499b"/><stop offset="1" stop-color="#1f69bd"/></linearGradient>
 <filter id="ks-nijimi" x="-4%" y="-12%" width="108%" height="128%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G" result="t"/><feOffset in="t" dy="1.8" result="o"/><feFlood flood-color="#fff" flood-opacity=".85"/><feComposite in2="o" operator="in" result="f"/><feMerge><feMergeNode in="f"/><feMergeNode in="t"/></feMerge></filter>
 </defs></svg>
+<script>0</script>
 </body>
 </html>

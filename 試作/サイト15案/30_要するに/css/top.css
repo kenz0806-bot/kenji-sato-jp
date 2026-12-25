@@ -71,6 +71,6 @@ html.js:not([data-top]) .t1-obi,html.js:not([data-top]) .t1-fuchi,html.js:not([d
 /* ご相談の例：開く印 */
 .t-rei summary{position:relative;padding-right:40px}.t-rei summary::after{content:"＋";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-weight:400;font-size:1.375rem;line-height:1}.t-rei[open] summary::after{content:"−"}
 /* 本文を、語の途中で折らない */
-:is(.t2 dd,.t2-soe,.t3-kotoba,.tana a,.t4-moji p,.t5k p,.t6-dan p,.t7-ato,.t7-chuui,.t-rei-dai,.t-rei-naka p){word-break:auto-phrase;text-wrap:pretty}
+:is(.t2 dd,.t2-soe,.t3-kotoba,.tana a,.t4-moji p,.t5k p,.t6-dan p,.t7-ato,.t7-chuui,.t-rei-dai,.t-rei-naka p){word-break:auto-phrase;--bun:1;text-wrap:pretty}
 /* もとの字数 */
 .t1-moto{margin-right:.5em;font-size:.9375rem;font-weight:700}.t1-moto:empty{display:none}

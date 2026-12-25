@@ -51,7 +51,7 @@ html:not([data-okutta],[data-menyu]) .a :focus-visible,.t-hero :focus-visible{ou
 @media(max-width:820px){.t-waza{grid-template-columns:minmax(0,1fr)}.t-waza dl>div{grid-template-columns:6em minmax(0,1fr)}}
 
 /* 記事の題の最後の1字だけが、次の行に残らないように */
-.t-futatsu b{text-wrap:balance;word-break:auto-phrase}
+.t-futatsu b{text-wrap:balance;word-break:auto-phrase;--bun:1}
 /* 社外監査役の題を、どのブラウザでも読点で折る */
 #auditor .t-ue{font-size:min(clamp(1.875rem,4.4vw,4rem),(100vw - var(--x)*2)/12.6);max-width:12.5em;text-wrap:wrap}
 /* Firefoxでも、題を語の途中で折らず、読点で折る */

@@ -155,7 +155,7 @@
 .z-jiku li{display:grid;justify-items:start;gap:.7em;line-height:1.55}
 .ji-1 li{grid-row:3}
 .ji-1 .ji-a{grid-column:3}
-.z-jiku li strong{font:700 var(--k)/1.55 var(--go);word-break:auto-phrase;text-wrap:balance}
+.z-jiku li strong{font:700 var(--k)/1.55 var(--go);word-break:auto-phrase;--bun:1;text-wrap:balance}
 .z-jiku small{color:var(--sumi);line-height:1.5}
 .z-jiku .wm,.ji-s{width:var(--m);aspect-ratio:1;position:relative;display:block}
 .ji-s .z-seki{--dia:var(--m);left:50%;top:50%}
@@ -911,7 +911,7 @@ html:not(.js) .z-haji button small{visibility:hidden}
   .y-nichi i,.b-hyou .hy-no{outline:1.5px solid CanvasText}.b-hyou tr[data-hi],.b-hyou tr[data-moto]{outline:3px solid Highlight;outline-offset:-3px}
 }
 /* 適用時期の図：基準の名を、1字だけ残さずに2行に分ける */
-@media screen and (max-width:900px){.z-jiku .ji-k strong{word-break:normal}}
+@media screen and (max-width:900px){.z-jiku .ji-k strong{word-break:normal;--bun:0}}
 /* 決算早期化の頭：「？」を、右の2つの文に重ねない */
 @media screen and (min-width:901px){.y-close-faster .y-a .a{max-width:11em}}
 @media screen and (min-width:901px) and (max-width:1180px){.y-close-faster .z-hi .u{--u:min(11vw,14.5svh)}.y-accounting-changes-2027 .z-jiku .u{--u:min(12vw,17svh)}}

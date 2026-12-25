@@ -52,7 +52,7 @@ html[data-p=index][data-susunda]:not([data-menyu]) .a{--men:var(--ji);--moji:#E9
 .ha-na{position:absolute;right:24px;top:100%;margin-top:-28px;padding:4px 0;font-size:13px;line-height:20px;color:var(--moji);opacity:0;transition:opacity var(--hayai)}.ha-na.deru{opacity:1}
 
 /* about には升を1つも置かない。お問い合わせは低い頭。404は、大きな升が1行ずれたまま止まっている */
-html:not([data-p="404"]) .ha{display:none}p,li,dd{word-break:auto-phrase}html[data-p=contact] .d-atama{min-height:0;padding-top:calc(var(--atama) + 48px)}
+html:not([data-p="404"]) .ha{display:none}p,li,dd{word-break:auto-phrase;--bun:1}html[data-p=contact] .d-atama{min-height:0;padding-top:calc(var(--atama) + 48px)}
 html[data-p="404"] .ha{left:0;right:0;width:auto;height:calc(100svh - var(--atama));overflow:hidden}html[data-p="404"] .ha i{display:none}.ha-men{width:100%;height:100%;background-repeat:repeat;image-rendering:pixelated}.ha-men.ha-sp{display:none}html[data-p="404"] .d-atama{min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-bottom:0}html[data-p="404"] .d-atama>*{background:var(--men);padding:0 24px;margin:0 0 0 -24px;width:calc(var(--dan)*5)}html[data-p="404"] .d-atama>:first-child{padding-top:24px}html[data-p="404"] .d-atama>.d-lead{padding:24px 24px 48px}html[data-p="404"] body:has(.d-lead .b-saki a:is(:hover,:focus-visible)) .ha-men{visibility:hidden}
 /* ── メニュー ── */
 .n{--men:var(--suna);--moji:var(--ji);--hikae:#6A5447;--sen:rgb(51 36 29/.26);--sen2:rgb(51 36 29/.13);color-scheme:light;background:var(--men);color:var(--moji);padding:96px var(--yoko) 64px;font-size:15px;line-height:24px}
@@ -180,11 +180,11 @@ html{font-size:16px;line-height:28px;scroll-padding-top:72px}.a-ja{font-size:14p
   .b-hyou tbody th{min-width:7.5em}
   .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
   .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
-  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou :is(th,td){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 }
 /* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
 @media (min-width:720px) and (max-width:1279px){
-  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
   .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
   .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
   .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
@@ -192,15 +192,15 @@ html{font-size:16px;line-height:28px;scroll-padding-top:72px}.a-ja{font-size:14p
 @media (min-width:720px) and (max-width:1279px){:is(.s-naka,.t-naka)>.b-hyou:has(thead th:nth-child(5)){max-width:none}}
 @media (min-width:720px) and (max-width:1099px){.s-naka>.b-toi:has(thead th:nth-child(5)){max-width:none}}
 /* 細い画面・タブレット：原則の2つは、題の下に文を置く。一覧の文を、語の途中で折らない */
-@media (max-width:1099px){.r-creed .b-kurabe>li{grid-template-columns:minmax(0,1fr);word-break:auto-phrase}}
-@media (max-width:719px){.r-index :is(.s-dai,.s-soe){word-break:auto-phrase}}
+@media (max-width:1099px){.r-creed .b-kurabe>li{grid-template-columns:minmax(0,1fr);word-break:auto-phrase;--bun:1}}
+@media (max-width:719px){.r-index :is(.s-dai,.s-soe){word-break:auto-phrase;--bun:1}}
 /* メールアドレスと「アドレスをコピー」の間をあける */
 .f-ate .f-utsusu{margin-left:1.25em}
 
 /* 記事の日付を、途中で折らない（iPhoneなど） */
 .h-reki:has(time){white-space:nowrap}
 /* 見本の札の中の日程：タブレットの幅では、日付を上、作業を下に置く */
-@media screen and (min-width:720px) and (max-width:1179px){.b-kurabe .b-dl.r-dates>div{grid-template-columns:minmax(0,1fr);gap:0}.b-kurabe .b-dl.r-dates dd{word-break:auto-phrase;overflow-wrap:break-word}}
+@media screen and (min-width:720px) and (max-width:1179px){.b-kurabe .b-dl.r-dates>div{grid-template-columns:minmax(0,1fr);gap:0}.b-kurabe .b-dl.r-dates dd{word-break:auto-phrase;--bun:1;overflow-wrap:break-word}}
 /* 工程表：1か月目から3か月目の帯 */
 .r-schedule.r-schedule>.b-kashira{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2px 0}
 .r-schedule.r-schedule>.b-kashira>span{flex:none;min-width:0;white-space:nowrap;font-size:13px;letter-spacing:0}
@@ -208,7 +208,7 @@ html{font-size:16px;line-height:28px;scroll-padding-top:72px}.a-ja{font-size:14p
 .r-schedule.r-schedule>.b-dan>li>.k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .r-schedule.r-schedule .k>*{margin:0}
 .r-schedule.r-schedule .k-no{min-width:0}
-.r-schedule.r-schedule .k-dai{word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-dai{word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .r-schedule.r-schedule>.b-dan>li:has(.k-no){padding-bottom:34px}
 .r-schedule.r-schedule>.b-dan>li:has(.k-no)::after{content:"";display:block;position:absolute;left:0;right:auto;top:auto;bottom:14px;width:33.33%;height:0;margin:0;background:none;border:0;border-top:8px solid;transform:none}
 .r-schedule.r-schedule>.b-dan>li:nth-child(1)::after{width:66.66%}
@@ -218,5 +218,7 @@ a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::
 /* スマホでは1列に並ぶので、列の見出しの行を見せず、名をそれぞれの文の上に出す */
 @media (max-width:719px){.b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.b-kurabetai .b-kashira+.b-kurabe .b-ran>small{display:block;position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:13px;line-height:24px;color:var(--hikae)}}
 /* タブレットの幅：題を、語の途中で折らない */
-@media (min-width:720px) and (max-width:1099px){.d-atama>.d-dai{max-width:calc(var(--dan)*9 - 32px);word-break:auto-phrase}.m-note .d-dai,.m-mihon .d-dai{font-size:38px;line-height:54px}.m-mihon .d-atama>.d-dai{max-width:calc(var(--dan)*6 - 32px)}}
+@media (min-width:720px) and (max-width:1099px){.d-atama>.d-dai{max-width:calc(var(--dan)*9 - 32px);word-break:auto-phrase;--bun:1}.m-note .d-dai,.m-mihon .d-dai{font-size:38px;line-height:54px}.m-mihon .d-atama>.d-dai{max-width:calc(var(--dan)*6 - 32px)}}
 @media(max-width:599px){.a{padding-right:12px}}
+/* 見出し・質問・一覧の題は、言葉の途中でなく、文節で折る */
+:where(main) :where(h1,h2,h3,h4,.k-dai,.t-toi,.s-dai,.z-dai){word-break:auto-phrase;--bun:1}

@@ -29,12 +29,12 @@
 <style>
 .b-zu.b-zu:is(.m-ita){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-ita) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-ita) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-ita) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-ita) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-ita) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-ita) li p{margin:0}
 .b-zu.b-zu:is(.m-ita)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-ita)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-ita)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-ita)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-ita)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-ita) :is(li,dt,dd){font-size:.9063rem}}
 .b-zu.b-zu.m-ita>ul{display:grid;grid-template-columns:3fr 2fr;gap:52px;max-width:var(--zu-haba);margin:0}
@@ -118,7 +118,7 @@
 <ul class="b-saki r-end"><li><a href="services.html#fees" data-p="services"><span class="s-dai">ご依頼の流れ</span></a></li></ul></div>
 </section>
 <section id="self-check" class="s s2" data-setsu><h2 class="s-midashi" id="ks-sheet-open"><span class="nb">決算・内部統制の</span><span class="nb">自主点検表</span></h2>
-<section class="s-naka"><div class="b-kubari"><p>PDF　A4<o-n>・3ページ</o-n></p><p>評価範囲を<wbr>決めた<wbr>理由や、<wbr>数式の<wbr>変更を<wbr>確かめた<wbr>記録が、<wbr>会社に<wbr>残っているかを<wbr><o-n>点検できます。</o-n></p><p><a href="https://www.kenji-sato.jp/closing-controls-check.pdf" type="application/pdf" target="_blank" rel="noopener" data-pdf>自主点検表を<wbr>ダウンロード（PDF）</a></p><p class="b-chu">社内で<wbr>印刷・共有できます。<wbr>メール登録は<wbr>不要です。<wbr>営業の<wbr>メールや<wbr>電話は<o-n>いたしません。</o-n></p></div></section>
+<section class="s-naka"><div class="b-kubari"><p>PDF　A4<o-n>・3ページ</o-n></p><p>評価範囲を<wbr>決めた<wbr>理由や、<wbr>数式の<wbr>変更を<wbr>確かめた<wbr>記録が、<wbr>会社に<wbr>残っているかを<wbr><o-n>点検できます。</o-n></p><p><a href="https://www.kenji-sato.jp/closing-controls-check.pdf" type="application/pdf" target="_blank" rel="noopener" data-pdf>自主点検表を<wbr>ダウンロード<o-n>（PDF）</o-n></a></p><p class="b-chu">社内で<wbr>印刷・共有できます。<wbr>メール登録は<wbr>不要です。<wbr>営業の<wbr>メールや<wbr>電話は<o-n>いたしません。</o-n></p></div></section>
 </section></div>
 <section class="d-kanren" id="s6"><h2 class="s-midashi"><span class="s-bangou">06</span> <span class="nb">関連ノートと資料</span></h2><ul class="b-saki" aria-label="関連ノート"><li><a href="jsox-guide.html" data-p="jsox-guide"><span class="s-dai"><span class="o-owari"><o-n>J-SOX</o-n></span>対応の<wbr>進め方</span></a></li>
 <li><a href="ipo-audit-prep.html" data-p="ipo-audit-prep"><span class="s-dai">上場準備で、<wbr>監査を受ける前に</span></a></li>
@@ -140,5 +140,6 @@
 <p class="o-saki"><a href="sitemap.html" data-p="sitemap">サイトマップ</a><a href="about.html#terms" data-p="about">お取引にあたって</a><button type="button" data-ks-tomeru aria-pressed="false">動きを止める</button></p>
 <p class="jimusho2 o-ooji"><span class="nb" style="--p:8.391;--s:8.391;--pl:-0.001;--sl:-0.001">佐藤<span style="letter-spacing:-0.02em">健</span><span style="letter-spacing:-0.02em">司</span></span><span class="nb" style="--p:8.391;--s:8.391">公認会<span style="letter-spacing:-0.02em">計</span><span style="letter-spacing:-0.02em">士</span></span><span class="nb" style="--p:8.391;--s:8.391">事務所</span></p>
 </footer>
+<script>0</script>
 </body>
 </html>

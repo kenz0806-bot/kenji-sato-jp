@@ -30,12 +30,12 @@
 <style>
 .b-zu.b-zu:is(.m-itaku){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-itaku) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-itaku) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-itaku) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-itaku) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-itaku) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-itaku) li p{margin:0}
 .b-zu.b-zu:is(.m-itaku)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-itaku)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-itaku)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-itaku)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-itaku)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-itaku) :is(li,dt,dd){font-size:.9063rem}}
 .b-zu.b-zu.m-itaku>ul{display:grid;grid-template-columns:3fr 2fr;gap:52px;max-width:var(--zu-haba);margin:0}
@@ -79,7 +79,7 @@
 <p class="mj">必要な情報がそろっていれば、<a href="closing-improvement.html#closing-delegation" data-p="closing-improvement">決算と開示の作業</a>の多くは、外部に<span class="ow"><o-n>委託できます。</o-n></span></p>
 <div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai"><span class="jk nashi"><span class="tou" aria-hidden="true"><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span><span class="ato"><span class="ato-n"><span class="nb"><i class="t1">単</i><i class="t5">体</i><i class="t5">の</i><i class="t1">決</i><i>算</i></span></span></span></span></strong><span class="k-soe">決算整理の計算、<o-n>増減の分析</o-n></span></span></summary>
 <div class="t-naka"><p class="mj">減価償却や引当金などの決算整理の計算、税効果の計算、勘定科目の<span class="ow"><o-n>増減の分析。</o-n></span></p></div></details>
-<details class="t"><summary><span class="t-toi"><strong class="k-dai"><span class="jk nashi"><span class="tou" aria-hidden="true"><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span><span class="ato"><span class="ato-n"><span class="nb"><i>連</i><i class="t5">結</i><i class="t5">の</i><i class="t1">決</i><i>算</i></span></span></span></span></strong><span class="k-soe">連結精算表、連結キャッシュ・フ<o-n>ロー計算書</o-n></span></span></summary>
+<details class="t"><summary><span class="t-toi"><strong class="k-dai"><span class="jk nashi"><span class="tou" aria-hidden="true"><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span><span class="ato"><span class="ato-n"><span class="nb"><i>連</i><i class="t5">結</i><i class="t5">の</i><i class="t1">決</i><i>算</i></span></span></span></span></strong><span class="k-soe">連結精算表、連結<o-n>キャッシュ・フロー</o-n><o-n>計算書</o-n></span></span></summary>
 <div class="t-naka"><p>連結パッケージ（子会社が親会社へ提出する報告資料）の確認、連結精算表と連結キャッシュ・フロー<span class="ow"><o-n>計算書の作成。</o-n></span></p></div></details>
 <details class="t"><summary><span class="t-toi"><strong class="k-dai"><span class="jk nashi"><span class="tou" aria-hidden="true"><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span><span class="ato"><span class="ato-n"><span class="nb"><i class="t2">開</i><i>示</i></span></span></span></span></strong><span class="k-soe">注記の案、原稿の作成、<o-n>数値の照合</o-n></span></span></summary>
 <div class="t-naka"><p class="mj">注記の案の作成。決算短信、計算書類、有価証券報告書の原稿の作成と、<span class="ow"><o-n>数値の照合。</o-n></span></p></div></details>
@@ -213,9 +213,10 @@
 <p class="as-basho">京都</p>
 <div class="oten" style="--hb:0.9310" data-v="0.3477 58.54 43.56" data-men="m" aria-hidden="true"><svg viewBox="0 0 932 1000"><use href="#ten-o"/></svg></div>
 <p class="as-jimusho"><a href="index.html" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo-ashi><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg></a></p>
-<p class="as-kaki"><span class="nb">公認会計士・税理士</span>　<span class="nb"><a href="about.html#profile" data-p="about">佐藤健司（さとう <o-n>けんじ）</o-n></a></span><br><span class="nb"><span class="nb">公認会計士登録番号 40449</span></span>　<span class="nb"><span class="nb">近畿税理士会 所属</span></span><br><span class="nb">公認会計士法と</span><span class="nb">税理士法に</span><span class="nb">よる</span><span class="nb">守秘義務を</span><span class="nb"><o-n>負っています。</o-n></span></p>
+<p class="as-kaki"><span class="nb">公認会計士・税理士</span>　<span class="nb"><a href="about.html#profile" data-p="about"><o-n>佐藤健司</o-n>（さとう けんじ）</a></span><br><span class="nb"><span class="nb">公認会計士登録番号 40449</span></span>　<span class="nb"><span class="nb">近畿税理士会 所属</span></span><br><span class="nb">公認会計士法と</span><span class="nb">税理士法に</span><span class="nb">よる</span><span class="nb">守秘義務を</span><span class="nb"><o-n>負っています。</o-n></span></p>
 <p class="as-copy">© 佐藤健司公認会計士事務所</p>
 </div>
 </footer>
+<script>0</script>
 </body>
 </html>

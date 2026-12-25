@@ -2,7 +2,7 @@
 
 /* ── 紙：平らにひらいた1枚。面の数はページの中身の数 ── */
 .y-kami { --retsu: var(--rp); --dan: var(--dp); --muki: tate; --haba: calc(12 * var(--w)); --u: calc(var(--haba) / var(--retsu)); --v: calc(var(--u) * var(--ap)); position: relative; width: var(--haba); height: calc(var(--v) * var(--dan)); display: grid; grid-template-columns: repeat(var(--retsu), var(--u)); grid-template-rows: repeat(var(--dan), var(--v)); color: #fff; font-size: clamp(14px, calc(var(--u) * .11), 18px); line-height: 1.5; letter-spacing: 0; background: var(--enji-omo) }
-.y-kami :is(ol, ul, dl, .y-kaisha, .y-itakusaki, .ket, .an, .kei) { display: contents; list-style: none } .y-kami :is(li, p, dt, dd) { margin: 0; word-break: auto-phrase }
+.y-kami :is(ol, ul, dl, .y-kaisha, .y-itakusaki, .ket, .an, .kei) { display: contents; list-style: none } .y-kami :is(li, p, dt, dd) { margin: 0; word-break: auto-phrase; --bun: 1 }
 .y-kami :is(li, p, i, dl > div, section) { grid-column: var(--c); grid-row: var(--r); position: relative; z-index: 1; min-width: 0 }
 .y-kami :is(li, p, dl > div) { padding: calc(var(--v) * .2) calc(var(--u) * .1) 0 }
 .y-kami small { font-size: 14px; font-weight: 400 } .y-kami .omo { color: var(--enji) } .y-kami .migi { text-align: right }

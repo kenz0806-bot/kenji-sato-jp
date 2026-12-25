@@ -13,7 +13,7 @@
 .g-hon{grid-column:1/-1}
 .g-s{position:relative}
 html:not(.js) .e .men.kaesu>.ura{display:none}
-main{line-break:strict;word-break:auto-phrase}
+main{line-break:strict;word-break:auto-phrase;--bun:1}
 .vh{letter-spacing:-1em}
 .tategaki{writing-mode:vertical-rl;text-orientation:mixed}
 h1.tategaki{min-height:calc(var(--ji,0)*1em)}
@@ -98,7 +98,7 @@ code{font-family:inherit}
 .gyou-io small{font-weight:700;display:block}
 .gyou-kumi{font-weight:700;margin-bottom:.2em}
 .gyou-soe{font-size:15px;line-height:1.75}
-.gyou .m4{line-height:1.6}
+.gyou .m4{line-height:1.6}@media (max-width:379px){.gyou>summary .m4{font-size:17px}}
 @media (hover:hover){
 .gyou>summary:hover>.ai{padding-left:calc(var(--s) + 14px)}
 .gyou>summary:hover>.ka{padding-left:calc(var(--s) - 14px)}
@@ -1351,7 +1351,7 @@ main a::after,.soto::after{content:none!important}
 .g-hon .hikaku :is(th,td):nth-child(1){width:29%}
 .g-hon .hikaku :is(th,td):nth-child(2){width:18%}
 .g-hon .hikaku :is(th,td):nth-child(3){width:22%}
-.g-hon .hikaku tbody :is(th,td){padding:24px 16px 26px 0!important;border-top:1px solid var(--sen);word-break:auto-phrase;overflow-wrap:break-word}
+.g-hon .hikaku tbody :is(th,td){padding:24px 16px 26px 0!important;border-top:1px solid var(--sen);word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .g-hon .hikaku thead th{padding:14px 16px 12px 0!important}
 .g-hon .hikaku :is(thead,tbody) :is(th,td):first-child{padding-left:var(--s)!important}
 .g-hon .hikaku :is(thead,tbody) :is(th,td):last-child{padding-right:var(--s)!important}

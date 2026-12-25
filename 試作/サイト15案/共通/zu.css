@@ -48,22 +48,22 @@
 .b-zu.b-zu.r-map summary{display:grid;grid-template-columns:144px 112px auto minmax(0,1fr);gap:0 18px;align-items:center}
 .b-zu.b-zu.r-map summary>svg{display:block;width:100%;height:44px;margin:0;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5}
 .b-zu.b-zu.r-map summary>svg path{fill:none;stroke:currentColor}
-.b-zu.b-zu.r-map summary>.k-kara{display:block;margin:0;line-height:22px;text-wrap:balance;word-break:auto-phrase}
+.b-zu.b-zu.r-map summary>.k-kara{display:block;margin:0;line-height:22px;text-wrap:balance;word-break:auto-phrase;--bun:1}
 .b-zu.b-zu.r-map summary>.k-kara>span{display:block;margin:0}
 .b-zu.b-zu.r-map summary>.k-kara>span::before{content:none}
 .b-zu.b-zu.r-map summary>.k-no{margin:0}
-.b-zu.b-zu.r-map summary>.k-dai{grid-column:4;margin:0;word-break:auto-phrase}
+.b-zu.b-zu.r-map summary>.k-dai{grid-column:4;margin:0;word-break:auto-phrase;--bun:1}
 @media(max-width:760px){.b-zu.b-zu.r-map>.b-kashira{grid-template-columns:var(--rk,132px) minmax(0,1fr)}.b-zu.b-zu.r-map summary{grid-template-columns:120px auto minmax(0,1fr);gap:0 12px}.b-zu.b-zu.r-map summary>svg{display:none}.b-zu.b-zu.r-map summary>.k-dai{grid-column:3}}
 
 /* @moto 下ごしらえ：案の一覧の飾り（罫・番号・点・面）を外す。ZU は、+ の付いた図のうち、このページに入れる物の名 */
 .b-zu.b-zu:is(ZU){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(ZU) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(ZU) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(ZU) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(ZU) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(ZU) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(ZU) li p{margin:0}
 .b-zu.b-zu:is(ZU)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(ZU)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(ZU)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(ZU)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(ZU)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(ZU) :is(li,dt,dd){font-size:.9063rem}}
 
@@ -90,7 +90,7 @@
 
 /* @m-f3 + !02 !03 !15 !19 リース期間：3つの期間と、合わせた長さ */
 .b-zu.b-zu.m-f3>ul{display:grid;grid-template-columns:4fr 3fr 3fr;max-width:var(--zu-haba);margin:0}
-.b-zu.b-zu.m-f3>ul>li{word-break:auto-phrase;min-height:76px;padding:12px;border:1px solid currentColor;background:var(--zu-koi)}
+.b-zu.b-zu.m-f3>ul>li{word-break:auto-phrase;--bun:1;min-height:76px;padding:12px;border:1px solid currentColor;background:var(--zu-koi)}
 .b-zu.b-zu.m-f3>ul>li+li{border-left:0;background:var(--zu-usu)}
 .b-zu.b-zu.m-f3>ul>li:last-child{border-style:dashed;background:none}
 .b-zu.b-zu.m-f3>p{max-width:var(--zu-haba);margin:6px 0 0;padding-right:30%;text-align:center;font-weight:700}
@@ -151,7 +151,7 @@
 
 /* @m-niki + !02 !03 !15 !18 !19 上場準備：監査証明が必要な2期 */
 .b-zu.b-zu.m-niki>ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:var(--zu-haba);margin:0;border:1px solid currentColor}
-.b-zu.b-zu.m-niki>ol>li{word-break:auto-phrase;min-height:68px;padding:12px 14px;font-weight:700}
+.b-zu.b-zu.m-niki>ol>li{word-break:auto-phrase;--bun:1;min-height:68px;padding:12px 14px;font-weight:700}
 .b-zu.b-zu.m-niki>ol>li+li{border-left:1px solid currentColor}
 .b-zu.b-zu.m-niki>ol>li:is(:nth-child(2),:nth-child(3)){background:var(--zu-koi)}
 .b-zu.b-zu.m-niki>ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 0;max-width:var(--zu-haba);margin:6px 0 0}
@@ -166,7 +166,7 @@
 .b-zu.b-zu.m-haji{--zu-aida:26px}
 .b-zu.b-zu.m-haji>p:not(.z-dai){max-width:calc((min(100%,72rem) + var(--zu-aida))*4/6 - var(--zu-aida));padding-bottom:7px;border-bottom:1.5px solid currentColor;font-weight:700}
 .b-zu.b-zu.m-haji>ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--zu-aida);max-width:72rem;margin:10px 0 0}
-.b-zu.b-zu.m-haji>ol>li{display:block;align-content:center;word-break:auto-phrase;min-height:66px;padding:10px 12px;border:1px solid currentColor;background:var(--zu-usu)}
+.b-zu.b-zu.m-haji>ol>li{display:block;align-content:center;word-break:auto-phrase;--bun:1;min-height:66px;padding:10px 12px;border:1px solid currentColor;background:var(--zu-usu)}
 .b-zu.b-zu.m-haji>ol>li:nth-child(n+5){border-style:dashed;background:none}
 .b-zu.b-zu.m-haji>ol>li+li::before{content:"→";content:"→" / "";position:absolute;right:100%;width:var(--zu-aida);text-align:center}
 @media(max-width:700px){.b-zu.b-zu.m-haji>p:not(.z-dai){max-width:none}.b-zu.b-zu.m-haji>ol{grid-template-columns:minmax(0,1fr)}.b-zu.b-zu.m-haji>ol>li{min-height:46px;padding:8px 14px}.b-zu.b-zu.m-haji>ol>li+li::before{content:"↓";content:"↓" / "";right:auto;left:14px;bottom:100%;width:auto;line-height:var(--zu-aida)}}
@@ -176,7 +176,7 @@
 .b-zu.b-zu.m-han>ol:first-child>li{padding:14px 16px;border:1px solid currentColor;background:var(--zu-koi)}
 .b-zu.b-zu.m-han>p{float:right;box-sizing:border-box;width:calc(var(--zu-soto,16)*1%);margin:0;padding:12px 14px;line-height:1.6}
 .b-zu.b-zu.m-han>p .nb{display:inline;white-space:normal}
-.b-zu.b-zu.m-han>p{word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu.m-han>p{word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu.m-han>p+ol{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0}
 .b-zu.b-zu.m-han>p+ol>li{min-height:124px;padding:12px 14px;border:1px solid currentColor;border-top:0;background:var(--zu-usu)}
 .b-zu.b-zu.m-han>p+ol>li+li{border-left:0}
@@ -196,7 +196,7 @@
 
 /* @m-fm + !03 !15 !18 !19 評価の対象：10の会社を、規模の順に並べた丸 */
 .b-zu.b-zu.m-fm{--zu-maru:color-mix(in srgb,currentColor 38%,transparent)}
-.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase}
+.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase;--bun:1}
 .b-zu.b-zu.m-fm>ul:first-child>li+li{margin-top:20px}
 .b-zu.b-zu.m-fm>ul:first-child>li::after{content:"";display:block;width:min(100%,560px);aspect-ratio:330/46;margin-top:8px;--zu-fuchi:86%,currentColor 89% 97%,#0000 100%;
 background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(5.3% 38% at 20.6% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.7% 33.7% at 33.33% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.09% 29.3% at 44.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.48% 25% at 54.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.03% 21.7% at 63.33% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(2.73% 19.6% at 71.52% 50%,var(--zu-r) var(--zu-fuchi)),radial-gradient(2.27% 16.3% at 78.79% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.82% 13% at 85.45% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.36% 9.8% at 91.2% 50%,#0000 80%,currentColor 84% 95%,#0000 100%)}

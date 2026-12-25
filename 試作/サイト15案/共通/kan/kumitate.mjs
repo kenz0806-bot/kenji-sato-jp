@@ -1,6 +1,7 @@
 // 3つの案を、本館・別館・離れとして、1つのサイトに組む。案の中身は変えない（写しに札を足すだけ）。
 //   node 共通/kan/kumitate.mjs <本館> <別館> <離れ> <出す場所>      例： node 共通/kan/kumitate.mjs 15 20 33 /tmp/kan
 // 札の色（ji・moji）、重なり順（z）、札をよけるための小さな調整（css）は、kan.json に書く。無ければ、案の色から決める。
+// hondana は、スマホの代表ノートで、札を本の背に乗せないための高さ（px）。3館で同じ所に出るように、いちばん上の値にそろえる。
 // 出る形：本館は直下（いまの住所のまま）、別館は bekkan/、離れは hanare/。どのページからも、同じページの別の館へ移れる。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,10 +22,11 @@ function an(no) {
   if (!KOTOBA.get(no)) throw new Error(`案${no} の言葉が、見くらべ/data.js に無い`);
   const s = SETTEI[no] || {}, tema = (yomu(d + '/index.html').match(/name="theme-color" content="(#[0-9a-fA-F]{6})"/) || [])[1] || '#ffffff';
   const ji = s.ji || tema, akarui = [1, 3, 5].map(i => parseInt(ji.slice(i, i + 2), 16)).reduce((a, v, i) => a + v * [.299, .587, .114][i], 0) > 140;
-  return { no, d, kotoba: KOTOBA.get(no), ji, moji: s.moji || (akarui ? '#15181f' : '#ffffff'), z: s.z || 25, css: s.css || '' };
+  return { no, d, kotoba: KOTOBA.get(no), ji, moji: s.moji || (akarui ? '#15181f' : '#ffffff'), z: s.z || 25, css: s.css || '', hondana: s.hondana || 9999 };
 }
 
 const KAN = [['本館', hon, ''], ['別館', betsu, 'bekkan/'], ['離れ', hana, 'hanare/']].map(([na, no, dir]) => ({ na, dir, ...an(no) }));
+const HONDANA = Math.min(...KAN.map(k => k.hondana));
 const nozoku = p => p.split('/')[0] === 'kata' || /(^|\/)\./.test(p) || /\.(md|mjs|py|txt|tmp)$/.test(p);
 function* aru(d, a = '') { for (const x of fs.readdirSync(path.join(d, a), { withFileTypes: true })) { const p = a ? a + '/' + x.name : x.name; if (nozoku(p) || x.isSymbolicLink()) continue; if (x.isDirectory()) yield* aru(d, p); else yield p; } }
 for (const k of KAN) k.hon = [...aru(k.d)];
@@ -46,7 +48,7 @@ for (const k of KAN) for (const p of k.hon) {
     const kubi = t.indexOf('</head>'), owari = t.lastIndexOf('</body>');
     if (kubi < 0 || owari < 0) { warui.push(p); continue; }
     t = t.slice(0, owari) + fuda(k, p) + '\n' + t.slice(owari);
-    t = t.slice(0, kubi) + `<link rel="stylesheet" href="${ue}kan/kan.css"><script src="${ue}kan/kan.js"></script>${k.css && `<style>${k.css}</style>`}\n` + t.slice(kubi);
+    t = t.slice(0, kubi) + `<link rel="stylesheet" href="${ue}kan/kan.css"><script src="${ue}kan/kan.js"></script>${k.css && `<style>${k.css}</style>`}${p === 'journal.html' && HONDANA < 9999 ? `<style>@media(max-width:760px){.kan-js #kan{top:min(64%,${HONDANA}px)}}</style>` : ''}\n` + t.slice(kubi);
     fs.writeFileSync(saki, t);
   }
   kazu++; okisa += fs.statSync(saki).size;

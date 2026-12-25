@@ -31,7 +31,7 @@
 [hidden]{display:none!important}
 :where(button,input,textarea,select){font:inherit;color:inherit;letter-spacing:inherit}
 html{background:#fff;scrollbar-color:var(--kuro) #fff;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--ue2) + var(--m2))}
-body{margin:0;background:#fff;color:var(--kuro);font:400 var(--s2)/2 "Noto Sans JP",Kari,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;overflow-x:clip;word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
+body{margin:0;background:#fff;color:var(--kuro);font:400 var(--s2)/2 "Noto Sans JP",Kari,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;overflow-x:clip;word-break:auto-phrase;--bun:1;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
 .nb{display:inline-block;max-width:100%}                                               /* 文節。幅に入るかぎり、中では折れない */
 .ow{white-space:nowrap}                                                               /* 折らない語（数と単位、J-SOX、キャッシュ・フロー） */
 .vh,.skip:not(:focus),:is(.s-bangou,.s-en,.d-label,.d-en){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;white-space:nowrap;-webkit-user-select:none;user-select:none}   /* 写した文にも混ざらない。目には出さず、読み上げと検索に残す。節の番号と英字の小見出しも、ここ */
@@ -890,14 +890,14 @@ details:not([open])>:not(summary){opacity:0;transition:opacity 0s var(--t3)}
   .b-hyou thead th:first-child{white-space:nowrap}
   .b-hyou tbody th{min-width:6em}
   .b-hyou td:is([data-k$="日"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
-  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou :is(th,td){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 }
 /* PDFの札：文が折れても、縦に割れないようにする */
 .m a[data-pdf]:not(.b-saki a,.b-hitotsu a,.b-kubari a){padding-right:0}
 .m a[data-pdf]:not(.b-saki a,.b-hitotsu a,.b-kubari a)::after{position:static;display:inline-block;margin:0 1px 0 5px;white-space:nowrap;vertical-align:.1em}
 /* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
 @media (min-width:760px) and (max-width:1279px){
-  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
   .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
   .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
   .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
@@ -910,7 +910,7 @@ details:not([open])>:not(summary){opacity:0;transition:opacity 0s var(--t3)}
 .r-schedule.r-schedule>.b-dan>li>.k{display:contents}
 .r-schedule.r-schedule .k>*{grid-row:1;margin:0}
 .r-schedule.r-schedule .k-no{grid-column:1;min-width:0}
-.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .r-schedule.r-schedule .k-fuda{grid-column:3;justify-self:start}
 .r-schedule.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:2/-1}
 .r-schedule.r-schedule li:has(.k-no)>.k::after{content:"";grid-row:1;grid-column:4;border-top:8px solid}

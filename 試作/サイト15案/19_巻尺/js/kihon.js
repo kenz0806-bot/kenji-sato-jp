@@ -43,7 +43,7 @@
       var hako = d.createElement('div'), a = d.createElement('div'), m = d.createElement('i'), n = d.createElement('p'); a.className = 'mo-ita'; m.className = 'mo-tsume'; n.className = 'mo-ato'; [a, m, n].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); });
       hako.style.position = 'relative'; nav.insertBefore(hako, ol); hako.appendChild(a); hako.appendChild(ol); hako.appendChild(m); hako.appendChild(n); KH.mo = { nav: nav, hako: hako, tsume: m, ato: n }; KH.mo.hg = HG.haru(a, { muki: 'tate', zero: 0, kazoe: 6, bai: 6, tane: 'mokuji', saki: false });
     }
-    var M = KH.mo; M.T = T; M.t = t; M.hi = hi; M.wari = wari; M.setsu = setsu; M.hiroi = qa('.d-hon :is(.hr-men,.b-hyou,.b-zu,.b-toi,.b-dan,.b-kurabe,.b-kubari,.hiroi,.hk)'); M.hg.resize();
+    var M = KH.mo; M.T = T; M.t = t; M.hi = hi; M.wari = wari; M.setsu = setsu; M.hiroi = qa('.d-hon :is(.hr-men,.b-hyou,.b-zu,.b-toi,.b-dan,.b-kurabe,.b-kubari,.hiroi,.hk),.m .d-kanren'); M.hg.resize();
   }
   KH.mokuji = mokuji;
   function susumi() {

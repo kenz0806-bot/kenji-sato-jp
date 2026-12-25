@@ -66,7 +66,7 @@ a[data-soto]::after { content: "\2060↗" } a[data-pdf]::after { content: "\2060
 .a { position: fixed; inset: 0 auto auto 0; z-index: 50; width: var(--W); min-height: var(--atama); display: flex; align-items: center; gap: calc(var(--dan) * 1.4); padding: 0 var(--x1); background: var(--kami); transition: min-height .36s var(--su) }
 .a a { display: inline-flex; align-items: center; min-height: 44px }
 html:not([data-kami], [data-menyu]) .a { background: linear-gradient(var(--kami) 0 0) 0 0 / calc(var(--ma) * var(--kw)) 100% no-repeat, repeating-linear-gradient(118deg, rgba(58, 66, 92, .34) 0 1px, rgba(58, 66, 92, 0) 1.6px 5px) 0 100% / 100% 6px no-repeat, linear-gradient(var(--kami), var(--kami2) 55%, #b5bdcb) 0 100% / 100% 6px no-repeat, linear-gradient(var(--kami) 0 0) 0 0 / 100% calc(100% - var(--f) * .46) no-repeat, linear-gradient(var(--kami), var(--k0)) 0 100% / 100% calc(var(--f) * .46) no-repeat, var(--shiro) 0 calc(100% - 6px) / calc(var(--ma) * 2) 8px var(--kami) }
-.a-na { flex: 0 1 auto; min-width: 0 } .a-ja { font: 400 .875rem/1.3 var(--m); font-feature-settings: "palt"; letter-spacing: .02em; word-break: auto-phrase } .a-na a { align-items: baseline; padding-block: 13px } .a-ja { order: -1 } .a-en { display: none; font: 300 .9375rem/1 var(--m); margin-left: 1em; color: var(--sumi2); white-space: nowrap }
+.a-na { flex: 0 1 auto; min-width: 0 } .a-ja { font: 400 .875rem/1.3 var(--m); font-feature-settings: "palt"; letter-spacing: .02em; word-break: auto-phrase; --bun: 1 } .a-na a { align-items: baseline; padding-block: 13px } .a-ja { order: -1 } .a-en { display: none; font: 300 .9375rem/1 var(--m); margin-left: 1em; color: var(--sumi2); white-space: nowrap }
 .a-ima { display: none; flex: 1; min-width: 0; font-size: .875rem; line-height: 1.25rem; color: var(--sumi2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .a-setsu:not(:empty)::before { content: "／"; margin: 0 .3em }
 .a-nav { flex: 1 1 0; min-width: 0 } .a-nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 calc(var(--dan) * 2.6) } .a-hiraku { flex: none } .a-nav li { display: none } .a-nav li:last-child { display: block }
 .a-nav a { font-size: .8125rem; white-space: nowrap; background: linear-gradient(var(--ito), var(--ito)) 100% calc(100% - 9px) / 0 2px no-repeat; transition: background-size .36s var(--su), opacity .24s }
@@ -189,7 +189,7 @@ html[data-soudan] .a .a-soudan:not([aria-current]) { opacity: 0; visibility: hid
 .t-toi { font: 400 calc(var(--ji) * 1.08)/1.7 var(--m); display: block } .t-toi > * + * { margin-left: 1em; font-family: var(--g) } .t-naka { padding: calc(var(--dan) * 1.75) calc(var(--ma) * .5) calc(var(--dan) * 3) calc(var(--ji) * .9) } details::details-content { height: 0; overflow: clip; transition: height .42s var(--su), content-visibility .42s allow-discrete } details[open]::details-content { height: auto } details > :not(summary) { transition: opacity .36s var(--su) } details:not([open]) > :not(summary) { opacity: 0 }
 
 /* 字は、文節で折る。下層の本文は、書き出しの時に折り目（<wbr>）が入っている（kata/hone.mjs の totonoe）。トップと、あとから出る字は、ブラウザまかせ */
-:where(p, li, dd, td, figcaption, h1, h2, h3, h4, th, dt, summary, button, .k-dai, .k-kara, .b-ran, .s-dai, .s-soe, .j-bun, .b-in, .r-tip, .b-kurabe p, .r-poem, .r-say, .r-dates dd, .n-hyou a, .z-retsu a) { word-break: auto-phrase } main:not(.m-top) { word-break: keep-all } main:not(.m-top) :where(p, li, dd, td, figcaption, h1, h2, h3, h4, th, dt, summary, button, label, .k-dai, .k-kara, .b-ran, .s-dai, .s-soe, .j-bun, .b-in, .r-tip, .r-poem, .r-say) { word-break: inherit } code { word-break: normal } .r-dankai .k-io { text-wrap: balance } .nk { white-space: nowrap } .r-dankai .k-io .nk { white-space: normal }
+:where(p, li, dd, td, figcaption, h1, h2, h3, h4, th, dt, summary, button, .k-dai, .k-kara, .b-ran, .s-dai, .s-soe, .j-bun, .b-in, .r-tip, .b-kurabe p, .r-poem, .r-say, .r-dates dd, .n-hyou a, .z-retsu a) { word-break: auto-phrase; --bun: 1 } main:not(.m-top) { word-break: keep-all } main:not(.m-top) :where(p, li, dd, td, figcaption, h1, h2, h3, h4, th, dt, summary, button, label, .k-dai, .k-kara, .b-ran, .s-dai, .s-soe, .j-bun, .b-in, .r-tip, .r-poem, .r-say) { word-break: inherit; --bun: inherit } code { word-break: normal; --bun: 0 } .r-dankai .k-io { text-wrap: balance } .nk { white-space: nowrap } .r-dankai .k-io .nk { white-space: normal }
 
 /* 図・注・出典・リンクの並び・配布物・人 */
 .b-zu .z-dai { font: 400 calc(var(--ji) * 1.16)/1.6 var(--m); margin-bottom: calc(var(--dan) * 2) } .b-zu > * + * { margin-top: var(--dan) } .b-zu svg { width: 100%; height: auto } .z-sp { display: none }
@@ -283,11 +283,11 @@ html[data-ugoki="tomeru"] *, html[data-ugoki="tomeru"] *::before, html[data-ugok
   .b-hyou thead th:first-child{white-space:nowrap}
   .b-hyou tbody th{min-width:6em}
   .b-hyou td:is([data-k$="日"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
-  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou :is(th,td){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 }
 /* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
 @media (min-width:700px) and (max-width:1279px){
-  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
   .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
   .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
   .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}

@@ -21,23 +21,46 @@
   const kakidashi = () => $$('main h1 *').filter(e => e.textContent.trim() === KAKI && mieru(e)).pop();
   const kyotsu = () => { na($$('[data-rogo] svg').find(mieru), 'kan-rogo'); if (!$('.kan[data-aki]')) { na($('.kan'), 'kan-fuda'); na($$('.kan .kan-ten').find(mieru), 'kan-ten') } };
 
-  // いま読んでいる一文。次の館で、同じ文字の所を探すための手がかりにする
-  const bunzen = () => $$('h1,h2,h3,h4,p,li,dt,dd,td,figcaption,summary', $('main') || document.body).filter(e => !e.closest('nav')).map(el => ({ el, tag: el.tagName, moji: soroe(el.textContent).slice(0, 48) })).filter(b => b.moji.length > (/^H/.test(b.tag) ? 1 : 4));
-  function ichibun() {
-    const h = innerHeight, me = h * .34, zen = bunzen(); let yoi = null, ten = Infinity;
-    for (const b of zen) {
-      const r = b.el.getBoundingClientRect(), dai = /^H/.test(b.tag);
-      if (r.top < 84 || r.top > h * .7 || r.width < 40 || r.height < 8 || r.height > h * (dai ? .7 : .4)) continue;
-      const t = Math.abs(r.top - me) + r.height * .3 - (dai ? h * .2 : 0);
-      if (t < ten && mieru(b.el)) { ten = t; yoi = { ...b, y: r.top } }
+  // いま読んでいる所の手がかり。次の館で、同じ文字の所を探すために使う。
+  // 見出しに使う札は館ごとに違うので、文字と、すぐ前の見出しで照らし合わせる
+  const DAI = /^H[1-4]$/, BUN = /^(H[1-6]|P|LI|D[DT]|T[DH]|FIGCAPTION|SUMMARY|LEGEND|LABEL)$/, HAKO = /^(DIV|SECTION|ARTICLE|UL|OL|DL|TABLE|TBODY|TR|FORM|FIGURE|HEADER|FOOTER|DETAILS|A)$/;
+  const yomitoru = () => {
+    let mae = ''; const L = [];
+    for (const el of $$('*', $('main') || document.body)) {
+      const dai = DAI.test(el.tagName); if (el.closest('nav,script,style,template,svg,.hd-ho,.kan' + (dai ? '' : ',.vh'))) continue;
+      const moji = soroe(el.textContent.slice(0, 400)).slice(0, 48);
+      if (moji.length > (dai ? 1 : 4)) L.push({ el, moji, mae, dai });
+      if (dai) mae = moji;
     }
-    if (yoi) yoi.ban = zen.filter(b => b.tag === yoi.tag && b.moji === yoi.moji).findIndex(b => b.el === yoi.el);
-    return yoi;
+    return L;
+  };
+  // 同じ文字の所を、出てくる順に並べる（入れ子になった札は、1か所と数える）
+  const onaji = (L, au) => L.filter(au).reduce((G, x) => { const g = G.at(-1); g && g[0].el.contains(x.el) ? g.push(x) : G.push([x]); return G }, []);
+  // どれだけ同じ文字か（0〜1）。見出しに添え書きを含める館と、含めない館があるので、書き出しが同じなら近いとみなす
+  const nita = (a, b) => a === b ? 1 : Math.min(a.length, b.length) > 5 && (a.startsWith(b) || b.startsWith(a)) ? Math.min(a.length, b.length) / Math.max(a.length, b.length) : 0;
+  // 字として画面に出る物か。読み上げ専用の隠し見出しは、置き場所が当てにならないので、行き先にしない
+  const deru = el => { const r = el.getBoundingClientRect(); return !el.closest('.vh') && r.width > 3 && r.height > 3 && (el.checkVisibility?.({ visibilityProperty: true }) ?? true) };
+  function tegakari() {
+    const h = innerHeight, me = h * .34, L = yomitoru(), K = [];
+    for (const x of L) {
+      if (!BUN.test(x.el.tagName) && x.el.tagName !== 'STRONG') continue;
+      const r = x.el.getBoundingClientRect();
+      if (r.top < 84 || r.top > h * .7 || r.width < 40 || r.height < 8 || r.height > h * (x.dai ? .7 : .4) || !deru(x.el) || !mieru(x.el)) continue;
+      K.push({ ...x, y: r.top, ten: Math.abs(r.top - me) + r.height * .3 - (x.dai ? h * .2 : 0) });
+    }
+    K.sort((a, b) => a.ten - b.ten);
+    const mazu = K[0], koko = mazu ? L.findIndex(x => x.el === mazu.el) : L.findLastIndex(x => deru(x.el) && x.el.getBoundingClientRect().top < me);
+    const kaku = x => ({ el: x.el, tag: x.el.tagName, moji: x.moji, mae: x.mae, y: x.y, ban: onaji(L, o => o.moji === x.moji && o.mae === x.mae).findIndex(g => g.some(o => o.el === x.el)) });
+    return [...K.slice(0, 8), ...L.slice(0, koko + 1).filter(x => x.dai).reverse().slice(0, 6)].map(kaku);      // 後ろの6つは、読んでいる所より前の見出し（近い順。画面に出ていなければ y は無い）
   }
-  function sagasu(b) {
-    const zen = bunzen(), onaji = zen.filter(x => x.moji === b.moji), tag = onaji.filter(x => x.tag === b.tag);
-    const nita = zen.filter(x => x.moji.startsWith(b.moji) || b.moji.startsWith(x.moji)).sort((x, y) => y.moji.length - x.moji.length);
-    return (tag[b.ban] || tag[0] || onaji[0] || nita[0])?.el;
+  function sagasu(b, L) {
+    const omosa = el => el.tagName === b.tag ? 3 : BUN.test(el.tagName) ? 2 : HAKO.test(el.tagName) ? 0 : 1;
+    const erabu = au => onaji(L, au).map((g, i) => {
+      const x = g.filter(o => deru(o.el)).sort((p, q) => omosa(q.el) - omosa(p.el))[0], tojita = !x && g.find(o => o.el.closest('details:not([open])')), z = L.indexOf(g.at(-1)) + 1;
+      const tsugi = !x && !tojita && L.slice(z, z + 60).find(o => omosa(o.el) && deru(o.el));      // 隠し見出しなら、そのすぐ下の見える文へ
+      return { el: (x || tojita || tsugi || {}).el, ten: (x ? 8 : 5) + (g.some(o => nita(o.mae, b.mae)) ? 4 : 0) + nita((x || g[0]).moji, b.moji) * 16 - Math.abs(i - b.ban) * .1 };
+    }).filter(m => m.el).sort((p, q) => q.ten - p.ten)[0]?.el;
+    return erabu(o => o.moji === b.moji) || erabu(o => { const n = nita(o.moji, b.moji); return n > .6 || n > .4 && nita(o.mae, b.mae) }) || null;
   }
 
   // 出るとき
@@ -46,12 +69,12 @@
     if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     const k = $('.kan'), hiraita = k.hasAttribute('data-aki');
     if (a.hasAttribute('aria-current')) { ev.preventDefault(); if (hiraita) $('.kan-aku').click(); return }
-    const fuda = hiraita ? a : $('b', a), r = fuda.getBoundingClientRect(), top = k.hasAttribute('data-top'), b = top ? null : ichibun();
+    const fuda = hiraita ? a : $('b', a), r = fuda.getBoundingClientRect(), top = k.hasAttribute('data-top'), K = top ? [] : tegakari();
     k.setAttribute('data-iku', '');
     const hako = [r.top, innerWidth - r.right, innerHeight - r.bottom, r.left], iro = getComputedStyle(fuda).backgroundColor;
-    kaku(KAGI, { t: Date.now(), hako, iro, ue: top || scrollY < 40, hi: scrollY / Math.max(1, H.scrollHeight - innerHeight), bun: b && { tag: b.tag, moji: b.moji, ban: b.ban, y: b.y } });
+    kaku(KAGI, { t: Date.now(), hako, iro, ue: top || scrollY < 40, hi: scrollY / Math.max(1, H.scrollHeight - innerHeight), an: H.dataset.an, bun: K.map(({ el, ...x }) => x) });
     if (shizuka()) return;
-    if (VT && !yomu(KAGI + '-nashi')) { H.dataset.kanIku = ''; kyotsu(); na(top ? kakidashi() : b?.el, top ? 'kan-kaki' : 'kan-bun'); return }
+    if (VT && !yomu(KAGI + '-nashi')) { H.dataset.kanIku = ''; kyotsu(); na(top ? kakidashi() : K[0]?.y != null && K[0].el, top ? 'kan-kaki' : 'kan-bun'); return }
     ev.preventDefault();
     const m = document.createElement('i'); m.className = 'kan-maku'; m.style.background = iro; document.body.append(m);
     const iku = () => { location.href = a.href };
@@ -61,6 +84,8 @@
 
   // 着いたとき
   const S = yomu(KAGI); kaku(KAGI, null);
+  // お問い合わせの書きかけの文も、いっしょに移す（案ごとに分けて覚えているので、前の館の分を、この館の分にする）
+  if (S?.an && S.an !== H.dataset.an) try { for (const k of ['message', 'name', 'email', 'company', 'rei']) { const m = `ks${S.an}:f:${k}`, v = sessionStorage.getItem(m); if (v != null) { sessionStorage.setItem(`ks${H.dataset.an}:f:${k}`, v); sessionStorage.removeItem(m) } } } catch (e) {}
 
   // せまい画面では、いまの館の1枚に畳んである。押すと開き、外を押す・Esc・送ると閉じる。
   // 読み進めている間は、札が右の端へ退く。移ってきたばかりのときは、触るまで退かない。
@@ -86,18 +111,20 @@
     const ugoki = !shizuka(); let el = null, fureta = false, sunda = false;
     const machi = document.createElement('link'); machi.rel = 'expect'; machi.href = '#kan'; machi.setAttribute('blocking', 'render'); document.head.append(machi);
     if (ugoki) { H.dataset.kanKita = ''; H.classList.add('kan-mada'); H.style.setProperty('--kan-iro', S.iro); S.hako.forEach((v, i) => H.style.setProperty('--kan-' + 'trbl'[i], Math.max(0, v) + 'px')) }
+    let y = 0, mazu = false, okutta = null;
     const okuru = () => {
-      if (S.ue && !S.bun || fureta) return;
-      if (S.bun && !el?.isConnected) el = sagasu(S.bun);
+      if (S.ue && !S.bun.length || fureta) return;
+      if (okutta != null && Math.abs(scrollY - okutta) > 240) { fureta = true; return }      // 自分で送り始めた人を、引き戻さない
+      if (!el?.isConnected) { el = null; const L = S.bun.length ? yomitoru() : []; for (const [i, b] of S.bun.entries()) if (el = sagasu(b, L)) { mazu = !i && b.y != null; y = b.y ?? (parseFloat(getComputedStyle(H).scrollPaddingTop) || 96); break } }
       if (!el) { if (!S.ue) scrollTo({ top: S.hi * (H.scrollHeight - innerHeight), behavior: 'instant' }); return }
       const d = el.closest('details:not([open])'); if (d && el.tagName !== 'SUMMARY') d.open = true;
-      if (!S.ue) scrollTo({ top: scrollY + el.getBoundingClientRect().top - S.bun.y, behavior: 'instant' });
+      if (!S.ue) { scrollTo({ top: scrollY + el.getBoundingClientRect().top - y, behavior: 'instant' }); okutta = scrollY }
     };
     const hajimeru = vt => {
       if (sunda) return; sunda = true; okuru();
       if (!ugoki) return;
       H.classList.remove('kan-mada');
-      if (vt) { kyotsu(); S.bun ? el && mieru(el) && na(el, 'kan-bun') : na(kakidashi(), 'kan-kaki'); vt.finished.finally(hazusu); return }
+      if (vt) { kyotsu(); S.bun.length ? mazu && mieru(el) && na(el, 'kan-bun') : na(kakidashi(), 'kan-kaki'); vt.finished.finally(hazusu); return }
       if (VT) kaku(KAGI + '-nashi', 1);
       H.classList.add('kan-ake'); setTimeout(() => { H.classList.remove('kan-ake'); hazusu() }, 600);
     };
@@ -106,6 +133,8 @@
     setTimeout(() => hajimeru(null), 4000);
     for (const t of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(t, () => { fureta = true }, { once: true, passive: true });
     for (const t of ['DOMContentLoaded', 'load']) addEventListener(t, () => requestAnimationFrame(okuru));
+    // 着いてしばらくは、字の形や図が決まって上の段の高さが変わるので、変わるたびに合わせ直す
+    addEventListener('DOMContentLoaded', () => { const m = new ResizeObserver(okuru); for (const e of [document.body, $('main')]) e && m.observe(e); addEventListener('load', () => setTimeout(() => m.disconnect(), 2500)) });
   } else if (!yomu(KAGI + '-mita')) H.classList.add('kan-hajime');
   kaku(KAGI + '-mita', 1);
 })();

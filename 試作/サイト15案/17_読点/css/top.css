@@ -36,7 +36,7 @@
   html.js:not(.tomeru) .t-sube:not(.hakatta) .ato{left:calc(var(--jiku) + 1.6em)}
 }
 
-.t-soba{position:absolute;line-height:1.95;word-break:auto-phrase}
+.t-soba{position:absolute;line-height:1.95;word-break:auto-phrase;--bun:1}
 .t-soba span{display:block}
 .t-dare{position:absolute;right:calc(100% - var(--jiku) + var(--g));top:calc(var(--y0) + var(--th));transform:translateY(-100%);text-align:right;font-size:calc(16 * var(--k));line-height:1.9;white-space:nowrap}
 .t-sanbon{font-size:calc(20 * var(--k));line-height:1.95;margin-bottom:calc(54.2 * var(--k))}
@@ -70,15 +70,15 @@
 .oten#oten2 svg{pointer-events:none}.oten#oten2 svg use{pointer-events:auto;cursor:pointer}
 
 /* 場面 */
-.m-top .s-naka :is(p,li),.t-chui,.t-setsumei{word-break:auto-phrase}
+.m-top .s-naka :is(p,li),.t-chui,.t-setsumei{word-break:auto-phrase;--bun:1}
 .t-setsumei{margin:0 var(--haji) 0 var(--migi);max-width:var(--hon)}
 .t-chui{margin:var(--m2) var(--haji) 0 var(--migi);font-size:var(--d1);line-height:1.8;color:var(--hojo)}
 .t-gyo{padding:var(--m6) 0 var(--m5);position:relative}
 .t-na{margin:0 var(--haji) var(--m1) var(--migi);font-size:var(--d3)}
 .t-na a{display:inline-block;padding-block:8px}
 /* 見出しの読点を、軸に掛ける */
-.t-yaku.jiku{font-size:var(--d5);line-height:1.5;word-break:auto-phrase}
-.t-yaku-bun{margin:var(--m3) var(--haji) var(--m5) var(--migi);max-width:36em;font-size:var(--d2);line-height:2;word-break:auto-phrase;text-wrap:pretty}
+.t-yaku.jiku{font-size:var(--d5);line-height:1.5;word-break:auto-phrase;--bun:1}
+.t-yaku-bun{margin:var(--m3) var(--haji) var(--m5) var(--migi);max-width:36em;font-size:var(--d2);line-height:2;word-break:auto-phrase;--bun:1;text-wrap:pretty}
 .t-jo.jiku{position:relative;font-size:var(--d3)}
 .t-k{font-size:1rem;color:var(--ji)}
 .t-kimeru{padding-top:var(--m6)!important}
@@ -156,7 +156,7 @@
 .t-na a .nb,.t-rei-saki .nb{display:inline}
 .t-na a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--toki-ko);text-underline-offset:.36em}.t-na a:hover{text-decoration-color:currentColor}
 .t-rei-saki a{display:block;padding-block:6px;text-decoration:none}.t-rei-saki .s-fuda{margin-right:.7em}.t-rei-saki .s-dai{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--toki-ko);text-underline-offset:.36em}.t-rei-saki a:hover .s-dai{text-decoration-color:currentColor}
-.t-rei-naka p{max-width:36em;margin-bottom:12px;word-break:auto-phrase}
+.t-rei-naka p{max-width:36em;margin-bottom:12px;word-break:auto-phrase;--bun:1}
 .h-aisatsu{margin-bottom:21px}.b-hito .h-moji>p:last-child{margin-top:12px}
 /* いちばん下の大きな字は、読点のぶんだけ空ける */
 .t-yoin.jiku .jk .ato{margin-left:calc(var(--g) + .22em)}@media screen and (max-width:899px){.t-yoin.jiku .jk .ato{margin-left:calc(var(--migi) + .2em)}}

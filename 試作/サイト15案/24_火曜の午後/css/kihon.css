@@ -27,7 +27,7 @@ html[data-p=index] body{padding-top:var(--a)}
 .r-schedule.r-schedule>.b-dan>li>.k{display:contents}
 .r-schedule.r-schedule .k>*{grid-row:1;margin:0}
 .r-schedule.r-schedule .k-no{grid-column:1;min-width:0}
-.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .r-schedule.r-schedule .k-fuda{grid-column:3;justify-self:start}
 .r-schedule.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:2/-1}
 .r-schedule.r-schedule li:has(.k-no)>.k::after{content:"";grid-row:1;grid-column:4;border-top:8px solid}

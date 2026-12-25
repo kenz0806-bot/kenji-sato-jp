@@ -28,8 +28,8 @@ html { background: var(--kami); -webkit-text-size-adjust: 100%; scroll-padding-t
 body { margin: 0; background: var(--kami); color: var(--sumi); font: 400 17px/1.9 "IBM Plex Sans JP", Kawari, Kawari2, "Hiragino Sans", "Yu Gothic Medium", "Meiryo", sans-serif; font-variant-numeric: tabular-nums; line-break: strict; overflow-wrap: anywhere; overflow-x: clip }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; border: 0 }
 ul, ol { list-style: none }
-h1, h2, h3, h4 { font-weight: 300; line-height: 1.35; font-feature-settings: "palt"; text-wrap: balance; word-break: auto-phrase }
-p, li, dd { text-wrap: pretty; word-break: auto-phrase }
+h1, h2, h3, h4 { font-weight: 300; line-height: 1.35; font-feature-settings: "palt"; text-wrap: balance; word-break: auto-phrase; --bun: 1 }
+p, li, dd { text-wrap: pretty; word-break: auto-phrase; --bun: 1 }
 img, svg { max-width: 100%; height: auto; vertical-align: middle }
 button, input, textarea, select { font: inherit; color: inherit; letter-spacing: inherit }
 button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation }
@@ -115,7 +115,7 @@ main.m > .d-atama { grid-column: 1 / -1; position: relative; z-index: 0; color: 
 .d-dai .s-en, .d-en { display: block; font-size: 15px; font-weight: 300; color: var(--aji2, var(--sumi2)); margin-top: 12px; letter-spacing: .02em; font-feature-settings: normal }
 .d-dai2 { font-size: 20px; font-weight: 300; margin-top: 18px; color: var(--aji2, var(--sumi2)) }
 .d-lead { margin-top: 36px; max-width: calc(7 * var(--w)); font-size: 18px; line-height: 1.95; color: var(--aji, var(--sumi)) }
-.d-lead > * + * { margin-top: 1em } .d-lead :is(p, li), .d-hon :is(blockquote, dd), .d-michi { word-break: auto-phrase } .d-lead { text-spacing-trim: space-all } .d-lead .r-quote { max-width: 22em }      /* 書体が届く前と後で、行の数が変わらない（行の終わりの「。」を詰めて入れない） */
+.d-lead > * + * { margin-top: 1em } .d-lead :is(p, li), .d-hon :is(blockquote, dd), .d-michi { word-break: auto-phrase; --bun: 1 } .d-lead { text-spacing-trim: space-all } .d-lead .r-quote { max-width: 22em }      /* 書体が届く前と後で、行の数が変わらない（行の終わりの「。」を詰めて入れない） */
 .d-atama .h-soe, .d-chosha, .d-hi { margin-top: 24px; font-size: 14px; color: var(--aji2, var(--sumi2)) }
 .d-atama .b-hito { margin-top: 30px; border: 0; padding: 0; color: var(--aji2); align-items: center; gap: 18px } .d-atama .h-e img { width: 66px; min-width: 0 } .d-atama .h-na { font-size: 18px } .d-atama .h-moji { gap: 0; font-size: 15px }
 .d-atama :is(.b-chu, .b-shutten, .s-soe, .k-soe, .b-dl dt, .s-no, .k-no, .k-toki) { color: var(--aji2) }
@@ -220,14 +220,14 @@ main.m { overflow-x: clip; isolation: isolate }
 .b-dl dt { font-weight: 500; color: var(--enji) }
 .b-dl dd > * + * { margin-top: .8em }
 .b-chu, .b-shutten { font-size: 14px; line-height: 1.85; color: var(--sumi2) }
-.b-shutten { padding-left: 14px; border-left: 1px solid var(--sen); word-break: auto-phrase }
+.b-shutten { padding-left: 14px; border-left: 1px solid var(--sen); word-break: auto-phrase; --bun: 1 }
 
 /* ---- 表：見出しは頭の下に留まる。スマホでは1行が1枚になる ---- */
 .b-hyou { overflow: visible }
 .b-hyou table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.75 }
 .b-hyou caption { text-align: left; font-size: 15px; color: var(--sumi2); padding-bottom: 12px }
 .b-hyou th, .b-hyou td { text-align: left; vertical-align: top; padding: 15px 18px 15px 0; border-bottom: 1px solid var(--sen); font-weight: 400 }
-.b-hyou td { min-width: calc(5.2em + 18px); word-break: auto-phrase } .b-hyou td[data-k="No."] { min-width: 0; font-variant-numeric: tabular-nums } .b-hyou th { word-break: keep-all; overflow-wrap: break-word }
+.b-hyou td { min-width: calc(5.2em + 18px); word-break: auto-phrase; --bun: 1 } .b-hyou td[data-k="No."] { min-width: 0; font-variant-numeric: tabular-nums } .b-hyou th { word-break: keep-all; overflow-wrap: break-word }
 .b-hyou thead th { position: sticky; top: 52px; z-index: 2; font-size: 14px; font-weight: 500; color: var(--enji); background: var(--kami); border-bottom: 1.5px solid var(--enji); padding-block: 12px }
 .s2:nth-of-type(even) .b-hyou thead th { background: var(--men) }
 .b-hyou tbody th { font-weight: 500 }
@@ -293,7 +293,7 @@ details:not([open]) > :not(summary) { opacity: 0 }      /* 閉じている答え
 .b-zu { --acc: var(--enji); --gold: #b98a99; --fg1: var(--sumi2); --line: var(--sen) }
 .b-zu[class*=" m-"] > :is(ol, ul, dl) { --n: 3; container-type: inline-size; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0 0 18px }
 .b-zu[class*=" m-"] > :has(> :nth-child(2):last-child) { --n: 2 } .b-zu[class*=" m-"] > :has(> :nth-child(4):last-child) { --n: 4 } .b-zu[class*=" m-"] > :has(> :nth-child(5):last-child) { --n: 5 } .b-zu[class*=" m-"] > :has(> :nth-child(6):last-child) { --n: 6 }
-.b-zu[class*=" m-"] > :is(ol, ul, dl) > * { --sa: calc(100cqi / var(--n) * var(--nana)); padding: calc(var(--sa) + 14px) 14px calc(var(--sa) + 16px) 16px; font-size: 15px; line-height: 1.7; word-break: auto-phrase; overflow-wrap: break-word; background: linear-gradient(97deg, #fff, #fbf6f7); clip-path: polygon(0 var(--sa), 100% 0, 100% calc(100% - var(--sa)), 0 100%) }
+.b-zu[class*=" m-"] > :is(ol, ul, dl) > * { --sa: calc(100cqi / var(--n) * var(--nana)); padding: calc(var(--sa) + 14px) 14px calc(var(--sa) + 16px) 16px; font-size: 15px; line-height: 1.7; word-break: auto-phrase; --bun: 1; overflow-wrap: break-word; background: linear-gradient(97deg, #fff, #fbf6f7); clip-path: polygon(0 var(--sa), 100% 0, 100% calc(100% - var(--sa)), 0 100%) }
 .b-zu[class*=" m-"] > :is(ol, ul, dl) > :nth-child(even) { background: linear-gradient(83deg, #ecdde2, var(--ura-usu) 60%); clip-path: polygon(0 0, 100% var(--sa), 100% 100%, 0 calc(100% - var(--sa))) }
 .d-atama .b-zu[class*=" m-"] > :is(ol, ul, dl) > * { background: linear-gradient(97deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .07)) } .d-atama .b-zu[class*=" m-"] > :is(ol, ul, dl) > :nth-child(even) { background: linear-gradient(83deg, rgba(38, 3, 15, .5), rgba(38, 3, 15, .2) 60%) }
 .b-zu dt { font-size: 14px; color: var(--sumi2) } .d-atama .b-zu dt { color: var(--ura) } .b-zu dd { font-size: 20px; font-weight: 300; line-height: 1.5 }
@@ -322,7 +322,7 @@ details:not([open]) > :not(summary) { opacity: 0 }      /* 閉じている答え
 .h-aisatsu { font-size: 22px; font-weight: 300; margin-bottom: 12px }
 .h-na { font-size: 24px; font-weight: 400 }
 .h-moji > a, .ashi-na a { display: inline-flex; align-items: center; min-height: 44px }
-:is(.s-dai, .k-dai, .k-soe, .k-io, .t-toi, .b-dl dt, .f-rei button, .b-zu li, .b-kurabe li, .d-mokuji a, .d-tsugi a) { word-break: auto-phrase }
+:is(.s-dai, .k-dai, .k-soe, .k-io, .t-toi, .b-dl dt, .f-rei button, .b-zu li, .b-kurabe li, .d-mokuji a, .d-tsugi a) { word-break: auto-phrase; --bun: 1 }
 .h-mae, .h-yomi, .h-kata, .h-soe { font-size: 15px; color: var(--sumi2) }
 .h-reki { font-size: 15px; margin-top: 8px }
 .d-atama :is(.h-mae, .h-yomi, .h-kata, .h-soe) { color: var(--aji2) }
@@ -582,7 +582,7 @@ html[data-kaiteiru] .orizu { visibility: hidden }
 .k-io small{margin-right:.45em}
 /* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
 @media (min-width:1000px) and (max-width:1279px){
-  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
   .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
   .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
   .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
@@ -599,7 +599,7 @@ html[data-kaiteiru] .orizu { visibility: hidden }
 .r-schedule.r-schedule>.b-dan>li>.k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .r-schedule.r-schedule .k>*{margin:0}
 .r-schedule.r-schedule .k-no{min-width:0}
-.r-schedule.r-schedule .k-dai{word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-dai{word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .r-schedule.r-schedule>.b-dan>li:has(.k-no){padding-bottom:34px}
 .r-schedule.r-schedule>.b-dan>li:has(.k-no)::after{content:"";display:block;position:absolute;left:0;right:auto;top:auto;bottom:14px;width:33.33%;height:0;margin:0;background:none;border:0;border-top:8px solid;transform:none}
 .r-schedule.r-schedule>.b-dan>li:nth-child(1)::after{width:66.66%}

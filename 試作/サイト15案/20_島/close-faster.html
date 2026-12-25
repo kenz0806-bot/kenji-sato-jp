@@ -33,12 +33,12 @@
 <style>
 .b-zu.b-zu:is(.m-kimatsu,.m-f4){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-kimatsu,.m-f4) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-kimatsu,.m-f4) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-kimatsu,.m-f4) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-kimatsu,.m-f4) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-kimatsu,.m-f4) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-kimatsu,.m-f4) li p{margin:0}
 .b-zu.b-zu:is(.m-kimatsu,.m-f4)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-kimatsu,.m-f4)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-kimatsu,.m-f4)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-kimatsu,.m-f4)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-kimatsu,.m-f4)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-kimatsu,.m-f4) :is(li,dt,dd){font-size:.9063rem}}
 .b-zu.b-zu.m-kimatsu>p:not(.z-dai){max-width:var(--zu-haba);margin:18px 0 0;text-align:center;font-weight:700}
@@ -84,7 +84,7 @@
 <nav class="d-mokuji" aria-label="このページの中" data-mokuji><ol><li><a href="#s1">遅れの原因を4つに分ける</a></li><li><a href="#s2">改善の順番</a></li><li><a href="#s3">子会社の決算の早期化</a></li><li><a href="#s4">監査法人への提出資料</a></li><li><a href="#s5">決算・開示の期限</a></li><li><a href="#s6">決算早期化の支援</a></li><li><a href="#self-check">自主点検表</a></li><li><a href="#s7">関連ノートと資料</a></li></ol></nav>
 <div class="d-hon" data-yomu><section id="s1" class="s s2" data-setsu><h2 class="s-midashi"><span class="s-bangou">01</span> <span class="nb">遅れの原因を</span><span class="nb">4つに分ける</span></h2>
 <div class="s-naka"><p>決算が遅い会社では、まず、ふだんの月次業務から見ます。何をしているのかを分解し、それぞれにどれだけ時間がかかっているかを<o-n>確かめます。</o-n></p>
-<p>次に、決算整理仕訳、連結精算表と連結キャッシュ・フロー計算書、開示の順に見ます。確かめるのは、どこまで事前に検討し、手順と様式を<o-n>決めてあるかです。</o-n></p>
+<p>次に、決算整理仕訳、連結精算表と連結<o-n>キャッシュ・フロー</o-n><o-n>計算書</o-n>、開示の順に見ます。確かめるのは、どこまで事前に検討し、手順と様式を<o-n>決めてあるかです。</o-n></p>
 <p>止まりやすいのは、決算整理仕訳の判断です。何をするのか、どれだけ時間がかかるのかを期末前に整理し、期末のあとに残る判断を<o-n>減らしておきます。</o-n></p>
 <p>資料ごとに、元資料の受領予定日、受領日、着手日、完成日を記録し、原因を次の4つに分けます。完成後に直した回数と理由も<o-n>書き添えます。</o-n></p>
 <figure class="b-zu m-f4" id="outline-figure" aria-label="図。元資料の受領予定日から受領日までが資料の受領待ち、受領日から着手日までが業務の集中、着手日から完成日までが作業時間、完成日の後が完成後の修正。前の2つは作業が止まっている時間"><ol><li>予定日</li>
@@ -95,7 +95,7 @@
 <ol><li>資料の受領待ち</li>
 <li>業務の集中</li>
 <li>作業時間</li>
-<li>完成後の修正</li></ol><figcaption>はじめの2つは、作業が止まっている時間。<br>最後の1つは、一度終えた作業への戻りです。</figcaption></figure>
+<li>完成後の修正</li></ol><figcaption>はじめの2つは、作業が<o-n>止まっている時間。</o-n><br>最後の1つは、一度終えた作業への<o-n>戻りです。</o-n></figcaption></figure>
 <div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">見分け方と、最初に<o-n>変えること</o-n></strong></span></summary>
 <div class="t-naka"><dl class="b-dl"><div><dt>資料の受領待ち</dt><dd><ul class="b-ul"><li>受領予定日から受領日までが長い。営業部門や子会社の資料が、予定の日に<o-n>届いていません。</o-n></li>
 <li>最初に変えること：届かないと次の作業が始まらない資料から、受領日を<o-n>早めます。</o-n></li></ul></dd></div>
@@ -155,7 +155,7 @@
 </section>
 <section id="s5" class="s s2" data-setsu><h2 class="s-midashi"><span class="s-bangou">05</span> <span class="nb">決算・開示の期限から</span><span class="nb">日程を組む</span></h2>
 <div class="s-naka"><p>上場企業の日程です。上場準備企業は、上場したあとの日程としてご覧ください。2026年12月16日に、公表されている原文で<o-n>確かめました。</o-n></p>
-<div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">決算短信（年度）</strong><span class="k-soe">期末から45日以内が適当、<wbr>30日以内がより望ましい</span></span></summary>
+<div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">決算短信（年度）</strong><span class="k-soe">期末から45日以内が適当、<wbr>30日以内がより<o-n>望ましい</o-n></span></span></summary>
 <div class="t-naka"><p>東京証券取引所は、期末から45日以内の発表が適当、30日以内がより望ましいと<o-n>しています。</o-n><br>50日を超えたときは、理由と、次の年度からの発表時期の見込みか計画も<o-n>開示します。</o-n><br>監査が終わるのを待つ必要はありませんが、監査人と意見が大きく分かれているときは、発表してよいかを慎重に<o-n>検討します。</o-n><br>3月期決算の会社が発表までに要した日数は、2026年3月期の平均で<o-n>41.3日でした。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> <a href="https://faq.jpx.co.jp/disclo/tse/web/knowledge/8550/1/%E6%B1%BA%E7%AE%97%E7%9F%AD%E4%BF%A1%E3%83%BB%E5%9B%9B%E5%8D%8A%E6%9C%9F%E6%B1%BA%E7%AE%97%E7%9F%AD%E4%BF%A1%E4%BD%9C%E6%88%90%E8%A6%81%E9%A0%98%E7%AD%89.pdf" target="_blank" rel="noopener" data-pdf>東京証券取引所「決算短信・四半期決算短信 作成要領等」</a>（2026年7月）<o-n>3〜5ページ</o-n><br><a href="https://www.jpx.co.jp/news/1023/t13vrt000001ewde-att/t13vrt000001ewg9.pdf" target="_blank" rel="noopener" data-pdf>同「2026年3月期決算発表状況の集計結果について」</a>（2026年6月4日）<o-n>1ページ</o-n></p></div></details>
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">第1・第3四半期の決算短信</strong><span class="k-soe">四半期末から<o-n>45日以内が原則</o-n></span></span></summary>
@@ -163,11 +163,11 @@
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">半期報告書・<o-n>有価証券報告書</o-n></strong><span class="k-soe">半期報告書は45日以内<wbr>（銀行、<wbr>保険会社などは60日以内）、<wbr><o-n>有価証券報告書</o-n>は3か月以内</span></span></summary>
 <div class="t-naka"><p>上場企業の半期報告書は、6か月が過ぎてから45日以内です（銀行、保険会社などは60日以内）。<o-n>有価証券報告書</o-n>は、期末から3か<o-n>月以内です。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> <a href="https://laws.e-gov.go.jp/law/323AC0000000025" target="_blank" rel="noopener" data-soto>金融商品取引法</a> 第24条第1項・第24条の5第1項、同法施行令 第4条の2の10、企業内容等の開示に関する内閣府令 第18<o-n>条第2項</o-n></p></div></details>
-<details class="t"><summary><span class="t-toi"><strong class="k-dai"><o-n>有価証券報告書</o-n>と株主総会</strong><span class="k-soe">2026年3月期は、<wbr>3月期決算の上場企業の88.3％が総会の前に提出</span></span></summary>
+<details class="t"><summary><span class="t-toi"><strong class="k-dai"><o-n>有価証券報告書</o-n>と株主総会</strong><span class="k-soe">2026年3月期は、<wbr>3月期決算の上場企業の88.3％が総会の<o-n>前に提出</o-n></span></span></summary>
 <div class="t-naka"><p>法律の期限とは別に、コーポレートガバナンス・コードは、<o-n>有価証券報告書</o-n>を株主総会の前に出すことを、環境づくりの例に<o-n>挙げています。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> <a href="https://www.fsa.go.jp/news/r7/singi/20260721/01.pdf" target="_blank" rel="noopener" data-pdf>東京証券取引所「コーポレートガバナンス・コード」</a>（2026年7月21日）<o-n>原則1－2</o-n><br><a href="https://www.fsa.go.jp/policy/kaiji/sokaimaekaiji_202603.pdf" target="_blank" rel="noopener" data-pdf>金融庁「2026年3月期に係る総会前開示の状況」</a>（2026年6<o-n>月末時点）</o-n></p></div></details>
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">会社法の計算書類</strong><span class="k-soe">監査報告の期限は、<wbr>原則として、<wbr>計算書類の<o-n>受領から4週間</o-n></span></span></summary>
-<div class="t-naka"><p>会計監査人の監査報告の期限は、原則として、計算書類を受け取ってから4週間です。続く監査役などの監査報告は1週間です。監査人などとの合意で、これより遅い日とすることもできます。連結計算書類は、合意した日があれば、その日によります。<br>計算書類などの株主総会の資料は、総会の3週間前か、招集の通知を出した日の、早いほうまでにウェブサイトへ載せます。同じ内容を入れた有価証券報告書を、それまでにEDINETで出すときは、その内容を載せなくてよい例外があります。</p>
+<div class="t-naka"><p>会計監査人の監査報告の期限は、原則として、計算書類を受け取ってから4週間です。続く監査役などの監査報告は1週間です。監査人などとの合意で、これより遅い日とすることもできます。連結計算書類は、合意した日があれば、その<o-n>日によります。</o-n><br>計算書類などの株主総会の資料は、総会の3週間前か、招集の通知を出した日の、早いほうまでにウェブサイトへ載せます。同じ内容を入れた<o-n>有価証券報告書</o-n>を、それまでにEDINETで出すときは、その内容を載せなくてよい例外が<o-n>あります。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> <a href="https://laws.e-gov.go.jp/law/418M60000010013" target="_blank" rel="noopener" data-soto>会社計算規則</a> 第130条第1項・第132条第1項、会社法 第325条の3第1項・第3項、社債、株式等の振替に関する法律 第159条の<o-n>2第1項</o-n></p></div></details></div>
 <ul class="b-saki r-end"><li><a href="sample-closing.html#s5" data-p="sample-closing"><span class="s-dai">予定日と期限・目安の照合例</span></a></li></ul></div>
 </section>
@@ -207,8 +207,9 @@
 <p class="k-ashi-na"><a href="index.html" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo-ashi><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg></a><span lang="en">Kenji Sato CPA Office</span></p>
 <p class="k-ashi-shikaku"><span class="nb">京都市</span><span class="nb">公認会計士登録番号 40449</span><span class="nb">近畿税理士会 所属</span></p>
 <nav class="k-ashi-an" aria-label="サイトの案内（下）"><div><p><a href="services.html" data-p="services"><span class="s-dai">業務内容</span></a></p><ul><li><a href="closing-improvement.html" data-p="closing-improvement"><span class="s-dai">決算・開示支援</span></a></li><li><a href="jsox-ipo.html" data-p="jsox-ipo"><span class="s-dai">内部統制・J-SOX</span></a></li><li><a href="ipo-preparation.html" data-p="ipo-preparation"><span class="s-dai">IPO準備支援</span></a></li><li><a href="fraud-investigation.html" data-p="fraud-investigation"><span class="s-dai">不正調査・不正対応</span></a></li></ul></div><div><p><a href="about.html" data-p="about"><span class="s-dai">事務所について</span></a></p><ul><li><a href="about.html#profile" data-p="about"><span class="s-dai">プロフィール</span></a></li><li><a href="about.html#office" data-p="about"><span class="s-dai">事務所概要</span></a></li><li><a href="news.html" data-p="news"><span class="s-dai">お知らせ</span></a></li></ul></div><div><p><a href="journal.html" data-p="journal"><span class="s-dai">代表ノート</span></a></p><ul><li><a href="close-faster.html" data-p="close-faster"><span class="s-dai">決算早期化の進め方</span></a></li><li><a href="jsox-guide.html" data-p="jsox-guide"><span class="s-dai">J-SOX対応の進め方</span></a></li><li><a href="ipo-audit-prep.html" data-p="ipo-audit-prep"><span class="s-dai">上場準備で、監査を受ける前に</span></a></li></ul></div><div><p><a href="auditor.html" data-p="auditor"><span class="s-dai">社外監査役</span></a></p><ul><li><a href="outside-auditor.html" data-p="outside-auditor"><span class="s-dai">就任のご相談</span></a></li><li><a href="candidate.html" data-p="candidate"><span class="s-dai">候補者プロフィール</span></a></li></ul></div></nav>
-<div class="k-ashi-shita"><p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about"><span class="s-dai">佐藤健司（さとう <o-n>けんじ）</o-n></span></a></p><ul><li><a href="sitemap.html" data-p="sitemap"><span class="s-dai">サイトマップ</span></a></li><li><a href="about.html#terms" data-p="about"><span class="s-dai">お取引にあたって</span></a></li></ul><button type="button" class="k-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button><p class="k-ashi-c"><small>© 佐藤健司公認会計士事務所</small></p></div>
+<div class="k-ashi-shita"><p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about"><span class="s-dai"><o-n>佐藤健司</o-n>（さとう けんじ）</span></a></p><ul><li><a href="sitemap.html" data-p="sitemap"><span class="s-dai">サイトマップ</span></a></li><li><a href="about.html#terms" data-p="about"><span class="s-dai">お取引にあたって</span></a></li></ul><button type="button" class="k-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button><p class="k-ashi-c"><small>© 佐藤健司公認会計士事務所</small></p></div>
 </div>
 </footer>
+<script>0</script>
 </body>
 </html>

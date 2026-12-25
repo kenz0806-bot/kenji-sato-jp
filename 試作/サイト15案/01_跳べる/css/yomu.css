@@ -51,7 +51,7 @@ html:not(.js) .y-sousa{display:none!important}
 .y-dougu>*+*{margin-top:20px}
 .y-dougu>.b-h{margin:0!important}
 .s-naka>.y-dougu{margin-top:calc(var(--g)*2)}
-.y-kekka{font-weight:700;font-size:var(--j1);line-height:36px;word-break:auto-phrase}
+.y-kekka{font-weight:700;font-size:var(--j1);line-height:36px;word-break:auto-phrase;--bun:1}
 :is(.y-a,.y-dougu,.s-naka) :is(select,input:where(:not([type="range"],[type="checkbox"]))){min-height:48px;padding:0 14px;border:1px solid var(--fuchi-iro);border-radius:0;background-color:#fff;color:var(--sumi);font:700 16px/1.4 var(--wa);appearance:none;-webkit-appearance:none}
 :is(.y-a,.y-dougu,.s-naka) select{padding-right:40px;background-image:var(--erabu);background-repeat:no-repeat;background-position:right 14px center;background-size:14px 10px;cursor:pointer;max-width:100%}
 :root{--erabu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M0 2C3 2 3 8 7 8S11 2 14 2' fill='none' stroke='%230A4EA0' stroke-width='2'/%3E%3C/svg%3E")}
@@ -82,7 +82,7 @@ input[type="range"]::-moz-range-thumb{width:28px;height:28px;background:var(--ai
 .j-retsu .s2>.s-midashi{position:relative!important;top:auto!important;font-size:var(--j3);line-height:40px}
 .j-retsu .s-naka{margin-top:16px}
 .j-retsu .d-mokuji{width:auto;margin:0}
-:is(.m-kiji,.m) .d-mokuji a{text-wrap:balance;word-break:auto-phrase}
+:is(.m-kiji,.m) .d-mokuji a{text-wrap:balance;word-break:auto-phrase;--bun:1}
 .j-gyou{position:relative}
 .j-gyou>li>a{grid-template-columns:128px minmax(0,1fr)!important;gap:2px 28px!important;min-height:112px;padding:16px 0!important;align-content:center}
 .j-gyou>li>a::after{display:none}
@@ -184,5 +184,5 @@ input[type="range"]::-moz-range-thumb{width:28px;height:28px;background:var(--ai
 /* 探す欄：触れたときの枠を、強制の配色でも見えるように */
 .a-ran:focus-visible{outline:3px solid var(--ai);outline-offset:-3px}
 .y-nw{white-space:nowrap}
-@media (max-width:900px){.m [role="status"]{word-break:auto-phrase}}
+@media (max-width:900px){.m [role="status"]{word-break:auto-phrase;--bun:1}}
 @media(max-width:480px){.y-nw{white-space:normal}}   /* せまい画面では折り返す */

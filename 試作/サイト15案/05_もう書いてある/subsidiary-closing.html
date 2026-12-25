@@ -29,12 +29,12 @@
 <style>
 .b-zu.b-zu:is(.m-fm){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-fm) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-fm) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-fm) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-fm) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-fm) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-fm) li p{margin:0}
 .b-zu.b-zu:is(.m-fm)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-fm)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-fm)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-fm)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-fm)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-fm) :is(li,dt,dd){font-size:.9063rem}}
 .m-junban{display:flex;flex-direction:column}
@@ -53,7 +53,7 @@
 .m-junban>ul>li:last-child::before{content:"下の段　";font-weight:400;opacity:.78}
 .b-zu.m-junban>figcaption{order:3;color:inherit;opacity:.86}
 .b-zu.b-zu.m-fm{--zu-maru:color-mix(in srgb,currentColor 38%,transparent)}
-.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase}
+.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase;--bun:1}
 .b-zu.b-zu.m-fm>ul:first-child>li+li{margin-top:20px}
 .b-zu.b-zu.m-fm>ul:first-child>li::after{content:"";display:block;width:min(100%,560px);aspect-ratio:330/46;margin-top:8px;--zu-fuchi:86%,currentColor 89% 97%,#0000 100%;
 background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(5.3% 38% at 20.6% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.7% 33.7% at 33.33% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.09% 29.3% at 44.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.48% 25% at 54.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.03% 21.7% at 63.33% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(2.73% 19.6% at 71.52% 50%,var(--zu-r) var(--zu-fuchi)),radial-gradient(2.27% 16.3% at 78.79% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.82% 13% at 85.45% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.36% 9.8% at 91.2% 50%,#0000 80%,currentColor 84% 95%,#0000 100%)}
@@ -177,7 +177,7 @@ background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi))
 <ul class="b-saki r-end"><li><a href="services.html#fees" data-p="services"><span class="s-dai">ご依頼の流れ</span></a></li></ul></section>
 </section>
 <section id="self-check" class="s s2" data-setsu><h2 class="s-midashi" id="ks-sheet-open"><span class="nb">決算・内部統制の</span><span class="nb">自主点検表</span></h2>
-<section class="s-naka"><div class="b-kubari"><p>PDF　A4<o-n>・3ページ</o-n></p><p>親会社と<wbr>子会社で<wbr>「売上<span class="o-owari">」の</span><wbr>範囲は<wbr>同じか。<wbr>前回、<wbr>数値を<wbr>直した<wbr>理由は<wbr>何か。<wbr>双方で<wbr><o-n>点検できます。</o-n></p><p><a href="https://www.kenji-sato.jp/closing-controls-check.pdf" type="application/pdf" target="_blank" rel="noopener" data-pdf>自主点検表を<wbr>ダウンロード（PDF）</a></p><p class="b-chu">社内で<wbr>印刷・共有できます。<wbr>メール登録は<wbr>不要です。<wbr>営業の<wbr>メールや<wbr>電話は<o-n>いたしません。</o-n></p></div></section>
+<section class="s-naka"><div class="b-kubari"><p>PDF　A4<o-n>・3ページ</o-n></p><p>親会社と<wbr>子会社で<wbr>「売上<span class="o-owari">」の</span><wbr>範囲は<wbr>同じか。<wbr>前回、<wbr>数値を<wbr>直した<wbr>理由は<wbr>何か。<wbr>双方で<wbr><o-n>点検できます。</o-n></p><p><a href="https://www.kenji-sato.jp/closing-controls-check.pdf" type="application/pdf" target="_blank" rel="noopener" data-pdf>自主点検表を<wbr>ダウンロード<o-n>（PDF）</o-n></a></p><p class="b-chu">社内で<wbr>印刷・共有できます。<wbr>メール登録は<wbr>不要です。<wbr>営業の<wbr>メールや<wbr>電話は<o-n>いたしません。</o-n></p></div></section>
 </section></div>
 <section class="d-kanren" id="s7"><h2 class="s-midashi"><span class="s-bangou">07</span> <span class="nb">関連ノートと資料</span></h2><ul class="b-saki" aria-label="関連ノート"><li><a href="close-faster.html" data-p="close-faster"><span class="s-dai">決算早期化の進め方</span></a></li>
 <li><a href="accounting-changes-2027.html" data-p="accounting-changes-2027"><span class="s-dai">2027年4月から、<wbr>決算と<wbr>開示で変わること</span></a></li>
@@ -200,5 +200,6 @@ background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi))
 <p class="o-saki"><a href="sitemap.html" data-p="sitemap">サイトマップ</a><a href="about.html#terms" data-p="about">お取引にあたって</a><button type="button" data-ks-tomeru aria-pressed="false">動きを止める</button></p>
 <p class="jimusho2 o-ooji"><span class="nb" style="--p:8.391;--s:8.391;--pl:-0.001;--sl:-0.001">佐藤<span style="letter-spacing:-0.02em">健</span><span style="letter-spacing:-0.02em">司</span></span><span class="nb" style="--p:8.391;--s:8.391">公認会<span style="letter-spacing:-0.02em">計</span><span style="letter-spacing:-0.02em">士</span></span><span class="nb" style="--p:8.391;--s:8.391">事務所</span></p>
 </footer>
+<script>0</script>
 </body>
 </html>

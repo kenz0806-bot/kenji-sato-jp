@@ -19,28 +19,31 @@ const ZU = Object.fromEntries(!fs.existsSync(path.join(KOKO, 'zu.css')) ? [] : f
 const ZU_ME = { 'r-map': /class="b-zu b-danzu r-map"[^]*?<svg viewBox="0 0 100 44"/ }; // 名の前に別の札が付く図
 const zuIreru = (html, css, no) => { const k = Object.keys(ZU).filter(k => k !== 'moto' && !ZU[k].nai.includes(String(no)) && (ZU_ME[k] || new RegExp(`class="b-zu ${k}["\\s]`)).test(html) && !css.includes('.' + k) && !new RegExp(`<style[^>]*>[^<]*\\.${k}`).test(html)), m = k.filter(k => ZU[k].shita).map(k => '.' + k);
   const s = [...(m.length ? [ZU.moto.css.replaceAll('ZU', m.join())] : []), ...k.map(k => ZU[k].css)].join('\n'); return s ? html.replace('</head>', () => `<style>\n${s}\n</style>\n</head>`) : html; };
-// 途中で折らない： 「J-SOX」「PwC Japan」「有価証券報告書」と、文の終わりのひとまとまり（行の終わりに1〜2文字だけ残るのを防ぐ）。
+// 途中で折らない： 「J-SOX」「PwC Japan」「有価証券報告書」「キャッシュ・フロー」など（小さい「ャ」が行の頭に来るのを防ぐ）と、文の終わりのひとまとまり（行の終わりに1〜2文字だけ残るのを防ぐ）。
 // 見出し・ボタン・表・図の中と、折れないように組んである字（.nb）は、そのまま。<o-n> は「折らない」だけの印で、見た目も意味も持たない
 const TOBASU = '<(script|style|svg|h[1-4]|button|title|option|textarea|select|label|nav|code|table)\\b[^>]*>[\\s\\S]*?<\\/\\1>';
-const JSOX = new RegExp(TOBASU + '|<span class="nb">[^<]*<\\/span>|<[^>]*>|J-SOX|PwC Japan|有価証券報告書', 'g');
+const JSOX = new RegExp(TOBASU + '|<span class="nb">[^<]*<\\/span>|<[^>]*>|J-SOX|PwC Japan|佐藤健司(?!公認会計士事務所)|有価証券報告書|キャッシュ・フロー|(?<=キャッシュ・フロー)計算書|セーフティーネット|コストセンター|リースの識別|オンラインにも', 'g');
 const OWARI = new RegExp(TOBASU + '|<figure\\b[\\s\\S]*?(?=<figcaption|<\\/figure>)|([^<>]{2,})((?:<\\/(?:span|strong|em|a)>)*<(?:\\/(p|dd|li|figcaption|summary)|br\\s*\\/?)>)', 'g');
 const shu = c => /[ァ-ヶー]/.test(c) ? 1 : /[ぁ-ん]/.test(c) ? 2 : /[一-龥々]/.test(c) ? 3 : /[0-9A-Za-z]/.test(c) ? 4 : 5;
 const kugiri = o => { const c = [...o], n = c.length; for (let i = n - 4; i >= n - 10 && i > 0; i--) if (shu(c[i]) !== shu(c[i - 1]) && shu(c[i]) !== 2 && shu(c[i]) !== 5 && shu(c[i - 1]) !== 5) return c.slice(i).join(''); return shu(c[n - 5]) === 3 ? '' : c.slice(-5).join(''); };
 const owari = (z, bun, ato, tag) => { const s = (bun || '').trimEnd(), n = [...s].length; if (!bun || /[&\n]/.test(s.slice(-14)) || tag === 'li' && !s.endsWith('。')) return z;
   const k = kiru(s); let o = k.pop(); while (k.length && [...o].length < 4) o = k.pop() + o; if ([...o].length > 10) o = kugiri(o); o = o.trimStart();
   return n < 11 && !s.endsWith('。') || o.length < 2 || /[0-9A-Za-z]$/.test(s.slice(0, s.length - o.length)) && /^[0-9A-Za-z]/.test(o) ? z : s.slice(0, s.length - o.length) + '<o-n>' + o + '</o-n>' + bun.slice(s.length) + ato; };
-// 文の中の部品（リンク・小さい字など）が1つだけの時は、印を外す。案のCSSの「子が1つだけ」の決まり（リンクの押す所を広げる、など）を変えないため
+// 文の中の部品（リンクなど）が1つだけの時は、印を外す。案のCSSの「子が1つだけ」の決まり（リンクの押す所を広げる、など）を変えないため。小さい字（small）には、その決まりが無いので外さない
 const TAGU = /<!--[^]*?-->|<(script|style|svg)\b[^>]*>[^]*?<\/\1>|<(\/?)([a-z][\w-]*)(?:"[^"]*"|'[^']*'|[^'">])*?\/?>/gi, KARA = /^(br|wbr|img|input|hr|source|link|meta|embed|col|area|base|track)$/;
 const hodoku = html => { const tsumi = [{ ko: 0, on: [] }], nuku = []; let m; TAGU.lastIndex = 0;
   while ((m = TAGU.exec(html))) { const o = tsumi.at(-1), t = (m[3] || '').toLowerCase();
     if (m[1]) o.ko++; else if (!t) continue;
-    else if (m[2]) { if (o.t !== t) continue; tsumi.pop(); if (t === 'o-n') tsumi.at(-1).on.at(-1).push([m.index, m[0].length]); else if (o.ko === 1) nuku.push(...o.on.flat()); }
-    else { if (t === 'o-n') o.on.push([[m.index, m[0].length]]); else o.ko++; if (!KARA.test(t)) tsumi.push({ t, ko: 0, on: [] }); } }
+    else if (m[2]) { if (o.t !== t) continue; tsumi.pop(); if (t === 'o-n') tsumi.at(-1).on.at(-1).push([m.index, m[0].length]); else if (o.ko === 1 && !o.br) nuku.push(...o.on.flat()); }
+    else { if (t === 'o-n') o.on.push([[m.index, m[0].length]]); else { o.ko++; if (/^(w?br|small)$/.test(t)) o.br = 1; } if (!KARA.test(t)) tsumi.push({ t, ko: 0, on: [] }); } }
   return nuku.sort((a, b) => b[0] - a[0]).reduce((h, [i, n]) => h.slice(0, i) + h.slice(i + n), html); };
 // リンクのすぐ後ろに「）」「、」などが続く所の印（data-ts）。PDFや外部の札が箱のままだと、その字だけが次の行の頭に落ちるので、札を文字と同じ扱いにする
 const FUDA = /(<a\b[^>]*)(>(?:(?!<\/?a\b)[^])*<\/a>(?:<\/(?:span|strong|em|b|small|cite)>)*)(?=[）」』】〉》、。，．・])/g;
 const ON = 'o-n{display:contents!important;white-space:nowrap}';
 const fudaToji = html => { const h = html.replace(FUDA, '$1 data-ts$2'); return h === html ? h : h.replace(ON, () => ON + 'a[data-ts]:is([data-pdf],[data-soto])::after{display:inline!important}'); };
+// 候補者のページの題： 名前と肩書きが「佐藤 健司社外監査役」とくっつかないように、名前のあとで行を変える
+const NAMAE = /(<h1\b[^>]*>\s*<span class="nb)(">佐藤 健司 ?<\/span>)(?=(?:<wbr>)?<span class="nb">)/;
+const namae = html => html.replace(NAMAE, '$1" style="display:block$2');
 const orenai = html => { const i = html.indexOf('<body'); return html.slice(0, i) + hodoku(bunsetsu(html.slice(i)).replace(JSOX, m => m[0] === '<' ? m : `<o-n>${m}</o-n>`).replace(OWARI, (z, _, bun, ato, tag) => owari(z, bun, ato, tag))); };
 // お問い合わせの頭の2文と、入力欄の案内は、言葉の途中で折れないように、文節ごとに印を付ける（「|」の所だけで折れる）
 const ORE_BUN = ['いまの状況を、|正確な言葉にして|お返しします。', '（30〜60分・|オンライン）に、|費用は|いただいて|おりません。', '一文でも|構いません|（5〜4,000文字）。', '関係者の|氏名は|書かずに|お送りください。'];
@@ -200,6 +203,8 @@ function head(p, an, H, css, js) {
     ...L(h.jsonld).map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`),
   ].filter(Boolean).join('\n');
 }
+// Safari は、見た目（css）が届く前に部品（js）を動かすことがある。ページの終わりに1行置いておくと、どのブラウザでも、見た目がそろってから動く
+const sorou = t => t.replace(/(?:<script>0<\/script>\n)?<\/body>(?![\s\S]*<\/body>)/, '<script>0</script>\n</body>');
 const zokusei = (p, an) => at({ lang: 'ja', 'data-an': an.no, 'data-p': p.name, 'data-shurui': p.shurui });
 
 async function main() {
@@ -235,13 +240,13 @@ async function main() {
       ireru('head', head(p, an, H, an.css, an.js)); if (bubun.atama) ireru('atama', naosu(bubun.atama(p, H))); if (bubun.menyu) ireru('menyu', naosu(bubun.menyu(p, H))); if (bubun.ashi) ireru('ashi', naosu(bubun.ashi(p, H)));
       const reiNai = []; for (const r of ['stock', 'control', 'ipo']) { const k = nai.length; ireru('rei-' + r, naosu(H.rei(r))); if (nai.length > k) { nai.pop(); if (!t.includes(`id="example-${r}"`)) reiNai.push('rei-' + r); } }
       t = t.replace(/<html\b[^>]*>/, m => { const c = /\sclass="[^"]*"/.exec(m); return `<html${zokusei(p, an)}${c ? c[0] : ''}>`; });
-      t = rogoIreru(t, dir, true); fs.writeFileSync(f, iikae(t)); kaita++; if (nai.length) dame.push('index.html に目印が無い：' + nai.join('、'));
+      t = rogoIreru(t, dir, true); fs.writeFileSync(f, iikae(sorou(t))); kaita++; if (nai.length) dame.push('index.html に目印が無い：' + nai.join('、'));
       if (reiNai.length) dame.push(`【お願い】トップの3つの業務の中に、「ご相談の例」の目印を1つずつ置く：${reiNai.map(r => `<!--kata:${r}--><!--/kata:${r}-->`).join(' ')}（決算・開示＝stock、内部統制＝control、IPO＝ipo）。いまのトップにある例3つで、下層の記事から #example-stock・#example-control が指されている。中身は道具が入れる。ふだんは題の1行だけが見え、押すと開く。見た目は .t-rei で、この案の世界に合わせる（使い方.md の2）`);
       continue;
     }
     let naka, ue, naka2, shita; try { naka = (kata.page ? kata.page(p, H) : null) ?? H.main(p); ue = bubun.atama ? naosu(bubun.atama(p, H)) : ''; naka2 = bubun.menyu ? naosu(bubun.menyu(p, H)) : ''; shita = bubun.ashi ? naosu(bubun.ashi(p, H)) : ''; } catch (e) { dame.push(`${n}：${decodeURIComponent(e.stack.split('\n').slice(0, 3).join(' ').replace(/file:\/\/\S*\//g, '')).slice(0, 260)}`); continue; }
-    const t = `<!DOCTYPE html>\n<html${zokusei(p, an)}>\n<head>\n${head(p, an, H, css, js)}\n</head>\n<body>\n<a class="skip" href="#main">本文へ</a>\n<span id="top"></span>\n${ue}\n<main id="main" class="m m-${p.shurui}">\n${naosu(naka)}\n</main>\n${naka2}\n${shita}\n</body>\n</html>\n`;
-    fs.writeFileSync(path.join(dir, n + '.html'), iikae(fudaToji(orenai(zuIreru(hondanaIreru(rogoIreru(t, dir), dir, n), anCss, an.no))))); kaita++;
+    const t = `<!DOCTYPE html>\n<html${zokusei(p, an)}>\n<head>\n${head(p, an, H, css, js)}\n</head>\n<body>\n<a class="skip" href="#main">本文へ</a>\n<span id="top"></span>\n${ue}\n<main id="main" class="m m-${p.shurui}">\n${naosu(naka)}\n</main>\n${naka2}\n${shita}\n<script>0</script>\n</body>\n</html>\n`;
+    fs.writeFileSync(path.join(dir, n + '.html'), iikae(fudaToji(namae(orenai(zuIreru(hondanaIreru(rogoIreru(t, dir), dir, n), anCss, an.no)))))); kaita++;
   }
   // 担当への知らせ：全ページの土台（kihon.css）に、見た目がまだ無い既定の部品
   if (gawa !== 'gyoumu' && gawa !== 'yomu') {

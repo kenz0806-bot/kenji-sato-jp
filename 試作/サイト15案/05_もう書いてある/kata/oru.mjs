@@ -51,7 +51,7 @@ const MOJI = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&nbsp;': 
 // 続きの文の中にある札（span）。これ以外の class の付いた span は、別の箱とみなす
 const NAKA = /class="(?:o-owari|r-[a-z-]*|b-fuda|en)"/;
 // 離すと読めないもの：キャッシュ・フロー、J-SOX、30〜60分、約 120億円、「）は」
-const HANASANAI = /キャッシュ・フロー|www\.kenji-sato\.jp|[A-Z]-(?:SOX|[0-9]期?)|PwC Japan|pre-IPO|[0-9]{1,2}月[0-9]{1,2}日（[日月火水木金土]）|約 ?[0-9][0-9,.]*[^\s<>、。（）・]{0,4}|[0-9][^\s<>、。（）・]{0,5}〜[^\s<>、。（）・]{1,6}|[）」』][ぁ-ん]/g;
+const HANASANAI = /キャッシュ・フロー(?:計算書、?)?|www\.kenji-sato\.jp|[A-Z]-(?:SOX|[0-9]期?)|PwC Japan|pre-IPO|[0-9]{1,2}月[0-9]{1,2}日（[日月火水木金土]）|約 ?[0-9][0-9,.]*[^\s<>、。（）・]{0,4}|[0-9][^\s<>、。（）・]{0,5}〜[^\s<>、。（）・]{1,6}|[）」』][ぁ-ん]/g;
 export const wari = s => `<span class="o-owari">${s}</span>`;
 // 見出しの <span class="nb"> の並び：語の途中の切れ目と、3字以下の終わりを、前につなぐ
 const kugiru = x => { if (nagasa(x) < 8) return x; let r = '', n = 0; for (const k of [...kireme(x, { owari: 8 }), x.length]) { r += (n ? '<wbr>' : '') + x.slice(n, k); n = k; } return r; };

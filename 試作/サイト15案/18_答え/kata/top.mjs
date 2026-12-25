@@ -26,8 +26,8 @@ export const main = `
 <div class="t1-toi" aria-live="polite">${K.mittsu.map((w, i) => `<p${i ? ' hidden' : ''}>${owaru(w.toi)}</p>`).join('')}</div>
 ${K.hitokoto ? `<p class="t1-hito">${n(K.hitokoto)}</p>` : ''}
 <div class="t1-koto">
-<p class="t1-gyou"><span class="gyo">上場企業・上場準備企業の</span><span class="gyo g2">${K.mittsu.map((w, i, z) => { const a = `<a href="#${w.id}">${w.mijikai}</a>`; return i < z.length - 1 ? a + '、' : `<span class="nb">${a}の</span>`; }).join('')}</span><span class="gyo g3">実務支援。</span></p>
-<p class="t1-reki"><span class="nb">PwC Japan有限責任監査法人にて</span><span class="nb">約9年。</span><br>京都　公認会計士・税理士</p>
+<p class="t1-gyou"><span class="gyo">上場企業・上場準備企業の</span><span class="gyo g2">${K.mittsu.map((w, i, z) => { const a = `<a href="#${w.id}">${w.mijikai}</a>`; return `<span class="nb">${a}${i < z.length - 1 ? '、' : 'の'}</span>`; }).join('')}</span><span class="gyo g3">実務支援。</span></p>
+<p class="t1-reki"><span class="nb">PwC&nbsp;Japan有限責任監査法人にて</span><span class="nb">約9年。</span><br>京都　公認会計士・税理士</p>
 </div>
 </section>
 
@@ -109,12 +109,12 @@ ${w.dl.map(([a, b]) => `<div><dt>${a}</dt><dd>${n(b)}</dd></div>`).join('\n')}
 <img class="hi-e" src="profile.jpg" width="480" height="640" alt="佐藤 健司" loading="lazy" decoding="async">
 <div class="hi-moji">
 <p class="hi-naze">${n(K.naze.dai)}</p>
-<p>${n(K.naze.bun)}</p>
+<p>${n(K.naze.bun).replace('PwC Japan', 'PwC&nbsp;Japan')}</p>
 <p class="hi-koe">${n('困りごとが「助かった」に変わる瞬間が、この仕事でいちばんの喜びです。')}</p>
 <p class="hi-na">佐藤 健司　<small>さとう けんじ</small></p>
 <p class="hi-shi">公認会計士・税理士</p>
 <p class="b-chu"><span class="nb">京都市　公認会計士登録番号 40449</span><span class="nb">　近畿税理士会 所属</span></p>
-<p>PwC Japan有限責任監査法人にて約9年。${n('上場企業の財務諸表監査と内部統制監査（J-SOX）を統括主査として担当。')}</p>
+<p>PwC&nbsp;Japan有限責任監査法人にて約9年。${n('上場企業の財務諸表監査と内部統制監査（J-SOX）を統括主査として担当。')}</p>
 <p class="b-chu">${K.shoumei}</p>
 <ul class="narabi"><li>${saki('about.html#message', '代表あいさつ')}</li><li>${saki('about.html#profile', 'プロフィール')}</li></ul>
 </div>

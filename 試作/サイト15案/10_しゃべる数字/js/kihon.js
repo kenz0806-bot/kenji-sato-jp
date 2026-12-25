@@ -10,10 +10,10 @@
   // ページの切り替わりは、止める設定のときは出さない
   addEventListener('pagereveal', function (e) { if (e.viewTransition && !KS.ugoki()) e.viewTransition.skipTransition(); });
 
-  // ── 頭：下へ読み進めると縮む
+  // ── 頭：下へ読み進めると縮む。縮むと中身が 24px 上がるので、戻る境目は、縮む境目より上に置く（同じ高さだと、伸び縮みをくり返す）
   var atama = $('[data-atama]'), na = $('.at-na'), chiisai = null;
   function chijimu() {
-    var c = scrollY > 140; if (!atama || c === chiisai) return; chiisai = c;
+    var c = scrollY > (chiisai ? 100 : 140); if (!atama || c === chiisai) return; chiisai = c;
     atama.classList.toggle('is-chiisai', c); root.style.setProperty('--at', Math.max(na ? na.offsetHeight + 12 : 0, innerWidth < 860 ? c ? 56 : 68 : c ? 60 : 84) + 'px');
   }
   function hakarinaosu() { chiisai = null; chijimu(); }

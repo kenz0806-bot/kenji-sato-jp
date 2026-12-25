@@ -155,7 +155,7 @@ html[data-p="index"] .a-yomi{display:none}
 .n-hyou{position:relative;display:grid;grid-template-columns:30fr 38fr 20fr 20fr 17fr;gap:0 24px}
 .n-hyou h3{margin:0;padding:8px 0;font-weight:700;font-size:var(--j-1);line-height:24px;color:var(--sumi2);border-bottom:1px solid var(--sumi)}
 .n-hyou ul,.ashi ul{list-style:none;margin:0;padding:0}
-.n-hyou a{display:flex;align-items:center;min-height:44px;word-break:auto-phrase;text-wrap:balance;padding:6px 8px;margin:0 -8px;border-bottom:1px solid var(--sen);line-height:22px;font-size:15.5px;position:relative}
+.n-hyou a{display:flex;align-items:center;min-height:44px;word-break:auto-phrase;--bun:1;text-wrap:balance;padding:6px 8px;margin:0 -8px;border-bottom:1px solid var(--sen);line-height:22px;font-size:15.5px;position:relative}
 .n-services li:nth-child(-n+4) a{font-weight:700}
 .n-hyou a[aria-current]{color:var(--ai);font-weight:700}
 .n-hyou a[aria-current]::after{content:"";position:absolute;right:0;bottom:-1px;width:9px;height:9px;background:var(--ai)}
@@ -199,9 +199,9 @@ html[data-p="index"] .t-rei{position:relative;width:100%;margin:4px 0 8px}
 .t-rei-fuda{flex:none;font-size:13px}
 .t-rei-dai{font-weight:700;text-wrap:balance}
 .t-rei:not([open])>.t-rei-naka{opacity:0}
-.t-rei-naka{background:#fff;color:var(--sumi);padding:20px 24px;border:3px solid var(--ai);font-size:15px;line-height:26px;word-break:normal;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
+.t-rei-naka{background:#fff;color:var(--sumi);padding:20px 24px;border:3px solid var(--ai);font-size:15px;line-height:26px;word-break:normal;--bun:0;line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
 :where(.t-rei-naka) :where(p,ul){margin:0;padding:0;list-style:none}
-.t-rei-naka p{word-break:auto-phrase}
+.t-rei-naka p{word-break:auto-phrase;--bun:1}
 .t-rei-naka>*+*{margin-top:12px}
 .t-rei-michi{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-weight:700}
 .t-rei-michi span+span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:12px;background:var(--ai);vertical-align:.08em}
@@ -238,7 +238,7 @@ html.live .t-rei-naka{position:absolute;left:0;right:0;bottom:calc(100% + 6px);m
 .m :is(.k-soe,.s-soe,.k-io){overflow-wrap:normal}
 .m :is(h1,h2,h3,h4,.s-dai,.k-dai){text-wrap:balance;overflow-wrap:anywhere;font-feature-settings:"palt"}
 .m :is(h1,h2,h3,h4){word-break:keep-all}
-.m :is(.s-dai,.k-dai,.t-toi,.b-h){word-break:auto-phrase}
+.m :is(.s-dai,.k-dai,.t-toi,.b-h){word-break:auto-phrase;--bun:1}
 :where(.m) :where(img,svg){max-width:100%;height:auto;display:block}
 :where(.m) strong{font-weight:700}
 :where(.m) small{font-size:var(--j-1)}
@@ -349,7 +349,7 @@ html:is([data-shurui="gyoumu"],[data-shurui="gyoumu-ichiran"]) .d-atama>.d-lead{
 .b-dl dt{font-weight:700}
 @media (max-width:600px){.b-dl>div{grid-template-columns:6.6em minmax(0,1fr);gap:4px 14px}.b-dan .b-dl>div,.b-kurabe .b-dl>div,.t-naka .b-dl>div{grid-template-columns:1fr}}
 .b-dl dd>*+*{margin-top:12px}
-:where(.m) :where(.b-chu,.b-shutten,figcaption,.k-soe,.k-io,.s-soe,.f-soe,.f-mamoru,.d-lead,.r-lead,.b-dl dd,.b-ran,.b-ul li,.b-ol li,.b-dan li,.b-kubari p){word-break:auto-phrase}
+:where(.m) :where(.b-chu,.b-shutten,figcaption,.k-soe,.k-io,.s-soe,.f-soe,.f-mamoru,.d-lead,.r-lead,.b-dl dd,.b-ran,.b-ul li,.b-ol li,.b-dan li,.b-kubari p){word-break:auto-phrase;--bun:1}
 .b-in{border-left:3px solid var(--ai);padding-left:24px!important}
 .b-chu{font-size:var(--j-1);line-height:24px!important;color:var(--sumi2)}
 .s-naka>.b-chu,.t-naka>.b-chu{margin-top:16px}
@@ -364,7 +364,7 @@ html:is([data-shurui="gyoumu"],[data-shurui="gyoumu-ichiran"]) .d-atama>.d-lead{
 .b-hyou :is(th,td){padding:14px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--sen2);font-weight:500}
 .b-hyou thead th{position:sticky;top:var(--bar-chi);z-index:1;background:#fff;font-weight:700;font-size:var(--j-1);line-height:22px;padding-block:10px;box-shadow:inset 0 -1px 0 var(--sumi);border-bottom:0;vertical-align:bottom}
 .b-hyou tbody th{font-weight:700;min-width:5.4em}
-.b-hyou :is(th,td){word-break:auto-phrase}
+.b-hyou :is(th,td){word-break:auto-phrase;--bun:1}
 .b-hyou td{min-width:5.6em}
 .b-hyou :is(th,td):first-child{padding-left:0}
 .b-hyou :is(td,th).kazu{text-align:right;font-family:var(--mono);white-space:nowrap}
@@ -510,8 +510,8 @@ svg.zu{width:100%;height:auto;overflow:visible;font-family:var(--wa)}
 /* ─────────── 14 役割ごとの声の大きさ ─────────── */
 :is(.r-lead,.r-audience,.r-sub){font-size:var(--j1);line-height:36px}
 .b-dl.r-audience{font-size:var(--j0);line-height:var(--g)}
-:is(.r-say,.r-copy,.r-state,.r-sum,.r-total){font-weight:900;font-size:var(--j3);line-height:44px;letter-spacing:-.01em;word-break:auto-phrase;font-feature-settings:"palt"}
-.r-toi{font-weight:700;font-size:var(--j1);line-height:36px;word-break:auto-phrase}
+:is(.r-say,.r-copy,.r-state,.r-sum,.r-total){font-weight:900;font-size:var(--j3);line-height:44px;letter-spacing:-.01em;word-break:auto-phrase;--bun:1;font-feature-settings:"palt"}
+.r-toi{font-weight:700;font-size:var(--j1);line-height:36px;word-break:auto-phrase;--bun:1}
 .r-copy-en{font:500 var(--j1)/var(--g) var(--mono);color:var(--sumi2)}
 .r-poem{line-height:40px;font-size:var(--j1)}
 .r-quote{font-weight:700;font-size:var(--j1);line-height:36px}

@@ -1,5 +1,5 @@
 /* トップだけの組み方 */
-.t{position:relative;z-index:1;display:block;word-break:auto-phrase}[data-p=index]{--h:clamp(640px,100svh,1180px);--fuchi:max(1920px,100vw)}
+.t{position:relative;z-index:1;display:block;word-break:auto-phrase;--bun:1}[data-p=index]{--h:clamp(640px,100svh,1180px);--fuchi:max(1920px,100vw)}
 [data-p=index] .a-kata{display:none}
 /* 最初の画面：空は画面に留まり、言葉と雲だけが上へ行く */
 .t1{position:relative;height:calc(var(--h)*2);margin-bottom:calc(var(--h)*-1)}.t1 .sora{position:sticky;inset:auto;top:0;width:100%;height:var(--h);min-height:0;max-height:none}

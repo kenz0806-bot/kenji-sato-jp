@@ -30,12 +30,12 @@
 <style>
 .b-zu.b-zu:is(.m-itaku){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-itaku) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-itaku) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-itaku) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-itaku) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-itaku) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-itaku) li p{margin:0}
 .b-zu.b-zu:is(.m-itaku)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-itaku)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-itaku)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-itaku)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-itaku)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-itaku) :is(li,dt,dd){font-size:.9063rem}}
 .b-zu.b-zu.m-itaku>ul{display:grid;grid-template-columns:3fr 2fr;gap:52px;max-width:var(--zu-haba);margin:0}
@@ -69,8 +69,8 @@
 <p>必要な情報がそろっていれば、<a href="closing-improvement.html#closing-delegation" data-p="closing-improvement">決算と開示の作業</a>の多くは、外部に委託できます。</p>
 <div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">単体の決算</strong><span class="k-soe">決算整理の計算、<o-n>増減の分析</o-n></span></span></summary>
 <div class="t-naka"><p>減価償却や引当金などの決算整理の計算、税効果の計算、勘定科目の<o-n>増減の分析。</o-n></p></div></details>
-<details class="t"><summary><span class="t-toi"><strong class="k-dai">連結の決算</strong><span class="k-soe">連結精算表、連結キャッシュ・フ<o-n>ロー計算書</o-n></span></span></summary>
-<div class="t-naka"><p>連結パッケージ（子会社が親会社へ提出する報告資料）の確認、連結精算表と連結キャッシュ・フロー<o-n>計算書の作成。</o-n></p></div></details>
+<details class="t"><summary><span class="t-toi"><strong class="k-dai">連結の決算</strong><span class="k-soe">連結精算表、連結<o-n>キャッシュ・フロー</o-n><o-n>計算書</o-n></span></span></summary>
+<div class="t-naka"><p>連結パッケージ（子会社が親会社へ提出する報告資料）の確認、連結精算表と連結<o-n>キャッシュ・フロー</o-n><o-n>計算書</o-n><o-n>の作成。</o-n></p></div></details>
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">開示</strong><span class="k-soe">注記の案、原稿の作成、<o-n>数値の照合</o-n></span></span></summary>
 <div class="t-naka"><p>注記の案の作成。決算短信、計算書類、<o-n>有価証券報告書</o-n>の原稿の作成と、<o-n>数値の照合。</o-n></p></div></details>
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">監査法人への対応</strong><span class="k-soe">提出資料、回答の案</span></span></summary>
@@ -86,7 +86,7 @@
 <section id="s2" class="s s2" data-setsu><h2 class="s-midashi"><span class="s-bangou">02</span> <span class="nb">会計処理は</span><span class="nb">委託後も会社が決める</span></h2>
 <div class="s-naka"><p>会計処理の決定と、書類を作成して提出する責任は、委託しても会社に残ります。当事務所では、任せる仕事と残す仕事を、次のように分けて<o-n>考えます。</o-n></p>
 <p>外部に任せてよいのは、誰がやっても同じ結論になり、やり方がマニュアルで決まっている<o-n>仕事です。</o-n></p>
-<p>会社に残した方がよいのは、マニュアルをこれから作る、またはより良くしていく段階の仕事です。会計上の見積りのように、どの判断をとるかで数字が大きく変わるものも、最後の判断は会社に残します。<br>マニュアルづくりは、当事務所がお手伝いすることもできます。</p>
+<p>会社に残した方がよいのは、マニュアルをこれから作る、またはより良くしていく段階の仕事です。会計上の見積りのように、どの判断をとるかで数字が大きく変わるものも、最後の判断は会社に<o-n>残します。</o-n><br>マニュアルづくりは、当事務所がお手伝いすることも<o-n>できます。</o-n></p>
 <p>入口のデータと、最後にできあがった資料のレビューも、会社に残す必要が<o-n>あります。</o-n></p>
 <div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">書類の作成と提出</strong><span class="k-soe">義務は、委託しても<o-n>会社に残る</o-n></span></span></summary>
 <div class="t-naka"><p>計算書類を作成する義務は株式会社に、<o-n>有価証券報告書</o-n>を提出する義務は発行者である会社にあります。案の作成を委託しても、<o-n>変わりません。</o-n></p>
@@ -109,7 +109,7 @@
 <div class="t-naka"><p>元資料を渡す日、途中で確認する日、完了の日を決めます。元資料が遅れたときに、完了の日を延ばすのか、範囲を減らすのかも、先に決めて<o-n>おきます。</o-n></p>
 <p>依頼と回答の窓口を、双方で一人ずつ<o-n>決めます。</o-n></p></div></details>
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">情報の扱い</strong><span class="k-soe">情報に触れる人を、契約の前に<o-n>確かめる</o-n></span></span></summary>
-<div class="t-naka"><p>渡す決算の数字は、公表前の重要事実に当たることがあります。上場会社と契約した人も、契約の締結、交渉、履行で重要事実を知ったときは、公表されるまで、原則として、その会社の株式などを売買できません。契約が終わったあとも、1年以内は同じです。情報に触れる人の範囲を、契約の前に確かめます。<br>共有フォルダの権限は、必要なフォルダと期間に限り、終わったら外します。</p>
+<div class="t-naka"><p>渡す決算の数字は、公表前の重要事実に当たることがあります。上場会社と契約した人も、契約の締結、交渉、履行で重要事実を知ったときは、公表されるまで、原則として、その会社の株式などを売買できません。契約が終わったあとも、1年以内は同じです。情報に触れる人の範囲を、契約の前に<o-n>確かめます。</o-n><br>共有フォルダの権限は、必要なフォルダと期間に限り、終わったら<o-n>外します。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> <a href="https://laws.e-gov.go.jp/law/323AC0000000025" target="_blank" rel="noopener" data-soto>金融商品取引法</a> 第166条第1項第4号、<o-n>同項後段</o-n><br>会社法、金融商品取引法と実施基準の該当箇所を2026年12月22日に<o-n>確認しました。</o-n></p></div></details>
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">引き継ぎ</strong><span class="k-soe">次の決算を、社内で行うか委託するか<o-n>選べるように</o-n></span></span></summary>
 <div class="t-naka"><p>手順書、計算に使ったファイル、判断の記録を、成果物に含めます。次の決算を社内で行うか、もう一度委託するかを、選べるように<o-n>なります。</o-n></p></div></details>
@@ -155,7 +155,8 @@
 <p class="z-kopii"><span class="nb">佐藤健司がいれば、</span><span class="nb"><o-n>決算なのに、静か。</o-n></span></p>
 <div class="z-na"><p class="z-ja"><a href="index.html" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo-ashi><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg></a></p><p class="z-basho"><span class="nb">京都市</span>　<span class="nb">公認会計士登録番号 40449</span>　<span class="nb">近畿税理士会 所属</span></p><p class="z-soudan"><a href="contact.html" class="bo" data-p="contact">お問い合わせ</a></p></div>
 <div class="z-retsu"><div><p><a href="services.html" data-p="services">業務内容</a></p><ul><li><a href="closing-improvement.html" data-p="closing-improvement">決算・開示支援</a></li><li><a href="jsox-ipo.html" data-p="jsox-ipo">内部統制・<o-n>J-SOX</o-n></a></li><li><a href="ipo-preparation.html" data-p="ipo-preparation">IPO準備支援</a></li><li><a href="fraud-investigation.html" data-p="fraud-investigation">不正調査・不正対応</a></li></ul></div><div><p><a href="about.html" data-p="about">事務所について</a></p><ul><li><a href="about.html#profile" data-p="about">プロフィール</a></li><li><a href="about.html#office" data-p="about">事務所概要</a></li><li><a href="news.html" data-p="news">お知らせ</a></li></ul></div><div><p><a href="journal.html" data-p="journal">代表ノート</a></p><ul><li><a href="close-faster.html" data-p="close-faster">決算早期化の進め方</a></li><li><a href="jsox-guide.html" data-p="jsox-guide"><o-n>J-SOX</o-n>対応の進め方</a></li><li><a href="ipo-audit-prep.html" data-p="ipo-audit-prep">上場準備で、監査を受ける前に</a></li></ul></div><div><p><a href="auditor.html" data-p="auditor">社外監査役</a></p><ul><li><a href="outside-auditor.html" data-p="outside-auditor">就任のご相談</a></li><li><a href="candidate.html" data-p="candidate">候補者プロフィール</a></li></ul></div></div>
-<div class="z-shita"><p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about">佐藤健司（さとう <o-n>けんじ）</o-n></a></p><ul><li><a href="sitemap.html" data-p="sitemap">サイトマップ</a></li><li><a href="about.html#terms" data-p="about">お取引にあたって</a></li><li><button type="button" class="z-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button></li><li><a href="#top" class="z-ue">ページの上へ</a></li></ul><p class="z-c">© 佐藤健司公認会計士事務所</p></div>
+<div class="z-shita"><p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about"><o-n>佐藤健司</o-n>（さとう けんじ）</a></p><ul><li><a href="sitemap.html" data-p="sitemap">サイトマップ</a></li><li><a href="about.html#terms" data-p="about">お取引にあたって</a></li><li><button type="button" class="z-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button></li><li><a href="#top" class="z-ue">ページの上へ</a></li></ul><p class="z-c">© 佐藤健司公認会計士事務所</p></div>
 </div></footer>
+<script>0</script>
 </body>
 </html>

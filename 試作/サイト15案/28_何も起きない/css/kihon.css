@@ -231,11 +231,11 @@ html:has(#menyu:target) .skip { left: auto; right: var(--x0); top: calc((var(--a
   .b-hyou tbody th{min-width:7.5em}
   .b-hyou td:is([data-k$="日"],[data-k^="期限"],[data-k="担当"],[data-k="保証"]){box-sizing:content-box;min-width:5.1em}
   .b-hyou td:is([data-k$="日"],[data-k^="期限"]){min-width:7.4em}
-  .b-hyou :is(th,td){word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou :is(th,td){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 }
 /* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
 @media (min-width:700px) and (max-width:1279px){
-  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
   .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
   .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
   .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
@@ -249,7 +249,7 @@ html:has(#menyu:target) .skip { left: auto; right: var(--x0); top: calc((var(--a
 .r-schedule.r-schedule>.b-dan>li>.k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .r-schedule.r-schedule .k>*{margin:0}
 .r-schedule.r-schedule .k-no{min-width:0}
-.r-schedule.r-schedule .k-dai{word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-dai{word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .r-schedule.r-schedule>.b-dan>li:has(.k-no){padding-bottom:34px}
 .r-schedule.r-schedule>.b-dan>li:has(.k-no)::after{content:"";display:block;position:absolute;left:0;right:auto;top:auto;bottom:14px;width:33.33%;height:0;margin:0;background:none;border:0;border-top:8px solid;transform:none}
 .r-schedule.r-schedule>.b-dan>li:nth-child(1)::after{width:66.66%}
@@ -259,3 +259,5 @@ html:has(#menyu:target) .skip { left: auto; right: var(--x0); top: calc((var(--a
 a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}
 /* 代表ノートの本棚の色 */
 .hd,.hd-te{--hd-nuno0:#142C55!important;--hd-ni0:#142C55!important;--hd-nuno1:#C3D6E6!important;--hd-ni1:#C3D6E6!important;--hd-nuno2:#3F70A6!important;--hd-ni2:#3F70A6!important;--hd-haku0:#F4F8FB!important;--hd-haku1:#142C55!important;--hd-haku2:#F4F8FB!important;--hd-sasshi:#F8FBFD!important;--hd-sasshiji:#142C55!important;--hd-tana:#C9D5E0!important;--hd-heri:#142C55!important;--hd-fuda:#F4F8FB!important;--hd-soto:#142C55!important;--hd-soto2:#F4F8FB!important;--hd-kami:#F4F8FB!important;--hd-koguchi:#E6EDF3!important;--hd-ji:#142C55!important;--hd-ji2:#3F5166!important;--hd-tsunagi:#142C55!important;--hd-osu:#142C55!important;--hd-osuji:#F4F8FB!important;--hd-mikaeshi:#C3D6E6!important;--hd-hana0:#142C55!important;--hd-hana1:#F4F8FB!important;--hd-himo:#3F70A6!important;--hd-maku:rgb(14 28 56/.93)!important;--hd-kg:8 18 40!important}
+/* 見出し・質問・一覧の題は、言葉の途中でなく、文節で折る */
+:where(main) :where(h1,h2,h3,h4,.k-dai,.t-toi,.s-dai,.z-dai){word-break:auto-phrase;--bun:1}

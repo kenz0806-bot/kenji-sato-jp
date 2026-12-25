@@ -56,7 +56,7 @@ html:is([data-shurui="jimusho"], [data-shurui="hito"], [data-shurui="kansayaku"]
 /* ── 2. 土台 */
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--kami); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--at) + 28px); overflow-x: clip; }
-body { margin: 0; background: var(--kami); color: var(--sumi); font: 400 var(--s-hon)/1.95 var(--f-hon); line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; text-wrap: pretty; overflow-x: clip; }
+body { margin: 0; background: var(--kami); color: var(--sumi); font: 400 var(--s-hon)/1.95 var(--f-hon); line-break: strict; word-break: auto-phrase; --bun: 1; overflow-wrap: anywhere; text-wrap: pretty; overflow-x: clip; }
 @media (prefers-reduced-motion: no-preference) { html:not([data-ugoki="tomeru"]) { scroll-behavior: smooth; } }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -173,7 +173,7 @@ html:not(.js) .tsumami { display: none; }
 /* ── 7. 電卓（SVG＋窓の言葉＋押せる鍵） */
 .den { position: relative; container-type: inline-size; width: 100%; aspect-ratio: var(--w)/var(--h); }
 .den-e { display: block; width: 100%; height: 100%; overflow: visible; }
-.den-k { position: absolute; display: flex; flex-direction: column; justify-content: center; font: 400 var(--f)/1.16 var(--f-mado); color: var(--eki-ten); text-wrap: nowrap; word-break: normal; letter-spacing: 0; }
+.den-k { position: absolute; display: flex; flex-direction: column; justify-content: center; font: 400 var(--f)/1.16 var(--f-mado); color: var(--eki-ten); text-wrap: nowrap; word-break: normal; --bun: 0; letter-spacing: 0; }
 .den-k .den-gyou { display: block; align-self: center; white-space: nowrap; width: var(--haba, auto); }
 .den-gyou.is-ten { margin-right: -.5em; }                          /* 行の終わりの「、。」の空きを数えずに、まん中へ */
 .den-kei .den-k { color: var(--kei-ten); }

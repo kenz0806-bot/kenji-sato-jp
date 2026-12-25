@@ -63,9 +63,9 @@
   #works .t-waza>h3::after{margin:0;font-size:8.5rem}
   #works .t-waza>div{padding:26px 0 56px var(--x)}
 }
-.t-futatsu b{text-wrap:balance;word-break:auto-phrase}
+.t-futatsu b{text-wrap:balance;word-break:auto-phrase;--bun:1}
 /* 成果物と記事の説明を、語の途中で折らない */
-.t-futatsu a{word-break:auto-phrase}
+.t-futatsu a{word-break:auto-phrase;--bun:1}
 @media print{.t-hero{--e-men:#fff;--e-ji:#000;--ko-ji:#000}}
 
 /* 語の途中で折らず、読点で折る */

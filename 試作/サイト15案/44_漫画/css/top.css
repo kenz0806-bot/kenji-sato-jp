@@ -47,7 +47,7 @@ html:not(.js) .a{background:var(--ji)}
 @keyframes dokun{0%,100%{transform:none}32%{transform:scale(1.07) rotate(-.9deg)}62%{transform:scale(.985) rotate(.5deg)}}.kc[data-koe] .fuki{animation:dokun .5s .62s cubic-bezier(.3,.7,.4,1) both;transform-origin:50% 60%}
 /* 1行から、1ページ */
 #pinchi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,clamp(340px,44vw,620px));gap:0 clamp(32px,5vw,88px);align-items:start}.p-hidari{position:sticky;top:calc(var(--a) + 34px);padding-bottom:30px}#pinchi h2{font:900 clamp(1.875rem,3.9vw,3.625rem)/1.32 var(--h);letter-spacing:var(--tsume)}
-.p-fomu{display:grid;gap:18px;margin-top:30px}.p-fomu label{margin-bottom:-8px;font-size:.9375rem;line-height:1.6}.p-fomu textarea{display:block;width:100%;min-height:62px;field-sizing:content;padding:14px 4px 10px;border:0;border-bottom:3px solid var(--sumi);background:none;font:400 clamp(1rem,1.4vw,1.25rem)/1.7 var(--ser);resize:none;overflow:hidden;word-break:auto-phrase}.p-era{display:flex;gap:var(--ma)}.p-era button{min-height:48px;padding:6px 20px;border:var(--sumi-sen) solid var(--sumi);font-weight:700;background:#fff}.p-era button[aria-pressed=true]{background:var(--sumi);color:#fff}.p-fomu .t-chuu{font-size:.8125rem;line-height:1.8}
+.p-fomu{display:grid;gap:18px;margin-top:30px}.p-fomu label{margin-bottom:-8px;font-size:.9375rem;line-height:1.6}.p-fomu textarea{display:block;width:100%;min-height:62px;field-sizing:content;padding:14px 4px 10px;border:0;border-bottom:3px solid var(--sumi);background:none;font:400 clamp(1rem,1.4vw,1.25rem)/1.7 var(--ser);resize:none;overflow:hidden;word-break:auto-phrase;--bun:1}.p-era{display:flex;gap:var(--ma)}.p-era button{min-height:48px;padding:6px 20px;border:var(--sumi-sen) solid var(--sumi);font-weight:700;background:#fff}.p-era button[aria-pressed=true]{background:var(--sumi);color:#fff}.p-fomu .t-chuu{font-size:.8125rem;line-height:1.8}
 .p-kami{position:relative;aspect-ratio:1200/1700;background:#fff;outline:1px solid var(--sen)}.p-kami :is(img,canvas){position:absolute;inset:0;width:100%;height:100%}html:not(.js) .p-fomu,[data-shizuka] .p-fomu{display:none}
 /* だれか */
 #about{padding-top:clamp(96px,13vw,200px)}.t-hito{margin-top:clamp(40px,5vw,72px);grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(32px,6vw,96px)}.t-hito .t-sha{max-width:420px}
@@ -64,6 +64,6 @@ html:not(.js) .a{background:var(--ji)}
 @media print{.t-hero{min-height:0}.t-koma,.t-e,.p-fomu{display:none!important}.t-hero .t-copy,.t-hero :is(.t-ko,.t-oo){visibility:visible!important;transform:none!important}}
 @media(prefers-reduced-motion:reduce){.js .t-hero:not([data-dan]) :is(.t-copy,.km2,.km3,.t-e){visibility:visible}}
 /* 一覧の題と説明を、語の途中で折らない */
-.t-futatsu a{word-break:auto-phrase}.t-futatsu b{text-wrap:balance}
+.t-futatsu a{word-break:auto-phrase;--bun:1}.t-futatsu b{text-wrap:balance}
 /* 文節で折れないブラウザでは、題を読点の後で折る */
 @supports not (word-break:auto-phrase){#p-dai,:is(.t-ue,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}}

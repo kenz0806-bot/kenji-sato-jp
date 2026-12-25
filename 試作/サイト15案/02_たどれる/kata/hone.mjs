@@ -18,7 +18,7 @@ const shippo = t => {
     if (!s[i]) continue; if ((jisu(k) >= 3 && /^(?!ません|ました|でしょう|として|について|によって|による|という|ための)(?:[^ぁ-んー、。）」』？]|[おご][一-龠々]|[ぁ-ん][^、。]{2})/.test(saki) && /[ぁ-ん、。（「『）」』・]$/.test(s[i])) || (s[i] + k).length > 10) break; k = s[i] + k; saki = s[i];
   } return jisu(k) >= 3 ? k : t.slice(-4);
 };
-const tojiru = (h, saki) => h.replace(new RegExp('(?<=[>\\s;])(?<!<span class="(?:kz|kz mk|nb)">)([^<>&;\\s]+)(' + saki + ')', 'g'), (m, t, z) => { if (jisu(t) < 3) return m; const u = shippo(t); return t.slice(0, t.length - u.length) + KZ + u + '</span>' + z; });
+const tojiru = (h, saki) => h.replace(new RegExp('(?<=[>\\s;])(?<!<span class="(?:kz|kz mk|nb)">)([^<>&;\\s]+)(' + saki + ')', 'g'), (m, t, z) => { if (jisu(t) < 3) return m; let u = shippo(t); if (u.startsWith('フロー') && t.endsWith('キャッシュ・' + u)) u = 'キャッシュ・' + u; return t.slice(0, t.length - u.length) + KZ + u + '</span>' + z; });
 const NAKA = '(?:</(?:span|strong|b|small|em|time)>)*';
 /* 外のサイトと PDF へのリンク。印は最後の言葉に付け（mk）、うしろの「）」や「。」まで離さない（ko） */
 const soto = d => d.replace(/(<a\b[^>]*\bhref="(?:https?:[^"]*|[^"]*\.pdf(?:#[^"]*)?)"[^>]*>)([^<]+)(<\/a>)([）」』、。，]{1,3})?/g, (m, a, t, z, k) => {

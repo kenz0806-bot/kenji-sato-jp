@@ -10,7 +10,7 @@ html:not(.js) .t-ue{height:auto}
 .t-h1a{display:block;font-size:clamp(24px,2.7vw,42px);margin-bottom:.4em}
 .t-h1b{display:block;font-size:clamp(44px,5.62vw,88px);max-width:8.4em}
 .t-h1b .nb{display:block}
-.t-sub{max-width:34em;min-height:3lh;margin-top:26px;font-size:clamp(16px,1.2vw,18px);line-height:1.95;text-wrap:balance;word-break:auto-phrase}
+.t-sub{max-width:34em;min-height:3lh;margin-top:26px;font-size:clamp(16px,1.2vw,18px);line-height:1.95;text-wrap:balance;word-break:auto-phrase;--bun:1}
 /* 峰の名。置いた所が、そのまま島の高い所になる。深い水の上では白い字、水の上（deta）と浅瀬（asai）では紺 */
 .t-mine{color:#fff;text-shadow:0 0 2px var(--m14),0 0 5px var(--m14),0 0 10px var(--m14),0 0 16px var(--m14)}
 .t-mine :is(.deta,.asai),.t-kaku{color:var(--ji);text-shadow:none}
@@ -35,7 +35,7 @@ html:not(.mizu) .t-riku{background:var(--kami);padding-top:22px}
 
 /* 場面の頭の言葉。どの場面でも、同じ大きさ */
 .t-uri{font-size:clamp(28px,3.35vw,50px);font-weight:400;line-height:1.42}
-.t-uri+.t-uribun{max-width:var(--hon);margin-top:16px;word-break:auto-phrase}
+.t-uri+.t-uribun{max-width:var(--hon);margin-top:16px;word-break:auto-phrase;--bun:1}
 .t-naze{max-width:var(--hiro);margin-bottom:calc(var(--dan)*11)}
 .t-yoin{padding:calc(var(--dan)*14) 0 calc(var(--dan)*8);font-size:clamp(28px,3.35vw,50px);font-weight:400;line-height:1.42}
 

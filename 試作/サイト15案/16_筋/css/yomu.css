@@ -55,7 +55,7 @@ p.y-han{display:none} li.y-han{grid-template-columns:minmax(0,1fr);padding:calc(
 @media (min-width:720px){
   .k-dan .t-naka .b-dl.k-yoko{display:block;width:auto}
   .k-dan .t-naka .b-dl.k-yoko>div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:0 var(--m);padding:calc(.75 * var(--m)) 0}
-  .k-dan .t-naka .b-dl.k-yoko dt{margin:0;font-size:1.05em!important;word-break:auto-phrase}
+  .k-dan .t-naka .b-dl.k-yoko dt{margin:0;font-size:1.05em!important;word-break:auto-phrase;--bun:1}
 }
 /* 題を1行のまま（折れると、下の図の字に重なる） */
 @media (min-width:1180px){.y-to.to-close-faster .d-dai{white-space:nowrap}}
@@ -68,6 +68,6 @@ p.y-han{display:none} li.y-han{grid-template-columns:minmax(0,1fr);padding:calc(
 /* 細い画面：題の1行目を、画面の中に収める */
 @media (max-width:719px){.y .to-accounting-changes-2027 .d-dai>.nb:first-child{font-size:1.38em}}
 /* 印を付ける表：タブレットの幅では、印の列を狭くして、左の題を折らない */
-@media screen and (min-width:720px) and (max-width:1179px){.y .y-han{grid-template-columns:minmax(0,1fr) repeat(3,calc(8.5 * var(--m)))}.y li.y-han>p{word-break:auto-phrase;overflow-wrap:break-word}}
+@media screen and (min-width:720px) and (max-width:1179px){.y .y-han{grid-template-columns:minmax(0,1fr) repeat(3,calc(8.5 * var(--m)))}.y li.y-han>p{word-break:auto-phrase;--bun:1;overflow-wrap:break-word}}
 /* 題を2行に収める（図の札に重ねない） */
 @media (min-width:1000px){.y-to.to-closing-outsourcing .d-dai{--k:3.5}}

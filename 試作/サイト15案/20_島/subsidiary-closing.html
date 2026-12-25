@@ -33,16 +33,16 @@
 <style>
 .b-zu.b-zu:is(.m-fm){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-fm) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-fm) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-fm) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-fm) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-fm) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-fm) li p{margin:0}
 .b-zu.b-zu:is(.m-fm)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-fm)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-fm)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-fm)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-fm)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-fm) :is(li,dt,dd){font-size:.9063rem}}
 .b-zu.b-zu.m-fm{--zu-maru:color-mix(in srgb,currentColor 38%,transparent)}
-.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase}
+.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase;--bun:1}
 .b-zu.b-zu.m-fm>ul:first-child>li+li{margin-top:20px}
 .b-zu.b-zu.m-fm>ul:first-child>li::after{content:"";display:block;width:min(100%,560px);aspect-ratio:330/46;margin-top:8px;--zu-fuchi:86%,currentColor 89% 97%,#0000 100%;
 background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(5.3% 38% at 20.6% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.7% 33.7% at 33.33% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.09% 29.3% at 44.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.48% 25% at 54.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.03% 21.7% at 63.33% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(2.73% 19.6% at 71.52% 50%,var(--zu-r) var(--zu-fuchi)),radial-gradient(2.27% 16.3% at 78.79% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.82% 13% at 85.45% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.36% 9.8% at 91.2% 50%,#0000 80%,currentColor 84% 95%,#0000 100%)}
@@ -98,8 +98,8 @@ background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi))
 <p>そのうえで、親会社の経理部又は内部監査部が、子会社の管理部門と一緒に、次の5項目を<o-n>確認します。</o-n></p>
 <div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">1. 決算体制</strong><span class="k-soe">同じ人の名前が<o-n>続く作業</o-n></span></span></summary>
 <div class="t-naka"><p>決算の作業を、日付と担当者の順に<a href="sample-closing.html#s3" aria-label="1枚の表（説明用の会社の決算日程表）" data-p="sample-closing">1枚の表</a>に並べます。並べると、同じ人の名前が続く所が見えてきます。その作業には代わりの担当者を決め、手順書を作る期限を置きます。</p></div></details>
-<details class="t" id="role-split"><summary><span class="t-toi"><strong class="k-dai">2. 職務分掌</strong><span class="k-soe">人数が足りず、<wbr>仕事を分けられないとき</span></span></summary>
-<div class="t-naka"><p>誤りや不正を防ぐために、仕事を別の人に分けることです。起票と承認、現金預金の出納と記帳の2組を、同じ人が兼ねていないかを確認します。人数が足りず分けられない会社では、代わりの統制を置きます。例えば、預金の入出金明細と帳簿を、担当者以外の人又は親会社が毎月照合します。<br>金融庁のQ&amp;Aは、監査人が考慮する代わりの統制の例として、経営者や他の部署の人が、取引の報告書などを定期的かつ適時に見ること、担当者が作った残高の調整表などを確かめること、資産の実地検査や残高の外部確認を定期的に行うことを挙げています。</p>
+<details class="t" id="role-split"><summary><span class="t-toi"><strong class="k-dai">2. 職務分掌</strong><span class="k-soe">人数が足りず、<wbr>仕事を<o-n>分けられないとき</o-n></span></span></summary>
+<div class="t-naka"><p>誤りや不正を防ぐために、仕事を別の人に分けることです。起票と承認、現金預金の出納と記帳の2組を、同じ人が兼ねていないかを確認します。人数が足りず分けられない会社では、代わりの統制を置きます。例えば、預金の入出金明細と帳簿を、担当者以外の人又は親会社が毎月<o-n>照合します。</o-n><br>金融庁のQ&amp;Aは、監査人が考慮する代わりの統制の例として、経営者や他の部署の人が、取引の報告書などを定期的かつ適時に見ること、担当者が作った残高の調整表などを確かめること、資産の実地検査や残高の外部確認を定期的に行うことを<o-n>挙げています。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 実施基準 Ⅰ．2．(3)（<a href="https://www.fsa.go.jp/news/r4/sonota/20230407/1.pdf#page=49" aria-label="金融庁　内部統制の実施基準 44ページ（PDF）" target="_blank" rel="noopener" data-pdf data-ts>44ページ</a>）<br>内部統制報告制度に関するQ&amp;A 問56（<a href="https://www.fsa.go.jp/news/r5/sonota/20230831-2/02.pdf#page=52" aria-label="金融庁　内部統制報告制度に関するQ&amp;A 問56 33〜34ページ（PDF）" target="_blank" rel="noopener" data-pdf data-ts>33〜34ページ</a>）</p></div></details>
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">3. 残高の裏付け</strong><span class="k-soe">会社の外から届く資料や、<wbr>現物との照合</span></span></summary>
 <div class="t-naka"><p>帳簿の残高を、会社の外から届く資料や、現物と<o-n>照合します。</o-n></p>
@@ -119,13 +119,13 @@ background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi))
 <section id="s3" class="s s2" data-setsu><h2 class="s-midashi"><span class="s-bangou">03</span> <span class="nb">不備ごとに</span><span class="nb">担当者と期限を決める</span></h2>
 <div class="s-naka"><p>不備ごとに、改善の担当者、期限、改善後の確認方法を決め、一覧で管理します。一覧の様式は、<a href="sample-jsox.html" data-p="sample-jsox">現状診断の成果物（課題一覧と工程表の説明用サンプル）</a>をご覧ください。</p>
 <p>次のどれかに当たるときは、その会社の中の改善だけで<o-n>終わらせません。</o-n></p>
-<div class="b-toi r-detail"><details class="t" id="other-subsidiaries"><summary><span class="t-toi"><strong class="k-dai">追加で調べる</strong><span class="k-soe">同じ勘定科目に不備が複数あるとき、<wbr>原因が共通のシステムや手順にあるとき</span></span></summary>
+<div class="b-toi r-detail"><details class="t" id="other-subsidiaries"><summary><span class="t-toi"><strong class="k-dai">追加で調べる</strong><span class="k-soe">同じ勘定科目に不備が複数あるとき、<wbr>原因が共通のシステムや手順に<o-n>あるとき</o-n></span></span></summary>
 <div class="t-naka"><p>同じ勘定科目に関係する不備が複数あれば、影響を合わせて判断します。不備を補う別の統制があれば、影響をどこまで減らしているかも確かめます。原因が共通のシステムや手順にあるときは、同じものを使うほかの子会社でも確かめます。この最後の点は、当事務所の<o-n>考えです。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 実施基準 Ⅱ．3．(4)②ハ（<a href="https://www.fsa.go.jp/news/r4/sonota/20230407/1.pdf#page=95" aria-label="金融庁　内部統制の実施基準 90〜91ページ（PDF）" target="_blank" rel="noopener" data-pdf data-ts>90〜91ページ</a>）</p></div></details>
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">監査法人と協議する</strong><span class="k-soe">評価範囲を見直すとき</span></span></summary>
 <div class="t-naka"><p>評価の途中で新たな事実が分かり、評価範囲を見直すときは、早めに協議します。評価範囲の外にある子会社で、開示すべき重要な不備（財務報告に重要な影響を及ぼす可能性が高い不備）を識別した場合は、少なくとも識別した時点を含む会計期間の評価範囲に含めることが適切とされています。評価範囲を決めるのは<o-n>経営者です。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 実施基準 Ⅱ．2．(2)・(3)②（<a href="https://www.fsa.go.jp/news/r4/sonota/20230407/1.pdf#page=77" aria-label="金融庁　内部統制の実施基準 72ページ（PDF）" target="_blank" rel="noopener" data-pdf data-ts>72</a>、<a href="https://www.fsa.go.jp/news/r4/sonota/20230407/1.pdf#page=81" aria-label="金融庁　内部統制の実施基準 76ページ（PDF）" target="_blank" rel="noopener" data-pdf data-ts>76ページ</a>）</p></div></details>
-<details class="t"><summary><span class="t-toi"><strong class="k-dai">経営者や取締役会に報告する</strong><span class="k-soe">開示すべき重要な不備<wbr>（財務報告に重要な影響を及ぼす可能性が高い不備）を識別したとき</span></span></summary>
+<details class="t"><summary><span class="t-toi"><strong class="k-dai">経営者や取締役会に報告する</strong><span class="k-soe">開示すべき重要な不備<wbr>（財務報告に重要な影響を及ぼす可能性が高い不備）を<o-n>識別したとき</o-n></span></span></summary>
 <div class="t-naka"><p>評価で識別した開示すべき重要な不備は、経営者、取締役会、監査役等と会計監査人に報告する必要があります。期末日までに是正されていれば、財務報告に係る内部統制は有効と認めることが<o-n>できます。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 実施基準 Ⅱ．3．(4)④・(5)（<a href="https://www.fsa.go.jp/news/r4/sonota/20230407/1.pdf#page=97" aria-label="金融庁　内部統制の実施基準 92ページ（PDF）" target="_blank" rel="noopener" data-pdf data-ts>92ページ</a>）</p></div></details></div></div>
 </section>
@@ -153,7 +153,7 @@ background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi))
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">評価</strong><span class="k-soe">対象の業務から独立した人が<o-n>評価する</o-n></span></span></summary>
 <div class="t-naka"><p>評価する人には、対象の業務から独立していること、客観性を保つこと、評価に必要な能力があることが求められます。当事務所では、文書化と評価の両方をお受けする場合、着手の前に分担を<o-n>決めます。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 実施基準 Ⅱ．3．(1)①（<a href="https://www.fsa.go.jp/news/r4/sonota/20230407/1.pdf#page=82" aria-label="金融庁　内部統制の実施基準 77ページ（PDF）" target="_blank" rel="noopener" data-pdf data-ts>77ページ</a>）</p></div></details>
-<details class="t"><summary><span class="t-toi"><strong class="k-dai">子会社の自己点検</strong><span class="k-soe">それだけでは、<wbr>独立的評価と認められない</span></span></summary>
+<details class="t"><summary><span class="t-toi"><strong class="k-dai">子会社の自己点検</strong><span class="k-soe">それだけでは、<wbr>独立的評価と<o-n>認められない</o-n></span></span></summary>
 <div class="t-naka"><p>業務を行う部署の自己点検は、それだけでは独立的評価と認められません。独立した立場の人が点検の結果を確かめれば、経営者の評価の基礎として利用することも<o-n>考えられます。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 実施基準 Ⅱ．3．(1)①（<a href="https://www.fsa.go.jp/news/r4/sonota/20230407/1.pdf#page=82" aria-label="金融庁　内部統制の実施基準 77ページ（PDF）" target="_blank" rel="noopener" data-pdf data-ts>77ページ</a>）</p></div></details></div>
 <p class="b-shutten">出典：金融庁・企業会計審議会「財務報告に係る内部統制の評価及び監査の基準並びに財務報告に係る内部統制の評価及び監査に関する実施基準の改訂について（意見書）」（2023年4月7日）。このページの「実施基準」は、この意見書の実施基準です。ページは、PDFの下部の<o-n>番号です。</o-n></p>
@@ -197,8 +197,9 @@ background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi))
 <p class="k-ashi-na"><a href="index.html" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo-ashi><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg></a><span lang="en">Kenji Sato CPA Office</span></p>
 <p class="k-ashi-shikaku"><span class="nb">京都市</span><span class="nb">公認会計士登録番号 40449</span><span class="nb">近畿税理士会 所属</span></p>
 <nav class="k-ashi-an" aria-label="サイトの案内（下）"><div><p><a href="services.html" data-p="services"><span class="s-dai">業務内容</span></a></p><ul><li><a href="closing-improvement.html" data-p="closing-improvement"><span class="s-dai">決算・開示支援</span></a></li><li><a href="jsox-ipo.html" data-p="jsox-ipo"><span class="s-dai">内部統制・J-SOX</span></a></li><li><a href="ipo-preparation.html" data-p="ipo-preparation"><span class="s-dai">IPO準備支援</span></a></li><li><a href="fraud-investigation.html" data-p="fraud-investigation"><span class="s-dai">不正調査・不正対応</span></a></li></ul></div><div><p><a href="about.html" data-p="about"><span class="s-dai">事務所について</span></a></p><ul><li><a href="about.html#profile" data-p="about"><span class="s-dai">プロフィール</span></a></li><li><a href="about.html#office" data-p="about"><span class="s-dai">事務所概要</span></a></li><li><a href="news.html" data-p="news"><span class="s-dai">お知らせ</span></a></li></ul></div><div><p><a href="journal.html" data-p="journal"><span class="s-dai">代表ノート</span></a></p><ul><li><a href="close-faster.html" data-p="close-faster"><span class="s-dai">決算早期化の進め方</span></a></li><li><a href="jsox-guide.html" data-p="jsox-guide"><span class="s-dai">J-SOX対応の進め方</span></a></li><li><a href="ipo-audit-prep.html" data-p="ipo-audit-prep"><span class="s-dai">上場準備で、監査を受ける前に</span></a></li></ul></div><div><p><a href="auditor.html" data-p="auditor"><span class="s-dai">社外監査役</span></a></p><ul><li><a href="outside-auditor.html" data-p="outside-auditor"><span class="s-dai">就任のご相談</span></a></li><li><a href="candidate.html" data-p="candidate"><span class="s-dai">候補者プロフィール</span></a></li></ul></div></nav>
-<div class="k-ashi-shita"><p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about"><span class="s-dai">佐藤健司（さとう <o-n>けんじ）</o-n></span></a></p><ul><li><a href="sitemap.html" data-p="sitemap"><span class="s-dai">サイトマップ</span></a></li><li><a href="about.html#terms" data-p="about"><span class="s-dai">お取引にあたって</span></a></li></ul><button type="button" class="k-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button><p class="k-ashi-c"><small>© 佐藤健司公認会計士事務所</small></p></div>
+<div class="k-ashi-shita"><p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about"><span class="s-dai"><o-n>佐藤健司</o-n>（さとう けんじ）</span></a></p><ul><li><a href="sitemap.html" data-p="sitemap"><span class="s-dai">サイトマップ</span></a></li><li><a href="about.html#terms" data-p="about"><span class="s-dai">お取引にあたって</span></a></li></ul><button type="button" class="k-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button><p class="k-ashi-c"><small>© 佐藤健司公認会計士事務所</small></p></div>
 </div>
 </footer>
+<script>0</script>
 </body>
 </html>

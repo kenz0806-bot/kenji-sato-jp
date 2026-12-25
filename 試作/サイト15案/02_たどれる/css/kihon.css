@@ -94,7 +94,7 @@ html:not([data-p="index"]) #top{position:absolute;top:0}
 [data-p="index"] .at-koko{display:none}
 [data-p="index"] .at.is-shiro .at-na{opacity:1;pointer-events:auto}
 @media (min-width:1180px){[data-p="index"] .at.is-shiro .at-iku{display:block}[data-p="index"] .at.is-shiro .at-soudan{margin-left:0}}
-.at,.me,.as{font-feature-settings:normal;word-break:normal;letter-spacing:0;text-align:left}
+.at,.me,.as{font-feature-settings:normal;word-break:normal;--bun:0;letter-spacing:0;text-align:left}
 /* 書いている間は、狭い画面では頭をしまって、書く所を広くする */
 @media (max-width:1179px){[data-kaiteiru] .at:not(:focus-within){transform:translateY(-101%)}}
 html:not(.js) .at{position:absolute;background:var(--kuro)}
@@ -157,7 +157,7 @@ html:not(.js) .at{position:absolute;background:var(--kuro)}
 .d-atama .b-dl dt{color:var(--usu)}
 .d-atama .b-hito{margin-top:32px}
 .d-atama :is(.b-chu,.b-shutten,.k-soe){color:var(--usu)}
-:is(.d-soe,.d-dai,.d-dai2,.d-lead p,.s-midashi,.b-h,.k-dai,.t-toi,.b-in p,.b-dl :is(dt,dd),.b-ul>li,.s-dai,.s-soe,.h-soe,.b-hyou th,.b-hyou td,.b-hyou caption,.dm-na,.ob-k,.kd-dan>li,.d-mokuji a,.k-soe,.k-io,.f-soe,.f-mamoru,.f-mail p,.b-chu,.r-tip,.b-zu figcaption,.d-kanren p,.m:not(.m-note) .s-naka>p){word-break:auto-phrase}
+:is(.d-soe,.d-dai,.d-dai2,.d-lead p,.s-midashi,.b-h,.k-dai,.t-toi,.b-in p,.b-dl :is(dt,dd),.b-ul>li,.s-dai,.s-soe,.h-soe,.b-hyou th,.b-hyou td,.b-hyou caption,.dm-na,.ob-k,.kd-dan>li,.d-mokuji a,.k-soe,.k-io,.f-soe,.f-mamoru,.f-mail p,.b-chu,.r-tip,.b-zu figcaption,.d-kanren p,.m:not(.m-note) .s-naka>p){word-break:auto-phrase;--bun:1}
 /* 下の階へ */
 .d-shita{grid-column:1;justify-self:start;display:inline-flex;align-items:center;gap:16px;margin-top:32px;font:700 16px/44px var(--fo-hon);text-decoration:none!important}
 .d-shita::before{content:"";width:12px;height:22px;border-radius:50%;background:var(--kuro);box-shadow:inset 2px 2px 3px var(--kuro),-1px -1px 0 1px var(--rin),1px 1px 0 1px var(--shiro);transition:transform var(--t1) var(--e),background-color var(--t1)}
@@ -620,7 +620,7 @@ html.is-menyu{overflow:hidden}.me{scrollbar-color:var(--rin) var(--kuro)}
 .as-na p a{text-decoration:underline;text-underline-offset:.32em;text-decoration-color:var(--ai-hi);color:var(--shiro);white-space:nowrap}
 .as-iku{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px;max-width:880px;margin-left:auto;width:100%}
 .as-iku p a{display:block;font-weight:700;line-height:44px}
-.as-iku li a{display:block;min-height:44px;padding:8px 0;color:var(--usu);word-break:auto-phrase;text-wrap:balance}
+.as-iku li a{display:block;min-height:44px;padding:8px 0;color:var(--usu);word-break:auto-phrase;--bun:1;text-wrap:balance}
 .as-iku li a:hover{color:#fff}
 .as-soko{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-top:24px;border-top:1px solid var(--sen-k);color:var(--usu)}
 .as-c{line-height:44px}
@@ -761,7 +761,7 @@ html:not(.js) .as-js{display:none}
 }
 /* ── 列の多い表を、パソコンより細い画面でも読めるように ── */
 @media (min-width:1180px) and (max-width:1400px){
-  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;overflow-wrap:break-word}
+  .b-hyou:has(thead th:nth-child(5)) :is(th,td){min-width:0;padding-inline:7px;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
   .b-hyou:has(thead th:nth-child(5)) thead th{white-space:normal}
   .b-hyou:has(thead th:nth-child(5)) thead th:first-child{white-space:nowrap}
   .b-hyou:has(thead th:nth-child(5)) td:is([data-k="担当"],[data-k$="日"]){box-sizing:content-box;min-width:5.1em}
@@ -776,7 +776,7 @@ html:not(.js) .as-js{display:none}
 .r-schedule.r-schedule>.b-dan>li>.k{display:contents}
 .r-schedule.r-schedule .k>*{grid-row:1;margin:0}
 .r-schedule.r-schedule .k-no{grid-column:1;min-width:0}
-.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .r-schedule.r-schedule .k-fuda{grid-column:3;justify-self:start}
 .r-schedule.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:2/-1}
 .r-schedule.r-schedule li:has(.k-no)>.k::after{content:"";grid-row:1;grid-column:4;border-top:8px solid}
@@ -788,4 +788,4 @@ html:not(.js) .as-js{display:none}
 a[data-pdf]:has(>.s-fuda)::after,a[data-pdf]:has(>.s-fuda) :is(.s-dai,.mk,.ex)::after{content:none!important}
 /* 名がカードごとに付いている並びでは、列の合わない見出しの行を見せない */
 .b-kurabetai:has(.b-ran>small)>.b-kashira{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.t-naka p{word-break:auto-phrase;text-wrap:pretty}
+.t-naka p{word-break:auto-phrase;--bun:1;text-wrap:pretty}

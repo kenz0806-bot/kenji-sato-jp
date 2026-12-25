@@ -5,8 +5,8 @@
   var ugoki = function () { return !KS.ugoki || KS.ugoki(); };
   function tomaru() { if (ugoki()) R.removeAttribute('data-tomaru'); else R.setAttribute('data-tomaru', ''); } tomaru(); D.addEventListener('ks:ugoki', tomaru);
 
-  // ── 頭が縮む ──
-  var tanomi = 0; function okuri() { tanomi = 0; if (W.scrollY > 24) R.setAttribute('data-susunda', ''); else R.removeAttribute('data-susunda'); }
+  // ── 頭が縮む。縮むと中身が 16px 上がるので、戻る境目は、縮む境目より上に置く（同じ高さだと、伸び縮みをくり返す） ──
+  var tanomi = 0; function okuri() { tanomi = 0; if (W.scrollY > (R.hasAttribute('data-susunda') ? 4 : 24)) R.setAttribute('data-susunda', ''); else R.removeAttribute('data-susunda'); }
   W.addEventListener('scroll', function () { if (!tanomi) tanomi = requestAnimationFrame(okuri); }, { passive: true }); okuri();
 
   // ── 頭の柱：触れるとその節の名、押すとそこへ。読んだ節は消える ──

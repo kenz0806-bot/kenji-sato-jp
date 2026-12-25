@@ -30,16 +30,16 @@
 <style>
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) li p{margin:0}
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-f3,.m-f2,.m-jiku) :is(li,dt,dd){font-size:.9063rem}}
 .b-zu.b-zu.m-f3>ul{display:grid;grid-template-columns:4fr 3fr 3fr;max-width:var(--zu-haba);margin:0}
-.b-zu.b-zu.m-f3>ul>li{word-break:auto-phrase;min-height:76px;padding:12px;border:1px solid currentColor;background:var(--zu-koi)}
+.b-zu.b-zu.m-f3>ul>li{word-break:auto-phrase;--bun:1;min-height:76px;padding:12px;border:1px solid currentColor;background:var(--zu-koi)}
 .b-zu.b-zu.m-f3>ul>li+li{border-left:0;background:var(--zu-usu)}
 .b-zu.b-zu.m-f3>ul>li:last-child{border-style:dashed;background:none}
 .b-zu.b-zu.m-f3>p{max-width:var(--zu-haba);margin:6px 0 0;padding-right:30%;text-align:center;font-weight:700}
@@ -272,9 +272,10 @@
 <p class="as-basho">京都</p>
 <div class="oten" style="--hb:0.9221" data-v="0.3515 61.94 42.59" data-men="m" aria-hidden="true"><svg viewBox="0 0 923 1000"><use href="#ten-o"/></svg></div>
 <p class="as-jimusho"><a href="index.html" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo-ashi><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg></a></p>
-<p class="as-kaki"><span class="nb">公認会計士・税理士</span>　<span class="nb"><a href="about.html#profile" data-p="about">佐藤健司（さとう <o-n>けんじ）</o-n></a></span><br><span class="nb"><span class="nb">公認会計士登録番号 40449</span></span>　<span class="nb"><span class="nb">近畿税理士会 所属</span></span><br><span class="nb">公認会計士法と</span><span class="nb">税理士法に</span><span class="nb">よる</span><span class="nb">守秘義務を</span><span class="nb"><o-n>負っています。</o-n></span></p>
+<p class="as-kaki"><span class="nb">公認会計士・税理士</span>　<span class="nb"><a href="about.html#profile" data-p="about"><o-n>佐藤健司</o-n>（さとう けんじ）</a></span><br><span class="nb"><span class="nb">公認会計士登録番号 40449</span></span>　<span class="nb"><span class="nb">近畿税理士会 所属</span></span><br><span class="nb">公認会計士法と</span><span class="nb">税理士法に</span><span class="nb">よる</span><span class="nb">守秘義務を</span><span class="nb"><o-n>負っています。</o-n></span></p>
 <p class="as-copy">© 佐藤健司公認会計士事務所</p>
 </div>
 </footer>
+<script>0</script>
 </body>
 </html>

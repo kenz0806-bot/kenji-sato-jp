@@ -15,7 +15,7 @@ export const an = {
 const ireru = () => {
   const f = new URL('../index.html', import.meta.url), t = readFileSync(f, 'utf8'), nb = x => `<span class="nb">${x}</span>`, moji = x => x.replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<[^>]+>|\s+/g, '');
   const ku = x => x.replace(/[、。]/g, '<span class="ku">$&</span>');
-  const u = t.replace(/(<span class="dai-o">)[\s\S]*?(<\/span><\/h1>)/, (m, a, z) => a + nb(ku(kaki)) + nb(ku(tsuzuki.join(''))) + z).replace(/(<label for="q">)[^<]*/, (m, a) => a + kaki);
+  const u = t.replace(/(<span class="dai-o">)[\s\S]*?(<\/span><\/h1>)/, (m, a, z) => a + nb(ku(kaki)) + nb(tsuzuki.map(x => nb(ku(x))).join('')) + z).replace(/(<label for="q">)[^<]*/, (m, a) => a + kaki);
   if (u !== t) writeFileSync(f, u); const nai = uri.filter(x => !moji(u).includes(moji(x))); if (nai.length) console.log(`  ！ トップに見えていない文（kata/kotoba.mjs）：${nai.join('／')}`);
 };
 ireru();

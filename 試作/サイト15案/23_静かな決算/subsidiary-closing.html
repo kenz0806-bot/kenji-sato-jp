@@ -30,12 +30,12 @@
 <style>
 .b-zu.b-zu:is(.m-fm){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-fm) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-fm) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-fm) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-fm) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-fm) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-fm) li p{margin:0}
 .b-zu.b-zu:is(.m-fm)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-fm)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-fm)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-fm)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-fm)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-fm) :is(li,dt,dd){font-size:.9063rem}}
 .m-junban{display:flex;flex-direction:column}
@@ -54,7 +54,7 @@
 .m-junban>ul>li:last-child::before{content:"下の段　";font-weight:400;opacity:.78}
 .b-zu.m-junban>figcaption{order:3;color:inherit;opacity:.86}
 .b-zu.b-zu.m-fm{--zu-maru:color-mix(in srgb,currentColor 38%,transparent)}
-.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase}
+.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase;--bun:1}
 .b-zu.b-zu.m-fm>ul:first-child>li+li{margin-top:20px}
 .b-zu.b-zu.m-fm>ul:first-child>li::after{content:"";display:block;width:min(100%,560px);aspect-ratio:330/46;margin-top:8px;--zu-fuchi:86%,currentColor 89% 97%,#0000 100%;
 background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(5.3% 38% at 20.6% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.7% 33.7% at 33.33% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.09% 29.3% at 44.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.48% 25% at 54.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.03% 21.7% at 63.33% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(2.73% 19.6% at 71.52% 50%,var(--zu-r) var(--zu-fuchi)),radial-gradient(2.27% 16.3% at 78.79% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.82% 13% at 85.45% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.36% 9.8% at 91.2% 50%,#0000 80%,currentColor 84% 95%,#0000 100%)}
@@ -108,7 +108,7 @@ background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi))
 <div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">1. 決算体制</strong><span class="k-soe">同じ人の名前が<o-n>続く作業</o-n></span></span></summary>
 <div class="t-naka"><p>決算の作業を、日付と担当者の順に<a href="sample-closing.html#s3" aria-label="1枚の表（説明用の会社の決算日程表）" data-p="sample-closing">1枚の表</a>に並べます。並べると、同じ人の名前が続く所が見えてきます。その作業には代わりの担当者を決め、手順書を作る期限を置きます。</p></div></details>
 <details class="t" id="role-split"><summary><span class="t-toi"><strong class="k-dai">2. 職務分掌</strong><span class="k-soe">人数が足りず、仕事を<o-n>分けられないとき</o-n></span></span></summary>
-<div class="t-naka"><p>誤りや不正を防ぐために、仕事を別の人に分けることです。起票と承認、現金預金の出納と記帳の2組を、同じ人が兼ねていないかを確認します。人数が足りず分けられない会社では、代わりの統制を置きます。例えば、預金の入出金明細と帳簿を、担当者以外の人又は親会社が毎月照合します。<br>金融庁のQ&amp;Aは、監査人が考慮する代わりの統制の例として、経営者や他の部署の人が、取引の報告書などを定期的かつ適時に見ること、担当者が作った残高の調整表などを確かめること、資産の実地検査や残高の外部確認を定期的に行うことを挙げています。</p>
+<div class="t-naka"><p>誤りや不正を防ぐために、仕事を別の人に分けることです。起票と承認、現金預金の出納と記帳の2組を、同じ人が兼ねていないかを確認します。人数が足りず分けられない会社では、代わりの統制を置きます。例えば、預金の入出金明細と帳簿を、担当者以外の人又は親会社が毎月<o-n>照合します。</o-n><br>金融庁のQ&amp;Aは、監査人が考慮する代わりの統制の例として、経営者や他の部署の人が、取引の報告書などを定期的かつ適時に見ること、担当者が作った残高の調整表などを確かめること、資産の実地検査や残高の外部確認を定期的に行うことを<o-n>挙げています。</o-n></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 実施基準 Ⅰ．2．(3)（<a href="https://www.fsa.go.jp/news/r4/sonota/20230407/1.pdf#page=49" aria-label="金融庁　内部統制の実施基準 44ページ（PDF）" target="_blank" rel="noopener" data-pdf data-ts>44ページ</a>）<br>内部統制報告制度に関するQ&amp;A 問56（<a href="https://www.fsa.go.jp/news/r5/sonota/20230831-2/02.pdf#page=52" aria-label="金融庁　内部統制報告制度に関するQ&amp;A 問56 33〜34ページ（PDF）" target="_blank" rel="noopener" data-pdf data-ts>33〜34ページ</a>）</p></div></details>
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">3. 残高の裏付け</strong><span class="k-soe">会社の外から届く資料や、<o-n>現物との照合</o-n></span></span></summary>
 <div class="t-naka"><p>帳簿の残高を、会社の外から届く資料や、現物と<o-n>照合します。</o-n></p>
@@ -196,7 +196,8 @@ background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi))
 <p class="z-kopii"><span class="nb">佐藤健司がいれば、</span><span class="nb"><o-n>決算なのに、静か。</o-n></span></p>
 <div class="z-na"><p class="z-ja"><a href="index.html" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo-ashi><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg></a></p><p class="z-basho"><span class="nb">京都市</span>　<span class="nb">公認会計士登録番号 40449</span>　<span class="nb">近畿税理士会 所属</span></p><p class="z-soudan"><a href="contact.html" class="bo" data-p="contact">お問い合わせ</a></p></div>
 <div class="z-retsu"><div><p><a href="services.html" data-p="services">業務内容</a></p><ul><li><a href="closing-improvement.html" data-p="closing-improvement">決算・開示支援</a></li><li><a href="jsox-ipo.html" data-p="jsox-ipo">内部統制・<o-n>J-SOX</o-n></a></li><li><a href="ipo-preparation.html" data-p="ipo-preparation">IPO準備支援</a></li><li><a href="fraud-investigation.html" data-p="fraud-investigation">不正調査・不正対応</a></li></ul></div><div><p><a href="about.html" data-p="about">事務所について</a></p><ul><li><a href="about.html#profile" data-p="about">プロフィール</a></li><li><a href="about.html#office" data-p="about">事務所概要</a></li><li><a href="news.html" data-p="news">お知らせ</a></li></ul></div><div><p><a href="journal.html" data-p="journal">代表ノート</a></p><ul><li><a href="close-faster.html" data-p="close-faster">決算早期化の進め方</a></li><li><a href="jsox-guide.html" data-p="jsox-guide"><o-n>J-SOX</o-n>対応の進め方</a></li><li><a href="ipo-audit-prep.html" data-p="ipo-audit-prep">上場準備で、監査を受ける前に</a></li></ul></div><div><p><a href="auditor.html" data-p="auditor">社外監査役</a></p><ul><li><a href="outside-auditor.html" data-p="outside-auditor">就任のご相談</a></li><li><a href="candidate.html" data-p="candidate">候補者プロフィール</a></li></ul></div></div>
-<div class="z-shita"><p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about">佐藤健司（さとう <o-n>けんじ）</o-n></a></p><ul><li><a href="sitemap.html" data-p="sitemap">サイトマップ</a></li><li><a href="about.html#terms" data-p="about">お取引にあたって</a></li><li><button type="button" class="z-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button></li><li><a href="#top" class="z-ue">ページの上へ</a></li></ul><p class="z-c">© 佐藤健司公認会計士事務所</p></div>
+<div class="z-shita"><p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about"><o-n>佐藤健司</o-n>（さとう けんじ）</a></p><ul><li><a href="sitemap.html" data-p="sitemap">サイトマップ</a></li><li><a href="about.html#terms" data-p="about">お取引にあたって</a></li><li><button type="button" class="z-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button></li><li><a href="#top" class="z-ue">ページの上へ</a></li></ul><p class="z-c">© 佐藤健司公認会計士事務所</p></div>
 </div></footer>
+<script>0</script>
 </body>
 </html>

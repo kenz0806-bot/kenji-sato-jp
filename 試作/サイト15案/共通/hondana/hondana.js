@@ -8,6 +8,7 @@
   const { sin, cos, abs, sign, asin, min, max, round } = Math, RAD = Math.PI / 180, kiru = (x, a = 0, b = 1) => min(b, max(a, x)), maze = (a, b, t) => a + (b - a) * t;
   const fu = (e, na, v) => e.toggleAttribute('data-' + na, !!v), mukeru = e => e.focus({ preventScroll: true });   // 印を付ける・外す／焦点を移す（画面は動かさない）
   const mado = $('.hd-mado'), retsu = $('.hd-retsu'), kata = $('template').content, dai = $('.hd-dai'), sub = $('.hd-sub'), naka = b => kata.querySelector(`[data-hon="${b.n}"]`);
+  if (window.chrome || navigator.userAgentData) fu(mado, 'hiro', true);                                              // 描く範囲を広げるのは、Chrome の仲間だけ（理由は hondana.css）
   const hane = +(getComputedStyle(R).getPropertyValue('--hd-hane') || .3), ushiro = R.dataset.shitate !== 'nuno';   // hane：当たったときの跳ね返り。0 なら、跳ねも揺れもしない
 
   // ── ばね：x いま、g 行き先、v 勢い、w 強さ、z 止まりやすさ ─────────
@@ -21,9 +22,9 @@
     const d = +li.style.getPropertyValue('--_d'), omo = kiru(Math.sqrt(d / 27), .6, 1.2), sa = li.classList.contains('hd-sasshi'), deru = 'hajime' in li.dataset ? 11 / 148 : 0;
     return { li, i, a: $('a', li), n: li.dataset.hon, d, h: +li.style.getPropertyValue('--_h'), omo, sa, deru, ita: sa ? .4 : 3, kg: $('.hd-kg', li), ya: $('.hd-yami', li), t: haru(0, 20 / omo, .58), z: haru(deru, 13, .8), x: haru(0, 18, .7), l: haru(0, 9, 1), kr: +li.style.getPropertyValue('--_kr'), k: { x: +li.style.getPropertyValue('--_kr'), v: 0 }, m: '' };
   });
-  let u = 2, po = [0, 0], hayasa = 0, eran = null, kore = null, suki = { b: null, x: 0 };                                       // suki：抜けている本と、すき間の開きぐあい
+  let u = 2, po = [0, 0], hi = 0, hayasa = 0, eran = null, kore = null, suki = { b: null, x: 0 };                                       // suki：抜けている本と、すき間の開きぐあい
   const hakaru = () => {
-    u = parseFloat(getComputedStyle(retsu).height) / 214; po = getComputedStyle(mado).perspectiveOrigin.split(' ').map(parseFloat);
+    u = parseFloat(getComputedStyle(retsu).height) / 214; const s = getComputedStyle(mado); po = s.perspectiveOrigin.split(' ').map(parseFloat); hi = parseFloat(s.getPropertyValue('--hd-hi')) || 0;   // hi：窓の左へ、隠して広げた幅
     ho.forEach(b => { let x = 0, y = 0; for (let e = b.li; e && e !== mado; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } b.lx = x; b.ty = y; });
   };
   const moji = b => { if (kore === b) return; kore = b; dai.innerHTML = b.n === 'hakushi' ? '' : $('h2', naka(b)).innerHTML; if (b.n === 'hakushi') dai.textContent = jibun; sub.innerHTML = ($('[data-sub]', naka(b)) || {}).innerHTML || ''; if (ugoku()) dai.parentNode.animate([{ opacity: 0 }, { opacity: 1 }], 220); };
@@ -106,7 +107,7 @@
   const modoshita = t => { const b = t.b, hoka = ima !== t; b.z.x = .8; b.z.v = -2; b.z.g = -.6; b.z.w = 8 / b.omo; b.z.z = .3; b.kaeru = true; b.t.x = b.t.g = 0; kakusu(t); if (!hoka) modoruMe(b); };
   const tsugi = (muki, v = 0) => {                                                                                  // となりの本（棚の順）
     const t = ima; if (!t || t.jo !== 'motsu') return; const b = t.b, n = ho[(b.i + muki + ho.length) % ho.length], s = T.find(x => x !== t); if (s.jo) kakusu(s);
-    komeru(s, n); s.S = atarashii(); s.ake = true; s.mou = false; s.jo = 'motsu'; s.i = t.i; ima = s; fu(b.li, 'nuke'); b.kaeru = false; b.z.x = b.z.g = b.deru; b.z.v = b.t.x = b.t.g = 0; fu(n.li, 'nuke', true); n.z.x = .8; n.z.g = 1; suki = { b: n, x: 1 }; mado.scrollLeft = n.lx + n.d * u / 2 - mado.clientWidth / 2; ichi(s); moji(n); fu(s.e, 'ake', true); fu(s.e, 'toji');
+    komeru(s, n); s.S = atarashii(); s.ake = true; s.mou = false; s.jo = 'motsu'; s.i = t.i; ima = s; fu(b.li, 'nuke'); b.kaeru = false; b.z.x = b.z.g = b.deru; b.z.v = b.t.x = b.t.g = 0; fu(n.li, 'nuke', true); n.z.x = .8; n.z.g = 1; suki = { b: n, x: 1 }; mado.scrollLeft = n.lx + n.d * u / 2 - (mado.clientWidth + hi) / 2; ichi(s); moji(n); fu(s.e, 'ake', true); fu(s.e, 'toji');
     const S = s.S; S.q.x = S.q.g = 1; S.r.x = S.r.g = 0; S.y.x = muki * 1.3; S.y.g = 0; t.jo = 'saru'; t.S.y.g = -muki * 1.7; t.S.y.v = v; t.S.y.w = 7.5; t.S.o.g = t.S.a.g = 0; t.S.o.w = t.S.a.w = 13; mukeru(te);
     if (ugoku()) okosu(); else { kakusu(t); isogu(); }
   };
@@ -163,7 +164,7 @@
   R.addEventListener('focusout', () => erabu(null));
   R.addEventListener('keydown', e => { const n = ho.findIndex(o => o.a === e.target), s = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: ho.length - 1 }[e.key]; if (n < 0 || s === undefined) return; e.preventDefault(); ho[kiru(s, 0, ho.length - 1)].a.focus(); });
   R.addEventListener('click', e => { const c = ho.find(o => o.a.contains(e.target)), b = (!c || c.sa && e.detail) && mado.contains(e.target) && doko(e) || c; if (!b || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); nuku(b); });
-  mado.addEventListener('scroll', () => { if (ima || mado.scrollWidth <= mado.clientWidth + 2) return; const c = mado.scrollLeft + mado.clientWidth * (.18 + .64 * mado.scrollLeft / (mado.scrollWidth - mado.clientWidth)); erabu(ho.reduce((a, b) => abs(b.lx + b.d * u / 2 - c) < abs(a.lx + a.d * u / 2 - c) ? b : a)); }, { passive: true });
+  mado.addEventListener('scroll', () => { if (ima || mado.scrollWidth <= mado.clientWidth + 2) return; const c = mado.scrollLeft + hi + (mado.clientWidth - hi) * (.18 + .64 * mado.scrollLeft / (mado.scrollWidth - mado.clientWidth)); erabu(ho.reduce((a, b) => abs(b.lx + b.d * u / 2 - c) < abs(a.lx + a.d * u / 2 - c) ? b : a)); }, { passive: true });
 
   // ── 手の本を、つまむ・払う・めくる ────────────────────
   let tsu = null;

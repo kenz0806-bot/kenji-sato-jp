@@ -340,7 +340,7 @@ html:not(.js) .js-dake { display: none !important; }
 ::view-transition-old(den) { display: none; } ::view-transition-new(den) { animation: none; } ::view-transition-group(den) { animation-duration: .5s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
 .vh { left: -200vw !important; } .at-ima a, .d-michi a { display: inline-flex; min-height: 44px; align-items: center; }
 /* 頭の題が長いときは、題のほうが2行になる */
-@media (min-width: 860px) { .hd .den { view-transition-name: den; } .at-na { flex: none; } .at-ima > span { white-space: normal; word-break: auto-phrase; text-wrap: balance; } }
+@media (min-width: 860px) { .hd .den { view-transition-name: den; } .at-na { flex: none; } .at-ima > span { white-space: normal; word-break: auto-phrase; --bun: 1; text-wrap: balance; } }
 @media print {
   .hd, .hd-n, .zb { height: auto !important; min-height: 0 !important; padding-top: 0 !important; background: none !important; } .hd .den, .hd .bz, .jn, .jn-den, .nw-den, .mp-den, .mp-mado, .nf-s, .dg-ashi, .sk-f, .me-mado, .oriru { display: none !important; } .hd :is(.hd-mo, .fu, .zb-f, .zb li, .kara-ul) { position: static !important; width: auto !important; }
   .dg { margin: 24px 0; padding: 14px; background: none; border: 2px solid #000; border-radius: 0; box-shadow: none; } .dg button, .dg input, .dg textarea { box-shadow: none; } .k-men { margin: 0; padding: 0; background: none; } .is-kami { min-height: 0 !important; padding: 0 !important; display: block !important; } .is-kami .t > .t-naka { position: static; } .hd, .d-hon { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .dan a, .ka8 a, .ka8 .no, .z3-t b { color: #000; background: none !important; } .z3-t b { background: #fff !important; padding: 0 8px; } .t > .t-naka { animation: none !important; clip-path: none !important; } h2, h3 { break-after: avoid; } figure { break-inside: avoid; }
@@ -361,7 +361,7 @@ html:not(.js) .js-dake { display: none !important; }
 .moji-ooki .ia-k { grid-template-columns: 1fr 1fr; gap: 24px; } .moji-ooki .ia-k li { grid-template-rows: none; }
 /* 日程表：タブレットの幅で、担当などの列が細くなりすぎない */
 @media (min-width: 700px) and (max-width: 1279px) {
-  .m-mihon .b-hyou:has(thead th:nth-child(5)) td { word-break: auto-phrase; overflow-wrap: break-word; }
+  .m-mihon .b-hyou:has(thead th:nth-child(5)) td { word-break: auto-phrase; --bun: 1; overflow-wrap: break-word; }
   .m-mihon .b-hyou td[data-k="担当"] { box-sizing: content-box; min-width: 5.1em; } .m-mihon .b-hyou td[data-k="次に使う作業"] { min-width: 6.4em; }
 }
 @media (min-width: 700px) and (max-width: 1099px) { .m-mihon .b-hyou td[data-k="作業"] { min-width: 0; } .m-mihon .b-hyou td[data-k$="日"] { min-width: 5.6em; } }

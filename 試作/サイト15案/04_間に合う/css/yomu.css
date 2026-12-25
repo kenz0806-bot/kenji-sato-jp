@@ -5,10 +5,10 @@
 .yo-w { grid-area: w; } .yo-s { grid-area: s; } .yo-d { grid-area: d; }
 .ya > :is(.b-zu, .b-hito), .yo-w, .yo-s, .yo-d { margin: 0; padding-top: calc(var(--tan) * 6); min-width: 0; }
 .m .yo-w .b-h { font-size: 15px; line-height: 27px; color: var(--usu); }
-.m .yo-w .r-take { max-width: 32em; margin-top: calc(var(--tan) * 1.5); font-size: 17px; line-height: 31px; font-weight: 500; word-break: auto-phrase; }
-.m .yo-w p:not(.r-take) { font-size: 18px; line-height: 34px; font-weight: 500; word-break: auto-phrase; }
+.m .yo-w .r-take { max-width: 32em; margin-top: calc(var(--tan) * 1.5); font-size: 17px; line-height: 31px; font-weight: 500; word-break: auto-phrase; --bun: 1; }
+.m .yo-w p:not(.r-take) { font-size: 18px; line-height: 34px; font-weight: 500; word-break: auto-phrase; --bun: 1; }
 .m .yo-s p, .m .y-op { max-width: none; }
-.y-o { display: block; font: 800 26px/42px var(--jp); font-feature-settings: "palt"; word-break: auto-phrase; text-wrap: balance; }
+.y-o { display: block; font: 800 26px/42px var(--jp); font-feature-settings: "palt"; word-break: auto-phrase; --bun: 1; text-wrap: balance; }
 .y-m { display: block; font-weight: 600; } .y-n { display: block; margin-top: calc(var(--tan) * 3); max-width: 42em; }
 .yz { max-width: none; } .yz figcaption { text-wrap: balance; }
 @media (min-width: 1024px) {

@@ -132,7 +132,7 @@ form[data-okurichuu]{cursor:progress}form[data-okurenai] button[type=submit]{box
 html:not(.js) .sagasu,html:not(.js) .zentai-toji,html:not(.js) .zentai-zu{display:none}
 .ichiran{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--a4) var(--a4);align-items:start}
 .ichi-dai{margin-bottom:8px;font:800 var(--t8)/1.5 var(--mincho);font-feature-settings:"palt"}
-.ichi a{position:relative;display:inline-block;padding:3px 0;font-size:14px;line-height:1.55;word-break:auto-phrase;text-wrap:balance;text-decoration-color:transparent}
+.ichi a{position:relative;display:inline-block;padding:3px 0;font-size:14px;line-height:1.55;word-break:auto-phrase;--bun:1;text-wrap:balance;text-decoration-color:transparent}
 .ichi a:hover,.ichi a.atari{text-decoration-color:currentColor}
 .ichi a[aria-current]{font-weight:500;text-decoration-color:rgb(var(--sumi-0)/.5)}
 .js .zentai{position:fixed;inset:0;z-index:80;padding:0;visibility:hidden;opacity:0;background:var(--kukan);overflow:auto;overscroll-behavior:contain;transition:opacity var(--m2),visibility 0s var(--m2)}

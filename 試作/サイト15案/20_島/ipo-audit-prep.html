@@ -33,16 +33,16 @@
 <style>
 .b-zu.b-zu:is(.m-niki){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-niki) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-niki) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-niki) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-niki) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-niki) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-niki) li p{margin:0}
 .b-zu.b-zu:is(.m-niki)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-niki)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-niki)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-niki)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-niki)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-niki) :is(li,dt,dd){font-size:.9063rem}}
 .b-zu.b-zu.m-niki>ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:var(--zu-haba);margin:0;border:1px solid currentColor}
-.b-zu.b-zu.m-niki>ol>li{word-break:auto-phrase;min-height:68px;padding:12px 14px;font-weight:700}
+.b-zu.b-zu.m-niki>ol>li{word-break:auto-phrase;--bun:1;min-height:68px;padding:12px 14px;font-weight:700}
 .b-zu.b-zu.m-niki>ol>li+li{border-left:1px solid currentColor}
 .b-zu.b-zu.m-niki>ol>li:is(:nth-child(2),:nth-child(3)){background:var(--zu-koi)}
 .b-zu.b-zu.m-niki>ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 0;max-width:var(--zu-haba);margin:6px 0 0}
@@ -183,8 +183,9 @@
 <p class="k-ashi-na"><a href="index.html" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo-ashi><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg></a><span lang="en">Kenji Sato CPA Office</span></p>
 <p class="k-ashi-shikaku"><span class="nb">京都市</span><span class="nb">公認会計士登録番号 40449</span><span class="nb">近畿税理士会 所属</span></p>
 <nav class="k-ashi-an" aria-label="サイトの案内（下）"><div><p><a href="services.html" data-p="services"><span class="s-dai">業務内容</span></a></p><ul><li><a href="closing-improvement.html" data-p="closing-improvement"><span class="s-dai">決算・開示支援</span></a></li><li><a href="jsox-ipo.html" data-p="jsox-ipo"><span class="s-dai">内部統制・J-SOX</span></a></li><li><a href="ipo-preparation.html" data-p="ipo-preparation"><span class="s-dai">IPO準備支援</span></a></li><li><a href="fraud-investigation.html" data-p="fraud-investigation"><span class="s-dai">不正調査・不正対応</span></a></li></ul></div><div><p><a href="about.html" data-p="about"><span class="s-dai">事務所について</span></a></p><ul><li><a href="about.html#profile" data-p="about"><span class="s-dai">プロフィール</span></a></li><li><a href="about.html#office" data-p="about"><span class="s-dai">事務所概要</span></a></li><li><a href="news.html" data-p="news"><span class="s-dai">お知らせ</span></a></li></ul></div><div><p><a href="journal.html" data-p="journal"><span class="s-dai">代表ノート</span></a></p><ul><li><a href="close-faster.html" data-p="close-faster"><span class="s-dai">決算早期化の進め方</span></a></li><li><a href="jsox-guide.html" data-p="jsox-guide"><span class="s-dai">J-SOX対応の進め方</span></a></li><li><a href="ipo-audit-prep.html" data-p="ipo-audit-prep"><span class="s-dai">上場準備で、監査を受ける前に</span></a></li></ul></div><div><p><a href="auditor.html" data-p="auditor"><span class="s-dai">社外監査役</span></a></p><ul><li><a href="outside-auditor.html" data-p="outside-auditor"><span class="s-dai">就任のご相談</span></a></li><li><a href="candidate.html" data-p="candidate"><span class="s-dai">候補者プロフィール</span></a></li></ul></div></nav>
-<div class="k-ashi-shita"><p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about"><span class="s-dai">佐藤健司（さとう <o-n>けんじ）</o-n></span></a></p><ul><li><a href="sitemap.html" data-p="sitemap"><span class="s-dai">サイトマップ</span></a></li><li><a href="about.html#terms" data-p="about"><span class="s-dai">お取引にあたって</span></a></li></ul><button type="button" class="k-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button><p class="k-ashi-c"><small>© 佐藤健司公認会計士事務所</small></p></div>
+<div class="k-ashi-shita"><p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about"><span class="s-dai"><o-n>佐藤健司</o-n>（さとう けんじ）</span></a></p><ul><li><a href="sitemap.html" data-p="sitemap"><span class="s-dai">サイトマップ</span></a></li><li><a href="about.html#terms" data-p="about"><span class="s-dai">お取引にあたって</span></a></li></ul><button type="button" class="k-tomeru" data-ks-tomeru aria-pressed="false">動きを止める</button><p class="k-ashi-c"><small>© 佐藤健司公認会計士事務所</small></p></div>
 </div>
 </footer>
+<script>0</script>
 </body>
 </html>

@@ -174,7 +174,7 @@ html:not([data-futari=shiro]) .tonari{visibility:hidden}
 /* メニューを開いたとき、「閉じる」を面の上に出す */
 html[data-menyu][data-p=index]:not([data-ten]) .ten{z-index:70}
 /* 題の最後の行に1字だけ残さない */
-.wa-uri,.m .oo a{text-wrap:balance;word-break:auto-phrase}
+.wa-uri,.m .oo a{text-wrap:balance;word-break:auto-phrase;--bun:1}
 /* 細いスマホ：説明の4行目が、下のリンクに重ならない */
 @media (max-width:374px){.soba{font-size:13px;line-height:1.6}}
 /* 縦のタブレットと横向きのスマホ：ひとことを、札の行から離す。横向きは、3つのリンクが黒い面に収まる高さに */
@@ -187,4 +187,4 @@ html[data-menyu][data-p=index]:not([data-ten]) .ten{z-index:70}
 .m .hoka-l a,.oo strong{text-decoration:underline;text-decoration-color:var(--midori);text-decoration-thickness:2px;text-underline-offset:.35em}
 /* 小さい札の字間 */
 .wa-dl dt{letter-spacing:.06em}
-.hi-moji p,.hi-setsu{word-break:auto-phrase;text-wrap:pretty}
+.hi-moji p,.hi-setsu{word-break:auto-phrase;--bun:1;text-wrap:pretty}

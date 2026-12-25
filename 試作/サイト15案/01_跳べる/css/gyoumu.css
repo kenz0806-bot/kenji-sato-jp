@@ -15,13 +15,13 @@ html[data-shurui] .g-atama .d-dai{margin-top:clamp(16px,calc((100svh - 720px)*.3
 .d-soba{margin-top:10px!important;font-weight:700;font-size:var(--j1);line-height:30px;color:var(--ai);font-feature-settings:"palt"}
 @media (min-width:901px){html[data-shurui] .g-atama .d-dai:has(+.d-soba){margin-top:clamp(12px,calc((100svh - 720px)*.34 - 40px),48px)}}
 html[data-shurui] .g-atama>.d-lead{margin:var(--g) 0 0}
-.g-shu{font-weight:900;font-size:var(--j3);line-height:44px;letter-spacing:-.01em;word-break:auto-phrase;text-wrap:balance;font-feature-settings:"palt"}
-.g-lead p{word-break:auto-phrase}
+.g-shu{font-weight:900;font-size:var(--j3);line-height:44px;letter-spacing:-.01em;word-break:auto-phrase;--bun:1;text-wrap:balance;font-feature-settings:"palt"}
+.g-lead p{word-break:auto-phrase;--bun:1}
 .g-e{position:relative;z-index:1}
 .g-m{position:relative}
 .g-no{display:block;font:600 var(--j-1)/20px var(--mono);color:var(--ai);font-feature-settings:normal}
-.g-d{display:block;font-weight:700;font-size:18px;line-height:26px;letter-spacing:-.01em;word-break:auto-phrase;text-wrap:balance;font-feature-settings:"palt"}
-.g-s{display:block;font-size:14.3px;line-height:21px;color:var(--sumi2);word-break:auto-phrase;text-wrap:pretty}
+.g-d{display:block;font-weight:700;font-size:18px;line-height:26px;letter-spacing:-.01em;word-break:auto-phrase;--bun:1;text-wrap:balance;font-feature-settings:"palt"}
+.g-s{display:block;font-size:14.3px;line-height:21px;color:var(--sumi2);word-break:auto-phrase;--bun:1;text-wrap:pretty}
 .m .g-b{color:var(--sumi);text-decoration:none}
 .g-chu{font-size:var(--j-1);line-height:24px;color:var(--sumi2)}
 .m .ami{z-index:-1}
@@ -130,7 +130,7 @@ html[data-shurui] .g-atama>.d-lead{margin:var(--g) 0 0}
   .g-nagare-bou .k{align-items:start}.g-nagare-bou .k-no{line-height:40px}
   .g-nagare-bou .b-dl{margin-left:48px!important}
   .g-nagare-bou .r-sum{grid-area:2/1/4/2;align-self:end;margin:0;padding-right:var(--g)}
-  .g-nagare-bou .r-sum:not(:only-child){word-break:auto-phrase}
+  .g-nagare-bou .r-sum:not(:only-child){word-break:auto-phrase;--bun:1}
 }
 
 /* ─────────── 3 お手元に残るもの：枠を下へ引くと、続きの行が埋まる ─────────── */

@@ -50,11 +50,11 @@
   .hs-sora{padding-top:26px;padding-bottom:44px}.hs-sora .ba-dai{font-size:28px}.hs-f{grid-template-columns:minmax(0,1fr);border-top-width:18px;padding:30px 20px 40px}.hs-hako input{height:56px;font-size:16px}.hs-botan .bo{width:100%;font-size:18px}
 }
 /* 文は、文節で折る */
-.ba :is(p,li,dd){word-break:auto-phrase}.hs-bun .nb{display:inline-block}@media (min-width:360px){.r-hito{word-break:auto-phrase}}
+.ba :is(p,li,dd){word-break:auto-phrase;--bun:1}.hs-bun .nb{display:inline-block}@media (min-width:360px){.r-hito{word-break:auto-phrase;--bun:1}}
 /* 広い画面：最後の「入金」を、右の余白の内側に収める */
 @media (min-width:760px){.dg-michi li:last-of-type>span{left:auto;right:0}}
 /* 答えの文の最後の行に、短い切れはしを残さない */
-.dg-kotae{text-wrap:balance;word-break:auto-phrase}.dg-kotae .nb{display:inline-block}
+.dg-kotae{text-wrap:balance;word-break:auto-phrase;--bun:1}.dg-kotae .nb{display:inline-block}
 .t-rei>summary{text-wrap:balance}
 @media(max-width:760px){.t-rei-fuda{display:block;margin:0 0 2px}}
-.t-futatsu a{word-break:auto-phrase;text-wrap:pretty}
+.t-futatsu a{word-break:auto-phrase;--bun:1;text-wrap:pretty}

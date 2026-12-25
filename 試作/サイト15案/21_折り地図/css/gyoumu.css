@@ -46,7 +46,7 @@ main.m > .g-atama { padding: calc(var(--atama) + 26px) 0 0; margin-bottom: calc(
 
 /* 面ごとの字 */
 [data-p=services] .g-dai { --fb: 18px } [data-p=services] .omo { --fb: 22px }
-[data-p=closing-improvement] .g-dai { --fs: 23px; --fb: 17px } [data-p=closing-improvement] .g-ji .nb { display: inline; white-space: normal; word-break: auto-phrase } [data-p=closing-improvement] .g-ji { padding-top: 26px } [data-p=closing-improvement] .g-ji small { opacity: 1; font-weight: 300; margin-bottom: 12px } [data-p=closing-improvement] .fuda { --fs: 14px; --fb: 23px }
+[data-p=closing-improvement] .g-dai { --fs: 23px; --fb: 17px } [data-p=closing-improvement] .g-ji .nb { display: inline; white-space: normal; word-break: auto-phrase; --bun: 1 } [data-p=closing-improvement] .g-ji { padding-top: 26px } [data-p=closing-improvement] .g-ji small { opacity: 1; font-weight: 300; margin-bottom: 12px } [data-p=closing-improvement] .fuda { --fs: 14px; --fb: 23px }
 [data-p=jsox-ipo] .g-dai { --fb: 16px } [data-p=jsox-ipo] .omo { --fb: 20px; --fs: 19px } [data-p=jsox-ipo] .g-ji { padding-right: 10px } [data-p=jsox-ipo] .nokoru { --fb: 15px }
 [data-p=ipo-preparation] .g-dai { --fb: 18px } [data-p=ipo-preparation] .ki { --fb: 40px; --fs: 14px } [data-p=ipo-preparation] .ki b { font-weight: 200; order: -1 } [data-p=ipo-preparation] .nokoru { --fb: 16px }
 [data-p=ipo-preparation] .g-m.g-i1 { color: var(--enji) } [data-p=consolidated-closing] .omo { --fb: 21px; --fs: 18px } [data-p=consolidated-closing] .nokoru { --fb: 16px }
@@ -205,6 +205,6 @@ main.m > .d-cta { grid-column: 1 / -1; padding: 0; background: var(--enji) } .d-
   :is([data-p=closing-improvement],[data-p=jsox-ipo],[data-p=ipo-preparation],[data-p=fraud-investigation],[data-p=internal-audit],[data-p=consolidated-closing],[data-p=aup],[data-p=ai],[data-p=online],[data-p=osaka],[data-p=outside-auditor]) .g-atama>.d-lead{max-width:calc(8*var(--w))}
 }
 /* 細い画面：まとめの文を、語の途中で折らない */
-@media (max-width:699px){.r-sum{word-break:auto-phrase}}
+@media (max-width:699px){.r-sum{word-break:auto-phrase;--bun:1}}
 /* 頭の紙の縮尺：Safari（WebKit）では tan(atan2()) に画面幅の変数を渡すと計算が狂い、紙が画面の外に出る。割り算で出せるブラウザでは、割り算で出す */
 @supports (scale:calc(1px / 1px)){.g-dai{scale:calc(12*var(--w)/1200px)}}

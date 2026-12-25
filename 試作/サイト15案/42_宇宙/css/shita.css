@@ -59,6 +59,6 @@ html:not(.js) .zu-te{display:none}
   :is(.t-hero,.t-soudan) .bo{background:none!important;color:#000!important;box-shadow:inset 0 0 0 1px #000}#works .t-waza{grid-template-rows:none!important}#works .t-waza>*{position:static!important}
 }
 /* 文の折り返し：ことばの途中で折らない */
-html[data-p=index] main :is(p,dd,li,small,b,summary),.t-futatsu a{word-break:auto-phrase}.t-futatsu b{text-wrap:balance}.nw{white-space:nowrap}
+html[data-p=index] main :is(p,dd,li,small,b,summary),.t-futatsu a{word-break:auto-phrase;--bun:1}.t-futatsu b{text-wrap:balance}.nw{white-space:nowrap}
 /* 文節で折れないブラウザでは、題を読点の後で折る */
 @supports not (word-break:auto-phrase){:is(.t-ue,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}@media(max-width:560px){#auditor .t-ue{font-size:min(1.875rem,7vw)}}}

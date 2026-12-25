@@ -3,7 +3,7 @@
 .g-shashin .h-e,.g-shashin img{display:block;width:100%;height:auto}
 .g-shashin .b-hito{display:block;padding:0;border:0}
 .g-kotoba .r-state{display:grid;gap:20px;font-weight:900;font-size:var(--j6);line-height:62px;letter-spacing:-.02em;font-feature-settings:"palt"}
-.g-kotoba .r-state>span{display:block;word-break:auto-phrase;text-wrap:balance}
+.g-kotoba .r-state>span{display:block;word-break:auto-phrase;--bun:1;text-wrap:balance}
 @media (min-width:901px){
   .g-shashin,.g-kotoba,.g-namae{min-height:0!important;display:block!important}
   .g-shashin{justify-self:end;width:100%}
@@ -46,7 +46,7 @@
 }
 @media (min-width:601px) and (max-width:900px){.g-profile .g-shashin{width:44%}.g-profile .g-namae .d-dai{margin-top:32px}.g-profile .g-namae .d-lead{margin-top:32px!important}}
 /* 事務所について：真ん中の1枚と、7つの連 */
-.g-aisatsu>.s-naka>p:first-child{word-break:auto-phrase;text-wrap:balance;font-weight:900;font-size:var(--j3);line-height:1.5;margin-bottom:8px}
+.g-aisatsu>.s-naka>p:first-child{word-break:auto-phrase;--bun:1;text-wrap:balance;font-weight:900;font-size:var(--j3);line-height:1.5;margin-bottom:8px}
 .r-copy-en{font-weight:700!important;font-family:var(--wa)!important;font-size:clamp(40px,8.1vw,122px)!important;line-height:1.05!important;letter-spacing:-.045em;color:var(--ai);text-wrap:balance}
 .g-venn .zu{overflow:visible}
 @media (min-width:901px){

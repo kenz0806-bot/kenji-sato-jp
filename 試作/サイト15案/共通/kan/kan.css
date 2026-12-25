@@ -6,7 +6,7 @@
 #kan a+a::before{content:"";position:absolute;right:13px;top:-4px;width:1px;height:8px;background:var(--m);box-shadow:0 0 0 .5px var(--j)}
 #kan a:last-of-type{margin-top:16px}#kan a:last-of-type::before{content:none}
 #kan b{position:relative;display:grid;place-items:center;box-sizing:border-box;width:32px;height:66px;font-weight:inherit;writing-mode:vertical-rl;text-indent:.08em;border-radius:2px 0 0 2px;background:var(--j);color:var(--m);border:1px solid color-mix(in srgb,var(--m) 42%,var(--j));border-right:0;box-shadow:0 1px 2px rgb(0 0 0/.14),0 8px 18px -8px rgb(0 0 0/.32);transition:width .22s cubic-bezier(.3,.7,.2,1),color .2s}
-#kan a:nth-of-type(2) b{height:58px}#kan a:nth-of-type(3) b{height:50px}
+#kan a:nth-of-type(2) b{height:61px}#kan a:nth-of-type(3) b{height:56px}
 #kan [aria-current]{cursor:default}#kan [aria-current] b{width:38px}
 #kan .kan-ten{position:absolute;left:50%;bottom:6px;width:10px;height:2px;margin-left:-5px;background:var(--m)}
 #kan a:focus-visible b{outline:2px solid var(--m);outline-offset:-5px}
@@ -23,7 +23,7 @@
 /* せまい画面では、いまの館の1枚に畳む（下の2つの端が、ほかの館）。押すと、3つの館が開く */
 @media (max-width:1099px){
   #kan{top:71%;font-size:13px}
-  #kan b,#kan [aria-current] b{width:20px;height:52px}#kan a:nth-of-type(2) b{height:47px}#kan a:nth-of-type(3) b{height:42px}
+  #kan b,#kan [aria-current] b{width:20px;height:52px}#kan a:nth-of-type(2) b{height:50px}#kan a:nth-of-type(3) b{height:48px}
   #kan a+a::before{right:9px}#kan .kan-ten{bottom:4px}
   .kan-js #kan{top:64%}
   .kan-js #kan>a{display:none}
@@ -43,7 +43,7 @@
   .kan-js #kan[data-aki]>a b{display:block;width:auto;height:auto;writing-mode:horizontal-tb;background:none;border:0;box-shadow:none;color:inherit;font-size:15px;font-weight:700;line-height:1.4}
   #kan[data-aki]>a .kan-ten{left:0;bottom:-7px;margin:0;width:22px;opacity:1}
   .kan-js #kan[data-aki]>a .kan-koto{position:static;padding:0;border:0;background:none;color:inherit;opacity:1;visibility:visible;transform:none;white-space:normal;font-size:12px;line-height:1.5}
-  #kan[data-aki]>a em{display:block;margin:1px 0 0;font-size:17px;line-height:1.4;text-wrap:balance;word-break:auto-phrase}
+  #kan[data-aki]>a em{display:block;margin:1px 0 0;font-size:17px;line-height:1.4;text-wrap:balance;word-break:auto-phrase;--bun:1}
   .kan-js #kan[data-aki] .kan-aku{padding:0}#kan[data-aki] .kan-aku :is(b,.kan-hoka){display:none}
   #kan[data-aki] .kan-toji{display:grid;place-items:center;min-height:48px;margin-top:5px;padding:0 20px;border-radius:3px 0 0 3px;background:rgb(10 14 24/.9);color:#fff;font-size:14px}
   #kan[data-aki] .kan-aku:focus-visible .kan-toji{outline:2px solid #fff;outline-offset:-6px}

@@ -20,6 +20,8 @@
 /* ── 棚 ─────────────────────────────────── */
 .hd{position:relative;container-type:inline-size;color:var(--hd-soto)}
 .hd-mado{--_fu:var(--hd-fuchi,24px);--_u:min(var(--hd-takasa,440px)/214,(var(--hd-hirosa,100cqi) - 2*var(--_fu))/(var(--_naga) + 84));position:relative;background:var(--hd-kabe) 0 0/100% calc(var(--_u)*250) no-repeat;perspective:2000px;perspective-origin:50% var(--hd-me,-12%);-webkit-user-select:none;user-select:none}
+/* Chrome は、奥行きのある面が画面の端で切れると、反対の端も同じ分だけ描き忘れる。描く範囲だけを、上へ（横に送る棚では、左へも）広げて、端で切れないようにする。見た目は変わらない */
+.hd-mado[data-hiro]{--hd-hi:0px;filter:drop-shadow(var(--hd-hi) calc(var(--_u)*264) 0 transparent)}
 .hd-heya{position:relative;transform-style:preserve-3d;padding:calc(var(--_u)*24) var(--_fu) 0;height:calc(var(--_u)*264)}
 .hd-ita{position:absolute;left:0;right:0;bottom:calc(var(--_u)*26);height:calc(var(--_u)*178);transform-style:preserve-3d;transform-origin:50% 100%;transform:translateZ(calc(var(--_u)*20)) scaleX(.979) rotateX(90deg);background:linear-gradient(rgb(var(--_kg)/calc(.6*var(--hd-kage))) 60%,rgb(var(--_kg)/calc(.42*var(--hd-kage))) 88%,rgb(var(--_kg)/calc(.08*var(--hd-kage)))),var(--hd-tana)}
 .hd-ita::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--_u)*21);transform-origin:0 0;transform:rotateX(-90deg);background:var(--hd-heri)}
@@ -104,7 +106,7 @@
 .hd-o4{width:var(--_w);height:var(--_i);transform:translate3d(0,var(--_y),0) rotateX(90deg)}
 .hd-o5{width:var(--_w);height:var(--_i);transform:translate3d(0,calc(var(--_t)/2),var(--_i)) rotateX(-90deg)}
 .hd-hyou{display:flex;flex-direction:column;height:100%;padding:calc(var(--_k)*21) calc(var(--_k)*16) calc(var(--_k)*17) calc(var(--_k)*24)}
-.hd-hyou p{font:600 calc(var(--_k)*5.4)/1.5 var(--_hm)} .hd-hyou h2{font:var(--hd-futosa,700) calc(var(--_k)*10.4)/1.6 var(--_hm);margin-top:calc(var(--_k)*9);color:inherit;line-break:strict;word-break:auto-phrase} .hd-hyou p:last-child{margin-top:auto;font-size:calc(var(--_k)*6);letter-spacing:.1em}
+.hd-hyou p{font:600 calc(var(--_k)*5.4)/1.5 var(--_hm)} .hd-hyou h2{font:var(--hd-futosa,700) calc(var(--_k)*10.4)/1.6 var(--_hm);margin-top:calc(var(--_k)*9);color:inherit;line-break:strict;word-break:auto-phrase;--bun:1} .hd-hyou p:last-child{margin-top:auto;font-size:calc(var(--_k)*6);letter-spacing:.1em}
 .hd-hon .hd-tsuya{position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 36%,rgb(255 255 255/.25) 50%,transparent 64%);opacity:0}
 /* ページ。のどの影と、ふくらみの光 */
 .hd-pe{width:var(--_wp);height:var(--_tp);color:var(--hd-ji);background:linear-gradient(var(--_m,90deg),rgb(var(--_kg)/.42) 0,rgb(var(--_kg)/.16) 2.4%,rgb(var(--_kg)/.05) 6.5%,transparent 14%,rgb(255 255 255/.4) 25%,transparent 46%,transparent 88%,rgb(var(--_kg)/.05)),var(--_hada),var(--hd-kami)} .hd-p3,.hd-p4{--_m:270deg}
@@ -122,7 +124,7 @@
 .hd-pe h2{font:700 calc(var(--_em)*.86)/1.6 var(--_hm);color:var(--hd-ji2)}
 .hd-pe h3{font:700 calc(var(--_em)*.92)/1.6 var(--_hg);color:var(--hd-ji2)}
 .hd-pe section{margin-top:calc(var(--_k)*17*var(--_ts,1)*var(--_ts,1))} .hd-pe section h3{margin-bottom:.8em}
-.hd-pe section p{font:600 calc(var(--_em)*1.2)/calc(var(--_ts,1)*1.4 + .6) var(--_hm);line-break:strict;text-wrap:pretty;word-break:auto-phrase} .hd-pe section p+p{margin-top:.75em}
+.hd-pe section p{font:600 calc(var(--_em)*1.2)/calc(var(--_ts,1)*1.4 + .6) var(--_hm);line-break:strict;text-wrap:pretty;word-break:auto-phrase;--bun:1} .hd-pe section p+p{margin-top:.75em}
 .hd-pe a{transition:none;color:var(--hd-tsunagi);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 .hd-ue{flex:1;min-height:0} .hd-pe nav h3{margin-bottom:.6em}
 .hd-pe li a{display:flex;align-items:center;min-height:calc(max(32px,var(--_k)*12.4)*var(--_ts,1));line-height:1.45;color:var(--hd-ji);text-decoration:none}
@@ -133,7 +135,7 @@
 .hd-pe{--_gy:calc(max(44px,var(--_k)*17)*var(--_ts,1))} .hd-pe .hd-iu{font-size:calc(var(--_em)*1.9);line-height:var(--_gy)}
 .hd-pe textarea{display:block;width:100%;height:calc(var(--_gy)*5);margin:0;padding:0 .2em;border:0;border-radius:0;box-shadow:none!important;outline:0!important;resize:none;overflow:hidden;color:var(--hd-ji);font:600 max(17px,calc(var(--_em)*1.25))/var(--_gy) var(--_hm);background:repeating-linear-gradient(transparent 0 calc(var(--_gy) - 1px),var(--_ks,rgb(var(--_kg)/.4)) calc(var(--_gy) - 1px) var(--_gy))!important;appearance:none} .hd-pe textarea:focus{--_ks:var(--hd-ji)}
 [data-hakushi] .hd-naka{padding-top:calc(var(--_k)*34)} [data-hakushi] .hd-pe section{margin-top:0}
-.hd-pe #hd-chui{font:500 13px/1.75 var(--_hg);margin-top:1em;text-wrap:balance;word-break:auto-phrase}
+.hd-pe #hd-chui{font:500 13px/1.75 var(--_hg);margin-top:1em;text-wrap:balance;word-break:auto-phrase;--bun:1}
 /* 操作 */
 .hd-sousa{position:absolute;left:0;right:0;bottom:0;padding:14px 0 max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(4px,2vw,30px);background:linear-gradient(transparent,var(--hd-maku) 50%);opacity:0}
 [data-hitotsu] .hd-naka{padding:calc(var(--_k)*9.5) calc(var(--_k)*8) calc(var(--_k)*8) calc(var(--_k)*14.5)} [data-hitotsu] .hd-himo{left:calc(var(--_k)*-2)} [data-hitotsu] .hd-pe{--_em:max(15.5px,calc(var(--_k)*5.2))} [data-hitotsu] .hd-ue{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;margin-bottom:14px;padding-bottom:22px;mask:linear-gradient(#000 calc(100% - 30px),transparent)} [data-hitotsu] .hd-pe section{margin:16px 0 26px} [data-hitotsu] .hd-pe section p{line-height:1.85} [data-hitotsu] .hd-pe li a{min-height:max(40px,calc(var(--_k)*12))} [data-hitotsu] .hd-pe .hd-yomu{min-height:max(50px,calc(var(--_k)*15))}
@@ -142,6 +144,7 @@
 @media (max-width:760px){
 .hd-ita{transform:translateZ(calc(var(--_u)*20)) rotateX(90deg)}
 .hd-mado{--_u:calc(var(--hd-takasa-sp,360px)/214);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;margin-bottom:calc(var(--_u)*-34)} .hd-mado::-webkit-scrollbar{display:none}
+.hd-mado[data-hiro]{--hd-hi:120px;margin-left:calc(var(--hd-hi)*-1);padding-left:var(--hd-hi);clip-path:inset(0 0 0 var(--hd-hi));perspective-origin:calc(50% + var(--hd-hi)/2) var(--hd-me,-12%);background-origin:content-box;scroll-padding-left:var(--hd-hi)}
 .hd-heya{width:max-content;padding-inline:20px 34vw;margin-bottom:calc(var(--_u)*34)} .hd-kore{position:relative;min-height:168px}
 }
 @media print{.hd,.hd-te{display:none!important}}

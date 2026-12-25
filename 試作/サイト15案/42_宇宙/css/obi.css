@@ -16,4 +16,4 @@ html:not([data-menyu]):is(:not([data-okutta]),[data-kuro]) .a :focus-visible{out
 /* 字を大きくしている人の画面では、頭の一覧をたたむ */
 @media(max-width:67.5em){.a-nav{display:none}}.a-soudan{white-space:nowrap}@media(max-width:18em){.a :is(.a-soudan,.a-hiraku){font-size:3.8vw}}
 /* 帯の文も、ことばの途中で折らない */
-.d-atama :is(p,li,dd,blockquote,b,strong){word-break:auto-phrase}
+.d-atama :is(p,li,dd,blockquote,b,strong){word-break:auto-phrase;--bun:1}

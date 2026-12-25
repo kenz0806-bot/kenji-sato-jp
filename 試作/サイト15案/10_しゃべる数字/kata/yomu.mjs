@@ -468,7 +468,7 @@ export const page = (p, H) => {
     .replace(/(規程ど|全体|連結[決精計]|>た)<\/span><span class="nb">(?=おり|像が|算|どれる)/g, '$1')
     .replace(/(<a [^>]*\.pdf[^>]*)>(?=[^<]{1,9}<\/a>)/g, '$1 data-o>')
     .replace(/(<span class="s-bangou">\d+)<|(?=<span class="s-en")/g, (m, a) => a ? a + ' <' : ' ')
-    .replace(/>([^<]+)</g, m => m.replace(/\d{1,2}月\d{1,2}日(?:（[月火水木金土日]）)?|N-[123]期|（架空の[AB]社）/g, '<span data-o>$&</span>'))).join('');
+    .replace(/>([^<]+)</g, m => m.replace(/\d{1,2}月\d{1,2}日(?:（[月火水木金土日]）)?[。、]?|N-[123]期|（架空の[AB]社）/g, '<span data-o>$&</span>'))).join('');
   // 説明の付いた図は、図のまま読ませる
   return (mitame(p) + HD[p.name](p, H) + tsunagu(`
 ${uchi ? '' : H.mokujiNav(p)}
@@ -560,6 +560,7 @@ html:not(.js) .mp-mado { position: static; }
   .mp-den { left: auto; right: var(--fuchi); top: 12px; bottom: auto; width: 100px; } .mp-den :is(.den-gyou, .den-i) { display: none; } .mp-den .den-kazu { visibility: visible !important; } .mp-den .den-g { animation: none !important; } .hd-mp .hd-n { min-height: 0; } .hd-mp .hd-mo { padding-bottom: 20px; }
   .mp { grid-template-columns: 1fr; grid-template-rows: none; gap: var(--a4); } .mp-a { grid-template-columns: 58px 1fr auto; } .mp-n { --mb: 7px; --mk: 4px; } .mp-k { grid-area: auto; } .mp-mado { font-size: 16px; padding: 8px 14px; top: calc(var(--at) + 18px); }
 }
+@media (max-width: 389px) { .mp-n { --mb: 5px; --mk: 3px; } }
 `,
   404: `
 .d-hon-nashi { padding-top: var(--a5); } .nf-s { display: grid; gap: var(--a2); max-width: 860px; } .nf-s[hidden] { display: none; }

@@ -30,12 +30,12 @@
 <style>
 .b-zu.b-zu:is(.m-f2){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
 .b-zu.b-zu:is(.m-f2) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
-.b-zu.b-zu:is(.m-f2) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-f2) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-f2) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(.m-f2) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
 .b-zu.b-zu:is(.m-f2) li p{margin:0}
 .b-zu.b-zu:is(.m-f2)>:where(p:not(.z-dai)){margin:0;padding:0}
 .b-zu.b-zu:is(.m-f2)>*+:is(ul,ol,dl,p){margin-top:14px}
-.b-zu.b-zu:is(.m-f2)>:is(.z-dai,figcaption){word-break:auto-phrase;overflow-wrap:break-word}
+.b-zu.b-zu:is(.m-f2)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .b-zu.b-zu:is(.m-f2)>.z-dai{text-wrap:balance}
 @media(max-width:700px){.b-zu.b-zu:is(.m-f2) :is(li,dt,dd){font-size:.9063rem}}
 .b-zu.b-zu.m-f2>ul{max-width:var(--zu-haba);margin:0}
@@ -90,7 +90,7 @@
 <div class="b-toi r-detail"><details class="t"><summary><span class="t-toi"><strong class="k-dai">使用権資産と<span class="kz">リース負債</span></strong><span class="k-soe">費用は、減価償却費と利息に<o-n>変わります</o-n></span></span></summary>
 <div class="t-naka"><p>リース開始日に、未払の借手のリース料の現在価値をもとに、リース負債と使用権資産を計上します。使用権資産は、借りた資産を使用する権利を表す資産です。費用は、使用権資産の減価償却費と、リース負債の利息に<span class="kz"><o-n>変わります。</o-n></span></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 企業会計基準<span class="kz">第34号</span> <span class="kz">第33項</span>・<span class="kz">第34項</span>・<span class="kz">第36項</span>〜<span class="kz">第38項</span></p></div></details>
-<details class="t" id="lease-test"><summary><span class="t-toi"><strong class="k-dai">リースの識別</strong><span class="k-soe">契約の名称ではなく、内容で<o-n>判断します</o-n></span></span></summary>
+<details class="t" id="lease-test"><summary><span class="t-toi"><strong class="k-dai"><o-n>リースの識別</o-n></strong><span class="k-soe">契約の名称ではなく、内容で<o-n>判断します</o-n></span></span></summary>
 <div class="t-naka"><p>資産が特定され、その使用を支配する権利が、一定期間にわたり、対価と交換に自社に移る契約は、リースを含みます。支配しているかどうかは、使用による経済的利益のほとんどすべてを得る権利と、使用を指図する権利の<span class="kz">2つ</span>で<span class="kz"><o-n>判断します。</o-n></span></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 企業会計基準<span class="kz">第34号</span> <span class="kz">第25項</span>・<span class="kz">第26項</span>（<span class="kz">6ページ</span>）、企業会計基準適用指針<span class="kz">第33号</span> <span class="kz">第5項</span>（<span class="kz">5ページ）</span></p></div></details>
 <details class="t" id="lease-term"><summary><span class="t-toi"><strong class="k-dai">借手のリース期間</strong><span class="k-soe">経営者の意図や見込みだけでは<o-n>決めません</o-n></span></span></summary>
@@ -102,7 +102,7 @@
 <details class="t"><summary><span class="t-toi"><strong class="k-dai">適用初年度</strong><span class="k-soe">原則は、過去の期間にさかのぼって<o-n>適用します</o-n></span></span></summary>
 <div class="t-naka"><p>原則は、新しい会計処理を過去の期間にさかのぼって適用します（遡及適用）。過去の期間の影響額をまとめて、適用初年度の期首の利益剰余金に加減する方法も<span class="kz"><o-n>選べます。</o-n></span></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 企業会計基準適用指針<span class="kz">第33号</span> <span class="kz">第118項</span>（<span class="kz">31ページ）</span></p></div></details></div>
-<ul class="b-saki r-end"><li><a href="lease-accounting.html#lease-identification" data-p="lease-accounting"><span class="s-dai">リースの識別と判断の記録</span></a></li></ul></div>
+<ul class="b-saki r-end"><li><a href="lease-accounting.html#lease-identification" data-p="lease-accounting"><span class="s-dai"><o-n>リースの識別</o-n>と判断の記録</span></a></li></ul></div>
 </section>
 <section id="s3" class="s s2" data-setsu><h2 class="s-midashi"><span class="s-bangou">03</span> <span class="nb">後発事象を</span><span class="nb">いつまで</span><span class="nb">確認するかが</span><span class="nb">変わる</span></h2>
 <div class="s-naka"><p>後発事象は、決算日の後に発生し、財政状態や経営成績に影響を及ぼす事象です。新しい基準では、後発事象として扱う期間の終わりが<span class="kz"><o-n>変わります。</o-n></span></p>
@@ -157,7 +157,7 @@
 <figure class="b-zu b-danzu r-map" role="group" aria-label="3月決算の会社の準備日程の例"><ol class="b-dan"><li><details id="lease-month-1"><summary><span class="k-toki">2026年12月</span><strong class="k-dai">調査範囲を決める</strong></summary>
 <div class="t-naka"><p>経理、総務、購買、情報システムの各部門から担当者を決めます。支払の記録と契約書の両方を使い、調査する契約の範囲を<span class="kz">決めます。</span></p></div></details></li>
 <li><details id="lease-month-2"><summary><span class="k-toki">2027年1月</span><strong class="k-dai">親会社と子会社で<span class="kz">一覧化</span></strong></summary>
-<div class="t-naka"><p>親会社と、契約の多い子会社<span class="kz">1社</span>で、契約の一覧を作成します。リースの識別と借手のリース期間は、判断の根拠も記録します。判断に迷う契約は、監査法人と<span class="kz">協議します。</span></p></div></details></li>
+<div class="t-naka"><p>親会社と、契約の多い子会社<span class="kz">1社</span>で、契約の一覧を作成します。<o-n>リースの識別</o-n>と借手のリース期間は、判断の根拠も記録します。判断に迷う契約は、監査法人と<span class="kz">協議します。</span></p></div></details></li>
 <li><details id="lease-month-3"><summary><span class="k-toki">2月</span><strong class="k-dai">期首の<span class="kz">影響額を試算</span></strong></summary>
 <div class="t-naka"><p><span class="kz">1月</span>に見つかった論点を様式に反映し、ほかの子会社の契約も集めて、<a href="lease-accounting.html#lease-estimate" data-p="lease-accounting">期首の<span class="kz">影響額を試算</span></a>します。<span class="kz">2027年3月</span>期の決算では、<a href="lease-accounting.html#lease-notes" data-p="lease-accounting">未適用の<span class="kz">会計基準に関する注記</span></a>（基準の名称と概要、適用予定日、影響）が必要になります。リースのほか、金融商品（予想信用損失など）と法人税等にも、公表ずみで適用前の改正があります。自社への影響を、あわせて<span class="kz">確かめます。</span></p>
 <p class="b-shutten"><span class="s-fuda">出典</span> 企業会計基準<span class="kz">第24号</span> 第22-<span class="kz">2項</span>（<span class="kz">10ページ</span>）<br>企業会計基準委員会 改正企業会計基準<span class="kz">第10号</span>（<span class="kz">2026年10月16日</span>公表）、<span class="kz">第27号</span>（<span class="kz">2026年7月7日公表）</span></p></div></details></li>
@@ -205,10 +205,11 @@
 </div></div></div>
 <footer class="as" id="as"><div class="as-hako">
 <div class="as-na"><a href="index.html" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo-ashi><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg></a>
-<p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about">佐藤健司（さとう <o-n>けんじ）</o-n></a></p>
+<p>京都　公認会計士・税理士　<a href="about.html#profile" data-p="about"><o-n>佐藤健司</o-n>（さとう けんじ）</a></p>
 <p><span class="nb">公認会計士登録番号 40449 ／</span> <span class="nb">近畿税理士会 所属</span></p></div>
 <nav class="as-iku" aria-label="おもなページ"><div><p><a href="services.html" data-p="services">業務内容</a></p><ul><li><a href="closing-improvement.html" data-p="closing-improvement">決算・開示支援</a></li><li><a href="jsox-ipo.html" data-p="jsox-ipo">内部統制・J-SOX</a></li><li><a href="ipo-preparation.html" data-p="ipo-preparation">IPO準備支援</a></li><li><a href="fraud-investigation.html" data-p="fraud-investigation">不正調査・不正対応</a></li></ul></div><div><p><a href="about.html" data-p="about">事務所について</a></p><ul><li><a href="about.html#profile" data-p="about">プロフィール</a></li><li><a href="about.html#office" data-p="about">事務所概要</a></li><li><a href="news.html" data-p="news">お知らせ</a></li></ul></div><div><p><a href="journal.html" data-p="journal">代表ノート</a></p><ul><li><a href="close-faster.html" data-p="close-faster">決算早期化の進め方</a></li><li><a href="jsox-guide.html" data-p="jsox-guide">J-SOX対応の進め方</a></li><li><a href="ipo-audit-prep.html" data-p="ipo-audit-prep">上場準備で、監査を受ける前に</a></li></ul></div><div><p><a href="auditor.html" data-p="auditor">社外監査役</a></p><ul><li><a href="outside-auditor.html" data-p="outside-auditor">就任のご相談</a></li><li><a href="candidate.html" data-p="candidate">候補者プロフィール</a></li></ul></div></nav>
 <div class="as-soko"><p class="as-c">© 佐藤健司公認会計士事務所</p><ul><li><a href="sitemap.html" data-p="sitemap">サイトマップ</a></li><li><a href="about.html#terms" data-p="about">お取引にあたって</a></li><li class="as-js"><button type="button" data-ks-tomeru>動きを止める</button></li><li><a href="#top">上へ戻る</a></li></ul></div>
 </div></footer>
+<script>0</script>
 </body>
 </html>

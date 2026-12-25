@@ -173,4 +173,4 @@ html:not(.js) :is(.y-ire:not(.y-hizuke,.y-kigen),.y-kigen input,.y-do .f-rei,.f-
 /* 日数の図：となりの日の縦の線が、作業の名の字を貫かないように、名の後ろを地の色で抜く */
 @media screen and (min-width:1025px){.y-hizu p>strong{position:relative;z-index:1;width:max-content;background:var(--chi)}}
 /* 会社を並べる道具：タブレットの幅では、4社ずつ2段に置く */
-@media (min-width:760px) and (max-width:1099px){.y-narabu.y-narabu{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px var(--m1)}.y-narabu .y-maru{width:calc(var(--r)/15*118px);min-width:66px;white-space:nowrap}.y-narabu label>span{word-break:auto-phrase;overflow-wrap:break-word}}
+@media (min-width:760px) and (max-width:1099px){.y-narabu.y-narabu{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px var(--m1)}.y-narabu .y-maru{width:calc(var(--r)/15*118px);min-width:66px;white-space:nowrap}.y-narabu label>span{word-break:auto-phrase;--bun:1;overflow-wrap:break-word}}

@@ -199,7 +199,7 @@ html:not(.js) .o-menyu>.o-sagasu,html:not(.js) .o-ue .o-sagasu,html:not(.js) .o-
 .t-rei-dai{display:block;font-weight:900;font-size:20px;line-height:32px}
 .t-rei>summary:hover,.t-rei[open]>summary{background:var(--ao);color:#fff;padding-left:16px}
 .t-rei>summary:hover .t-rei-fuda,.t-rei[open]>summary .t-rei-fuda{color:inherit}
-.t-rei-naka{word-break:auto-phrase;padding:24px 0 48px;font-size:17px;line-height:32px;transition:visibility 0s}
+.t-rei-naka{word-break:auto-phrase;--bun:1;padding:24px 0 48px;font-size:17px;line-height:32px;transition:visibility 0s}
 .t-rei:not([open])>.t-rei-naka{opacity:0}
 .t-rei-naka>*+*{margin-top:16px}
 .t-rei-michi{display:flex;flex-wrap:wrap;gap:0 24px;font-weight:900}
@@ -730,7 +730,7 @@ details[open]:not(.o-tabane>*,.o-hakaru>*)::details-content{height:auto}
 .r-schedule.r-schedule>.b-dan>li>.k{display:contents}
 .r-schedule.r-schedule .k>*{grid-row:1;margin:0}
 .r-schedule.r-schedule .k-no{grid-column:1;min-width:0}
-.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
 .r-schedule.r-schedule .k-fuda{grid-column:3;justify-self:start}
 .r-schedule.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:2/-1}
 .r-schedule.r-schedule li:has(.k-no)>.k::after{content:"";grid-row:1;grid-column:4;border-top:8px solid}

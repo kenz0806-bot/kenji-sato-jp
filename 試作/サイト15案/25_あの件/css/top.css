@@ -22,7 +22,7 @@
 .t-gyo::after{content:"";position:absolute;z-index:-1;left:calc(var(--w)*-.4);width:calc(var(--w)*8.8);height:var(--w);background:linear-gradient(90deg,transparent,rgb(112 62 58/.07) 6%,rgb(112 62 58/.19) 14%,rgb(112 62 58/.27) 26%,rgb(112 62 58/.27) 74%,rgb(112 62 58/.19) 86%,rgb(112 62 58/.07) 94%,transparent);-webkit-mask:linear-gradient(transparent,rgb(0 0 0/.1) 16%,rgb(0 0 0/.55) 34%,#000 50%,rgb(0 0 0/.55) 66%,rgb(0 0 0/.1) 84%,transparent);mask:linear-gradient(transparent,rgb(0 0 0/.1) 16%,rgb(0 0 0/.55) 34%,#000 50%,rgb(0 0 0/.55) 66%,rgb(0 0 0/.1) 84%,transparent);opacity:calc(1.5 - 1.5*var(--d,0))}
 
 /* そば */
-.t-soba1{font-weight:700}.t-soba,.t-nani p{word-break:auto-phrase}.t-nani p .nb{display:inline-block}
+.t-soba1{font-weight:700}.t-soba,.t-nani p{word-break:auto-phrase;--bun:1}.t-nani p .nb{display:inline-block}
 .t-nani{display:flex;flex-direction:column}
 .t-nani ul{display:block;font-size:inherit}
 .t-hero .t-nani li a[data-p]{border-top:1px solid color-mix(in srgb,currentColor 42%,transparent);text-decoration:none;font-family:var(--h);font-weight:800;line-height:1.3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16' fill='none' stroke='%231D1B1A' stroke-width='2.4'%3E%3Cpath d='M0 8h22M15 1l7 7-7 7'/%3E%3C/svg%3E") calc(100% - 6px) 50%/22px auto no-repeat;transition:background-position .3s var(--kan)}
@@ -75,6 +75,6 @@
 /* 横長のタブレット：右の列の、経歴とボタンのあいだを空ける */
 @media(min-width:900px) and (max-width:1080px) and (min-height:600px) and (orientation:landscape){.t-osu{padding-top:16px}}
 /* 成果物と記事の説明を、語の途中で折らない */
-.t-futatsu a{word-break:auto-phrase}
+.t-futatsu a{word-break:auto-phrase;--bun:1}
 /* 文節で折る指定が効かないブラウザでは、題を読点で折る */
 @supports not (word-break:auto-phrase){:is(.t-ue,.t-yoin,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}@media(max-width:560px){#auditor .t-ue{font-size:min(1.875rem,7vw)}}}

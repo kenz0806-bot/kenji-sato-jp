@@ -2,7 +2,7 @@
    1面に7字。作業の名は必ず列の頭から始まるので、どの字も折り目にかからない */
 .nittei { --retsu: 12; --dan: 5; --muki: tate; --u: calc(var(--haba) / 12); --v: calc(var(--u) * var(--tate, 1.27)); --g: calc(var(--v) * .5 - var(--u) * .4); --ue: calc(var(--v) * .4215 - var(--u) * .5353); position: relative; width: var(--haba); height: calc(5 * var(--v)); font-size: calc(var(--u) / 7.15); line-height: calc(var(--u) * .2); letter-spacing: 0; white-space: nowrap; color: #fff }
 .nittei :is(p, li, h2, h3) { text-wrap: nowrap }
-.nittei h2, .nittei h3, .nittei b { font-feature-settings: normal; word-break: normal }
+.nittei h2, .nittei h3, .nittei b { font-feature-settings: normal; word-break: normal; --bun: 0 }
 .n-tsuki li { position: absolute; top: 0; left: calc(var(--c) * var(--u)); width: var(--u); height: calc(var(--v) * .9); padding: calc(var(--u) * .24 + var(--ue)) 0 0 calc(var(--u) * .08); color: var(--n-usu, #ecd9df); cursor: pointer }
 .n-tsuki b { font-size: calc(var(--u) * .44); font-weight: 200; line-height: 1; color: var(--n-koi, #fff) }
 .n-tsuki .n-nen { position: absolute; top: calc(var(--u) * .045 + var(--ue)); left: calc(var(--u) * .08) }

@@ -13,7 +13,7 @@
 
 /* 海の上で押すもの */
 .t-osu .bo,[data-p=index]:not([data-okutta],[data-menyu]) .a .bo{--bo:var(--e-ji);--bo-ji:var(--e-men)}:is(.t-osu,.t-soudan) .bo:hover,[data-p=index]:not([data-okutta],[data-menyu]) .a .bo:hover{background:#fff;color:var(--sashi)}
-.t-futatsu a{word-break:auto-phrase}.t-futatsu b{text-wrap:balance}
+.t-futatsu a{word-break:auto-phrase;--bun:1}.t-futatsu b{text-wrap:balance}
 
 /* いちばん下の海 */
 .t-soudan{position:relative;isolation:isolate;overflow:hidden;background:var(--e-men) url(../img/umi0.webp) 50% 0/cover no-repeat}.t-soudan .t-ue{max-width:12em}.t-soudan::after{content:"";position:absolute;inset:auto 0 0;height:300px;z-index:-1;background:linear-gradient(rgba(4,28,41,0),var(--ashi))}
@@ -31,7 +31,7 @@
 @media print{.t-umi,.t-kouro{display:none!important}.t-hero,.t-soudan{min-height:0;background:none!important;color:#000}.t-hero .t-e{background:none!important}.t-dai .t-copy{color:#000!important}.t-soudan::after{display:none}}
 @media(forced-colors:active){.t-dai .t-copy{color:CanvasText!important}.t-umi{display:none}}
 /* せまい画面で、見出しと結びの折れる所をととのえる */
-@media(max-width:560px){@supports (word-break:auto-phrase){#works .t-waza:nth-of-type(3) .t-ue{word-break:normal}}.t-yoin{text-wrap:balance;word-break:auto-phrase}}
+@media(max-width:560px){@supports (word-break:auto-phrase){#works .t-waza:nth-of-type(3) .t-ue{word-break:normal;--bun:0}}.t-yoin{text-wrap:balance;word-break:auto-phrase;--bun:1}}
 /* 文節で折れないブラウザでは、題を読点の後で折る */
 @supports not (word-break:auto-phrase){:is(.t-ue,.t-futatsu b):has(wbr){word-break:keep-all;overflow-wrap:anywhere}#auditor .t-ue{max-width:12.5em}.t-soudan .t-ue{max-width:13em}@media(max-width:560px){#auditor .t-ue{font-size:min(1.875rem,7vw)}.t-soudan .t-ue{max-width:none;font-size:min(1.875rem,6.2vw)}}}
 /* 題のすぐ下の1行 */

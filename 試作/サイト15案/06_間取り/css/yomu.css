@@ -10,7 +10,7 @@
 .y-yuka, .y-yuka canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .y-waku { position: absolute; inset: 0; } .y-waku > *, .y-waku svg { width: 100%; height: 100%; max-width: none; overflow: visible; } .y-egaku .y-waku { visibility: hidden; }
 .y-gamen .d-lead { margin: 0; max-width: none; } .y-gamen .d-lead > * + * { margin-top: 10px; }
-.y-shu p { font-size: calc(var(--shaku) * 1.5); font-weight: 700; line-height: 1.75; font-feature-settings: "palt"; text-wrap: balance; word-break: auto-phrase; }
+.y-shu p { font-size: calc(var(--shaku) * 1.5); font-weight: 700; line-height: 1.75; font-feature-settings: "palt"; text-wrap: balance; word-break: auto-phrase; --bun: 1; }
 .y-koto { font-size: 15px; line-height: 1.85; } .y-koto .b-h { font-size: 14px; line-height: 1.6; color: var(--usu); } .y-koto .r-take:not(h2) { font-size: 15px; line-height: 1.85; }
 .y-ato { width: 100%; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--shaku) var(--ken); padding: calc(var(--shaku) * 1.5) 0 0; border-top: 1px solid var(--keisen); margin-top: var(--shaku); }
 .y-ato > .b-hito { flex: none; } .y-ato > .d-lead { flex: 1 1 24em; margin: 0; max-width: calc(var(--ken) * 7); } .y-ato .d-lead > * + * { margin-top: 8px; }
@@ -73,7 +73,7 @@ html:not(.y-egaku) .y-mo { pointer-events: none !important; }
 /* 期の並び：下の3つを、指している期の下に置く */
 .y-kiso { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0 0 8px; } .y-kiso li { line-height: 1.6; } .y-kiso li:nth-child(1) { grid-area: 2 / 2 / 3 / 5; padding-top: 4px; } .y-kiso li:nth-child(1)::before { content: "↑"; content: "↑" / ""; margin-right: .4em; } .y-kiso li:nth-child(2) { grid-area: 1 / 4; padding: 10px 4px 0 10px; text-wrap: balance; } .y-kiso li:nth-child(3) { grid-area: 1 / 2 / 2 / 4; font-weight: 700; text-align: center; } .y-kiso li:nth-child(3)::before { content: ""; display: block; height: 8px; margin: 0 1px 2px; border: 1.5px solid var(--sumi); border-top: 0; }
 /* 表の字を、ことばの切れ目で折る */
-.y-dl dd { word-break: auto-phrase; } .m-jiku .y-dl dd > small { display: block; margin-left: 0 !important; } .m-jiku .y-dl dt { white-space: nowrap; letter-spacing: -.01em; }
+.y-dl dd { word-break: auto-phrase; --bun: 1; } .m-jiku .y-dl dd > small { display: block; margin-left: 0 !important; } .m-jiku .y-dl dt { white-space: nowrap; letter-spacing: -.01em; }
 
 /* ── 表と組の、せまい所の手直し ── */
 .y-hikaku tbody th{white-space:nowrap}
