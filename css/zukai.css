@@ -58,7 +58,7 @@ main .dankai.wait .dan.seen .d-s:before {transform:none;transition:transform .9s
 main .dankai.wait .dan.seen details:last-of-type .d-s:before {transition-delay:.7s}
 /* 代表の言葉：お顔のとなりに */
 main .kotoba .oson {display:grid;justify-items:start;gap:4px;width:160px;color:var(--fg);text-decoration:none}
-main .kotoba .oson img {width:160px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:3px;margin-bottom:12px}
+main .kotoba .oson img {width:160px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;margin-bottom:12px}
 main .kotoba .oson b {font-family:var(--min);font-weight:400;font-size:1.25rem;line-height:1.5;letter-spacing:.08em}
 main .kotoba .oson>span:not(.vh) {font:500 .875rem/1.7 var(--sans);color:var(--fg2)}
 main .kotoba .oson .go {display:none}
@@ -137,33 +137,28 @@ main #s6 .tbw+.pp {margin-top:28px}
 main .dankai details.guide-detail>div.bd2 h3 {margin:0 0 .6em}
 main .dankai details.guide-detail>div.bd2 h3+p {margin-top:0 !important}
 
-/* 決算と開示の流れ：資料がそろうほど点が満ち、そろった所から1本の線になる */
+/* 進め方：朱の点から、線が1本のびる */
 main .nagare {grid-column:1/-1;width:100%;margin:0}
 main .nagare .nb {display:inline-block}
 main .nagare .say {margin:0 0 56px !important}
 /* この一文が節の見出し。見え方は本文の一文のまま */
 :root[data-jt] main .nagare h2.say {font-family:var(--j-min) !important;font-size:var(--j-s) !important;font-weight:500 !important;line-height:1.6 !important;letter-spacing:.05em !important;text-wrap:var(--tw);text-autospace:normal !important}
 main .soro {display:flex;align-items:center;height:12px;margin:0 0 36px}
-main .soro span {display:flex;flex:0 0 66.667%;justify-content:space-between;align-items:center;padding-right:min(3.2%,28px);box-sizing:border-box}
-main .soro i {flex:none;width:9px;height:9px;box-sizing:border-box;border:1.5px solid var(--fg2);border-radius:50%}
-main .soro i.m {border-color:var(--fg);background:var(--fg)}
-main .soro i:first-child {width:12px;height:12px;border-color:var(--acc);background:var(--acc)}
-main .soro b {flex:1;height:2px;background:var(--fg);transform-origin:left}
-main .nagare.wait .soro:not(.seen) i.m {background:transparent}
+main .soro i {flex:none;width:11px;height:11px;border-radius:50%;background:var(--acc)}
+main .soro b {flex:1;height:1px;background:var(--fg);transform-origin:left}
 main .nagare.wait .soro:not(.seen) b {transform:scaleX(0)}
-main .nagare.wait .soro.seen i.m {transition:background-color .5s ease calc(.3s + var(--i)*.09s)}
-main .nagare.wait .soro.seen b {transition:transform 1.4s cubic-bezier(.3,0,.15,1) 2s}
+main .nagare.wait .soro.seen b {transition:transform 2.6s cubic-bezier(.3,0,.15,1) .3s}
 main .nagare ol {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:0}
 main .nagare li {margin:0;padding:0 40px 0 0}
 main .nagare h3 {margin:0 !important;display:flex;align-items:baseline;gap:.7em;font-family:var(--min) !important;font-weight:400 !important;font-size:1.5rem !important;line-height:1.5;letter-spacing:.03em}
-main .nagare h3 i {font-style:normal;font-family:var(--en);font-size:.875rem;letter-spacing:0}
+main .nagare h3 i {font-style:normal;font-family:var(--en);font-size:.875rem;letter-spacing:0;min-width:1.3em}
 main .nagare dl {margin:24px 0 0;display:grid;gap:18px}
 main .nagare dt {font:500 .8125rem/1.7 var(--sans);letter-spacing:.04em;color:var(--fg2)}
 main .nagare dd {margin:2px 0 0;font-size:1.0625rem !important;line-height:1.85 !important;color:var(--fg)}
 main .nagare .owari {margin:64px 0 0;max-width:none;font-family:var(--min) !important;font-weight:400 !important;font-size:1.0625rem;line-height:2}
 @media (max-width:899px) {
   main .nagare .say {margin-bottom:36px !important}
-  main .soro i {width:7px;height:7px} main .soro i:nth-child(3n) {display:none}
+  main .soro i {width:9px;height:9px}
   main .nagare ol {grid-template-columns:minmax(0,1fr);row-gap:44px}
   main .nagare li {padding:0}
   main .nagare h3 {font-size:1.375rem !important}

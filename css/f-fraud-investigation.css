@@ -10,3 +10,5 @@ main #first-response .tb :is(.nb,.bun) {display:inline-block}
 :root main section:has(>.dankai)>.jh2.sm {position:static}
 main .bd2 .pp p {text-align:start !important;text-justify:none}
 main .dankai .bd2 a.lk {text-wrap:balance}
+/* 見出しを2行に分け、右の文と続けて読めないようにする */
+@media (min-width:980px) {main#main #s1>.jh2.sm>.jt {display:block;max-width:12.6em}}

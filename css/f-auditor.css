@@ -15,3 +15,21 @@ main #duties .guide-detail figure[data-reading] {margin-block-start:0}
   :root:root main#main #duties .guide-detail>div {margin:0 !important;padding:0 !important}
   :root:root main#main #duties .guide-detail .statute {font-size:var(--t1) !important;margin-bottom:0 !important}
 }
+/* 冒頭：写真を置かず、題から始める */
+@media screen {
+  main .kvh.ph-auditor::before {display:none!important}
+  main .kvh.kvh.ph-auditor {height:auto!important;margin-top:0;padding:88.5px 0 24px;overflow:visible}
+  main .kvh.ph-auditor .cap {position:static!important;padding-inline:var(--gx)}
+}
+@media screen and (max-width:639px) {main .kvh.kvh.ph-auditor {padding-top:48.5px}}
+/* 経歴の節：見出しは1行のまま、右のお写真と上端をそろえる */
+main .two>.stk>h2.jh2 {margin-bottom:8px}
+@media (min-width:1200px) {main .two>.stk>h2.jh2 {width:max-content}}
+/* 言葉は意味の切れ目で2行に。右の文と1行目をそろえ、題との間を詰める */
+@media (min-width:980px) {
+  main .gut:has(>.subnav)+section.sec {padding-top:96px!important}
+  main .gut:has(>.subnav)+section.sec>.two {align-items:first baseline!important}
+  main#main .two>.stk>.state.q {--nd-x:clamp(26px,2.3vw,32px);max-width:none}
+  main .two>.stk>.state.q>.sl {white-space:nowrap}
+  main .two>.stk>.state.q>.sl>.nb {display:inline}
+}

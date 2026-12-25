@@ -18,6 +18,9 @@ main#main .kumi>b {position:absolute;left:0;top:14px;font:400 1.125rem/1.8 var(-
 main#main .kumi>div {position:relative;margin-left:20%;padding-left:14px}
 main#main .kumi>div+div {margin-top:20px}
 main#main .kumi>div>span {position:relative;z-index:1;display:block;width:fit-content;margin-bottom:8px;padding-right:8px;background:var(--bg)}
+main#main .kumi>div>span:has(small) {background:none}
+main#main .kumi>div>span:has(small)>* {background:var(--bg)}
+main#main .kumi>div>span>small {width:fit-content}
 main#main .kumi i {display:block;height:12px;margin-left:-14px;box-sizing:border-box;transform-origin:left}
 main#main .kettei i {background:var(--fg)}
 main#main .an i {border:1.5px solid var(--fg);background:var(--bg);position:relative}

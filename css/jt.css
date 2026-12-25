@@ -25,7 +25,7 @@
   color: var(--fg) !important; line-break: strict; text-autospace: normal;
 }
 :root[data-jt] main :is(.bd2 .pp p:not(.src), .bd2 ol.st p:not(.dv):not(.src), .bd2 dl.rw2 dd, .fq details > p, .who + .pp p){
-  text-align: justify; text-justify: auto; text-wrap:var(--tw);
+  text-align: start; text-wrap:var(--tw);
   inline-size: round(down, 100%, calc(1em + var(--j-ls)));
   max-inline-size: calc(38 * (1em + var(--j-ls)));
 }

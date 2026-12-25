@@ -358,6 +358,7 @@ main .guide-end.acts {display:flex;align-items:center;flex-wrap:wrap;gap:var(--w
 /* 同じ相談先をとる常設リンクを残す。記事と見本からの具体的な相談文は本文にも残す。 */
 @media screen {
   :root.js body:has(>.sbar) footer .ft .lf a.row[href*="contact.html#"],
+  :root.js footer .ft .lf a.row[href="#form"],
   :root.js main .hero.aa .hero-b .act .ob {display:none}
   :root.js main .hero.aa .hero-b .act .gy {display:inline-flex;min-height:48px}
   main section.cta:has(> .consult-link) {display:block;border:0;padding-inline:0}
@@ -1036,8 +1037,9 @@ html:root main.p-online .bd2>details.guide-detail>summary::after {font-size:20px
 
 /* 見出しや短い文は、文節の途中で折らない */
 k-w {white-space:nowrap}
+k-w.ib {display:inline-block}
 /* Safari は、折れない囲みの中の分けどころで折らない。リンクの中だけ、分けどころで折れるように戻す */
-k-w>a:has(wbr) {white-space:normal;word-break:keep-all}
+@supports (font:-apple-system-body) {k-w>a:has(wbr) {white-space:normal;word-break:keep-all}}
 /* ごく狭い画面でだけ使う分けどころ */
 wbr.sm {display:none}
 @media (max-width:340px) {wbr.sm {display:inline}}
@@ -1045,3 +1047,62 @@ wbr.sm {display:none}
 @media (max-width:639px) {:root[data-jt] main#main.yh .dh .dt,:root[data-jt] main#main.yh .dh .dt .l {line-height:1.72 !important} :root main.yh .dh .dt .l {padding-bottom:0}}
 /* 図が端まで広がるページでも、横に動かないように */
 :root main#main {overflow-x:clip}
+/* 見出し：字と余白だけで立てる。朱の点は、図の要と、いまいる場所にだけ置く */
+:root main .jh2 .jt::before {content:none}
+:root main:not(.yh) :is(.jh2 .jt,.sh h2 .ja) {font-size:28px!important}
+@media (max-width:639px) {:root main:not(.yh) :is(.jh2 .jt,.sh h2 .ja) {font-size:24px!important}}
+/* 本文は、文節の分けどころで折る（画面ではどの幅でも。印刷は行が長いので、そのまま流す） */
+@media screen {
+:root:root:root main#main :is(.bs,.bs *) {word-break:keep-all!important;overflow-wrap:anywhere!important}
+:root:root:root main#main .bs {text-wrap:var(--tw)!important}
+:root:root:root main#main .bs k-w :is(.nw,.nb,.hy) {white-space:nowrap!important}
+}
+/* ks-suki 上の帯の事務所名は、どのページも同じ大きさと濃さに */
+@media (min-width:640px) {:root .top .km .j {font-size:12px!important;color:var(--fg1)!important;letter-spacing:.2em!important}}
+/* 見出しの「・」は、どの見出しでも同じ間に */
+:root main #ks-sheet-open .nk {margin-inline:-.16em}
+/* 左の見出しと右の1行目の高さ、見出しと表の間をそろえる */
+@media (min-width:980px) {
+  main#main .blk2:has(>.jh2.sm+.bd2>.tbw:first-child) {row-gap:54px!important}
+  main#main .blk2:has(>.bd2>:is(.fq,.guide-detail,.tojiru,.zidx):first-child)>.jh2.sm,main.p-contact .jh2#faq {margin-top:20px!important}
+  main#main .blk2:has(>.bd2>.scope-facts:first-child)>.jh2.sm,main.p-online #s4>.jh2.sm,main.p-outside-auditor .blk2:has(>.bd2>.li2:first-child)>.jh2.sm {margin-top:13px!important}
+}
+/* 開く印（＋）の右端を、どの一覧でもそろえる */
+main .fq summary::before,main .fq summary::after {right:2px}
+/* お問い合わせ：質問の一覧の幅と、見出しの下の間を、ほかのページとそろえる */
+@media (max-width:959px) {main.p-contact .jh2#faq {margin-bottom:24px}}
+:root:root main#main.p-contact .two>.bd2:has(>.fq) {max-width:none!important}
+/* 代表ノートの一覧：左の見出しと右の1行目の高さ */
+@media (min-width:980px) {main .note-topic>.handouts>.document-pair {margin-top:12px}}
+/* サイトマップ：題と右の一文の、字の足もと */
+@media (min-width:980px) {main.p-sitemap .dh .dlead {margin-bottom:9px}}
+/* 右がリンクの一覧や表で始まる節も、左の見出しと右の1行目の高さをそろえる */
+@media (min-width:980px) {
+  main#main .blk2:has(>.bd2>.fn:first-child)>.jh2.sm {margin-top:13px!important}
+  main#main.p-sitemap .blk2>.jh2.sm,main#main.p-candidate .blk2:has(>.bd2>p.acts:first-child)>.jh2.sm {margin-top:8px!important}
+  main#main.p-osaka #s1>.jh2.sm {margin-top:13px!important}
+}
+/* 題まわり：上の小さな英語、2行の題の行の間、右の文の始まる高さと左端を、どのページでも同じに */
+:root:root main .dh .kick {font:500 12.5px/1.6 var(--en),var(--sans)!important;letter-spacing:.06em!important;color:var(--fg1)!important}
+:root:root main .kvh .cap>h1[lang="en"] {opacity:1}
+:root:root main :is(.open-h,.kvh .cap)>h1[lang="en"] :is(.l,.l>span) {font-size:12.5px!important;letter-spacing:.06em!important;color:var(--fg1)!important}
+@media (max-width:639px) {:root:root main .dh .kick,:root:root main :is(.open-h,.kvh .cap)>h1[lang="en"] :is(.l,.l>span) {font-size:12px!important}}
+:root[data-jt] main#main:not(.yh) .dh .dt .l {padding-bottom:0;line-height:1.42!important}
+@media (min-width:980px) {
+  main#main:not(.yh,.p-sitemap) .dh .dlead {align-self:start}
+  main#main.p-office .dh {grid-template-columns:var(--page-columns);column-gap:var(--between)}
+}
+@media (min-width:1200px) {main#main:is(.p-candidate,.p-outside-auditor,.p-profile,.p-sample-closing,.p-sample-jsox,.p-sitemap,.p-news) .dh {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:33.7px}}
+/* サイトマップ：PDFの列を、上の一覧の右の列とそろえる */
+@media (min-width:980px) {main.p-sitemap .document-pair {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px} main.p-sitemap .document-pair a[type="application/pdf"] {width:auto}}
+/* 入口の3ページも、題の上の小さな英語の高さと、題との間を、ほかのページと同じに */
+main .kvh .cap>h1[lang="en"]+.sub {margin-top:23.5px!important}
+main .kvh.ph-about .cap>h1[lang="en"]+.sub {margin-top:25.5px!important}
+@media (max-width:639px) {
+  main .kvh .cap>h1[lang="en"]+.sub {margin-top:8px!important}
+  main .kvh.ph-about .cap>h1[lang="en"]+.sub {margin-top:10px!important}
+}
+/* 最後の「Next」の題と、見本のページの相談ボタンも、ほかのページと同じ大きさに */
+:root:root:root main .nxt .to,:root:root:root main .nxt .to span {font-size:32px!important;line-height:1.35!important}
+@media (max-width:639px) {:root:root:root main .nxt .to,:root:root:root main .nxt .to span {font-size:24px!important}}
+main section.cta>.note-ask {justify-self:start}

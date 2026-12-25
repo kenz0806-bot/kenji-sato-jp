@@ -3,6 +3,42 @@
 /* 下線を、字の下だけに引く */
 :root:root main#main #registration-check dd a.lk.lk {display:inline !important}
 :root:root main#main #registration-check dd br {display:block;content:"";margin-top:var(--within)}
-/* 二つの円の札：日本語を読める大きさに。スマホの英字も13px以上に */
-main .venn .tt {font-size:15px;letter-spacing:.6px}
-@media (max-width:899px) {main .venn .en {font-size:36px}}
+/* 原則：ほかの節と同じ、左に題・右に文 */
+main .gen {margin-top:var(--sec)}
+main .gen-en {margin:0;font:500 25px/37.5px var(--en);letter-spacing:-.01em;color:var(--fg)}
+main .gen-l {margin:10px 0 0;font:500 20px/1.9 var(--min);letter-spacing:.04em;color:var(--fg)}
+main .gen .gen-e {margin:14px 0 0;font:500 .9375rem/1.2 var(--en);letter-spacing:.02em;color:var(--fg2)}
+main#main .gen .letter p {font-size:18px!important;font-weight:500!important;line-height:1.95!important}
+@media (min-width:1200px) {
+  main#main>section.sec:has(>#principles) {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:33.7px;align-items:start}
+  main#main>section.sec:has(>#principles)>* {grid-column:1/-1}
+  main#main>section.sec:has(>#principles)>.jh2 {grid-column:1/7;grid-row:1;margin-bottom:0!important}
+  main#main>section.sec:has(>#principles)>.gen-0 {grid-column:7/-1;grid-row:1}
+}
+@media (max-width:639px) {main .gen-en {font-size:24px;line-height:1.4} main .gen-l {font-size:18px} main#main .gen .letter p {font-size:16px!important;line-height:1.9!important}}
+/* 左の題と右の文の、1行目の高さをそろえる */
+@media (min-width:960px) {main .two:has(>.letter) {align-items:first baseline}}
+main .gen .gl {display:block}
+main .gen .state.q .nb {display:inline-block}
+/* 代表の言葉は明朝で */
+main .two p.intro {font-family:var(--min)!important;font-weight:400!important}
+/* 冒頭の写真：トップと同じ石庭の、整えた砂の寄り */
+main .kvh.ph-about::before {inset:0 0 24px max(38%,calc(var(--gx) + 400px))!important;width:auto!important;height:auto!important;
+  background:url(../img/suna-yori.webp) 60% 50%/cover no-repeat!important;
+  -webkit-mask:linear-gradient(to right,transparent,#000 44%),linear-gradient(to bottom,transparent,#000 24%,#000 76%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(to right,transparent,#000 44%),linear-gradient(to bottom,transparent,#000 24%,#000 76%,transparent);mask-composite:intersect}
+:root[data-tone="dark"] main .kvh.ph-about::before {background:linear-gradient(to bottom left,rgb(14 14 13/0) 12%,rgb(14 14 13/.78) 82%),url(../img/suna-yori.webp) 60% 50%/cover no-repeat!important;filter:contrast(1.45) brightness(.56)}
+main .kvh .sub .yo {font-size:.5em;letter-spacing:.02em;vertical-align:.14em}
+@media (max-width:767px) {main .kvh.ph-about::before {inset:0 0 auto 0!important;height:58%!important;-webkit-mask:linear-gradient(to bottom,transparent,#000 26%,#000 70%,transparent);mask:linear-gradient(to bottom,transparent,#000 26%,#000 70%,transparent)}}
+@media (max-width:959px) {main .pf.pf figure {width:112px}}
+/* 紙では、原則の題と文を同じ紙に置き、間を詰める */
+@media print {main .gen {margin-top:40px!important;break-inside:avoid} main .gen-0 {break-after:avoid;margin-bottom:0}}
+/* 大きな一文のある場面では、見出しは小さな札にして、一文を主役にする */
+:root:root main#main .jh2:is(#message,#principles) .jt {font:500 20px/1.7 var(--sans)!important;letter-spacing:.05em!important}
+main#main .jh2#message {margin-bottom:32px!important}
+@media (max-width:639px) {:root:root main#main .jh2:is(#message,#principles) .jt {font-size:17px!important} main#main .jh2:is(#message,#principles) {margin-bottom:28px!important}}
+main .era .org {margin-bottom:24px}
+/* 狭い画面では、「／」の代わりに行を分ける */
+@media (max-width:639px) {main .facts .kg {display:block;height:0;overflow:hidden}}
+/* スマホ：事務所名と「代表」を1行に */
+@media (max-width:639px) {main .pf .tt {letter-spacing:0}}

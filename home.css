@@ -889,3 +889,17 @@ main > section.sec.gut:has(+ .nq){ padding-bottom: 48px !important; }
 }
 main > section.sec.gut:has(+ .vz-b){ padding-bottom: 48px !important; }
 @media (min-width: 768px){ main > section.sec.gut:has(+ .vz-b){ padding-bottom: 96px !important; } }
+
+/* 面は、ざらつきと光を置かず、平らな一色で */
+@media screen {:root:root:root:root[data-pe~="D"] .simple-l .ex-dup {background-image:none!important}}
+.simple-l .pen::after {height:1px;bottom:.02em;right:.1em;-webkit-mask:none;mask:none}
+@media (min-width:900px) {:root[data-ai~="UC"] main p.simple-l {display:flex;flex-direction:column;align-items:flex-start} :root[data-ai~="UC"] main p.simple-l>.design-words {margin-block-start:auto}}
+:root[data-ai~="E"] .simple3 {border-bottom-color:var(--line)}
+:root[data-ai~="E"] .simple3 li:last-child::after {display:none}
+/* 冒頭の写真：パソコンでも、スマホと同じく画面の端まで */
+@media screen and (min-width:640px) {.aa-ph {overflow:visible} .aa-ph picture {right:calc(-1*var(--gx))}}
+/* 判断・説明・不安：字だけで見せる。説明との間を空ける */
+:root main .simple3 li>b {font-size:clamp(38px,4.2vw,60px)}
+@media (min-width:900px) {:root[data-ai~="UC"] main .simple3 li {row-gap:18px}}
+/* スマホの冒頭の写真：左も画面の端まで */
+@media screen and (max-width:639px) {.aa-ph picture {--left-edge:0%}}
