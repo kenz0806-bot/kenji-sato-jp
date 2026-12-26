@@ -1,0 +1,41 @@
+/* 案24の土台。決まりは kata/kimari.md */
+:root{
+  color-scheme:light;
+  --shiro:#FFFFFF; --kabe:#F3F4F3; --sumi:#14171A; --usu:#565C61;
+  /* 会議の色。-u 上の面、-y 左の側面、-j 字 */
+  --ki:#993863; --ki-u:#B07990; --ki-y:#7D2C50;  --so:#93BFD6; --so-u:#A5C8DB; --so-y:#799EB2;
+  --ao:#0E5F63; --ao-u:#638184; --ao-y:#0A4E51;  --kk:#EBD774; --kk-u:#EDDC90; --kk-y:#C3B360;
+  --gu:#34489A; --gu-u:#6C75AA; --gu-y:#2A3A7F;  --ba:#D8A9AE; --ba-u:#DDB6BA; --ba-y:#B38C90;
+  --ha:#D5D8D7; --ha-u:#DBDDDC; --ha-y:#B1B3B3;
+  /* 寸法。1コマ＝46px。画面は5列（月・火・水・木・金） */
+  --W:100vw; --obi:var(--a); --koma:46px; --c1:.0625; --c2:.6875; --c3:.791667; --c4:.895833; --retsu:.104167;
+  --x1:calc(var(--W)*var(--c1)); --x2:calc(var(--W)*var(--c2)); --naka:max(calc(var(--W)*.027778),40px); --hon:calc(var(--x1) + var(--naka));
+  --moji:"BIZ UDPGothic","Hiragino Sans","Noto Sans CJK JP",sans-serif; --suu:Figtree,"BIZ UDPGothic","Noto Sans CJK JP",sans-serif;
+  /* 動き。始まりは速く、止まり際は長い */
+  --nuke:cubic-bezier(.55,.02,.85,.35); --tomari:cubic-bezier(.16,.84,.24,1); --shizuka:cubic-bezier(.22,.61,.21,1);
+}
+.i-ki{--m:var(--ki);--u:var(--ki-u);--y:var(--ki-y);--j:#fff} .i-so{--m:var(--so);--u:var(--so-u);--y:var(--so-y);--j:var(--sumi)}
+.i-ao{--m:var(--ao);--u:var(--ao-u);--y:var(--ao-y);--j:#fff} .i-kk{--m:var(--kk);--u:var(--kk-u);--y:var(--kk-y);--j:var(--sumi)}
+.i-gu{--m:var(--gu);--u:var(--gu-u);--y:var(--gu-y);--j:#fff} .i-ba{--m:var(--ba);--u:var(--ba-u);--y:var(--ba-y);--j:var(--sumi)}
+.i-ha{--m:var(--ha);--u:var(--ha-u);--y:var(--ha-y);--j:var(--sumi)}
+html[data-p=index] body{padding-top:var(--a)}
+/* 工程表：1か月目から3か月目の帯 */
+.r-schedule.r-schedule{container-type:inline-size}
+.r-schedule.r-schedule>.b-kashira,.r-schedule.r-schedule>.b-dan>li{display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:24px minmax(0,1fr) 40px repeat(3,clamp(38px,14%,130px))!important;grid-template-columns:24px minmax(0,1fr) 40px repeat(3,clamp(38px,calc(20cqw - 24px),220px))!important;gap:0 5px;align-items:center;justify-content:normal}
+.r-schedule.r-schedule>.b-kashira>span{flex:none;min-width:0;padding-left:0;padding-right:0;white-space:nowrap;font-size:12px;letter-spacing:0}
+.r-schedule.r-schedule>.b-dan>li{min-height:52px}
+.r-schedule.r-schedule>.b-dan>li>.k{display:contents}
+.r-schedule.r-schedule .k>*{grid-row:1;margin:0}
+.r-schedule.r-schedule .k-no{grid-column:1;min-width:0}
+.r-schedule.r-schedule .k-dai{grid-column:2;justify-self:start;text-align:left;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
+.r-schedule.r-schedule .k-fuda{grid-column:3;justify-self:start}
+.r-schedule.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:2/-1}
+.r-schedule.r-schedule li:has(.k-no)>.k::after{content:"";grid-row:1;grid-column:4;border-top:8px solid}
+.r-schedule.r-schedule li:nth-child(1)>.k::after{grid-column:4/6}
+.r-schedule.r-schedule li:nth-child(4)>.k::after{grid-column:5}
+@container (max-width:370px){.r-schedule.r-schedule>.b-kashira,.r-schedule.r-schedule>.b-dan>li{grid-template-columns:18px minmax(0,1fr) 34px repeat(3,clamp(40px,calc(20cqw - 28px),42px))!important;gap:0 4px}.r-schedule.r-schedule>.b-kashira>span{font-size:11px}.r-schedule.r-schedule .k-dai{font-size:15px}}
+.h-reki:has(time){white-space:nowrap}
+/* PDFの札を、欄いっぱいに引き伸ばさない */
+.b-saki a[data-pdf]::after{justify-self:start;margin:4px 0 0}
+/* 見出しのない節と、節の中の小さな節も、本文の列にそろえる */
+@media (min-width:1080px){.s2>:is(.s-naka,.s3){grid-column:2}}.s2>.s3{margin-top:clamp(40px,4vw,60px)}

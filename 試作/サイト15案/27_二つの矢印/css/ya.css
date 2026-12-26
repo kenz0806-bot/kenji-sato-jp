@@ -1,0 +1,2 @@
+/* トップの最初の画面では、自分の矢印が、緑と同じ形の黒い矢印になる。kata/yajirushi.mjs が作る（手で直さない） */
+html[data-p="index"]:not([data-hanare]) .hero{cursor:url(../img/ya/default.png) 2 2,default;cursor:image-set(url(../img/ya/default.png) 1x,url(../img/ya/default-2x.png) 2x) 2 2,default}

@@ -1,0 +1,11 @@
+/* 窓に下ろす布（.nuno）。--l の長さで止まる */
+.nuno{position:absolute;left:0;right:0;top:0;height:calc(100%*var(--l));animation:agaru calc(var(--t2)*1.5) var(--shizuka) both}
+@keyframes agaru{from{height:100%}}
+.n-men{position:absolute;inset:0;border-radius:var(--k,22px) var(--k,22px) 3px 3px;background:linear-gradient(90deg,rgba(74,62,40,.12),transparent 22px,transparent calc(100% - 22px),rgba(74,62,40,.08)),var(--ori),var(--nuno);box-shadow:0 16px 22px -8px rgba(20,28,36,.42)}
+.n-men::after{content:"";position:absolute;left:0;right:0;bottom:0;height:13px;border-radius:0 0 3px 3px;background:radial-gradient(closest-side,rgba(58,48,32,.5),rgba(58,48,32,.16) 70%,transparent) 50% 60%/72px 8px no-repeat,linear-gradient(#fffaf0,#e6dcc9 38%,#c6b9a2 82%,#a99b83)}
+.n-ji{position:absolute;inset:0 0 13px;padding:var(--y10);overflow:hidden}
+@media print{
+  .nuno .n-men{display:none!important}
+  .nuno{position:static;height:auto;animation:none}
+  .n-ji{position:static;padding:0}
+}

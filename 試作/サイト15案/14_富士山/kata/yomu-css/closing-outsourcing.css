@@ -1,0 +1,34 @@
+.ya-closing-outsourcing .y-tana{--fu:70px}.ya-closing-outsourcing .b .y-om2{font-size:var(--ji4)}
+.ya-closing-outsourcing .y-dai{row-gap:var(--y15);grid-template-columns:4fr 8fr;grid-template-areas:"c a" "c b"}
+.ya-closing-outsourcing .a{grid-area:a}.ya-closing-outsourcing .b{grid-area:b}.ya-closing-outsourcing .c{grid-area:c;align-self:end;max-width:16em}
+.z-michi .fu span{display:block}
+.z-michi .itaku .fu strong{display:inline;color:var(--yama);font-size:var(--ji4);margin-right:.5em}
+.z-michi .itaku .fu span{display:inline;font:400 var(--ji5)/1.4 var(--min);color:var(--sumi)}
+.z-michi .kaisha .fu{font:400 var(--ji5)/1.45 var(--min);color:var(--sumi)}
+.z-michi .kaisha .na{position:absolute;left:4%;top:0;padding-top:16px;font:400 var(--ji4)/1.4 var(--min);color:var(--yama)}
+.z-michi .kaisha .na::before{content:"";position:absolute;left:-4vw;right:-92vw;top:0;height:3px;background:var(--yama)}
+.z-michi .itaku .fu::before{height:3px;width:23vw;left:50%;margin-left:-11.5vw;top:0;background:repeating-linear-gradient(90deg,var(--tana) 0 5px,transparent 5px 14px)}
+@media (max-width:900px){.ya-closing-outsourcing .y-dai{grid-template-columns:1fr;grid-template-areas:"a" "b" "c"}}
+@media (max-width:640px){.ya-closing-outsourcing .y-mado{--hs:31svh}.ya-closing-outsourcing .y-tana{--fu:112px}.z-michi .kaisha .na{font-size:var(--ji6);left:16px}.z-michi .kaisha .na::before{left:-16px;right:auto;width:calc(100vw - 16px)}.z-michi .kaisha .fu:last-of-type{left:70%}.z-michi .fu{font-size:15px!important}.z-michi .kaisha .fu{top:44px}.z-michi .itaku .fu{padding-top:14px}.z-michi .itaku .fu strong,.z-michi .itaku .fu span{font-size:15px}.z-michi .kaisha .fu:first-of-type{white-space:nowrap}}
+/* 任せる（切れた線）と、残す（続く線） */
+.futamichi{display:grid;grid-template-columns:5fr 7fr;gap:0 var(--y5)}
+.futamichi>div{padding-top:var(--y12);border-top:3px solid var(--yama)}
+.futamichi .makase{border-top:3px dashed var(--yama)}
+.futamichi>div>p{font:400 var(--ji4)/1.75 var(--min);font-feature-settings:"palt"}
+.futamichi .nokosu>p{font-size:var(--ji5);line-height:1.95}
+.ys-yoko .s-midashi+.ys-t>p:first-child{font:400 var(--ji4)/1.8 var(--min)!important;font-feature-settings:"palt"}
+.watasu .b-dl>div:nth-child(2){border-top-style:dashed}
+.watasu .b-dl{gap:0}.watasu .b-dl>div{padding-right:var(--y8)}
+.watasu .b-dl>div::before{content:"";display:block;width:11px;height:11px;margin:calc(var(--y15)*-1 - 7px) 0 var(--y20);border-radius:50%;background:var(--yama)}
+/* 道具 */
+.dg-kime .dg-ire .er+.er{margin-top:var(--y12)}
+.kime-ran{display:grid;gap:var(--y20);margin-top:var(--y10)}
+.km-dai{font:400 var(--ji3)/1.4 var(--min);color:var(--yama);font-feature-settings:"palt"}
+.km ol{display:grid;grid-template-columns:repeat(3,1fr);margin:var(--y8) 0 0;padding:0;list-style:none}
+.km li{padding:var(--y15) var(--y12) 0 0;border-top:3px solid var(--yama)}
+.km li:nth-child(2){border-top:3px dashed var(--yama)}
+.km[data-ma="0"] li:nth-child(2){border-top-style:solid}
+.km small{display:block;font-size:var(--ji7);color:var(--sumi-2)}
+.km b{display:block;margin-top:6px;font:500 15px/1.7 var(--gos);min-height:5.1em}
+.km b:empty::before{content:"";display:block;width:80%;height:1.6em;border-bottom:1.5px dashed var(--yama-2)}
+@media (max-width:640px){.futamichi{grid-template-columns:1fr;gap:var(--y8)}.futamichi>div>p{font-size:var(--ji5)}.km ol{grid-template-columns:1fr;gap:var(--y15)}.km b{min-height:0}.watasu .b-dl{gap:var(--y8)}}

@@ -1,0 +1,42 @@
+.ya-jsox-guide .y-dai{grid-template-columns:4fr 7fr;grid-template-areas:"a c" "b c" "d d"}
+.ya-jsox-guide .d{grid-area:d;display:grid;grid-template-columns:4fr 3fr 4fr;gap:var(--y12) var(--y6);align-items:center;padding-top:var(--y15);border-top:1px solid var(--sen)}.ya-jsox-guide .d>*{margin:0}
+.ya-jsox-guide .a{grid-area:a;grid-template-columns:1fr}.ya-jsox-guide .b{grid-area:b}.ya-jsox-guide .c{grid-area:c}
+.z-enkin{display:flex;flex-direction:column-reverse}
+.z-enkin ol{display:flex;flex-direction:column-reverse}
+.z-enkin li p{display:flex;align-items:baseline;gap:.5em;font-size:calc(var(--ji)/var(--n));line-height:1.28;white-space:nowrap}
+.z-enkin li{margin-left:calc(52%*(1 - 1/var(--n)))}
+.z-enkin small{font:400 var(--ji7)/1 var(--gos);color:#36434f}
+.z-enkin ol:first-of-type p{gap:14px}
+.z-enkin strong{font-weight:400;font-family:var(--min);font-feature-settings:"palt";text-shadow:0 1px 0 rgba(255,253,246,.85),0 -1px 1px rgba(52,44,30,.2)}
+.z-enkin li p>span{font-size:var(--ji7);color:#36434f}
+.z-enkin .soto-gawa{order:-1;padding:var(--y30) 0 0 2em;border-top:1px dashed var(--waku-kage);font-size:var(--ji7);color:#36434f}
+@media (max-width:900px){.ya-jsox-guide .y-dai{grid-template-columns:1fr;grid-template-areas:"a" "b" "c" "d"}.ya-jsox-guide .d{grid-template-columns:1fr}}
+@media (max-width:640px){.ya-jsox-guide .y-dai>.c{order:4}.z-enkin li{margin-left:calc(40%*(1 - 1/var(--n)))}.z-enkin li p{font-size:max(13.2px,calc(var(--ji)/var(--n)));white-space:normal;flex-wrap:wrap;gap:0 .5em;line-height:1.2}.z-enkin ol:first-of-type small{width:100%}.z-enkin li p>span{display:none}}
+/* 経営者 → 報告書 → 監査人：2本の岸を、1枚の紙が渡る */
+.nagare3 .b-dan{display:grid;grid-template-columns:5fr 4fr 5fr;align-items:start;border-top:3px solid var(--yama)}
+.nagare3 .b-dan>li,.nagare3 .b-dan>li:last-child{border:0;padding:var(--y12) var(--y6) 0 0}
+.nagare3 .b-dan>li:nth-child(2){margin-top:calc(var(--y10)*-1);padding:var(--y12) var(--y12) var(--y15);background:var(--kami);box-shadow:0 0 0 .5px rgba(60,50,34,.4),-10px 14px 20px -12px rgba(38,46,56,.45)}
+.nagare3 .b-dan>li:nth-child(3){padding:var(--y12) 0 0 var(--y6)}
+.nagare3 .b-dan .k-dai{font:400 var(--ji4)/1.5 var(--min);font-feature-settings:"palt";display:block}
+.nagare3 .b-dan .k-fuda{font-size:var(--ji7)}
+/* 6段階：近いほど大きい */
+.rokudan .b-dan summary{align-items:baseline}
+.rokudan .b-dan .k-dai{font:400 calc(var(--ji)/2)/1.35 var(--min);font-feature-settings:"palt"}
+.rokudan .b-dan .k-no{font:400 var(--ji7)/1 var(--gos);color:var(--sumi-2)}
+.rokudan .b-dan summary::before{align-self:center}
+.rokudan .b-kumi~.b-kumi~.b-kumi+ol .k-dai{font-size:var(--ji4)}
+.rokudan .b-kumi~.b-kumi+ol .k-dai{font-size:var(--ji3)}
+/* 是正の期限：期末日と提出日の柱の間を、線が進む */
+.dg-zesei .dg-ire{display:grid;gap:var(--y12)}.dg-zesei .dg-ire>*{margin:0}
+.zs{position:relative;height:var(--y1)}
+.zs::before{content:"";position:absolute;left:0;right:0;bottom:44px;height:1.5px;background:var(--sen)}
+.zs p{position:absolute;margin:0;padding:0 0 0 10px;font-size:var(--ji7);line-height:1.5;color:var(--sumi-2);white-space:nowrap;border-left:3px solid var(--yama)}
+.zs p b{display:block;font:400 var(--ji5)/1.35 var(--min);color:var(--sumi)}
+.zs-k{left:var(--k);top:0;bottom:44px}.zs-t{left:var(--e);top:64px;bottom:44px;border-left-style:dashed!important}
+.zs-z{left:var(--z);bottom:-4px;height:52px;padding-top:4px!important;border-left-color:transparent!important;transition:left var(--t2) var(--shizuka)}
+.zs-z b{display:inline!important;margin-right:.5em;color:var(--yama)!important}
+.zs-sen{position:absolute;left:0;bottom:40px;width:var(--z);height:9px;background:var(--yama);transition:width var(--t2) var(--shizuka)}
+.zs[data-t="1"] .zs-sen{background:linear-gradient(90deg,var(--yama) var(--ki,50%),transparent 0),repeating-linear-gradient(90deg,var(--yama) 0 12px,transparent 12px 18px)}
+.zs[data-t="2"] .zs-sen{background:linear-gradient(90deg,var(--yama) var(--ki,50%),transparent 0),repeating-linear-gradient(90deg,var(--yama-2) 0 5px,transparent 5px 14px)}
+@media (max-width:900px){.nagare3 .b-dan{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--yama)}.nagare3 .b-dan>li,.nagare3 .b-dan>li:nth-child(3){padding:var(--y15) 0 var(--y15) var(--y12)}.nagare3 .b-dan>li:nth-child(2){margin:0 0 0 calc(var(--y15)*-1);padding:var(--y15) var(--y12)}}
+@media (max-width:640px){.rokudan .b-dan .k-dai{font-size:var(--ji3)}.rokudan .b-kumi~.b-kumi+ol .k-dai{font-size:calc(var(--ji)/2.7)}.rokudan .b-kumi~.b-kumi~.b-kumi+ol .k-dai{font-size:var(--ji5)}.zs p b{font-size:var(--ji6)}.zs-t{left:auto;right:0;padding:0 8px 0 0!important;border-left:0!important;border-right:3px dashed var(--yama);text-align:right}}

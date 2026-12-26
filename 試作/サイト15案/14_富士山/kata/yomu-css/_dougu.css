@@ -1,0 +1,35 @@
+/* ── 道具 ── 棚の上で、選ぶ・書く。結果は紙に */
+.dg .naka{display:grid;grid-template-columns:5fr 7fr;gap:var(--y8) var(--y4);align-items:start}
+.dg{padding-block:var(--y3)}
+.dg-atama{grid-column:1/-1}
+.dg-dai{font:400 var(--ji2)/1.35 var(--min);font-feature-settings:"palt";text-shadow:0 1px 0 rgba(255,253,246,.85),0 -1px 1px rgba(52,44,30,.2)}
+.dg-soe{margin-top:var(--y20);color:#36434f}
+.dg-ire>*+*,.dg-ire>.er+.er{margin-top:var(--y10)}
+.dg-kami{padding:var(--y8) var(--y6) var(--y8)}
+.dg-bun{margin-top:var(--y10);padding-top:var(--y12);border-top:1px solid var(--sen);font:400 var(--ji5)/1.75 var(--min);font-feature-settings:"palt"}
+.dg-bun span{display:block}
+.dg-bun span+span{margin-top:.4em}
+.dg-okuru{display:flex;flex-wrap:wrap;gap:var(--y15);margin-top:var(--y10)}
+.dg-okuru .oshi{min-height:48px;padding:0 var(--y10);font-size:15px}
+.dg-chu{grid-column:1/-1;color:#36434f}
+html:not(.js) .y-js,html:not(.js) .dg-ire{display:none}
+html:not(.js) .dg .naka{grid-template-columns:1fr}
+/* 日付と文字の欄 */
+.dn{display:block}
+.dn>span{display:block;font-size:var(--ji7);line-height:1.6;color:#36434f}
+.dn input,.dn select{display:block;width:100%;min-width:0;min-height:48px;margin-top:4px;padding:0 var(--y20);font:500 var(--ji6)/1.4 var(--gos);color:var(--sumi);background:var(--kami);border:0;border-bottom:1.5px solid var(--yama);border-radius:0;box-shadow:0 0 0 .5px rgba(60,50,34,.35)}
+.dn select{cursor:pointer}
+.dn input:focus-visible,.dn select:focus-visible{outline:2px solid var(--yama);outline-offset:3px}
+.er{border:0;padding:0;margin:0;min-width:0}
+.er legend{padding:0;font-weight:500}
+.er-n{display:flex;flex-wrap:wrap;gap:var(--y30);margin-top:var(--y30)}
+.er label{position:relative;display:inline-flex}
+.er input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.er label>span{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:46px;padding:0 var(--y15);font-size:15px;line-height:1.4;color:var(--yama);background:linear-gradient(var(--yama),#54718a) 0 100%/100% 0 no-repeat,var(--kami);border-radius:6px;box-shadow:0 0 0 1px var(--sen);transition:background-size calc(var(--t2)/2) var(--shizuka),color calc(var(--t2)/3),transform calc(var(--t2)/2) var(--shizuka)}
+.er input:checked+span{background-size:100% 100%,auto;color:var(--kami)}
+@media (hover:hover){.er label:hover input:not(:checked)+span{background-size:100% 4px,auto}}
+.er input:active+span{transform:translate(-1px,2px);transition-duration:var(--t1)}
+.er input:focus-visible+span{outline:2px solid var(--yama);outline-offset:3px}
+
+@media (max-width:900px){.dg .naka{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.dg-dai{font-size:var(--ji3);line-height:1.5}.dg-kami{padding:var(--y8) var(--y12)}.dg-okuru .oshi{flex:1;white-space:nowrap}}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Accounting by Design. ｜ 佐藤健司公認会計士事務所 試作</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#fafaf8;color:#252623;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;--m:12vw}body.dark{background:#191b1b;color:#e8e8e2}
+header{position:absolute;z-index:3;top:5svh;inset-inline:6%;display:flex;justify-content:space-between;align-items:center}
+a,button{color:inherit;background:none;border:none;cursor:pointer;text-decoration:none;font:inherit;padding:0}
+header,footer,small,button{font-size:12px;letter-spacing:.1em}header b{font:22px Georgia,serif;letter-spacing:-1px;margin-right:20px}nav{display:flex;gap:2em;align-items:center}
+#mode{font:18px serif}section{height:100svh;position:relative;overflow:hidden}
+#intro{position:absolute;inset:0}article{position:absolute;left:21%;top:44%;transform:translateY(-50%)}
+h1{font:400 4.35vw 'Times New Roman',serif;letter-spacing:-.036em;margin:0;white-space:nowrap}
+p{font-size:clamp(12px,1.08vw,16px);letter-spacing:.19em;margin:2em 0 0;line-height:2}
+aside{position:absolute;right:10%;top:30%;writing-mode:vertical-rl;font-size:12px;letter-spacing:.4em}
+small{position:absolute;bottom:7%;left:6%;line-height:2}
+#play{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);font:10px Arial;letter-spacing:.24em;padding:10px}
+#play:after{content:"";display:block;width:1px;height:40px;background:currentColor;margin:14px auto 0;opacity:.45}
+#list{margin-inline:var(--m);padding-top:15svh;height:100svh}
+h2{font:400 min(3.25vw,6svh)/1.65 "Yu Mincho",serif;letter-spacing:.14em;margin:0}
+h3{font:13px serif;letter-spacing:.2em}
+details{border-top:1px solid #8886;padding:2em 0}summary{cursor:pointer}summary span{margin-right:2em;font:12px Arial}footer{padding:8vh var(--m)}
+canvas{position:absolute;inset:0;pointer-events:none}
+.live main{height:465svh}.live section{position:sticky;top:0}
+.live #list{position:absolute;inset:0;padding:0}
+.live h2,.live .meaning,.live h3,.live details{position:absolute;left:0;right:0}
+.live h2{top:15%}.live h3{top:42%;margin:0}
+.live details{top:49%;height:11%;border:0;padding:0}.live details+details{top:60%}.live details:last-child{top:71%}
+.live summary{height:100%;display:flex;align-items:center;font-size:clamp(16px,1.7vw,26px);letter-spacing:.09em}
+.live summary:after{content:"＋";margin-left:auto;font:16px serif}
+.live details[open] summary:after{content:"−"}
+.live details p{position:fixed;top:84svh;left:var(--m);right:var(--m);font-size:13px;letter-spacing:.06em;margin:0}
+@media(max-width:720px){
+body{--m:8vw}header b{display:block;margin:0 0 6px}header{font-size:10px}nav{gap:1em}
+article{left:10%}h1{font-size:8.1vw}p{font-size:11px;letter-spacing:.1em}aside{top:62%}
+h2{font-size:min(6.55vw,5svh)}small{font-size:10px}
+}
+#list h2{font:400 min(4.35vw,9svh)/1.12 "Times New Roman",serif;letter-spacing:-.036em}
+.live #list h2{top:18%}
+.live .meaning{top:31%;margin:0}
+@media(max-width:720px){#list h2{font-size:min(7.7vw,8svh)}.meaning{letter-spacing:.08em;font-size:clamp(11px,3vw,14px)}}
+</style>
+<header><div><b>Kenji Sato</b>佐藤健司公認会計士事務所</div><nav><a href="#list" id="skip">業務内容</a><a href="#contact">ご相談</a><button id="mode" aria-label="明暗切替">◐</button></nav></header>
+<main><section>
+<div id="intro"><article><h1>Accounting by Design<span id="period">.</span></h1></article><aside>京都</aside><small>公認会計士・税理士<br>佐藤健司</small></div>
+<canvas aria-hidden="true"></canvas><button id="play" hidden>SCROLL</button>
+<div id="list" tabindex="-1"><h2>Freedom through Clarity.</h2><p class="meaning">情報を整理すると、もっと自由になれる。</p><h3>実務支援</h3>
+<details name="work"><summary><span>01</span>決算・開示支援</summary><p>決算作業の一部を担い、判断の根拠を残します。</p></details>
+<details name="work"><summary><span>02</span>内部統制・J-SOX</summary><p>実際の業務の流れと、リスクを整理します。</p></details>
+<details name="work"><summary><span>03</span>IPO準備支援</summary><p>上場審査から逆算し、課題と期限を整理します。</p></details>
+</div></section></main>
+<footer id="contact">ご相談　　<a href="https://www.kenji-sato.jp/">現行サイトへ ↗</a></footer>
+<script>
+const $=q=>document.querySelector(q), c=$('canvas'),g=c.getContext('2d'),body=document.body
+let W,H,L,anim
+$('#mode').onclick=()=>{body.classList.toggle('dark');if(body.classList.contains('live'))draw()}
+const clamp=x=>Math.min(1,Math.max(0,x)), mix=(a,b,t)=>a+(b-a)*t
+function ease(x){x=clamp(x);return x*x*(3-2*x)}
+function rotate(v,a,b,t){
+ const s=Math.sin(t),r=Math.cos(t),u=v[a]
+ v[a]=u*r-v[b]*s;v[b]=u*s+v[b]*r
+}
+function line(a,b,o){
+ g.globalAlpha=clamp(o);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()
+}
+function draw(){
+ const p=clamp(scrollY/L), f=(a,b)=>ease((p-a)/(b-a))
+ const rc=$('#period').getBoundingClientRect(),rs=c.getBoundingClientRect()
+ const X=mix(rc.left+rc.width*.54,W/2,f(0,.14)),Y=mix(rc.top-rs.top+rc.height*.78,H/2,f(0,.14))
+ $('#period').style.opacity=p>0?0:1
+ $('#intro').style.opacity=1-f(0,.105)
+ $('#play').hidden=p>.06
+ $('#list').inert=p<.955
+ Array.from($('#list').children).forEach((e,i)=>e.style.opacity=f(.88+i*.014,.929+i*.014))
+ g.clearRect(0,0,W,H);g.fillStyle=g.strokeStyle=getComputedStyle(body).color;g.lineWidth=.8
+ if(!p)return
+ const R=Math.min(.235*W,.18*H)
+ const sizes=[f(.095,.20),f(.19,.285),f(.28,.395),f(.39,.50)]
+ if(p<.13){
+  g.globalAlpha=1-f(.095,.13);g.beginPath();g.arc(X,Y,Math.max(2,rc.width*.17),0,2*Math.PI);g.fill()
+ }
+ const spin=f(.455,.645)*Math.PI, tilt=sizes[2]*(1-f(.57,.695)),camera=.98*f(.635,.816)
+ const vertices=Array.from({length:16},(_,i)=>{
+  const v=sizes.map((size,k)=>size*(i&(1<<k)?1:-1))
+  rotate(v,0,3,spin);rotate(v,1,3,.32*Math.sin(spin));rotate(v,2,3,-.23*Math.sin(spin))
+  rotate(v,0,2,.50*tilt);rotate(v,1,2,-.285*tilt)
+  return [v[0]*R,v[1]*R,1-camera-.245*v[3]-.145*v[2]]
+ })
+ const project=([x,y,d])=>[X+x/d,Y+y/d], rows=[]
+ for(let i=0;i<16;i++)for(let k=0;k<4;k++){
+  if(i&(1<<k)||!sizes[k])continue
+  let a=vertices[i],b=vertices[i|(1<<k)]
+  if(a[2]<b[2])[a,b]=[b,a]
+  if(a[2]<.01)continue
+  if(b[2]<.01)b=a.map((v,n)=>mix(v,b[n],(a[2]-.01)/(a[2]-b[2])))
+  let opacity=.78-.32*Math.min(1.6,(a[2]+b[2])/2)
+  for(let j=0;j<4;j++)if(i&(1<<j))opacity*=sizes[j]
+  let A=project(a),B=project(b)
+  if(k===0&&(i&8)&&p>.78)rows.push([A,B,opacity])
+  else line(A,B,opacity*(1-f(.76,.875)))
+ }
+ rows.sort((a,b)=>a[0][1]-b[0][1])
+ const box=$('#list').getBoundingClientRect()
+ rows.forEach(([a,b,o],n)=>{
+  const t=f(.795+n*.003,.914+n*.003),y=mix(a[1],H*(.49+.11*n),t)
+  line([mix(Math.min(a[0],b[0]),box.left,t),y],[mix(Math.max(a[0],b[0]),box.right,t),y],mix(o,.27,t))
+ })
+ for(const x of [box.left,box.right])line([x,.08*H],[x,.92*H],.15*f(.81,.87)*(1-f(.92,.98)))
+}
+function resize(){
+ W=c.width=$('section').clientWidth;H=c.height=$('section').clientHeight
+ const d=Math.min(2,devicePixelRatio);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';g.setTransform(d,0,0,d,0,0)
+ L=$('main').offsetHeight-H;draw()
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ body.classList.add('live');resize()
+ addEventListener('scroll',draw,{passive:true});addEventListener('resize',resize);document.fonts.ready.then(resize)
+ const stop=()=>cancelAnimationFrame(anim)
+ for(const name of ['wheel','touchstart','pointerdown','keydown'])addEventListener(name,stop,{passive:true})
+ $('#skip').onclick=e=>{e.preventDefault();stop();scrollTo(0,L);draw();$('#list').focus({preventScroll:true})}
+ $('#play').onclick=()=>{
+  stop();let start=performance.now(),from=scrollY
+  function step(now){
+   const t=clamp((now-start)/14500)
+   scrollTo(0,mix(from,L,t));if(t<1)anim=requestAnimationFrame(step)
+  }
+  anim=requestAnimationFrame(step)
+ }
+}
+</script></html>

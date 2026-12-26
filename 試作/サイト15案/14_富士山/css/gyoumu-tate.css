@@ -1,0 +1,15 @@
+/* 進め方の3段を、上から下へ並べる型。左に窓、右に中身 */
+.ng-tate .ng{display:block;border-top:1px solid var(--sen)}
+.ng-tate .ng>li{display:grid;grid-template-columns:4fr 4fr 8fr;gap:0 var(--y6);align-items:center;padding:var(--y12) 0;border-bottom:1px solid var(--sen)}
+.ng-tate .ko{height:calc(26px + 150px/var(--k));margin:5px}
+.ng-tate .ng .b-dl{margin:0}
+.ng-tate .ng .b-dl>div{grid-template-columns:10.4em 1fr;padding:9px 0;border-color:var(--sen-usui)}
+.ng-tate .ng .b-dl>div:first-child{border-top:0}
+.ng-tate .ng .b-dl>div:last-child{border-bottom:0}
+.ng-tate .ng .b-dl dt{line-height:1.95}
+@media (max-width:640px){
+  .ng-tate .ng>li{display:grid;grid-template-columns:104px 1fr;gap:0 var(--y12);align-items:start;padding:var(--y12) 0;border:0;border-top:1px solid var(--sen-usui)}
+  .ng-tate .ko{grid-column:1;grid-row:1/9;align-self:start;height:calc(132px/var(--k));margin:5px!important}
+  .ng-tate .ng .b-dl{margin-top:var(--y20)}
+  .ng-tate .ng .b-dl>div{grid-template-columns:1fr;padding:8px 0}
+}

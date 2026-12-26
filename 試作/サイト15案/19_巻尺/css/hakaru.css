@@ -1,0 +1,39 @@
+/* 5つの爪の道具（js/hakaru.js と組）。1目＝1日。名前の段・数字・鋼・日付の段が、全部おなじ 0 から始まる
+   置く所は緑の面だけ。<div class="hr-men midori">…題と文…<div class="hr">…</div></div> */
+.hr-men{padding:calc(var(--ma)*5) 0 calc(var(--ma)*6) calc(var(--zero)*var(--hi));overflow-x:clip}
+.m .hr-men{position:relative;left:calc(var(--zero)*var(--hi)*-1);width:100vw}          /* 記事の列の中から、左右いっぱいに出す */
+.hr{--zero:0;--ue:30px;--dan:44px;--haba:9;--su:6;position:relative}
+.hr-dai{padding-right:20px;font-size:36px;line-height:calc(var(--ma)*4);font-weight:600;font-feature-settings:"palt"} .hr-dai strong,.hr-dai b{display:inline-block} .hr-dai b{font-variant-numeric:tabular-nums}
+.hr-kaeru{display:flex;flex-wrap:wrap;gap:0 calc(var(--ma)*1.5);align-items:baseline;margin-top:calc(var(--ma)*.5);padding-right:20px;font-size:18px;line-height:calc(var(--ma)*2.5)} .hr-kaeru span{font-size:15px;color:var(--midori-u)} .hr-kaeru b{font-weight:600;word-break:auto-phrase;--bun:1}
+.hr-zu{position:relative;margin-top:calc(var(--ma)*2.5)}
+/* 上：4つの原因。名前は、その間が始まる所から引き出す */
+.hr-ue{position:relative;height:calc(var(--ue)*4)} .hr-g{position:absolute;left:0;top:calc(var(--i)*var(--ue));display:flex;align-items:baseline;gap:10px;padding-left:10px;white-space:nowrap;font-size:15px;line-height:var(--ue);color:var(--midori-u);transform:translateX(calc(var(--a)*var(--hi)))}
+.hr-g>*{transform:translateX(var(--zure,0px))} .hr-g dd{display:flex;gap:8px} .hr-g small{font-size:13px}
+.hr-g::before{content:"";position:absolute;left:0;top:9px;width:1px;height:calc((4 - var(--i))*var(--ue) - 9px + 6px + var(--su)*var(--hi) + var(--hi));background:var(--midori-u);opacity:.55} .hr-g::after{content:"";position:absolute;left:0;top:14px;width:7px;height:1px;background:var(--midori-u);opacity:.7}
+.hr-g[data-naga]{font-size:20px;font-weight:600;color:#fff} .hr-g[data-naga]::before,.hr-g[data-naga]::after{opacity:1;background:#fff} .hr-g[data-naga]::before{width:2px} .hr-g[data-naga]::after{height:2px}
+/* まん中：数字の幅は、その日数の長さ */
+.hr-su{position:relative;height:calc(var(--su)*var(--hi));margin:6px 0 calc(var(--hi)*1.5)} .hr-s{position:absolute;left:0;top:0;transform:translateX(calc(var(--a)*var(--hi)))} .hr-s .hk-su{margin:0 0 0 3px;width:calc(var(--n)*var(--hi) - 6px);height:calc(var(--su)*var(--hi))} .hr-s:not([data-naga]) .hk-shiro{opacity:.34}      /* いちばん長い所だけ、彫った字に白を入れる */
+.hr-hagane.hg{height:calc(var(--haba)*var(--hi));z-index:1} [data-hr-hatta] .hr-hagane .hg-me{visibility:hidden}
+/* 下：日付と、つまむ所。確定がいちばん上、予定日がいちばん下。爪の柄は、鋼の上まで届く */
+.hr-shita{position:relative;height:calc(var(--dan)*5 + 14px)} .hr-t{position:absolute;z-index:2;left:0;top:calc((4 - var(--i))*var(--dan) + 14px);height:var(--dan);display:flex;align-items:center;gap:10px;padding-right:10px;white-space:nowrap;font-size:16px;line-height:24px;transform:translateX(calc(var(--n)*var(--hi)));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:0}
+.hr-t::before{content:"";position:absolute;left:0;bottom:50%;height:calc((4 - var(--i))*var(--dan) + var(--dan)*.5 + 14px + var(--mae,0px));width:1px;background:linear-gradient(90deg,#fdfefc,#a3ada7)}
+.hr-t:not(.hr-z)::after{content:"";position:absolute;left:0;bottom:calc((4 - var(--i))*var(--dan) + var(--dan) + 14px - 8px + var(--mae,0px));height:calc(var(--haba)*var(--hi) + 18px);width:6px;background:linear-gradient(90deg,#10231b 0 .5px,#fdfefc .5px 1.5px,#cfd6d0 2px,#a3ada7 48%,#7c8882 74%,#5f6b65 90%,#d4dad5 94%);box-shadow:var(--kage);transition:filter var(--t-1)}
+.hr-tsumami{flex:none;width:22px;height:22px;background:linear-gradient(180deg,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 34%,rgba(8,22,15,.05) 60%,rgba(8,22,15,.34) 100%),repeating-linear-gradient(90deg,#eef1ec 0 1px,#a9b3ad 1px 2px,#66726c 2px 3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(8,22,15,.55),var(--kage);transition:transform var(--t-2) var(--e-kachi)}
+.hr-t:hover .hr-tsumami{transform:scale(1.14)} .hr-t[data-te]{cursor:grabbing;z-index:3} .hr-t[data-te] .hr-tsumami{transform:scale(.9)} .hr-t[data-te]::after{filter:brightness(1.12)}
+.hr-t>:is(.hr-na,.hr-h){transform:translateX(var(--zure,0px))} .hr-na{font-weight:600} .hr-h{font-variant-numeric:tabular-nums;color:#dde6df}
+.hr-z{cursor:default;padding-left:12px} .hr-z input{height:44px;padding:0 4px;border:0;border-bottom:1px solid var(--midori-u);border-radius:0;background:transparent;font-size:16px;font-variant-numeric:tabular-nums;color:#fff;color-scheme:dark;outline-offset:2px}
+/* 前回の鋼。細い1本が、下に並ぶ */
+.hr-mae{--haba:3;margin-top:10px;z-index:1} .hr-zu:has(.hr-mae:not([hidden])){--mae:calc(var(--hi)*3 + 10px)} .hr-mae .hg-ita{clip-path:inset(-10px 100% -30px 0)} .hr-mae[data-deta] .hg-ita{clip-path:inset(-10px -10px -30px 0);transition:clip-path .62s var(--e-nobi)} .hr-mk{position:absolute;z-index:1;left:0;top:0;bottom:0;width:2px;background:var(--sumi);transform:translateX(calc(var(--n)*var(--hi)))}
+.hr-mae-na{position:absolute;z-index:1;left:10px;top:0;font-size:14px;font-weight:600;line-height:calc(var(--haba)*var(--hi));white-space:nowrap;color:var(--sumi);transform:translateX(calc(var(--n)*var(--hi)))}
+/* 結果 */
+.hr-kekka{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--ma)*1.5) calc(var(--ma)*4);margin-top:calc(var(--ma)*2);padding-right:20px;font-size:18px;line-height:calc(var(--ma)*2.5)} .hr-kei b{display:inline-block;font-weight:600}
+.hr-osu{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ma) calc(var(--ma)*2)} .hr-osu button{min-height:44px;padding:8px calc(var(--ma)*1.5);border:1px solid var(--midori-u);border-radius:0;background:none;font-size:15px;line-height:24px;cursor:pointer;transition:background-color var(--t-1),color var(--t-1)} .hr-osu button:hover{background:var(--hagane);color:var(--sumi)} .hr-osu button:active{background:#cfd6d0} .hr-soudan{display:inline-block;padding:9px 0;font-size:15px;line-height:26px}
+.hr-rei{margin-top:calc(var(--ma)*2);padding-right:20px;font-size:14px;line-height:calc(var(--ma)*2);color:var(--midori-u)}
+/* 開くまでの段：鋼が掛かるまで、爪と名前を出さない */
+:is([data-hr-dan=hiki]) :is(.hr-t:not(.hr-z),.hr-g,.hr-s){visibility:hidden!important}
+.hr .hk-soko{fill:#04150f}
+@media (max-width:767px){
+  .hr-men{padding:56px 0 48px 20px} .hr{--ue:28px;--haba:8;--su:6} .hr-dai{font-size:23px;line-height:36px} .hr-g{font-size:14px;gap:8px;padding-left:8px} .hr-g[data-naga]{font-size:17px} .hr-t{font-size:15px;gap:8px}
+  .hr-kekka{font-size:16px;line-height:26px} .hr-kaeru{display:block;margin-top:8px;font-size:16px;line-height:28px} .hr-kaeru span{display:block;font-size:14px;line-height:22px} .hr-zu{margin-top:22px}
+}
+@media print{.hr{break-inside:avoid} .hr-men{padding:4mm 0;width:auto!important;left:0!important} .hr-osu,.hr-rei{display:none} .hr,.hr *{color:#000!important} .hr-t::before,.hr-t::after,.hr-g::before,.hr-g::after{background:#000!important;box-shadow:none!important} [data-hr-hatta] .hr-hagane .hg-me{visibility:visible} .hr-tsumami{display:none} .hr{--ue:5mm;--dan:6mm}}

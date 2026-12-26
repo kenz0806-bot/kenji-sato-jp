@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>佐藤健司公認会計士事務所｜底まで、たどれる。</title>
+<meta name="claude:search" content="京都の公認会計士・税理士 佐藤健司の事務所のトップページ。巨大な立体の数字「1,284」の穴へスクロールで潜り、内訳・倉庫・現物・期限と階をくぐって、最後に数えた人へたどり着く。底からは一気に地上まで戻る。黒と白と青の、奥へ進む体験型のホームページ。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="佐藤健司公認会計士事務所がいれば、底まで、たどれる。上場企業・上場準備企業の決算・開示、内部統制・J-SOX、IPO準備、不正調査・不正対応の実務支援。京都の公認会計士・税理士 佐藤健司。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@11,900&family=Kaisei+Tokumin:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// 立体で見せられる端末は、用意ができるまで黒い舞台で待つ（失敗しても4秒で普通に表示）
+if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('wait');
+  setTimeout(function () { document.documentElement.classList.remove('wait'); }, 4000);
+}
+</script>
+</head>
+<body data-tone="dark">
+<a class="skip" href="#works">本文へ</a>
+
+<!-- 立体の舞台。文字はすべて下の本文にある -->
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="name" href="#top">佐藤健司<span>公認会計士事務所</span></a>
+  <a class="soku" href="#contact">お問い合わせ</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+  <nav id="gnav" aria-label="サイト内">
+    <a href="https://www.kenji-sato.jp/services.html" target="_blank" rel="noopener">業務内容</a>
+    <a href="https://www.kenji-sato.jp/about.html" target="_blank" rel="noopener">事務所について</a>
+    <a href="https://www.kenji-sato.jp/journal.html" target="_blank" rel="noopener">代表ノート</a>
+    <a href="https://www.kenji-sato.jp/auditor.html" target="_blank" rel="noopener">社外監査役</a>
+    <a class="ask" href="#contact">お問い合わせ</a>
+  </nav>
+</header>
+
+<!-- 深さの目盛り。押すと、その階まで穴をくぐって進む -->
+<nav class="gauge" aria-label="深さ">
+  <a href="#top">地上</a><a href="#works">内訳</a><a href="#f2">倉庫</a><a href="#f3">現物</a><a href="#f4">期限</a><a href="#about">人</a>
+  <i aria-hidden="true"></i>
+</nav>
+
+<main>
+  <section class="floor" id="top" data-floor="0" data-tone="dark">
+    <b class="fallnum" aria-hidden="true">1,284</b>
+    <small class="fallnote" aria-hidden="true">棚卸資産（百万円）　数字は架空の例です</small>
+    <div class="text">
+      <h1><span class="lead">佐藤健司<wbr>公認会計士事務所が<wbr>いれば、</span><span class="ans"><span>底まで、</span><span>たどれる。</span></span></h1>
+      <div class="who">
+        <p><span>上場企業・上場準備企業の</span><span>決算・開示、</span><span>内部統制・J-SOX、</span><span>IPO準備、</span><span>不正調査・不正対応の</span><span>実務支援。</span></p>
+        <p class="meta">京都　公認会計士・税理士　佐藤 健司</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="floor" id="works" data-floor="1" data-tone="light">
+    <b class="fallnum" aria-hidden="true">406</b>
+    <div class="text">
+      <h2>決算・開示支援</h2>
+      <p class="q"><span>この <b>1,284</b> は、</span><span>どこから来たか。</span></p>
+      <dl>
+        <div><dt>いま</dt><dd>担当者に聞かないと、分からない。</dd></div>
+        <div><dt>担うこと</dt><dd>決算作業の一部を担い、判断の根拠を残す。</dd></div>
+        <div class="goal"><dt>目指す状態</dt><dd><span>担当が替わっても、</span><span>説明できる。</span></dd></div>
+      </dl>
+      <a class="more" href="https://www.kenji-sato.jp/closing-improvement.html" target="_blank" rel="noopener"><span>決算・開示支援を</span>詳しく見る</a>
+    </div>
+  </section>
+
+  <section class="floor" id="f2" data-floor="2" data-tone="dark">
+    <b class="fallnum" aria-hidden="true">196</b>
+    <div class="text">
+      <h2>内部統制・J-SOX</h2>
+      <p class="q"><span><b>406</b> を、誰が、</span><span>いつ確かめたか。</span></p>
+      <dl>
+        <div><dt>いま</dt><dd>評価の作業まで、手が回らない。</dd></div>
+        <div><dt>担うこと</dt><dd>文書化と評価作業の<wbr>一部を担う。</dd></div>
+        <div class="goal"><dt>目指す状態</dt><dd><span>記録と手順が、</span><span>翌期も社内で使える。</span></dd></div>
+      </dl>
+      <a class="more" href="https://www.kenji-sato.jp/jsox-ipo.html" target="_blank" rel="noopener"><span>内部統制・J-SOXを</span>詳しく見る</a>
+    </div>
+  </section>
+
+  <section class="floor" id="f3" data-floor="3" data-tone="blue">
+    <b class="fallnum" aria-hidden="true">8</b>
+    <div class="text">
+      <h2>不正調査・不正対応</h2>
+      <p class="q"><span>帳簿は <b>196</b>。</span><span>数えたら <b>188</b>。</span></p>
+      <dl>
+        <div><dt>いま</dt><dd>どこまで調べるか、迷っている。</dd></div>
+        <div><dt>担うこと</dt><dd>疑いと、確認できた事実を分ける。</dd></div>
+        <div class="goal"><dt>目指す状態</dt><dd><span>事実と再発防止策を、</span><span>説明できる。</span></dd></div>
+      </dl>
+      <a class="more" href="https://www.kenji-sato.jp/fraud-investigation.html" target="_blank" rel="noopener"><span>不正調査・不正対応を</span>詳しく見る</a>
+    </div>
+  </section>
+
+  <section class="floor" id="f4" data-floor="4" data-tone="dark">
+    <b class="fallnum" aria-hidden="true">60</b>
+    <div class="text">
+      <h2>IPO準備支援</h2>
+      <p class="q"><span>この <b>8</b> を、</span><span>いつまでに直すか。</span></p>
+      <dl>
+        <div><dt>いま</dt><dd>何から始めるか、決めかねている。</dd></div>
+        <div><dt>担うこと</dt><dd>上場審査から逆算し、課題を整理する。</dd></div>
+        <div class="goal"><dt>目指す状態</dt><dd><span>正確な情報を、</span><span>適時に開示できる。</span></dd></div>
+      </dl>
+      <a class="more" href="https://www.kenji-sato.jp/ipo-preparation.html" target="_blank" rel="noopener"><span>IPO準備支援を</span>詳しく見る</a>
+    </div>
+  </section>
+
+  <section class="floor person" id="about" data-floor="5" data-tone="light">
+    <div class="text">
+      <h2><span>数えたのは、</span><span>人です。</span></h2>
+      <img src="profile.jpg" width="480" height="640" alt="代表の佐藤健司">
+      <div class="bio">
+        <p class="say"><span>困りごとが</span><span><span>「助かった」に</span><span>変わる瞬間が、</span></span><span><span>この仕事で</span><span>いちばんの喜びです。</span></span></p>
+        <p class="nm">佐藤 健司<small><span>さとう けんじ　</span><span>公認会計士・税理士</span></small></p>
+        <p class="cv"><span class="w"><span class="nw">PwC Japan有限責任監査法人</span>に約9年。</span><span class="w">上場企業の財務諸表監査と</span><span class="w"><span class="nw">内部統制監査（J-SOX）</span>を</span><span class="w">統括主査として担当。</span></p>
+        <a class="more" href="https://www.kenji-sato.jp/about.html#profile" target="_blank" rel="noopener">代表プロフィールを見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="floor" id="surface" data-floor="6" data-tone="dark">
+    <b class="fallnum" aria-hidden="true">1,284</b>
+    <div class="text">
+      <h2><span>底まで見たから、</span><span>上まで説明できる。</span></h2>
+      <p><span class="w">監査法人や取締役会に</span><span class="w">説明するとき、</span><span class="w">どの資料のどこを見て</span><span class="w">判断したかを</span><span class="w">たどれるようにします。</span></p>
+    </div>
+  </section>
+
+  <div class="paper">
+    <section class="others" id="others">
+      <h2>そのほかの支援</h2>
+      <ul>
+        <li>連結決算</li>
+        <li>新会計基準対応<small>新リース会計基準など</small></li>
+        <li>内部監査の外部委託</li>
+        <li>社外CFO<small>中小企業の方も</small></li>
+        <li>AUP業務<small>合意された手続</small></li>
+        <li>AI・ITの活用</li>
+      </ul>
+      <a class="more" href="https://www.kenji-sato.jp/services.html#other" target="_blank" rel="noopener">そのほかの支援を見る</a>
+    </section>
+
+    <section class="auditor" id="auditor">
+      <h2>社外監査役</h2>
+      <div>
+        <p class="q"><span>会計と内部統制の経験を、</span><span>取締役会・監査役会で。</span></p>
+        <p><span class="w">上場企業・上場準備企業の</span><span class="w">社外監査役について、</span><span class="w">就任のご相談を承ります。</span></p>
+        <a class="more" href="https://www.kenji-sato.jp/auditor.html" target="_blank" rel="noopener">社外監査役について</a>
+      </div>
+    </section>
+
+    <section class="flow" id="flow">
+      <h2>進め方</h2>
+      <ol>
+        <li>
+          <h3>初回のご相談</h3>
+          <p class="big"><span class="min"><b>30</b><i>〜</i><b>60</b><i>分</i></span><span class="on">オンライン</span></p>
+          <p><span class="w">いまの状況を、</span><span class="w">正確な言葉にして</span><span class="w">お返しします。</span><span class="w">費用は</span><span class="w">いただいておりません。</span></p>
+        </li>
+        <li>
+          <h3>ご提案</h3>
+          <p><span class="w">お引き受けする</span><span class="w">範囲と成果物、</span><span class="w">期間、進め方、</span><span class="w">報酬を</span><span class="w">お伝えします。</span></p>
+        </li>
+        <li>
+          <h3><span class="w">ご了承の後に</span><span class="w">着手</span></h3>
+          <p><span class="w">分担、期限、</span><span class="w">確認の手順を</span><span class="w">決めます。</span><span class="w">社内で使い続けられる</span><span class="w">書式と手順を</span><span class="w">残します。</span></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="notes" id="notes">
+      <h2>代表ノート</h2>
+      <ul>
+        <li><a href="https://www.kenji-sato.jp/close-faster.html" target="_blank" rel="noopener">決算早期化の進め方</a></li>
+        <li><a href="https://www.kenji-sato.jp/jsox-guide.html" target="_blank" rel="noopener">J-SOX対応の進め方</a></li>
+        <li><a href="https://www.kenji-sato.jp/ipo-internal-control.html" target="_blank" rel="noopener">上場準備の内部統制は、<wbr>どこから始めるか</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- 書いた言葉が、奥の黒い壁に刻まれる -->
+  <section class="contact" id="contact">
+    <h2><span class="w">まずは、お話を</span><span class="w">聞かせてください。</span></h2>
+    <form id="ask">
+      <label for="rest">佐藤健司<wbr>公認会計士事務所が<wbr>いれば、</label>
+      <input id="rest" name="rest" type="text" maxlength="28" autocomplete="off" enterkeyhint="done" placeholder="続きを、お聞かせください。" aria-describedby="askmemo">
+      <a class="btn" href="https://www.kenji-sato.jp/contact.html#form" target="_blank" rel="noopener">この一文で相談する</a>
+    </form>
+    <p id="askmemo"><span class="w">一文でも構いません。</span><span class="w">初回のご相談は</span><span class="w">30〜60分・オンラインです。</span><span class="w">ここに書いた文は</span><span class="w">送信されません。</span><span class="w">次の画面の</span><span class="w">ご相談フォームに、</span><span class="w">そのままお書きください。</span></p>
+  </section>
+</main>
+
+<footer>
+  <p class="fn">佐藤健司公認会計士事務所</p>
+  <p>京都市　公認会計士登録番号 40449<span class="sl"> ／ </span><span class="w">近畿税理士会 所属</span></p>
+  <a class="up" href="#top">地上へ戻る</a>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

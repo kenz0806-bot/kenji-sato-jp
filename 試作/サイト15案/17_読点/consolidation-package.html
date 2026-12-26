@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja" data-an="17" data-p="consolidation-package" data-shurui="note">
+<head>
+<meta charset="utf-8">
+<title>連結パッケージの増減分析（閾値の決め方、金額と率の使い分け）｜佐藤健司公認会計士事務所</title>
+<meta name="claude:search" content="佐藤健司公認会計士事務所（京都）のサイトの「連結パッケージの増減分析を、どう設計するか」のページ。連結パッケージで子会社に増減の理由を書いてもらうとき、どこに閾値を置くか。金額で説明を求める範囲を決め、率で異常に気づく考え方を、残高と売上の増減を例に説明します。 生成りの紙に、深い松葉色の巨大な読点が1つ。題の2行の読点が、同じ縦の線にそろい、2行めの読点が巨大な点になっている。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="description" content="連結パッケージで子会社に増減の理由を書いてもらうとき、どこに閾値を置くか。金額で説明を求める範囲を決め、率で異常に気づく考え方を、残高と売上の増減を例に説明します。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4ED">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://www.kenji-sato.jp/consolidation-package.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="連結パッケージの増減分析（閾値の決め方、金額と率の使い分け）｜佐藤健司公認会計士事務所">
+<meta property="og:description" content="連結パッケージで子会社に増減の理由を書いてもらうとき、どこに閾値を置くか。金額で説明を求める範囲を決め、率で異常に気づく考え方を、残高と売上の増減を例に説明します。">
+<meta property="og:image" content="img/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/shirushi.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="css/kihon.css">
+<style>html,body{background:#F7F4ED}:root{color-scheme:light}o-n{display:contents!important;white-space:nowrap}a[data-ts]:is([data-pdf],[data-soto])::after{display:inline!important}</style>
+<script src="js/kyotsu.js" defer></script>
+<script src="js/ten.js" defer></script>
+<script src="js/kihon.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.kenji-sato.jp/consolidation-package.html#webpage","url":"https://www.kenji-sato.jp/consolidation-package.html","name":"連結パッケージの増減分析（閾値の決め方、金額と率の使い分け）｜佐藤健司公認会計士事務所","description":"連結パッケージで子会社に増減の理由を書いてもらうとき、どこに閾値を置くか。金額で説明を求める範囲を決め、率で異常に気づく考え方を、残高と売上の増減を例に説明します。","inLanguage":"ja","isPartOf":{"@type":"WebSite","@id":"https://www.kenji-sato.jp/#website","name":"佐藤健司公認会計士事務所","url":"https://www.kenji-sato.jp/"},"about":{"@type":"Service","@id":"https://www.kenji-sato.jp/consolidated-closing.html#service","name":"連結決算の支援","url":"https://www.kenji-sato.jp/consolidated-closing.html"},"author":{"@type":"Person","@id":"https://www.kenji-sato.jp/#kenji-sato","name":"佐藤 健司","jobTitle":"公認会計士・税理士","url":"https://www.kenji-sato.jp/about.html"},"relatedLink":["https://www.kenji-sato.jp/consolidated-closing.html#package","https://www.kenji-sato.jp/subsidiary-closing.html#s2","https://www.kenji-sato.jp/intercompany-balances.html"],"mainEntity":{"@id":"https://www.kenji-sato.jp/consolidation-package.html#article"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.kenji-sato.jp/img/consolidation-package-16x9.png","width":1200,"height":675},"dateModified":"2026-12-23T08:00:00+09:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.kenji-sato.jp/"},{"@type":"ListItem","position":2,"name":"代表ノート","item":"https://www.kenji-sato.jp/journal.html"},{"@type":"ListItem","position":3,"name":"連結パッケージの増減分析を、どう設計するか","item":"https://www.kenji-sato.jp/consolidation-package.html"}]},{"@type":"Article","@id":"https://www.kenji-sato.jp/consolidation-package.html#article","headline":"連結パッケージの増減分析を、どう設計するか","description":"連結パッケージで子会社に増減の理由を書いてもらうとき、どこに閾値を置くか。金額で説明を求める範囲を決め、率で異常に気づく考え方を、残高と売上の増減を例に説明します。","inLanguage":"ja","url":"https://www.kenji-sato.jp/consolidation-package.html","mainEntityOfPage":{"@id":"https://www.kenji-sato.jp/consolidation-package.html#webpage"},"author":{"@type":"Person","@id":"https://www.kenji-sato.jp/#kenji-sato","name":"佐藤 健司","jobTitle":"公認会計士・税理士","url":"https://www.kenji-sato.jp/about.html"},"publisher":{"@type":"Organization","@id":"https://www.kenji-sato.jp/#office","name":"佐藤健司公認会計士事務所","url":"https://www.kenji-sato.jp/"},"about":[{"@type":"Thing","name":"連結決算"},{"@type":"Thing","name":"連結パッケージ"},{"@type":"Thing","name":"増減分析の閾値"}],"audience":{"@type":"BusinessAudience","audienceType":"親会社と子会社の経理担当者"},"citation":[{"@type":"CreativeWork","name":"日本公認会計士協会 監査基準報告書320「監査の計画及び実施における重要性」","url":"https://jicpa.or.jp/specialized_field/2-24-320-2-20230112.pdf"}],"image":["https://www.kenji-sato.jp/img/consolidation-package-16x9.png","https://www.kenji-sato.jp/img/consolidation-package-4x3.png","https://www.kenji-sato.jp/img/consolidation-package-1x1.png"],"dateModified":"2026-12-23T08:00:00+09:00","datePublished":"2026-12-23T00:17:07+09:00"}]}</script>
+<style data-rogo-css>[data-rogo]{display:flex!important;align-items:center;gap:0px}.rogo{display:block;flex:none;width:auto;max-width:none;height:40px;fill:currentColor;overflow:visible}.rogo-sp{display:none}@media (max-width:719px){.rogo-pc{display:none}.rogo-sp{display:block;height:34px}}@media (max-width:359px){.rogo-sp{height:30px}}[data-rogo-ashi]{display:inline-block!important;text-decoration:none!important;border:0!important;background:none!important;line-height:0}[data-rogo-ashi] .rogo-pc{display:block;height:56px}@media (max-width:719px){[data-rogo-ashi] .rogo-pc{height:48px}}</style>
+<style>
+.m-variance .z-pc{display:block;background:none;border:0;padding:0}
+.m-variance svg{display:block;width:min(100%,420px);height:auto;overflow:visible}
+.b-zu.m-variance text{fill:currentColor}
+.b-zu.m-variance path{stroke:currentColor;stroke-opacity:.32}
+.b-zu.m-variance>figcaption{color:inherit;opacity:.86}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<span id="top"></span>
+<svg class="kigou" aria-hidden="true" width="0" height="0"><symbol id="ten" viewBox="0 0 1100 1000" overflow="visible"><path d="M7 11.1C11.9 5.9 19.4 2.4 29.4 0.9C39.4 -0.6 51.9 -0.2 66.8 2.1C81.7 4.3 98.9 8.5 118.4 14.5C137.9 20.4 159.6 28.2 183.4 37.7C207.1 47.2 232.8 58.3 260.1 71.1C287.5 83.8 316.5 98.1 346.7 113.9C376.9 129.7 408.3 147 440.3 165.7C472.3 184.3 504.9 204.4 537.3 225.8C569.7 247.2 601.9 270 633 293.9C664.2 317.9 694.4 343.1 722.6 369.3C750.8 395.6 777 422.9 800.5 450.9C823.9 478.9 844.6 507.6 861.9 536.7C879.1 565.7 892.9 595 902.8 624.1C912.7 653.2 918.7 682 920.8 710C922.9 737.9 921.1 765 915.7 790.6C910.3 816.2 901.2 840.3 889.1 862.3C877.1 884.3 862 904.3 844.8 921.7C827.6 939 808.2 953.9 787.6 965.7C767 977.6 745.2 986.6 723.2 992.3C701.1 998.1 678.6 1000.6 656.7 999.9C634.7 999.1 613.1 995 592.4 987.6C571.7 980.2 551.8 969.5 533 955.7C514.2 941.9 496.4 924.9 479.4 905.1C462.5 885.3 446.5 862.7 431.1 837.9C415.6 813 400.8 785.9 386.1 757.1C371.4 728.4 356.9 698 342.2 666.8C327.6 635.6 312.7 603.6 297.5 571.5C282.3 539.4 266.8 507.3 250.9 475.8C234.9 444.3 218.7 413.5 202.3 384C185.9 354.4 169.4 326.1 153.2 299.4C137 272.7 121.1 247.6 106 224.4C91 201.1 76.8 179.7 64 160.1C51.2 140.5 39.8 122.7 30.4 106.7C20.9 90.8 13.4 76.6 8.3 64.2C3.1 51.9 0.3 41.2 0 32.4C-0.2 23.5 2.1 16.4 7 11.1Z"/></symbol><symbol id="ten-o" viewBox="0 0 925 1000" overflow="visible"><path d="M7.2 10.7C12.2 5.5 19.8 2.2 29.8 0.8C39.8 -0.6 52.3 -0.1 67.2 2.3C82.1 4.8 99.3 9.1 118.8 15.3C138.2 21.4 159.9 29.4 183.5 39.1C207.1 48.8 232.7 60.1 260 73C287.2 85.9 316.1 100.3 346.2 116.2C376.2 132 407.5 149.3 439.4 167.9C471.2 186.5 503.6 206.4 535.9 227.6C568.2 248.8 600.3 271.3 631.5 294.9C662.6 318.5 692.8 343.2 721 369C749.3 394.7 775.6 421.4 799.3 448.9C823 476.3 843.9 504.5 861.5 533C879.1 561.5 893.2 590.3 903.6 619C914 647.7 920.6 676.1 923.4 703.9C926.1 731.6 925 758.6 920.2 784.2C915.5 809.8 907.1 834 895.7 856.3C884.3 878.6 869.9 898.9 853.3 916.8C836.7 934.6 817.9 950 797.8 962.4C777.6 974.9 756.2 984.4 734.3 990.8C712.5 997.1 690.2 1000.2 668.2 1000C646.2 999.7 624.5 996.1 603.5 989.1C582.5 982.1 562.3 971.8 543 958.2C523.7 944.6 505.4 927.8 487.9 908.1C470.3 888.5 453.6 866 437.5 841.1C421.4 816.3 405.8 789.1 390.5 760.4C375.1 731.6 360 701.1 344.7 669.9C329.4 638.6 314.1 606.5 298.4 574.3C282.7 542.1 266.8 509.9 250.6 478.3C234.3 446.7 217.8 415.8 201.3 386.1C184.7 356.4 168.1 327.9 151.9 301.1C135.7 274.2 119.8 249 104.8 225.5C89.8 202.1 75.6 180.5 62.9 160.7C50.2 140.9 39 123 29.7 106.9C20.3 90.8 13 76.5 7.9 64C2.9 51.6 0.2 40.9 0 32C-0.2 23.1 2.3 16 7.2 10.7Z"/></symbol></svg>
+<header class="at" id="at" style="--k1:var(--matsu);--f1:var(--toki);--k2:var(--matsu);--f2:var(--toki)">
+<a href="index.html" class="at-na" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg><svg class="rogo rogo-sp" viewBox="0.1 4.0 143.5 36.0" aria-hidden="true" focusable="false"><use href="img/rogo.svg#sp"/></svg></a>
+<nav class="at-nav" aria-label="おもなページ"><ul>
+<li><a href="services.html" data-p="services">業務内容</a></li>
+<li><a href="about.html" data-p="about">事務所について</a></li>
+<li><a href="journal.html" data-p="journal" aria-current="true">代表ノート</a></li>
+<li><a href="auditor.html" data-p="auditor">社外監査役</a></li>
+</ul></nav>
+<p class="at-ima" aria-hidden="true"><span class="at-mae">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="at-ato">連結パッケージの増減分析を、どう<o-n>設計するか</o-n></span></p>
+<a href="#menyu" class="at-zen" role="button" aria-expanded="false" aria-controls="menyu"><span class="az-a">メニュー</span><span class="az-b">閉じる</span></a>
+<a href="contact.html#form" class="at-sou" data-p="contact">お問い合わせ</a>
+</header>
+<span class="susumi" aria-hidden="true"><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span>
+<main id="main" class="m m-note">
+<header class="d-atama men-t" style="--m:12.23;--a:6.26;--mv:12.61;--av:6.79;--hb:0.925;--tk:19.9;--c1:var(--toki);--j1:var(--matsu);--h1:var(--hojo);--c2:var(--toki);--j2:var(--matsu);--h2:var(--hojo);--c3:var(--matsu);--j3:var(--toki);--h3:var(--toki-ko);--c4:var(--toki);--j4:var(--matsu);--h4:var(--hojo)">
+<div class="d-men"><nav class="d-michi" aria-label="いまの位置"><ol><li><a href="index.html" data-p="index">ホーム</a></li><li><a href="journal.html" data-p="journal">代表ノート</a></li><li class="mj"><span aria-current="page">連結パッケージの増減分析を、どう<span class="ow">設計するか</span></span></li></ol></nav><p class="mj d-label" lang="en">Journal <o-n>/ 11</o-n></p><h1 class="d-dai"><span class="jk"><span class="mae"><span class="nb"><i>連</i><i>結</i><i class="t15">パ</i><i class="t16">ッ</i><i class="t11">ケ</i><i class="t10">ー</i><i class="t7">ジ</i><i class="t5">の</i></span><span class="nb"><i class="t2">増</i><i class="t1">減</i><i class="t1">分</i><i class="t9">析</i><i>を</i></span></span><span class="tou"><span class="tou-ji">、</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span><span class="ato"><span class="ato-n"><span class="nb"><i class="t24">ど</i><i class="t16">う</i><i>設</i><i class="t3">計</i><i class="t15">す</i><i class="t16">る</i><i>か</i></span></span></span></span></h1><div class="oten" style="--hb:0.9248" data-v="0.328 58.26 43.64" data-men="t" aria-hidden="true"><svg viewBox="0 0 925 1000"><use href="#ten-o"/></svg></div><div class="d-soba"><div class="b-hito" id="s7"><span class="h-e"><img src="img/profile.jpg" alt="" width="480" height="640" decoding="async"></span><p class="mj h-moji"><a href="about.html#profile" rel="author" data-p="about"><strong class="h-na">佐藤 健司<span class="vh">のプロフィール</span></strong></a><span class="h-kata">公認会計士・税理士</span><span class="h-reki"><time datetime="2026-12-23">2026年12月23日</time> 公開</span></p></div></div></div>
+<div class="d-lead"><div class="l1"><p>連結パッケージ（子会社が親会社へ提出する報告資料）は、数字が合っているだけでは、十分かどうかを判断できません。開示と連結精算表に必要な項目がそろっているか。そのうえで、子会社が<a href="subsidiary-closing.html#s2" data-p="subsidiary-closing">増減の理由</a>を書く様式になっているかを<span class="ow"><o-n>確かめます。</o-n></span></p></div></div><figure class="b-zu m-variance"><div class="z-pc"><svg viewBox="0 0 360 484" role="img" aria-labelledby="t d" lang="ja">
+<title id="t">率で見た増減と、金額で見た増減</title>
+<desc id="d">100万円から20万円に減った残高は、率では80%、金額では80万円。100億円から103億円に増えた売上は、率では3%、金額では3億円。金額で見ると、大小が入れ替わる。</desc>
+<g text-anchor="middle" font-size="15">
+<text x="98" y="36" font-weight="500" fill="currentColor">残高</text>
+<text class="values" x="98" y="58" font-size="14" fill="var(--fg1)">100万円 → 20万円</text>
+<text x="262" y="36" font-weight="500" fill="currentColor">売上</text>
+<text class="values" x="262" y="58" font-size="14" fill="var(--fg1)">100億円 → 103億円</text>
+</g>
+<path d="M20 76H340M20 262H340" stroke="var(--line)" fill="none"/>
+<text x="20" y="98" font-size="14" fill="var(--fg1)">率</text>
+<text x="20" y="288" font-size="14" fill="var(--fg1)">金額</text>
+<g fill="currentColor" fill-opacity=".08" stroke="currentColor">
+<circle cx="98" cy="170" r="58"/>
+<circle cx="262" cy="170" r="11.2"/>
+<circle cx="262" cy="366" r="58"/>
+</g>
+<circle cx="98" cy="366" r="3" fill="currentColor"/>
+<g class="values" text-anchor="middle" font-size="20" fill="currentColor">
+<text class="amount" x="98" y="177">80%</text>
+<text class="amount" x="262" y="208">3%</text>
+<text class="amount" x="98" y="404">80万円</text>
+<text class="amount" x="262" y="373">3億円</text>
+</g>
+<circle cx="194" cy="451.5" r="3" fill="var(--acc)"/>
+<text x="264" y="456" font-size="14" text-anchor="middle" fill="currentColor" textLength="124">理由を書いてもらう</text>
+</svg></div><figcaption>説明のための数値です。円の面積は、率、金額それぞれの大きさを<span class="ow"><o-n>表します。</o-n></span></figcaption></figure></header>
+<nav class="d-mokuji" aria-label="このページの目次" data-mokuji><ol><li class="mj"><a href="#s1">理由は、<span class="ow">子会社が書く</span></a></li><li class="mj"><a href="#s2">閾値は、<span class="ow">金額で決める</span></a></li><li class="mj"><a href="#s3">率は、異常に気づくた<span class="ow">めに使う</span></a></li></ol></nav>
+<div class="d-hon" data-yomu><section id="s1" class="s s2" data-setsu><h2 class="s-midashi"><span class="s-bangou">01</span> <span class="jk"><span class="mae"><span class="nb"><i class="t6">理</i><i class="t10">由</i><i>は</i></span></span><span class="tou"><span class="tou-ji">、</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span><span class="ato"><span class="ato-n"><span class="nb"><i class="t2">子</i><i class="t1">会</i><i class="t5">社</i><i class="t1">が</i><i class="t20">書</i><i>く</i></span></span></span></span></h2>
+<div class="s-naka"><p>増減の背景には、子会社でなければ分からない事情があります。親会社が数字だけから理由を推定しても、根拠としては弱くなります。監査法人から説明を求められたときに備え、決算の時点で子会社に書いて<span class="ow"><o-n>もらいます。</o-n></span></p>
+<div class="b-toi r-detail"><details class="t" id="how-to-write"><summary><span class="t-toi"><strong class="k-dai"><span class="jk nashi"><span class="tou" aria-hidden="true"><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span><span class="ato"><span class="ato-n"><span class="nb"><i class="t2">増</i><i class="t5">減</i><i class="t5">の</i></span><span class="nb"><i class="t6">理</i><i class="t8">由</i><i class="t5">の</i></span><span class="nb"><i class="t13">書</i><i class="t13">き</i><i class="t5">方</i><i class="t5">の</i><i>例</i></span></span></span></span></strong></span></summary>
+<div class="t-naka"><p class="mj">子会社の売掛金が、3,000万円増えたとします。原因と、その金額まで書いてあれば<span class="ow"><o-n>足ります。</o-n></span></p>
+<dl class="b-dl"><div><dt>足りる例</dt><dd class="mj">「3月にA社へ大口の出荷があり、2,800万円増<span class="ow">えた。」</span></dd></div>
+<div><dt>足りない例</dt><dd class="mj">「売上が<span class="ow">増えたため。」</span><br>どの取引で、いくら増えたかが<span class="ow"><o-n>分かりません。</o-n></span></dd></div></dl></div></details></div></div>
+</section>
+<section id="s2" class="s s2 s-men men-t" style="--m:4.13;--a:5.73;--mv:5.31;--av:5.82;--hb:0.925;--tk:15;--c1:var(--matsu);--j1:var(--toki);--h1:var(--toki-ko);--c2:var(--toki);--j2:var(--matsu);--h2:var(--hojo);--c3:var(--toki);--j3:var(--matsu);--h3:var(--hojo);--c4:var(--toki);--j4:var(--matsu);--h4:var(--hojo)" data-setsu><h2 class="s-midashi"><span class="s-bangou">02</span> <span class="jk"><span class="mae"><span class="nb"><i class="t2">閾</i><i class="t6">値</i><i>は</i></span></span><span class="tou"><span class="tou-ji">、</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span><span class="ato"><span class="ato-n"><span class="nb"><i class="t1">金</i><i class="t1">額</i><i class="t1">で</i><i class="t8">決</i><i class="t16">め</i><i>る</i></span></span></span></span><span class="oten" style="--hb:0.9248" data-v="0.328 58.26 43.64" data-men="t" aria-hidden="true"><svg viewBox="0 0 925 1000"><use href="#ten-o"/></svg></span></h2>
+<div class="s-naka"><p class="mj">閾値とは、増減の理由を書いてもらう<span class="ow"><o-n>基準です。</o-n></span></p>
+<p>監査では、決算書の利用者の判断に影響するかという観点から、重要性の基準値を金額で定めます。増減分析の閾値も、同じ考え方で決められます。当事務所では、税引前利益の5%などを出発点とし、子会社や事業の数を踏まえて、各社の金額に<span class="ow"><o-n>配分します。</o-n></span></p>
+<p class="b-shutten"><span class="s-fuda">出典</span> 日本公認会計士協会 監査基準報告書320「監査の計画及び実施における重要性」 <a href="https://jicpa.or.jp/specialized_field/2-24-320-2-20230112.pdf#page=3" target="_blank" rel="noopener" data-pdf data-ts><span class="ow">第8項(1)</span></a>、<a href="https://jicpa.or.jp/specialized_field/2-24-320-2-20230112.pdf#page=6" target="_blank" rel="noopener" data-pdf>A7項</a>（2026年12月<span class="ow">22日確認）</span><br>税引前利益の5%は、製造業を営む営利企業について監査人が用いる割合の一例で、一律の<span class="ob">基準では<span class="ow"><o-n>ありません。</o-n></span></span></p>
+<p class="mj">子会社に説明を求める閾値は、監査上の重要性の基準値とは別に、会社が<span class="ow"><o-n>決めます。</o-n></span></p>
+<p>たとえば、100万円の残高が20万円に減ったとします。率では80%の減少ですが、連結全体から見て金額が小さければ、詳しい説明までは<span class="ow"><o-n>求めません。</o-n></span></p>
+<p>一方、売上は3%の増減でも、閾値を超えることがあります。受注が中心の会社では「受注の増加による」としか書けない場合もありますが、それでも記載を求めます。親会社が売上の動きを把握する<span class="ow"><o-n>ためです。</o-n></span></p></div>
+</section>
+<section id="s3" class="s s2 s-men men-t" style="--m:3.18;--a:9.79;--mv:4.34;--av:10.67;--hb:0.925;--tk:15;--c1:var(--toki);--j1:var(--matsu);--h1:var(--hojo);--c2:var(--matsu);--j2:var(--toki);--h2:var(--toki-ko);--c3:var(--toki);--j3:var(--matsu);--h3:var(--hojo);--c4:var(--toki);--j4:var(--matsu);--h4:var(--hojo)" data-setsu><h2 class="s-midashi"><span class="s-bangou">03</span> <span class="jk"><span class="mae"><span class="nb"><i class="t7">率</i><i>は</i></span></span><span class="tou"><span class="tou-ji">、</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span><span class="ato"><span class="ato-n"><span class="nb"><i class="t3">異</i><i class="t9">常</i><i class="t9">に</i><i class="t3">気</i><i class="t20">づ</i><i class="t24">く</i><i class="t15">た</i><i class="t15">め</i><i class="t9">に</i><i class="t14">使</i><i>う</i></span></span></span></span><span class="oten" style="--hb:0.9248" data-v="0.328 58.26 43.64" data-men="t" aria-hidden="true"><svg viewBox="0 0 925 1000"><use href="#ten-o"/></svg></span></h2>
+<div class="s-naka"><p class="mj">率は、すべての科目に一律の基準を置くより、動き方を予測できる科目に絞る方が<span class="ow"><o-n>役立ちます。</o-n></span></p>
+<p>たとえば、人員も給与も減っているのに、人件費が20%増えている場合です。金額が閾値に届かなくても、計上や区分に誤りがないかを<span class="ow"><o-n>確かめます。</o-n></span></p>
+<p class="mj">どの科目に率を使うかは、業種と科目の性質に応じて<span class="ow"><o-n>決めます。</o-n></span></p></div>
+</section></div>
+<section class="d-kanren" id="s4"><h2 class="s-midashi"><span class="s-bangou">04</span> <span class="jk nashi"><span class="tou" aria-hidden="true"><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span><span class="ato"><span class="ato-n"><span class="nb"><i class="t2">関</i><i class="t7">連</i><i class="t20">ノ</i><i class="t24">ー</i><i class="t32">ト</i><i class="t16">と</i><i class="t1">資</i><i>料</i></span></span></span></span></h2><ul class="b-saki" aria-label="関連ノート"><li class="mj"><a href="close-faster.html#s3" data-p="close-faster"><span class="s-dai">子会社の<span class="ow">決算の早期化</span></span></a></li>
+<li class="mj"><a href="intercompany-balances.html" data-p="intercompany-balances"><span class="s-dai">連結決算で、親会社と子会社の残高が<span class="ow">合わないとき</span></span></a></li></ul>
+<ul class="b-saki" aria-label="資料"><li class="mj"><a href="sample-closing.html" data-p="sample-closing"><span class="s-fuda">見本</span><span class="s-dai">決算スケジュール表<span class="ow">（説明用のB社）</span></span></a></li>
+<li><a href="office.html" data-p="office"><span class="s-fuda">回覧用</span><span class="s-dai">事務所案内</span></a></li></ul></section>
+<section class="d-cta" aria-label="お問い合わせ"><p class="mj r-state c-dai"><span class="jk"><span class="mae"><span class="nb"><i class="t16">ま</i><i class="t6">ず</i><i>は</i></span></span><span class="tou"><span class="tou-ji">、</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span><span class="ato"><span class="ato-n"><span class="nb"><i class="t2">お</i><i class="t9">話</i><i class="t11">を</i></span><span class="nb"><i class="t6">聞</i><i class="t3">か</i><i class="t6">せ</i><i class="t28">て</i><i class="t28">く</i><i class="t8">だ</i><i class="t20">さ</i><i class="t8">い</i><i>。</i></span></span></span></span></p>
+<ul class="b-saki r-ask"><li class="mj"><a href="contact.html#ask-group-1" data-p="contact"><span class="s-dai">連結パッケージの様式を<span class="ow">相談する</span></span></a></li></ul></section>
+<p class="mj d-tsugi"><a href="consolidated-closing.html#package" data-p="consolidated-closing"><span class="s-fuda">Next</span><span class="s-soe">業務内容</span><strong class="s-dai"><span class="jk nashi"><span class="tou" aria-hidden="true"><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg></span><span class="ato"><span class="ato-n"><span class="nb"><i>連</i><i>結</i><i class="t15">パ</i><i class="t16">ッ</i><i class="t11">ケ</i><i class="t10">ー</i><i class="t7">ジ</i><i class="t5">の</i></span><span class="nb"><i class="t1">様</i><i class="t4">式</i><i class="t20">づ</i><i class="t40">く</i><i>り</i></span></span></span></span></strong></a></p>
+</main>
+<nav class="me" id="menyu" aria-label="全ページ">
+<div class="me-naka">
+<form class="me-sagasu" role="search" action="sitemap.html"><label for="me-q">探す</label><input id="me-q" type="search" autocomplete="off" enterkeyhint="search"></form>
+<p class="me-kazu" role="status" aria-live="polite"></p>
+<ol class="me-kekka" aria-label="探した結果"></ol>
+<ul class="me-ichi">
+<li class="me-gyo hajime" data-kumi="ホーム"><a href="index.html" data-p="index"><span class="me-mae">ホーム</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">トップページ</span></a></li>
+<li class="me-gyo hajime" data-kumi="業務内容"><a href="services.html" data-p="services"><span class="me-mae">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">業務内容の一覧</span></a></li>
+<li class="me-gyo" data-kumi="業務内容"><a href="closing-improvement.html" data-p="closing-improvement"><span class="me-mae" aria-hidden="true">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">決算・開示支援</span></a></li>
+<li class="me-gyo" data-kumi="業務内容"><a href="jsox-ipo.html" data-p="jsox-ipo"><span class="me-mae" aria-hidden="true">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">内部統制・J-SOX</span></a></li>
+<li class="me-gyo" data-kumi="業務内容"><a href="ipo-preparation.html" data-p="ipo-preparation"><span class="me-mae" aria-hidden="true">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">IPO準備支援</span></a></li>
+<li class="me-gyo" data-kumi="業務内容"><a href="consolidated-closing.html" data-p="consolidated-closing"><span class="me-mae" aria-hidden="true">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">連結決算の支援</span></a></li>
+<li class="me-gyo" data-kumi="業務内容"><a href="internal-audit.html" data-p="internal-audit"><span class="me-mae" aria-hidden="true">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">内部監査</span></a></li>
+<li class="me-gyo" data-kumi="業務内容"><a href="lease-accounting.html" data-p="lease-accounting"><span class="me-mae" aria-hidden="true">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">新リース会計基準の対応支援</span></a></li>
+<li class="me-gyo" data-kumi="業務内容"><a href="outside-cfo.html" data-p="outside-cfo"><span class="me-mae" aria-hidden="true">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">社外CFO</span></a></li>
+<li class="me-gyo" data-kumi="業務内容"><a href="fraud-investigation.html" data-p="fraud-investigation"><span class="me-mae" aria-hidden="true">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">不正調査・不正対応</span></a></li>
+<li class="me-gyo" data-kumi="業務内容"><a href="aup.html" data-p="aup"><span class="me-mae" aria-hidden="true">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">AUP業務（合意された手続）</span></a></li>
+<li class="me-gyo" data-kumi="業務内容"><a href="ai.html" data-p="ai"><span class="me-mae" aria-hidden="true">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">AI・ITの活用</span></a></li>
+<li class="me-gyo" data-kumi="業務内容"><a href="online.html" data-p="online"><span class="me-mae" aria-hidden="true">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">全国の会社への支援（オンラインと出張）</span></a></li>
+<li class="me-gyo" data-kumi="業務内容"><a href="osaka.html" data-p="osaka"><span class="me-mae" aria-hidden="true">業務内容</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">大阪の会社へのご支援</span></a></li>
+<li class="me-gyo hajime" data-kumi="代表ノート"><a href="journal.html" data-p="journal"><span class="me-mae">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">代表ノートの一覧</span></a></li>
+<li class="me-gyo" data-kumi="代表ノート"><a href="close-faster.html" data-p="close-faster"><span class="me-mae" aria-hidden="true">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">決算早期化の進め方</span></a></li>
+<li class="me-gyo" data-kumi="代表ノート"><a href="closing-outsourcing.html" data-p="closing-outsourcing"><span class="me-mae" aria-hidden="true">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">決算期だけ、経理業務を外部に委託するとき</span></a></li>
+<li class="me-gyo" data-kumi="代表ノート"><a href="consolidation-package.html" data-p="consolidation-package" aria-current="page"><span class="me-mae" aria-hidden="true">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">連結パッケージの増減分析を、どう設計するか</span></a></li>
+<li class="me-gyo" data-kumi="代表ノート"><a href="intercompany-balances.html" data-p="intercompany-balances"><span class="me-mae" aria-hidden="true">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">連結決算で、親会社と子会社の残高が合わないとき</span></a></li>
+<li class="me-gyo" data-kumi="代表ノート"><a href="subsidiary-closing.html" data-p="subsidiary-closing"><span class="me-mae" aria-hidden="true">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">子会社の決算と内部統制は、どこから確かめるか</span></a></li>
+<li class="me-gyo" data-kumi="代表ノート"><a href="accounting-changes-2027.html" data-p="accounting-changes-2027"><span class="me-mae" aria-hidden="true">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">2027年4月から、決算と開示で変わること</span></a></li>
+<li class="me-gyo" data-kumi="代表ノート"><a href="jsox-guide.html" data-p="jsox-guide"><span class="me-mae" aria-hidden="true">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">J-SOX対応の進め方</span></a></li>
+<li class="me-gyo" data-kumi="代表ノート"><a href="jsox-outsourcing.html" data-p="jsox-outsourcing"><span class="me-mae" aria-hidden="true">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">J-SOXの外部委託で会社に残る責任</span></a></li>
+<li class="me-gyo" data-kumi="代表ノート"><a href="ipo-audit-prep.html" data-p="ipo-audit-prep"><span class="me-mae" aria-hidden="true">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">ショートレビューと会計監査の違い（IPO準備）</span></a></li>
+<li class="me-gyo" data-kumi="代表ノート"><a href="ipo-internal-control.html" data-p="ipo-internal-control"><span class="me-mae" aria-hidden="true">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">上場準備の内部統制は、どこから始めるか</span></a></li>
+<li class="me-gyo" data-kumi="代表ノート"><a href="sample-closing.html" data-p="sample-closing"><span class="me-mae" aria-hidden="true">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">決算スケジュール表（説明用サンプル）</span></a></li>
+<li class="me-gyo" data-kumi="代表ノート"><a href="sample-jsox.html" data-p="sample-jsox"><span class="me-mae" aria-hidden="true">代表ノート</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">現状診断の成果物（説明用サンプル）</span></a></li>
+<li class="me-gyo hajime" data-kumi="事務所について"><a href="about.html" data-p="about"><span class="me-mae">事務所について</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">事務所について</span></a></li>
+<li class="me-gyo" data-kumi="事務所について"><a href="profile.html" data-p="profile"><span class="me-mae" aria-hidden="true">事務所について</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">プロフィール</span></a></li>
+<li class="me-gyo" data-kumi="事務所について"><a href="office.html" data-p="office"><span class="me-mae" aria-hidden="true">事務所について</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">事務所案内</span></a></li>
+<li class="me-gyo" data-kumi="事務所について"><a href="news.html" data-p="news"><span class="me-mae" aria-hidden="true">事務所について</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">お知らせ</span></a></li>
+<li class="me-gyo hajime" data-kumi="社外監査役"><a href="auditor.html" data-p="auditor"><span class="me-mae">社外監査役</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">社外監査役について</span></a></li>
+<li class="me-gyo" data-kumi="社外監査役"><a href="outside-auditor.html" data-p="outside-auditor"><span class="me-mae" aria-hidden="true">社外監査役</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">就任のご相談</span></a></li>
+<li class="me-gyo" data-kumi="社外監査役"><a href="candidate.html" data-p="candidate"><span class="me-mae" aria-hidden="true">社外監査役</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">候補者のプロフィール</span></a></li>
+<li class="me-gyo hajime" data-kumi="お問い合わせ"><a href="contact.html" data-p="contact"><span class="me-mae">お問い合わせ</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">お問い合わせ</span></a></li>
+<li class="me-gyo" data-kumi="お問い合わせ"><a href="sitemap.html" data-p="sitemap"><span class="me-mae" aria-hidden="true">お問い合わせ</span><svg class="ten" viewBox="0 0 1100 1000" aria-hidden="true"><use href="#ten"/></svg><span class="me-ato">サイトマップ</span></a></li>
+</ul>
+</div>
+</nav>
+<footer class="as" id="ashi">
+<div class="as-ichi">
+<section class="as-gyo"><p class="as-oya"><a href="services.html" data-p="services">業務内容</a></p><ul><li><a href="closing-improvement.html" data-p="closing-improvement"><span class="nb">決算・開示支援</span></a></li><li><a href="jsox-ipo.html" data-p="jsox-ipo"><span class="nb">内部統制・J-SOX</span></a></li><li><a href="ipo-preparation.html" data-p="ipo-preparation"><span class="nb">IPO準備支援</span></a></li><li><a href="fraud-investigation.html" data-p="fraud-investigation"><span class="nb">不正調査・</span><span class="nb">不正対応</span></a></li></ul></section>
+<section class="as-gyo"><p class="as-oya"><a href="about.html" data-p="about">事務所について</a></p><ul><li><a href="about.html#profile" data-p="about"><span class="nb">プロフィール</span></a></li><li><a href="about.html#office" data-p="about"><span class="nb">事務所概要</span></a></li><li><a href="news.html" data-p="news"><span class="nb">お知らせ</span></a></li></ul></section>
+<section class="as-gyo"><p class="as-oya"><a href="journal.html" data-p="journal">代表ノート</a></p><ul><li><a href="close-faster.html" data-p="close-faster"><span class="nb">決算早期化の</span><span class="nb">進め方</span></a></li><li><a href="jsox-guide.html" data-p="jsox-guide"><span class="nb">J-SOX対応の</span><span class="nb">進め方</span></a></li><li><a href="ipo-audit-prep.html" data-p="ipo-audit-prep"><span class="nb">上場準備で、</span><span class="nb">監査を</span><span class="nb">受ける前に</span></a></li></ul></section>
+<section class="as-gyo"><p class="as-oya"><a href="auditor.html" data-p="auditor">社外監査役</a></p><ul><li><a href="outside-auditor.html" data-p="outside-auditor"><span class="nb">就任の</span><span class="nb">ご相談</span></a></li><li><a href="candidate.html" data-p="candidate"><span class="nb">候補者プロフィール</span></a></li></ul></section>
+<section class="as-gyo as-kimari"><p class="as-oya">サイト</p><ul><li><a href="sitemap.html" data-p="sitemap">サイトマップ</a></li><li><a href="about.html#terms" data-p="about">お取引にあたって</a></li><li><button type="button" data-ks-tomeru aria-pressed="false">動きを止める</button></li></ul></section>
+</div>
+<div class="as-na">
+<p class="as-basho">京都</p>
+<div class="oten" style="--hb:0.9248" data-v="0.328 58.26 43.64" data-men="m" aria-hidden="true"><svg viewBox="0 0 925 1000"><use href="#ten-o"/></svg></div>
+<p class="as-jimusho"><a href="index.html" data-p="index" aria-label="Kenji Sato 佐藤健司公認会計士事務所 ホームへ" data-rogo-ashi><svg class="rogo rogo-pc" viewBox="0.1 4.7 167.7 43.3" aria-hidden="true" focusable="false"><use href="img/rogo.svg#pc"/></svg></a></p>
+<p class="as-kaki"><span class="nb">公認会計士・税理士</span>　<span class="nb"><a href="about.html#profile" data-p="about"><o-n>佐藤健司</o-n>（さとう けんじ）</a></span><br><span class="nb"><span class="nb">公認会計士登録番号 40449</span></span>　<span class="nb"><span class="nb">近畿税理士会 所属</span></span><br><span class="nb">公認会計士法と</span><span class="nb">税理士法に</span><span class="nb">よる</span><span class="nb">守秘義務を</span><span class="nb"><o-n>負っています。</o-n></span></p>
+<p class="as-copy">© 佐藤健司公認会計士事務所</p>
+</div>
+</footer>
+<script>0</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+/* 下層の図の、既定の見た目。案のCSSに決まりが無い図にだけ入る（kakidashi.mjs の zuIreru）。
+   色は、その場所の文字の色（currentColor）だけで描く。地が明るくても暗くても読める。
+   見出しの書き方： @図の名 ［+ 下ごしらえを先に入れる］ ［!番号 その案には入れない（自分の描き方がある案）］ 説明 */
+
+/* @m-venn 事務所について：二つの円が重なる図 */
+.m-venn .z-pc{display:block;background:none;border:0;padding:0}
+.m-venn svg{display:block;width:min(100%,640px);height:auto;overflow:visible}
+.b-zu.m-venn .c{fill:currentColor;fill-opacity:.045;stroke:currentColor;stroke-width:1.4}
+.b-zu.m-venn .tgv{fill:none;stroke:none}
+.m-venn text{fill:currentColor}
+.m-venn .tt{font-size:19px;font-weight:700}
+.m-venn .en{font-size:27px}
+.b-zu.m-venn .k{fill:currentColor}
+@media(max-width:700px){.m-venn .z-pc{overflow:hidden}.m-venn svg{width:121.8%;max-width:none;margin-left:-10.9%}.m-venn .tt{font-size:25px}.m-venn .en{font-size:32px}.m-venn .k{r:10px}.b-zu.m-venn .c{stroke-width:2.2}}
+
+/* @m-ito 内部統制・J-SOX：ばらばらの糸がそろう図 */
+.m-ito svg{display:block;width:100%;height:auto;overflow:visible}
+.b-zu.m-ito .mk{fill:none;stroke:#fff;stroke-width:9}
+.b-zu.m-ito .ink,.b-zu.m-ito .ink3{fill:currentColor}
+.b-zu.m-ito .sen{fill:none;stroke:currentColor;stroke-width:1}
+
+/* @m-junban 子会社の決算：会社を並べる順の図 */
+.m-junban{display:flex;flex-direction:column}
+.m-junban .z-pc{display:block;background:none;border:0;padding:0;order:0}
+.m-junban svg{display:block;width:min(100%,620px);height:auto;overflow:visible}
+.b-zu.m-junban circle{fill:none;stroke:currentColor;stroke-width:.9}
+.b-zu.m-junban circle.s{fill:currentColor}
+.b-zu.m-junban .tsu,.b-zu.m-junban .hi{fill:none;stroke:currentColor;stroke-width:.9}
+.m-junban .tsu{stroke-dasharray:.012 .009}
+.m-junban>p{order:1;margin-top:6px;padding-left:min(18.6%,115px);font-weight:700}
+.m-junban>ul{order:2;display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px;padding:0;border:0;list-style:none}
+.m-junban>ul>li{margin:0;padding:0;background:none}
+.b-zu.m-junban>ul>li{border-width:0}
+.m-junban>ul>li::before,.m-junban>ul>li::after{content:none}
+.m-junban>ul>li:first-child::before{content:"上の段　";font-weight:400;opacity:.78}
+.m-junban>ul>li:last-child::before{content:"下の段　";font-weight:400;opacity:.78}
+.b-zu.m-junban>figcaption{order:3;color:inherit;opacity:.86}
+
+/* @m-variance 連結パッケージ：率で見るか、金額で見るかの図 */
+.m-variance .z-pc{display:block;background:none;border:0;padding:0}
+.m-variance svg{display:block;width:min(100%,420px);height:auto;overflow:visible}
+.b-zu.m-variance text{fill:currentColor}
+.b-zu.m-variance path{stroke:currentColor;stroke-opacity:.32}
+.b-zu.m-variance>figcaption{color:inherit;opacity:.86}
+
+/* @r-map !02 !04 !05 !06 !07 !17 !19 !21 !33 決算早期化：遅れの原因から、改善の順番へ引く線。--rp と --rk は、案の左の余白に見出しをそろえるための長さ */
+.b-zu.b-zu.r-map>.b-kashira{display:grid;grid-template-columns:var(--rk,292px) minmax(0,1fr);gap:0;padding-left:var(--rp,0)}
+.b-zu.b-zu.r-map summary{display:grid;grid-template-columns:144px 112px auto minmax(0,1fr);gap:0 18px;align-items:center}
+.b-zu.b-zu.r-map summary>svg{display:block;width:100%;height:44px;margin:0;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5}
+.b-zu.b-zu.r-map summary>svg path{fill:none;stroke:currentColor}
+.b-zu.b-zu.r-map summary>.k-kara{display:block;margin:0;line-height:22px;text-wrap:balance;word-break:auto-phrase;--bun:1}
+.b-zu.b-zu.r-map summary>.k-kara>span{display:block;margin:0}
+.b-zu.b-zu.r-map summary>.k-kara>span::before{content:none}
+.b-zu.b-zu.r-map summary>.k-no{margin:0}
+.b-zu.b-zu.r-map summary>.k-dai{grid-column:4;margin:0;word-break:auto-phrase;--bun:1}
+@media(max-width:760px){.b-zu.b-zu.r-map>.b-kashira{grid-template-columns:var(--rk,132px) minmax(0,1fr)}.b-zu.b-zu.r-map summary{grid-template-columns:120px auto minmax(0,1fr);gap:0 12px}.b-zu.b-zu.r-map summary>svg{display:none}.b-zu.b-zu.r-map summary>.k-dai{grid-column:3}}
+
+/* @moto 下ごしらえ：案の一覧の飾り（罫・番号・点・面）を外す。ZU は、+ の付いた図のうち、このページに入れる物の名 */
+.b-zu.b-zu:is(ZU){--zu-usu:color-mix(in srgb,currentColor 11%,transparent);--zu-koi:color-mix(in srgb,currentColor 30%,transparent);--zu-haba:60rem}
+.b-zu.b-zu:is(ZU) :is(ul,ol,dl){display:block;list-style:none;margin:0;padding:0;border:0;background:none;box-shadow:none;columns:auto;width:auto;max-width:none}
+.b-zu.b-zu:is(ZU) :is(li,dt,dd,dl>div){display:block;box-sizing:border-box;position:relative;float:none;width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;clip-path:none;transform:none;line-height:1.6;text-align:left;text-indent:0;color:inherit;outline:0;text-wrap:pretty;word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
+.b-zu.b-zu:is(ZU) :is(ul,ol,li,dl,dt,dd)::before,.b-zu.b-zu:is(ZU) :is(ul,ol,li,dl,dt,dd)::after{content:none;position:static;inset:auto;display:inline;width:auto;height:auto;margin:0;padding:0;border:0;background:none;-webkit-mask:none;mask:none;clip-path:none;transform:none;opacity:1;color:inherit;font:inherit}
+.b-zu.b-zu:is(ZU) li p{margin:0}
+.b-zu.b-zu:is(ZU)>:where(p:not(.z-dai)){margin:0;padding:0}
+.b-zu.b-zu:is(ZU)>*+:is(ul,ol,dl,p){margin-top:14px}
+.b-zu.b-zu:is(ZU)>:is(.z-dai,figcaption){word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
+.b-zu.b-zu:is(ZU)>.z-dai{text-wrap:balance}
+@media(max-width:700px){.b-zu.b-zu:is(ZU) :is(li,dt,dd){font-size:.9063rem}}
+
+/* @m-kimatsu + !02 !03 !06 !09 !15 !19 決算早期化：期末の前と後。2本の帯 */
+.b-zu.b-zu.m-kimatsu>p:not(.z-dai){max-width:var(--zu-haba);margin:18px 0 0;text-align:center;font-weight:700}
+.b-zu.b-zu.m-kimatsu>ul{position:relative;max-width:var(--zu-haba);margin:4px 0 0;padding:4px 0 10px}
+.b-zu.b-zu.m-kimatsu>ul::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1.5px solid currentColor}
+.b-zu.b-zu.m-kimatsu>ul>li:first-child{padding-left:calc(50% + 10px)}
+.b-zu.b-zu.m-kimatsu>ul>li::after{content:"";display:block;box-sizing:border-box;width:88%;height:36px;margin:6px 0 0 -10px;border:1px solid currentColor;background:var(--zu-koi)}
+.b-zu.b-zu.m-kimatsu>ul>li+li{margin-top:14px}
+.b-zu.b-zu.m-kimatsu>ul>li+li::after{width:46%;margin-left:14%;background:linear-gradient(90deg,var(--zu-usu) 78.26%,var(--zu-koi) 78.26%)}
+
+/* @m-f4 + !02 !03 !09 !15 !19 決算早期化：5つの日付と、その間の4つの時間 */
+.b-zu.b-zu.m-f4>ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:var(--zu-haba);margin:0}
+.b-zu.b-zu.m-f4>ol:first-child>li{padding:0 0 8px 8px;border-left:1.5px solid currentColor;font-weight:700}
+.b-zu.b-zu.m-f4>ol:first-child>li:nth-child(4){grid-area:1/4}
+.b-zu.b-zu.m-f4>ol:first-child>li:last-child{grid-area:1/4;justify-self:end;padding:0 8px 8px 0;border:0;border-right:1.5px solid currentColor}
+.b-zu.b-zu.m-f4>ol+ol{border:1px solid currentColor}
+.b-zu.b-zu.m-f4>ol+ol>li{min-height:76px;padding:12px;background:repeating-linear-gradient(135deg,var(--zu-usu) 0 1px,transparent 1px 8px)}
+.b-zu.b-zu.m-f4>ol+ol>li+li{border-left:1px solid currentColor}
+.b-zu.b-zu.m-f4>ol+ol>li:nth-child(3){background:var(--zu-koi)}
+.b-zu.b-zu.m-f4>ol+ol>li:nth-child(4){background:var(--zu-usu)}
+@media(max-width:700px){.b-zu.b-zu.m-f4>ol{display:block}.b-zu.b-zu.m-f4>ol:first-child{height:286px}.b-zu.b-zu.m-f4>ol:first-child>li{height:64px;padding:2px 0 0;border:0;border-top:1.5px solid currentColor}.b-zu.b-zu.m-f4>ol:first-child>li:last-child{height:30px;padding:2px 0 0;border-right:0;justify-self:auto}.b-zu.b-zu.m-f4>ol+ol{position:relative;height:257px;margin:-286px 0 29px 5.2em}.b-zu.b-zu.m-f4>ol+ol>li{display:flex;align-items:center;height:64px;min-height:0;padding:0 14px}.b-zu.b-zu.m-f4>ol+ol>li+li{border-left:0;border-top:1px solid currentColor}}
+
+/* @m-f3 + !02 !03 !15 !19 リース期間：3つの期間と、合わせた長さ */
+.b-zu.b-zu.m-f3>ul{display:grid;grid-template-columns:4fr 3fr 3fr;max-width:var(--zu-haba);margin:0}
+.b-zu.b-zu.m-f3>ul>li{word-break:auto-phrase;--bun:1;min-height:76px;padding:12px;border:1px solid currentColor;background:var(--zu-koi)}
+.b-zu.b-zu.m-f3>ul>li+li{border-left:0;background:var(--zu-usu)}
+.b-zu.b-zu.m-f3>ul>li:last-child{border-style:dashed;background:none}
+.b-zu.b-zu.m-f3>p{max-width:var(--zu-haba);margin:6px 0 0;padding-right:30%;text-align:center;font-weight:700}
+.b-zu.b-zu.m-f3>p::before{content:"";display:block;height:9px;margin-bottom:4px;border:1.5px solid currentColor;border-top:0}
+@media(max-width:700px){.b-zu.b-zu.m-f3>ul>li{padding:10px 8px}}
+
+/* @m-f2 + !03 !06 !15 !19 !21 後発事象：確認日までと、公表の承認日まで。長さのちがう2本の帯 */
+.b-zu.b-zu.m-f2>ul{max-width:var(--zu-haba);margin:0}
+.b-zu.b-zu.m-f2>ul>li+li{margin-top:18px}
+.b-zu.b-zu.m-f2 ol{display:flex;justify-content:space-between;gap:12px;margin-top:8px;padding:12px 14px;border:1px solid currentColor;background:linear-gradient(90deg,var(--zu-usu) 64%,var(--zu-koi) 64%)}
+.b-zu.b-zu.m-f2>ul>li:first-child ol{width:64%;background:var(--zu-usu)}
+
+/* @m-jiku + !02 !03 !06 !07 !15 !18 !19 !21 会計基準の変更：決まったことと、まだ案のこと */
+.b-zu.b-zu.m-jiku>dl{display:flex;justify-content:space-between;gap:16px;max-width:var(--zu-haba);margin-top:18px;padding-bottom:10px;border-bottom:1.5px solid currentColor}
+.b-zu.b-zu.m-jiku dt{font-weight:700}
+.b-zu.b-zu.m-jiku>dl>div:last-child :is(dt,dd){text-align:right}
+.b-zu.b-zu.m-jiku>ul{max-width:var(--zu-haba);margin-top:14px}
+.b-zu.b-zu.m-jiku>ul>li{padding:14px 16px;border:1px solid currentColor;background:var(--zu-usu)}
+.b-zu.b-zu.m-jiku>ul>li+li{margin-top:10px;border-style:dashed;background:none}
+.b-zu.b-zu.m-jiku>ul>li>ul{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:6px}
+.b-zu.b-zu.m-jiku>ul>li+li>ul{justify-content:space-between}
+.b-zu.b-zu.m-jiku>ul>li+li>ul>li:last-child{margin-left:auto}
+@media(max-width:700px){.b-zu.b-zu.m-jiku>ul>li+li>ul>li:last-child{margin-left:0}}
+
+/* @m-itaku + !02 !03 !04 !07 !15 !19 !21 !22 外部への委託：会社と委託先の受け渡し */
+.b-zu.b-zu.m-itaku>ul{display:grid;grid-template-columns:3fr 2fr;gap:52px;max-width:var(--zu-haba);margin:0}
+.b-zu.b-zu.m-itaku>ul>li{padding:16px 18px 18px;border:1px solid currentColor}
+.b-zu.b-zu.m-itaku>ul>li:first-child{background:var(--zu-usu)}
+.b-zu.b-zu.m-itaku>ul>li>p+p{margin-top:6px}
+.b-zu.b-zu.m-itaku>ul>li:first-child::after,.b-zu.b-zu.m-itaku>ul>li+li::before{content:"→";content:"→" / "";position:absolute;left:100%;top:calc(50% - 1.7em);width:52px;text-align:center}
+.b-zu.b-zu.m-itaku>ul>li+li::before{content:"←";content:"←" / "";left:auto;right:100%;top:calc(50% + .1em)}
+@media(max-width:700px){.b-zu.b-zu.m-itaku>ul{grid-template-columns:minmax(0,1fr);gap:42px}.b-zu.b-zu.m-itaku>ul>li:first-child::after,.b-zu.b-zu.m-itaku>ul>li+li::before{content:"↓";content:"↓" / "";left:calc(50% - 30px);top:calc(100% + 9px);width:30px;line-height:1.6}.b-zu.b-zu.m-itaku>ul>li+li::before{content:"↑";content:"↑" / "";left:50%;right:auto;top:auto;bottom:calc(100% + 9px)}}
+
+/* @m-ita + !03 !04 !07 !15 !18 !19 !21 !22 J-SOXの委託：経営者と、外部の専門家の分担 */
+.b-zu.b-zu.m-ita>ul{display:grid;grid-template-columns:3fr 2fr;gap:52px;max-width:var(--zu-haba);margin:0}
+.b-zu.b-zu.m-ita>ul>li{padding:16px 18px 18px;border:1px solid currentColor}
+.b-zu.b-zu.m-ita>ul>li:first-child{background:var(--zu-usu)}
+.b-zu.b-zu.m-ita>ul>li :is(ol,ul){margin-top:6px}
+.b-zu.b-zu.m-ita>ul>li ol+ul{margin-top:12px;padding-top:12px;border-top:1px solid currentColor}
+.b-zu.b-zu.m-ita>ul>li>p+p{margin-top:6px}
+.b-zu.b-zu.m-ita>ul>li:first-child::after,.b-zu.b-zu.m-ita>ul>li+li::before{content:"→";content:"→" / "";position:absolute;left:100%;top:calc(50% - 1.7em);width:52px;text-align:center}
+.b-zu.b-zu.m-ita>ul>li+li::before{content:"←";content:"←" / "";left:auto;right:100%;top:calc(50% + .1em)}
+@media(max-width:700px){.b-zu.b-zu.m-ita>ul{grid-template-columns:minmax(0,1fr);gap:42px}.b-zu.b-zu.m-ita>ul>li:first-child::after,.b-zu.b-zu.m-ita>ul>li+li::before{content:"↓";content:"↓" / "";left:calc(50% - 30px);top:calc(100% + 9px);width:30px;line-height:1.6}.b-zu.b-zu.m-ita>ul>li+li::before{content:"↑";content:"↑" / "";left:50%;right:auto;top:auto;bottom:calc(100% + 9px)}}
+
+/* @m-zandaka + !02 !03 !06 !07 !15 !18 !19 !21 残高の差：128・110・18・12・6 の長さ */
+@media(min-width:701px){.b-zu.b-zu.m-zandaka{min-width:min(100%,38rem)}}
+.b-zu.b-zu.m-zandaka>dl{display:grid;gap:8px;max-width:var(--zu-haba);margin:0}
+.b-zu.b-zu.m-zandaka>dl>div{display:grid;grid-template-columns:12em 4.6em minmax(0,1fr);gap:0 16px;align-items:center}
+.b-zu.b-zu.m-zandaka dd{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.b-zu.b-zu.m-zandaka>dl>div::after{content:"";box-sizing:border-box;height:28px;margin-left:calc(var(--zu-o)*1%);width:calc(var(--zu-n)*1%);border:1px solid currentColor;background:var(--zu-koi)}
+.b-zu.b-zu.m-zandaka>dl>div:nth-child(1){--zu-o:0;--zu-n:100}
+.b-zu.b-zu.m-zandaka>dl>div:nth-child(2){--zu-o:0;--zu-n:85.9375}
+.b-zu.b-zu.m-zandaka>dl>div:nth-child(3){--zu-o:85.9375;--zu-n:14.0625}
+.b-zu.b-zu.m-zandaka>dl>div:nth-child(3)::after{background:currentColor}
+.b-zu.b-zu.m-zandaka>dl>div:nth-child(4){--zu-o:85.9375;--zu-n:9.375}
+.b-zu.b-zu.m-zandaka>dl>div:nth-child(5){--zu-o:95.3125;--zu-n:4.6875}
+.b-zu.b-zu.m-zandaka>dl>div:nth-child(n+4)::after{background:var(--zu-usu)}
+@media(max-width:700px){.b-zu.b-zu.m-zandaka>dl>div{grid-template-columns:minmax(0,1fr) auto}.b-zu.b-zu.m-zandaka>dl>div::after{grid-column:1/3;height:16px;margin-top:3px}}
+
+/* @m-niki + !02 !03 !15 !18 !19 上場準備：監査証明が必要な2期 */
+.b-zu.b-zu.m-niki>ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:var(--zu-haba);margin:0;border:1px solid currentColor}
+.b-zu.b-zu.m-niki>ol>li{word-break:auto-phrase;--bun:1;min-height:68px;padding:12px 14px;font-weight:700}
+.b-zu.b-zu.m-niki>ol>li+li{border-left:1px solid currentColor}
+.b-zu.b-zu.m-niki>ol>li:is(:nth-child(2),:nth-child(3)){background:var(--zu-koi)}
+.b-zu.b-zu.m-niki>ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 0;max-width:var(--zu-haba);margin:6px 0 0}
+.b-zu.b-zu.m-niki>ul>li:nth-child(1){grid-area:2/2/3/4}
+.b-zu.b-zu.m-niki>ul>li:nth-child(2){grid-area:1/4;padding:13px 0 0 14px}
+.b-zu.b-zu.m-niki>ul>li:nth-child(3){grid-area:1/2/2/4;font-weight:700;text-align:center}
+.b-zu.b-zu.m-niki>ul>li:nth-child(3)::before{content:"";display:block;height:9px;margin-bottom:4px;border:1.5px solid currentColor;border-top:0}
+.b-zu.b-zu.m-niki>ul>li:nth-child(1)::before{content:"↑";content:"↑" / "";margin:0 .4em 0 -.3em}
+@media(max-width:700px){.b-zu.b-zu.m-niki>ol>li{padding:10px 8px}.b-zu.b-zu.m-niki>ul>li:nth-child(2){padding-left:8px}}
+
+/* @m-haji + !03 !07 !15 !18 !19 !21 !22 上場準備の内部統制：いまの流れから、論点の一覧へ */
+.b-zu.b-zu.m-haji{--zu-aida:26px}
+.b-zu.b-zu.m-haji>p:not(.z-dai){max-width:calc((min(100%,72rem) + var(--zu-aida))*4/6 - var(--zu-aida));padding-bottom:7px;border-bottom:1.5px solid currentColor;font-weight:700}
+.b-zu.b-zu.m-haji>ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--zu-aida);max-width:72rem;margin:10px 0 0}
+.b-zu.b-zu.m-haji>ol>li{display:block;align-content:center;word-break:auto-phrase;--bun:1;min-height:66px;padding:10px 12px;border:1px solid currentColor;background:var(--zu-usu)}
+.b-zu.b-zu.m-haji>ol>li:nth-child(n+5){border-style:dashed;background:none}
+.b-zu.b-zu.m-haji>ol>li+li::before{content:"→";content:"→" / "";position:absolute;right:100%;width:var(--zu-aida);text-align:center}
+@media(max-width:700px){.b-zu.b-zu.m-haji>p:not(.z-dai){max-width:none}.b-zu.b-zu.m-haji>ol{grid-template-columns:minmax(0,1fr)}.b-zu.b-zu.m-haji>ol>li{min-height:46px;padding:8px 14px}.b-zu.b-zu.m-haji>ol>li+li::before{content:"↓";content:"↓" / "";right:auto;left:14px;bottom:100%;width:auto;line-height:var(--zu-aida)}}
+
+/* @m-han + !03 !04 !06 !07 !15 !17 !18 !19 !21 !22 J-SOXの6段階：はじめに範囲を決める */
+.b-zu.b-zu.m-han>ol{max-width:72rem;margin:0}
+.b-zu.b-zu.m-han>ol:first-child>li{padding:14px 16px;border:1px solid currentColor;background:var(--zu-koi)}
+.b-zu.b-zu.m-han>p{float:right;box-sizing:border-box;width:calc(var(--zu-soto,16)*1%);margin:0;padding:12px 14px;line-height:1.6}
+.b-zu.b-zu.m-han>p .nb{display:inline;white-space:normal}
+.b-zu.b-zu.m-han>p{word-break:auto-phrase;--bun:1;overflow-wrap:break-word}
+.b-zu.b-zu.m-han>p+ol{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0}
+.b-zu.b-zu.m-han>p+ol>li{min-height:124px;padding:12px 14px;border:1px solid currentColor;border-top:0;background:var(--zu-usu)}
+.b-zu.b-zu.m-han>p+ol>li+li{border-left:0}
+.b-zu.b-zu.m-han>p+ol::after{content:"";position:absolute;box-sizing:border-box;left:100%;top:0;width:calc(var(--zu-soto,16)/(100 - var(--zu-soto,16))*100%);height:100%;border:1px dashed currentColor;border-width:0 1px 1px 0}
+.b-zu.b-zu.m-han{max-width:min(100%,72rem)}
+.b-zu.b-zu.m-han::after{content:"";display:block;clear:both}
+@media(min-width:701px){.b-zu.b-zu.m-han>p+ol small{display:block}}
+@media(max-width:700px){.b-zu.b-zu.m-han>p{float:none;width:auto;border:1px dashed currentColor;border-top:0}.b-zu.b-zu.m-han>p+ol{display:block}.b-zu.b-zu.m-han>p+ol::after{content:none}.b-zu.b-zu.m-han>p+ol>li{min-height:0}.b-zu.b-zu.m-han>p+ol>li+li{border-left:1px solid currentColor}}
+
+/* @m-basho + !03 !04 !06 !07 !15 !18 !19 !21 !22 !33 オンラインと出張 */
+.b-zu.b-zu.m-basho>p:not(.z-dai){padding-left:14px;border-left:1.5px solid currentColor}
+.b-zu.b-zu.m-basho>ul{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:var(--zu-haba);margin-top:14px}
+.b-zu.b-zu.m-basho>ul>li{padding:16px 18px 18px;border:1px solid currentColor;background:var(--zu-usu)}
+.b-zu.b-zu.m-basho>ul>li+li{background:none}
+.b-zu.b-zu.m-basho small{margin-left:.6em}
+@media(max-width:700px){.b-zu.b-zu.m-basho>ul{grid-template-columns:minmax(0,1fr)}}
+
+/* @m-fm + !03 !15 !18 !19 評価の対象：10の会社を、規模の順に並べた丸 */
+.b-zu.b-zu.m-fm{--zu-maru:color-mix(in srgb,currentColor 38%,transparent)}
+.b-zu.b-zu.m-fm>ul:first-child>li{word-break:auto-phrase;--bun:1}
+.b-zu.b-zu.m-fm>ul:first-child>li+li{margin-top:20px}
+.b-zu.b-zu.m-fm>ul:first-child>li::after{content:"";display:block;width:min(100%,560px);aspect-ratio:330/46;margin-top:8px;--zu-fuchi:86%,currentColor 89% 97%,#0000 100%;
+background:radial-gradient(6.06% 43.5% at 6.36% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(5.3% 38% at 20.6% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.7% 33.7% at 33.33% 50%,var(--zu-p) var(--zu-fuchi)),radial-gradient(4.09% 29.3% at 44.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.48% 25% at 54.55% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(3.03% 21.7% at 63.33% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(2.73% 19.6% at 71.52% 50%,var(--zu-r) var(--zu-fuchi)),radial-gradient(2.27% 16.3% at 78.79% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.82% 13% at 85.45% 50%,var(--zu-q) var(--zu-fuchi)),radial-gradient(1.36% 9.8% at 91.2% 50%,#0000 80%,currentColor 84% 95%,#0000 100%)}
+.b-zu.b-zu.m-fm>ul:first-child>li{--zu-p:currentColor;--zu-q:currentColor;--zu-r:currentColor}
+.b-zu.b-zu.m-fm>ul:first-child>li+li{--zu-q:#0000;--zu-r:var(--zu-maru)}
+.b-zu.b-zu.m-fm>ul+ul{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px}
+.b-zu.b-zu.m-fm>ul+ul>li{display:flex;align-items:center;gap:8px}
+.b-zu.b-zu.m-fm>ul+ul>li::before{content:"";box-sizing:border-box;width:14px;height:14px;border:1.5px solid currentColor;border-radius:50%;background:currentColor}
+.b-zu.b-zu.m-fm>ul+ul>li:nth-child(2)::before{background:var(--zu-maru)}
+.b-zu.b-zu.m-fm>ul+ul>li:nth-child(3)::before{background:none}

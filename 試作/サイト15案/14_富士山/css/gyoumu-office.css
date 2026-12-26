@@ -1,0 +1,33 @@
+/* 事務所案内：最初の画面・本文の図・道具 */
+.a-kawara .g-tana{padding-block:var(--y15) var(--y4)}
+.sho{max-width:1040px;margin:0 auto;padding:var(--y4) var(--y3) var(--y3)}
+.m-jimusho .h-tsuzuki>.hiyoke:has(.sho){padding-top:var(--y6)}
+.sho-atama{display:grid;grid-template-columns:5fr 6fr;gap:var(--y5);padding-bottom:var(--y6);border-bottom:3px solid var(--yama)}
+.sho-atama .d-dai{font-size:var(--ji2)}
+.sho-atama .oshi{padding:8px 16px}
+.sho .s2{margin:0;padding:var(--y8) 0;border-top:1px solid var(--sen)}
+.sho .g-mokuji{padding:var(--y20) 0}
+.sho .g-mokuji+.s2{border-top-color:var(--yama)}
+.sho .s-midashi{margin:0;font-size:var(--ji5);line-height:1.6}
+.sho .b-dl>div{padding:9px 0;font-size:15px;line-height:1.8}
+.sho .b-dl>div:first-child{border-top:0;padding-top:0}
+.sho .b-dl>div:last-child{border-bottom:0}
+.sho .b-ul{font-size:15px}
+@media (min-width:901px){
+  .sho .s2{display:grid;grid-template-columns:3fr 8fr;column-gap:var(--y6)}
+}
+@media (min-width:1440px){
+  .sho .d-mokuji.g-mokuji{margin:0;padding:0}
+  .sho .g-mokuji ol{right:calc(478px - 50vw)}
+  .sho .g-mokuji+.s2{border-top:0}
+}
+@media (max-width:900px){
+  .sho-atama{grid-template-columns:1fr}
+  .sho{padding:var(--y8) var(--y12)}
+}
+@media (max-width:640px){
+  .sho{margin-inline:calc(var(--y15)*-1)}
+}
+@media print{
+  .sho{padding:0;border:0}
+}

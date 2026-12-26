@@ -1,0 +1,162 @@
+/* トップ。最初の画面は、題の2行の読点が、同じ縦の線にそろう。2行めの読点が、巨大な点になる。
+   題の前半8字が、左の余白から軸までを、ちょうど埋める大きさ（--fh）。点は、残りの画面いっぱい（--th） */
+.t-hajime.d-men{--hb:0.9195;--k:max(1px,min(.0694vw,.111svh));--c1:var(--kami);--c2:var(--kami);--c3:var(--kami);--c4:var(--kami);height:max(100svh,calc(var(--y0) + var(--th) + var(--ama)));overflow:clip}
+@media print,(min-width:900px){
+  .t-hajime.d-men{--ten-x:0px;--ten-y:calc(var(--fh) * .1);--jiku:54vw;--haba0:calc(var(--jiku) - var(--haji));--fh:calc(var(--haba0) / 7.74);--y0:calc(var(--at) + 20px + var(--fh) * 2.18);--ama:64px;
+    --th:max(340px,min(56svh,calc(100svh - var(--y0) - var(--ama)),calc((100vw - var(--jiku) - 28px) / var(--hb))))}
+}
+.t-dai{font-size:var(--fh);line-height:1;white-space:nowrap}
+.t-copy{position:absolute;left:0;right:0;top:calc(var(--y0) - 2.18 * var(--fh))}
+/* 事務所の名は、題の一部のまま、軸の左の下、資格の上に置く */
+.t-dai small{position:absolute;right:calc(100% - var(--jiku) + var(--g));top:calc(var(--y0) + var(--th) - 60.8 * var(--k));transform:translateY(-100%);font-size:calc(17 * var(--k));line-height:1.95}
+.t-dai .mae{position:absolute;right:calc(100% - var(--jiku) + .06em);white-space:nowrap}
+.t-dai .tou{position:absolute;left:var(--jiku);top:0;width:0;height:0}
+.t-dai .tou-ji{position:absolute;opacity:0}
+.t-dai .ten{display:block;position:absolute;left:0;top:.84em;height:.3em}
+.t-dai .ato{position:absolute;left:calc(var(--jiku) + .74em);white-space:nowrap}
+
+/* すべる文：題の2行め（.t-sube）と、読点の場面の文（.t-bun） */
+:is(.t-bun,.t-sube){position:absolute;left:0;right:0;top:calc(var(--y0) - 1.296em);height:1.5em;padding-top:.3em;line-height:1;white-space:nowrap;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.t-bun{font-size:var(--fo);outline-offset:-2px}
+:is(.t-bun,.t-sube).hiku{cursor:grabbing}
+.t-bun .mae{position:absolute;right:calc(100% - var(--jiku) + .06em)}
+.t-bun .ato{position:absolute;left:calc(var(--jiku) + .74em)}
+.t-bun .tou-ji{position:absolute;left:var(--jiku);opacity:0}
+.t-bun.hakatta{opacity:calc(1 - var(--deru,0))}
+@media screen{
+  :is(.t-bun,.t-sube).hakatta :is(.mae,.ato){position:static}
+  :is(.t-bun,.t-sube).hakatta i{position:absolute;left:0;top:.3em;letter-spacing:0}
+}
+:is(.t-bun,.t-sube).ugoki-chuu i{will-change:transform}
+.t-bun:focus-visible{outline:2px solid var(--matsu)}
+/* 題の2行めの、はじめの置き場所（すべる前）。動きを止めているときは、はじめから点のところ */
+@media screen and (prefers-reduced-motion:no-preference) and (min-width:900px){
+  html.js:not(.tomeru) .t-sube:not(.hakatta) :is(.mae,.ato){transform:translateY(-.09em)}
+  html.js:not(.tomeru) .t-sube:not(.hakatta) .mae{right:calc(100% - var(--jiku) - 1.6em)}
+  html.js:not(.tomeru) .t-sube:not(.hakatta) .ato{left:calc(var(--jiku) + 1.6em)}
+}
+
+.t-soba{position:absolute;line-height:1.95;word-break:auto-phrase;--bun:1}
+.t-soba span{display:block}
+.t-dare{position:absolute;right:calc(100% - var(--jiku) + var(--g));top:calc(var(--y0) + var(--th));transform:translateY(-100%);text-align:right;font-size:calc(16 * var(--k));line-height:1.9;white-space:nowrap}
+.t-sanbon{font-size:calc(20 * var(--k));line-height:1.95;margin-bottom:calc(54.2 * var(--k))}
+.t-sanbon a{display:inline-block;text-decoration:none}
+.t-sanbon a span:not(.vh){background:linear-gradient(currentColor,currentColor) 100% 92%/0 1px no-repeat;transition:background-size var(--t4) var(--suberu)}
+.t-sanbon a:hover span:not(.vh){background-size:100% 1px;background-position:0 92%}
+@media print,(min-width:900px){
+  .t-soba{right:calc(100% - var(--jiku) + var(--g));width:calc(var(--haba0) - var(--g));top:calc(var(--y0) + var(--fh) * .4);font-size:clamp(16px,calc((var(--haba0) - var(--g)) / 32.8),1.75rem);text-align:right;text-wrap:balance}
+}
+@media screen and (min-width:1200px){.t-soba{white-space:nowrap}}
+
+/* 読点の場面。点は動かない。文がすべって、点で止まる */
+.t-ba{position:relative;--hb:0.9195;--ue:0px;--fo:calc((var(--jiku) - var(--haji)) / 9.44);--y0:calc(var(--fo) * 1.35 + 12px);--th:clamp(230px,37svh,380px);height:calc(var(--y0) + var(--th))}
+.t-ba .t-imi{position:absolute;font-size:var(--d4);line-height:1.62}
+.t-imi .ato-n{display:inline-block}
+/* 意味の1行と、使い方の1行は、文のすぐ下、軸の左 */
+.t-sousa{position:absolute;font-size:var(--d1);line-height:1.8;color:var(--hojo);white-space:nowrap}
+@media print,(min-width:900px){
+  .t-ba{--ten-x:0px;--ten-y:calc(var(--fo) * .1);--fi:min(var(--d4),calc((var(--jiku) - var(--haji) - var(--g)) / 12))}
+  .t-ba .t-imi{left:calc(var(--jiku) - var(--g) - 12 * var(--fi));top:calc(var(--y0) + var(--m5));padding:0;font-size:var(--fi)}
+  .t-ba .t-sousa{left:calc(var(--jiku) - var(--g) - 12 * var(--fi));top:calc(var(--y0) + var(--m5) + var(--fi) * 1.62 + 8px)}
+  .t-ba .t-imi :is(.mae,.ato,.tou){display:inline;width:auto;height:auto;margin:0;white-space:nowrap}
+  .t-ba .t-imi .tou-ji{position:static;opacity:1;font-size:1em}
+  .t-ba .t-imi .ten{display:none}
+}
+/* もう1つの、点を置ける所。字の下に薄く */
+.t-usui{position:absolute;left:0;top:0;width:44px;height:44px;color:#8B9889;opacity:0;transition:opacity var(--t4) linear,color var(--t3) linear;cursor:pointer}
+.t-usui .ten{position:absolute;left:18px;top:15px;height:14px}
+.t-usui.deteiru{opacity:1}
+.t-ba:has(.t-bun:hover) .t-usui,.t-usui:hover{color:var(--hojo)}
+.oten#oten2 svg{pointer-events:none}.oten#oten2 svg use{pointer-events:auto;cursor:pointer}
+
+/* 場面 */
+.m-top .s-naka :is(p,li),.t-chui,.t-setsumei{word-break:auto-phrase;--bun:1}
+.t-setsumei{margin:0 var(--haji) 0 var(--migi);max-width:var(--hon)}
+.t-chui{margin:var(--m2) var(--haji) 0 var(--migi);font-size:var(--d1);line-height:1.8;color:var(--hojo)}
+.t-gyo{padding:var(--m6) 0 var(--m5);position:relative}
+.t-na{margin:0 var(--haji) var(--m1) var(--migi);font-size:var(--d3)}
+.t-na a{display:inline-block;padding-block:8px}
+/* 見出しの読点を、軸に掛ける */
+.t-yaku.jiku{font-size:var(--d5);line-height:1.5;word-break:auto-phrase;--bun:1}
+.t-yaku-bun{margin:var(--m3) var(--haji) var(--m5) var(--migi);max-width:36em;font-size:var(--d2);line-height:2;word-break:auto-phrase;--bun:1;text-wrap:pretty}
+.t-jo.jiku{position:relative;font-size:var(--d3)}
+.t-k{font-size:1rem;color:var(--ji)}
+.t-kimeru{padding-top:var(--m6)!important}
+.t-kaku{margin:var(--m5) var(--haji) var(--m3);display:flex;flex-wrap:wrap;align-items:baseline}
+.t-kaku input{flex:1 1 12em;min-width:0;height:56px;background:none;border:0;border-bottom:1px solid var(--matsu);border-radius:0;font-size:max(16px,1.3rem)}
+.t-soudan .t-chui{margin-bottom:var(--m4)}
+.t-soudan .bo{padding:0 34px}.t-soudan .bo::before{content:none}      /* 文に読点があるので、ボタンの印は置かない */
+.t-rei{margin:var(--m3) var(--haji) 0 var(--migi);font-size:1rem}
+.t-rei summary{min-height:44px;padding:8px 0}
+.t-rei-fuda{font-size:var(--d1);color:var(--hojo);margin-right:1em}
+.t-rei-michi span+span::before{content:"、"}
+@media screen and (min-width:900px){      /* 札は、いちばん長い文のすぐ左で、1本の縦の線にそろえる */
+  .t-jo.jiku{display:grid;grid-template-columns:minmax(0,1fr) max-content 0 calc(100% - var(--jiku) + var(--haji));align-items:baseline}
+  .t-jo.jiku .jk{display:contents}
+  .t-jo .t-k{grid-column:1;justify-self:start;margin-left:max(0px,calc(var(--jiku) - var(--haji) - 8.6 * var(--d3) - var(--m3) - 5em))}
+  .t-jo.jiku .mae{grid-column:2;width:auto}
+  .t-jo.jiku .tou{grid-column:3;margin:0}
+  .t-jo.jiku .ato{grid-column:4}
+}
+/* 足の手前の1行 */
+.t-soudan{margin-top:var(--m7);background:var(--toki)}
+.t-yoin.jiku{padding-block:var(--m7);background:var(--toki);font-size:clamp(2.6rem,6.2vw,7rem);line-height:1.2}
+
+/* 紙では、題の読点が、大きな点になる */
+@media print{
+  .t-hajime.d-men{--k:.72px;--y0:calc(6mm + var(--fh) * 2.18);--th:70mm;--ama:8mm;overflow:visible}
+  .t-soba{font-size:9.5pt;line-height:1.7}
+  .t-sube i{transform:none!important}
+  #dougu{display:none!important}
+  .t-jo .t-k{position:static;display:block;margin-left:var(--migi)}
+}
+
+@media screen and (max-width:899px){
+  /* 縦組みの2行。1行めは右、2行めは軸の列。読点の高さがそろい、2行めの読点が巨大な点になる */
+  .t-hajime.d-men{--ten-y:14px;--ue:var(--at);--ama:21px;--fh:min(calc((var(--y0) - var(--at) - 8px) / 8.2),13vw);--th:min(38svh,calc((100vw - var(--jiku) - 35px) / var(--hb)));--retsu:calc(var(--jiku) + var(--fh) * 1.78 + 14px);height:max(100svh,calc(var(--y0) + var(--th) + var(--ama)))}
+  .t-dai small{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .t-copy{left:calc(var(--jiku) + .78em);right:auto;top:0;width:1em;height:var(--y0)}
+  .t-copy .mae{right:auto;left:0;bottom:.5em;writing-mode:vertical-rl;letter-spacing:-.035em}
+  .t-copy .mae i,:is(.t-bun,.t-sube) i{letter-spacing:-.035em}
+  .t-copy .tou{left:.5em;top:auto;bottom:.42em}
+  .t-copy .ten{top:0;height:.34em}
+  /* 文は軸の列を上下にすべり、点は動かない */
+  :is(.t-bun,.t-sube){left:calc(var(--jiku) - 24px);right:auto;width:48px;top:var(--ue);bottom:0;height:auto;padding:0}
+  .t-bun{touch-action:none} .t-sube{pointer-events:none}
+  :is(.t-bun,.t-sube) :is(.mae,.ato){writing-mode:vertical-rl;left:calc(24px - .5em);right:auto;letter-spacing:-.035em}
+  :is(.t-bun,.t-sube) .mae{bottom:calc(100% - var(--y0) + var(--ue) + .06em)} :is(.t-bun,.t-sube) .ato{top:calc(var(--y0) - var(--ue) + .98em)}
+  :is(.t-bun,.t-sube).hakatta i{left:calc(24px - .5em);top:0;width:1em;text-align:center}
+  .t-soba{left:var(--retsu);right:var(--haji);top:calc(var(--at) + 10px);font-size:clamp(14px,1.8svh,16px);line-height:1.65}
+  .t-soba span{display:inline}
+  .t-dare{left:var(--retsu);right:12px;top:auto;bottom:calc(100% - var(--y0) + 14px);transform:none;text-align:left;font-size:clamp(13px,3.9vw,15px);line-height:1.6;white-space:normal}
+  .t-dare .nb{white-space:normal}
+  .t-sanbon{font-size:clamp(15px,1.95svh,17px);line-height:1.65;margin-bottom:7px}
+  .t-ba{--fo:28px;--y0:290px;--th:min(35svh,calc((100vw - var(--jiku) - 35px) / var(--hb)));height:calc(var(--y0) + 12.2 * var(--fo))}
+  .t-ba .t-imi{left:calc(var(--migi) + 24px);right:12px;top:auto;bottom:calc(100% - var(--y0) + 10px);font-size:1.22rem;line-height:1.5}
+  .t-sousa{left:calc(var(--migi) + 24px);right:12px;top:auto;bottom:calc(100% - var(--y0) + 10px + 1.83rem + 6px);height:auto;white-space:normal}.t-sousa :is(.mae,.ato){position:static;display:inline-block}
+  /* 短い文は、読点で折らずに横に続けて読む */
+  :is(.t-imi,.t-jo).jiku .jk{display:block}:is(.t-imi,.t-jo).jiku :is(.mae,.ato){display:inline;writing-mode:horizontal-tb;margin:0;white-space:normal}:is(.t-imi,.t-jo).jiku .mae i{letter-spacing:inherit}
+  :is(.t-imi,.t-jo).jiku .tou{display:inline;margin:0}:is(.t-imi,.t-jo).jiku .tou-ji{position:static;opacity:1;font-size:1em}:is(.t-imi,.t-jo).jiku .ten{display:none}
+  .t-jo.jiku .jk{margin:0 var(--haji) 0 var(--migi)}
+  .t-usui .ten{left:13px;top:16px;height:11px}
+  .t-k{display:block;margin:24px 0 0 var(--migi)}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (max-width:899px){
+  html.js:not(.tomeru) .t-sube:not(.hakatta) .mae{bottom:calc(100% - var(--y0) + var(--ue) - 1.1em)}
+  html.js:not(.tomeru) .t-sube:not(.hakatta) .ato{top:calc(var(--y0) - var(--ue) + 1.1em)}
+}
+/* ご相談の例：文は、すぐ上の「いま」にある */
+.t-rei-dai{display:none}
+.t-rei-fuda{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--toki-ko);text-underline-offset:.36em}
+/* 最初の画面の名乗り：語の途中で折らない */
+.t-sanbon a{white-space:nowrap}
+@media screen and (max-width:899px){.t-keireki .nb{word-break:keep-all}.t-keireki .ow{display:inline-block}}
+#q::placeholder{font-size:1rem;font-weight:400;letter-spacing:.02em;color:currentColor;opacity:.7}
+/* 見出しと、例の中のリンクは、題の字に下線を引く */
+.t-na a .nb,.t-rei-saki .nb{display:inline}
+.t-na a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--toki-ko);text-underline-offset:.36em}.t-na a:hover{text-decoration-color:currentColor}
+.t-rei-saki a{display:block;padding-block:6px;text-decoration:none}.t-rei-saki .s-fuda{margin-right:.7em}.t-rei-saki .s-dai{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--toki-ko);text-underline-offset:.36em}.t-rei-saki a:hover .s-dai{text-decoration-color:currentColor}
+.t-rei-naka p{max-width:36em;margin-bottom:12px;word-break:auto-phrase;--bun:1}
+.h-aisatsu{margin-bottom:21px}.b-hito .h-moji>p:last-child{margin-top:12px}
+/* いちばん下の大きな字は、読点のぶんだけ空ける */
+.t-yoin.jiku .jk .ato{margin-left:calc(var(--g) + .22em)}@media screen and (max-width:899px){.t-yoin.jiku .jk .ato{margin-left:calc(var(--migi) + .2em)}}

@@ -1,0 +1,203 @@
+/* 06 間取り　トップ。ページ全体が、1軒の細長い家。壁・戸口・影の寸法は、図面の1目盛り（--u）の倍数で、1間が96目盛り。
+   光は、どの部屋でも3月31日・京都・午前9時。影も、戸口から入る光も、左へ 1.162・上へ .519 の1つの向きに落ちる */
+html[data-p="index"] {
+  --u: min(100vw / 1440, 100svh / 850); --w: calc(var(--u) * 26); --th: calc(var(--u) * 48); --k1: calc(var(--u) * 96);
+  --kx: calc(var(--th) * 1.162); --ky: calc(var(--th) * .519); --men: calc(var(--th) * .407);
+  --kg: #b9c1ca; --mn: #dadee1; --mnk: #a3adb8; --naka: calc(var(--fuchi) + var(--w)); --pl: calc(var(--naka) + var(--u) * 48); --pr: calc(var(--naka) + var(--kx) + var(--u) * 24);
+  --y0: calc(var(--ue) + var(--u) * 32); --y1: calc(var(--y0) + var(--u) * 240);
+}
+main { position: relative; isolation: isolate; overflow-x: clip; }
+main section { position: relative; }
+main h2 { font-size: clamp(28px, 2.7778vw, 48px); line-height: 1.4; }
+
+/* ── 壁。濃い紺は切り口、その下の淡い帯は南の面、::before は床に落ちる影 ── */
+.kb { position: absolute; background: var(--iro-kiri); }
+.kb::before { content: ""; position: absolute; z-index: -1; right: 0; left: calc(var(--kx) * -1); top: calc(var(--th) * -.112); bottom: calc(var(--men) * -1); background: var(--kg); clip-path: polygon(0 0, calc(100% - var(--kx)) 0, 100% var(--ky), 100% 100%, var(--kx) 100%, 0 calc(100% - var(--ky))); }
+.kb::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--men); background: var(--mn); }
+.kado::after { background: linear-gradient(to bottom right, transparent 50%, var(--mnk) 50.4%) 100% 0 / var(--kx) 100% no-repeat, var(--mn); }
+
+/* ── 扉。--k が 0 で閉、1 で90度。i は順に、影・弧・面・上の縁 ── */
+@property --k { syntax: "<number>"; inherits: true; initial-value: 0; }
+[data-sakai], [data-mune] { --k: 0; transition: --k var(--t6) var(--shizuka); } [data-aita] { --k: 1; } html:not(.js) :is([data-sakai], [data-mune], #top) { --k: 1; }
+.to { position: absolute; width: 0; height: 0; pointer-events: none; --s: 0; --e: 90; --q: calc((var(--s) + (var(--e) - var(--s)) * var(--k)) * 1deg); --c: cos(var(--q)); --n: sin(var(--q)); }
+.to > i { position: absolute; left: 0; top: 0; width: var(--k1); transform-origin: 0 0; }
+.to > :nth-child(1) { z-index: -1; top: var(--men); height: var(--k1); background: var(--kg); transform: matrix(var(--c), calc(var(--n) * .9135), -.581, -.2595, 0, 0); }
+.to > :nth-child(2) { left: calc(var(--k1) * -1); top: calc(var(--men) - var(--k1) * .9135); width: calc(var(--k1) * 2); height: calc(var(--k1) * 1.827); border: 1.5px solid var(--ao); border-radius: 50%; --a: calc(var(--s) * 1deg); -webkit-mask: conic-gradient(from calc(min(var(--a), var(--q)) + 90deg), #000 calc(max(var(--a), var(--q)) - min(var(--a), var(--q))), transparent 0); mask: conic-gradient(from calc(min(var(--a), var(--q)) + 90deg), #000 calc(max(var(--a), var(--q)) - min(var(--a), var(--q))), transparent 0); }
+.to > :nth-child(3) { height: var(--men); background: #0b478f; transform: matrix(var(--c), calc(var(--n) * .9135), 0, 1, 0, 0); }
+.to > :nth-child(4) { height: max(4px, calc(var(--u) * 7)); background: var(--ao); transform: matrix(var(--c), calc(var(--n) * .9135), calc(var(--n) * -1), calc(var(--c) * .9135), 0, 0) translateY(-50%); }
+
+/* ── 節の境目の壁。--d は戸口の始まり ── */
+.sakai { position: absolute; left: var(--naka); right: var(--naka); top: 0; height: var(--w); }
+.sakai > .kb { top: 0; height: 100%; } .sakai > .kb:nth-child(1) { left: 0; width: var(--d); } .sakai > .kb:nth-child(2) { left: calc(var(--d) + var(--k1)); right: 0; } .sakai > .to { left: var(--d); top: 50%; }
+.sakai-owari { top: auto; bottom: 0; }
+
+/* ── 日陰の部屋。戸が開くと、光の帯が斜めに入る ── */
+.kura { position: relative; overflow: hidden; }
+.kura::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--kg); }
+.kura::after { content: ""; position: absolute; left: 0; right: 0; top: var(--w); height: var(--men); background: var(--mnk); }
+.akari { position: absolute; z-index: -1; background: var(--ji); }
+
+/* ════ 最初の画面。「間」の間取りが建ち、言葉は、その部屋の床にある ════ */
+.omoya { position: relative; }
+.soto > .kb { top: 0; bottom: 0; width: var(--w); } .soto-l { left: var(--fuchi); } .soto-r { right: var(--fuchi); }
+#top { height: clamp(calc(var(--u) * 880), 100svh, calc(var(--u) * 960)); }
+#ita { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; transform: rotate(.001deg); visibility: hidden; }
+.js:not(.owari) .ma > * { visibility: hidden; } .js:not(.owari) #ita { visibility: visible; }
+.ma { position: absolute; inset: 0; pointer-events: none; } .ma > .kb { height: var(--w); } .ma > :is(.p-l, .p-r) { top: var(--y0); bottom: 0; width: var(--w); height: auto; } .p-l { left: var(--fuchi); } .p-r { right: var(--fuchi); } .owari #top { --k: 1; } .k-l { left: var(--naka); right: calc(50% + var(--u) * 192); } .k-r { left: calc(50% + var(--u) * 226); right: var(--naka); }
+.k1 { top: var(--y0); } .k2 { top: calc(var(--y0) + var(--u) * 80); } .k3 { display: none; }
+.ma > :is(.n-l, .n-r) { top: var(--y1); width: var(--w); height: calc(var(--u) * 400); } .n-l { left: calc(50% - var(--u) * 280 - var(--w)); } .n-r { left: calc(50% + var(--u) * 280); }
+.n1 { top: var(--y1); } .n2 { top: calc(var(--y1) + var(--u) * 200 - var(--w) / 2); } .n3 { top: calc(var(--y1) + var(--u) * 400 - var(--w)); }
+.ma > .na { left: calc(50% - var(--u) * 280); } .n1.na { width: calc(var(--u) * 232); } .n2.na { width: calc(var(--u) * 416); } .n3.na { width: calc(var(--u) * 144); }
+.ma > .nb2 { right: calc(50% - var(--u) * 280); } .n1.nb2 { width: calc(var(--u) * 232); } .n2.nb2 { width: calc(var(--u) * 48); } .n3.nb2 { width: calc(var(--u) * 320); }
+.t1 { left: calc(50% - var(--u) * 48); top: calc(var(--y1) + var(--w) / 2); --e: -90; } .t2 { left: calc(50% + var(--u) * 232); top: calc(var(--y1) + var(--u) * 200); --s: 180; } .t3 { left: calc(50% - var(--u) * 136); top: calc(var(--y1) + var(--u) * 400 - var(--w) / 2); }
+#top h1 { position: absolute; inset: 0; pointer-events: none; font-weight: 800; line-height: 1; text-wrap: nowrap; }
+#top h1 > * { position: absolute; white-space: nowrap; pointer-events: auto; } #top h1 .nb { white-space: nowrap; }
+#top small { left: 50%; top: calc(var(--y0) + var(--u) * 4); translate: -50% 0; font-size: max(14px, calc(var(--u) * 16)); font-weight: 700; line-height: 1.5; }
+.h-a { left: 50%; top: calc(var(--y0) + var(--u) * 52); translate: -50% 0; font-size: calc(var(--u) * 40); letter-spacing: -.01em; margin-left: .2em; }
+.h-b, .h-c { left: calc(50% - var(--u) * 258); font-size: calc(var(--u) * 90); letter-spacing: -.015em; } .h-b { top: calc(var(--y1) + var(--u) * 73); } .h-c { top: calc(var(--y1) + var(--u) * 257); }
+.h-iu { position: absolute; top: calc(var(--y0) + var(--u) * 41); height: calc(var(--u) * 30); display: flex; align-items: center; font-size: max(15px, calc(var(--u) * 20)); font-weight: 700; line-height: 1; font-feature-settings: "palt"; white-space: nowrap; } .h-hi { left: calc(var(--naka) + var(--u) * 24); } .h-mi { right: calc(var(--naka) + var(--kx) + var(--u) * 8); }
+.h-w, .h-k { position: absolute; top: calc(var(--y1) + var(--u) * 28); } .h-w { left: calc(var(--naka) + var(--u) * 24); right: calc(50% + var(--u) * 316 + var(--kx)); } .h-k { left: calc(50% + var(--u) * 338); right: calc(var(--naka) + var(--kx) + var(--u) * 2); }
+.h-san a { display: flex; align-items: center; min-height: max(44px, calc(var(--u) * 58)); font-size: clamp(19px, calc(var(--u) * 28), 42px); font-weight: 700; line-height: 1.3; white-space: nowrap; font-feature-settings: "palt"; text-decoration: none; background: linear-gradient(var(--sumi), var(--sumi)) 0 100% / 100% 1.5px no-repeat; transition: background-size var(--t3) var(--shizuka); } .h-san a:hover { background-size: 100% 4px; } .h-san a:active { background-size: 60% 4px; }
+.h-lead { margin-top: calc(var(--u) * 22); font-size: clamp(14px, calc(var(--u) * 16), 20px); line-height: 1.8; } .h-gyoumu { margin-top: calc(var(--u) * 6); font-size: clamp(15px, calc(var(--u) * 16), 20px); }
+.h-tokoro { font-size: clamp(14px, calc(var(--u) * 16), 20px); font-weight: 700; line-height: 1.8; } .h-kei { margin-top: calc(var(--u) * 14); font-size: clamp(14px, calc(var(--u) * 16), 20px); line-height: 1.8; } .h-kei b { display: block; font-size: calc(var(--u) * 68); font-weight: 800; line-height: 1.3; letter-spacing: -.02em; font-feature-settings: "palt"; margin-left: -.03em; }
+.h-toi { margin-top: calc(var(--u) * 26); }
+.h-soba { position: absolute; left: calc(50% - var(--u) * 20); right: calc(var(--naka) + var(--kx) + var(--u) * 2); top: calc(var(--y1) + var(--u) * 430); font-size: clamp(15px, calc(var(--u) * 17), 24px); font-weight: 700; line-height: 1.75; font-feature-settings: "palt"; }
+
+/* ── 言葉。業務名のすぐ下、代表の頭、お問い合わせの頭、足の手前 ── */
+.uri-dai { font-size: clamp(30px, calc(var(--u) * 52), 80px); font-weight: 800; line-height: 1.4; letter-spacing: -.01em; font-feature-settings: "palt"; margin-left: -.03em; } .uri-bun { margin-top: calc(var(--u) * 14); font-size: clamp(16px, calc(var(--u) * 17), 24px); line-height: 1.9; max-width: 36em; } .m-kao h3 { margin-bottom: calc(var(--u) * 10); }
+.yoin { display: flex; justify-content: center; background: var(--kg); } .y-ma { position: relative; overflow: hidden; padding: calc(var(--u) * 96) calc(var(--w) + var(--u) * 72); background: var(--iro-hikari); font-size: clamp(30px, calc(var(--u) * 48), 74px); font-weight: 800; line-height: 1.5; letter-spacing: -.01em; font-feature-settings: "palt"; } .y-ma .kb { top: 0; bottom: 0; width: var(--w); } .y-ma .kb:first-child { left: 0; } .y-ma .kb:last-child { right: 0; } .y-ma .kb::before, .y-ma .kb::after { content: none; }
+
+/* ════ 実務支援 ════ */
+.w-rouka { position: relative; padding: calc(var(--w) + var(--men) + var(--u) * 56) var(--pr) calc(var(--u) * 64) var(--pl); }
+.mune { position: relative; margin: 0 var(--naka); --i: calc(var(--u) * 608); scroll-margin-top: var(--ue); }
+.mune > .sakai { left: 0; right: 0; } .mune dl { display: contents; }
+.mune h3 { font-size: clamp(20px, calc(var(--u) * 28), 40px); } .mune dt { font-size: 15px; line-height: 1.6; color: var(--usu); } .kura dt { color: #2e343c; }
+.ima dd, .ninau dd { font-size: clamp(18px, calc(var(--u) * 24), 34px); font-weight: 700; line-height: 1.65; font-feature-settings: "palt"; } .saki dd { font-size: clamp(22px, calc(var(--u) * 32), 50px); font-weight: 700; line-height: 1.5; letter-spacing: -.01em; font-feature-settings: "palt"; margin: .1em 0 0 -.04em; }
+.saki dd .nb, .ima dd .nb, .ninau dd .nb { vertical-align: top; }
+.m-saki > .sen { font-size: 17px; } .mune .t-rei { margin-top: calc(var(--u) * 20); margin-right: 10px; border-top: 1px solid var(--keisen); max-width: 600px; } .mune .t-rei-dai { font-size: 17px; } .mune .t-rei > summary { min-height: 84px; }
+.hoka { position: relative; padding: calc(var(--w) + var(--men) + var(--u) * 72) var(--pr) calc(var(--u) * 96) var(--pl); }
+.hoka h3 { font-size: clamp(24px, 2.2222vw, 40px); } .hoka li a { display: flex; flex-wrap: wrap; align-content: center; min-height: 64px; padding: 12px 0; font-weight: 700; line-height: 1.6; text-decoration: none; background: linear-gradient(var(--keisen), var(--keisen)) 0 100% / 100% 1px no-repeat, linear-gradient(var(--sumi), var(--sumi)) 0 100% / 0 3px no-repeat; transition: background-size var(--t3) var(--shizuka); } .hoka li a:hover { background-size: 100% 1px, 100% 3px; } .hoka li a:active { background-size: 100% 1px, 50% 3px; }
+.kimeru { font-size: 17px; line-height: 1.8; }
+
+/* ════ 代表。何もない明るい部屋に、窓の光がうすく入る ════ */
+#about { min-height: calc(var(--u) * 880); }
+.a-heya { position: absolute; left: var(--naka); right: var(--naka); top: 0; bottom: 0; overflow: hidden; z-index: -2; background: #d3dae0; } .a-heya::before { content: ""; position: absolute; inset: var(--w) 0 auto; height: var(--men); background: var(--mn); }
+.a-koto { font-weight: 700; font-feature-settings: "palt"; } .a-sha img { width: 100%; } .a-na b { font-size: 32px; line-height: 1.4; } .a-na span { font-size: 15px; white-space: nowrap; } .a-hito p { line-height: 1.9; } .a-saki, .f-saki, .u-saki { display: flex; flex-wrap: wrap; gap: 0 32px; margin-top: 20px; }
+
+/* ════ 進め方 ════ */
+#flow { padding: calc(var(--w) + var(--men) + var(--u) * 72) 0 calc(var(--u) * 96); } #flow > h2, .f-saki { margin-left: var(--pl); margin-right: var(--pr); }
+.f-heya { margin: calc(var(--u) * 56) var(--naka) 0; } .f-heya li { position: relative; } .f-heya h3 { font-size: clamp(22px, 1.9444vw, 34px); } .f-toki { font-weight: 700; } .f-heya p { line-height: 1.95; } .f-saki { margin-top: calc(var(--u) * 48); }
+
+/* ════ 道具：いまの分担を、間取りにする ════ */
+#madori { padding: calc(var(--w) + var(--men) + var(--u) * 72) var(--pr) calc(var(--u) * 112) var(--pl); }
+.g-setsu { margin-top: 8px; } .g-nagare { display: flex; gap: 28px; margin-top: 20px; } .g-nagare button { min-width: 48px; min-height: 48px; font-weight: 700; color: var(--usu); background: linear-gradient(var(--sumi), var(--sumi)) 0 calc(100% - 6px) / 0 3px no-repeat; transition: background-size var(--t3) var(--shizuka), color var(--t2); } .g-nagare button[aria-checked="true"] { color: var(--sumi); background-size: 100% 3px; } .g-nagare button:hover { color: var(--sumi); }
+.g-ie { position: relative; padding: var(--w); } .g-kita { left: 0; right: 0; top: 0; height: var(--w); } .g-nishi { left: 0; top: 0; bottom: 0; width: var(--w); } .g-higashi { right: 0; top: 0; bottom: 0; width: var(--w); } .g-minami1, .g-minami2 { bottom: 0; height: var(--w); }
+.g-heyas { display: flex; position: relative; } .g-heya { position: relative; flex: 1 1 0; min-width: 0; display: flex; } .g-heya::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--kg); transition: background-color var(--t6) var(--shizuka); } .g-heya[data-hitori]::before { background: var(--iro-hikari); }
+.g-heya b { font-weight: 700; font-feature-settings: "palt"; } .g-heya button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; font-weight: 700; font-size: 18px; background: var(--ji); box-shadow: inset 0 0 0 1.5px var(--sumi); transition: background-color var(--t2), color var(--t2); } .g-heya button:hover { background: var(--sumi); color: #fff; } .g-heya button:active { background: var(--iro-sumi2); color: #fff; }
+.g-kabe { position: relative; flex: 0 0 auto; transition: flex-basis var(--t3) var(--shizuka), --k var(--t6) var(--shizuka) var(--t2); --k: 0; } .g-kabe[data-ari] { flex-basis: var(--w); --k: 1; } .g-kabe:not([data-ari]) > * { visibility: hidden; } .g-hi { position: absolute; z-index: -1; display: none; background: var(--iro-hikari); } .g-heya[data-mado] { overflow: hidden; } .g-heya[data-mado] .g-hi { display: block; left: calc(50% - var(--men) * 2.239); bottom: 0; width: var(--k1); height: 100%; transform: skewX(65.93deg); transform-origin: 0 100%; animation: hi var(--t6) var(--shizuka); } @keyframes hi { 0% { width: 0; } }
+.g-na { font-size: clamp(40px, 4.4444vw, 72px); font-weight: 700; line-height: 1.3; font-feature-settings: "palt"; margin-left: -.04em; } .g-wake { margin-top: 12px; } .g-osu { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; } .g-utsusu { min-height: 56px; padding: 0 26px; background: var(--sumi); color: #fff; font-weight: 700; transition: background-color var(--t2); } .g-utsusu:hover { background: var(--iro-sumi2); } .g-utsusu:active { background: var(--usu); } .g-utsushita { min-height: 1.8em; margin-top: 8px; font-size: 15px; font-weight: 700; } .g-moji { width: 100%; height: 9em; padding: 12px; font-size: 16px; line-height: 1.7; background: var(--iro-hikari); border: 1px solid var(--sumi); }
+.g-kiroku table { width: 100%; } .g-kiroku :is(th, td) { text-align: left; font-weight: 400; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--keisen); line-height: 1.6; } .g-kiroku thead th { font-size: 14px; color: var(--usu); border-bottom: 2px solid var(--sumi); } .g-kiroku tbody th { font-weight: 700; } .g-kiroku td input { width: 100%; max-width: 9em; min-height: 44px; font-size: 16px; border-bottom: 1px dashed var(--usu); } .g-kiroku td:has(input) { padding-top: 4px; padding-bottom: 4px; } .g-tashika { margin-top: 24px; } .g-tashika p + p { margin-top: 12px; }
+html:not(.js) :is(.g-nagare, .g-setsu, .g-mado, .g-utsusu) { display: none; }
+
+/* ════ 成果物の例・代表ノート ════ */
+#samples { padding: calc(var(--w) + var(--men) + var(--u) * 72) var(--pr) calc(var(--u) * 112) var(--pl); }
+.zu-ita { display: block; text-decoration: none; background: var(--iro-hikari); box-shadow: var(--kage); transition: transform var(--t6) var(--shizuka), box-shadow var(--t6) var(--shizuka); } .zu-ita:hover { transform: translate(6px, -8px); box-shadow: -10px 6px 0 rgba(70, 86, 110, .14), -22px 4px 12px -2px rgba(70, 86, 110, .22), -58px -14px 50px -14px rgba(70, 86, 110, .26); } .zu-ita:active { transform: none; box-shadow: var(--kage); }
+.z-e { width: 100%; height: auto; } .z-e path { fill: none; stroke: var(--sumi); } .e-hoso { stroke-width: 1px; stroke-opacity: .2; vector-effect: non-scaling-stroke; } .z-e .e-futo { stroke-width: 9; } .z-e .e-ao { stroke: var(--ao); stroke-width: 2px; vector-effect: non-scaling-stroke; } .z-e .e-ko { stroke-width: 1.5px; } .z-e .e-kabe { fill: var(--iro-kiri); stroke: none; }
+.z-na { display: block; margin-top: 24px; font-weight: 700; font-size: clamp(18px, 1.5278vw, 24px); line-height: 1.5; } .z-bun { display: block; margin-top: 4px; line-height: 1.8; }
+#notes { padding: calc(var(--w) + var(--men) + var(--u) * 72) var(--pr) calc(var(--w) + var(--u) * 104) var(--pl); }
+.n-ichi li { border-top: 1px solid var(--keisen); } .n-ichi li:last-child { border-bottom: 1px solid var(--keisen); } .n-ichi a { display: block; text-decoration: none; background: linear-gradient(var(--sumi), var(--sumi)) 0 0 / 0 3px no-repeat; transition: background-size var(--t6) var(--shizuka); } .n-ichi a:hover { background-size: 100% 3px; } .n-ichi a:active { background-size: 60% 3px; } .n-ichi b { display: block; font-size: clamp(20px, 1.9444vw, 34px); line-height: 1.5; font-feature-settings: "palt"; } .n-ichi b + span { line-height: 1.8; } .n-saki { margin-top: 24px; }
+
+/* ════ 社外監査役。母屋から離れた、小さな一棟 ════ */
+#auditor { padding: calc(var(--k1) * 1.5) var(--pr) calc(var(--k1) * 1.25) var(--pl); }
+.hanare { position: relative; } .hanare .hn-kita, .hanare .hn-minami { height: var(--w); } .hanare .hn-kita { left: 0; right: 0; top: 0; } .hanare .hn-higashi { right: 0; top: 0; bottom: 0; width: var(--w); } .hanare .hn-minami { left: 0; right: 0; bottom: 0; } .hn-nishi1, .hn-nishi2 { left: 0; width: var(--w); } .hn-nishi1 { top: 0; bottom: calc(var(--k1) * 1.75); } .hn-nishi2 { bottom: 0; height: calc(var(--k1) * .75); } .hn-kabe > .to { left: calc(var(--w) / 2); bottom: calc(var(--k1) * .75); --s: -90; --e: -180; }
+.u-oo { font-size: clamp(26px, 2.9167vw, 52px); font-weight: 700; line-height: 1.6; font-feature-settings: "palt"; margin-top: 12px; } .u-uke { margin-top: 20px; }
+
+/* ════ お問い合わせ。2枚の板の間が、書くほどに開く ════ */
+#contact { padding: calc(var(--k1) * .75) var(--pr) calc(var(--k1) * 1.75) var(--pl); }
+.c-kao .uri-dai { font-size: clamp(30px, 3.8889vw, 68px); } #contact h2 { font-size: clamp(22px, 2.2222vw, 40px); line-height: 1.5; }
+.q label { display: block; font-size: clamp(20px, 1.9444vw, 32px); font-weight: 700; font-feature-settings: "palt"; } .q-ma { position: relative; display: block; height: calc(var(--u) * 150); width: min(var(--aki, calc(var(--u) * 420)), 100%); margin-top: 20px; transition: width var(--t6) var(--shizuka); } .q-ma .kb { top: 0; bottom: 0; width: var(--w); } .q-l { left: 0; } .q-r { right: 0; }
+.q input { position: absolute; left: var(--w); right: var(--w); width: calc(100% - var(--w) * 2); top: calc(var(--u) * 24); bottom: calc(var(--u) * 6); padding: 0 calc(var(--u) * 20 + 6px); font-size: clamp(20px, 2.2222vw, 36px); font-weight: 700; caret-color: var(--ao); box-shadow: inset 0 -2px 0 var(--sumi); } .q input:focus-visible { outline: 0; box-shadow: inset 0 -4px 0 var(--ao); } .q-haka { position: absolute; left: 0; top: 0; visibility: hidden; white-space: pre; font-size: clamp(20px, 2.2222vw, 36px); font-weight: 700; } .q-chu { margin-top: calc(var(--men) + 14px); font-size: 15px; line-height: 1.8; color: var(--usu); } .q-uke { line-height: 1.9; } .q-sue { font-size: 15px; line-height: 1.8; color: var(--usu); } .q-soba .tobira { margin: 24px 0 20px; }
+
+/* ════════════ 横に広い画面 ════════════ */
+@media (min-width: 900px) {
+  .s-kessan { display: grid; grid-template-columns: calc(var(--u) * 408) var(--w) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; min-height: calc(var(--u) * 672); }
+  .s-kessan > :is(.m-kao, .m-saki), .s-kessan :is(.saki, .ninau) { grid-column: 3; padding: 0 calc(var(--u) * 72) 0 calc(var(--u) * 88); } .s-kessan > .m-kao { grid-row: 1; padding-top: calc(var(--w) + var(--men) + var(--u) * 64); } .s-kessan .saki { grid-row: 2; padding-top: calc(var(--u) * 36); } .s-kessan .ninau { grid-row: 3; padding-top: calc(var(--u) * 28); } .s-kessan > .m-saki { grid-row: 4; padding-top: calc(var(--u) * 20); padding-bottom: calc(var(--u) * 64); }
+  .s-kessan .ima { grid-column: 1; grid-row: 1 / -1; padding: calc(var(--w) + var(--men) + var(--u) * 64) calc(var(--u) * 24) 0 calc(var(--u) * 48); }
+  .s-kessan > .ta { position: absolute; left: calc(var(--u) * 408); top: var(--w); bottom: 0; width: var(--w); } .ta > .kb { left: 0; width: 100%; } .s-kessan .ta > .kb:nth-child(1), .s-ipo .ta > .kb:nth-child(1) { top: 0; bottom: calc(var(--b) + var(--k1)); } .s-kessan .ta > .kb:nth-child(2), .s-ipo .ta > .kb:nth-child(2) { bottom: 0; height: var(--b); }
+  .s-kessan, .s-ipo { --b: calc(var(--u) * 128); } :is(.s-kessan, .s-ipo) .ta > .to { left: 50%; bottom: var(--b); --s: -90; --e: 0; } :is(.s-kessan, .s-ipo) .akari { right: 0; width: 100%; bottom: calc(var(--b) - var(--men)); height: calc(var(--k1) * var(--k)); transform: skewY(24.07deg); transform-origin: 100% 0; }
+
+  .s-jsox { display: grid; grid-template-rows: calc(var(--u) * 272) var(--w) auto auto auto auto; min-height: calc(var(--u) * 736); } .s-jsox .ima { grid-row: 1; padding: calc(var(--w) + var(--men) + var(--u) * 64) calc(var(--u) * 48) 0; } .s-jsox > .sakai > .to > :not(:first-child) { z-index: 1; } .s-jsox > .ta { position: absolute; left: 0; right: 0; top: calc(var(--u) * 272); height: var(--w); } .s-jsox .ta > .kb { top: 0; height: 100%; } .s-jsox .ta > .kb:nth-child(1) { width: 75%; } .s-jsox .ta > .kb:nth-child(2) { left: calc(75% + var(--k1)); width: auto; right: 0; } .s-jsox .ta > .to { left: 75%; top: 50%; } .s-jsox .akari { left: calc(75% - var(--men) * 2.239); bottom: 0; height: 100%; width: calc(var(--k1) * var(--k)); transform: skewX(65.93deg); transform-origin: 0 100%; }
+  .s-jsox > .m-kao { grid-row: 3; padding: calc(var(--men) + var(--u) * 52) calc(var(--u) * 48) 0; } .s-jsox .saki { grid-row: 4; padding: calc(var(--u) * 24) calc(var(--u) * 48) 0; } .s-jsox .ninau { grid-row: 5; padding: calc(var(--u) * 28) calc(var(--u) * 48) 0; } .s-jsox > .m-saki { grid-row: 6; padding: calc(var(--u) * 20) calc(var(--u) * 48) calc(var(--u) * 64); }
+
+  .s-ipo { display: grid; grid-template-columns: calc(var(--u) * 288) var(--w) calc(var(--u) * 304) var(--w) minmax(0, 1fr); grid-template-rows: auto auto 1fr; min-height: calc(var(--u) * 672); } .s-ipo > .ta { position: absolute; left: calc(var(--u) * 288); top: var(--w); bottom: 0; width: var(--w); --b: calc(var(--u) * 278); } .s-ipo > .ta2 { left: calc(var(--u) * 592 + var(--w)); --b: calc(var(--u) * 128); }
+  .s-ipo .ima { grid-column: 1; grid-row: 1 / -1; --b: calc(var(--u) * 278); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 calc(var(--u) * 16) calc(var(--u) * 64) calc(var(--u) * 48); } .s-ipo .ninau { grid-column: 3; grid-row: 1 / -1; padding: calc(var(--w) + var(--men) + var(--u) * 64) calc(var(--u) * 16) 0 calc(var(--u) * 40); }
+  .s-ipo > :is(.m-kao, .m-saki), .s-ipo .saki { grid-column: 5; padding: 0 calc(var(--u) * 48) 0 calc(var(--u) * 56); } .s-ipo > .m-kao { grid-row: 1; padding-top: calc(var(--w) + var(--men) + var(--u) * 64); } .s-ipo .saki { grid-row: 2; padding-top: calc(var(--u) * 36); } .s-ipo > .m-saki { grid-row: 3; padding-top: calc(var(--u) * 28); padding-bottom: calc(var(--u) * 64); }
+
+  .hoka { display: grid; grid-template-columns: calc(var(--u) * 360) minmax(0, 1fr); } .hoka ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--u) * 48); } .hoka-shita { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0 40px; margin-top: calc(var(--u) * 32); } .hoka-shita .sen { margin-right: auto; }
+
+  #about > h2 { position: absolute; left: var(--pl); top: calc(var(--w) + var(--men) + var(--u) * 72); } .a-hi { position: absolute; right: 0; width: calc(var(--u) * 560); top: max(var(--u) * 602, var(--u) * 311 + 275px); height: calc(var(--u) * 200); transform: skewY(24.07deg); transform-origin: 100% 0; background: rgba(255, 255, 255, .6); }
+  .a-naze { position: absolute; left: var(--pl); top: calc(var(--u) * 184); width: calc(var(--u) * 480); } .a-naze .uri-dai { font-size: calc(var(--u) * 38); white-space: nowrap; }
+  .a-koto { position: absolute; left: var(--pl); top: calc(var(--u) * 520); font-size: calc(var(--u) * 28); line-height: 1.8; width: calc(var(--u) * 470); } .a-sha { position: absolute; right: calc(var(--naka) + var(--u) * 400); top: calc(var(--u) * 250); width: calc(var(--u) * 330); } .a-hito { position: absolute; left: calc(100% - var(--naka) - var(--u) * 360); top: calc(var(--u) * 150); width: calc(var(--u) * 300); }
+
+  .f-heya { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .f-heya li { min-height: calc(var(--u) * 400); padding: calc(var(--u) * 8) calc(var(--kx) + var(--u) * 20) 0 calc(var(--u) * 48); } .f-heya li + li { padding-left: calc(var(--u) * 72); } .f-heya .ta { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); } .f-heya .ta > .kb:nth-child(1) { top: 0; bottom: calc(var(--k1) * 1.5); } .f-heya .ta > .kb:nth-child(2) { bottom: 0; height: calc(var(--k1) * .5); } .f-heya .ta > .to { left: 50%; bottom: calc(var(--k1) * .5); --s: -90; --e: 0; } .f-heya h3 { margin-bottom: 12px; }
+
+  .g-ie { margin: calc(var(--u) * 48) calc(var(--u) * 24) 0 0; } .g-heya { flex-direction: column; align-items: flex-start; justify-content: space-between; height: calc(var(--u) * 288); padding: calc(var(--men) + var(--u) * 28) calc(var(--u) * 24) calc(var(--u) * 28) calc(var(--u) * 32); } .g-heya b { font-size: clamp(28px, calc(var(--u) * 44), 64px); line-height: 1.3; } .g-minami1 { left: 0; width: calc(var(--u) * 64); } .g-minami2 { left: calc(var(--u) * 160); right: 0; }
+  .g-kabe > .kb { left: 0; width: 100%; } .g-kabe > .kb:nth-child(1) { top: 0; bottom: calc(var(--k1) * 1.5); } .g-kabe > .kb:nth-child(2) { bottom: 0; height: calc(var(--k1) * .5); } .g-kabe > .to { left: 50%; bottom: calc(var(--k1) * .5); --s: -90; --e: 0; }
+  .g-shita { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 72); margin-top: calc(var(--men) + var(--u) * 40); }
+
+  #samples { display: grid; grid-template-columns: calc(var(--u) * 280) 1fr 1fr; gap: calc(var(--u) * 56); align-items: start; } .zu-ita { padding: calc(var(--u) * 32); } .z2 { margin-top: calc(var(--u) * 72); }
+  #notes { display: grid; grid-template-columns: calc(var(--u) * 360) minmax(0, 1fr); } .n-ichi a { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 24px; min-height: calc(var(--u) * 120); padding: 20px 0; } .n-saki { grid-column: 2; justify-self: start; }
+  .hanare { width: calc(var(--u) * 960); margin-left: auto; padding: calc(var(--w) + var(--men) + var(--u) * 52) calc(var(--w) + var(--kx) + var(--u) * 24) calc(var(--w) + var(--u) * 48) calc(var(--w) + var(--u) * 64); }
+  #contact { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--u) * 340); column-gap: calc(var(--u) * 72); } .c-kao, #contact h2 { grid-column: 1 / -1; } #contact h2 { margin: calc(var(--u) * 64) 0 calc(var(--u) * 40); } .q-soba { padding-top: 6px; }
+}
+
+/* ════════════ 縦に長い画面。別の組み方：柱は画面の縁、部屋は上下に並ぶ ════════════ */
+@media (max-width: 899px) {
+  html[data-p="index"] { --u: min(100vw / 390, 100svh / 640); --w: calc(var(--u) * 9); --th: calc(var(--u) * 20); --k1: calc(var(--u) * 56); --naka: var(--w); --pl: 24px; --pr: 28px; --y0: calc(var(--ue) + var(--u) * 10); --y1: calc(var(--y0) + var(--u) * 166); }
+  .soto-l, .p-l { left: 0; } .soto-r, .p-r { right: 0; }
+  #top { height: auto; min-height: calc(var(--u) * 700); padding: calc(var(--y1) + var(--u) * 250) 28px 40px 24px; } .h-soba { position: relative; left: auto; right: auto; top: auto; margin-bottom: 18px; font-size: 15px; } .uri-dai, .c-kao .uri-dai { font-size: clamp(22px, 6.4103vw, 44px); } .uri-bun { margin-top: 10px; font-size: 16px; } .y-ma { width: min-content; padding: 72px calc(var(--w) + 20px); font-size: clamp(21px, 6.1539vw, 42px); } #ita { height: 100%; }
+  .k-l { left: var(--w); right: calc(50% + var(--u) * 58); } .k-r { left: calc(50% + var(--u) * 58); right: var(--w); } .k2 { top: calc(var(--y0) + var(--u) * 40); } .k3 { display: block; top: calc(var(--y0) + var(--u) * 80); }
+  .ma > :is(.n-l, .n-r) { height: calc(var(--u) * 191); } .n-l { left: calc(50% - var(--u) * 158 - var(--w)); } .n-r { left: calc(50% + var(--u) * 158); } .n2 { top: calc(var(--y1) + var(--u) * 95.5 - var(--w) / 2); } .n3 { top: calc(var(--y1) + var(--u) * 191 - var(--w)); }
+  .ma > .na { left: calc(50% - var(--u) * 158); } .n1.na { width: calc(var(--u) * 130); } .n2.na { width: calc(var(--u) * 224); } .n3.na { width: calc(var(--u) * 60); } .ma > .nb2 { right: calc(50% - var(--u) * 158); } .n1.nb2 { width: calc(var(--u) * 130); } .n2.nb2 { width: calc(var(--u) * 36); } .n3.nb2 { width: calc(var(--u) * 200); }
+  .t1 { left: calc(50% - var(--u) * 28); display: none; } .t2 { left: calc(50% + var(--u) * 122); top: calc(var(--y1) + var(--u) * 95.5); } .t3 { left: calc(50% - var(--u) * 98); top: calc(var(--y1) + var(--u) * 191 - var(--w) / 2); }
+  #top small { top: calc(var(--y0) + var(--u) * 102); font-size: max(13px, calc(var(--u) * 13)); } .h-a { top: calc(var(--y0) + var(--u) * 127); font-size: calc(var(--u) * 26); } .h-b, .h-c { left: calc(50% - var(--u) * 147); font-size: calc(var(--u) * 53); } .h-b { top: calc(var(--y1) + var(--u) * 27); } .h-c { top: calc(var(--y1) + var(--u) * 117); }
+  .h-iu { top: calc(var(--y0) + var(--u) * 17.5); height: calc(var(--u) * 20); font-size: max(13px, calc(var(--u) * 15)); } .h-hi { left: calc(var(--u) * 24); } .h-mi { top: calc(var(--y0) + var(--u) * 57.5); right: calc(var(--u) * 34); }
+  .h-w, .h-k { position: static; } .h-w { display: flex; flex-direction: column; align-items: flex-start; } .h-san { width: 100%; } .h-san a { min-height: 46px; font-size: 20px; } .h-lead { order: 3; margin-top: 18px; padding-right: 130px; font-size: 14px; } .h-gyoumu { order: 4; margin-top: 0; font-size: 15px; } .h-tokoro { font-size: 14px; } .h-k { display: flex; flex-direction: column; } .h-k { margin-top: 16px; } .h-kei { margin-top: 4px; font-size: 15px; line-height: 1.75; } .h-kei b { display: inline; font-size: inherit; font-weight: 700; } .h-toi { margin-top: 18px; } .h-toi > span { width: 100%; }
+
+  .w-rouka { padding-top: calc(var(--w) + var(--men) + 64px); padding-bottom: 40px; } .sakai { --d: 62% !important; }
+  .mune { margin: 0 var(--w); } .m-kao, .mune .saki, .mune .ninau:not(.kura), .m-saki { padding: 0 calc(28px - var(--w)) 0 calc(24px - var(--w)); } .m-kao { padding-top: calc(var(--w) + var(--men) + 56px); padding-bottom: 32px; } .m-kao h3 { margin-bottom: 8px; font-size: 20px; }
+  .mune > .sakai { top: 0; } .mune .kura { padding: 28px calc(28px - var(--w)) 72px calc(24px - var(--w)); } .mune .kura::after { top: 0; height: 0; } .ima dd, .ninau dd { font-size: 20px; } .saki dd { font-size: 22px; }
+  .mune > .ta { display: none; } .mune .ima { border-top: var(--w) solid var(--iro-kiri); margin-bottom: calc(var(--w) + 40px); overflow: visible; } .s-ipo .ima { margin-bottom: 0; } .s-ipo .ninau { margin-bottom: calc(var(--w) + 40px); } .mune .saki { margin-bottom: 20px; } .m-saki { padding-bottom: 72px; }
+  .hoka { padding-top: calc(var(--w) + var(--men) + 72px); padding-bottom: 88px; } .hoka ul { margin-top: 20px; } .hoka-shita { margin-top: 20px; } .hoka-shita .kimeru { font-size: 16px; }
+
+  #about { min-height: 0; padding: calc(var(--w) + var(--men) + 72px) 28px 80px 24px; } .a-hi { display: none; } .a-sha::before { content: ""; position: absolute; z-index: -1; right: 0; width: calc(100% + 28vw + 10px); top: 52%; height: 46%; transform: skewY(24.07deg); transform-origin: 100% 0; background: rgba(255, 255, 255, .6); } .a-naze { margin-top: 20px; } .a-koto { font-size: 21px; line-height: 1.8; margin-top: 36px; } .a-sha { position: relative; width: 72%; margin: 40px 0 32px auto; } .a-na b { font-size: 28px; }
+  #flow { padding-top: calc(var(--w) + var(--men) + 72px); padding-bottom: 72px; } .f-heya { margin: 24px var(--w) 0; } .f-heya li { padding: 28px calc(28px - var(--w)) 44px calc(24px - var(--w)); } .f-heya li + li { padding-top: calc(var(--w) + var(--men) + 48px); } .f-heya .ta { position: absolute; left: 0; right: 0; top: 0; height: var(--w); } .f-heya .ta > .kb { top: 0; height: 100%; } .f-heya .ta > .kb:nth-child(1) { left: 0; width: 62%; } .f-heya .ta > .kb:nth-child(2) { left: calc(62% + var(--k1)); right: 0; } .f-heya .ta > .to { left: 62%; top: 50%; } .f-heya h3 { font-size: 22px; margin-bottom: 8px; } .f-saki { margin-top: 12px; }
+
+  #madori { padding-top: calc(var(--w) + var(--men) + 72px); padding-bottom: 88px; } .g-ie { margin-top: 28px; } .g-heyas { flex-direction: column; } .g-heya { align-items: center; justify-content: space-between; min-height: 92px; padding: 16px 20px; } .g-heya b { font-size: 24px; } .g-kabe > .kb { top: 0; height: 100%; } .g-kabe > .kb:nth-child(1) { left: 0; width: 34%; } .g-kabe > .kb:nth-child(2) { left: calc(34% + var(--k1)); right: 0; } .g-kabe > .to { left: 34%; top: 50%; } .g-minami1 { left: 0; width: 34%; } .g-minami2 { left: calc(34% + var(--k1)); right: 0; } .g-shita { margin-top: calc(var(--men) + 28px); } .g-na { font-size: 40px; } .g-kiroku { margin-top: 40px; } .g-kiroku tbody th { white-space: nowrap; }
+  #samples { padding-top: calc(var(--w) + var(--men) + 72px); padding-bottom: 88px; } .zu-ita { margin-top: 32px; padding: 20px; }
+  #notes { padding-top: calc(var(--w) + var(--men) + 72px); padding-bottom: calc(var(--w) + 88px); } .n-ichi { margin-top: 20px; } .n-ichi a { padding: 22px 0; }
+  #auditor { padding: 96px 24px 80px; } .hanare { padding: calc(var(--w) + var(--men) + 36px) calc(var(--w) + 24px) calc(var(--w) + 40px) calc(var(--w) + 20px); } .u-oo { font-size: 23px; } .u-saki { flex-direction: column; align-items: flex-start; }
+  #contact { padding: 40px 24px 112px; } #contact h2 { margin: 44px 0 28px; } .q-ma { height: 92px; width: min(var(--aki, 72%), 100%); margin-top: 14px; } .q input { padding: 0 14px; top: 8px; } .q-soba { margin-top: 28px; } .q-soba .tobira { display: block; } .q-sue { font-size: 14px; } .q-chu { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { [data-sakai], [data-mune], .g-kabe, .q-ma, .zu-ita { transition: none; } }
+[data-ugoki="tomeru"] :is([data-sakai], [data-mune], .g-kabe, .q-ma, .zu-ita) { transition: none; }
+@media print { #ita, .akari, .a-hi { display: none; } }
+/* 扉が、相談の例の頭の字にかからない高さへ */
+@media (min-width: 900px) { .s-ipo > .ta2, .s-ipo .ninau { --b: calc(var(--u) * 26); } }
+/* 低い画面：代表の光を、字の下まで下げる */
+@media (min-width: 1200px) and (max-height: 719px), (min-width: 1200px) and (max-width: 1209px) { .a-hi { top: calc(var(--u) * 311 + 335px); width: calc(var(--u) * 700); } .a-hito .a-saki { gap: 0 20px; } }
+/* 横1200px未満：説明の文を、お問い合わせの下から始める */
+@media (min-width: 900px) and (max-width: 1199px) {
+  #top { height: max(clamp(calc(var(--u) * 880), 100svh, calc(var(--u) * 960)), calc(var(--y1) + var(--u) * 156 + 344px)); }
+  .h-soba { top: calc(var(--y1) + var(--u) * 156 + 231px); } .a-hi { display: none; } .a-hito p { font-size: 15px; }
+}
+@media (min-width: 900px) and (max-width: 1023px) {
+  #top { height: max(clamp(calc(var(--u) * 880), 100svh, calc(var(--u) * 960)), calc(var(--y1) + var(--u) * 156 + 394px)); }
+  .h-soba { top: calc(var(--y1) + var(--u) * 156 + 281px); }
+}
+/* 低い画面：名と題を離し、文を右下のボタンの手前で折る */
+@media (max-width: 899px) and (max-height: 500px) {
+  #top small { top: calc(var(--y0) + var(--u) * 102 - 2px); line-height: 1; } .h-a { top: calc(var(--y0) + var(--u) * 127 + 3px); }
+  .h-soba { padding-right: 150px; }
+}
+#q::placeholder{font-size:1rem;font-weight:400;letter-spacing:.02em;color:currentColor;opacity:.7}

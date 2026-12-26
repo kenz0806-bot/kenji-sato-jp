@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>佐藤健司公認会計士事務所｜思いきり、跳べる。</title>
+<meta name="claude:search" content="京都の公認会計士・税理士、佐藤健司公認会計士事務所のトップページ。見慣れた表計算の画面に巨大な「会社」が落ち、マス目が青空に張られた網に変わって会社を受けとめる、立体で動くウェブサイト。スクロールで決算・開示、内部統制・J-SOX、IPO準備の支援、代表、進め方、お問い合わせへ進む。白いシートと濃い青空、白い網が目印。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="佐藤健司公認会計士事務所がいれば、思いきり、跳べる。京都市の公認会計士・税理士 佐藤健司の事務所。上場企業・上場準備企業の決算・開示支援、内部統制（J-SOX）、IPO準備支援などの実務支援と、社外監査役の就任のご相談を承ります。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// 立体を描ける環境なら、最初の1枚から白いシートで始める。描けなければ、下の静かな版のまま読める
+(function (d) {
+  if (!window.WebGL2RenderingContext || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  d.classList.add('live', 'paper', 'inked');
+  setTimeout(function () { if (!window.__boot) d.classList.remove('live', 'paper', 'inked'); }, 7000);
+})(document.documentElement);
+</script>
+</head>
+<body>
+<a class="skip" href="#works">本文へ</a>
+
+<!-- 表計算の画面の道具立て：上に題名と数式バー、下にシート見出し -->
+<header class="bar" id="bar">
+  <div class="title">
+    <a class="logo" href="https://www.kenji-sato.jp/" target="_blank" rel="noopener">佐藤健司公認会計士事務所<span lang="en">Kenji Sato CPA Office</span></a>
+    <a class="ask" href="#contact">お問い合わせ</a>
+  </div>
+  <div class="formula" aria-hidden="true">
+    <span class="ref" id="ref">B4</span>
+    <span class="fx">fx</span>
+    <span class="exp"><span class="f1" id="f1">=IF(佐藤健司公認会計士事務所,</span><span class="f2"><span id="f2">"思いきり、跳べる。")</span><i class="caret"></i></span></span>
+  </div>
+</header>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="heads" id="heads" aria-hidden="true"><div class="cols"></div><div class="rows"></div><i class="corner"></i></div>
+
+<main id="main">
+
+<section class="hero" id="top" data-f="思いきり、跳べる。" data-ref="B4">
+  <div class="stage">
+    <h1>
+      <span class="if" id="if"><span class="nb">佐藤健司公認会計士事務所が</span><span class="nb">いれば、</span></span>
+      <strong id="answer"><span class="ln"><b>思</b><b>い</b><b>き</b><b>り</b><b>、</b></span><span class="ln"><b>跳</b><b>べ</b><b>る</b><b>。</b></span></strong>
+    </h1>
+    <div class="intro">
+      <p><span class="nb">上場企業・</span><span class="nb">上場準備企業の</span><span class="nb">決算・開示、</span><span class="nb">内部統制・J-SOX、</span><span class="nb">IPO準備の</span><span class="nb">実務支援。</span></p>
+      <p class="who">京都　公認会計士・税理士</p>
+    </div>
+  </div>
+</section>
+
+<section class="message" id="message" data-f="会社は、挑戦できる。" data-ref="C9">
+  <div class="stage">
+    <h2>
+      <span class="m1"><span class="nb">バックオフィスは、</span><span class="nb">単なるコストセンターでは</span><span class="nb">ありません。</span></span>
+      <span class="m2"><span class="nb">高く跳ぶための</span><span class="nb">セーフティーネットです。</span></span>
+    </h2>
+    <p class="m3"><span class="nb">管理部門という土台があるからこそ、</span><span class="nb">会社は挑戦できます。</span></p>
+    <div class="sig">
+      <p class="who"><b>佐藤 健司</b><span class="nb">公認会計士・税理士</span></p>
+      <p><span class="nb">PwC Japan</span><wbr>有限責任監査法人にて<wbr>約9年。<wbr>上場企業の<wbr>財務諸表監査と<wbr>内部統制監査<wbr><span class="nb">（J-SOX）を</span><wbr>統括主査として<wbr>担当。</p>
+    </div>
+  </div>
+</section>
+
+<section class="works" id="works" data-ref="D14">
+  <div class="track">
+    <div class="stage" id="workStage">
+      <h2 class="works-h">実務支援</h2>
+      <article class="work" data-f="担当が替わっても、説明できる。">
+        <h3><span class="nb">決算・</span><span class="nb">開示支援</span></h3>
+        <dl class="ba"><div class="now"><dt>いま</dt><dd><span class="nb">担当者に聞かないと、</span><span class="nb">分からない。</span></dd></div><div class="goal"><dt>目指す状態</dt><dd><span class="nb">担当が替わっても、</span><span class="nb">説明できる。</span></dd></div></dl>
+        <div class="foot"><p class="do">判断の根拠を残す。</p><a class="more" href="https://www.kenji-sato.jp/closing-improvement.html" target="_blank" rel="noopener">決算・開示支援を見る</a></div>
+      </article>
+      <article class="work" data-f="記録と手順が、翌期も社内で使える。">
+        <h3><span class="nb">内部統制・</span><span class="nb">J-SOX</span></h3>
+        <dl class="ba"><div class="now"><dt>いま</dt><dd><span class="nb">監査で不備を</span><span class="nb">指摘された。</span><span class="nb">手順を変える</span><span class="nb">必要があるか。</span></dd></div><div class="goal"><dt>目指す状態</dt><dd><span class="nb">記録と手順が、</span><span class="nb">翌期も社内で使える。</span></dd></div></dl>
+        <div class="foot"><a class="more" href="https://www.kenji-sato.jp/jsox-ipo.html" target="_blank" rel="noopener">内部統制・J-SOXを見る</a></div>
+      </article>
+      <article class="work" data-f="正確な情報を、適時に開示できる。">
+        <h3><span class="nb">IPO</span><span class="nb">準備支援</span></h3>
+        <dl class="ba"><div class="now"><dt>いま</dt><dd><span class="nb">何から始めるか、</span><span class="nb">決めかねている。</span></dd></div><div class="goal"><dt>目指す状態</dt><dd><span class="nb">正確な情報を、</span><span class="nb">適時に開示できる。</span></dd></div></dl>
+        <div class="foot"><p class="do"><span class="nb">上場審査から逆算し、</span><span class="nb">課題を整理する。</span></p><a class="more" href="https://www.kenji-sato.jp/ipo-preparation.html" target="_blank" rel="noopener">IPO準備支援を見る</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 読む所は、白いシートに戻る（方眼に文字の行をそろえて組む） -->
+<div class="sheet" id="sheet">
+  <i class="sel" id="sel" aria-hidden="true"></i>
+  <section class="others" id="others" data-f="一覧にない相談も、できる。">
+    <h2>そのほかの支援</h2>
+    <ul class="list">
+      <li><span>連結決算の支援</span></li>
+      <li><span>新会計基準対応<small>（新リース会計基準など）</small></span></li>
+      <li><span>内部監査</span></li>
+      <li><span>社外CFO<small>（中小企業の方も）</small></span></li>
+      <li><span>AUP業務<small>（合意された手続）</small></span></li>
+      <li><a href="https://www.kenji-sato.jp/fraud-investigation.html" target="_blank" rel="noopener">不正調査・不正対応</a></li>
+      <li><span>AI・ITの活用<small>（会計システムの導入など）</small></span></li>
+      <li class="long"><span>M&amp;Aの財務調査（DD）、<wbr>原価計算・管理会計の支援、<wbr>会計・内部統制に関する<wbr>規程の作成</span></li>
+    </ul>
+    <p class="after"><span class="nb">会計処理を決めるのは、</span><span class="nb">貴社です。</span></p>
+    <p class="links"><a class="more" href="https://www.kenji-sato.jp/services.html#other" target="_blank" rel="noopener">業務内容を見る</a></p>
+  </section>
+
+  <section class="samples" id="samples" data-f="誰が、いつまでに、誰に何を渡すか。">
+    <h2>成果物の例</h2>
+    <p class="lead">架空の会社の資料です。</p>
+    <a class="doc" href="https://www.kenji-sato.jp/sample-closing.html" target="_blank" rel="noopener">
+      <svg class="pic" viewBox="0 0 580 192" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M12.0 15.3H51.2v3H12.0zM51.2 25.2H97.0v3H51.2zM97.0 35.1H110.1v3H97.0zM110.1 45.0H116.7v3H110.1zM116.7 54.9H162.4v3H116.7zM162.4 74.7H208.2v3H162.4zM208.2 94.5H280.2v3H208.2zM280.2 104.4H299.8v3H280.2zM299.8 114.3H339.1v3H299.8zM339.1 124.2H345.6v3H339.1zM345.6 134.1H391.4v3H345.6zM391.4 144.0H411.0v3H391.4zM411.0 153.9H417.6v3H411.0zM417.6 163.8H430.6v3H417.6zM430.6 173.7H522.2v3H430.6zM522.2 183.6H568.0v3H522.2z"/><path class="k" d="M8.5 3.4h7v7h-7zM47.7 13.3h7v7h-7zM93.5 23.2h7v7h-7zM106.6 33.1h7v7h-7zM113.2 43.0h7v7h-7zM158.9 52.9h7v7h-7zM158.9 62.8h7v7h-7zM204.7 72.7h7v7h-7zM204.7 82.6h7v7h-7zM276.7 92.5h7v7h-7zM296.3 102.4h7v7h-7zM335.6 112.3h7v7h-7zM342.1 122.2h7v7h-7zM387.9 132.1h7v7h-7zM407.5 142.0h7v7h-7zM414.1 151.9h7v7h-7zM427.1 161.8h7v7h-7zM518.7 171.7h7v7h-7zM564.5 181.6h7v7h-7z"/></svg>
+      <b>決算スケジュール表</b><span>誰が、いつまでに、<wbr>誰に何を渡すか。</span>
+    </a>
+    <a class="doc" href="https://www.kenji-sato.jp/sample-jsox.html" target="_blank" rel="noopener">
+      <svg class="pic" viewBox="0 0 464 192" preserveAspectRatio="none" aria-hidden="true"><path class="l" d="M154.7 0V192M309.3 0V192"/><path class="k" d="M9.0 7H300.3v10H9.0zM9.0 31H145.7v10H9.0zM9.0 55H145.7v10H9.0zM163.7 79H300.3v10H163.7z"/><path class="m" d="M163.7 103H300.3v10H163.7zM318.3 127H455.0v10H318.3zM163.7 151H300.3v10H163.7z"/><path class="w" d="M318.3 175H455.0v10H318.3z"/></svg>
+      <b>現状診断の成果物（J-SOX）</b><span>どの課題を、<wbr>どの順に進めるか。</span>
+    </a>
+  </section>
+
+  <section class="auditor" id="auditor" data-f="会計の経験が、取締役会に加わる。">
+    <div class="fill">
+      <h2>社外監査役</h2>
+      <p class="big"><span class="ln"><span class="nb">会計と</span><span class="nb">内部統制の経験を、</span></span><span class="ln"><span class="nb">取締役会・</span><span class="nb">監査役会で。</span></span></p>
+      <p class="links"><a class="more" href="https://www.kenji-sato.jp/auditor.html" target="_blank" rel="noopener">社外監査役について</a><a class="more" href="https://www.kenji-sato.jp/contact.html#ask-auditor" target="_blank" rel="noopener">就任を相談する</a></p>
+    </div>
+  </section>
+
+  <section class="about" id="about" data-f="困りごとが、「助かった」に変わる。">
+    <img src="profile.jpg" width="480" height="640" alt="佐藤 健司" loading="lazy">
+    <div class="tx">
+      <h2>佐藤 健司</h2>
+      <p class="name"><span>さとう けんじ</span><span>公認会計士・税理士</span></p>
+      <p class="career"><span class="nb">PwC Japan</span><wbr>有限責任監査法人にて<wbr>約9年。<wbr>上場企業の<wbr>財務諸表監査と<wbr>内部統制監査<wbr><span class="nb">（J-SOX）を</span><wbr>統括主査として<wbr>担当。</p>
+      <p class="say">困りごとが<wbr>「助かった」に<wbr>変わる瞬間が、<wbr>この仕事で<wbr>いちばんの<wbr><span class="nb">喜びです。</span></p>
+      <p class="links"><a class="more" href="https://www.kenji-sato.jp/about.html#message" target="_blank" rel="noopener">代表あいさつ</a><a class="more" href="https://www.kenji-sato.jp/about.html#profile" target="_blank" rel="noopener">プロフィール</a></p>
+    </div>
+  </section>
+</div>
+
+<section class="flow" id="flow">
+  <div class="track">
+    <div class="stage" id="flowStage">
+      <h2><small>進め方</small><span class="nb">ホップ、</span><span class="nb">ステップ、</span><span class="nb">ジャンプ。</span></h2>
+      <ol>
+        <li class="step" data-f="いまの状況が、正確な言葉になる。"><h3><small>ホップ</small>初回のご相談</h3><p>オンラインで<wbr><span class="nb">30〜60分。</span>いまの状況を、<wbr>正確な言葉にして<wbr>お返しします。<wbr>初回のご相談に、<wbr><span class="nb">費用はいただいておりません。</span></p><a class="more" href="https://www.kenji-sato.jp/online.html#s1" target="_blank" rel="noopener">全国対応について</a></li>
+        <li class="step" data-f="範囲も進め方も、先に分かる。"><h3><small>ステップ</small>ご提案</h3><p>お引き受けする<wbr>範囲と<wbr>成果物、<wbr>期間、<wbr>進め方、<wbr><span class="nb">報酬をお伝えします。</span></p></li>
+        <li class="step" data-f="分担も期限も、決まっている。"><h3><small>ジャンプ</small><span class="nb">ご了承の後に</span><span class="nb">着手</span></h3><p>代表と貴社の<wbr>分担、<wbr>期限、<wbr>確認の手順を<wbr><span class="nb">決めます。</span></p><a class="more" href="https://www.kenji-sato.jp/services.html#fees" target="_blank" rel="noopener">ご依頼の流れ</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="notes" id="notes" data-f="進め方が、分かる。">
+  <h2>代表ノート</h2>
+  <ul>
+    <li><a href="https://www.kenji-sato.jp/close-faster.html" target="_blank" rel="noopener"><b><span class="nb">決算早期化の</span><span class="nb">進め方</span></b><span>資料が届いた日と、<wbr>作業を始めた日を<wbr>比べる。</span></a></li>
+    <li><a href="https://www.kenji-sato.jp/jsox-guide.html" target="_blank" rel="noopener"><b><span class="nb">J-SOX対応の</span><span class="nb">進め方</span></b><span>売上の計上日を、<wbr>何と照らし合わせるか。</span></a></li>
+    <li><a href="https://www.kenji-sato.jp/ipo-internal-control.html" target="_blank" rel="noopener"><b><span class="nb">上場準備の内部統制は、</span><span class="nb">どこから始めるか</span></b><span>契約から入金まで、<wbr>承認の記録をたどる。</span></a></li>
+  </ul>
+  <p><a class="more" href="https://www.kenji-sato.jp/journal.html" target="_blank" rel="noopener">代表ノートの一覧</a></p>
+</section>
+
+<section class="contact" id="contact" data-f="＿＿＿＿" data-ref="B4">
+  <div class="stage" id="contactStage">
+    <div class="desk">
+      <h2><span class="nb">まずは、</span><span class="nb">お話を</span><span class="nb">聞かせてください。</span></h2>
+      <form class="cell" id="ask" novalidate>
+        <label for="q"><span class="nb">佐藤健司公認会計士事務所が</span><span class="nb">いれば、</span></label>
+        <div class="write">
+          <input id="q" name="q" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="続きを、お聞かせください。">
+          <button class="toss" type="submit">跳ばしてみる</button>
+        </div>
+      </form>
+      <div class="go">
+        <a class="send" href="https://www.kenji-sato.jp/contact.html#form" target="_blank" rel="noopener">相談する</a>
+        <p><span class="nb">資料がそろう前でも</span><span class="nb">ご相談いただけます。</span><span class="nb">一文でも構いません。</span><br><span class="nb">初回 30〜60分・オンライン。</span><span class="late"><span class="nb">メールでご返信し、</span><span class="nb">初回のご相談の</span><span class="nb">日程を調整します。</span></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="last" id="last">
+  <p><b>佐藤健司公認会計士事務所</b></p>
+  <p><span class="nb">京都市</span><span class="nb">公認会計士登録番号 40449</span><span class="nb">近畿税理士会 所属</span></p>
+  <p class="links"><a class="more" href="https://www.kenji-sato.jp/sitemap.html" target="_blank" rel="noopener">サイトマップ</a><a class="more" href="https://www.kenji-sato.jp/about.html#terms" target="_blank" rel="noopener">お取引にあたって</a></p>
+</footer>
+
+<nav class="tabs" id="tabs" aria-label="ページの案内">
+  <a href="#works" data-s="message works others samples">業務内容</a>
+  <a href="#about" data-s="about flow">事務所について</a>
+  <a href="#notes" data-s="notes">代表ノート</a>
+  <a href="#auditor" data-s="auditor">社外監査役</a>
+</nav>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

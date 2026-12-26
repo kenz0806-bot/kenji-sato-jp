@@ -1,0 +1,226 @@
+import { Kabe } from './kabe.js';
+import { hakaru, kumu, gyoWo, hameru, wakeru } from './kumi.js';
+import { tsukuru } from './sagasu.js';
+import { kakeru } from './kaku.js';
+import { shita } from './bamen.js';
+import { $, $$, bunsetsu, tsukuruE, ugoki, semaiKa, okiru, susumu, kuwaeru } from './dougu.js';
+
+const SHOTAI = '"Zen Kaku Gothic New", sans-serif', AO = '#0A4EA0', SUMI = '#0B0D12';
+
+// ── 最初の場面 ─────────────────────────────────────────────
+const heki = $('.heki'), midashi = $('.midashi'), keireki = $('.keireki', midashi), dan = $('.dan'), retsu = $$('.bunrei > li');
+const kotoba = $('#kotoba'), fuda = $('.fuda'), fudaB = $$('button', fuda), kazu = $('.kazu');
+const joutai = { q: '', rui: '', i: -1, kaki: {} };               // しぼり込みの言葉・分類・開いている文・書き足した文
+const na = Object.fromEntries(fudaB.map(b => [b.dataset.r, b.textContent]));
+const moto = retsu.map(li => bunsetsu(li).join('')), sagasu = tsukuru(retsu.map((li, i) => ({ bun: moto[i], na: $('.na', li).textContent + ' ' + na[li.dataset.r] })));
+const hajime = 1;                                                 // はじめの一文が何番目か（0 は見出し）
+const MIERU = [3, 17, 31, 10, 8, 37, 42, 64, 55, 7, 59, 20, 14, 34, 25, 4, 68, 48, 56, 61];      // ふだん線にしておく文（大事な順）。ほかは、しぼり込むと出る
+let kabe, semai;
+
+function oku() { semai = semaiKa(); if (semai) heki.after(keireki); else $('.sanbon').before(keireki); }      // 狭い画面では、経歴は線の束のすぐ下に置く
+function kabeWo() {
+  oku();
+  kotoba.placeholder = semai ? '在庫、子会社' : '在庫、監査法人、子会社';
+  kabe = window.__kabe = new Kabe(heki, {
+    obi: [
+      { kata: true, el: midashi, futa: dan, hikui: 52 },
+      ...retsu.map((li, i) => ({ el: li, iro: AO, bun: joutai.kaki[i] ? wake(i, joutai.kaki[i]) : bunsetsu(li) })),
+      { kakusu: true, hiraku: [SUMI, '#FFFFFF'], bun: ['近い一文が', 'なければ、', '貴社の', '言葉で。'] },
+    ],
+    shotai: SHOTAI, yusen: MIERU, ugoki, okiru, hajimeni: midashiWo, kawatta,
+  });
+  hakariWo();
+}
+function hakariWo() {                                             // 大きさが決まったら、組む
+  const p = getComputedStyle(midashi);
+  kabe.fuchi = parseFloat(p.paddingLeft); kabe.soto = $('.o-ue').offsetHeight;
+  kabe.resize(); heki.style.setProperty('--kami', 672 / kabe.uchi);                              // 紙の幅に合わせる縮み（印刷用）
+  if (joutai.i >= 0 && kaku.value !== moto[joutai.i]) kakikae(kaku.value, -1);
+}
+function midashiWo(uchi, takasa, { semai }) {                     // 見出しを、残った白の中に組む
+  const dai = semai ? uchi : uchi * 2 / 3, gyo = (e, o, W = uchi) => { const g = hakaru(bunsetsu(e)); e.replaceChildren(...gyoWo(g, kumu(g, W, { mato: 1, saidai: Infinity, ma: 0, ...o }))); };
+  const tsu = saidai => gyo($('.tsu'), { gyosu: 1, saidai }, dai);
+  tsu(Infinity);
+  if (semai) { gyo($('.kaki'), { gyosu: 1 }); keireki.replaceChildren(...bunsetsu(keireki).flatMap(s => [tsukuruE('span', { className: 'nb', textContent: s }), tsukuruE('wbr')])); }
+  else gyo(keireki, { gyosu: 1, saidai: Math.max(15, uchi * 0.0125) });
+  if (!semai) midashi.style.setProperty('--soe', `${dai + 48}px`);                                 // 添え書きは、題の右の空きに置く
+  const tarinai = () => midashi.offsetHeight + 12 - takasa;
+  midashi.classList.remove('mijikai'); midashi.classList.toggle('mijikai', tarinai() > 0);           // 背の低い画面では、先に余白を詰める。狭い画面では、帯を業務名だけにする
+  if (!semai && tarinai() > 0) tsu(Math.max(64, parseFloat($('.tsu .gyo').style.fontSize) - tarinai() / 0.93));
+  kabe.obi[0].tate = midashi.offsetHeight;
+}
+
+// 焦点が替わった
+let imaRui = '';
+function kawatta(k) {
+  const li = retsu[k - hajime];
+  retsu.forEach(x => { $('a', x).tabIndex = x === (li || retsu[kabe.vis[0] - hajime] || retsu[0]) ? 0 : -1; });
+  const r = li ? li.dataset.r : '';
+  if (r !== imaRui) { imaRui = r; fudaB.forEach(b => b.classList.toggle('ima', b.dataset.r === r)); tape.mato(fudaB.find(b => b.dataset.r === r)); }
+}
+const tape = {                                                    // 分類の並び。いま開いている一文の分類が、いつも左の同じ場所に来る
+  x: 0, to: 0, te: false,
+  mato(b) { if (this.te || !b) return; this.to = Math.min(fuda.scrollWidth - fuda.clientWidth, b.parentNode.offsetLeft - fudaB[0].parentNode.offsetLeft); okiru(); },
+  tick(dt) {
+    if (this.te) { this.x = this.to = fuda.scrollLeft; return false; }
+    const d = this.to - this.x;
+    if (Math.abs(d) < 0.5) { if (this.x !== this.to) fuda.scrollLeft = this.x = this.to; return false; }
+    fuda.scrollLeft = this.x += d * (ugoki ? 1 - Math.exp(-dt * 11) : 1); return true;
+  },
+};
+fuda.addEventListener('pointerenter', () => { tape.te = true; }); fuda.addEventListener('pointerleave', () => { tape.te = false; });
+fuda.addEventListener('focusin', () => { tape.te = true; }); fuda.addEventListener('focusout', () => { tape.te = false; });
+
+// ── 押す ── 線は、押したときだけ開く。もう一度押すと答えに、ほかの線を押すとその線に替わる
+const yOf = e => e.clientY - heki.getBoundingClientRect().top;
+const soto = e => e.target.closest('.dan, .kotae');
+const doreka = e => { const k = kabe.shitani(yOf(e)); return !soto(e) && k >= hajime && k !== kabe.aita && kabe.vis.includes(k) ? k : -1; };      // 押すと開く線の上なら、その番号
+heki.addEventListener('pointermove', e => { if (kabe) heki.classList.toggle('oseru', doreka(e) >= 0); });
+heki.addEventListener('pointerleave', () => kabe?.osu(false));
+const midashiHe = () => { if (joutai.i < 0 && !kabe.shibori && !kabe.midashi) kabe.iku(0, 'nashi'); };
+new IntersectionObserver(l => { if (kabe && !l[0].isIntersecting) midashiHe(); }).observe(heki);                                     // 画面から外れている間に、見出しへ戻しておく
+$('.o-jimusho').addEventListener('click', () => { if (kabe) { tojiru(); shiboru('', ''); midashiHe(); } });
+heki.addEventListener('pointerdown', e => { if (!e.button && !soto(e) && kabe.shoten >= hajime && joutai.i < 0) kabe.osu(true); });
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => kabe.osu(false));
+heki.addEventListener('click', e => {
+  if (e.defaultPrevented || soto(e) || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a');
+  if (a && !a.closest('.bunrei')) return;
+  if (a) e.preventDefault();
+  const s = e.detail ? doreka(e) : kabe.mato;
+  if (s < 0) return;
+  if (joutai.i >= 0) tojiru();
+  if (s !== kabe.mato && !kabe.narabi) kabe.iku(s); else hiraku(s);                                                        // しぼり込んで全部が開いているときは、すぐ答えへ
+});
+
+// ── キー ──
+addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && kabe && !heki.contains(e.target)) midashiHe(); });
+$('.bunrei').addEventListener('focusin', e => { const i = retsu.indexOf(e.target.closest('li')); if (i >= 0 && kabe.mato !== i + hajime && e.target.matches(':focus-visible')) iku(i + hajime); });
+const iku = k => kabe.iku(k);
+heki.addEventListener('keydown', e => {
+  if (e.isComposing) return;
+  if (e.key === 'Escape') {
+    if (joutai.i >= 0) { const i = joutai.i; tojiru(); $('a', retsu[i]).focus({ preventScroll: true }); }
+    else if (joutai.q || joutai.rui) shiboru('', '');
+    else kabe.iku(0, 'nashi');
+    e.preventDefault(); return;
+  }
+  if (e.target === kaku || joutai.i >= 0) return;
+  const d = { ArrowDown: 1, ArrowUp: -1, PageDown: 8, PageUp: -8, Home: -99, End: 99 }[e.key];
+  if (e.target.closest('.fuda')) {
+    const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!s) return;
+    const b = fudaB[(fudaB.indexOf(e.target) + s + fudaB.length) % fudaB.length]; fudaB.forEach(x => { x.tabIndex = x === b ? 0 : -1; }); b.focus(); e.preventDefault(); return;
+  }
+  if (e.target === kotoba && e.key === 'Enter') {
+    e.preventDefault();
+    if (kabe.shibori && kabe.vis.length) { const k = kabe.vis[0], hitori = kabe.vis.length === 1; iku(k); hitotsu()?.focus({ preventScroll: true }); if (hitori) hiraku(k); }
+    return;
+  }
+  if (!d || (e.target === kotoba && !/^Arrow(Up|Down)/.test(e.key))) return;
+  e.preventDefault(); kabe.kii(d);
+  hitotsu()?.focus({ preventScroll: true });
+});
+const hitotsu = () => { const li = retsu[kabe.mato - hajime]; return li && $('a', li); };
+heki.addEventListener('focusout', e => { if (e.relatedTarget && !heki.contains(e.relatedTarget) && kabe.nyu === 'kii' && joutai.i < 0 && !kabe.shibori) kabe.iku(0, 'nashi'); });
+
+// ── しぼり込み ──
+function shiboru(q, rui, henkan = false) {
+  let ban = null, shirushi = null;
+  if (rui) ban = retsu.flatMap((li, i) => li.dataset.r === rui ? [i] : []);
+  else if (q.trim()) { ({ ban, shirushi } = sagasu(q)); if (!ban.length && henkan) return; }      // かなを変換している途中の「0本」は、見せない
+  if (joutai.i >= 0) tojiru();
+  Object.assign(joutai, { q, rui });
+  if (kotoba.value !== q) kotoba.value = q;
+  retsu.forEach((li, i) => { const o = kabe.obi[i + hajime], s = shirushi?.get(i) || null; if (s || o.shirushi) { o.shirushi = joutai.kaki[i] ? null : s; o.shirushiKaeta = true; } });
+  const nashi = kabe.obi.length - 2;                              // 近い一文がないときに開く線
+  kabe.obi[0].hikui = semai && ban ? 80 : 52;                     // 狭い画面では、数を札の下の行に出す
+  kabe.nokosu(ban && (ban.length ? ban.map(i => i + hajime) : [nashi]));
+  fudaB.forEach(b => b.setAttribute('aria-pressed', b.dataset.r === rui));
+  heki.classList.toggle('shibori', !!ban); retsu.forEach((li, i) => li.classList.toggle('nuki', !!ban && !ban.includes(i)));
+  kazu.textContent = ban ? `相談の例${retsu.length}件のうち、${ban.length}件` : '';
+}
+kotoba.addEventListener('input', e => shiboru(kotoba.value, '', e.isComposing));
+kotoba.addEventListener('compositionend', () => shiboru(kotoba.value, ''));
+kotoba.addEventListener('focus', () => { if (kabe.midashi && joutai.i < 0) kabe.iku(kabe.vis[0], 'nashi'); });
+dan.addEventListener('submit', e => e.preventDefault());
+fudaB.forEach((b, i) => { b.tabIndex = i ? -1 : 0; b.addEventListener('click', () => shiboru('', joutai.rui === b.dataset.r ? '' : b.dataset.r)); });
+
+// ── 答えの面 ──
+const GYOMU = {                                                   // 分類ごとの、目指す状態と、業務のページ
+  kessan: [['担当が替わっても、', '説明できる。'], '決算・開示支援', 'closing-improvement.html'],
+  tousei: [['記録と手順が、', '翌期も社内で使える。'], '内部統制・J-SOX', 'jsox-ipo.html'],
+  ipo: [['正確な情報を、', '適時に開示できる。'], 'IPO準備支援', 'ipo-preparation.html'],
+  hoka: ['いまの状況を、', '正確な言葉にして', 'お返しします。'],
+};
+const SAKI = {
+  close: GYOMU.kessan, audit: GYOMU.kessan, jsox: GYOMU.tousei, ipo: GYOMU.ipo,
+  group: [GYOMU.kessan[0], '連結決算の支援', 'consolidated-closing.html'], iaudit: [GYOMU.tousei[0], '内部監査', 'internal-audit.html'],
+  lease: [GYOMU.hoka, '新会計基準対応（新リース会計基準など）', 'lease-accounting.html'], cfo: [GYOMU.hoka, '社外CFO（中小企業の方も）', 'outside-cfo.html'],
+  aup: [GYOMU.hoka, 'AUP業務（合意された手続）', 'aup.html'], ai: [GYOMU.hoka, 'AI・ITの活用（会計システムの導入など）', 'ai.html'], m365: [GYOMU.hoka, 'AI・ITの活用（会計システムの導入など）', 'ai.html'],
+  fraud: [GYOMU.hoka, '不正調査・不正対応', 'fraud-investigation.html'], online: [GYOMU.hoka, '全国対応について', 'online.html#s1'], osaka: [GYOMU.hoka, '全国対応について', 'online.html#s1'],
+  auditor: [['会計と内部統制の経験を、', '取締役会・監査役会で。'], '社外監査役について', 'auditor.html'],
+};
+const susumuA = tsukuruE('a', { className: 'k-susumu' }), utsusuB = tsukuruE('button', { type: 'button', className: 'k-utsusu', textContent: 'コピー' });
+const mezasu = tsukuruE('p', { className: 'k-mezasu' }), sakiA = tsukuruE('a', { className: 'k-saki' }), modoruB = tsukuruE('button', { type: 'button', className: 'k-modoru', textContent: '一覧に戻る' });
+const shirase = tsukuruE('span', { className: 'k-shirase' }); shirase.setAttribute('aria-live', 'polite');
+const men = tsukuruE('div', { className: 'kotae' }, tsukuruE('p', { className: 'k-osu' }, susumuA, utsusuB, shirase), mezasu, sakiA, modoruB);
+const kaku = tsukuruE('input', { type: 'text', className: 'kaku', maxLength: 140, autocomplete: 'off', disabled: true }); kaku.setAttribute('aria-label', '言葉を足す');
+men.inert = true; heki.append(kaku, men);
+
+const wake = (i, s) => { const b = bunsetsu(retsu[i]); return s.startsWith(moto[i]) ? [...b, ...wakeru(s.slice(moto[i].length))] : wakeru(s); };
+function hiraku(k, sugu) {
+  const i = k - hajime, li = retsu[i];
+  if (k === kabe.obi.length - 2) { okuruKotoba(joutai.q); return; }
+  if (!li || joutai.i === i) return;
+  joutai.i = i;
+  const [bun, mei, url] = SAKI[li.dataset.r] || [GYOMU.hoka, 'ご依頼の流れ', 'services.html#fees'];
+  sakiA.textContent = mei; sakiA.href = url; shirase.textContent = '';
+  kabe.kotae(k, men); men.classList.add('de'); men.inert = false; heki.classList.add('aki');
+  mezasu.replaceChildren(...hameru(mezasu, bun, kabe.menH * (semai ? 0.44 : 0.62), semai ? 6 : 12));
+  kaku.disabled = false; ransha.naru(joutai.kaki[i] || moto[i]);
+  if (!sugu) susumuA.focus({ preventScroll: true });
+}
+function tojiru() {
+  if (joutai.i < 0) return;
+  joutai.i = -1; kaku.disabled = true; men.inert = true; heki.classList.remove('aki');
+  const o = kabe.obi[kabe.aita]; if (o) { o.kasoru = -1; kabe.moji(kabe.aita); }
+  kabe.tojiru();
+}
+modoruB.addEventListener('click', () => { const i = joutai.i; tojiru(); $('a', retsu[i]).focus({ preventScroll: true }); });
+
+// 言葉を足す。大きな文を押すと、そのまま続きが書ける
+const ransha = kakeru(kaku, $('.bunrei'), (s, i) => { if (joutai.i >= 0) kakikae(s, i); });
+function kakikae(s, i) {
+  const n = joutai.i, k = n + hajime, onaji = s === moto[n] || !s.trim();
+  if (onaji) delete joutai.kaki[n]; else joutai.kaki[n] = s;
+  kabe.kaeru(k, s ? wake(n, s) : [' '], i);
+  susumuA.textContent = 'この文で相談する'; susumuA.href = onaji ? $('a', retsu[n]).href : 'contact.html#form';
+}
+async function utsusu(s, tsuge) {                                 // 文を写す。できない環境では、選択した状態にする
+  try { await navigator.clipboard.writeText(s); tsuge.textContent = 'コピーしました。'; }
+  catch { if (document.activeElement?.matches('input')) document.activeElement.blur(); const r = document.createRange(); r.selectNodeContents(tsuge.moto()); const x = getSelection(); x.removeAllRanges(); x.addRange(r); tsuge.textContent = '選択しました。コピーしてお使いください'; }
+}
+shirase.moto = () => $('.bun', retsu[joutai.i]);
+utsusuB.addEventListener('click', () => utsusu(kaku.value, shirase));
+susumuA.addEventListener('click', () => { if (joutai.kaki[joutai.i]) window.KS.okuru(kaku.value); });
+const okuruKotoba = s => { shitaB.kaku(s); $('#contact').scrollIntoView({ block: 'end', behavior: 'instant' }); };      // 近い一文がないときは、最後の1本に書き込む
+const shitaB = shita({ utsusu });
+
+// ── はじめる ───────────────────────────────────────────────
+async function start(mae) {
+  oku();                                                          // 書体が届く前から、あとと同じ場所に置く
+  const ji = [...new Set(document.body.textContent)].join('');
+  await Promise.race([Promise.all(['900 40px', '700 16px', '500 16px'].map(f => document.fonts.load(`${f} "Zen Kaku Gothic New"`, ji))), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+  kabeWo(); shitaB.resize(semai);
+  kuwaeru(heki, { tick: dt => { const a = kabe.tick(dt), b = tape.tick(dt); return a || b; } });
+  if (mae?.kaki) Object.assign(joutai.kaki, mae.kaki);
+  if (mae?.q || mae?.rui) shiboru(mae.q || '', mae.rui || '');
+  else if (mae?.i >= 0) { kabe.iku(mae.i + hajime, 'nashi'); hiraku(mae.i + hajime, true); }
+  else if (scrollY < 10) kabe.maku();
+  document.documentElement.classList.add('yoi');
+  susumu(1 / 60); okiru();
+  window.__ready = true;
+}
+addEventListener('resize', () => { if (!kabe) return; if (semaiKa() !== semai) { tojiru(); kabe.dispose(); kabeWo(); } else hakariWo(); shitaB.resize(semai); });
+window.claude?.hot?.snapshot?.(() => joutai);
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});

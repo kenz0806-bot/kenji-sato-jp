@@ -1,0 +1,16 @@
+/* 進め方の3段を、1枚の長い窓に並べる型。3段のあいだで、外の景色がつながっている */
+.ng-nagai .ng .ko{background-size:300% auto,auto;background-position:calc(var(--n)*50%) 66%,0 0}
+@media (min-width:641px){
+  .ng-nagai .ng{position:relative;grid-template-columns:repeat(3,1fr);gap:0;margin-inline:5px}
+  .ng-nagai .ng::before{content:"";position:absolute;inset:0 0 auto;height:210px;border-radius:14px;box-shadow:0 0 0 1px var(--gomu),0 0 0 4px var(--waku-hikari),0 0 0 5px var(--waku-kage)}
+  .ng-nagai .ng .ko{height:210px;margin:0 0 var(--y12);border-radius:0;box-shadow:inset 0 9px 10px -7px rgba(20,28,36,.45)}
+  .ng-nagai .ng li:first-child .ko{border-radius:14px 0 0 14px}
+  .ng-nagai .ng li:last-child .ko{border-radius:0 14px 14px 0}
+  .ng-nagai li+li .ko::before{content:"";position:absolute;left:-7px;top:-1px;bottom:-1px;width:14px;background:linear-gradient(90deg,var(--waku-hikari),var(--waku) 24%,var(--waku) 70%,var(--waku-kage));box-shadow:-9px 0 12px -7px rgba(20,28,36,.34)}
+  .ng-nagai li>:not(.ko){margin-right:var(--y8)}
+  .ng-nagai li+li>:not(.ko){margin-left:7px}
+}
+@media (max-width:640px){
+  .ng-nagai .ng>li{display:block;padding:0 0 var(--y8);border:0}
+  .ng-nagai .ng .ko{height:92px;margin:5px 5px var(--y15)!important}
+}

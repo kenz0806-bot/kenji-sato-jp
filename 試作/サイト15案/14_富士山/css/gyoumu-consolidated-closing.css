@@ -1,0 +1,60 @@
+/* 連結決算の支援：最初の画面・本文の図・道具 */
+/* お手元に残るもの：行きと帰り */
+.dk-ikikaeri{position:relative;padding:0 64px var(--y5) 40px}
+.dk-ikikaeri::before{content:"";position:absolute;inset:0 18px 0 0;border:3px solid var(--yama);border-top:0;border-right:1.5px dashed var(--yama);border-radius:0 0 26px 26px;pointer-events:none}
+.dk-ikikaeri::after{content:"根拠をたどる";position:absolute;right:-6px;top:30%;padding:14px 0;writing-mode:vertical-rl;font:400 var(--ji5)/1.4 var(--min);background:var(--nuno);color:var(--yama)}
+/* 最初の画面：子会社の窓と、親会社の窓 */
+.a-gouryuu .nuno .tate{position:absolute;right:50%;margin-right:-.7em;bottom:var(--y12);font-size:var(--ji5);line-height:1.4}
+.a-gouryuu .t-dai{grid-column:span 5}
+.a-gouryuu .t-koto{grid-column:6/-1}
+.a-gouryuu .g-tana{padding-top:var(--y8)}
+.ikikaeri{display:grid;grid-template-columns:auto 1fr;gap:0 var(--y10);align-items:center;margin-top:var(--y20)}
+.ik-na{font:400 var(--ji5)/1.4 var(--min);color:var(--yama)}
+.ik-iki,.ik-kaeri{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.ik-iki{border-top:3px solid var(--yama);border-right:3px solid var(--yama);border-radius:0 14px 0 0;padding-right:var(--y12)}
+.ik-kaeri{border-bottom:1.5px dashed var(--yama);border-right:1.5px dashed var(--yama);border-radius:0 0 14px 0;padding:var(--y30) var(--y12) var(--y30) 0;font-size:15px;line-height:1.55}
+.ik-na2{align-self:end}
+.ik-iki a{display:block;min-height:64px;padding:10px 10px 8px 0;background:none;color:var(--sumi)}
+.ik-iki small{display:block;font-size:var(--ji7);line-height:1.5;color:#36434f}
+.ik-iki strong{display:inline;padding-bottom:3px;font:400 var(--ji5)/1.5 var(--min);font-feature-settings:"palt";background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat}
+.ik-kaeri li{padding-right:10px;color:#36434f}
+.ik-kaeri{direction:rtl}
+.ik-kaeri li{direction:ltr}
+/* 道具：3つの日と、幅 */
+.te-obi{position:relative;height:74px;margin:0 11px var(--y12)}
+.te-obi::before{content:"";position:absolute;left:0;right:0;top:40px;height:1.5px;background:var(--yama)}
+.te-obi span{white-space:nowrap;position:absolute;left:calc((var(--d) - 1)/22*100%);top:46px;translate:-50% 0;font-size:var(--ji7);color:#36434f;font-variant-numeric:tabular-nums}
+.te-obi span::before{content:"";position:absolute;left:50%;top:-9px;width:1.5px;height:9px;background:var(--yama)}
+.te-obi i{position:absolute;bottom:35px;transition:left var(--t1),width var(--t1)}
+.te-haba{left:calc((var(--a) - 1)/22*100%);width:calc(max(var(--c) - var(--a),0)/22*100%);height:30px;background:var(--yama-3);box-shadow:inset 0 0 0 1.5px var(--yama)}
+.te-machi{left:calc((var(--b) - 1)/22*100%);width:calc(max(var(--c) - var(--b),0)/22*100%);height:12px;background:var(--yama)}
+.te-1{display:grid;grid-template-columns:11.4em 1fr 5em;gap:var(--y15);align-items:center;min-height:52px;border-top:1px solid var(--waku-i);font-size:15px;line-height:1.5}
+.te-1 output{font:400 var(--ji5)/1.4 var(--min);text-align:right}
+.te-1 input{width:100%;height:44px;margin:0;appearance:none;background:linear-gradient(var(--waku-kage),var(--waku-kage)) 50%/100% 2px no-repeat;cursor:pointer}
+.te-1 input::-webkit-slider-thumb{appearance:none;width:22px;height:34px;border-radius:5px;background:linear-gradient(90deg,#fffaf0,#efe6d4 40%,#c6b9a2);box-shadow:0 0 0 1px var(--gomu),-2px 4px 6px rgba(20,28,36,.3)}
+.te-1 input::-moz-range-thumb{width:22px;height:34px;border:0;border-radius:5px;background:linear-gradient(90deg,#fffaf0,#c6b9a2);box-shadow:0 0 0 1px var(--gomu)}
+.dg .kk-irai{margin-top:var(--y12);padding-top:var(--y15);border-top:1px solid var(--waku-i);font-size:15px;line-height:1.8}
+@media (hover:hover){
+  .ik-iki a:hover{animation:none}
+  .ik-iki a:hover strong{animation:hairu var(--t2) var(--shizuka) forwards}
+}
+@media (max-width:900px){
+  .dk-ikikaeri{padding:0 26px var(--y8) 14px}
+  .dk-ikikaeri::before{right:4px}
+  .dk-ikikaeri::after{right:-8px;font-size:15px}
+}
+@media (max-width:640px){
+  .a-gouryuu .wari{gap:9px}
+  .a-gouryuu .ma{--s:9px}
+  .a-gouryuu .nuno .tate{font-size:15px}
+  .ikikaeri{display:block}
+  .ik-iki,.ik-kaeri{display:block;border:0;padding:0;margin-top:6px;border-radius:0}
+  .ik-iki{border-left:3px solid var(--yama)}
+  .ik-kaeri{border-left:1.5px dashed var(--yama);direction:ltr}
+  .ik-iki a{min-height:48px;padding:6px 0 6px 16px}
+  .ik-kaeri li{padding:7px 0 7px 17px}
+  .ik-iki small{display:none}
+  .ik-na2{margin-top:var(--y12)}
+  .te-1{grid-template-columns:1fr auto;gap:0 12px;padding:8px 0}
+  .te-1 input{grid-column:1/-1;grid-row:2}
+}

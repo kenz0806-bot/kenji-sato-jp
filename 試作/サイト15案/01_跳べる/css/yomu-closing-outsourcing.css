@@ -1,0 +1,26 @@
+/* ── 決算期だけの委託：もう1本の線が、藍の段へ沈んで戻る ── */
+.o-zu{position:relative;width:100vw;margin:28px 0 0 calc(50% - 50vw);height:376px;background:linear-gradient(transparent 0 176px,var(--ai) 176px)}
+.o-sen{position:absolute;inset:0;width:100%;height:100%;max-width:none!important;overflow:visible}
+.o-sen path{fill:none;stroke-width:3;vector-effect:non-scaling-stroke}
+.o-sen .z-kai{stroke:var(--sumi)}.o-sen .z-ita{stroke:var(--ai)}.o-sen .z-shiro2{stroke:#fff;fill:none}
+.o-sp{display:none!important}
+.o-hito{position:absolute}
+.o-hito strong{display:block;font-size:15px;line-height:22px;color:var(--sumi2)}
+.o-hito p{font-weight:900;font-size:var(--j3);line-height:38px;letter-spacing:-.01em}
+.o-1{left:calc(50% - var(--haba)/2);top:14px}
+.o-3{right:calc(50% - var(--haba)/2);top:8px}
+.o-3 p{font-size:var(--j1);line-height:32px}
+.o-2{left:calc(50% - var(--m1)*5);top:190px;color:#fff}
+.o-2 strong{color:#fff}
+.o-2 p{font-size:var(--j6);line-height:60px;width:fit-content}
+.o-2 .waku{border-color:#fff;inset:0 -14px}.o-2 .waku i{color:#fff}.o-2 .waku::after{background:#fff;border-color:var(--ai)}
+@media (max-width:600px){
+  .o-zu{height:auto;padding:0 var(--fuchi) 0 72px;background:none;display:grid;margin-top:20px}
+  .o-pc{display:none!important}.o-sp{display:block!important}
+  .o-hito{position:relative;inset:auto;padding:14px 0}
+  .o-2{background:var(--ai);margin:0 calc(var(--fuchi)*-1) 0 -28px;padding:22px 24px 22px 28px}
+  .o-2 p{font-size:26px;line-height:40px}
+}
+.t-ran{display:grid;grid-template-columns:184px minmax(0,1fr) minmax(0,1fr) 132px;gap:12px}
+.t-ran label{display:grid;gap:6px;font-weight:700;font-size:15px;line-height:22px;min-width:0}
+.t-ran :is(input,select){width:100%;min-width:0;font-weight:500!important}

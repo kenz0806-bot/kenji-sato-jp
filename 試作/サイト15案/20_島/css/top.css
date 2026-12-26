@@ -1,0 +1,120 @@
+/* 島：トップ。土台は css/kihon.css */
+/* 最初の題の字。IBM Plex Sans JP（300）から、題にある字だけを切り出した物（© IBM Corp.、SIL OFL 1.1）。題を変えたら切り出し直す */
+@font-face{font-family:Midashi;font-weight:300;font-display:block;src:url(data:font/woff2;base64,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) format("woff2")}
+.t-ue{position:relative;height:205svh}
+html:not(.js) .t-ue{height:auto}
+.t-men{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:var(--m18);color:#fff}
+.t-shima{position:absolute;inset:0}
+.t-dai{position:absolute;z-index:2;left:var(--yo);bottom:calc(132px + 12svh)}
+.t-h1{font-family:Midashi,var(--wa);font-weight:300;line-height:1.24}
+.t-h1a{display:block;font-size:clamp(24px,2.7vw,42px);margin-bottom:.4em}
+.t-h1b{display:block;font-size:clamp(44px,5.62vw,88px);max-width:8.4em}
+.t-h1b .nb{display:block}
+.t-sub{max-width:34em;min-height:3lh;margin-top:26px;font-size:clamp(16px,1.2vw,18px);line-height:1.95;text-wrap:balance;word-break:auto-phrase;--bun:1}
+/* 峰の名。置いた所が、そのまま島の高い所になる。深い水の上では白い字、水の上（deta）と浅瀬（asai）では紺 */
+.t-mine{color:#fff;text-shadow:0 0 2px var(--m14),0 0 5px var(--m14),0 0 10px var(--m14),0 0 16px var(--m14)}
+.t-mine :is(.deta,.asai),.t-kaku{color:var(--ji);text-shadow:none}
+.t-mine li{position:absolute;z-index:2;left:calc(var(--x)*1%);top:calc(var(--y)*1svh);transform:translate(-50%,-50%);text-align:center;white-space:nowrap;font-size:17px;line-height:1.35;transition:color var(--t12)}
+.t-mine b{display:block;font-weight:500}
+.t-mine small{display:block;font:400 14px/1.4 var(--su)}.t-mine .deta small{color:var(--ji2)}
+html:not(.js) .t-mine li,html:not(.js) .t-mine small{color:#fff}
+.t-kaku{position:absolute;z-index:3;right:var(--yo);bottom:74px;width:12.4em;color:var(--ji2);font-size:15px;line-height:1.6}
+.t-kaku>span{display:block;transition:opacity var(--t12)}
+@media screen and (min-width:761px){html:not(.js) .t-kaku{bottom:132px;color:#fff}}
+.t-mine:has(li:nth-child(n+5).deta) .t-iro{opacity:0}   /* 水が引いて、青い所も島になったら、色の説明は消す */
+/* 下の陸。何を頼めるか・だれか */
+.t-riku{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:18px var(--yo) 24px;display:grid;grid-template-columns:1fr auto;gap:2px 40px;align-items:end;color:var(--ji)}
+html:not(.mizu) .t-riku{background:var(--kami);padding-top:22px}
+.t-gyou{font-size:clamp(17px,1.53vw,23px);line-height:1.7}
+.t-dare{grid-column:1;font-size:16px;line-height:1.7;color:var(--ji2)}
+.t-dare .nb+.nb{margin-left:1.6em}
+.t-e{grid-column:2;grid-row:1/3}
+.t-e a{position:relative;display:flex;align-items:center;min-height:48px;padding-right:38px;font-size:17px;text-decoration:none}
+.t-e a::after{content:"↓";position:absolute;right:6px;top:50%;margin-top:-.5em;line-height:1;color:var(--m9);transition:transform var(--t12) var(--hiku)}
+.t-e a:hover::after{transform:translateY(5px)}
+
+/* 場面の頭の言葉。どの場面でも、同じ大きさ */
+.t-uri{font-size:clamp(28px,3.35vw,50px);font-weight:400;line-height:1.42}
+.t-uri+.t-uribun{max-width:var(--hon);margin-top:16px;word-break:auto-phrase;--bun:1}
+.t-naze{max-width:var(--hiro);margin-bottom:calc(var(--dan)*11)}
+.t-yoin{padding:calc(var(--dan)*14) 0 calc(var(--dan)*8);font-size:clamp(28px,3.35vw,50px);font-weight:400;line-height:1.42}
+
+/* 3つの業務 */
+.t-g{display:grid;grid-template-columns:minmax(0,1fr);max-width:var(--hiro);padding:calc(var(--dan)*8) 0 calc(var(--dan)*9);border-top:1px solid var(--m1)}
+.t-g h3{font-size:18px;font-weight:500;line-height:1.6}
+.t-g h3 a{display:inline-flex;align-items:center;min-height:44px}
+.t-g dl{display:grid;gap:18px;margin-top:34px}
+.t-g dt{font-size:14px;line-height:1.7}
+.t-g3 dd{font-size:clamp(20px,1.8vw,26px);line-height:1.6}
+.t-g2 dd{font-size:18px}.t-g1 dd{font-size:16px;color:var(--ji2)}
+.t-g2,.t-g1{padding-left:calc(var(--dan)*5)}
+.t-rei{margin:26px 0 0;border-top:1px solid var(--m1);border-bottom:1px solid var(--m1);max-width:var(--hon)}
+.t-rei>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;min-height:56px;padding:12px 40px 12px 0;position:relative;line-height:1.6;font-size:16px}
+.t-rei>summary::-webkit-details-marker{display:none}
+.t-rei>summary::after{content:"＋";position:absolute;right:0;top:50%;width:1em;transform:translateY(-50%);font-size:20px;line-height:1;text-align:center;color:var(--m9)}
+.t-rei[open]>summary::after{content:"−"}
+.t-rei-fuda{font-size:14px;color:var(--ji3);flex:none}
+.t-rei-naka{padding:4px 0 28px}
+.t-rei-naka>*+*{margin-top:1em}
+.t-rei-michi{display:flex;flex-wrap:wrap;gap:4px 0;font-weight:500;line-height:1.7}
+.t-rei-michi span+span::before{content:"";display:inline-block;width:20px;height:1px;background:var(--m6);margin:0 12px;vertical-align:.35em}
+.t-rei-saki a{display:grid;padding:12px 0;min-height:48px;line-height:1.6;text-decoration:none;border-top:1px solid var(--m1)}
+.t-rei-saki .s-fuda{font-size:14px;color:var(--ji3)}
+.t-rei-saki a:hover .s-dai{text-decoration:underline;text-underline-offset:.3em}
+.t-hoka{max-width:var(--hon);padding-top:calc(var(--dan)*12)}
+.t-tsuzuki{display:flex;flex-wrap:wrap;gap:4px 34px;margin-top:22px}
+.t-tsuzuki a{display:inline-flex;align-items:center;min-height:44px}
+/* 一覧の下の注記。本文と同じ大きさで、文の切れ目で折る */
+.t-chuki{margin-top:calc(var(--dan)*5)}.t-chuki .nb{white-space:normal}
+.t-mihon .s-dai{font-size:clamp(20px,1.8vw,26px)}
+.t-mihon>li>a{padding:22px 0}
+.t-flow .b-dan li>p{margin-top:8px}
+.t-hito{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(30px,4.6vw,70px);align-items:end;max-width:var(--hiro)}
+.t-hito img{width:100%}
+.t-koe{font-size:clamp(23px,2.2vw,32px);font-weight:400;line-height:1.75}
+.t-hito .t-koe{margin-bottom:34px}
+.t-reki{margin-top:14px;font-size:16px;color:var(--ji2)}
+.t-about .s-midashi,.t-contact .s-midashi{font-size:clamp(20px,1.8vw,26px);font-weight:400;margin-bottom:calc(var(--dan)*3)}
+.t-hitokoto{margin-top:34px!important}
+.t-hitokoto label{font-size:17px}
+.t-okuru{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:26px}
+.t-okuru span{font-size:15px;color:var(--ji2)}
+@media (min-width:761px){.t-mine small,.t-kaku,.t-dare,.t-reki,.t-okuru span,.t-mihon .s-soe{font-weight:500}}   /* PCの小さな添え書きは、1段太く */
+
+@media (max-width:1180px){.t-mine li{font-size:15px}.t-sub{max-width:22em}.t-mine li:nth-child(3){--x:68!important;--y:48.6!important}.t-mine li:nth-child(4){--x:82.2!important;--y:63.2!important}.t-mine li:nth-child(8){--x:94!important;--y:71.8!important}}
+@media (max-width:760px){
+  .t-ue{height:185svh}
+  /* 島・説明・主役の言葉は、上から順に置く。低い画面でも重ならないように、足りない分だけ下へ伸ばす */
+  .t-men{--h:max(1svh,6.6px);min-height:calc(33.1*var(--h) + 545px);top:min(0px,100svh - 33.1*var(--h) - 545px)}
+  .t-dai{top:calc(33.1*var(--h) + 76px);bottom:auto;right:var(--yo)}
+  .t-h1a{font-size:clamp(20px,5.9vw,25px);margin-bottom:.3em}
+  .t-h1b{font-size:clamp(38px,11.3vw,50px)}
+  .t-sub{max-width:none;min-height:0;margin-top:11px;font-size:14px;line-height:1.7;text-wrap:pretty}
+  .t-mine li{left:calc(var(--sx)*1%);top:calc((var(--sy)*.69 + 1.6)*var(--h));font-size:14px}
+  .t-mine small{display:none}
+  .t-kaku{top:calc(33.1*var(--h) + 20px);right:var(--yo);bottom:auto;left:var(--yo);width:auto;font-size:13px;line-height:1.55}
+  .t-kaku:not(.deta,.asai){color:#fff;text-shadow:0 0 9px var(--m14),0 0 3px var(--m14)}
+  .t-kaku.asai{color:var(--ji)}
+  .t-riku{grid-template-columns:1fr;padding-top:28px;padding-bottom:6px}
+  .t-gyou{font-size:17px;line-height:1.75}
+  .t-dare{font-size:14px;line-height:1.75}
+  .t-dare .nb+.nb{margin-left:0}.t-dare .nb{display:block}
+  .t-e{grid-row:auto;grid-column:1}
+  .t-e a{min-height:44px;font-size:16px;justify-content:flex-start;width:max-content}
+  .t-hito{grid-template-columns:1fr}
+  .t-hito img{max-width:230px}
+  .t-rei>summary{flex-wrap:wrap;gap:0 14px}
+}
+@media (max-width:760px) and (max-height:700px){
+  .t-men{min-height:720px;top:min(0px,100svh - 720px)}
+  .t-mine li:nth-child(n+5),.t-ato{display:none}
+  .t-mine li{top:calc((var(--sy)*.69 + 1.6)*var(--h) + 10px)}
+  .t-kaku{top:calc(24.4*var(--h) + 52px)}
+  .t-kaku>span{display:inline}
+  .t-dai{top:calc(24.4*var(--h) + 90px)}
+}
+@media print{.t-ue{height:auto}.t-men{position:static;height:auto;min-height:0;background:none;color:#000}.t-dai,.t-sub,.t-riku,.t-mine li,.t-kaku{position:static;max-width:none;text-shadow:none!important;transform:none;color:#000;opacity:1!important}.t-shima canvas{display:none}}
+/* 低い画面（横にしたスマートフォンなど）：峰の名どうしが重ならないように、縦の間をあける */
+@media (min-width:761px) and (max-height:700px){.t-h1a{font-size:clamp(24px,min(2.7vw,5svh),42px)}.t-h1b{font-size:clamp(44px,min(5.62vw,10.2svh),88px)}.t-sub{margin-top:18px;line-height:1.8}}
+@media (min-width:761px) and (max-height:540px){.t-mine li{top:calc(var(--y)*5.4px)}}
+#q::placeholder{font-size:1rem;font-weight:400;letter-spacing:.02em;color:currentColor;opacity:.7}

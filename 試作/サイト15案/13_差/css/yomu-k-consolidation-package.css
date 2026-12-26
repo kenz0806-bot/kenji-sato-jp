@@ -1,0 +1,77 @@
+/* 13　連結パッケージの増減分析 */
+.rk { grid-column: zen-a / zen-z !important; margin: 48px 0 0; display: grid; grid-template-columns: subgrid; }
+.rk > div { grid-column: zen-a / zen-z; position: relative; display: grid; grid-template-columns: subgrid; }
+.rk dt, .rk dd { grid-column: han-a / han-z; margin: 0; }
+.rk dt { font-size: 17px; }
+.rk-bun { display: block; font-size: clamp(24px, 3.1vw, 44px); line-height: 1.6; letter-spacing: -.015em; font-feature-settings: "palt"; text-indent: -.5em; }
+.rk-ok { padding: 102px 0 108px; }
+.rk-ok > .hk.g { left: 0; --x: calc(0px - var(--mv)); right: calc(var(--m) + var(--r) * 1); width: auto; top: 0; height: calc(100% - 48px); --bl: 0px; }
+.rk-ok > .hk.m { --x: 0px; margin-left: -30px; right: 0; width: auto; top: 48px; height: calc(100% - 48px); --br: 0px; }
+.rk-na { position: absolute; left: var(--m); top: 12px; font-style: normal; font-size: 15px; }
+.rk-na.m { left: auto; right: var(--m); top: auto; bottom: 12px; }
+.rk-ng { padding: 48px 0 0; }
+.rk-soe { display: block; margin-top: 8px; font-size: 17px; }
+.sk-zu { --t: .75; position: relative; grid-column: zen-a / zen-z !important; margin-top: 42px; padding-bottom: 24px; }
+.sk-zu > .hk.m { --x: calc(var(--t) * 18 * var(--r)); right: 0; width: auto; top: 36px; height: calc(100% - 36px); --br: 0px; }
+.sk-me { position: absolute; left: var(--m); width: calc(var(--r) * 18); inset-block: 0; }
+.sk-me span { position: absolute; left: calc(var(--i) * 100%); top: 0; font-size: 14px; line-height: 1; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sk-me span:first-child { transform: none; }
+.sk-me span:last-child { transform: translateX(-100%); }
+.sk-l { padding: 66px 0 0; }
+.sk-l li { position: relative; height: 132px; margin-bottom: 18px; }
+.sk-l .hk.g { left: 0; --x: calc(0px - var(--mv)); width: calc(var(--m) + var(--k) * 18 * var(--r)); top: 0; height: 100%; --bl: 0px; }
+.sk-l li > p:first-of-type { position: absolute; left: var(--m); top: 50%; transform: translateY(-50%); color: var(--sumi); }
+.sk-l b { display: block; font-weight: 400; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.5; }
+.sk-l p span { font-size: 15px; }
+.sk-ko { position: absolute; right: calc(var(--m) + 12px); top: 50%; transform: translateY(-50%); font-size: 17px; color: var(--sumi); }
+.sk-zu .sk-tsumami { position: absolute; left: calc(var(--m) - 22px); width: calc(var(--r) * 18 + 44px); top: 22px; height: calc(100% - 22px); margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: ew-resize; touch-action: pan-y; pointer-events: none; }
+.sk-tsumami::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 100%; pointer-events: auto; cursor: ew-resize; background: conic-gradient(from -45deg at 50% 100%, var(--shiro) 90deg, transparent 0) 50% 0 / 20px 10px no-repeat, linear-gradient(90deg, transparent 20.5px, var(--sumi) 20.5px 23.5px, transparent 23.5px) 0 14px no-repeat; }
+.sk-tsumami::-webkit-slider-runnable-track { height: 100%; }
+.sk-tsumami::-moz-range-thumb { width: 44px; height: 100%; border: 0; border-radius: 0; pointer-events: auto; background: conic-gradient(from -45deg at 50% 100%, var(--shiro) 90deg, transparent 0) 50% 0 / 20px 10px no-repeat, linear-gradient(90deg, transparent 20.5px, var(--sumi) 20.5px 23.5px, transparent 23.5px) 0 14px no-repeat; }
+.sk-ima { display: flex; align-items: baseline; gap: 18px; margin: 24px 0 36px; }
+.sk-ima output { font-size: clamp(32px, 4vw, 56px); line-height: 1.2; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.rk-bun .nb { text-indent: 0; }
+.sk-l li > p:first-of-type { display: grid; }
+.sk-l .sk-ko { position: static; transform: none; font-size: 17px; margin-top: 4px; }
+.sk-l li[data-koeta] .sk-ko { font-weight: 700; }
+.sk-l .sk-hi > p:first-of-type { left: var(--mv); color: var(--ji); }
+.sk-hi { border-top: 1.5px dashed var(--hs8); margin-right: calc(var(--m) + var(--r) * 7); height: 118px !important; }
+.sk-mi { display: none; }
+
+@media (max-width: 999px) {
+  .rk { margin-inline: 0 !important; margin-top: 28px; }
+  .rk dt, .rk dd { margin-inline: 24px; }
+  .rk-ok { padding: 62px 0 66px; }
+  .rk-ok > .hk.g { right: 20px; height: calc(100% - 30px); }
+  .rk-ok > .hk.m { margin: 0; left: 12px; top: 30px; height: calc(100% - 30px); }
+  .rk-na { left: 24px; top: 6px; font-size: 14px; }
+  .rk-na.m { right: 24px; bottom: 6px; }
+  .rk-bun { font-size: 23px; }
+  .rk-ng { padding-top: 34px; }
+  .rk-soe { font-size: 16px; }
+  .sk-zu { margin: 28px 0 0 !important; }
+  .sk-me { left: 12px; width: calc(100vw - 24px); }
+  .sk-me span { font-size: 13px; }
+  .sk-me span:nth-child(even) { display: none; }
+  .sk-zu > .hk.m { left: calc(12px + var(--t) * (100vw - 24px)); top: 26px; height: calc(100% - 26px); }
+  .sk-l { padding-top: 44px; }
+  .sk-l li { height: 118px; }
+  .sk-l .hk.g { width: calc(12px + var(--k) * (100vw - 24px)); height: 50%; }
+  .sk-l li > p:first-of-type { left: 12px; top: 25%; }
+  .sk-l b { font-size: 18px; line-height: 1.4; }
+  .sk-l p span { font-size: 14px; }
+  .sk-ko { top: auto; bottom: 16px; transform: none; right: 12px; left: 12px; font-size: 16px; color: var(--akari); text-align: left; }
+  .sk-zu .sk-tsumami { left: -10px; width: calc(100vw + 20px); top: 26px; height: calc(100% - 26px); }
+  .sk-ima { margin: 18px 0 26px; }
+  .sk-zu > .hk.sk-m { display: none; }
+  .sk-l li .hk.sk-mi { display: block; left: calc(12px + var(--t) * (100vw - 24px)); right: 0; width: auto; top: 6px; height: 40px; --br: 0px; }
+  .sk-l .hk.g { height: 40px; }
+  .sk-l li > p:first-of-type { position: static; transform: none; color: var(--ji); padding: 54px 12px 0; }
+  .sk-l li { height: auto; margin-bottom: 22px; }
+  .sk-hi { margin-right: 0; height: auto !important; }
+  .sk-l .sk-hi > p:first-of-type { padding-top: 14px; }
+  .sk-l .sk-ko { color: var(--ji); font-size: 16px; }
+  .sk-zu .sk-tsumami { height: 210px; }
+  .sk-tsumami::-webkit-slider-thumb { height: 200px; background: linear-gradient(90deg, transparent 20.5px, var(--akari) 20.5px 23.5px, transparent 23.5px); }
+  .sk-tsumami::-moz-range-thumb { height: 200px; background: linear-gradient(90deg, transparent 20.5px, var(--akari) 20.5px 23.5px, transparent 23.5px); }
+}

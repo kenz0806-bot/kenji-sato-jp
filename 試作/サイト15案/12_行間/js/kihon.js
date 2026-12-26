@@ -1,0 +1,246 @@
+/* 案の全ページに共通の動き。window.MA に入る。使い方は kata/kimari.md
+   MA.koma(f)      毎コマ呼ぶ。f(dt) が true を返すあいだだけ続く。止まったら MA.okosu() で起こす
+   MA.Gyo          太い行1本。高さを渡すと、字の形を保ったまま、その高さと幅に入る大きさで組む
+   MA.Kusari       行と行間の鎖。1か所が開くと、ほかの行が低くなる。全体の高さは変わらない
+   MA.Tsumi        節の題（.tsumi の中の .tsu > .gyo + .aida）。頭の下に、いまの1行だけが残る
+   MA.Kabe         開け閉めの壁（.kabe の中の details.t） */
+(function () {
+  'use strict';
+  var d = document, root = d.documentElement, KS = window.KS, MA = window.MA = {};
+  var hosoi = matchMedia('(max-width:820px)'), mausu = matchMedia('(hover:hover) and (pointer:fine)');
+  function hasami(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function maze(a, b, t) { return a + (b - a) * t; }
+  function yawaraka(t) { return t * t * (3 - 2 * t); }
+  function ugoki() { return !KS || KS.ugoki(); }
+  MA.hosoi = function () { return hosoi.matches; }; MA.hasami = hasami; MA.maze = maze; MA.yawaraka = yawaraka; MA.ugoki = ugoki;
+
+  // ── 1本だけの時計。だれも動いていなければ止まる ─────────────────
+  var shigoto = [], hashiru = false, mae = 0;
+  function susumu(dt) { var z = false; for (var i = 0; i < shigoto.length; i++) if (shigoto[i](dt)) z = true; return z; }
+  function kuru(t) { hashiru = false; if (d.hidden) return; var dt = hasami((t - mae) / 1000, .001, .04); mae = t; if (susumu(dt)) okosu(); }
+  function okosu() { if (hashiru || window.__manual) return; hashiru = true; var n = performance.now(); if (n - mae > 50) mae = n - 16; requestAnimationFrame(kuru); }
+  MA.koma = function (f) { shigoto.push(f); okosu(); return f; }; MA.okosu = okosu;
+  window.__tick = function (dt, n) { for (var i = 0; i < (n || 1); i++) susumu(dt || 1 / 60); };
+  d.addEventListener('visibilitychange', function () { if (!d.hidden) okosu(); });
+
+  // ── 太い行1本 ─────────────────────────────
+  var UE = .104, TAKASA = .934, OKURI = 1.42;                    // 字の上の空きと、字の高さ（100px で組んだときの割合）。行の高さは、字の大きさの何倍か
+  function nigasu(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function kumu(s) { return nigasu(s).replace(/[、。，．」』）]/g, '<span class="y">$&</span>').replace(/[「『（]/g, '<span class="yo">$&</span>').replace(/・/g, '<span class="n">・</span>'); }
+  var fw = 0, fv = 20; MA.fuchi = function () { if (fw !== innerWidth) { fw = innerWidth; fv = parseFloat(getComputedStyle(d.getElementById('atama') || root).paddingLeft) || 20; } return fv; };   // 左右のふち
+  // hako 入れ物、dan 段の配列（['ご用意いただくものと、','お手元に残るもの']）
+  function Gyo(hako, dan) {
+    this.hako = hako; this.el = []; this.ws = []; this.v = 0; this.k = -1;
+    for (var i = 0; i < dan.length; i++) {
+      var e = d.createElement('span'); e.className = 'hira'; e.setAttribute('aria-hidden', 'true');
+      e.innerHTML = '<span>' + kumu(dan[i]) + '</span>' + (i ? '' : dan.slice(1).map(function (s) { return '<span>' + kumu(s) + '</span>'; }).join(''));
+      hako.appendChild(e); this.el.push(e);
+    }
+  }
+  // 画面の端に着いている入れ物では、左右のふちをあける
+  Gyo.prototype.hakaru = function (W) {
+    this.miseru(99); var x = this.hako.getBoundingClientRect().left, f = MA.fuchi();
+    this.W = W; this.f = x < 9 ? f : 0; this.haba = W - this.f - (x + W > root.clientWidth - 9 ? f : 0); this.ws = this.el.map(function (e) { return Array.prototype.map.call(e.children, function (c) { return c.offsetLeft + c.offsetWidth; }); }); this.k = -1;
+    return this;
+  };
+  Gyo.prototype.miseru = function (sue) { if (this.sue === sue) return; this.sue = sue; Array.prototype.forEach.call(this.el[0].children, function (c, j) { c.style.display = j > sue ? 'none' : ''; }); };   // 段に分かれているあいだは、1段目に続きの段を出さない
+  Gyo.prototype.nagasa = function () { return Math.max.apply(0, this.ws.map(function (a) { return a[0] || 1; })); };   // いちばん長い段の幅（100px で組んだとき）
+  // h 行の高さ、lh 立っているときの1段の高さ
+  // this.dai があれば節の題。頭の下では、小さくなって1行にまとまる。this.soroe（幅）と this.ji（字の大きさの上限）は、となりの行と大きさをそろえるとき
+  Gyo.prototype.egaku = function (h, dt, lh) {
+    var L = this.el.length, D = this.dai, ws = this.ws, k = 0, u = 0; if (!ws.length || !ws[0].length) return false; lh = lh || h / L;
+    var s0 = Math.min(lh / (this.okuri || OKURI), this.haba / Math.max(this.soroe || 1, this.nagasa()) * 100, this.ji || 999); if (!D && L > 1) { lh = Math.min(lh, s0 * OKURI); u = (h - lh * L) / 2; }
+    for (var i = 0; i < L; i++) {
+      var hi = L === 1 ? h : hasami(h - u - i * lh, 0, lh), s = s0, e = this.el[i];
+      if (D && !i) { var sue = L - 1, zen = this.haba / ws[0][sue] * 100, p = hasami((lh - hi) / Math.max(1, lh - D.h2), 0, 1); s = maze(s0, Math.min(D.ji, zen), p); if (sue && p > 0 && s <= zen + .01) k = sue; }
+      var tr = 'translate(' + (this.f - .03 * s).toFixed(2) + 'px,' + (u + i * lh + (i ? lh : hi) / 2 - (UE + TAKASA / 2) * s).toFixed(2) + 'px) scale(' + (s / 100).toFixed(4) + ')';
+      if (e._t !== tr) { e._t = tr; e.style.transform = tr; e.style.visibility = hi < 3 ? 'hidden' : ''; }
+    }
+    this.k = k; this.miseru(k); return false;
+  };
+  MA.Gyo = Gyo;
+
+  // ── 行と行間の鎖 ─────────────────────────────
+  // 行 j の下に行間 j がある。c は行間の中心、g は行間の幅。上の端と下の端は動かないので、行の高さと行間の合計はいつも T
+  function Kusari(n) {
+    this.n = n; this.T = 0; var A = Float64Array;
+    this.c = new A(n); this.v = new A(n); this.m = new A(n); this.g = new A(n); this.gv = new A(n); this.G = new A(n);
+    this.h0 = new A(n); this.hv = new A(n); this.hn = new A(n); this.hm = new A(n); this.kata = new A(n).fill(1); this.r = new A(n); this.y = new A(n);
+    this.kr = 2000; this.kf = 220; this.kg = 150; this.sh = .8; this.ug = false;      // sh は、いちばん平たい高さを、どこまで割ってよいか
+  }
+  Kusari.prototype.oku = function (T, h0, hm, kata) {              // 閉じた形から始める
+    this.T = T; var y = 0, s = 0, i; for (i = 0; i < this.n; i++) s += h0[i];
+    for (i = 0; i < this.n; i++) { this.h0[i] = this.hn[i] = h0[i] * T / s; this.hm[i] = hm[i]; if (kata) this.kata[i] = kata[i]; y += this.h0[i]; this.c[i] = this.m[i] = y; this.v[i] = this.g[i] = this.gv[i] = this.G[i] = this.hv[i] = 0; }
+    this.hakaru(); return this;
+  };
+  Kusari.prototype.hakaru = function () {
+    var ue = 0; for (var i = 0; i < this.n; i++) { var c = i === this.n - 1 ? this.T - this.g[i] / 2 : this.c[i]; this.y[i] = ue; this.r[i] = c - this.g[i] / 2 - ue; ue = c + this.g[i] / 2; }
+  };
+  Kusari.prototype.susumu = function (dt) {
+    var n = this.n, N = Math.max(1, Math.ceil(dt * 480)), q = dt / N, i, k, ug = false, r = this.r, P = this._p || (this._p = new Float64Array(n));
+    for (k = 0; k < N; k++) {
+      for (i = 0; i < n; i++) {
+        this.gv[i] += (this.kg * (this.G[i] - this.g[i]) - 1.62 * Math.sqrt(this.kg) * this.gv[i]) * q; this.g[i] = Math.max(0, this.g[i] + this.gv[i] * q);
+        this.hv[i] += (170 * (this.hn[i] - this.h0[i]) - 24 * this.hv[i]) * q; this.h0[i] += this.hv[i] * q;
+      }
+      this.hakaru();
+      for (i = 0; i < n; i++) P[i] = this.kata[i] * ((this.h0[i] - this.hm[i]) / Math.max(.5, r[i] - this.hm[i]) - 1);
+      for (i = 0; i < n - 1; i++) { this.v[i] += (this.kr * (P[i] - P[i + 1]) + this.kf * (this.m[i] - this.c[i]) - 52 * this.v[i]) * q; this.c[i] += this.v[i] * q; }
+      for (i = 0; i < n - 1; i++) { var ue = (i ? this.c[i - 1] + this.g[i - 1] / 2 : 0) + this.hm[i] * this.sh + this.g[i] / 2; if (this.c[i] < ue) { this.c[i] = ue; if (this.v[i] < 0) this.v[i] = 0; } }
+      for (i = n - 2; i >= 0; i--) { var st = (i === n - 2 ? this.T - this.g[n - 1] : this.c[i + 1] - this.g[i + 1] / 2) - this.hm[i + 1] * this.sh - this.g[i] / 2; if (this.c[i] > st) { this.c[i] = st; if (this.v[i] > 0) this.v[i] = 0; } }
+    }
+    this.hakaru(); for (i = 0; i < n; i++) if (Math.abs(this.v[i]) > .6 || Math.abs(this.gv[i]) > .6 || Math.abs(this.G[i] - this.g[i]) > .25 || Math.abs(this.hv[i]) > .6) ug = true;
+    return (this.ug = ug);
+  };
+  Kusari.prototype.ochitsuku = function () { for (var i = 0; i < 400 && this.susumu(1 / 60); i++); };
+  MA.Kusari = Kusari;
+
+  // ── 節の題 ───────────────────────────────
+  // 位置は CSS の sticky。ここでは、行の高さ（頭の下で小さくなる）と、触れたときの黄の線だけを決める
+  function wakeru(el, na) { var s = (el.getAttribute(na) || '').split('|').filter(Boolean); return s.length ? s : [el.textContent.trim()]; }
+  function Tsumi(oya) {
+    var T = this; this.oya = oya; this.r = []; this.atari = -1;
+    oya.querySelectorAll('.tsu').forEach(function (s) {
+      var g = s.querySelector('.gyo'), a = s.querySelector('.aida'), o = g && g.querySelector('.gyo-oshi'); if (!g || !a || !o) return;
+      var k = d.createElement('span'); k.className = 'gyo-hako'; k.setAttribute('aria-hidden', 'true'); o.appendChild(k);
+      T.r.push({ g: g, a: a, o: o, k: k, H: 0, D: 0, L: 1, b: 0, bv: 0, bn: 0, gyo: null });
+    });
+    this.kumitate(); this.tsunagu();
+  }
+  Tsumi.prototype.kumitate = function () {                       // 段の割り方は、広い画面と狭い画面で違う
+    var sp = this.sp = hosoi.matches;
+    this.r.forEach(function (x) { x.k.textContent = ''; var dan = wakeru(x.g, sp ? 'data-sp' : 'data-pc'); x.L = dan.length; x.gyo = new Gyo(x.k, dan); });
+    this.hakaru();
+  };
+  Tsumi.prototype.hakaru = function () {
+    var W = this.oya.clientWidth, y0 = scrollY, h2, ji = this.sp ? 18 : 24; if (!this.r.length) return;
+    this.a = (d.getElementById('atama') || { offsetHeight: 0 }).offsetHeight; h2 = this.h2 = parseFloat(getComputedStyle(root).getPropertyValue('--h2')) || 40;
+    this.r.forEach(function (x) { x.H = x.g.offsetHeight; x.D = x.a.getBoundingClientRect().top + y0 - x.H; x.gyo.dai = { h2: Math.min(h2, x.H), ji: ji }; x.gyo.hakaru(W); });
+    okosu();
+  };
+  Tsumi.prototype.egaku = function (dt) {
+    var r = this.r, y = scrollY, i, ug = false; if (!r.length || root.classList.contains('shizuka')) return false;
+    for (i = 0; i < r.length; i++) {
+      var z = r[i]; if (Math.abs(z.bn - z.b) > .002 || Math.abs(z.bv) > .01) { var n = Math.ceil(dt / .008), q = dt / n; for (var k = 0; k < n; k++) { z.bv += (260 * (z.bn - z.b) - 24 * z.bv) * q; z.b += z.bv * q; } ug = true; } else z.b = z.bn;
+      var h = Math.max(Math.min(this.h2, z.H), Math.min(z.H, z.D + z.H - y - this.a)), m = Math.max(0, z.b) * Math.min(8, h * .22), hs = h.toFixed(2) + 'px', ms = m.toFixed(1) + 'px';
+      if (z._h !== hs) z.k.style.height = z._h = hs; if (z._m !== ms) z.k.style.setProperty('--m', z._m = ms);
+      z.gyo.egaku(h - m, dt, z.H / z.L);
+    }
+    return ug;
+  };
+  Tsumi.prototype.fureru = function (i) { if (i === this.atari) return; this.atari = i; this.r.forEach(function (x, j) { x.bn = i === j ? 1 : 0; }); okosu(); };
+  Tsumi.prototype.tsunagu = function () {
+    var T = this;
+    this.r.forEach(function (x, i) {
+      x.k.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') T.fureru(i); }); x.k.addEventListener('pointerleave', function () { T.fureru(-1); });
+      x.o.addEventListener('focus', function () { if (x.o.matches(':focus-visible')) T.fureru(i); }); x.o.addEventListener('blur', function () { T.fureru(-1); });
+    });
+  };
+  MA.Tsumi = Tsumi;
+
+  // ── 開け閉めの壁 ─────────────────────────────
+  // 中の details.t が黒い行と黄の行間になる。高さは、いちばん長い答えが開いたときに合わせて先に取るので、下の文は動かない
+  function Kabe(el) {
+    var K = this; this.el = el; el.classList.add('kabe'); this.aki = -1; this.t = [];
+    el.querySelectorAll(':scope>.t').forEach(function (t, i) {
+      var s = t.querySelector('summary'), n = t.querySelector('.t-naka'), o = d.createElement('div'); o.className = 't-oku'; while (n.firstChild) o.appendChild(n.firstChild); n.appendChild(o);
+      var x = { t: t, s: s, n: n, o: o, q: s.querySelector('.t-toi'), gyo: null, L: 1, full: 0 }; K.t.push(x);
+      s.addEventListener('click', function (e) { e.preventDefault(); K.hiraku(K.aki === i ? -1 : i); });
+      s.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { K.nozoku(i); } }); s.addEventListener('pointerleave', function () { K.nozoku(-1); });
+      s.addEventListener('focus', function () { if (s.matches(':focus-visible')) K.nozoku(i); }); s.addEventListener('blur', function () { K.nozoku(-1); });
+      t.addEventListener('toggle', function () { if (t.open && K.aki !== i && x.shizuka !== true) K.hiraku(i); });
+    });
+    this.k = new Kusari(this.t.length + 1); this.k.sh = 1; this.kumitate(); this.f = MA.koma(function (dt) { return K.egaku(dt); });
+  }
+  Kabe.prototype.kumitate = function () { var sp = hosoi.matches; this.sp = sp; this.t.forEach(function (x) { x.s.querySelectorAll('.hira').forEach(function (e) { e.remove(); }); var dan = wakeru(x.q || x.s, sp ? 'data-sp' : 'data-pc'); x.L = dan.length; x.gyo = new Gyo(x.s, dan); }); this.hakaru(); };
+  Kabe.prototype.hakaru = function () {
+    var W = this.el.clientWidth, sp = this.sp, n = this.t.length, h0 = [], hm = [], sh = 0, sm = 0, mx = 0, aki = this.aki, K = this; if (!W) return; this.W = W;
+    this.t.forEach(function (x) { x.gyo.hakaru(W); x.gyo.ws.forEach(function (a) { a.splice(1); }); }); var ji = Math.min(sp ? 21 : 30, this.t[0].gyo.haba / Math.max.apply(0, this.t.map(function (x) { return x.gyo.nagasa(); })) * 100);      // 字の大きさは、どの行も同じ
+    this.t.forEach(function (x) { x.gyo.ji = ji; var l = ji * OKURI * x.L, op = x.t.open; x.shizuka = true; x.t.open = true; x.full = x.o.offsetHeight; x.t.open = op; var ma = x.L > 1 ? 20 : 8, hh = Math.max(48, l + 20 + ma); h0.push(hh); hm.push(Math.max(44, l + ma)); sh += hh; sm += hm[hm.length - 1]; mx = Math.max(mx, x.full); });
+    setTimeout(function () { K.t.forEach(function (x) { x.shizuka = false; }); }, 0);
+    var iru = sm + mx + 8, f = hasami(iru / sh, 1, sp ? 1.9 : 1.32), T = Math.max(iru, sh * f); for (var i = 0; i < n; i++) h0[i] *= f; h0.push(Math.max(1, T - sh * f)); hm.push(0);
+    this.el.style.height = T + 'px'; var kt = h0.map(function () { return 1; }); kt[n] = .12; this.k.oku(T, h0, hm, kt); if (aki >= 0) { this.k.G[aki] = this.t[aki].full; this.t[aki].t.open = true; this.k.ochitsuku(); } this.T = T; this._mada = true; okosu();
+  };
+  Kabe.prototype.hiraku = function (i) {
+    var m = this.aki; this.aki = i; if (i >= 0) this.t[i].t.open = true;
+    for (var j = 0; j < this.t.length; j++) this.k.G[j] = j === i ? this.t[j].full : 0; this.nozoki = -1;
+    if (!ugoki()) this.k.ochitsuku(); this._mada = true; okosu(); this.el.dispatchEvent(new CustomEvent('ma:hiraku', { bubbles: true, detail: { i: i, mae: m } }));
+  };
+  Kabe.prototype.nozoku = function (i) { for (var j = 0; j < this.t.length; j++) if (j !== this.aki) { this.k.G[j] = j === i ? (this.sp ? 6 : 9) : 0; if (j === i) this.t[j].t.open = true; } if (!ugoki()) this.k.ochitsuku(); this._mada = true; okosu(); };
+  Kabe.prototype.egaku = function (dt) {
+    if (!this.W) return false; var k = this.k, ug = k.ug || this._mada; if (!ug) return false; this._mada = false; ug = ugoki() ? k.susumu(dt) : false;
+    for (var i = 0; i < this.t.length; i++) {
+      var x = this.t[i]; x.t.style.transform = 'translateY(' + k.y[i].toFixed(2) + 'px)'; x.s.style.height = k.r[i].toFixed(2) + 'px'; x.n.style.height = Math.max(0, k.g[i]).toFixed(2) + 'px'; x.o.style.transform = 'translateY(' + ((k.g[i] - x.full) / 2).toFixed(2) + 'px)';
+      if (x.gyo.egaku(k.r[i], dt)) ug = true; if (x.t.open && k.G[i] === 0 && k.g[i] < .3 && this.aki !== i) x.t.open = false;
+    }
+    this._mada = ug; return ug;
+  };
+  MA.Kabe = Kabe;
+
+  // ── 箱に入る大きさの太い字（足の事務所名など）。<p data-hira><span>文</span></p> ─────
+  MA.hira = function (el, bun) { var g = new Gyo(el, bun), f = function () { g.hakaru(el.clientWidth); g.egaku(el.clientHeight, 0); }; g.naosu = f; f(); if (window.ResizeObserver) new ResizeObserver(f).observe(el); d.addEventListener('ma:ji', f); return g; };
+
+  // ── メニュー：全部のページを積んだ壁 ─────────────────────
+  function Menyu(el, oshi) {
+    var M = this; this.el = el; this.oshi = oshi; this.hako = el.querySelector('.me-kabe'); this.q = el.querySelector('#me-q'); this.kekka = el.querySelector('.me-kekka'); this.r = []; this.ima = -1; this.aki = false; this.hit = null; this.kaita = false;
+    el.querySelectorAll('.me-gyo').forEach(function (li, i) {
+      var a = li.querySelector('a'), t = li.querySelector('.me-dai').textContent.trim(), s = li.querySelector('.me-hito').textContent.trim(), o = d.createElement('p'); o.className = 'me-oku'; o.setAttribute('aria-hidden', 'true'); o.innerHTML = '<span></span>'; o.firstChild.textContent = s; li.appendChild(o);
+      M.r.push({ li: li, a: a, o: o, t: t, s: s, na: a.getAttribute('data-p'), gyo: null }); if (li.hasAttribute('data-ima')) M.koko = i;
+      a.addEventListener('focus', function () { if (a.matches(':focus-visible')) M.nerau(i); });
+      a.addEventListener('click', function (e) { if (!mausu.matches && !hosoi.matches && M.ima !== i && e.detail) { e.preventDefault(); M.nerau(i); } });
+    });
+    oshi.addEventListener('click', function (e) { e.preventDefault(); M.kaehei(!M.aki); }); oshi.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); M.kaehei(!M.aki); } });
+    d.addEventListener('keydown', function (e) { if (!M.aki) return; if (e.key === 'Escape') { M.kaehei(false); oshi.focus(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); M.tonari(e.key === 'ArrowDown' ? 1 : -1); } });
+    var iki = function (e) { var b = M.hako.getBoundingClientRect(), y = e.clientY - b.top; if (y < 0 || y > b.height) return; for (var i = 0; i < M.r.length; i++) if (y < M.k.y[i] + M.k.r[i] + M.k.g[i]) { M.nerau(i); return; } };
+    this.hako.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.buttons) iki(e); }, { passive: true });
+    if (this.q) { var machi = 0; this.q.addEventListener('input', function () { clearTimeout(machi); machi = setTimeout(function () { M.sagasu(M.q.value.trim()); }, 130); }); this.q.form.addEventListener('submit', function (e) { e.preventDefault(); if (M.ima >= 0 && M.hit) location.href = M.saki(M.ima); }); }
+    MA.koma(function (dt) { return M.egaku(dt); });
+  }
+  Menyu.prototype.saki = function (i) { var h = this.hit && this.hit[this.r[i].na]; return h ? h.href : this.r[i].a.getAttribute('href'); };
+  Menyu.prototype.kumitate = function () {
+    if (!this.kaita) { this.kaita = true; this.r.forEach(function (x) { x.gyo = new Gyo(x.a, [x.t]); x.gyo.ji = 32; }); }
+    var T = this.T = this.hako.clientHeight, W = this.hako.clientWidth, n = this.r.length, sp = hosoi.matches; this.r.forEach(function (x) { x.gyo.hakaru(W); });
+    if (!this.k) this.k = new Kusari(n); this.k.kf = 60; this.k.oku(T, this.r.map(function () { return T / n; }), this.r.map(function () { return Math.min(sp ? 7 : 10, T / n * .5); })); this.mada = true;
+  };
+  Menyu.prototype.kubaru = function () {                          // それぞれの行の、いまの望みの高さ。開いた行のほかは、どれも同じ高さ
+    var n = this.r.length, T = this.T, k = this.k, sp = hosoi.matches, M = this, hit = this.hit, aki = this.ima, ari = 0, y = 0, i; this.r.forEach(function (x) { var a = !hit || !!hit[x.na]; x.li.classList.toggle('nai', !a); if (a) ari++; });
+    for (i = 0; i < n; i++) { k.G[i] = 0; k.kata[i] = 1; } if (aki >= 0) { k.kata[aki] = 5; k.G[aki] = sp ? 54 : 42; }
+    var ue = aki < 0 ? 0 : sp ? 62 : 46, h = Math.min(hit ? 40 : 999, (T - ue - (aki < 0 ? 0 : k.G[aki])) / Math.max(1, ari - (aki < 0 ? 0 : 1)));
+    for (i = 0; i < n; i++) { k.hn[i] = i === aki ? ue : hit && !hit[this.r[i].na] ? .4 : h; k.hm[i] = k.hn[i] * .7; y += k.hn[i] + k.G[i]; k.m[i] = y - k.G[i] / 2; }
+    k.kf = 260; if (!ugoki()) k.ochitsuku(); this.mada = true; okosu(); return M;
+  };
+  Menyu.prototype.nerau = function (i) { if (i === this.ima) return; this.ima = i; this.kubaru(); };
+  Menyu.prototype.tonari = function (s) { var i = this.ima; do i += s; while (this.r[i] && this.hit && !this.hit[this.r[i].na]); if (this.r[i]) { this.nerau(i); this.r[i].a.focus({ preventScroll: true }); } };
+  Menyu.prototype.sagasu = function (w) {
+    var M = this; if (!w || !KS) { this.hit = null; this.r.forEach(function (x) { x.o.firstChild.textContent = x.s; }); if (this.kekka) this.kekka.textContent = ''; this.ima = this.koko === undefined ? -1 : this.koko; return this.kubaru(); }
+    KS.sagasu(w, 60).then(function (L) { if (M.q.value.trim() !== w) return; var h = {}, s = 0; L.forEach(function (x) { if (!h[x.na]) { h[x.na] = x; s++; } }); M.hit = h; M.r.forEach(function (x) { x.o.firstChild.textContent = h[x.na] ? h[x.na].nuki || x.s : x.s; }); M.kekka.textContent = s ? s + 'ページに見つかりました。' : '見つかりませんでした。'; M.ima = -1; for (var i = 0; i < M.r.length; i++) if (L[0] && M.r[i].na === L[0].na) M.ima = i; M.kubaru(); }, function () { M.kekka.textContent = 'いまは探せません。'; });
+  };
+  Menyu.prototype.kaehei = function (on) {
+    this.aki = on; this.oshi.setAttribute('aria-expanded', String(on)); this.oshi.querySelector('.at-moji').textContent = on ? '閉じる' : 'メニュー'; this.el.classList.toggle('aki', on); root.style.overflow = on ? 'hidden' : '';
+    d.querySelectorAll('main,.ashi').forEach(function (e) { e.inert = on; }); if (on) { this.kumitate(); this.ima = -1; this.nerau(this.koko === undefined ? 0 : this.koko); okosu(); }
+  };
+  Menyu.prototype.egaku = function (dt) {
+    if (!this.aki || !this.k || !(this.k.ug || this.mada)) return false; this.mada = false; var k = this.k, ug = ugoki() ? k.susumu(dt) : false;
+    for (var i = 0; i < this.r.length; i++) { var x = this.r[i], r = Math.max(0, k.r[i]), g = Math.max(0, k.g[i]); x.li.style.transform = 'translateY(' + k.y[i].toFixed(2) + 'px)'; x.a.style.height = r.toFixed(2) + 'px'; x.o.style.height = g.toFixed(2) + 'px'; x.o.style.visibility = g < 1 ? 'hidden' : ''; if (x.gyo.egaku(r, dt)) ug = true; }
+    this.mada = ug; return ug;
+  };
+
+  // ── はじめる ──────────────────────────────
+  function shizuka() { root.classList.toggle('shizuka', !ugoki()); }
+  function hajimeru() {
+    shizuka(); var naosu = [], T = null;
+    d.querySelectorAll('[data-tsumi]').forEach(function (e) { T = MA.tsumi = new Tsumi(e); naosu.push(function () { if (T.sp !== hosoi.matches) T.kumitate(); else T.hakaru(); if (root.classList.contains('shizuka')) T.r.forEach(function (x) { x.k.style.height = ''; x.g.style.transform = ''; x._h = x._tr = ''; x.gyo.egaku(x.H, 0, x.H / x.L); }); }); MA.koma(function (dt) { return T.egaku(dt); }); });
+    MA.kabe = []; d.querySelectorAll('[data-kabe]').forEach(function (e) { var k = new Kabe(e); MA.kabe.push(k); naosu.push(function () { if (k.sp !== hosoi.matches) k.kumitate(); else if (k.W !== k.el.clientWidth || k._ji !== jiban) { k._ji = jiban; k.hakaru(); } }); });
+    d.querySelectorAll('.as-na').forEach(function (e) { var s = e.querySelector('.as-ji'); s.classList.add('moto'); var g = MA.hira(e.querySelector('a'), [s.textContent]); g.okuri = 1.1; g.naosu(); });
+    var me = d.getElementById('menyu'), o = d.querySelector('.at-menyu'); if (me && o) { MA.menyu = new Menyu(me, o); naosu.push(function () { if (MA.menyu.aki) { MA.menyu.kumitate(); MA.menyu.kubaru(); } }); }
+    var jiban = 0, matsu = 0, zenbu = function () { cancelAnimationFrame(matsu); matsu = requestAnimationFrame(function () { naosu.forEach(function (f) { f(); }); d.dispatchEvent(new CustomEvent('ma:naoshita')); okosu(); }); };
+    MA.naosu = zenbu; addEventListener('resize', zenbu); addEventListener('scroll', okosu, { passive: true }); addEventListener('load', zenbu); addEventListener('pageshow', zenbu);
+    if (d.fonts) { d.fonts.ready.then(function () { jiban++; d.dispatchEvent(new CustomEvent('ma:ji')); zenbu(); }); d.fonts.addEventListener && d.fonts.addEventListener('loadingdone', function () { jiban++; d.dispatchEvent(new CustomEvent('ma:ji')); zenbu(); }); }
+    ['pageswap', 'pagereveal'].forEach(function (na) { addEventListener(na, function (e) { if (e.viewTransition && !ugoki()) e.viewTransition.skipTransition(); }); });
+    addEventListener('keydown', function (e) { if (e.key === 'Tab') root.classList.add('kagi'); }); addEventListener('pointerdown', function () { root.classList.remove('kagi'); }, { passive: true });
+    var ma = d.getElementById('main'); if (window.ResizeObserver && ma) { var hh = 0; new ResizeObserver(function () { if (Math.abs(ma.offsetHeight - hh) > 1) { hh = ma.offsetHeight; zenbu(); } }).observe(ma); }
+    d.addEventListener('ks:ugoki', function () { shizuka(); zenbu(); }); if (hosoi.addEventListener) hosoi.addEventListener('change', zenbu);
+    naosu.forEach(function (f) { f(); }); okosu(); (d.fonts ? d.fonts.ready : Promise.resolve()).then(function () { setTimeout(function () { window.__ready = window.__ready || !d.querySelector('[data-matsu]'); }, 60); });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', hajimeru); else hajimeru();
+})();

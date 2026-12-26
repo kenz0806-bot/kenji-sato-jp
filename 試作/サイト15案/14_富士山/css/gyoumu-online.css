@@ -1,0 +1,39 @@
+/* 全国・大阪の会社へのご支援：最初の画面・本文の図・道具 */
+/* 図：京都市の事務所と、貴社 */
+.basho{margin:0}
+.bs-doko{display:flex;justify-content:space-between;font-size:var(--ji7);line-height:1.5;color:#36434f}
+.bs{padding:var(--y12) 0;border-top:1px solid var(--sen)}
+.bs:last-child{border-bottom:1px solid var(--sen)}
+.bs-sen{position:relative;display:flex;justify-content:space-between;align-items:center;height:52px;margin:0}
+.bs-sen::before{content:"";position:absolute;left:30px;right:30px;top:50%;height:1.5px;background:var(--yama)}
+.michi2 .bs-sen::after{content:"";position:absolute;left:30px;right:30px;top:calc(50% + 6px);height:1.5px;background:var(--yama)}
+.at1 .bs-sen::before{height:3px;margin-top:-1px}
+.bs-ie{position:relative;z-index:1;width:42px;height:30px;border-radius:7px;background:linear-gradient(#a9bcc8,#dfe0d6 58%,#5a7790 59%,#8d9a86);box-shadow:0 0 0 1px var(--gomu),0 0 0 3px var(--waku-hikari),0 0 0 4px var(--waku-kage)}
+.bs-hito{position:absolute;z-index:1;left:64px;top:50%;translate:0 -50%;min-width:62px;padding:6px 12px;text-align:center;font-size:15px;line-height:1.5;color:var(--kami);background:var(--yama);border-radius:4px}
+.at1 .bs-hito{left:auto;right:64px}
+.bs-dai{display:flex;flex-wrap:wrap;gap:0 1em;align-items:baseline}
+.bs-dai strong{font:400 var(--ji4)/1.5 var(--min)}
+.bs-dai span{font-size:15px}
+.a-heiya .basho ul{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--y4)}
+.a-heiya .bs{border-bottom:1px solid var(--sen);padding-bottom:var(--y20)}
+.a-heiya .g-tana{padding-top:var(--y10)}
+.a-heiya .t-koto .g-omo{font-size:var(--ji4);line-height:1.6}
+.a-kawamukou .t-hidari{grid-column:span 6}
+.a-kawamukou .t-migi{grid-column:7/-1;padding-left:var(--y8)}
+.a-kawamukou .g-lead{font-size:var(--ji6)}
+/* 線の両端：左は事務所の瓦屋根、右は行き先の景色 */
+.bs-sen .bs-ie:first-child{background:url(../img/ko/office-s.webp) 50% 84%/auto 230%}
+.bs-sen .bs-ie:last-child{background:url(../img/ko/online-s.webp) 70% 66%/auto 230%}
+.a-kawamukou .bs-ie:last-child{background-image:url(../img/ko/osaka-s.webp)}
+.gyou a{min-height:72px;align-items:center;flex-wrap:nowrap;gap:var(--y12)}
+.gyou .ko{flex:none;width:96px;height:46px;margin:5px 0 5px 5px;border-radius:7px;box-shadow:0 0 0 1px var(--gomu),0 0 0 3px var(--waku-hikari),0 0 0 4px var(--waku-kage)}
+.gyou .s-dai{flex:1}
+.gyou .s-soe{flex:0 1 22em}
+@media (max-width:640px){
+  .a-heiya .basho ul{display:block}
+  .bs-hito{left:52px}
+  .at1 .bs-hito{right:52px}
+  .gyou .ko{width:64px;height:38px}
+  .gyou a{flex-wrap:nowrap}
+  .gyou .s-soe{display:none}
+}

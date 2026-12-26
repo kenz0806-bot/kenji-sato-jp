@@ -1,0 +1,173 @@
+/* 16　業務の側の20ページに共通の見た目。最初の画面（.kao）は1枚ずつ違うので、その分は kata/gyoumu.mjs の MITAME にある。寸法は1升（--m）の倍数、罫は影 */
+:root{--u2:calc(2*var(--m));--u3:calc(3*var(--m));--u6:calc(6*var(--m));--u_5:calc(.5*var(--m));--u1_5:calc(1.5*var(--m));--u_75:calc(.75*var(--m));--ke:inset 0 1px 0 var(--usuzumi);--kf:inset 0 1.5px 0 var(--sumi);--f:minmax(0,1fr)}
+/* ── 1. 最初の画面の下敷きと、組み直しの部品 ── */
+.kao{position:relative}
+.kao,.r-scenes{--w:calc(100vw - 2*var(--yo))}
+.yk{letter-spacing:-.5em}
+.ippai{position:relative;display:block;font-size:calc(var(--w)/var(--j,var(--n)));height:calc(var(--w)/var(--n)*1.08);line-height:calc(var(--w)/var(--n)*1.08);white-space:nowrap;font-kerning:none}
+.kunderu{color:transparent!important}
+.kunderu>:not(.kumi-oki){opacity:0}
+.kumi-oki{position:absolute;left:0;top:50%;height:1em;transform:translateY(-50%);line-height:1;white-space:nowrap;color:var(--sumi);text-indent:0;display:block}
+.kao .d-michi+.k-na{margin-top:var(--m)}
+.kao .d-label{margin:0}
+.kao .d-dai{font-size:var(--u3)}
+.kao .d-dai2{margin-top:var(--u_5)}
+.kao .d-lead{margin-top:var(--m)}
+.kao .d-lead>*+*{margin-top:var(--u_5)}
+.kao .r-audience,.kao .r-audience>div{box-shadow:none}
+.kao .r-audience>div{grid-template-columns:calc(4*var(--m)) var(--f);gap:0;padding:0;font-size:var(--waki);line-height:var(--u1_5);color:var(--sumi2)}
+.kt-bun{font-size:var(--u1_5);line-height:calc(2.25*var(--m));text-wrap:balance}
+.kt-fuda,.kt-fumi{font-size:var(--waki);line-height:var(--u1_5);color:var(--sumi2)}
+.kt-iku{display:flex;flex-wrap:wrap;align-items:center;gap:var(--u_75) calc(1.25*var(--m));margin-top:var(--m)}
+.kotae .b-chu{margin-top:var(--u_5)}
+.k-iku{margin-top:var(--u1_5)}
+.kao button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;cursor:pointer;text-align:left}
+.kao .b-botan{display:inline-flex;padding:0 var(--u1_5);border:1.5px solid var(--sumi);background:var(--kami);font:500 calc(1.0625*var(--m))/var(--u1_5) var(--mincho)}
+.kao [hidden]{display:none}
+.kao .f-utsusu{min-height:44px;font-size:var(--waki);text-decoration:underline;text-underline-offset:.34em}
+.i4-naka dt,.j6-aru,.j6-k dt,.p4-kyou,.p4-e label,.u3-a,.u3-b,.u3-shita::before,.l1-na,.z3 small,.g1-j,.q3 dt,.w7 small,.r-flow dt,.c5-na,.g1-na,.s1-na{font:400 var(--ko)/var(--u1_5) var(--goshi);color:var(--sumi2)}
+.k-oku{margin-top:calc(7*var(--m))}
+/* 写真と、紙の四隅の線 */
+.t1-e{position:relative;padding:var(--m)}
+.t1-e img{width:100%}
+.kado4{position:absolute;inset:0;pointer-events:none;--s:linear-gradient(var(--sumi) 0 0);--n:calc(2.5*var(--m));--a:var(--u_5);--z:calc(100% - var(--a));background:var(--s) 0 var(--a)/var(--n) 1px,var(--s) var(--a) 0/1px var(--n),var(--s) 100% var(--a)/var(--n) 1px,var(--s) var(--z) 0/1px var(--n),var(--s) 0 var(--z)/var(--n) 1px,var(--s) var(--a) 100%/1px var(--n),var(--s) 100% var(--z)/var(--n) 1px,var(--s) var(--z) 100%/1px var(--n);background-repeat:no-repeat;animation:.7s var(--kan) .1s both au}
+/* ── 2. 本文 ── */
+.d-hon{max-width:none}
+.g-hito{margin-top:var(--u1_5)}
+.r-sum{font-size:var(--u1_5);line-height:calc(2.75*var(--m));text-wrap:balance}
+.r-flow .k-no{font-size:calc(4.5*var(--m));line-height:1}
+.r-flow .k-dai{font-size:var(--u1_5)}
+.r-flow>.b-dan>li>.b-dl>div{grid-template-columns:var(--f);padding:var(--u_75) 0}
+.r-dankai summary{padding-right:var(--u3)}
+.r-dankai .k-dai{font-size:var(--u1_5)}
+.r-dankai .k-soe{font:400 var(--waki)/var(--u1_5) var(--goshi);color:var(--sumi2)}
+summary:hover .k-soe,details[open]>summary .k-soe{color:inherit}
+/* 残る資料の紙。罫の数は、資料の数と説明の数 */
+.tobira{display:block;width:calc(2.25*var(--m));height:calc(3.125*var(--m));box-shadow:inset 0 0 0 1px var(--sumi);background:linear-gradient(var(--sumi) 0 0) calc(.4*var(--m)) var(--u_5)/var(--m) 2px no-repeat,linear-gradient(90deg,transparent calc(100% - 1px),var(--usuzumi) 0) 0 100%/calc(100%/var(--c)) 64%,linear-gradient(transparent calc(100% - 1px),var(--usuzumi) 0) 0 100%/100% calc(64%/var(--r));background-repeat:no-repeat,repeat-x,repeat-y;transition:transform var(--t2) var(--kan)}
+summary:hover .tobira,details[open]>summary .tobira{transform:translateX(calc(-.5*var(--m)))}
+/* 場面の一覧。どの行も同じ長さ。字の大きさは、字の数で決まる */
+.r-scenes>li{box-shadow:none!important}
+.r-scenes>li>a{display:block!important;padding:var(--u_75) 0!important;font-size:calc(var(--w)/var(--n));line-height:1.3!important}
+.r-scenes>li>a::before,.r-scenes>li>a::after{display:none!important}
+.r-scenes .s-dai{max-width:none!important;white-space:nowrap;font-kerning:none}
+/* 工程表：月の棒 */
+.r-schedule :is(.b-kashira,li){display:grid;grid-template-columns:var(--u2) var(--f) var(--u3) repeat(3,var(--u3));gap:0 var(--u_5);align-items:center}
+.r-schedule .b-kashira{grid-auto-flow:row}
+.r-schedule .k{display:contents}
+.r-schedule .k>*{grid-row:1}
+.r-schedule .k>*,.r-schedule li>*{margin:0}
+.r-schedule .k-fuda{justify-self:start}
+.bou{grid-row:1;grid-column:calc(var(--a) + 3)/calc(var(--b) + 4);height:var(--u_5);background:var(--sumi);transform-origin:100% 0}
+@media (max-width:719px){.kao .d-dai{font-size:var(--u2)}
+.kt-bun{font-size:calc(1.25*var(--m));line-height:var(--u2)}
+.kao :is(.kt-iku,.k-iku) .b-botan{width:100%;justify-content:center}
+.r-scenes>li>a{font-size:max(15px,calc(var(--w)/var(--n)))}
+.r-scenes .s-dai{white-space:normal}
+.r-sum{font-size:calc(1.125*var(--m));line-height:var(--u2)}
+.r-flow .k-no{font-size:var(--u3)}
+.r-dankai summary,.r-dankai summary>*{display:block}
+.r-dankai .k-no{display:inline-block;margin-right:.6em}
+.r-dankai .k-dai{display:inline}
+.r-dankai .tobira{position:absolute;right:0;bottom:var(--m)}
+.r-dankai .k-io{margin-top:calc(.25*var(--m));padding-right:var(--m)}
+.r-schedule .k-dai{font-size:var(--m)}}
+@media (min-width:720px) and (max-width:1179px){.t1{grid-template-columns:var(--f) calc(20*var(--m))!important}
+.t1-bun{height:calc(26*var(--m))!important;font-size:calc(1.375*var(--m))!important;line-height:calc(2.5*var(--m))!important}
+.h1n .d-dai{font-size:calc(7*var(--m))!important}
+.h1n .t1-e{width:calc(24*var(--m))}
+.z2 b,.z2 i{font-size:calc(8*var(--m))!important}
+.j6-b{height:calc(18*var(--m))!important}
+.j6-dai{font-size:calc(1.75*var(--m))!important}}
+/* ── 3. 広い画面：68升の版面 ── */
+@media (min-width:1180px){.kao{min-height:calc(100svh - var(--ten));display:grid;grid-template-columns:repeat(68,var(--f));grid-template-rows:auto auto var(--f) auto;padding-bottom:var(--u3)}
+.kao>*{grid-column:1/-1;min-width:0}
+.kao>.k-na{grid-column:1/37}
+.kao>:nth-child(3){grid-row:3;align-self:end;margin:0}
+.kao>:nth-child(4){grid-row:4}
+.m>.d-mokuji{grid-column:1/-1;grid-row:auto;margin-top:calc(4*var(--m));z-index:auto}
+.m>.d-mokuji>ol{position:static;display:grid;grid-template-columns:repeat(3,var(--f));gap:0 calc(4*var(--m))}
+.m>.d-hon,.m>.d-mokuji+.d-hon{grid-column:1/-1;grid-row:auto}
+.kotae{display:grid;grid-template-columns:var(--f) auto;gap:0 var(--u3);align-items:center}
+.kotae>*{grid-column:1}
+.kotae .kt-iku{grid-column:2;grid-row:1/4;margin:0;flex-direction:column;align-items:stretch}
+.kotae .kt-iku .b-botan{justify-content:center}
+/* 節の3つの組み方：横いっぱい／題は左・文は右／題の右を空ける */
+.g-hiro>.s-naka{display:grid;grid-template-columns:calc(22*var(--m)) var(--f);column-gap:var(--u6)}
+.g-hiro>.s-naka>*{grid-column:2;min-width:0}
+.g-hiro>.s-naka>:is(.b-danzu,.b-dantai,.b-kurabetai,.b-kurabezu,.b-zu,.b-hyou,.r-scenes,.r-sum,.shi,.r-copy,.r-copy-en,.b-kubari,.r-tip){grid-column:1/-1}
+.g-yoko{display:grid;grid-template-columns:calc(22*var(--m)) var(--f);column-gap:var(--u6);grid-template-rows:auto 1fr}
+.g-yoko>.s-midashi{grid-row:1;align-self:start;position:sticky;top:calc(var(--ten) + 2*var(--m))}
+.g-yoko.g-ari>.s-midashi{position:relative;top:0}
+.g-yoko>.g-hito{grid-row:2}
+.g-yoko>.s-naka{grid-column:2;grid-row:1/3;margin-top:0;padding-top:var(--u_5)}
+.g-yoko>.s3{grid-column:2}
+.g-tate{position:relative}
+.g-tate>.s-naka,.g-tate>.s3{margin-left:calc(28*var(--m))}
+.g-tate>.g-hito{position:absolute;left:0;margin:0}
+.g-tate.g-ari>.s-naka{min-height:calc(12*var(--m))}
+/* 流れの3つの形 */
+.n-yoko>.b-dan{display:grid;grid-template-columns:repeat(3,var(--f));gap:0 var(--u3);box-shadow:none}
+.n-yoko>.b-dan>li{box-shadow:var(--kf);padding-top:calc(1.25*var(--m))}
+.n-yoko .k,.n-yoko .k-no{display:block}
+.n-yoko .k-no{font-size:var(--u6);margin-bottom:var(--u_75)}
+.n-kaidan>.b-dan{box-shadow:none}
+.n-kaidan>.b-dan>li{width:calc(40*var(--m));display:grid;grid-template-columns:calc(8*var(--m)) var(--f);box-shadow:var(--kf);padding:calc(1.25*var(--m)) 0}
+.n-kaidan>.b-dan>li:nth-child(2){margin-left:calc(14*var(--m))}
+.n-kaidan>.b-dan>li:nth-child(3){margin-left:calc(28*var(--m))}
+.n-kaidan .k,.n-oogo .k{display:contents}
+.n-kaidan .k-no{grid-row:1/3;font-size:var(--u6)}
+.n-kaidan .b-dl{grid-column:2}
+.n-oogo>.b-dan>li{display:grid;grid-template-columns:calc(15*var(--m)) calc(13*var(--m)) var(--f);padding:var(--u1_5) 0;align-items:start}
+.n-oogo .k-no{font-size:calc(9*var(--m));line-height:.85}
+.n-oogo .b-dl{margin:0}
+.n-oogo>.b-dan>li>.b-dl>div:first-child{box-shadow:none;padding-top:0}
+/* 段の表：番号・題と問い・用意・残るもの・紙 */
+.r-dankai summary,.r-dankai>.b-kashira{display:grid;grid-template-columns:var(--u3) calc(23*var(--m)) var(--f) var(--f) calc(2.25*var(--m));column-gap:var(--u1_5);padding-right:var(--u3)}
+.r-dankai>.b-kashira{grid-auto-flow:row}
+.r-dankai>.b-kashira>:first-child{grid-column:3}
+.r-dankai summary>:is(.k-dai,.k-soe){grid-column:2}
+.r-dankai summary>:is(.k-no,.k-dai){grid-row:1}
+.r-dankai summary>.k-soe{grid-row:2}
+.r-dankai summary>.k-io{grid-column:3;grid-row:1/3;padding-top:calc(.3*var(--m))}
+.r-dankai summary>.k-io+.k-io{grid-column:4}
+.r-dankai summary>.k-io>small,.r-join .b-ran small{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.r-dankai summary>.tobira{grid-column:5;grid-row:1/3}
+.r-dankai .t-naka{padding-left:calc(4.5*var(--m));max-width:calc(50*var(--m))}
+.r-dankai summary::after{top:calc(2.4*var(--m))}
+.r-join .b-kashira,.r-join .b-kurabe>li>a{display:grid;grid-template-columns:calc(15*var(--m)) repeat(3,var(--f));gap:0 var(--u2)}
+.r-join .b-kashira{grid-auto-flow:row}
+.r-join .b-kashira>:first-child{grid-column:2}
+.r-join .b-kurabe>li>a>*{margin:0}
+.r-join .b-ran:last-child{font-size:calc(1.125*var(--m))}
+.r-join .b-ran:nth-child(2){color:var(--sumi2)}
+/* 決算日程：期末からの日数だけ、右から始まる */
+.r-dates{box-shadow:none}
+.r-dates>div{margin-left:calc(var(--d)*48*var(--m));grid-template-columns:var(--u6) var(--f);box-shadow:var(--ke);padding:var(--u_75) 0}
+.r-schedule :is(.b-kashira,li){grid-template-columns:var(--u3) var(--f) calc(5*var(--m)) repeat(3,calc(11*var(--m)));gap:0 var(--m)}
+.r-schedule .k-dai{font-size:var(--u1_5)}
+.bou{height:var(--m)}
+.d-cta .r-cta a{font-size:calc(4.25*var(--m));line-height:1.5;text-decoration-thickness:2px;white-space:nowrap}}
+@media (min-width:1180px) and (max-height:799px){.kao{padding-bottom:var(--u1_5)}
+.kao .d-michi+.k-na{margin-top:0}
+.kao .d-dai{font-size:calc(2.5*var(--m))}}
+/* 影で引いた罫は、紙に刷るときと、色を端末が決めるときは、線に替える */
+@media print{.kao{min-height:0!important}
+.i4-naka{visibility:visible!important;grid-template-rows:1fr!important}
+.kotae .kt-iku,.d-mokuji{display:none}}
+@media print,(forced-colors:active){.i4-g,.c5-b,.j6 ol,.r3 li,.z3 li,.g1 li,.s1-g,.q3>div,.l1-t,.r-flow>.b-dan>li{border-top:1px solid}
+.tobira,.m-venn2>span{border:1px solid}
+.u3-ji,.n1{border-bottom:1px solid}}
+@media (forced-colors:active){.kunderu{color:CanvasText!important}
+.kumi-oki{display:none}
+.g1-v i::after,.bou{forced-color-adjust:none;background-color:CanvasText}
+.kao [aria-pressed="true"]{outline:2px solid Highlight}}
+
+/* ── 表と組の、せまい所の手直し ── */
+@media (max-width:719px){
+  .r-schedule :is(.b-kashira,li){grid-template-columns:22px minmax(0,1fr) 36px repeat(3,42px);gap:0 5px}
+  .r-schedule .b-kashira{font-size:11.5px;letter-spacing:0}
+  .r-schedule .b-kashira>span{white-space:nowrap}
+}
+.r-schedule li:not(:has(.k-no)) .k-dai{grid-column:1/-1}
+/* 細い画面：語の途中で折らない */
+@media (max-width:719px){.j6-say>.nb:nth-child(2){display:block}}

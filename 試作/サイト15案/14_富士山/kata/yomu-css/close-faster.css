@@ -1,0 +1,71 @@
+.ya-close-faster .y-tana{--fu:104px}
+.ya-close-faster .y-dai{grid-template-columns:4fr 6fr;column-gap:var(--y4);row-gap:var(--y8)}
+.z-nittei .aida{padding-top:0}.z-nittei .aida::before{content:none}
+.z-nittei .aida b{font-size:var(--ji4)}
+.z-nittei .sn{padding-top:11px;white-space:normal;text-align:center}
+.z-nittei .c1::before{border-style:dashed}
+.ya-close-faster .y-om span{display:block;font-size:var(--ji5);line-height:1.8}
+.ya-close-faster .y-om .y-om2{font-size:var(--ji3);line-height:1.5}
+@media (max-width:900px){.ya-close-faster .y-dai{grid-template-columns:1fr}}
+@media (max-width:640px){.ya-close-faster .y-mado{--hs:35svh}.ya-close-faster .y-tana{--fu:122px}.z-nittei .hi{font-size:13.2px}.z-nittei .hi:first-child{transform:translateX(-13px)}.z-nittei .hi:first-child::before{left:13px}.z-nittei .hi:last-child{transform:translateX(calc(-100% + 13px))}.z-nittei .hi:last-child::before{left:auto;right:13px}.z-nittei .aida b{font-size:var(--ji6);white-space:normal;width:5em;line-height:1.35}.z-nittei .c0,.z-nittei .c1{top:84px}.z-nittei .c0{text-align:left;white-space:nowrap}.z-nittei .c1{display:none}}
+/* 期末をまたぐ2本の帯 */
+.z-kimatsu{position:relative;--ki:46%}
+.z-kimatsu .z-dai{font:400 var(--ji4)/1.6 var(--min);font-feature-settings:"palt"}
+.z-kimatsu .ki{position:absolute;left:var(--ki);top:0;bottom:56px;padding:0 0 0 14px;font-size:var(--ji7);line-height:2.9;color:var(--sumi);border-left:3px solid var(--yama)}
+.z-kimatsu ul{margin:var(--y8) 0 0}
+.z-kimatsu li{position:relative;height:var(--y2)}
+.z-kimatsu li span{position:absolute;left:calc(var(--ki) + 17px);top:14px;font:400 var(--ji5)/1.5 var(--min)}
+.z-kimatsu .o1 span{left:0}
+.z-kimatsu i{position:absolute;bottom:18px;height:48px}
+.z-kimatsu .ato{left:var(--ki);width:50%;background:repeating-linear-gradient(90deg,rgba(251,248,241,.32) 0 1.5px,transparent 1.5px 13px),linear-gradient(#54718a,var(--yama) 24%)}
+.z-kimatsu .o1 .ato{width:12%}
+.z-kimatsu .o1 .mae{left:0;width:var(--ki);background:repeating-linear-gradient(90deg,rgba(35,65,95,.5) 0 1.5px,transparent 1.5px 13px),linear-gradient(#c9d3c4,#b6c3ae)}
+/* 原因と、改善の順番：先にすることほど、手前で大きい */
+.jun .b-danzu{margin:0}
+.jun .b-kashira,.jun .b-dan summary{display:grid;grid-template-columns:3fr 4.4em 8fr 42px;gap:0 var(--y12);align-items:center}
+.jun .b-dan summary::before{order:9;grid-column:4;grid-row:1}
+.jun .b-kashira span:last-child{grid-column:3}
+.jun summary>svg{display:none}
+.jun .b-dan summary{padding-block:var(--y20)}
+.jun .b-dan .k-kara span{display:block;font:400 var(--ji6)/1.7 var(--gos);color:var(--sumi);margin:0}
+.jun .b-dan .k-no{font:400 var(--ji7)/1 var(--gos);color:var(--sumi-2);border-top:1.5px solid var(--yama);padding-top:8px;align-self:center}
+.jun .b-dan .k-dai{font:400 var(--ji2)/1.4 var(--min);font-feature-settings:"palt"}
+.jun .b-dan li:nth-child(2) .k-dai{font-size:calc(var(--ji)/2.5)}.jun .b-dan li:nth-child(3) .k-dai{font-size:var(--ji3)}.jun .b-dan li:nth-child(4) .k-dai{font-size:var(--ji4)}
+.jun .b-dan li:last-child .k-kara span{color:var(--sumi-2)}
+.jun .b-dan .t-naka{margin-left:33.5%;max-width:38em}
+/* 2つの問いを、向かい合わせに */
+.tou .b-kurabe{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--yama)}
+.tou .b-kurabe>li{padding:var(--y12) var(--y6) var(--y12) 0;border:0;display:block}
+.tou .b-kurabe>li+li{padding:var(--y12) 0 var(--y12) var(--y6);border-left:1px solid var(--sen)}
+.tou .b-kurabe .k-dai{font:500 var(--ji7)/1.6 var(--gos);color:var(--sumi-2)}
+.tou .b-kurabe p+p{margin-top:var(--y20);font:400 var(--ji4)/1.7 var(--min);font-feature-settings:"palt"}
+.ys .yottsu .b-dl>div:nth-child(3){border-top-color:var(--yama-2)}
+.ys .yottsu .b-dl>div:nth-child(4){border-top-style:dashed}
+/* 道具：日付は横1列、結果は4枚の田の幅 */
+.dg-hi .naka{grid-template-columns:1fr}
+.dg-hi .dg-ire{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--y12)}
+.dg-hi .dg-ire>*{margin:0}
+.dg-hi .dg-kami{display:grid;grid-template-columns:7fr 4fr;gap:0 var(--y5);align-items:end}
+.dg-hi .hi-ta{grid-column:1/-1}
+.dg-hi .dg-bun{border:0;padding:0;margin-top:var(--y8)}
+.hi-ta{display:flex;gap:3px;margin:0;padding:0;list-style:none}
+.hi-ta li{flex:var(--n) 1 7.6em;min-width:0;transition:flex-grow var(--t2) var(--shizuka)}
+.hi-ta i{display:block;height:var(--y2);margin-bottom:var(--y20);background-color:#c5d0cf}
+.hi-ta .h0 i,.hi-ta .h1 i{background:repeating-linear-gradient(rgba(251,248,241,.7) 0 1px,transparent 1px 11px),#b4c3c9}
+.hi-ta .h2 i{background:repeating-linear-gradient(90deg,rgba(63,87,70,.55) 0 2px,transparent 2px 12px),#b7c3a9}
+.hi-ta .h3 i{background:repeating-linear-gradient(90deg,rgba(90,70,42,.42) 0 7px,transparent 7px 15px),#cdbd9d}
+.hi-ta li>span{display:block;font-size:var(--ji7);line-height:1.5;color:var(--sumi-2)}
+.hi-ta b{font:400 var(--ji4)/1.4 var(--min)}
+.hi-ta .ima i{box-shadow:inset 0 -6px 0 var(--yama)}
+.hi-ta .ima b{color:var(--yama);font-size:var(--ji3)}
+.hi-ta .ima>span{color:var(--sumi);font-weight:500}
+@media (max-width:900px){.dg-hi .dg-ire{grid-template-columns:1fr 1fr}.dg-hi .dg-kami{grid-template-columns:1fr}}
+@media (max-width:640px){
+.z-kimatsu{--ki:40%}.z-kimatsu .z-dai{margin-bottom:var(--y10)}.z-kimatsu .ki{top:auto;height:194px;bottom:64px}.z-kimatsu .ato{width:60%}.z-kimatsu .o1 .ato{width:16%}.z-kimatsu li span{font-size:15px;top:10px}.z-kimatsu ul{margin-top:var(--y4)}
+.jun .b-kashira{display:flex;justify-content:space-between}
+.jun .b-dan summary{grid-template-columns:auto 1fr 42px;gap:0 var(--y20)}.jun .b-dan .k-kara{grid-column:1/3;display:flex;gap:1em}.jun .b-dan .k-kara span{font-size:var(--ji7);color:var(--sumi-2)}.jun .b-dan .k-no{border:0;padding:0}.jun .b-dan summary::before{grid-column:3;grid-row:1/3;align-self:center}
+.jun .b-dan .k-dai{font-size:calc(var(--ji)/2)}.jun .b-dan li:nth-child(2) .k-dai{font-size:calc(var(--ji)/2.4)}.jun .b-dan li:nth-child(3) .k-dai{font-size:calc(var(--ji)/2.9)}.jun .b-dan li:nth-child(4) .k-dai{font-size:var(--ji4)}
+.jun .b-dan .t-naka{margin-left:0}
+.tou .b-kurabe{grid-template-columns:1fr}.tou .b-kurabe>li+li{padding-left:0;border-left:0;border-top:1px solid var(--sen)}
+.hi-ta{display:grid;gap:0}.hi-ta li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 12px;padding:10px 0;border-top:1px solid var(--sen-usui)}.hi-ta i{grid-column:1/-1;height:14px;margin:0 0 8px;width:calc(12% + min(var(--n),20)*4.4%);transition:width var(--t2) var(--shizuka)}
+}

@@ -1,0 +1,228 @@
+/* 13　読む側：本文の図と道具。くり返し使う形 */
+.zz { grid-column: zen-a / zen-z !important; position: relative; height: var(--F); margin: 0; }
+.zz .hk { --x: calc(var(--cx) * var(--r)); --y: calc(var(--cy) * var(--F) / 100); --w: calc(var(--cw) * var(--r)); --h: calc(var(--ch) * var(--F) / 100); --dx: calc(var(--hanare, 0) * var(--hi, 220px) * -1); }
+.zz .hk.m { --dx: calc(var(--hanare, 0) * var(--hi, 220px)); }
+.y-men.tsuzuki { margin-top: 0; padding-block: 54px; }
+.y-men.tsuzuki .b-toi { border-top: 0; }
+.y-men.tsuzuki .s-naka > :first-child { margin-top: -21px; }
+.tq-atama { grid-column: han-a / han-z !important; }
+.y-ba .tq-atama .s-midashi { margin-bottom: 18px; }
+.tq-lead { font-size: 18px; }
+.tq-lead > * + * { margin-top: 14px; }
+.tq-hako { grid-column: han-a / han-z !important; margin-top: 48px; }
+.tq-ato { margin-top: 30px; } .tq-ato > .b-shutten + .b-saki { margin-top: 18px; }
+@media screen and (min-width: 1000px) { .y-tq .t-naka > p:first-of-type { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.85; letter-spacing: -.005em; } }
+.y-tq .t-naka { --ji: var(--sumi); --ji2: var(--hai); --sen: var(--sen-shiro); --waku: var(--sumi); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); color: var(--ji); background: var(--shiro); }
+.y-ba:not(.sumi) summary::before, .y-ba:not(.sumi) summary::after { mix-blend-mode: normal; } .y-tq summary { text-wrap: balance; }
+@keyframes awasete { from { transform: scaleX(1); } }
+.y-tq .k-dai { font-weight: 400; }
+.y-tq .k-soe { width: 100%; font-size: 14px; line-height: 1.6; }
+.fu-hako { grid-column: zen-a / zen-z !important; position: relative; display: grid; grid-template-columns: subgrid; } .tq-atama:has(> .tq-lead) + .fu-hako { margin-top: 36px; }
+.fu-hako > .hk.g { left: 0; --x: calc(0px - var(--mv)); width: calc(var(--m) + var(--r) * 9.5); top: 0; height: calc(100% - 42px); --bl: 0px; }
+.fu-hako > .hk.m { --x: calc(var(--r) * 8.5); right: 0; width: auto; top: 42px; height: calc(100% - 42px); --br: 0px; }
+.fu-l { grid-column: han-a / han-z; display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
+.fu-l > div { padding: 54px calc(var(--r) * 1.1) 84px 0; }
+.fu-l > .m { padding: 96px 0 48px calc(var(--r) * 1.1); }
+.fu-l dt, .fu-dt { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.5; letter-spacing: -.015em; }
+.fu-l dd { margin-top: 12px; font-size: 17px; }
+.fu-l dd > * + * { margin-top: 12px; }
+.y-tn { align-items: center; }
+.tn-e { grid-column: han-a / men-a !important; position: relative; height: 330px; }
+.tn-k { position: absolute; left: calc(var(--n) * 54px); top: calc(var(--n) * 15px); width: 212px; height: 300px; background: var(--hi-g); background-blend-mode: multiply; mix-blend-mode: plus-lighter; z-index: -1; transition: translate .5s var(--kasanaru); }
+.tn-k.m { background-color: var(--hi-m); }
+.tn-sen { position: absolute; left: 132px; top: 62px; width: 164px; height: calc(var(--kazu) * 11px); background: repeating-linear-gradient(var(--sumi) 0 1px, transparent 1px 11px); opacity: .75; }
+.tn-ji > * + * { margin-top: 18px; }
+.y-tn .s-midashi { margin-bottom: 0; }
+.tn-okuri { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; padding-left: 7px; }
+.tn-okuri .tobira { text-decoration: none; white-space: normal; }
+.tn-okuri .tobira::after { display: block; margin: 0; border: 0; padding: 0; content: ""; }
+.y-dg { padding-block: 108px 96px; }
+.y-dg > * { grid-column: han-a / han-z; }
+.dg-dai { font-size: clamp(26px, 2.8vw, 40px); line-height: 1.42; letter-spacing: -.015em; }
+.dg-atama { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 12px 36px; }
+.dg-soe { font-size: 17px; }
+.dg-kekka { position: relative; margin-top: 0; padding: 36px calc(var(--r) * 1.5) 30px; background: var(--shiro); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 48px; align-items: end; }
+.dg-kekka::before, .dg-kekka::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14px; background: var(--midori); right: 100%; }
+.dg-kekka::after { right: auto; left: 100%; background: var(--beni); }
+.dg-bun > * + * { margin-top: 8px; }
+.dg-dai2 { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.5; letter-spacing: -.01em; }
+.dg-dai2 b { font-weight: 700; }
+.dg-te { display: grid; justify-items: start; }
+.dg-te .shizuka { font-size: 16px; }
+html:not(.js) [data-utsusu] { display: none; }
+.dg-chu { font-size: 14px; line-height: 1.8; margin-top: 18px; }
+.y-dg input:not([type="range"], [type="checkbox"], [type="radio"]), .y-dg select { width: 100%; min-height: 48px; padding: 6px 2px; font-size: 17px; color: var(--ji); background: none; border: 0; border-bottom: 1.5px solid var(--ji); border-radius: 0; color-scheme: dark; }
+.y-dg select option { color: var(--sumi); background: var(--shiro); }
+.y-dg label { font-size: 15px; }
+.jn4-no { font-size: 17px; } .y-moto { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--sen); font-size: 14px; } .b-toi + .y-moto { margin-top: 0; border-top: 0; }
+.dg-kekka.kawatta::before, .dg-kekka.kawatta::after { animation: yoru .5s var(--kasanaru); }
+.dg-kekka.kawatta::before { transform-origin: right; }
+.dg-kekka.kawatta::after { transform-origin: left; }
+@keyframes yoru { from { transform: scaleX(5); } }
+.yo-hako { grid-column: zen-a / zen-z !important; position: relative; display: grid; grid-template-columns: subgrid; margin-top: 48px; }
+.yo-hako > .hk.g { left: 0; --x: calc(0px - var(--mv)); right: calc(var(--m) - 24px); width: auto; top: 0; height: calc(100% - 36px); --bl: 0px; }
+.yo-hako > .hk.m { --x: calc(var(--r) * 6 - 36px); right: 0; width: auto; top: 36px; height: calc(100% - 36px); --br: 0px; }
+.yo-l { grid-column: han-a / han-z; padding: 66px 0 54px; margin: 0; }
+.yo-g { display: grid; grid-template-columns: calc(var(--r) * 6) minmax(0, 1fr); padding: 30px 0; position: relative; }
+.yo-g + .yo-g::before { content: ""; position: absolute; top: 0; left: 0; right: 24px; border-top: 1px solid var(--sen); }
+.yo-q { font-size: clamp(21px, 1.9vw, 27px); line-height: 1.5; font-weight: 400; padding-right: 60px; }
+.yo-q small { display: block; font-size: 15px; line-height: 1.65; margin-top: 8px; letter-spacing: 0; }
+.yo-a { font-size: 17px; padding-right: calc(var(--r) * 1.2); }
+.yo-a > * + * { margin-top: 14px; }
+.yo-ato { margin-top: 30px; }
+.y-hiki { padding-block: 84px 108px; }
+.y-hiki > div { grid-column: zen-a / zen-z; position: relative; display: grid; grid-template-columns: subgrid; }
+.hi-a > .hk { --x: calc(var(--r) * 3.5); right: 0; width: auto; top: 0; height: 100%; --br: 0px; }
+.hi-b > .hk { left: 0; width: auto; --x: calc(0px - var(--mv)); right: calc(var(--m) + var(--r) * 2.5); top: 0; height: 100%; --bl: 0px; }
+.hi-b { margin-top: -54px; }
+.hi-a > p { grid-column: 8 / han-z; }
+.hi-b > p { grid-column: han-a / 14; }
+.hi-a { padding-block: 60px 108px; }
+.hi-b { padding-block: 114px 60px; }
+.y-hiki p { font-size: 18px; }
+.y-hiki p + p { margin-top: 18px; }
+.hi-mae { display: block; font-size: clamp(27px, 3.1vw, 44px); line-height: 1.5; letter-spacing: -.015em; font-feature-settings: "palt"; margin-bottom: 12px; }
+.re-atama { grid-column: han-a / han-z !important; }
+.re-dai { font-weight: 400; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.45; letter-spacing: -.01em; }
+.re-atama > p { margin-top: 10px; }
+.re-ato { margin-top: 36px; }
+.re-ato > * + * { margin-top: 18px; }
+.y-retsu > dl { grid-column: han-a / han-z; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 36px; margin: 36px 0 0; }
+.y-retsu > dl > div { border-top: 1.5px solid var(--ji); padding-top: 18px; }
+.y-retsu dt { font-size: 21px; line-height: 1.5; }
+.y-retsu dd { margin-top: 8px; font-size: 16px; line-height: 1.9; }
+.wk { grid-column: han-a / zen-z !important; display: grid; grid-template-columns: calc(var(--r) * 7) minmax(0, 1fr); align-items: center; gap: 0 var(--r); padding: 42px 0; }
+.wk + .wk { padding-top: 48px; }
+.wk-ji h3 { font-weight: 400; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.45; }
+.wk-soe { font-size: 15px; margin: 6px 0 14px; }
+.wk-e { position: relative; height: 168px; }
+.y-wake .tq-atama { margin-bottom: 12px; }
+.d3 { grid-column: zen-a / zen-z !important; position: relative; display: grid; grid-template-columns: subgrid; margin-top: 42px; }
+.d3 > .hk.g { left: 0; --x: calc(0px - var(--mv)); width: calc(var(--m) + var(--r) * 11.7); top: 0; height: calc(100% - 60px); --bl: 0px; }
+.d3 > .hk.m { --x: calc(var(--r) * 5.7); right: 0; width: auto; top: 60px; height: calc(100% - 60px); --br: 0px; }
+.d3 ol, .d3 dl { grid-column: han-a / han-z; display: grid; grid-template-columns: repeat(3, 1fr); }
+.d3 li, .d3 dl > div { padding: 48px 42px 90px 0; }
+.d3 li + li, .d3 dl > div + div { padding-top: 96px; }
+.d3.taira li, .d3.taira dl > div { padding: 66px 42px 78px 0; }
+.d3:not(.taira) li:nth-child(3) { padding-top: 132px; padding-bottom: 54px; }
+.d3-m { display: block; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.4; letter-spacing: -.02em; font-feature-settings: "palt"; margin-bottom: 8px; }
+.y-haji.nashi { padding-block: 60px 60px; }
+.y-haji.nashi .yh-soko { margin-top: 0; } .y-haji.tsugi .yh-take { border-top: 0; margin-top: -20px; }
+.y-haji.nashi .yh-dare { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.95; }
+.y-kanren:has(.yr-e > :nth-child(3):last-child) .yr-e { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.jn4-no { font-size: 17px; }
+.d3 dl { margin: 0; } .d3 dt { font-weight: 400; } .d3 strong { font-weight: 400; } .d3 dd > * + * { margin-top: 12px; } .d3-k { display: block; font-size: 15px; margin-bottom: 4px; } .d3.taira > .hk.g { height: calc(100% - 36px); } .d3.taira > .hk.m { top: 36px; height: calc(100% - 36px); }
+.y-dan3 { padding-bottom: 54px; } .y-dan3 + .y-tq { padding-top: 42px; }
+.hl { position: relative; } .hl::before { content: ""; position: absolute; inset: 0; z-index: -1; mix-blend-mode: plus-lighter; box-shadow: 0 0 110px color-mix(in srgb, var(--hi-g) 6%, transparent); background: var(--hi-g); background-blend-mode: multiply; transition: translate .72s var(--kasanaru); } .hl.m::before { background-color: var(--hi-m); box-shadow: 0 0 110px color-mix(in srgb, var(--hi-m) 6%, transparent); }
+.js [data-awaseru] .hl.g.mada::before { translate: -28px 0; } .js [data-awaseru] .hl.m.mada::before { translate: 28px 0; }
+.y-retsu .re-l { grid-column: han-a / han-z; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 42px 48px; margin-top: 12px; } .re-l > div { border-top: 1.5px solid var(--ji); padding-top: 18px; font-size: 16px; } .re-l h3 { font-weight: 400; font-size: clamp(21px, 1.9vw, 27px); line-height: 1.5; } .re-l > div > * + * { margin-top: 10px; } .re-l .wk-soe { margin: 4px 0 0; }
+.yo-naka { margin-top: 36px; } .y-yoko.an .yo-hako > .hk.g { display: none; } .y-yoko.an .yo-hako > .hk.m { left: 0; --x: calc(0px - var(--mv)); top: 0; height: 100%; right: calc(var(--m) - 24px); } .y-yoko.an .yo-hako::after { content: ""; position: absolute; inset: 0 calc(var(--m) - 24px) 0 0; border: 1.5px dashed var(--hs8); border-left: 0; pointer-events: none; } .y-yoko.an .yo-l { padding: 36px 0 30px; }
+
+@media (min-width: 1000px) {
+  .tq-atama { display: grid; grid-template-columns: calc(var(--r) * 6) minmax(0, 1fr); }
+  .tq-atama > .s-midashi { grid-column: 1 / -1; }
+  .tq-lead { grid-column: 2; }
+  .js .y-tq .b-toi[data-ugoita] > details[open] .t-naka::before, .js .y-tq .b-toi[data-ugoita] > details[open] .t-naka::after { animation: awasete .35s var(--kasanaru); }
+}
+
+@media (hover: hover) {
+  .y-tn:has(.tobira:hover) .tn-k { translate: calc((1 - var(--n)) * 54px) calc((1 - var(--n)) * 15px); }
+}
+
+@media (max-width: 999px) {
+  .zz { --F: var(--sF); height: auto; padding-top: var(--F); margin-inline: 0 !important; }
+  .zz .hk { --x: calc(var(--sx) * 1vw - var(--m)); --y: calc(var(--sy) * var(--F) / 100); --w: calc(var(--sw) * 1vw); --h: calc(var(--sh) * var(--F) / 100); }
+  .js [data-awaseru] .mada > .hk { --dx: 0px; --dy: -20px; }
+  .js [data-awaseru] .mada > .hk.m { --dx: 0px; --dy: 20px; }
+  .tq-lead { font-size: 16px; }
+  .tq-hako { margin-top: 26px; margin-inline: 0 !important; }
+  .y-tq .b-toi { border-top: 1px solid var(--sen); }
+  .y-tq summary { padding: 17px 48px 16px 12px; font-size: 18px; }
+  .y-tq .t-naka { padding: 22px 20px 30px; }
+  .fu-hako { margin-inline: 0 !important; grid-template: auto auto / minmax(0, 1fr); }
+  .fu-l { grid-area: 1 / 1 / 3 / 2; grid-template: subgrid / minmax(0, 1fr); }
+  .fu-l > .g { padding: 30px 44px 44px 22px; }
+  .fu-l > .m { padding: 46px 20px 34px 44px; }
+  .fu-hako > .hk.g { grid-area: 1 / 1; --x: -10px; width: calc(100% - 26px); height: calc(100% + 18px); }
+  .fu-hako > .hk.m { grid-area: 2 / 1; --x: 16px; top: -18px; height: calc(100% + 18px); }
+  .tn-e { height: 250px; }
+  .tn-k { left: calc(var(--n) * 40px); width: 156px; height: 220px; top: calc(var(--n) * 12px); }
+  .tn-sen { left: 96px; top: 46px; width: 116px; height: calc(var(--kazu) * 8px); background: repeating-linear-gradient(var(--sumi) 0 1px, transparent 1px 8px); }
+  .dg-atama { grid-template-columns: minmax(0, 1fr); }
+  .dg-soe { font-size: 16px; }
+  .y-dg { padding-block: 66px 60px; }
+  .dg-kekka { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 20px; margin-inline: 14px !important; }
+  .dg-chu { margin-top: 14px; }
+  .y-dg input:not([type="range"], [type="checkbox"], [type="radio"]) { font-size: 16px; }
+  .yo-hako { margin-top: 28px; margin-inline: 0 !important; }
+  .yo-hako > .hk.g { left: 0; right: 16px; height: calc(100% - 18px); }
+  .yo-hako > .hk.m { left: 16px; right: 0; top: 18px; height: calc(100% - 18px); }
+  .yo-l { padding: 32px 0 34px; margin-inline: 30px; }
+  .yo-g { grid-template-columns: minmax(0, 1fr); padding: 22px 0; gap: 10px; }
+  .yo-g + .yo-g::before { right: 0; }
+  .yo-q { padding: 0; font-size: 21px; }
+  .yo-a { padding: 0; font-size: 16px; }
+  .y-hiki { padding-block: 50px 60px; }
+  .y-hiki > div { margin-inline: 0; }
+  .hi-a > .hk { left: 26px; }
+  .hi-b > .hk { right: 26px; }
+  .hi-a > p { grid-column: 1 / -1; margin-inline: 44px 18px; }
+  .hi-b > p { grid-column: 1 / -1; margin-inline: 18px 44px; }
+  .hi-a { padding-block: 34px 70px; }
+  .hi-b { padding-block: 76px 36px; }
+  .y-hiki p { font-size: 16px; }
+  .hi-mae { font-size: 25px; }
+  .y-retsu > dl { grid-template-columns: minmax(0, 1fr); gap: 22px; margin: 26px 12px 0; }
+  .y-retsu dt { font-size: 19px; }
+  .wk { grid-template-columns: minmax(0, 1fr); padding: 24px 0 30px; margin-right: 0 !important; }
+  .wk-e { height: 96px; margin: 20px 0 0; }
+  .wk-ji { margin-right: 12px; }
+  .d3 { margin-inline: 0 !important; margin-top: 26px; grid-template: repeat(3, auto) / minmax(0, 1fr); }
+  .d3 :is(ol, dl) { grid-area: 1 / 1 / 4 / 2; grid-template: subgrid / minmax(0, 1fr); margin: 0; }
+  .d3 > .hk.g, .d3.taira > .hk.g { grid-area: 1 / 1 / 3 / 2; --x: -10px; top: 0; width: calc(100% - 22px); height: 100%; }
+  .d3 > .hk.m, .d3.taira > .hk.m { grid-area: 2 / 1 / 4 / 2; --x: 12px; top: 0; right: 0; width: auto; height: 100%; }
+  .d3 :is(li, dl > div):nth-child(n) { padding: 26px 40px 28px 22px; }
+  .d3 :is(li, dl > div):nth-child(2) { padding: 28px 40px 30px; }
+  .d3 :is(li, dl > div):nth-child(3) { padding: 26px 20px 34px 40px; }
+  .d3 p { font-size: 16px; }
+  .d3-m { font-size: 28px; }
+  .y-kanren:has(.yr-e > :nth-child(3):last-child) .yr-e { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .hd { grid-column: zen-a / zen-z !important; display: grid; grid-template-columns: subgrid; margin: 42px 0 0; } .y-hiki .hd > div { display: grid; grid-template-columns: subgrid; } .hd > .hi-a { grid-column: 6 / zen-z; padding: 54px 0 102px; } .hd > .hi-b { grid-column: zen-a / 15; padding: 108px 0 54px; margin-top: -54px; } .hd > .hi-a > * { grid-column: 3 / -2; } .hd > .hi-b > * { grid-column: 2 / -2; } .hd dd > * + * { margin-top: 12px; }
+}
+@media (max-width: 999px) {
+  .hd { grid-column: zen-a / zen-z !important; margin: 26px 0 0 !important; } .y-hiki .hd > .hi-a { margin-left: 28px; padding: 30px 18px 66px 20px; } .y-hiki .hd > .hi-b { margin: -36px 28px 0 0; padding: 66px 20px 32px 20px; }
+  .y-retsu .re-l { grid-template-columns: minmax(0, 1fr); gap: 28px; } .y-yoko.an .yo-hako > .hk.m { left: 0; right: 0; } .y-yoko.an .yo-hako::after { inset: 0; border-inline: 0; } .y-yoko.an .yo-l { margin-inline: 20px; }
+}
+
+/* 左に問い、右に答え（開閉の中身を外から組める環境だけ。ほかは、ふつうの開閉） */
+@supports selector(details::details-content) {
+@media (min-width: 1000px) {
+  .y-tq .b-toi { display: grid; grid-template-columns: calc(var(--r) * 6) minmax(0, 1fr); grid-auto-rows: max-content; border: 0; min-height: 420px; }
+  .y-tq .b-toi > details { display: contents; }
+  .y-tq .b-toi > details > summary { grid-column: 1; border-top: 1px solid var(--sen); padding: 17px 48px 16px 0; min-height: 66px; transition: color .16s, background-color .2s; }
+  .y-tq .b-toi > details:last-child > summary { border-bottom: 1px solid var(--sen); }
+  .y-tq .b-toi > details::details-content { grid-column: 2; grid-row: 1 / span 40; align-self: stretch; }
+  .y-tq .b-toi > details[open] > summary { --ji: var(--sumi); --ji2: var(--hai); --shirushi-g: var(--midori-sen); --shirushi-m: var(--beni-sen); color: var(--sumi); background: var(--shiro); border-color: transparent; margin-left: calc(var(--mv) * -1); padding-left: var(--mv); cursor: default; }
+  .y-tq .b-toi > details[open] > summary::before, .y-tq .b-toi > details[open] > summary::after { opacity: 0; }
+  .y-tq .t-naka { min-height: 420px; padding: 42px calc(var(--r) * 1.5) 54px; position: relative; overflow: clip; }
+  .y-tq .t-naka::before, .y-tq .t-naka::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50.2%; left: 0; background: var(--midori); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+  .y-tq .t-naka::after { left: auto; right: 0; background: var(--beni); transform-origin: right; }
+  .y-tq .b-toi { min-height: 0; grid-template-rows: repeat(var(--n), max-content) 1fr; }
+  .y-tq .t-naka { min-height: 0; }
+  .y-tq .b-toi > details::details-content { grid-row: 1 / -1; }
+  .y-tq .b-toi > details[open]::details-content { display: grid; }
+}
+}
+
+/* ───────── 紙と、色を選べない画面 ───────── */
+@media print {
+  details::details-content { display: block !important; content-visibility: visible !important; visibility: visible !important; block-size: auto !important; } .y-tq .b-toi, .y-tq .b-toi > details { display: block !important; }
+  .hk, .y-hiki .hl::before, .y-hiki .hl::after, .y-yoko.an .yo-hako::after, .d3 .hk { display: none !important; } .y-hon, .y-ba, .ya, .ya-zu { display: block !important; padding: 0 !important; margin: 0 0 6mm !important; height: auto !important; } .y-ba > *, .ya > * { margin-inline: 0 !important; } .ya-zu .pt { position: static !important; transform: none !important; width: auto !important; } .ya-iku, .js-dake, .y-tsugi, .yc-hi, .ye, .y-dg > *, .dg-soe, .dg-te, .dg-kekka::before, .dg-kekka::after { display: none !important; } .y-dg > .dg-atama, .y-dg > .dg-kekka, .y-dg > .dg-chu { display: block !important; } .dg-kekka { padding: 0 !important; background: none !important; } .dg-dai { font-size: 13pt !important; } .dg-dai2 { font-size: 11pt !important; } .tq-atama, .dg-atama, .j2, .n1 { break-after: avoid; } .y-hon *, .ya * { color: #000 !important; }
+  .j1, .j2, .n1, .n2, .yk-bun, .re-dai, .yo-q, .fu-dt, .d3-m, .hi-mae { font-size: 12pt !important; line-height: 1.6 !important; } .y-ba p, .y-ba li, .y-ba dd, .y-ba dt, .y-men p, .y-men li, .y-men dd { font-size: 10pt; line-height: 1.7; } .yo-g, .d3 li, .d3 dl > div, .hl, .re-l > div, .y-retsu dl > div, .fu-l > div { padding: 0 0 3mm !important; margin: 0 !important; break-inside: avoid; min-height: 0 !important; } .d3 ol, .d3 dl, .fu-l, .hd, .y-retsu dl, .re-l { display: block !important; } .zz { height: auto !important; padding: 0 !important; } .zz > *, .zz li, .zz p { position: static !important; transform: none !important; width: auto !important; height: auto !important; border: 0 !important; }
+}
+@media (forced-colors: active) { .hk::before, .hk::after { display: none; } .hk, .hl::before, .hl::after { forced-color-adjust: none; background: none !important; -webkit-mask: none; mask: none; mix-blend-mode: normal; outline: 1px solid CanvasText; } .men, .y-men, .ko-ya, .ia-sen { outline: 1px solid CanvasText; } .y-dg input:checked + span, .nt-te input:checked + span { outline: 2px solid Highlight; outline-offset: 2px; } .ye svg path { fill: none; stroke: CanvasText; } .sc-sen { mix-blend-mode: normal; } .sc-sen path { stroke: CanvasText; } }
+
+@media (max-width: 999px) { .tq-ato { margin-top: 0; } .tq-ato > .b-saki:first-child { border-top: 0; } }

@@ -1,0 +1,8 @@
+/* 押す所が並ぶ行 */
+.b-saki.r-acts{display:flex;flex-wrap:wrap;gap:var(--y15) var(--y12);margin-top:var(--y10)}
+.b-saki.r-acts>li{border:0}
+.b-saki.r-acts .oshi{display:inline-flex;flex-wrap:nowrap;align-items:center;min-height:52px;padding:8px var(--y10);background:var(--kami);color:var(--yama);border:0;border-radius:6px;font:500 15px/1.4 var(--gos)}
+.b-saki.r-acts .oshi .s-dai{font:inherit;background:none;animation:none!important}
+@media (hover:hover){
+  .b-saki.r-acts .oshi:hover{color:var(--kami);background:var(--kami)}
+}
