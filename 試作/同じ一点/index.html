@@ -1,79 +1,351 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>下絵3：同じ一点（説明用。サイトのコードではない）</title>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>同じ一点（冒頭の試作）</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&family=Outfit:wght@500&family=Source+Serif+4:opsz,wght@16,400&family=Zen+Kaku+Gothic+New:wght@500&display=swap">
 <style>
-:root{--bg:#f2f0eb;--fg:#1b1d20;--fg2:rgba(27,29,32,.7);--l:rgba(27,29,32,.24);--l2:rgba(27,29,32,.45)}
-:root.d{--bg:#0e0e0d;--fg:#ece8e0;--fg2:rgba(236,232,224,.7);--l:rgba(236,232,224,.24);--l2:rgba(236,232,224,.45)}
-*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
-body{background:var(--bg);color:var(--fg);overflow:hidden;position:relative;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
-canvas{position:absolute;inset:0;width:100%;height:100%}
-.t{position:absolute;white-space:nowrap}.g{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-header{position:absolute;inset:0 0 auto 0;z-index:3}.k{color:transparent}
-#obi{position:absolute;left:0;right:0;bottom:0;height:48px;background:var(--fg);color:var(--bg);text-align:center;font-size:15px;line-height:48px;letter-spacing:.1em;z-index:4;display:none}
-</style><body><canvas id="c"></canvas><div class="g" id="p1"></div><div class="g" id="p2"></div><div id="ls"></div><header id="kao"></header><div id="obi">お問い合わせ</div>
+/* 冒頭の試作「同じ一点」。サイトには入れていない。考えと数は、同じフォルダの 設計.md に書いてある */
+:root{
+  --bg:#f2f0eb; --fg:#1b1d20; --li:rgba(27,29,32,.24); --li2:rgba(27,29,32,.45); --acc:#972c25;
+  --vh:max(100svh,600px);
+  --L:clamp(20px,7vw,104px);                                /* 左右の余白 */
+  --na:clamp(44px,3.06vw,50px); --jm:calc(var(--na)*.3636); /* ロゴと事務所名。使用規定の比（30：11）のまま */
+  --cx:50vw; --cy:round(calc(var(--vh)*.49),1px);           /* 句点。はじめから、画面の真ん中 */
+  --z:clamp(16px,1.25vw,20px);                              /* 英文。本文と同じ大きさ */
+  --k1:10.9215; --k2:12.3755;                               /* 文の左端から句点の中心まで（字の大きさ＝1） */
+  --z2:var(--z);                                            /* 二つめの英文。パソコンでは同じ大きさ */
+  --r:calc((var(--z) + var(--z2))*.0386);                                 /* 句点の半径。大文字の高さの0.115倍 */
+  --wa:clamp(24px,1.945vw,30px);                            /* 日本語の主文 */
+  --ap:calc(var(--z)*.55);                                  /* 句点のあとの、あき。右の列は、ここから始まる */
+  --R:calc(var(--cx) + var(--ap));
+  --ko:clamp(26px,2.09vw,32px);                             /* 代表の言葉。このページで、いちばん大きい言葉 */
+  --gap:round(down,min(82px,calc((var(--vh) - var(--cy) - 58px)/5)),1px);   /* 一覧の1行 */
+}
+@media (max-width:1099px){:root{--na:40px;--z:15px}}
+@media (max-width:639px){:root{--L:24px;--na:36px;--jm:13.5px;--cy:round(calc((var(--vh) - 48px)*.5),1px);--z:clamp(12.4px,calc((50vw - 24px)/var(--k1)),17.5px);--z2:clamp(12px,calc((50vw - 24px)/var(--k2)),15.5px);--wa:min(22px,6vw);--ko:min(24px,6.4vw);--gap:round(down,min(58px,calc((var(--vh) - 48px - var(--cy) - 44px)/5)),1px)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0e0d;--fg:#ece8e0;--li:rgba(236,232,224,.26);--li2:rgba(236,232,224,.45);--acc:#dd675c}}
+:root[data-theme=dark]{--bg:#0e0e0d;--fg:#ece8e0;--li:rgba(236,232,224,.26);--li2:rgba(236,232,224,.45);--acc:#dd675c}
+*{box-sizing:border-box;margin:0;padding:0}
+.wa i,.koe i{font-style:normal}
+.wa s i:first-child,.koe s:nth-of-type(odd) i:first-child{margin-left:var(--h)}
+@media (max-width:999px){.koe s i:first-child{margin-left:var(--h)}}
+body{background:var(--bg);color:var(--fg);font:500 17px/1.8 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none} s,u{text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* 舞台。JavaScript が無くても、止まった2枚が上下に並ぶ。句点は、どちらも同じ場所にある */
+.nori,.maku{position:relative}
+.maku{height:100svh;min-height:600px;overflow:hidden;background:var(--bg)}
+/* お名前の帯。最初から最後まで動かさない */
+.kao{position:absolute;inset:0 0 auto;height:112px;padding:0 var(--L);z-index:3;pointer-events:none}
+.kao a,.kao button{pointer-events:auto}
+.na{position:absolute;left:var(--L);top:28px;font-weight:500}
+.na b{display:block;font:500 var(--na)/1 Outfit,sans-serif;letter-spacing:-.012em;margin-left:-.03em;white-space:nowrap}
+.na span{display:block;font-size:var(--jm);line-height:1.3;letter-spacing:.3em;margin-top:.5em;white-space:nowrap}
+.nav{position:absolute;right:calc(var(--L) - 12px);top:28px;display:flex;align-items:center;font-size:15px;letter-spacing:.04em;white-space:nowrap}
+.nav a{padding:10px 0;margin-right:32px;line-height:24px}
+.nav .to{border:1px solid var(--li2);border-radius:4px;padding:9px 20px;margin-right:14px}
+.nav .mn{display:none;font:500 13px/1 Outfit,sans-serif;letter-spacing:.12em;border:1px solid var(--li2);border-radius:4px;padding:0 14px;height:44px;margin-left:8px}
+.me{display:flex}
+.me button{width:44px;height:44px;display:grid;place-items:center;position:relative}
+.me svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;opacity:.5}
+.me button[aria-pressed=true] svg{opacity:1}
+.obi{display:none}
+
+.o{position:absolute;inset:0}
+/* 英文。小さく、端正に。句点で終わり、句点は画面の真ん中 */
+.bun{position:absolute;left:calc(var(--cx) - var(--k1)*var(--z));top:calc(var(--cy) + var(--r));font:400 var(--z)/1 "Source Serif 4",Georgia,serif;font-optical-sizing:none;font-variation-settings:"opsz" 16;letter-spacing:.03em;white-space:nowrap;transform:translateY(-.8505em)}
+#m2 .bun{font-size:var(--z2);left:calc(var(--cx) - var(--k2)*var(--z2))}
+.k{position:absolute;opacity:0}
+.ten{position:absolute;left:var(--cx);top:var(--cy);width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(-50%,-50%);fill:currentColor;overflow:visible}
+/* 日本語の主文。2行目の足が、英文と同じ高さに立つ。字間は、目に見えるすき間がそろうように1字ずつ決めた */
+.wa{position:absolute;left:var(--L);top:calc(var(--cy) + var(--r));font:400 var(--wa)/1.82 "Noto Serif JP",serif;white-space:nowrap;transform:translateY(calc(-100% + .415em))}
+/* 業務の一文 */
+.nani,.nani2{font-size:clamp(17px,1.25vw,19px);line-height:1.78;letter-spacing:.04em}
+.nani{position:absolute;left:var(--L);bottom:44px}
+.nani u,.nani .ato,.nani .moto{display:inline-block;transform-origin:0 50%}
+.nani2{position:absolute;left:var(--L);bottom:calc(44px + 1.78em);white-space:nowrap}
+.nani2 s{display:inline-block}.ugoku .nani2{visibility:hidden}
+.nani br{display:none}.nani br.p{display:inline}
+.iku{display:flex;align-items:center;gap:20px;position:absolute;left:var(--R);bottom:37px;height:44px;font-size:15px;letter-spacing:.06em}
+.iku::before{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--li2)}
+.iku::after{content:"";width:7px;height:7px;border:solid var(--fg);border-width:0 1.2px 1.2px 0;transform:translateY(-2px) rotate(45deg)}
+/* 一覧。1本目の罫線は、句点から生まれて、ひと呼吸ぶん離れる */
+.ich{position:absolute;left:var(--R);right:var(--L);top:calc(var(--cy) + var(--r));list-style:none}
+.ich li{position:relative;height:var(--gap)}
+.ich li:last-child{height:1px}
+.ich li::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--fg);opacity:var(--o,.24);transform-origin:0 0;transform:translateY(var(--y,0px)) scaleX(var(--x,1))}
+.ich li:first-child::before{left:calc(var(--ap)*(var(--ha,1) - 1))}
+.ich a{position:relative;display:grid;align-content:center;height:100%;padding:0 40px 0 0}
+.ich a::after{content:"";position:absolute;right:2px;top:50%;width:7px;height:7px;border:solid var(--fg);border-width:1.2px 1.2px 0 0;transform:translateY(-50%) rotate(45deg);opacity:calc(.7*var(--ya,1))}
+.ich b{font-weight:500;font-size:18px;line-height:1.5;letter-spacing:.05em}
+.ich b em{font-style:normal}
+.ich span{font:500 15px/1.6 "Noto Serif JP",serif;letter-spacing:.04em}
+@media (max-width:1279px){.nav a:not(.to){display:none}.nav .mn{display:block}}
+@media (max-width:999px),(max-height:779px){.ich span{display:none}}
+@media (max-width:1099px){.wa{transform:translateY(calc(-100% - 34px))}}
+@media (max-width:799px){.nani2{font-size:15px}}
+@media (max-width:1339px){.nani{bottom:104px}.nani2{bottom:calc(104px + 1.78em)}.iku{left:var(--L)}}
+@media (max-width:639px){
+  .kao{height:92px}.na{top:20px}.na span{letter-spacing:.16em}
+  .nav{top:18px;right:24px}.nav .to{display:none}.nav .mn{margin:0;order:2}.me{order:1;margin-right:2px}
+  .obi{display:flex;align-items:center;gap:14px;position:fixed;inset:auto 0 0;z-index:4;background:var(--bg);border-top:1px solid var(--li);height:calc(48px + env(safe-area-inset-bottom,0px));padding:0 24px env(safe-area-inset-bottom,0px);font-size:15px;letter-spacing:.06em}.obi span{font-size:12.5px;letter-spacing:.04em;opacity:.78}
+  .obi::after{content:"";width:7px;height:7px;margin-left:auto;margin-right:6px;border:solid var(--fg);border-width:1.2px 1.2px 0 0;transform:rotate(45deg);opacity:.7}
+  .wa{transform:translateY(calc(-100% - 40px));line-height:1.78}
+  .nani{font-size:16px;line-height:28px;bottom:112px}.nani br{display:inline}.nani br.p{display:none}
+  .iku{gap:18px;left:24px;bottom:60px}.iku::before{bottom:5px}
+  .nani2{font-size:14.5px;line-height:27px;letter-spacing:.03em;bottom:auto;top:calc(var(--cy) + var(--r) + var(--gap)*5 + max(8px,(var(--vh) - 48px - var(--cy) - var(--gap)*5 - 27px)/2))}.ugoku .nani2{visibility:visible;opacity:0}
+  .ich{left:var(--L)}.ich li:first-child::before{left:calc(50vw - 24px + var(--ap)*var(--ha,1))}.ich a{padding-left:0}.ich b{font-size:17px}
+}
+@media (max-width:374px){:root{--na:32px;--jm:12.5px}}
+@media (max-width:339px){:root{--na:27px;--jm:11.5px}.nani{font-size:15px;letter-spacing:0}.na span{letter-spacing:.06em}.wa{letter-spacing:-.02em}}
+
+/* 動くとき。2枚を重ね、句点は1つだけにする */
+.ugoku .butai{height:calc(100lvh + var(--okuri,150svh))}
+.ugoku .nori{position:sticky;top:0;height:100lvh;overflow:hidden}
+.ugoku .maku{position:absolute;inset:0;height:100lvh;min-height:0}
+.ugoku #m2{background:none}
+.ugoku .o{height:100svh;bottom:auto}
+.ugoku .maku{pointer-events:none}
+.ugoku .osu,.ugoku .osu *{pointer-events:auto}
+.ugoku .ten{display:none}
+.sen{display:none}
+.ugoku .sen{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+
+/* 冒頭を過ぎたら、いまのサイトと同じ帯が出る */
+.ue{position:fixed;inset:0 0 auto;height:96px;z-index:5;background:var(--bg);padding:0 var(--L);display:flex;align-items:center;justify-content:space-between;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.ue::after{content:"";position:absolute;left:var(--L);right:var(--L);bottom:0;height:1px;background:var(--li)}
+.ue.deru{opacity:1;visibility:visible;transition:opacity .5s}
+.ue b{display:block;font:500 30px/1 Outfit,sans-serif;letter-spacing:-.012em;margin-left:-.03em}.ue b+span{display:block;font-size:11px;line-height:1.3;letter-spacing:.3em;margin-top:.5em}
+.ue p{display:flex;align-items:center;font-size:15px;letter-spacing:.04em}.ue p a{padding:10px 0;margin-right:32px;line-height:24px}.ue p a.to{border:1px solid var(--li2);border-radius:4px;padding:9px 20px;margin-right:0}
+@media (max-width:1279px){.ue p a:not(.to){display:none}}
+@media (max-width:639px){.ue{height:72px}.ue p{display:none}.ue b{font-size:24px}.ue b+span{letter-spacing:.1em}}
+
+/* 人。ここだけは、何も動かさない。お写真の左端は、句点の真下 */
+.hito{position:relative;padding:30svh var(--L) 34svh;display:grid;grid-template-columns:calc(var(--R) - var(--L)) 160px 1fr}
+.hito .koe{font:400 var(--ko)/1.9 "Noto Serif JP",serif;margin-top:-.545em;white-space:nowrap}
+.hito img{display:block;width:160px;height:200px;object-fit:cover;object-position:50% 20%}
+.hito .mei{padding-left:32px;align-self:end;margin-bottom:-6px}
+.hito .nm{font:500 20px/1.6 "Noto Serif JP",serif;letter-spacing:.12em}.hito .nm span{font:500 12.5px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.14em;margin-left:14px;opacity:.78}
+.hito .sk{font-size:15px;line-height:1.8;letter-spacing:.06em}
+.hito .rk{grid-column:2/-1;margin-top:56px;font-size:16px;line-height:1.95;letter-spacing:.04em}.hito .rk s{display:inline-block}
+.hito .li{display:flex;gap:40px;margin-top:20px}.hito .li a{display:flex;align-items:center;gap:20px;height:44px;border-bottom:1px solid var(--li2);letter-spacing:.06em}
+.hito .li a::after{content:"";width:7px;height:7px;border:solid var(--fg);border-width:1.2px 1.2px 0 0;transform:rotate(45deg);opacity:.7}
+@media (max-width:1179px){.hito .koe{font-size:min(var(--ko),2.5vw)}}
+@media (max-width:999px){.hito .koe{font-size:22px}.hito .koe br.s{display:inline}}
+.hito .koe br.s{display:none}
+@media (max-width:999px){.hito .koe br.s{display:inline}}
+@media (max-width:639px){
+  .hito{padding:28svh 24px 30svh;grid-template-columns:calc(50vw - 24px) 1fr;row-gap:72px}
+  .hito .koe{grid-column:1/-1;font-size:var(--ko);line-height:1.85}
+  .hito figure{grid-column:2;grid-row:2;justify-self:end}.hito img{width:112px;height:140px}
+  .hito .mei{grid-column:1;grid-row:2;padding:0}.hito .nm span{display:block;margin:8px 0 6px}.hito .rk{grid-column:1/-1;margin-top:-16px;font-size:15px;line-height:1.95;letter-spacing:.02em}.hito .nm{font-size:18px}.hito .sk{font-size:13.5px}
+}
+/* 試作の終わり（本番では、いまのサイトがそのまま続く） */
+.owari{padding:0 var(--L) 38svh}
+.owari p{font:400 var(--wa)/2 "Noto Serif JP",serif;letter-spacing:.05em}
+.owari a{display:block;margin:56px 0 0 calc(var(--R) - var(--L));border-top:1px solid var(--li);padding:26px 0;font-size:18px;letter-spacing:.06em}
+@media (max-width:639px){.owari{padding:0 24px 30svh}.owari p{font-size:min(20px,5.3vw)}.owari a{margin-left:0}}
+@media print{.obi,.sen,.me,.mn{display:none!important}.hito,.owari{padding-top:80px;padding-bottom:80px}}
+</style>
 <script>
-const Q=Object.fromEntries(new URLSearchParams(location.search)),num=(k,d)=>Q[k]===undefined?d:+Q[k]
-if(Q.d)document.documentElement.classList.add('d')
-const F=Q.f||'Source Serif 4',SER=F!=='Outfit',WT=Q.w||(SER?360:400),LS=num('ls',SER?-.012:-.022),OP=Q.op||28
-{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500'+(F==='Source Serif 4'?`&family=Source+Serif+4:opsz,wght@${OP},${WT}`:F==='Outfit'?'':`&family=${F.replace(/ /g,'+')}:wght@${WT}`)+'&display=block';document.head.append(l);l.onload=hajime}
-const W=innerWidth,H=innerHeight,SP=W<640,L=SP?24:Math.min(104,Math.max(20,W*.07)),R=W-L
-const LG=num('lg',SP?40:56),JM=num('jm',SP?14:17.5),MT=SP?22:30,HD=num('hd',Math.round(MT+LG+(SP?10:12)+JM+(SP?18:26)))
-const COL=L+(R-L)*.3488                                                      // いまのサイトの2列目の線（1440 で 532.7）
-const san=SP&&!Q.one                                                         // スマホ：3語を3行に組む
-const C={x:Q.cx?num('cx')*W:SP?(san?W/2:R-3):COL,y:Q.cy?num('cy')*H:SP?Math.round(H*.47):Math.round(HD+(H-HD)*num('cr',.39))}
-const BOX={l:L,r:R,t:HD+(SP?6:10),b:H-(SP?48+20:40)}                         // いちばん手前の枠＝ページそのものの版面
-const mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),io=t=>t*t*t*(t*(t*6-15)+10),o3=t=>1-Math.pow(1-t,3)
-const $=s=>document.getElementById(s),add=(par,html,css)=>{const e=document.createElement('div');e.className='t';e.innerHTML=html;e.style.cssText=css;par.append(e);return e}
-// 時間の割り（秒）。0 が送りはじめ
-const T={wa:.95,p1:1.45,d1:2.05,d2:2.5,d3:2.85,d4:3.4,ho:3.7,tk:4.95,sh:5.35,io:5.95,p2:6.9,b2:7.75,j2:8.3,l2:9.3,end:9.3}
-let G={},ctx
-async function hajime(){
- const fam=`"${F}"`;await document.fonts.load(`${WT} 60px ${fam}`,'Accounting by Design. Freedom through Clarity.');await Promise.all([document.fonts.load('400 20px "Noto Serif JP"','情報を整理すると、もっと自由になれる。決算作業の一部を担い判断根拠残'),document.fonts.load('500 20px "Noto Serif JP"','情報を整理すると、もっと自由になれる。'),document.fonts.load('500 20px "Zen Kaku Gothic New"','佐藤健司公認会計士事務所業務内容代表ノート社外監査役問合上場企業準備決算開示内部統制不正調査対応実務支援'),document.fonts.load('500 20px Outfit'),document.fonts.load('400 20px Outfit')])
- const m=document.createElement('canvas').getContext('2d');m.font=`${WT} 1000px ${fam}`;m.letterSpacing=(LS*1000)+'px'
- const hg=m.measureText('H'),capH=hg.actualBoundingBoxAscent/1000,asc=hg.fontBoundingBoxAscent/1000,des=hg.fontBoundingBoxDescent/1000
- const kr=num('kr',.115)*capH,gapN=num('gk',.09),gapY=num('gy',.02)             // 句点の半径＝大文字の高さの 0.115（直径 0.23＝KS. の点と同じ比）
- const wid=s=>{const b=s.slice(0,-1),a=m.measureText(b),left=-a.actualBoundingBoxLeft/1000,ink=a.actualBoundingBoxRight/1000,off=b.slice(-1)==='y'?gapY:gapN;return{left,pc:ink+off+kr,to:ink+off+kr-left}}
- const S1=san?['Accounting','by','Design.']:['Accounting by Design.'],S2=san?['Freedom','through','Clarity.']:['Freedom through Clarity.'],w1=wid(S1[S1.length-1]),w2=wid(S2[S2.length-1])
- const z1=num('z1',(C.x-L)/w1.to),z2=num('z2',(C.x-L)/w2.to),r=num('r',kr*z1),lh=num('lh',1.06)
- const mk=(box,li,w,sz)=>{const bl=(lh-(asc+des))/2+asc,e=add(box,li.join('<br>').replace(/\.$/,'<span class="k">.</span>'),`font:${WT} ${sz}px/${lh} ${fam},serif;letter-spacing:${LS}em;font-kerning:normal`);e.style.left=(C.x-w.pc*sz)+'px';e.style.top=(C.y+r-(bl+(li.length-1)*lh)*sz)+'px';return e}
- mk($('p1'),S1,w1,z1);mk($('p2'),S2,w2,z2);for(const b of['p1','p2'])$(b).style.transformOrigin=`${C.x}px ${C.y}px`;G={r,z1,z2}
- add($('p1'),SP?'上場企業・上場準備企業の決算・開示、<br>内部統制・J-SOX、IPO準備、<br>不正調査・不正対応の実務支援。':'上場企業・上場準備企業の決算・開示、内部統制・J-SOX、IPO準備、不正調査・不正対応の実務支援。',`font-size:${SP?16:18}px;line-height:${SP?27.2:26}px;letter-spacing:${SP?.05:.06}em;left:${L}px;top:${SP?H-48-30-82:H-74}px`)
- const jz=num('jz',SP?17:20.9),jl=num('jl',SP?.06:.0885);add($('p2'),'情報を整理すると、もっと自由になれる。',`font:${Q.jw||500} ${jz}px/1.9 "Noto Serif JP";letter-spacing:${jl}em;left:${L}px;top:${C.y+num('jy',SP?26:28)}px`)
- const rows=[['01','決算・開示支援','決算作業の一部を担い、判断の根拠を残す。'],['02','内部統制・J-SOX','評価範囲の案を作り、文書化と評価作業の一部を担う。'],['03','IPO準備支援','上場審査から逆算し、課題を整理する。'],['04','不正調査・不正対応','証拠で確かめた事実を、報告資料にまとめる。'],['','そのほかの支援','内部監査、社外CFO、新リース会計基準など']]
- const x0=SP?L:C.x,gap=num('gap',SP?58:Math.min(88,(H-C.y-34)/5)),y0=SP?C.y+num('ly',84):C.y+G.r
- G.rows=rows.map((q,i)=>{const b=document.createElement('div');b.className='g';b.style.transformOrigin=`${C.x}px ${C.y}px`;$('ls').append(b);const y=y0+i*gap,mid=y+gap/2
-  if(SP){add(b,q[0],`font:500 13px/1 Outfit;color:var(--fg2);left:${x0}px;top:${mid-7}px`);add(b,q[1],`font-size:18px;line-height:1;letter-spacing:.04em;left:${x0+30}px;top:${mid-9}px`)}
-  else{add(b,q[0],`font:500 15px/1 Outfit;color:var(--fg2);letter-spacing:.05em;left:${x0}px;top:${mid-6}px`);add(b,q[1],`font-size:20px;line-height:1;letter-spacing:.04em;left:${x0+48}px;top:${mid-10}px`);if(W>1100)add(b,q[2],`font:500 16px/1 "Noto Serif JP";letter-spacing:.03em;left:${x0+322}px;top:${mid-8}px`)}return b})
- Object.assign(G,{x0,y0,gap})
- const K=$('kao');K.style.height=HD+'px';add(K,'Kenji Sato',`font:500 ${LG}px/1 Outfit;letter-spacing:-.022em;left:${L-LG*.03}px;top:${MT}px`);add(K,'佐藤健司公認会計士事務所',`font-size:${JM}px;line-height:1;letter-spacing:${SP?.2:.3}em;left:${L}px;top:${MT+LG+(SP?10:12)}px`)
- if(!SP){const e2=add(K,'お問い合わせ','font-size:15px;line-height:46px;letter-spacing:.1em;border:1px solid var(--l2);border-radius:4px;padding:0 24px;top:32px');let x=R-e2.offsetWidth;e2.style.left=x+'px';for(const n of['社外監査役','代表ノート','事務所について','業務内容']){const e=add(K,n,'font-size:15px;line-height:48px;letter-spacing:.1em;top:32px');x-=e.offsetWidth+34;e.style.left=x+'px'}}
- else{const e2=add(K,'Menu','font:500 13px/42px Outfit;letter-spacing:.12em;border:1px solid var(--l2);border-radius:4px;padding:0 15px;top:20px');e2.style.left=(R-e2.offsetWidth)+'px';$('obi').style.display='block'}
- const cv=$('c'),dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;ctx=cv.getContext('2d');const cs=getComputedStyle(document.documentElement);Object.assign(G,{dpr,ink:cs.getPropertyValue('--fg').trim()})
- window.kaku=kaku;window.T=T;kaku(num('t',0));document.body.dataset.ok=JSON.stringify({W,H,HD,C:[+C.x.toFixed(1),C.y],z1:+z1.toFixed(1),z2:+z2.toFixed(1),r:+r.toFixed(2),gap:+gap.toFixed(1)})
+// 動かすのは、動きを減らす設定でなく、画面の高さが足りるときだけ。それ以外は、止まった2枚のまま
+(function(){var q=new URLSearchParams(location.search),h=innerHeight,w=innerWidth,e=document.documentElement;e.classList.add('js');
+if(q.get('d'))e.dataset.theme='dark';if(q.get('l'))e.dataset.theme='light';
+if(!q.get('s')&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&h>=(w<640?560:600))e.classList.add('ugoku')})()
+</script>
+</head>
+<body id="top">
+<main>
+<div class="butai"><div class="nori">
+  <header class="kao">
+    <h1 class="na"><b lang="en">Kenji Sato</b><span>佐藤健司公認会計士事務所</span></h1>
+    <nav class="nav" aria-label="サイトの案内"><a href="#gyomu">業務内容</a><a href="#">事務所について</a><a href="#">代表ノート</a><a href="#">社外監査役</a><a class="to" href="#owari">お問い合わせ</a><button class="mn" type="button" lang="en">Menu</button>
+      <div class="me" role="group" aria-label="画面の明るさ"><button type="button" data-t="light" aria-label="明るい画面"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9L13 13M3 13l1.1-1.1M11.9 4.1L13 3"/></svg></button><button type="button" data-t="dark" aria-label="暗い画面"><svg viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg></button></div></nav>
+  </header>
+  <section class="maku" id="m1">
+    <div class="o" id="b1"><p class="bun" lang="en"><s>Accounting </s><s>by </s><s>Design<span class="k">.</span></s></p></div>
+    <div class="o" id="n1"><p class="nani"><s class="moto">上場企業・上場準備企業の</s><u>決算・開示</u><s>、</s><br><u>内部統制・J-SOX</u><s>、</s><u>IPO準備</u><s>、</s><br class="p"><br><u>不正調査・不正対応</u><s>の</s><s class="ato">実務支援。</s></p><a class="iku" href="#gyomu">業務内容</a></div>
+    <svg class="ten" viewBox="0 0 2 2" aria-hidden="true"><circle cx="1" cy="1" r="1"/></svg></section>
+  <section class="maku" id="m2">
+    <div class="o" id="w2"><p class="wa"><s><i style="--h:-0.000em;letter-spacing:0.121em">情</i><i style="letter-spacing:0.082em">報</i><i style="letter-spacing:0.087em">を</i><i style="letter-spacing:0.124em">整</i><i style="letter-spacing:0.103em">理</i><i style="letter-spacing:0.049em">す</i><i style="letter-spacing:-0.019em">る</i><i style="letter-spacing:0.030em">と</i><i style="letter-spacing:0.000em">、</i></s><br><s><i style="--h:-0.147em;letter-spacing:-0.002em">も</i><i style="letter-spacing:-0.022em">っ</i><i style="letter-spacing:-0.022em">と</i><i style="letter-spacing:0.030em">自</i><i style="letter-spacing:0.056em">由</i><i style="letter-spacing:0.068em">に</i><i style="letter-spacing:0.077em">な</i><i style="letter-spacing:0.072em">れ</i><i style="letter-spacing:0.030em">る</i><i style="letter-spacing:0.000em">。</i></s></p></div>
+    <div class="o" id="b2"><p class="bun" lang="en"><s>Freedom </s><s>through </s><s>Clarity<span class="k">.</span></s></p></div>
+    <h2 class="sr" id="gyomu">業務内容</h2><p class="nani2"><s>上場企業・上場準備企業の</s><s>実務支援。</s></p>
+    <ul class="ich">
+      <li><a href="#"><b>決算・開示<em>支援</em></b><span>決算作業の一部を担い、判断の根拠を残す。</span></a></li>
+      <li><a href="#"><b>内部統制・J-SOX</b><span>評価範囲の案を作り、文書化と評価作業の一部を担う。</span></a></li>
+      <li><a href="#"><b>IPO準備<em>支援</em></b><span>上場審査から逆算し、課題を整理する。</span></a></li>
+      <li><a href="#"><b>不正調査・不正対応</b><span>証拠で確かめた事実を、報告資料にまとめる。</span></a></li>
+      <li><a href="#"><b>そのほかの支援</b><span>内部監査、社外CFO、新リース会計基準など</span></a></li>
+      <li aria-hidden="true"></li>
+    </ul><svg class="ten" viewBox="0 0 2 2" aria-hidden="true"><circle cx="1" cy="1" r="1"/></svg></section>
+  <canvas class="sen" aria-hidden="true"></canvas>
+</div></div>
+<div class="ue"><div><b lang="en">Kenji Sato</b><span>佐藤健司公認会計士事務所</span></div><p><a href="#gyomu">業務内容</a><a href="#">事務所について</a><a href="#">代表ノート</a><a href="#">社外監査役</a><a class="to" href="#owari">お問い合わせ</a></p></div>
+<section class="hito" aria-label="代表">
+  <p class="koe"><s><i style="--h:-0.062em;letter-spacing:0.006em">困</i><i style="letter-spacing:-0.037em">り</i><i style="letter-spacing:0.031em">ご</i><i style="letter-spacing:0.033em">と</i><i style="letter-spacing:-0.392em">が</i><i style="letter-spacing:0.122em">「</i><i style="letter-spacing:0.095em">助</i><i style="letter-spacing:0.049em">か</i><i style="letter-spacing:0.035em">っ</i><i style="letter-spacing:0.030em">た</i><i style="letter-spacing:-0.493em">」</i><i style="letter-spacing:0.000em">に</i></s><br class="s"><s><i style="--h:-0.011em;letter-spacing:0.099em">変</i><i style="letter-spacing:0.040em">わ</i><i style="letter-spacing:0.041em">る</i><i style="letter-spacing:0.093em">瞬</i><i style="letter-spacing:0.095em">間</i><i style="letter-spacing:0.030em">が</i><i style="letter-spacing:0.000em">、</i></s><br><s><i style="--h:-0.156em;letter-spacing:0.032em">こ</i><i style="letter-spacing:0.091em">の</i><i style="letter-spacing:0.115em">仕</i><i style="letter-spacing:0.111em">事</i><i style="letter-spacing:0.000em">で</i></s><br class="s"><s><i style="--h:-0.048em;letter-spacing:0.072em">い</i><i style="letter-spacing:0.037em">ち</i><i style="letter-spacing:0.101em">ば</i><i style="letter-spacing:0.075em">ん</i><i style="letter-spacing:0.085em">の</i><i style="letter-spacing:0.064em">喜</i><i style="letter-spacing:0.112em">び</i><i style="letter-spacing:0.081em">で</i><i style="letter-spacing:0.030em">す</i><i style="letter-spacing:0.000em">。</i></s></p>
+  <figure><img src="../../img/profile.jpg" width="480" height="640" alt="佐藤 健司（さとう けんじ）公認会計士・税理士"></figure>
+  <div class="mei"><p class="nm">佐藤 健司<span>さとう けんじ</span></p><p class="sk">公認会計士・税理士</p></div>
+  <div class="rk"><p>PwC Japan有限責任監査法人にて約9年</p><p>上場企業の財務諸表監査と内部統制監査<s>（J-SOX）</s><s>を統括主査として担当。</s></p><p class="li"><a href="#">代表あいさつ</a><a href="#">プロフィール</a></p></div>
+</section>
+<section class="owari" id="owari"><p>まずは、お話を聞かせてください。</p><a href="#">お問い合わせ</a></section>
+</main>
+<a class="obi" href="#owari">お問い合わせ<span>初回 30〜60分・オンライン</span></a>
+
+<script>
+(function(){
+'use strict'
+var root=document.documentElement,q=new URLSearchParams(location.search),$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))}
+var redraw=function(){}
+function tema(){var d=root.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');$$('.me button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===d)})}
+$('.me').addEventListener('click',function(e){var b=e.target.closest('button');if(b){root.dataset.theme=b.dataset.t;tema();redraw()}}); tema()
+if(!root.classList.contains('ugoku')){ document.body.dataset.ok='1'; return }
+
+function mix(a,b,t){return a+(b-a)*t} function cl(x,a,b){return Math.max(a,Math.min(b,x))} function seg(t,a,b){return cl((t-a)/(b-a),0,1)}
+function io(t){return t*t*t*(t*(t*6-15)+10)} function ss(t){return t*t*(3-2*t)}
+var cv=$('.sen'),g=cv.getContext('2d'),nori=$('.nori'),b1=$('#b1'),b2=$('#b2'),ul=$('.ich'),li=[].slice.call(ul.children),as=$$('.ich a'),iku=$('.iku'),na=$('.nani')
+var E1=$$('#b1 .bun s'),E2=$$('#b2 .bun s'),WA=$$('.wa>s'),U=$$('.nani u'),X=$$('.nani s:not(.moto):not(.ato)'),MO=$('.moto'),AT=$('.ato'),N2=$$('.nani2 s'),Bn=$$('.ich b').slice(0,4),NV=$('.nav'),UE=$('.ue')
+
+// ── 時間の割り（秒）。0 が、送りはじめ。激しさは一度だけ、その頂で一瞬だけ止まる
+var T={a1:.42,                   // 一つめの文が、句点を残して消える
+  p1:.72,                        // 点だけ
+  d1:1.0,d2:1.3,d3:1.68,         // 線 → 面 → 立体。小さく、静かに
+  w1:2.08,                       // 四つめの軸へ。同じ形が、内へ内へと続く
+  h1:2.4,                        // 止まり、息を吸う
+  s1:2.74,                       // 激しさ：こちらへ押し寄せながら、四分の一だけ向きが変わる
+  s2:3.02,                       // 頂：重なって見えなかった五つの部屋が、横一列に並んで止まる
+  g1:3.38,                       // もう四分の一。内と外が入れ替わり、最後の枠が、画面の縁そのものになる
+  o1:3.74,                       // 何本もの枠が一本に重なりながら、一点へ落ちる
+  p2:4.68,                       // 間。一点だけ
+  w0:4.9,l0:5.95,l1:6.2,         // 二つめの文 → 日本語 → ひと息 → 句点から罫線が一本
+  b1:6.62,                       // 一本が、六本にひらいて下りる
+  k0:6.2,kn:.5,ks:.14,          // 業務の一文の言葉が、上の行から順に、一覧へ移る
+  j2:7.5}
+var END=T.j2,N=6,ZV=.5,AW=1+ZV,WP=(N-1)/2,G0=.1   // N＝四つめの軸に並ぶ枠の数。あいだの部屋は五つ。AW が 1＋ZV のとき、枠が2枚ずつぴたりと重なる。G0＝はじめの小ささ
+
+var W,H,V,D,C,r,BX,ink,sp,gap,IDO=[],MOO,ATO,NUKI=[]
+function waku4(e){var o=nori.getBoundingClientRect(),n=document.createRange();n.selectNodeContents(e);var b=n.getBoundingClientRect();return{x:b.left-o.left,y:b.top-o.top,w:b.width,h:b.height}}
+function hakaru(){
+  U.concat(AT,MO).forEach(function(e){e.style.transform=''})
+  var n=nori.getBoundingClientRect(),p=document.createElement('i'),b; W=n.width; V=n.height; H=b1.offsetHeight; sp=W<640; D=Math.min(3,devicePixelRatio||1); cv.width=Math.round(W*D); cv.height=Math.round(V*D)
+  // 句点の場所と大きさは、見た目の指定が決めた値をそのまま読む
+  p.style.cssText='position:absolute;left:var(--cx);top:var(--cy);width:var(--r)'; $('#m1').appendChild(p); b=p.getBoundingClientRect(); C={x:b.left-n.left,y:b.top-n.top}; r=b.width; p.remove()
+  ink=getComputedStyle(root).getPropertyValue('--fg').trim(); gap=li[0].offsetHeight
+  BX={l:C.x,r:W-C.x,t:C.y,b:(sp?H-48:H)-C.y}       // 見かけの大きさ1の枠は、画面の縁そのもの
+  NUKI=[$('.na b'),$('.na span'),NV,na,iku].map(function(e){ var q=e===na||e===NV||e===iku?e.getBoundingClientRect():waku4(e),o=nori.getBoundingClientRect(),x=q.x-(e===na||e===NV||e===iku?o.left:0),y=q.y-(e===na||e===NV||e===iku?o.top:0),w=q.width||q.w,h=q.height||q.h,m=44,c=document.createElement('canvas'),k=c.getContext('2d'); c.width=Math.ceil(w+m*2); c.height=Math.ceil(h+m*2); k.shadowColor='#000'; k.shadowBlur=26; k.shadowOffsetX=c.width*2; for(var i=0;i<2;i++)k.fillRect(m-c.width*2-9,m-6,w+18,h+12); return{c:c,x:x-m,y:y-m} })
+  function saki(a,z,f){return{x:z.x-a.x,y:z.y+z.h/2-a.y-a.h/2,k:f}} function px(e){return parseFloat(getComputedStyle(e).fontSize)}
+  IDO=U.map(function(e,i){return saki(waku4(e),waku4(Bn[i]),px(Bn[i])/px(e))}); MOO=saki(waku4(MO),waku4(N2[0]),px(N2[0])/px(MO)); ATO=saki(waku4(AT),waku4(N2[1]),px(N2[0])/px(MO))
 }
-// 見かけの大きさ S（枠の大きさ＝版面 × S）。四つめの軸の目盛り j の箱を、第四の透視（m）と第三の透視（奥行き）の二段で写す
-const N=num('n',12),ZV=num('zv',.5),AW=num('aw',1.35)
-const hako=(m,dz)=>[m/(1+ZV*dz*(1-m)),m/(1+ZV*dz*(1-m)+dz*m)]              // 手前の面・奥の面
-function kaku(t){
- const g=ctx,D=G.dpr;g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.strokeStyle=g.fillStyle=G.ink;g.lineCap='butt';g.lineJoin='miter'
- const wide=C.x-L,sc=(e,s)=>{e.style.visibility=s*wide<G.r*1.6?'hidden':'visible';e.style.transform=s>=.99995?'none':`scale(${s})`}
- sc($('p1'),1-io(seg(t,0,T.wa)))
- const Sx=(S,ex=1,ey=1)=>[C.x-S*ex*(C.x-BOX.l),C.y-S*ey*(C.y-BOX.t),C.x+S*ex*(BOX.r-C.x),C.y+S*ey*(BOX.b-C.y)]
- const tone=S=>cl(.2+.62*Math.pow(S,.62),.16,.95),pen=S=>cl(.55+num('pw',1.0)*Math.pow(S,.8),.6,num('pm',2.4))
- const waku=(S,ex,ey,al=1,pw)=>{if(S<=0||S>40)return;const k=Sx(S,ex,ey);if((k[2]-k[0])<G.r*2.2)return;g.globalAlpha=tone(S)*al;g.lineWidth=pw||pen(S);g.beginPath();if(ey<=0){g.moveTo(k[0],C.y);g.lineTo(k[2],C.y)}else g.rect(k[0],k[1],k[2]-k[0],k[3]-k[1]);g.stroke()}
- const hikari=(a,b)=>{const n=26;for(let i=0;i<n;i++){const s0=a*Math.pow(b/a,i/n),s1=a*Math.pow(b/a,(i+1)/n),p=Sx(s0),q=Sx(s1);g.globalAlpha=tone(s0);g.lineWidth=pen(s0);g.beginPath();for(const[x,y]of[[0,1],[2,1],[0,3],[2,3]]){g.moveTo(p[x],p[y]);g.lineTo(q[x],q[y])}g.stroke()}}
- if(t>T.p1&&t<T.tk){
-  const ex=io(seg(t,T.p1,T.d1)),ey=io(seg(t,T.d1-.05,T.d2)),ez=io(seg(t,T.d2-.05,T.d3)),kw=io(seg(t,T.d3-.05,T.d4)),kt=seg(t,T.ho,T.tk)
-  g.save();if(ey>0){g.beginPath();g.rect(0,HD,W,H-HD);g.clip()}
-  const len=ex*(R-L),A=Math.PI*G.r*G.r,p0=Math.min(2*G.r,(-len+Math.sqrt(len*len+Math.PI*A))*2/Math.PI)
-  if(ey<=0)waku(1,ex,0,1,Math.max(p0,pen(1)));else{
-   const dz=num('dz',1)*ez,tau=(AW+N-1+1.2)*Math.pow(kt,num('kp',2.1)),Ss=[]
-   for(let j=0;j<N;j++){const jw=j*kw;if(j>0&&kw<=0)break;const u=AW+jw-tau;if(u<=.02)continue;const m=AW/u,[a,b]=hako(m,dz);if(a>0&&1+ZV*dz*(1-m)>0)Ss.push(a);if(ez>0&&1+ZV*dz*(1-m)+dz*m>0)Ss.push(b)}
-   Ss.sort((a,b)=>a-b).forEach(S=>waku(S,1,ey));if(ez>0&&Ss.length){const mx=Math.max(...Ss),mn=Math.max(G.r*1.1/(C.x-BOX.l),Math.min(...Ss));hikari(Math.max(mx,kt>0?1.6:mx),mn)}}
-  g.restore()
- }
- if(t>=T.sh&&t<T.io){const k=seg(t,T.sh,T.io),S=1.35*Math.pow(1-k,num('ip',3.2));g.save();g.beginPath();g.rect(0,HD,W,H-HD);g.clip();waku(S,1,1,1,pen(Math.max(S,.5)));g.restore()}
- const inn=(a,b)=>{const k=seg(t,a,b);return k<=0?0:mix(.012,1,1-Math.pow(1-k,3.4))}
- sc($('p2'),inn(T.p2,T.b2))
- const u=seg(t,T.j2-.35,T.l2);G.rows.forEach((e,i)=>{const s=inn(T.j2-.35,T.l2-.25);sc(e,s);if(u>0)for(const y of(i===4?[G.y0+4*G.gap,G.y0+5*G.gap]:[G.y0+i*G.gap])){if(i===0&&!SP&&Q.nf)continue;const x1=C.x+(G.x0-C.x)*s,x2=C.x+(R-C.x)*s,Y=C.y+(y-C.y)*s;g.globalAlpha=mix(.8,.24,io(u));g.lineWidth=1;g.beginPath();const yy=s>.999?Math.round(Y)+.5:Y;g.moveTo(x1,yy);g.lineTo(x2,yy);g.stroke()}})
- g.globalAlpha=1;g.beginPath();g.arc(C.x,C.y,G.r,0,7);g.fill()              // 句点。位置も、大きさも、形も変えない
+
+// ── 線。いちばん激しいところでも、太さは変えない
+var KADO=[[-1,-1],[1,-1],[1,1],[-1,1]]
+function sx(x){return C.x+(x<0?x*BX.l:x*BX.r)} function sy(y){return C.y+(y<0?y*BX.t:y*BX.b)}
+function kosa(s){return cl(.2+1.5*Math.sqrt(Math.max(0,s)*G0*4),.22,.9)}
+function waku(S,ey){ if(S*BX.l<r*1.05)return; g.beginPath(); if(ey<=0){g.moveTo(sx(-S),C.y);g.lineTo(sx(S),C.y)}else{ var a=sx(-S),b=sx(S),c=sy(-S*ey),d=sy(S*ey); g.rect(a,c,b-a,d-c) } g.stroke() }
+// 四次元の点を、三次元へ、画面へと写す。q が小さいほど近い。q が0より手前は、見ている人のうしろ
+var P={G:G0,n:0,adv:0,ct:1,st:0,dz:0}
+function utsusu(k,z,w){ var dw=w-P.wp,w1=k[0]*P.st+dw*P.ct; return[k[0]*P.ct-dw*P.st,k[1],((AW+P.wp-P.adv+w1)*(1+ZV*P.dz)+z*P.dz*AW)/AW] }
+function hen(p,s){ var e=.05,a=p[2],b=s[2],k; if(a<e&&b<e)return; if(a<e){k=(e-a)/(b-a);p=[mix(p[0],s[0],k),mix(p[1],s[1],k),e]} else if(b<e){k=(e-b)/(a-b);s=[mix(s[0],p[0],k),mix(s[1],p[1],k),e]}
+  g.moveTo(C.x+p[0]*(p[0]<0?BX.l:BX.r)*P.G/p[2],C.y+p[1]*(p[1]<0?BX.t:BX.b)*P.G/p[2]); g.lineTo(C.x+s[0]*(s[0]<0?BX.l:BX.r)*P.G/s[2],C.y+s[1]*(s[1]<0?BX.t:BX.b)*P.G/s[2]) }
+// 近い線ほど、わずかに濃く、わずかに太い（太くても1.2px）
+function fude(m,a){ var s=P.G/Math.max(m,.05); g.globalAlpha=a*cl(.2+.5*Math.sqrt(s),.24,.95); g.lineWidth=(D>1?1:1.25)*cl(.55+.28*Math.sqrt(s),.6,1.2) }
+function kumi(a){ var j,i,L=[],n=Math.min(N-1,Math.ceil(P.n)); for(j=0;j<=n;j++){ var w=Math.min(j,P.n); L.push([-.5,.5].map(function(z){return KADO.map(function(k){return utsusu(k,z,w)})})) }
+  function sen(p,s){ var m=(p[2]+s[2])/2; if(p[2]<.05&&s[2]<.05)return; fude(m,a); g.beginPath(); hen(p,s); g.stroke() }
+  L.forEach(function(B,j){ for(i=0;i<4;i++){ sen(B[0][i],B[0][(i+1)%4]); if(P.dz>.004){ sen(B[1][i],B[1][(i+1)%4]); sen(B[0][i],B[1][i]) } if(j<L.length-1){ sen(B[0][i],L[j+1][0][i]); sen(B[1][i],L[j+1][1][i]) } } }) }
+
+// ── 世界の、ある瞬間の姿
+function hayaku(u){ return u<.42?Math.pow(u/.42,2.6)*.36:1-Math.pow((1-u)/.58,3)*.64 }     // 飛び出して、ぴたりと止まる
+function sugata(t,a){
+  if(t<T.d2){ g.globalAlpha=a*.85; g.lineWidth=D>1?.8:1; waku(G0*io(seg(t,T.p1,T.d1)),io(seg(t,T.d1-.02,T.d2))); return }
+  if(t<T.g1){
+    var iki=ss(seg(t,T.h1-.24,T.h1)),A=hayaku(seg(t,T.h1,T.s1)),S=seg(t,T.s1,T.s2),B=io(seg(t,T.s2,T.g1)),B2=ss(seg(t,T.s2,T.g1)),g0=G0*(1-.13*iki)
+    P.n=(N-1)*io(seg(t,T.d3-.02,T.w1)); P.dz=io(seg(t,T.d2-.02,T.d3)); P.wp=WP*ss(cl(A*5,0,1))
+    P.G=t<T.s1?g0*Math.pow(GT/g0,A):GT*(1+.025*S)*Math.pow(1.1/(GT*1.025),B2); P.adv=t<T.s1?ADV0*A:mix(ADV0,ADV1,B)
+    var th=Math.PI/2*(t<T.s1?A:1+B); P.ct=Math.cos(th); P.st=Math.sin(th); if(t>=T.s1&&t<=T.s2){P.ct=0;P.st=1}
+    kumi(a); return }
+  // 閉じる：画面の縁から、何本もの枠が、一本に重なりながら、加速して一点へ落ちる
+  var v=seg(t,T.g1,T.o1),i; g.lineWidth=D>1?.9:1.1
+  for(i=0;i<5;i++){ var x=cl((v*1.16-i*.04),0,1),c=1-Math.pow(x,2.3); g.globalAlpha=a*(i?.62-.1*i:.95); if(c<.999||!i)waku(c,1) }
 }
-</script></body></html>
+// 頂の絵。ADV0 で止まると、手前の枠の縦の線と、奥の枠の縦の線が、ぴたりと重なる（奥行きが 1：3 になる所）。GT＝そのときの大きさ
+// ADV1 まで進むと、いちばん奥の枠が、画面の縁そのものになる
+var ADV0=AW+WP,ADV1=AW+WP*2+.5-1.1,GT=.365
+function sekai(t,dt){
+  if(t<=T.p1||t>=T.o1)return
+  var hageshi=t>T.h1+.02,m=!hageshi||t>T.s1+.02&&t<T.s2?0:t>=T.g1?3:sp?6:9,sh=Math.min(dt||1/60,1/30)*1.6,i
+  g.strokeStyle=ink; g.lineJoin='miter'
+  // いちばん新しい線だけを濃く。うしろに、淡い残像を引く
+  for(i=m;i>0;i--){ var tt=t-sh*i/m; if(tt>T.h1)sugata(tt,.26*(1-i/(m+1))) }
+  sugata(t,1)
+  if(t>T.h1-.3){ g.globalAlpha=1; g.globalCompositeOperation='destination-out'; NUKI.forEach(function(e){g.drawImage(e.c,e.x,e.y)}); g.globalCompositeOperation='source-over' }
+}
+
+function kaku(t,dt){
+  g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,V); g.globalAlpha=1
+  // 一つめの文は、句点から遠い言葉から消える
+  E1.forEach(function(e,i){ e.style.opacity=1-ss(seg(t,i*.09,i*.09+.32)) }); b1.firstElementChild.classList.toggle('osu',t<.05)
+  sekai(t,dt)
+  // 旅のあいだは、案内と業務の一文を淡くする（読めて、押せるまま）。お名前は変えない
+  var kurai=ss(seg(t,.3,T.p1))*(1-ss(seg(t,T.p2-.1,T.p2+.7))),usu=1-.24*kurai
+  NV.style.opacity=usu
+  // 二つめの文は、句点に近い言葉から。日本語は、行ごとに、ゆっくり
+  b2.style.opacity=t>=T.p2?1:0; E2.forEach(function(e,i){ var a=T.p2+(2-i)*.08; e.style.opacity=ss(seg(t,a,a+.36)) }); WA.forEach(function(e,i){ e.style.opacity=ss(seg(t,T.w0+i*.22,T.w0+i*.22+.5)) })
+  // もう一度ひらく。句点から罫線が伸び、業務の一文の言葉が上の行から順に収まり、収まるたびに、その下へ罫線を引く
+  var jk=t>=END,x
+  var sen1=io(seg(t,T.l0,T.l1)),hanare=ss(seg(t,T.l1-.06,T.l1+.24)),hiraki=io(seg(t,T.l1-.04,T.b1)),tsuita=T.k0+3*T.ks+T.kn
+  li.forEach(function(e,i){ var a=T.k0+(i-1)*T.ks+T.kn*.8,z=e.style
+    if(!i){ z.setProperty('--x',sen1.toFixed(4)); z.setProperty('--ha',hanare.toFixed(3)) } else if(sp)z.setProperty('--x',ss(seg(t,a,a+.3)).toFixed(4)); else { z.setProperty('--x',t>T.l1-.04?1:0); z.setProperty('--y',(-i*gap*(1-hiraki)).toFixed(2)+'px') }
+    z.setProperty('--o',(sp&&i?.24:mix(.8,.24,ss(seg(t,T.l1,T.b1+.2)))).toFixed(3)) })
+  // 説明の文と、五つめの行は、言葉が全部止まってから、一度に出る
+  as.forEach(function(e,i){ var d=ss(seg(t,tsuita+.06,T.j2)),q=e.querySelector('span'); e.style.opacity=i<4?1:d; if(q)q.style.opacity=i<4?d:1; e.style.setProperty('--ya',d) })
+  var ka=1-ss(seg(t,T.k0-.12,T.k0+.1)); X.forEach(function(e){e.style.opacity=ka})
+  function utsu(e,d,k,kx){ e.style.transform=k<=0&&kx<=0?'':'translate('+(d.x*kx).toFixed(2)+'px,'+(d.y*k).toFixed(2)+'px) scale('+mix(1,d.k,k).toFixed(4)+')' }
+  U.forEach(function(e,i){ var u=seg(t,T.k0+i*T.ks,T.k0+i*T.ks+T.kn),sk=io(cl(u*1.2,0,1)),at=io(cl(u*1.3-.3,0,1)),yoko=!sp&&i>2; utsu(e,IDO[i],yoko?at:sk,yoko?sk:at); e.style.opacity=jk?0:1 })
+  if(sp){ MO.style.opacity=AT.style.opacity=ka; N2[0].parentNode.style.opacity=ss(seg(t,T.k0+.5,T.k0+.9)) } else { x=io(seg(t,T.k0+.12,T.k0+.55)); utsu(MO,MOO,x,x); utsu(AT,ATO,x,x) }
+  Bn.forEach(function(e){ e.style.color=jk?'':'transparent'; var m=e.querySelector('em'); if(m){ m.style.color=ink; m.style.opacity=ss(seg(t,T.k0+Bn.indexOf(e)*T.ks+T.kn-.02,T.k0+Bn.indexOf(e)*T.ks+T.kn+.24)) } })
+  na.style.opacity=usu; iku.style.opacity=usu*(1-ss(seg(t,T.k0-.3,T.k0-.05)))
+  iku.classList.toggle('osu',t<T.k0-.1); na.classList.toggle('osu',t<T.k0); [ul,b2.firstElementChild,$('.wa')].forEach(function(e){e.classList.toggle('osu',jk)})
+  // 句点。位置も、大きさも、形も、最初から最後まで変えない
+  g.fillStyle=ink; g.globalAlpha=1; g.beginPath(); g.arc(C.x,C.y,r,0,7); g.fill()
+}
+
+// ── 送りは合図。進む向きは指が決め、進む速さは時間が決める。半端な絵では止まらない
+var tau=0,dir=0,py=0,last=0,raf=0,idle=0,OK,isogu=false,hj=0,lw=0,mita=q.get('m')==='1'
+try{ if(q.get('m')!=='0'&&sessionStorage.getItem('itten'))mita=true }catch(e){}
+function nagasa(){OK=Math.round(H*(mita?.7:2)); root.style.setProperty('--okuri',OK+'px')}
+function koma(now){
+  raf=0; var dt=Math.min(.05,(now-last)/1000||.016),p=cl(scrollY/OK,0,1),haya=isogu||p>=1&&dir>0||p<=0&&dir<0; last=now
+  if(dir>0&&tau<END)tau=Math.min(END,tau+dt*(haya?4.4:mita?1.35:1)); else if(dir<0&&tau>0)tau=Math.max(0,tau-dt*(haya?4.4:1.5))
+  // 2回目から、または途中でもう一度送ったときは、句点だけの瞬間どうしをつなぐ（どちらも同じ絵なので、切れ目は見えない）
+  if(mita||haya){ if(dir>0&&tau>T.a1+.02&&tau<T.p2-.06&&(mita||tau<=T.p1||tau>=T.o1))tau=T.p2-.06; if(dir<0&&tau<T.p2&&tau>T.p1&&(mita||tau>=T.o1))tau=T.p1 }
+  if(haya&&!mita&&tau>T.p1&&tau<T.o1){ tj=tj||{t:now,a:tau}; var k=(now-tj.t)/180; if(k>=1){ tj=null; tau=dir>0?T.p2-.06:T.p1 } else { kaku(tj.a,.016); g.globalCompositeOperation='destination-out'; var R0=Math.hypot(W,V)/2*Math.pow(1-k,2.2),gr=g.createRadialGradient(C.x,C.y,Math.max(r*2,R0*.7),C.x,C.y,Math.max(r*2.5,R0)); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'#000'); g.fillStyle=gr; g.fillRect(0,0,W,V); g.globalCompositeOperation='source-over'; g.fillStyle=ink; g.beginPath(); g.arc(C.x,C.y,r,0,7); g.fill(); raf=requestAnimationFrame(koma); return } }
+  kaku(tau,dt); if((dir>0&&tau<END)||(dir<0&&tau>0))raf=requestAnimationFrame(koma); else { isogu=false; if(tau>=END)try{sessionStorage.setItem('itten','1')}catch(e){} sorou() }
+}
+var tj=null
+function ugokasu(){ if(!raf){last=hj=performance.now();raf=requestAnimationFrame(koma)} }
+function mouichido(ma){ return raf&&performance.now()-hj>ma }
+// 止まったら、送りの位置も端にそろえる（画面は1pxも動かない）。空回りを残さないため
+function sorou(){ clearTimeout(idle); idle=setTimeout(function(){ if(raf)return; if(tau>=END&&scrollY<OK-1&&scrollY>0){py=OK;scrollTo(0,OK)} else if(tau<=0&&scrollY>0&&scrollY<OK){py=0;scrollTo(0,0)} },180) }
+addEventListener('scroll',function(){ var y=scrollY,d=y-py; if(Math.abs(d)<2)return; py=y; UE.classList.toggle('deru',y>OK+H*.55); var o=dir; if(d>0&&y>6)dir=1; else if(d<0&&y<OK-6)dir=-1; if(o!==dir){isogu=false;tj=null;hj=performance.now()} ugokasu(); sorou() },{passive:true})
+addEventListener('touchstart',function(){ if(mouichido(1000))isogu=true },{passive:true})
+addEventListener('wheel',function(){ var n=performance.now(); if(n-lw>350&&mouichido(1000))isogu=true; lw=n },{passive:true})
+addEventListener('keydown',function(e){ if(/^( |PageDown|PageUp|ArrowDown|ArrowUp|End|Home)$/.test(e.key)&&mouichido(500))isogu=true })
+function tobu(t){ tau=t; dir=0; isogu=false; tj=null; kaku(t); py=t?OK:0; scrollTo(0,py) }
+addEventListener('click',function(e){ var a=e.target.closest('a[href^="#"]'); if(!a)return; var h=a.getAttribute('href'); if(h==='#gyomu'){e.preventDefault();tobu(END)} else if(h==='#top'){e.preventDefault();tobu(0)} else if(h==='#')e.preventDefault() })
+// キーボードや読み上げで一覧に入ったら、すぐに最後の画面にする
+ul.addEventListener('focusin',function(){ if(tau<END)tobu(END) })
+function hajime(){ hakaru(); nagasa(); hakaru(); var t=q.get('t'); tau=t!==null?+t:(scrollY>4?END:0); if(tau===END&&scrollY<OK&&t===null)scrollTo(0,OK); py=scrollY; kaku(tau); document.body.dataset.ok='1' }
+redraw=function(){hakaru();kaku(tau)}
+window.itten={kaku:kaku,T:T,END:END,kuten:function(){return[C.x,C.y,r]},ima:function(){return{tau:tau,y:scrollY,OK:OK,dir:dir}},hakaru:redraw}
+var w0=innerWidth; addEventListener('resize',function(){ if(innerWidth===w0&&sp)return; w0=innerWidth; hajime() })
+;(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(hajime); hajime()
+})()
+</script>
+</body>
+</html>
