@@ -56,3 +56,5 @@ main#main .guide-detail>div>dl.rw2+p {margin-top:36px}
 @media print {:root[data-jt] main.yh#main .bd2 .guide-detail.genbun {break-inside:auto} :root[data-jt] main.yh#main .bd2 .genbun:not([open]) {display:none !important} :root[data-jt] main.yh#main .bd2 .genbun .nk {break-inside:avoid} :root[data-jt] main.yh#main .bd2 .genbun>summary {display:block;min-height:0;break-after:avoid}}
 /* 開く欄の中でも、出典のあとに続く文は、上を空ける（出典がどちらの文のものか分かるように） */
 :root[data-jt] main.yh#main .bd2 .guide-detail>div>.p-src+p {margin-top:32px !important}
+/* 出典は、支える文のすぐ下に */
+:root[data-jt] main.yh#main .bd2>.pp+.p-src {margin-top:16px}

@@ -10,6 +10,12 @@ main .junban .na {position:absolute;left:0;font-size:.8125rem;line-height:1.5;tr
 main .junban .n1 {top:16px}
 main .junban .n2 {top:82px}
 :root[data-jt] main.yh#main .junban .wake {margin:4px 0 0 46px}
+@media (max-width:599px) {
+  main .junban .na {top:0}
+  main .junban .n1 {margin-top:calc(min(237px,100% - 82.6px)*16/237)}
+  main .junban .n2 {margin-top:calc(min(237px,100% - 82.6px)*82/237)}
+  :root[data-jt] main.yh#main .junban .wake {margin-left:calc(min(237px,100%)*46/237)}
+}
 @media (min-width:600px) {
   main .junban .retsu {padding-left:8rem}
   main .junban svg {max-width:379px}

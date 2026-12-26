@@ -96,10 +96,11 @@
   :root[data-jt] main.yh#main .bd2 :is(.fn p, .lks > span){ line-height: 26px !important; margin: 0 !important; padding: 9px 0 !important; }
   :root[data-jt] main.yh#main .bd2 dd .lks{ margin: 6px 0 -9px; }
   :root[data-jt] main.yh#main .bd2 .fn{ margin-bottom: -9px; }
-  :root[data-jt] main.yh#main :is(.fn a.lk, .lks a.lk, .nt-who b a){ position: relative; }
+  :root[data-jt] main.yh#main :is(.fn a.lk, .lks a.lk){ position: relative; }
   :root[data-jt] main.yh#main :is(.fn a.lk, .lks a.lk)::before{ content: ""; position: absolute; inset: -9px 0; }
-  :root[data-jt] main.yh#main .nt-who b a::before{ content: ""; position: absolute; inset: -14px -8px -8px 0; }
 }
+:root[data-jt] main.yh#main .nt-who b a{ position: relative; }
+:root[data-jt] main.yh#main .nt-who b a::before{ content: ""; position: absolute; inset: -14px -8px -8px 0; }
 @media print{ :root[data-jt] main.yh .bd2 :is(.rw2 dt, .gh){ break-after: avoid; } }
 :root[data-jt] main.yh#main .zu b span{ font: inherit !important; color: inherit !important; letter-spacing: inherit !important; }
 :root[data-jt] main.yh#main .yh-ref .bd2 .rw2 + .pp{ margin-top: 42px !important; }

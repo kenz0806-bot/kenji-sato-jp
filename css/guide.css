@@ -1118,3 +1118,11 @@ main .kvh.ph-about .cap>h1[lang="en"]+.sub {margin-top:25.5px!important}
 main section.cta>.note-ask {justify-self:start}
 /* 題は、読点で区切ったかたまりのまま折る（入らないときだけ、中の文節で折る） */
 main .ku {display:inline-block;max-width:100%}
+/* 広い画面でだけ、読点でも折る。スマホでは続けて流す */
+@media (max-width:979px) {main .ku.w {display:inline}}
+/* パンくず：見た目は変えず、押せる範囲だけ広げる */
+main:not(.p-contact) .crumb a {position:relative}
+main:not(.p-contact) .crumb a::after {content:"";position:absolute;inset:-12px -4px}
+/* お問い合わせのメールアドレス：事務所案内と同じ下線で、押せると分かるように */
+main.p-contact .mail-addr {position:relative;text-decoration:underline 1px var(--fg2);text-underline-offset:.3em}
+main.p-contact .mail-addr::after {content:"";position:absolute;inset:-9px -4px}
