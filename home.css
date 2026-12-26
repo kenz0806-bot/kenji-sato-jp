@@ -898,6 +898,8 @@ main > section.sec.gut:has(+ .vz-b){ padding-bottom: 48px !important; }
 :root[data-ai~="E"] .simple3 li:last-child::after {display:none}
 /* 冒頭の写真：パソコンでも、スマホと同じく画面の端まで */
 @media screen and (min-width:640px) {.aa-ph {overflow:visible} .aa-ph picture {right:calc(-1*var(--gx))}}
+/* 暗い画面の幅640〜1000：写真にかぶせる暗い面も、写真と同じく画面の端まで（本文の端で切れて、縦の継ぎ目が出ていた） */
+@media screen and (min-width:640px) and (max-width:1000px) {:root[data-tone="dark"] .aa-ph::after {right:calc(-1*var(--gx))}}
 /* 判断・説明・不安：字だけで見せる。説明との間を空ける */
 :root main .simple3 li>b {font-size:clamp(38px,4.2vw,60px)}
 @media (min-width:900px) {:root[data-ai~="UC"] main .simple3 li {row-gap:18px}}

@@ -102,4 +102,4 @@ main#main .nenreizu.wait svg.seen .sa {transition-delay:4.2s}
 :root[data-jt] main.yh#main .bd2 .nenrei td {white-space:nowrap}
 :root[data-jt] main.yh#main .bd2 .nenrei .kei th,:root[data-jt] main.yh#main .bd2 .nenrei .kei td {font-weight:500;color:var(--fg)}
 @media (max-width:359px) {:root[data-jt] main.yh#main .bd2 .nenrei th,:root[data-jt] main.yh#main .bd2 .nenrei td,:root[data-jt] main.yh#main .bd2 .nenrei thead th {font-size:.8125rem;letter-spacing:0} :root[data-jt] main.yh#main .bd2 .nenrei td,:root[data-jt] main.yh#main .bd2 .nenrei thead th+th {padding-left:8px}}
-@media print {main#main .nenrei {break-inside:avoid}}
+@media print {main#main .nenrei {break-inside:avoid} :root[data-jt] main.yh#main .bd2 .nenrei td {line-height:24px !important}}

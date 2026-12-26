@@ -1116,3 +1116,5 @@ main .kvh.ph-about .cap>h1[lang="en"]+.sub {margin-top:25.5px!important}
 :root:root:root main .nxt .to,:root:root:root main .nxt .to span {font-size:32px!important;line-height:1.35!important}
 @media (max-width:639px) {:root:root:root main .nxt .to,:root:root:root main .nxt .to span {font-size:24px!important}}
 main section.cta>.note-ask {justify-self:start}
+/* 題は、読点で区切ったかたまりのまま折る（入らないときだけ、中の文節で折る） */
+main .ku {display:inline-block;max-width:100%}
