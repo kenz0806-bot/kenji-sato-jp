@@ -1,0 +1,79 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>下絵3：同じ一点（説明用。サイトのコードではない）</title>
+<style>
+:root{--bg:#f2f0eb;--fg:#1b1d20;--fg2:rgba(27,29,32,.7);--l:rgba(27,29,32,.24);--l2:rgba(27,29,32,.45)}
+:root.d{--bg:#0e0e0d;--fg:#ece8e0;--fg2:rgba(236,232,224,.7);--l:rgba(236,232,224,.24);--l2:rgba(236,232,224,.45)}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{background:var(--bg);color:var(--fg);overflow:hidden;position:relative;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;-webkit-font-smoothing:antialiased}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.t{position:absolute;white-space:nowrap}.g{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+header{position:absolute;inset:0 0 auto 0;z-index:3}.k{color:transparent}
+#obi{position:absolute;left:0;right:0;bottom:0;height:48px;background:var(--fg);color:var(--bg);text-align:center;font-size:15px;line-height:48px;letter-spacing:.1em;z-index:4;display:none}
+</style><body><canvas id="c"></canvas><div class="g" id="p1"></div><div class="g" id="p2"></div><div id="ls"></div><header id="kao"></header><div id="obi">お問い合わせ</div>
+<script>
+const Q=Object.fromEntries(new URLSearchParams(location.search)),num=(k,d)=>Q[k]===undefined?d:+Q[k]
+if(Q.d)document.documentElement.classList.add('d')
+const F=Q.f||'Source Serif 4',SER=F!=='Outfit',WT=Q.w||(SER?360:400),LS=num('ls',SER?-.012:-.022),OP=Q.op||28
+{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Noto+Serif+JP:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500'+(F==='Source Serif 4'?`&family=Source+Serif+4:opsz,wght@${OP},${WT}`:F==='Outfit'?'':`&family=${F.replace(/ /g,'+')}:wght@${WT}`)+'&display=block';document.head.append(l);l.onload=hajime}
+const W=innerWidth,H=innerHeight,SP=W<640,L=SP?24:Math.min(104,Math.max(20,W*.07)),R=W-L
+const LG=num('lg',SP?40:56),JM=num('jm',SP?14:17.5),MT=SP?22:30,HD=num('hd',Math.round(MT+LG+(SP?10:12)+JM+(SP?18:26)))
+const COL=L+(R-L)*.3488                                                      // いまのサイトの2列目の線（1440 で 532.7）
+const san=SP&&!Q.one                                                         // スマホ：3語を3行に組む
+const C={x:Q.cx?num('cx')*W:SP?(san?W/2:R-3):COL,y:Q.cy?num('cy')*H:SP?Math.round(H*.47):Math.round(HD+(H-HD)*num('cr',.39))}
+const BOX={l:L,r:R,t:HD+(SP?6:10),b:H-(SP?48+20:40)}                         // いちばん手前の枠＝ページそのものの版面
+const mix=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),io=t=>t*t*t*(t*(t*6-15)+10),o3=t=>1-Math.pow(1-t,3)
+const $=s=>document.getElementById(s),add=(par,html,css)=>{const e=document.createElement('div');e.className='t';e.innerHTML=html;e.style.cssText=css;par.append(e);return e}
+// 時間の割り（秒）。0 が送りはじめ
+const T={wa:.95,p1:1.45,d1:2.05,d2:2.5,d3:2.85,d4:3.4,ho:3.7,tk:4.95,sh:5.35,io:5.95,p2:6.9,b2:7.75,j2:8.3,l2:9.3,end:9.3}
+let G={},ctx
+async function hajime(){
+ const fam=`"${F}"`;await document.fonts.load(`${WT} 60px ${fam}`,'Accounting by Design. Freedom through Clarity.');await Promise.all([document.fonts.load('400 20px "Noto Serif JP"','情報を整理すると、もっと自由になれる。決算作業の一部を担い判断根拠残'),document.fonts.load('500 20px "Noto Serif JP"','情報を整理すると、もっと自由になれる。'),document.fonts.load('500 20px "Zen Kaku Gothic New"','佐藤健司公認会計士事務所業務内容代表ノート社外監査役問合上場企業準備決算開示内部統制不正調査対応実務支援'),document.fonts.load('500 20px Outfit'),document.fonts.load('400 20px Outfit')])
+ const m=document.createElement('canvas').getContext('2d');m.font=`${WT} 1000px ${fam}`;m.letterSpacing=(LS*1000)+'px'
+ const hg=m.measureText('H'),capH=hg.actualBoundingBoxAscent/1000,asc=hg.fontBoundingBoxAscent/1000,des=hg.fontBoundingBoxDescent/1000
+ const kr=num('kr',.115)*capH,gapN=num('gk',.09),gapY=num('gy',.02)             // 句点の半径＝大文字の高さの 0.115（直径 0.23＝KS. の点と同じ比）
+ const wid=s=>{const b=s.slice(0,-1),a=m.measureText(b),left=-a.actualBoundingBoxLeft/1000,ink=a.actualBoundingBoxRight/1000,off=b.slice(-1)==='y'?gapY:gapN;return{left,pc:ink+off+kr,to:ink+off+kr-left}}
+ const S1=san?['Accounting','by','Design.']:['Accounting by Design.'],S2=san?['Freedom','through','Clarity.']:['Freedom through Clarity.'],w1=wid(S1[S1.length-1]),w2=wid(S2[S2.length-1])
+ const z1=num('z1',(C.x-L)/w1.to),z2=num('z2',(C.x-L)/w2.to),r=num('r',kr*z1),lh=num('lh',1.06)
+ const mk=(box,li,w,sz)=>{const bl=(lh-(asc+des))/2+asc,e=add(box,li.join('<br>').replace(/\.$/,'<span class="k">.</span>'),`font:${WT} ${sz}px/${lh} ${fam},serif;letter-spacing:${LS}em;font-kerning:normal`);e.style.left=(C.x-w.pc*sz)+'px';e.style.top=(C.y+r-(bl+(li.length-1)*lh)*sz)+'px';return e}
+ mk($('p1'),S1,w1,z1);mk($('p2'),S2,w2,z2);for(const b of['p1','p2'])$(b).style.transformOrigin=`${C.x}px ${C.y}px`;G={r,z1,z2}
+ add($('p1'),SP?'上場企業・上場準備企業の決算・開示、<br>内部統制・J-SOX、IPO準備、<br>不正調査・不正対応の実務支援。':'上場企業・上場準備企業の決算・開示、内部統制・J-SOX、IPO準備、不正調査・不正対応の実務支援。',`font-size:${SP?16:18}px;line-height:${SP?27.2:26}px;letter-spacing:${SP?.05:.06}em;left:${L}px;top:${SP?H-48-30-82:H-74}px`)
+ const jz=num('jz',SP?17:20.9),jl=num('jl',SP?.06:.0885);add($('p2'),'情報を整理すると、もっと自由になれる。',`font:${Q.jw||500} ${jz}px/1.9 "Noto Serif JP";letter-spacing:${jl}em;left:${L}px;top:${C.y+num('jy',SP?26:28)}px`)
+ const rows=[['01','決算・開示支援','決算作業の一部を担い、判断の根拠を残す。'],['02','内部統制・J-SOX','評価範囲の案を作り、文書化と評価作業の一部を担う。'],['03','IPO準備支援','上場審査から逆算し、課題を整理する。'],['04','不正調査・不正対応','証拠で確かめた事実を、報告資料にまとめる。'],['','そのほかの支援','内部監査、社外CFO、新リース会計基準など']]
+ const x0=SP?L:C.x,gap=num('gap',SP?58:Math.min(88,(H-C.y-34)/5)),y0=SP?C.y+num('ly',84):C.y+G.r
+ G.rows=rows.map((q,i)=>{const b=document.createElement('div');b.className='g';b.style.transformOrigin=`${C.x}px ${C.y}px`;$('ls').append(b);const y=y0+i*gap,mid=y+gap/2
+  if(SP){add(b,q[0],`font:500 13px/1 Outfit;color:var(--fg2);left:${x0}px;top:${mid-7}px`);add(b,q[1],`font-size:18px;line-height:1;letter-spacing:.04em;left:${x0+30}px;top:${mid-9}px`)}
+  else{add(b,q[0],`font:500 15px/1 Outfit;color:var(--fg2);letter-spacing:.05em;left:${x0}px;top:${mid-6}px`);add(b,q[1],`font-size:20px;line-height:1;letter-spacing:.04em;left:${x0+48}px;top:${mid-10}px`);if(W>1100)add(b,q[2],`font:500 16px/1 "Noto Serif JP";letter-spacing:.03em;left:${x0+322}px;top:${mid-8}px`)}return b})
+ Object.assign(G,{x0,y0,gap})
+ const K=$('kao');K.style.height=HD+'px';add(K,'Kenji Sato',`font:500 ${LG}px/1 Outfit;letter-spacing:-.022em;left:${L-LG*.03}px;top:${MT}px`);add(K,'佐藤健司公認会計士事務所',`font-size:${JM}px;line-height:1;letter-spacing:${SP?.2:.3}em;left:${L}px;top:${MT+LG+(SP?10:12)}px`)
+ if(!SP){const e2=add(K,'お問い合わせ','font-size:15px;line-height:46px;letter-spacing:.1em;border:1px solid var(--l2);border-radius:4px;padding:0 24px;top:32px');let x=R-e2.offsetWidth;e2.style.left=x+'px';for(const n of['社外監査役','代表ノート','事務所について','業務内容']){const e=add(K,n,'font-size:15px;line-height:48px;letter-spacing:.1em;top:32px');x-=e.offsetWidth+34;e.style.left=x+'px'}}
+ else{const e2=add(K,'Menu','font:500 13px/42px Outfit;letter-spacing:.12em;border:1px solid var(--l2);border-radius:4px;padding:0 15px;top:20px');e2.style.left=(R-e2.offsetWidth)+'px';$('obi').style.display='block'}
+ const cv=$('c'),dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;ctx=cv.getContext('2d');const cs=getComputedStyle(document.documentElement);Object.assign(G,{dpr,ink:cs.getPropertyValue('--fg').trim()})
+ window.kaku=kaku;window.T=T;kaku(num('t',0));document.body.dataset.ok=JSON.stringify({W,H,HD,C:[+C.x.toFixed(1),C.y],z1:+z1.toFixed(1),z2:+z2.toFixed(1),r:+r.toFixed(2),gap:+gap.toFixed(1)})
+}
+// 見かけの大きさ S（枠の大きさ＝版面 × S）。四つめの軸の目盛り j の箱を、第四の透視（m）と第三の透視（奥行き）の二段で写す
+const N=num('n',12),ZV=num('zv',.5),AW=num('aw',1.35)
+const hako=(m,dz)=>[m/(1+ZV*dz*(1-m)),m/(1+ZV*dz*(1-m)+dz*m)]              // 手前の面・奥の面
+function kaku(t){
+ const g=ctx,D=G.dpr;g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.strokeStyle=g.fillStyle=G.ink;g.lineCap='butt';g.lineJoin='miter'
+ const wide=C.x-L,sc=(e,s)=>{e.style.visibility=s*wide<G.r*1.6?'hidden':'visible';e.style.transform=s>=.99995?'none':`scale(${s})`}
+ sc($('p1'),1-io(seg(t,0,T.wa)))
+ const Sx=(S,ex=1,ey=1)=>[C.x-S*ex*(C.x-BOX.l),C.y-S*ey*(C.y-BOX.t),C.x+S*ex*(BOX.r-C.x),C.y+S*ey*(BOX.b-C.y)]
+ const tone=S=>cl(.2+.62*Math.pow(S,.62),.16,.95),pen=S=>cl(.55+num('pw',1.0)*Math.pow(S,.8),.6,num('pm',2.4))
+ const waku=(S,ex,ey,al=1,pw)=>{if(S<=0||S>40)return;const k=Sx(S,ex,ey);if((k[2]-k[0])<G.r*2.2)return;g.globalAlpha=tone(S)*al;g.lineWidth=pw||pen(S);g.beginPath();if(ey<=0){g.moveTo(k[0],C.y);g.lineTo(k[2],C.y)}else g.rect(k[0],k[1],k[2]-k[0],k[3]-k[1]);g.stroke()}
+ const hikari=(a,b)=>{const n=26;for(let i=0;i<n;i++){const s0=a*Math.pow(b/a,i/n),s1=a*Math.pow(b/a,(i+1)/n),p=Sx(s0),q=Sx(s1);g.globalAlpha=tone(s0);g.lineWidth=pen(s0);g.beginPath();for(const[x,y]of[[0,1],[2,1],[0,3],[2,3]]){g.moveTo(p[x],p[y]);g.lineTo(q[x],q[y])}g.stroke()}}
+ if(t>T.p1&&t<T.tk){
+  const ex=io(seg(t,T.p1,T.d1)),ey=io(seg(t,T.d1-.05,T.d2)),ez=io(seg(t,T.d2-.05,T.d3)),kw=io(seg(t,T.d3-.05,T.d4)),kt=seg(t,T.ho,T.tk)
+  g.save();if(ey>0){g.beginPath();g.rect(0,HD,W,H-HD);g.clip()}
+  const len=ex*(R-L),A=Math.PI*G.r*G.r,p0=Math.min(2*G.r,(-len+Math.sqrt(len*len+Math.PI*A))*2/Math.PI)
+  if(ey<=0)waku(1,ex,0,1,Math.max(p0,pen(1)));else{
+   const dz=num('dz',1)*ez,tau=(AW+N-1+1.2)*Math.pow(kt,num('kp',2.1)),Ss=[]
+   for(let j=0;j<N;j++){const jw=j*kw;if(j>0&&kw<=0)break;const u=AW+jw-tau;if(u<=.02)continue;const m=AW/u,[a,b]=hako(m,dz);if(a>0&&1+ZV*dz*(1-m)>0)Ss.push(a);if(ez>0&&1+ZV*dz*(1-m)+dz*m>0)Ss.push(b)}
+   Ss.sort((a,b)=>a-b).forEach(S=>waku(S,1,ey));if(ez>0&&Ss.length){const mx=Math.max(...Ss),mn=Math.max(G.r*1.1/(C.x-BOX.l),Math.min(...Ss));hikari(Math.max(mx,kt>0?1.6:mx),mn)}}
+  g.restore()
+ }
+ if(t>=T.sh&&t<T.io){const k=seg(t,T.sh,T.io),S=1.35*Math.pow(1-k,num('ip',3.2));g.save();g.beginPath();g.rect(0,HD,W,H-HD);g.clip();waku(S,1,1,1,pen(Math.max(S,.5)));g.restore()}
+ const inn=(a,b)=>{const k=seg(t,a,b);return k<=0?0:mix(.012,1,1-Math.pow(1-k,3.4))}
+ sc($('p2'),inn(T.p2,T.b2))
+ const u=seg(t,T.j2-.35,T.l2);G.rows.forEach((e,i)=>{const s=inn(T.j2-.35,T.l2-.25);sc(e,s);if(u>0)for(const y of(i===4?[G.y0+4*G.gap,G.y0+5*G.gap]:[G.y0+i*G.gap])){if(i===0&&!SP&&Q.nf)continue;const x1=C.x+(G.x0-C.x)*s,x2=C.x+(R-C.x)*s,Y=C.y+(y-C.y)*s;g.globalAlpha=mix(.8,.24,io(u));g.lineWidth=1;g.beginPath();const yy=s>.999?Math.round(Y)+.5:Y;g.moveTo(x1,yy);g.lineTo(x2,yy);g.stroke()}})
+ g.globalAlpha=1;g.beginPath();g.arc(C.x,C.y,G.r,0,7);g.fill()              // 句点。位置も、大きさも、形も変えない
+}
+</script></body></html>
