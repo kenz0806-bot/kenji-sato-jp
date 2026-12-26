@@ -17,13 +17,13 @@ small{position:absolute;bottom:7%;left:6%;line-height:2}
 #play:after{content:"";display:block;width:1px;height:40px;background:currentColor;margin:14px auto 0;opacity:.45}
 #list{margin-inline:var(--m);padding-top:15svh;height:100svh}
 h2{font:400 min(3.25vw,6svh)/1.65 "Yu Mincho",serif;letter-spacing:.14em;margin:0}
-em{float:right;font:1.55vw Georgia}h3{font:13px serif;letter-spacing:.2em}
+h3{font:13px serif;letter-spacing:.2em}
 details{border-top:1px solid #8886;padding:2em 0}summary{cursor:pointer}summary span{margin-right:2em;font:12px Arial}footer{padding:8vh var(--m)}
 canvas{position:absolute;inset:0;pointer-events:none}
 .live main{height:465svh}.live section{position:sticky;top:0}
 .live #list{position:absolute;inset:0;padding:0}
-.live h2,.live em,.live h3,.live details{position:absolute;left:0;right:0}
-.live h2{top:15%}.live em{left:auto;top:16%}.live h3{top:42%;margin:0}
+.live h2,.live .meaning,.live h3,.live details{position:absolute;left:0;right:0}
+.live h2{top:15%}.live h3{top:42%;margin:0}
 .live details{top:49%;height:11%;border:0;padding:0}.live details+details{top:60%}.live details:last-child{top:71%}
 .live summary{height:100%;display:flex;align-items:center;font-size:clamp(16px,1.7vw,26px);letter-spacing:.09em}
 .live summary:after{content:"＋";margin-left:auto;font:16px serif}
@@ -32,14 +32,18 @@ canvas{position:absolute;inset:0;pointer-events:none}
 @media(max-width:720px){
 body{--m:8vw}header b{display:block;margin:0 0 6px}header{font-size:10px}nav{gap:1em}
 article{left:10%}h1{font-size:8.1vw}p{font-size:11px;letter-spacing:.1em}aside{top:62%}
-h2{font-size:min(6.55vw,5svh)}em{font-size:16px}.live em{top:34%;left:0}small{font-size:10px}
+h2{font-size:min(6.55vw,5svh)}small{font-size:10px}
 }
+#list h2{font:400 min(4.35vw,9svh)/1.12 "Times New Roman",serif;letter-spacing:-.036em}
+.live #list h2{top:18%}
+.live .meaning{top:31%;margin:0}
+@media(max-width:720px){#list h2{font-size:min(7.7vw,8svh)}.meaning{letter-spacing:.08em;font-size:clamp(11px,3vw,14px)}}
 </style>
 <header><div><b>Kenji Sato</b>佐藤健司公認会計士事務所</div><nav><a href="#list" id="skip">業務内容</a><a href="#contact">ご相談</a><button id="mode" aria-label="明暗切替">◐</button></nav></header>
 <main><section>
-<div id="intro"><article><h1>Accounting by Design<span id="period">.</span></h1><p>情報を整理すると、もっと自由になれる。</p></article><aside>京都</aside><small>公認会計士・税理士<br>佐藤健司</small></div>
+<div id="intro"><article><h1>Accounting by Design<span id="period">.</span></h1></article><aside>京都</aside><small>公認会計士・税理士<br>佐藤健司</small></div>
 <canvas aria-hidden="true"></canvas><button id="play" hidden>SCROLL</button>
-<div id="list" tabindex="-1"><h2>何を削ぎ落として、<br>何を残すか。</h2><em>Keep it simple.</em><h3>実務支援</h3>
+<div id="list" tabindex="-1"><h2>Freedom through Clarity.</h2><p class="meaning">情報を整理すると、もっと自由になれる。</p><h3>実務支援</h3>
 <details name="work"><summary><span>01</span>決算・開示支援</summary><p>決算作業の一部を担い、判断の根拠を残します。</p></details>
 <details name="work"><summary><span>02</span>内部統制・J-SOX</summary><p>実際の業務の流れと、リスクを整理します。</p></details>
 <details name="work"><summary><span>03</span>IPO準備支援</summary><p>上場審査から逆算し、課題と期限を整理します。</p></details>
@@ -66,7 +70,7 @@ function draw(){
  $('#intro').style.opacity=1-f(0,.105)
  $('#play').hidden=p>.06
  $('#list').inert=p<.955
- Array.from($('#list').children).forEach((e,i)=>e.style.opacity=f(.855+i*.014,.925+i*.014))
+ Array.from($('#list').children).forEach((e,i)=>e.style.opacity=f(.88+i*.014,.929+i*.014))
  g.clearRect(0,0,W,H);g.fillStyle=g.strokeStyle=getComputedStyle(body).color;g.lineWidth=.8
  if(!p)return
  const R=Math.min(.235*W,.18*H)
